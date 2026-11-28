@@ -1,8 +1,6 @@
 package core
 
 import (
-	"fmt"
-
 	"orglang/go-engine/internal/adt/execroot"
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/option"
@@ -39,14 +37,6 @@ type CommSnap struct {
 	ProviderExecRN seqnum.ADT
 	OffsetNr       seqnum.ADT
 	Acts           []commact.ActRec
-}
-
-func ErrOffsetConflict(got seqnum.ADT) error {
-	return fmt.Errorf("communication offset changed concurrently: got %v", got)
-}
-
-func ErrMissingComm(id identity.ADT) error {
-	return fmt.Errorf("communication missing: %v", id)
 }
 
 func (s CommSnap) NextAct() commact.ActRec {

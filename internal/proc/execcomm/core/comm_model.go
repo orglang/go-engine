@@ -1,7 +1,6 @@
 package core
 
 import (
-	"fmt"
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/option"
 	"orglang/go-engine/internal/adt/seqnum"
@@ -29,14 +28,6 @@ type CommSnap struct {
 	ProviderExecRN seqnum.ADT
 	OffsetNr       seqnum.ADT
 	Acts           []commact.ActRec
-}
-
-func ErrOffsetConflict(got seqnum.ADT) error {
-	return fmt.Errorf("communication offset changed concurrently: got %v", got)
-}
-
-func ErrSnapshotConflict(got seqnum.ADT) error {
-	return fmt.Errorf("communication snapshot changed concurrently: offset %v", got)
 }
 
 func (s CommSnap) NextAct() commact.ActRec {

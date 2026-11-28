@@ -12,7 +12,6 @@ import (
 	commact "orglang/go-engine/internal/pool/commact/core"
 )
 
-// ExprKind identifies the kind of a persisted pool term expression.
 type ExprKind int
 
 const (
@@ -238,15 +237,3 @@ type SpawnRec struct {
 
 func (r SpawnRec) rec()     {}
 func (SpawnRec) IsExprRec() {}
-
-func ErrSpecTypeUnexpected(got ExprSpec) error {
-	return fmt.Errorf("expr spec unexpected: %T%+v", got, got)
-}
-
-func ErrRecTypeUnexpected(got ExprRec) error {
-	return fmt.Errorf("expr rec unexpected: %T%+v", got, got)
-}
-
-func ErrExprKindUnexpected(got ExprKind) error {
-	return fmt.Errorf("expr kind unexpected: %v", got)
-}

@@ -4,24 +4,9 @@ import (
 	"context"
 
 	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 	termdec "orglang/go-engine/internal/pool/termdec/core"
 )
-
-type API interface {
-	RetrieveDefinition(context.Context, identity.ADT) (DefSpec, error)
-}
-
-type DefSpec struct {
-	TermQN uniqsym.ADT
-	Expr   ExprSpec
-}
-
-type DefRec struct {
-	TermID identity.ADT
-	Expr   ExprSpec
-}
 
 func NewService(termDecRepo termdec.Repo, termDefRepo Repo, transactor tx.Transactor) API {
 	return &service{termDecRepo: termDecRepo, termDefRepo: termDefRepo, transactor: transactor}

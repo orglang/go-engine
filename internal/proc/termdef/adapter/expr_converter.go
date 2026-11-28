@@ -13,7 +13,6 @@ import (
 	termdef "orglang/go-engine/internal/proc/termdef/core"
 )
 
-
 func dataFromExprRec(rec termdef.ExprRec) (ExprData, error) {
 	if rec == nil {
 		return ExprData{}, errors.New("nil process Definition record")

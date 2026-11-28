@@ -10,7 +10,6 @@ import (
 	termdef "orglang/go-engine/internal/pool/termdef/core"
 )
 
-
 func dataFromExprRec(rec termdef.ExprRec) (ExprData, error) {
 	if rec == nil {
 		return ExprData{}, errors.New("nil pool Definition record")

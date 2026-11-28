@@ -29,7 +29,6 @@ type Broker interface {
 	SendSpec(execstep.StepSpec) error
 }
 
-
 type service struct {
 	execEvalRepo   Repo
 	execEvalBroker Broker

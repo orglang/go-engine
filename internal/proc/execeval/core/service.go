@@ -29,7 +29,6 @@ type API interface {
 	RetrieveSnap(execroot.RootRef) (EvalSnap, error)
 }
 
-
 type service struct {
 	execEvalRepo Repo
 	commRepo     execcomm.Repo
@@ -163,7 +162,6 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 	return nil
 }
 
-
 func CollectCtx(chnls iter.Seq[execvar.LinearRec]) []contkey.ADT {
 	return nil
 }
@@ -180,7 +178,6 @@ func convertToCtx(chnlBinds iter.Seq[execvar.LinearRec], typeExprs map[contkey.A
 	}
 	return typedef.Context{Assets: assets, Liabs: liabs}
 }
-
 
 func errOptimisticUpdate(got seqnum.ADT) error {
 	return fmt.Errorf("entity concurrent modification: got revision %v", got)

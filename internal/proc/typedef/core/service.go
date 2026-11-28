@@ -17,7 +17,6 @@ type API interface {
 	RetreiveRefs(context.Context) ([]identity.ADT, error)
 }
 
-
 type service struct {
 	typeDefRepo  Repo
 	progRootRepo progroot.Repo

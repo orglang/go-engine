@@ -36,7 +36,6 @@ func childExprContentKey(spec ExprSpec) (int64, error) {
 	return int64(key), err
 }
 
-
 func (s CloseSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 	return marshalTaggedSpec(enc, "close", map[string]any{"cont_chnl_ph": string(s.ContChnlPH)})
 }

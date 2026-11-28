@@ -1,14 +1,11 @@
 package core
 
 import (
-	"fmt"
-
 	"orglang/go-engine/internal/adt/execroot"
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/seqnum"
 )
 
-// aka Sem
 type ActRec interface {
 	act() identity.ADT
 	GetCommID() identity.ADT
@@ -40,11 +37,3 @@ type SubRec struct {
 func (r SubRec) act() identity.ADT       { return r.ChnlID }
 func (r SubRec) GetCommID() identity.ADT { return r.CommID }
 func (r SubRec) GetActNr() seqnum.ADT    { return r.ActNr }
-
-func ErrActRecTypeUnexpected(got ActRec) error {
-	return fmt.Errorf("act rec unexpected: %T", got)
-}
-
-func ErrActRecTypeMismatch(got, want ActRec) error {
-	return fmt.Errorf("act rec mismatch: want %T, got %T", want, got)
-}

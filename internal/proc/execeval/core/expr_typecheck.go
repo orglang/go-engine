@@ -2,7 +2,6 @@ package core
 
 import (
 	"fmt"
-	"log/slog"
 	"maps"
 
 	"orglang/go-engine/internal/adt/execvar"

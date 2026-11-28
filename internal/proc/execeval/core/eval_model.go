@@ -46,5 +46,3 @@ type Env struct {
 }
 
 func ChnlPH(rec execvar.LinearRec) symbol.ADT { return rec.ChnlPH }
-
-func ChnlPH(rec execvar.LinearRec) symbol.ADT { return rec.ChnlPH }

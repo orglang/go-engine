@@ -1,5 +1,7 @@
 package core
 
+import "orglang/go-engine/internal/adt/execroot"
+
 type ExprSpec interface {
 	IsPoolExpr()
 }

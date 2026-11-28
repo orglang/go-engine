@@ -3,8 +3,12 @@ package core
 import (
 	"context"
 
+	"orglang/go-engine/internal/adt/contkey"
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/symbol"
+	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/lib/tx"
 )
 
 type API interface {

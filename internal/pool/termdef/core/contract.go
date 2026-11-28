@@ -9,3 +9,7 @@ import (
 type API interface {
 	RetrieveDefinition(context.Context, identity.ADT) (DefSpec, error)
 }
+
+type Repo interface {
+	GetByTermID(context.Context, tx.Conn, identity.ADT) (DefRec, error)
+}

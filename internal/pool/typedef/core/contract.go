@@ -4,10 +4,16 @@ import (
 	"context"
 
 	"orglang/go-engine/internal/adt/contkey"
+	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 )
+
+type API interface {
+	Create(context.Context, DefSpec) (identity.ADT, progroot.RootRef, error)
+}
 
 type Repo interface {
 	AddRec(context.Context, tx.Conn, DefRec) error

@@ -8,6 +8,10 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
+type API interface {
+	RetrieveDefinition(context.Context, identity.ADT) (DefSpec, error)
+}
+
 type Repo interface {
 	SetExprCK(context.Context, tx.Conn, identity.ADT, contkey.ADT) error
 	GetRecByID(context.Context, tx.Conn, identity.ADT) (DefRec, error)

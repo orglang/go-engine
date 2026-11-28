@@ -1,0 +1,22 @@
+package core
+
+import (
+	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/termvar"
+	"orglang/go-engine/internal/adt/uniqsym"
+)
+
+type DecSpec struct {
+	TermQN    uniqsym.ADT
+	LiabVar   termvar.VarSpec
+	AssetVars []termvar.VarSpec
+}
+
+type DecRec struct {
+	TermQN    uniqsym.ADT
+	TermID    identity.ADT
+	ProgRef   progroot.RootRef
+	LiabVar   termvar.VarRec
+	AssetVars []termvar.VarRec
+}

@@ -1,0 +1,423 @@
+package core
+
+import (
+	"fmt"
+	"maps"
+
+	"orglang/go-engine/internal/adt/execvar"
+	commact "orglang/go-engine/internal/proc/commact/core"
+	termdef "orglang/go-engine/internal/proc/termdef/core"
+	typedef "orglang/go-engine/internal/proc/typedef/core"
+)
+
+func (s *service) checkType(
+	procEnv Env,
+	procCtx typedef.Context,
+	evalSnap EvalSnap,
+	exprSpec commact.ExprSpec,
+) error {
+	chnlBR, ok := evalSnap.LinearVars[exprSpec.Via()]
+	if !ok {
+		panic("no comm chnl in proc snap")
+	}
+	if chnlBR.ChnlBS == execvar.LiabSide {
+		return s.checkProvider(procEnv, procCtx, evalSnap, exprSpec)
+	}
+	return s.checkClient(procEnv, procCtx, evalSnap, exprSpec)
+}
+
+func (s *service) checkProvider(
+	procEnv Env,
+	procCtx typedef.Context,
+	procCfg EvalSnap,
+	es commact.ExprSpec,
+) error {
+	switch exprSpec := es.(type) {
+	case commact.CloseSpec:
+		// check ctx
+		if len(procCtx.Assets) > 0 {
+			err := fmt.Errorf("context mismatch: want 0 items, got %v items", len(procCtx.Assets))
+			s.log.Error("checking failed")
+			return err
+		}
+		// check via
+		gotVia, ok := procCtx.Liabs[exprSpec.ContChnlPH]
+		if !ok {
+			err := typedef.ErrMissingInCtx(exprSpec.ContChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		err := typedef.CheckRec(gotVia, typedef.OneRec{})
+		if err != nil {
+			s.log.Error("checking failed")
+			return err
+		}
+		// no cont to check
+		delete(procCtx.Liabs, exprSpec.ContChnlPH)
+		return nil
+	case commact.WaitSpec:
+		err := commact.ErrExprTypeMismatch(es, commact.CloseSpec{})
+		s.log.Error("checking failed")
+		return err
+	case commact.SendSpec:
+		// check via
+		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
+		if !ok {
+			err := typedef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		wantVia, ok := gotVia.(typedef.TensorRec)
+		if !ok {
+			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			s.log.Error("checking failed")
+			return err
+		}
+		// check value
+		gotVal, ok := procCtx.Assets[exprSpec.ValChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCtx(exprSpec.ValChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		err := typedef.CheckRec(gotVal, wantVia.Val)
+		if err != nil {
+			s.log.Error("checking failed")
+			return err
+		}
+		// no cont to check
+		procCtx.Liabs[exprSpec.CommChnlPH] = wantVia.Cont
+		delete(procCtx.Assets, exprSpec.ValChnlPH)
+		return nil
+	case commact.RecvSpec:
+		// check via
+		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
+		if !ok {
+			err := typedef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		wantVia, ok := gotVia.(typedef.LolliRec)
+		if !ok {
+			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			s.log.Error("checking failed")
+			return err
+		}
+		// check value
+		gotVal, ok := procCtx.Assets[exprSpec.NewChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCtx(exprSpec.NewChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		err := typedef.CheckRec(gotVal, wantVia.Val)
+		if err != nil {
+			s.log.Error("checking failed")
+			return err
+		}
+		// check cont
+		procCtx.Liabs[exprSpec.CommChnlPH] = wantVia.Cont
+		procCtx.Assets[exprSpec.NewChnlPH] = wantVia.Val
+		return s.checkType(procEnv, procCtx, procCfg, exprSpec.ContExpr)
+	case commact.LabSpec:
+		// check via
+		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
+		if !ok {
+			err := typedef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		wantVia, ok := gotVia.(typedef.PlusRec)
+		if !ok {
+			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			s.log.Error("checking failed")
+			return err
+		}
+		// check label
+		choice, ok := wantVia.Choices[exprSpec.ValLabQN]
+		if !ok {
+			err := fmt.Errorf("label mismatch: want %v, got %v", maps.Keys(wantVia.Choices), exprSpec.ValLabQN)
+			s.log.Error("checking failed")
+			return err
+		}
+		// no cont to check
+		procCtx.Liabs[exprSpec.CommChnlPH] = choice
+		return nil
+	case commact.CaseSpec:
+		// check via
+		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
+		if !ok {
+			err := typedef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		wantVia, ok := gotVia.(typedef.WithRec)
+		if !ok {
+			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			s.log.Error("checking failed")
+			return err
+		}
+		// check conts
+		if len(exprSpec.ContExprs) != len(wantVia.Choices) {
+			err := fmt.Errorf("state mismatch: want %v choices, got %v conts", len(wantVia.Choices), len(exprSpec.ContExprs))
+			s.log.Error("checking failed")
+			return err
+		}
+		for label, choice := range wantVia.Choices {
+			cont, ok := exprSpec.ContExprs[label]
+			if !ok {
+				err := fmt.Errorf("label mismatch: want %v, got nothing", label)
+				s.log.Error("checking failed")
+				return err
+			}
+			procCtx.Liabs[exprSpec.CommChnlPH] = choice
+			err := s.checkType(procEnv, procCtx, procCfg, cont)
+			if err != nil {
+				s.log.Error("checking failed")
+				return err
+			}
+		}
+		return nil
+	case commact.FwdSpec:
+		if len(procCtx.Assets) != 1 {
+			err := fmt.Errorf("context mismatch: want 1 item, got %v items", len(procCtx.Assets))
+			s.log.Error("checking failed")
+			return err
+		}
+		viaSt, ok := procCtx.Liabs[exprSpec.CommChnlPH]
+		if !ok {
+			err := typedef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		fwdSt, ok := procCtx.Assets[exprSpec.ContChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCtx(exprSpec.ContChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		if fwdSt.Pol() != viaSt.Pol() {
+			err := typedef.ErrPolarityMismatch(fwdSt, viaSt)
+			s.log.Error("checking failed")
+			return err
+		}
+		err := typedef.CheckRec(fwdSt, viaSt)
+		if err != nil {
+			s.log.Error("checking failed")
+			return err
+		}
+		delete(procCtx.Liabs, exprSpec.CommChnlPH)
+		delete(procCtx.Assets, exprSpec.ContChnlPH)
+		return nil
+	default:
+		panic(commact.ErrExprTypeUnexpected(es))
+	}
+}
+
+func (s *service) checkClient(
+	procEnv Env,
+	procCtx typedef.Context,
+	procCfg EvalSnap,
+	es commact.ExprSpec,
+) error {
+	switch exprSpec := es.(type) {
+	case commact.CloseSpec:
+		err := commact.ErrExprTypeMismatch(es, commact.WaitSpec{})
+		s.log.Error("checking failed")
+		return err
+	case commact.WaitSpec:
+		// check via
+		gotVia, ok := procCtx.Assets[exprSpec.ContChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCtx(exprSpec.ContChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		wantVia, ok := gotVia.(typedef.OneRec)
+		if !ok {
+			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			s.log.Error("checking failed")
+			return err
+		}
+		// check cont
+		delete(procCtx.Assets, exprSpec.ContChnlPH)
+		return s.checkType(procEnv, procCtx, procCfg, exprSpec.ContExpr)
+	case commact.SendSpec:
+		// check via
+		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		wantVia, ok := gotVia.(typedef.LolliRec)
+		if !ok {
+			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			s.log.Error("checking failed")
+			return err
+		}
+		// check value
+		gotVal, ok := procCtx.Assets[exprSpec.ValChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCtx(exprSpec.ValChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		err := typedef.CheckRec(gotVal, wantVia.Val)
+		if err != nil {
+			s.log.Error("checking failed")
+			return err
+		}
+		procCtx.Assets[exprSpec.CommChnlPH] = wantVia.Cont
+		delete(procCtx.Assets, exprSpec.ValChnlPH)
+		return nil
+	case commact.RecvSpec:
+		// check via
+		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		wantVia, ok := gotVia.(typedef.TensorRec)
+		if !ok {
+			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			s.log.Error("checking failed")
+			return err
+		}
+		// check value
+		gotVal, ok := procCtx.Assets[exprSpec.NewChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCtx(exprSpec.NewChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		err := typedef.CheckRec(gotVal, wantVia.Val)
+		if err != nil {
+			s.log.Error("checking failed")
+			return err
+		}
+		// check cont
+		procCtx.Assets[exprSpec.CommChnlPH] = wantVia.Cont
+		procCtx.Assets[exprSpec.NewChnlPH] = wantVia.Val
+		return s.checkType(procEnv, procCtx, procCfg, exprSpec.ContExpr)
+	case commact.LabSpec:
+		// check via
+		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		wantVia, ok := gotVia.(typedef.WithRec)
+		if !ok {
+			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			s.log.Error("checking failed")
+			return err
+		}
+		// check label
+		choice, ok := wantVia.Choices[exprSpec.ValLabQN]
+		if !ok {
+			err := fmt.Errorf("label mismatch: want %v, got %v", maps.Keys(wantVia.Choices), exprSpec.ValLabQN)
+			s.log.Error("checking failed")
+			return err
+		}
+		procCtx.Assets[exprSpec.CommChnlPH] = choice
+		return nil
+	case commact.CaseSpec:
+		// check via
+		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			s.log.Error("checking failed")
+			return err
+		}
+		wantVia, ok := gotVia.(typedef.PlusRec)
+		if !ok {
+			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			s.log.Error("checking failed")
+			return err
+		}
+		// check conts
+		if len(exprSpec.ContExprs) != len(wantVia.Choices) {
+			err := fmt.Errorf("state mismatch: want %v choices, got %v conts", len(wantVia.Choices), len(exprSpec.ContExprs))
+			s.log.Error("checking failed")
+			return err
+		}
+		for label, choice := range wantVia.Choices {
+			cont, ok := exprSpec.ContExprs[label]
+			if !ok {
+				err := fmt.Errorf("label mismatch: want %v, got nothing", label)
+				s.log.Error("checking failed")
+				return err
+			}
+			procCtx.Assets[exprSpec.CommChnlPH] = choice
+			err := s.checkType(procEnv, procCtx, procCfg, cont)
+			if err != nil {
+				s.log.Error("checking failed")
+				return err
+			}
+		}
+		return nil
+	// case procexpr.SpawnSpecOld:
+	// 	procDec, ok := procEnv.ProcDecs[exprSpec.SigID]
+	// 	if !ok {
+	// 		err := procdec.ErrRootMissingInEnv(exprSpec.SigID)
+	// 		s.log.Error("checking failed")
+	// 		return err
+	// 	}
+	// 	// check vals
+	// 	if len(exprSpec.Ys) != len(procDec.ClientVRs) {
+	// 		err := fmt.Errorf("context mismatch: want %v items, got %v items", len(procDec.ClientVRs), len(exprSpec.Ys))
+	// 		s.log.Error("checking failed", slog.Any("want", procDec.ClientVRs), slog.Any("got", exprSpec.Ys))
+	// 		return err
+	// 	}
+	// 	if len(exprSpec.Ys) == 0 {
+	// 		return nil
+	// 	}
+	// 	for i, ep := range procDec.ClientVRs {
+	// 		valType, ok := procEnv.TypeDefs[ep.ImplQN]
+	// 		if !ok {
+	// 			err := typedef.ErrSymMissingInEnv(ep.ImplQN)
+	// 			s.log.Error("checking failed")
+	// 			return err
+	// 		}
+	// 		wantVal, ok := procEnv.TypeExprs[valType.ExprCK]
+	// 		if !ok {
+	// 			err := typedef.ErrMissingInEnv(valType.ExprCK)
+	// 			s.log.Error("checking failed")
+	// 			return err
+	// 		}
+	// 		gotVal, ok := procCtx.Assets[exprSpec.Ys[i]]
+	// 		if !ok {
+	// 			err := procdef.ErrMissingInCtx(ep.ChnlPH)
+	// 			s.log.Error("checking failed")
+	// 			return err
+	// 		}
+	// 		err := typedef.CheckRec(gotVal, wantVal)
+	// 		if err != nil {
+	// 			s.log.Error("checking failed", slog.Any("want", wantVal), slog.Any("got", gotVal))
+	// 			return err
+	// 		}
+	// 		delete(procCtx.Assets, exprSpec.Ys[i])
+	// 	}
+	// 	// check via
+	// 	viaRole, ok := procEnv.TypeDefs[procDec.ProviderVR.ImplQN]
+	// 	if !ok {
+	// 		err := typedef.ErrSymMissingInEnv(procDec.ProviderVR.ImplQN)
+	// 		s.log.Error("checking failed")
+	// 		return err
+	// 	}
+	// 	wantVia, ok := procEnv.TypeExprs[viaRole.ExprCK]
+	// 	if !ok {
+	// 		err := typedef.ErrMissingInEnv(viaRole.ExprCK)
+	// 		s.log.Error("checking failed")
+	// 		return err
+	// 	}
+	// 	// check cont
+	// 	procCtx.Assets[exprSpec.X] = wantVia
+	// 	return s.checkType(procEnv, procCtx, procCfg, exprSpec.ContES)
+	default:
+		panic(commact.ErrExprTypeUnexpected(es))
+	}
+}

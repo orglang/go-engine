@@ -1,0 +1,121 @@
+package core
+
+import (
+	"context"
+	"log/slog"
+
+	"orglang/go-engine/internal/lib/tx"
+
+	"orglang/go-engine/internal/adt/contkey"
+	"orglang/go-engine/internal/adt/execroot"
+	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/seqnum"
+	"orglang/go-engine/internal/adt/uniqsym"
+
+	execcomm "orglang/go-engine/internal/pool/execcomm/core"
+	execvar "orglang/go-engine/internal/pool/execvar/core"
+	termdec "orglang/go-engine/internal/pool/termdec/core"
+)
+
+func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, err error) {
+	specAttr := slog.Any("spec", spec)
+	s.log.Debug("creation started", specAttr)
+	var termDec termdec.DecRec
+	getErr1 := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		termDec, err = s.termDecRepo.GetRecByQN(txCtx, conn, spec.TermQN)
+		return err
+	})
+	if getErr1 != nil {
+		s.log.Error("creation failed", specAttr)
+		return execroot.RootRef{}, getErr1
+	}
+	assetQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars))
+	for _, assetVar := range spec.AssetVars {
+		if assetVar.TermQN == spec.LiabVar.TermQN {
+			continue
+		}
+		assetQNs = append(assetQNs, assetVar.TermQN)
+	}
+	var assetEvals map[uniqsym.ADT]EvalSnap1
+	getErr2 := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		assetEvals, err = s.execEvalRepo.GetSnapMapByQNs(txCtx, conn, assetQNs)
+		return err
+	})
+	if getErr2 != nil {
+		s.log.Error("creation failed", specAttr)
+		return execroot.RootRef{}, getErr2
+	}
+	newEval := EvalRec{RootRef: execroot.New(), TermQN: spec.TermQN, LiabMode: execvar.StructMode}
+	// Reserve the provider-side communication identity in its liability variable.
+	// The Communication record itself is created when a client execution attaches.
+	newCommID := identity.New()
+	newLiabVar := execvar.StructRec{
+		RootRef: newEval.RootRef,
+		CommID:  newCommID,
+		ChnlID:  identity.New(),
+		ChnlPH:  spec.LiabVar.ChnlPH,
+		ChnlBS:  execvar.LiabSide,
+		ExprCK:  termDec.LiabVar.ExprCK,
+	}
+	newAssetVars := make([]execvar.VarRec, 0, len(spec.AssetVars)+1)
+	// Materialize a Communication row for each attached asset endpoint.
+	// A self-reference uses the new liability endpoint, so both endpoints and
+	// its Communication are created atomically with this execution.
+	newConns := make([]execcomm.CommRec, 0, len(assetEvals)+1)
+	for _, assetVar := range spec.AssetVars {
+		var commID identity.ADT
+		var chnlID identity.ADT
+		var exprCK contkey.ADT
+		var providerExecRef execroot.RootRef
+		assetExec, ok := assetEvals[assetVar.TermQN]
+		if !ok && assetVar.TermQN == spec.LiabVar.TermQN {
+			commID = newCommID
+			chnlID = newLiabVar.ChnlID
+			exprCK = newLiabVar.ExprCK
+			providerExecRef = newEval.RootRef
+		} else {
+			commID = assetExec.LiabVar.GetCommID()
+			providerExecRef = assetExec.RootRef
+			chnlID = assetExec.LiabVar.GetChnlID()
+			exprCK = assetExec.LiabVar.GetExprCK()
+		}
+		if ok || assetVar.TermQN == spec.LiabVar.TermQN {
+			newConns = append(newConns, execcomm.CommRec{
+				CommID:          commID,
+				ProviderRootRef: providerExecRef,
+				ClientRootRef:   newEval.RootRef,
+				OffsetNr:        seqnum.Zero,
+			})
+		}
+		newAssetVars = append(newAssetVars, execvar.StructRec{
+			RootRef: newEval.RootRef,
+			CommID:  commID,
+			ChnlID:  chnlID,
+			ChnlPH:  assetVar.ChnlPH,
+			ChnlBS:  execvar.AssetSide,
+			ExprCK:  exprCK,
+		})
+	}
+	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		err = s.execEvalRepo.AddRec(txCtx, conn, newEval)
+		if err != nil {
+			return err
+		}
+		err = s.execVarRepo.AddRecs(txCtx, conn, append(newAssetVars, newLiabVar))
+		if err != nil {
+			return err
+		}
+		for _, newConn := range newConns {
+			if err = s.commRepo.AddRec(txCtx, conn, newConn); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	if transactErr != nil {
+		s.log.Error("creation failed", specAttr)
+		return execroot.RootRef{}, transactErr
+	}
+	s.log.Debug("creation succeed", slog.Any("ref", newEval.RootRef))
+	return newEval.RootRef, nil
+}

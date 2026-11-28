@@ -1,0 +1,27 @@
+package core
+
+import (
+	"orglang/go-engine/internal/adt/contkey"
+	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/uniqsym"
+)
+
+type DefSpec struct {
+	TypeQN   uniqsym.ADT
+	TypeExpr ExprSpec
+}
+
+type DefRec struct {
+	TypeQN   uniqsym.ADT
+	TypeID   identity.ADT
+	ProgRef  progroot.RootRef
+	ExprCK   contkey.ADT
+	TypeExpr ExprRec
+}
+
+type DefSnap struct {
+	TypeID   identity.ADT
+	ProgRef  progroot.RootRef
+	TypeExpr ExprSpec
+}

@@ -1,0 +1,720 @@
+package core
+
+import (
+	"context"
+	"log/slog"
+
+	"orglang/go-engine/internal/lib/tx"
+
+	"orglang/go-engine/internal/adt/contkey"
+	"orglang/go-engine/internal/adt/execvar"
+	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/option"
+	"orglang/go-engine/internal/adt/polarity"
+	commact "orglang/go-engine/internal/proc/commact/core"
+	execcomm "orglang/go-engine/internal/proc/execcomm/core"
+	execstep "orglang/go-engine/internal/proc/execstep/core"
+	termdef "orglang/go-engine/internal/proc/termdef/core"
+	typedef "orglang/go-engine/internal/proc/typedef/core"
+)
+
+func (s *service) takeWith(
+	ctx context.Context,
+	procEnv Env,
+	evalSnap EvalSnap,
+	expr commact.ExprSpec,
+) (takeResult, error) {
+	var evalMod EvalMod
+	var evalEff EvalEff
+	var commMod execcomm.CommMod
+	var err error
+	execAttr := slog.Any("rootRef", evalSnap.RootRef)
+	evalMod.ExecRefs = append(evalMod.ExecRefs, evalSnap.RootRef)
+	switch termExpr := expr.(type) {
+	case commact.CloseSpec:
+		commChnl, ok := evalSnap.LinearVars[termExpr.ContChnlPH]
+		if !ok {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.ContChnlPH)
+		}
+		commAttr := slog.Any("commRef", commChnl.CommID)
+		// получаем снепшот коммуникации
+		var commSnap execcomm.CommSnap
+		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+			commSnap, err = s.commRepo.GetSnapByQry(txCtx, conn, execcomm.CommQry{
+				CommID: commChnl.CommID,
+				ChnlID: option.Some(commChnl.ChnlID),
+			})
+			return err
+		})
+		if getErr != nil {
+			s.log.Error("step taking failed", execAttr, commAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
+		}
+		commMod.ProviderExecID = commSnap.ProviderExecID
+		commMod.ProviderExecRN = commSnap.ProviderExecRN
+		subscription := commSnap.NextAct()
+		if subscription != nil {
+			commMod.CommID = commSnap.CommID
+			commMod.OffsetNr = option.Some(subscription.GetActNr())
+		}
+		if subscription == nil {
+			// регистрируем подписку закрывателя
+			commMod.Acts = append(commMod.Acts, commact.SubRec{
+				CommID:   commSnap.CommID,
+				RootRef:  evalSnap.RootRef,
+				ChnlID:   commChnl.ChnlID,
+				ContExpr: commact.CloseRec(termExpr),
+			})
+			s.log.Debug("taking half done", execAttr, commAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		}
+		observation, ok := subscription.(commact.SubRec)
+		if !ok {
+			panic(commact.ErrActRecTypeUnexpected(subscription))
+		}
+		newChnlID := identity.New()
+		nextExprCK := contkey.One.Invert()
+		switch exprRec := observation.ContExpr.(type) {
+		case commact.WaitRec:
+			// лишаем продолжения закрывателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: commChnl.RootRef,
+				CommID:  commChnl.CommID,
+				ChnlID:  newChnlID,
+				ChnlPH:  commChnl.ChnlPH,
+				ChnlBS:  commChnl.ChnlBS,
+				ExprCK:  nextExprCK,
+			})
+			// лишаем продолжения наблюдателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: observation.RootRef,
+				CommID:  observation.CommID,
+				ChnlID:  newChnlID,
+				ChnlPH:  exprRec.ContChnlPH,
+				ChnlBS:  commChnl.ChnlBS,
+				ExprCK:  nextExprCK,
+			})
+			if exprRec.ContExpr != nil {
+				// шедулим продолжение наблюдателя
+				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+					RootRef:  observation.RootRef,
+					ProcExpr: exprRec.ContExpr,
+				})
+			}
+			s.log.Debug("step taking succeed", execAttr, commAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		default:
+			panic(commact.ErrRecTypeUnexpected(observation.ContExpr))
+		}
+	case commact.WaitSpec:
+		commChnl, ok := evalSnap.LinearVars[termExpr.ContChnlPH]
+		if !ok {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.ContChnlPH)
+		}
+		// получаем снепшот соединения
+		var commSnap execcomm.CommSnap
+		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+			commSnap, err = s.commRepo.GetSnapByQry(txCtx, conn, execcomm.CommQry{
+				CommID: commChnl.CommID,
+				ChnlID: option.Some(commChnl.ChnlID),
+			})
+			return err
+		})
+		if getErr != nil {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
+		}
+		commMod.ProviderExecID = commSnap.ProviderExecID
+		commMod.ProviderExecRN = commSnap.ProviderExecRN
+		subscription := commSnap.NextAct()
+		if subscription != nil {
+			commMod.CommID = commSnap.CommID
+			commMod.OffsetNr = option.Some(subscription.GetActNr())
+		}
+		if subscription == nil {
+			// регистрируем подписку наблюдателя
+			commMod.Acts = append(commMod.Acts, commact.SubRec{
+				CommID:   commSnap.CommID,
+				RootRef:  evalSnap.RootRef,
+				ChnlID:   commChnl.ChnlID,
+				ContExpr: commact.WaitRec(termExpr),
+			})
+			s.log.Debug("taking half done", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		}
+		closage, ok := subscription.(commact.SubRec)
+		if !ok {
+			panic(commact.ErrActRecTypeUnexpected(subscription))
+		}
+		newChnlID := identity.New()
+		nextExprCK := contkey.One.Invert()
+		switch exprRec := closage.ContExpr.(type) {
+		case commact.CloseRec:
+			// лишаем продолжения наблюдателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: commChnl.RootRef,
+				CommID:  commChnl.CommID,
+				ChnlID:  newChnlID,
+				ChnlPH:  commChnl.ChnlPH,
+				ChnlBS:  commChnl.ChnlBS,
+				ExprCK:  nextExprCK,
+			})
+			// лишаем продолжения закрывателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: closage.RootRef,
+				CommID:  closage.CommID,
+				ChnlID:  newChnlID,
+				ChnlPH:  exprRec.ContChnlPH,
+				ChnlBS:  commChnl.ChnlBS,
+				ExprCK:  nextExprCK,
+			})
+			if termExpr.ContExpr != nil {
+				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+					RootRef:  evalSnap.RootRef,
+					ProcExpr: termExpr.ContExpr,
+				})
+			}
+			s.log.Debug("step taking succeed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		case commact.FwdRec:
+			// перенаправляем продолжение наблюдателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: evalSnap.RootRef,
+				CommID:  commSnap.CommID,
+				ChnlID:  exprRec.ContChnlID,
+				ChnlPH:  commChnl.ChnlPH,
+				ChnlBS:  commChnl.ChnlBS,
+				ExprCK:  commChnl.ExprCK,
+			})
+			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+				RootRef:  evalSnap.RootRef,
+				ProcExpr: termExpr,
+			})
+			s.log.Debug("step taking succeed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		default:
+			panic(commact.ErrRecTypeUnexpected(closage.ContExpr))
+		}
+	case commact.SendSpec:
+		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, err
+		}
+		typeExpr, ok := procEnv.TypeExprs[commChnl.ExprCK]
+		if !ok {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, typedef.ErrMissingInEnv(commChnl.ExprCK)
+		}
+		nextExprCK := typeExpr.(typedef.ProdRec).Next()
+		valChnl, ok := evalSnap.LinearVars[termExpr.ValChnlPH]
+		if !ok {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.ValChnlPH)
+		}
+		// получаем снепшот соединения
+		var commSnap execcomm.CommSnap
+		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+			commSnap, err = s.commRepo.GetSnapByQry(txCtx, conn, execcomm.CommQry{
+				CommID: commChnl.CommID,
+				ChnlID: option.Some(commChnl.ChnlID),
+			})
+			return err
+		})
+		if getErr != nil {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
+		}
+		commMod.ProviderExecID = commSnap.ProviderExecID
+		commMod.ProviderExecRN = commSnap.ProviderExecRN
+		subscription := commSnap.NextAct()
+		if subscription != nil {
+			commMod.CommID = commSnap.CommID
+			commMod.OffsetNr = option.Some(subscription.GetActNr())
+		}
+		if subscription == nil {
+			// регистрируем подписку отправителя
+			commMod.Acts = append(commMod.Acts, commact.SubRec{
+				CommID:  commSnap.CommID,
+				RootRef: evalSnap.RootRef,
+				ChnlID:  commChnl.ChnlID,
+				ContExpr: commact.SendRec{
+					CommChnlPH: commChnl.ChnlPH,
+					ValChnlID:  valChnl.ChnlID,
+					ValExprCK:  valChnl.ExprCK,
+				},
+			})
+			s.log.Debug("taking half done", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		}
+		receival, ok := subscription.(commact.SubRec)
+		if !ok {
+			panic(commact.ErrActRecTypeUnexpected(subscription))
+		}
+		newChnlID := identity.New()
+		// вяжем продолжение отправителя
+		evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+			RootRef: commChnl.RootRef,
+			CommID:  commChnl.CommID,
+			ChnlID:  newChnlID,
+			ChnlPH:  commChnl.ChnlPH,
+			ChnlBS:  commChnl.ChnlBS,
+			ExprCK:  nextExprCK,
+		})
+		// лишаем значения отправителя
+		evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+			RootRef: commChnl.RootRef,
+			CommID:  commChnl.CommID,
+			ChnlID:  identity.New(),
+			ChnlPH:  valChnl.ChnlPH,
+			ChnlBS:  valChnl.ChnlBS,
+			ExprCK:  valChnl.ExprCK.Invert(),
+		})
+		switch exprRec := receival.ContExpr.(type) {
+		case commact.RecvRec:
+			// вяжем продолжение принимателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: receival.RootRef,
+				CommID:  receival.CommID,
+				ChnlID:  newChnlID,
+				ChnlPH:  exprRec.CommChnlPH,
+				ChnlBS:  commChnl.ChnlBS,
+				ExprCK:  nextExprCK,
+			})
+			// вяжем значение принимателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: receival.RootRef,
+				CommID:  valChnl.CommID,
+				ChnlID:  valChnl.ChnlID,
+				ChnlPH:  exprRec.NewChnlPH,
+				ChnlBS:  valChnl.ChnlBS,
+				ExprCK:  valChnl.ExprCK,
+			})
+			if exprRec.ContExpr != nil {
+				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+					RootRef:  receival.RootRef,
+					ProcExpr: exprRec.ContExpr,
+				})
+			}
+			s.log.Debug("step taking succeed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		default:
+			panic(commact.ErrRecTypeUnexpected(receival.ContExpr))
+		}
+	case commact.RecvSpec:
+		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
+		if !ok {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.CommChnlPH)
+		}
+		typeExpr, ok := procEnv.TypeExprs[commChnl.ExprCK]
+		if !ok {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, typedef.ErrMissingInEnv(commChnl.ExprCK)
+		}
+		nextExprCK := typeExpr.(typedef.ProdRec).Next()
+		// получаем снепшот соединения
+		var commSnap execcomm.CommSnap
+		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+			commSnap, err = s.commRepo.GetSnapByQry(txCtx, conn, execcomm.CommQry{
+				CommID: commChnl.CommID,
+				ChnlID: option.Some(commChnl.ChnlID),
+			})
+			return err
+		})
+		if getErr != nil {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
+		}
+		commMod.ProviderExecID = commSnap.ProviderExecID
+		commMod.ProviderExecRN = commSnap.ProviderExecRN
+		publication := commSnap.NextAct()
+		if publication != nil {
+			commMod.CommID = commSnap.CommID
+			commMod.OffsetNr = option.Some(publication.GetActNr())
+		}
+		if publication == nil {
+			newChnlID := identity.New()
+			// вяжем продолжение принимателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: commChnl.RootRef,
+				CommID:  commChnl.CommID,
+				ChnlID:  newChnlID,
+				ChnlPH:  commChnl.ChnlPH,
+				ChnlBS:  commChnl.ChnlBS,
+				ExprCK:  nextExprCK,
+			})
+			// регистрируем подписку принимателя
+			commMod.Acts = append(commMod.Acts, commact.SubRec{
+				CommID:  commSnap.CommID,
+				RootRef: evalSnap.RootRef,
+				ChnlID:  commChnl.ChnlID,
+				ContExpr: commact.RecvRec{
+					CommChnlPH: commChnl.ChnlPH,
+					ContChnlID: newChnlID,
+					NewChnlPH:  termExpr.NewChnlPH,
+					ContExpr:   termExpr.ContExpr,
+				},
+			})
+			s.log.Debug("taking half done", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		}
+		sending, ok := publication.(commact.PubRec)
+		if !ok {
+			panic(commact.ErrActRecTypeUnexpected(publication))
+		}
+		switch valExpr := sending.ValExpr.(type) {
+		case commact.SendRec:
+			// вяжем продолжение принимателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: commChnl.RootRef,
+				CommID:  commChnl.CommID,
+				ChnlID:  valExpr.ContChnlID,
+				ChnlPH:  commChnl.ChnlPH,
+				ChnlBS:  commChnl.ChnlBS,
+				ExprCK:  nextExprCK,
+			})
+			// вяжем значение принимателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: commChnl.RootRef,
+				CommID:  valExpr.CommID,
+				ChnlID:  valExpr.ValChnlID,
+				ChnlPH:  termExpr.NewChnlPH,
+				ChnlBS:  execvar.AssetSide,
+				ExprCK:  valExpr.ValExprCK,
+			})
+			if termExpr.ContExpr != nil {
+				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+					RootRef:  evalSnap.RootRef,
+					ProcExpr: termExpr.ContExpr,
+				})
+			}
+			s.log.Debug("step taking succeed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		default:
+			panic(commact.ErrRecTypeUnexpected(sending.ValExpr))
+		}
+	case commact.LabSpec:
+		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			s.log.Error("step taking failed")
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, err
+		}
+		typeExpr, ok := procEnv.TypeExprs[commChnl.ExprCK]
+		if !ok {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, typedef.ErrMissingInEnv(commChnl.ExprCK)
+		}
+		nextExprCK := typeExpr.(typedef.SumRec).Next(termExpr.ValLabQN)
+		// получаем снепшот соединения
+		var commSnap execcomm.CommSnap
+		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+			commSnap, err = s.commRepo.GetSnapByQry(txCtx, conn, execcomm.CommQry{
+				CommID: commChnl.CommID,
+				ChnlID: option.Some(commChnl.ChnlID),
+			})
+			return err
+		})
+		if getErr != nil {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
+		}
+		commMod.ProviderExecID = commSnap.ProviderExecID
+		commMod.ProviderExecRN = commSnap.ProviderExecRN
+		subscription := commSnap.NextAct()
+		if subscription == nil {
+			newChnlID := identity.New()
+			// вяжем продолжение решателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: commChnl.RootRef,
+				CommID:  commChnl.CommID,
+				ChnlID:  newChnlID,
+				ChnlPH:  commChnl.ChnlPH,
+				ChnlBS:  commChnl.ChnlBS,
+				ExprCK:  nextExprCK,
+			})
+			// регистрируем сообщение решателя
+			commMod.Acts = append(commMod.Acts, commact.PubRec{
+				CommID:  commSnap.CommID,
+				RootRef: evalSnap.RootRef,
+				ChnlID:  commChnl.ChnlID,
+				ValExpr: commact.LabRec{
+					CommChnlPH: commChnl.ChnlPH,
+					ContChnlID: newChnlID,
+					ValLabQN:   termExpr.ValLabQN,
+				},
+			})
+			s.log.Debug("taking half done", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		}
+		following, ok := subscription.(commact.SubRec)
+		if !ok {
+			panic(commact.ErrActRecTypeUnexpected(subscription))
+		}
+		switch contExpr := following.ContExpr.(type) {
+		case commact.CaseRec:
+			// вяжем продолжение решателя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: commChnl.RootRef,
+				CommID:  commChnl.CommID,
+				ChnlID:  contExpr.ContChnlID,
+				ChnlPH:  commChnl.ChnlPH,
+				ChnlBS:  commChnl.ChnlBS,
+				ExprCK:  nextExprCK,
+			})
+			// вяжем продолжение последователя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: following.RootRef,
+				CommID:  following.CommID,
+				ChnlID:  contExpr.ContChnlID,
+				ChnlPH:  contExpr.CommChnlPH,
+				// TODO значение ChnlBS
+				ExprCK: nextExprCK,
+			})
+			if contExpr.ContExprs[termExpr.ValLabQN] != nil {
+				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+					RootRef:  following.RootRef,
+					ProcExpr: contExpr.ContExprs[termExpr.ValLabQN],
+				})
+			}
+			s.log.Debug("step taking succeed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		default:
+			panic(commact.ErrRecTypeUnexpected(following.ContExpr))
+		}
+	case commact.CaseSpec:
+		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
+		if !ok {
+			err := termdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			s.log.Error("step taking failed")
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, err
+		}
+		// получаем снепшот соединения
+		var caseCommSnap execcomm.CommSnap
+		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+			caseCommSnap, err = s.commRepo.GetSnapByQry(txCtx, conn, execcomm.CommQry{
+				CommID: commChnl.CommID,
+				ChnlID: option.Some(commChnl.ChnlID),
+			})
+			return err
+		})
+		if getErr != nil {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
+		}
+		commMod.ProviderExecID = caseCommSnap.ProviderExecID
+		commMod.ProviderExecRN = caseCommSnap.ProviderExecRN
+		publication := caseCommSnap.NextAct()
+		if publication != nil {
+			commMod.CommID = caseCommSnap.CommID
+			commMod.OffsetNr = option.Some(publication.GetActNr())
+		}
+		if publication == nil {
+			newChnlID := identity.New()
+			// регистрируем подписку последователя
+			commMod.Acts = append(commMod.Acts, commact.SubRec{
+				CommID:  commChnl.CommID,
+				RootRef: commChnl.RootRef,
+				ChnlID:  commChnl.ChnlID,
+				ContExpr: commact.CaseRec{
+					CommChnlPH: commChnl.ChnlPH,
+					ContChnlID: newChnlID,
+					ContExprs:  termExpr.ContExprs,
+				},
+			})
+			s.log.Debug("taking half done", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		}
+		decision, ok := publication.(commact.PubRec)
+		if !ok {
+			panic(commact.ErrActRecTypeUnexpected(publication))
+		}
+		switch valExpr := decision.ValExpr.(type) {
+		case commact.LabRec:
+			// вяжем продолжение последователя
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+				RootRef: commChnl.RootRef,
+				CommID:  commChnl.CommID,
+				ChnlID:  valExpr.ContChnlID,
+				ChnlPH:  commChnl.ChnlPH,
+				// TODO значение ChnlBS
+				ExprCK: valExpr.ValExprCK,
+			})
+			if termExpr.ContExprs[valExpr.ValLabQN] != nil {
+				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+					RootRef:  evalSnap.RootRef,
+					ProcExpr: termExpr.ContExprs[valExpr.ValLabQN],
+				})
+			}
+			s.log.Debug("step taking succeed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+		default:
+			panic(commact.ErrRecTypeUnexpected(decision.ValExpr))
+		}
+	case commact.FwdSpec:
+		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
+		if !ok {
+			s.log.Error("step taking failed")
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.CommChnlPH)
+		}
+		contChnl, ok := evalSnap.LinearVars[termExpr.ContChnlPH]
+		if !ok {
+			s.log.Error("step taking failed")
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.ContChnlPH)
+		}
+		typeExpr, ok := procEnv.TypeExprs[commChnl.ExprCK]
+		if !ok {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, typedef.ErrMissingInEnv(commChnl.ExprCK)
+		}
+		// получаем снепшот соединения
+		var fwdCommSnap execcomm.CommSnap
+		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+			fwdCommSnap, err = s.commRepo.GetSnapByQry(txCtx, conn, execcomm.CommQry{
+				CommID: commChnl.CommID,
+				ChnlID: option.Some(commChnl.ChnlID),
+			})
+			return err
+		})
+		if getErr != nil {
+			s.log.Error("step taking failed", execAttr)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
+		}
+		commMod.ProviderExecID = fwdCommSnap.ProviderExecID
+		commMod.ProviderExecRN = fwdCommSnap.ProviderExecRN
+		act := fwdCommSnap.NextAct()
+		if act != nil {
+			commMod.CommID = fwdCommSnap.CommID
+			commMod.OffsetNr = option.Some(act.GetActNr())
+		}
+		switch typeExpr.Pol() {
+		case polarity.Pos:
+			switch forwardable := act.(type) {
+			case commact.SubRec:
+				// перенаправляем подписчика
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+					RootRef: forwardable.RootRef,
+					CommID:  forwardable.CommID,
+					ChnlID:  commChnl.ChnlID,
+					ChnlPH:  forwardable.ContExpr.Via(),
+					// TODO значение ChnlBS
+					ExprCK: commChnl.ExprCK,
+				})
+				if forwardable.ContExpr != nil {
+					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+						RootRef:  forwardable.RootRef,
+						ProcExpr: forwardable.ContExpr,
+					})
+				}
+				s.log.Debug("step taking succeed", execAttr)
+				return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+			case commact.PubRec:
+				// перенаправляем публикатора
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+					RootRef: forwardable.RootRef,
+					CommID:  forwardable.CommID,
+					ChnlID:  contChnl.ChnlID,
+					ChnlPH:  forwardable.ValExpr.Via(),
+					// TODO значение ChnlBS
+					ExprCK: contChnl.ExprCK,
+				})
+				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+					RootRef:  forwardable.RootRef,
+					ProcExpr: forwardable.ValExpr,
+				})
+				s.log.Debug("step taking succeed", execAttr)
+				return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+			case nil:
+				// лишаем значений схлопывающегося
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+					RootRef: commChnl.RootRef,
+					CommID:  commChnl.CommID,
+					ChnlID:  commChnl.ChnlID,
+					ChnlPH:  termExpr.CommChnlPH,
+					ChnlBS:  commChnl.ChnlBS,
+					ExprCK:  commChnl.ExprCK.Invert(),
+				})
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+					RootRef: commChnl.RootRef,
+					// TODO значение CommID
+					ChnlID: contChnl.ChnlID,
+					ChnlPH: termExpr.ContChnlPH,
+					ChnlBS: contChnl.ChnlBS,
+					ExprCK: contChnl.ExprCK.Invert(),
+				})
+				// регистрируем сообщение схлопывающегося
+				commMod.Acts = append(commMod.Acts, commact.PubRec{
+					CommID:  fwdCommSnap.CommID,
+					RootRef: evalSnap.RootRef,
+					ChnlID:  commChnl.ChnlID,
+					ValExpr: commact.FwdRec{
+						ContChnlID: contChnl.ChnlID,
+					},
+				})
+				s.log.Debug("taking half done", execAttr)
+				return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+			default:
+				panic(commact.ErrActRecTypeUnexpected(act))
+			}
+		case polarity.Neg:
+			switch forwardable := act.(type) {
+			case commact.SubRec:
+				// перенаправляем подписчика
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+					RootRef: forwardable.RootRef,
+					CommID:  forwardable.CommID,
+					ChnlID:  contChnl.ChnlID,
+					ChnlPH:  forwardable.ContExpr.Via(),
+					// TODO значение ChnlBS
+					ExprCK: contChnl.ExprCK,
+				})
+				if forwardable.ContExpr != nil {
+					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+						RootRef:  forwardable.RootRef,
+						ProcExpr: forwardable.ContExpr,
+					})
+				}
+				s.log.Debug("step taking succeed", execAttr)
+				return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+			case commact.PubRec:
+				// перенаправляем публикатора
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+					RootRef: forwardable.RootRef,
+					CommID:  forwardable.CommID,
+					ChnlID:  commChnl.ChnlID,
+					ChnlPH:  forwardable.ValExpr.Via(),
+					// TODO значение ChnlBS
+					ExprCK: commChnl.ExprCK,
+				})
+				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+					RootRef:  forwardable.RootRef,
+					ProcExpr: forwardable.ValExpr, // TODO: несовпадение типов
+				})
+				s.log.Debug("step taking succeed", execAttr)
+				return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+			case nil:
+				// регистрируем подписку схлопывающегося
+				commMod.Acts = append(commMod.Acts, commact.SubRec{
+					CommID:  fwdCommSnap.CommID,
+					RootRef: commChnl.RootRef,
+					ChnlID:  commChnl.ChnlID,
+					ContExpr: commact.FwdRec{
+						ContChnlID: contChnl.ChnlID,
+					},
+				})
+				s.log.Debug("taking half done", execAttr)
+				return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
+			default:
+				panic(commact.ErrActRecTypeUnexpected(act))
+			}
+		default:
+			panic(typedef.ErrPolarityUnexpected(typeExpr))
+		}
+	default:
+		panic(commact.ErrExprTypeUnexpected(expr))
+	}
+}

@@ -7,7 +7,6 @@ import (
 	"github.com/alecthomas/participle/v2"
 	"github.com/alecthomas/participle/v2/lexer"
 
-	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	pooltypedef "orglang/go-engine/internal/pool/typedef/core"
 	proctypedef "orglang/go-engine/internal/proc/typedef/core"
@@ -131,7 +130,7 @@ func programASTToCore(ast programAST) (coreprog.Spec, error) {
 			if err != nil {
 				return coreprog.Spec{}, err
 			}
-			result.Pools = append(result.Pools, pooltypedef.DefSpec{TypeName: symbol.ADT(qn.Sym()), TypeQN: qn, TypeExpr: expr})
+			result.Pools = append(result.Pools, pooltypedef.DefSpec{TypeName: qn.Sym(), TypeQN: qn, TypeExpr: expr})
 		case procDefAST:
 			qn, err := uniqsym.ConvertFromString(expression.TypeQN)
 			if err != nil {
@@ -141,7 +140,7 @@ func programASTToCore(ast programAST) (coreprog.Spec, error) {
 			if err != nil {
 				return coreprog.Spec{}, err
 			}
-			result.Procs = append(result.Procs, proctypedef.DefSpec{TypeName: symbol.ADT(qn.Sym()), TypeQN: qn, TypeExpr: expr})
+			result.Procs = append(result.Procs, proctypedef.DefSpec{TypeName: qn.Sym(), TypeQN: qn, TypeExpr: expr})
 		default:
 			return coreprog.Spec{}, fmt.Errorf("unsupported program expression: %T", expression)
 		}

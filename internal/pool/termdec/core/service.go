@@ -2,6 +2,7 @@ package core
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 
 	"orglang/go-engine/internal/adt/identity"
@@ -27,45 +28,51 @@ func NewService(repo Repo, progRootRepo progroot.Repo, typeDefRepo typedef.Repo,
 
 var _ API = (*service)(nil)
 
-func (s *service) Create(ctx context.Context, spec DecSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
+func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spec DecSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
 	qnAttr := slog.Any("qn", spec.TermQN)
-	s.log.Debug("creation started", qnAttr, slog.Any("spec", spec))
+	s.log.Debug("creation started", qnAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
 
-	assetQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
-	for _, varSpec := range spec.AssetVars {
-		assetQNs = append(assetQNs, varSpec.TypeQN)
-	}
-
-	typeDefs, getErr := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (map[uniqsym.ADT]typedef.DefRec, error) {
-		return s.typeDefRepo.GetRecsByQNs(txCtx, conn, append(assetQNs, spec.LiabVar.TypeQN))
-	})
-	if getErr != nil {
-		return identity.ADT{}, progroot.RootRef{}, getErr
-	}
-
-	liabTypeDef := typeDefs[spec.LiabVar.TypeQN]
-	newLiabVar := termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK}
-	newAssetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
-	for _, varSpec := range spec.AssetVars {
-		typeDef := typeDefs[varSpec.TypeQN]
-		newAssetVars = append(newAssetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: varSpec.ChnlPH, ExprCK: typeDef.ExprCK})
-	}
-
-	expectedRoot := liabTypeDef.ProgRef
-	newRoot := progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: seqnum.Next(expectedRoot.ProgRN)}
 	termID := identity.New()
-	newDec := DecRec{TermQN: spec.TermQN, TermID: termID, ProgRef: newRoot, LiabVar: newLiabVar, AssetVars: newAssetVars}
+	newRoot := progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: seqnum.Next(expectedRoot.ProgRN)}
+	typeQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
+	for _, variable := range spec.AssetVars {
+		typeQNs = append(typeQNs, variable.TypeQN)
+	}
+	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
 
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		if err := s.progRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
 			return err
 		}
+		typeDefs, err := s.typeDefRepo.GetRecsByQNs(txCtx, conn, typeQNs)
+		if err != nil {
+			return err
+		}
+		liabTypeDef, ok := typeDefs[spec.LiabVar.TypeQN]
+		if !ok {
+			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
+		}
+		if liabTypeDef.ProgRef.ProgID != expectedRoot.ProgID {
+			return fmt.Errorf("provider type definition does not belong to program %v", expectedRoot.ProgID)
+		}
+
+		newLiabVar := termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK}
+		newAssetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
+		for _, variable := range spec.AssetVars {
+			typeDef, ok := typeDefs[variable.TypeQN]
+			if !ok {
+				return fmt.Errorf("asset type definition does not exist: %v", variable.TypeQN)
+			}
+			newAssetVars = append(newAssetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: variable.ChnlPH, ExprCK: typeDef.ExprCK})
+		}
+
+		newDec := DecRec{TermQN: spec.TermQN, TermID: termID, ProgRef: newRoot, LiabVar: newLiabVar, AssetVars: newAssetVars}
 		return s.repo.AddRec(txCtx, conn, newDec)
 	})
 	if transactErr != nil {
-		s.log.Error("creation failed", qnAttr)
+		s.log.Error("creation failed", qnAttr, slog.Any("progRef", expectedRoot), slog.Any("error", transactErr))
 		return identity.ADT{}, progroot.RootRef{}, transactErr
 	}
-	s.log.Debug("creation succeed", qnAttr, slog.Any("termID", termID), slog.Any("progRef", newRoot))
+	s.log.Debug("creation succeeded", qnAttr, slog.Any("termID", termID), slog.Any("progRef", newRoot))
 	return termID, newRoot, nil
 }

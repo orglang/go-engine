@@ -93,16 +93,16 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 	})
 }
 
-func poolTypeDefSpecToCore(dto webapi.PoolTypeDefSpec) (typedef.CreateSpec, error) {
+func poolTypeDefSpecToCore(dto webapi.PoolTypeDefSpec) (typedef.DefSpec, error) {
 	name, err := symbol.ConvertFromString(dto.Name)
 	if err != nil {
-		return typedef.CreateSpec{}, err
+		return typedef.DefSpec{}, err
 	}
 	expr, err := poolTypeExprToCore(dto.Expr)
 	if err != nil {
 		return typedef.CreateSpec{}, err
 	}
-	return typedef.CreateSpec{TypeName: name, TypeExpr: expr}, nil
+	return typedef.DefSpec{TypeName: name, TypeExpr: expr}, nil
 }
 
 func poolTypeExprToCore(dto webapi.PoolTypeExprSpec) (typedef.ExprSpec, error) {

@@ -27,29 +27,18 @@ func NewDaoEnt(client *ent.Client, log *slog.Logger) progroot.Repo {
 	return &daoEnt{client: client, log: log.With(name)}
 }
 
-func (dao *daoEnt) AddRef(ctx context.Context, conn tx.Conn, ref progroot.RootRef) error {
-	err := dao.client.ProgRoot.Create().
-		SetID(ref.ProgID.String()).
-		SetProgRn(int64(ref.ProgRN)).
-		Exec(entpgx.WithConn(ctx, conn.Pgx))
-	if err != nil {
-		dao.log.Error("query execution failed", slog.Any("ref", ref))
-		return err
-	}
-	return nil
-}
-
-func (dao *daoEnt) AddProviderBinding(ctx context.Context, conn tx.Conn, qn uniqsym.ADT, ref progroot.RootRef) error {
+func (dao *daoEnt) AddRef(ctx context.Context, conn tx.Conn, ref progroot.RootRef, providerTypeQN uniqsym.ADT) error {
 	const query = `
-INSERT INTO pool_prog_binds (prog_qn, prog_id, kind)
-VALUES ($1, $2, 0)
+INSERT INTO pool_prog_roots (prog_id, prog_rn, provider_type_qn)
+VALUES ($1, $2, $3)
 `
-	_, err := conn.Pgx.Exec(ctx, query, uniqsym.ConvertToString(qn), ref.ProgID.String())
+	_, err := conn.Pgx.Exec(ctx, query, ref.ProgID.String(), int64(ref.ProgRN), uniqsym.ConvertToString(providerTypeQN))
 	if err != nil {
-		dao.log.Error("provider binding insertion failed", slog.Any("qn", qn), slog.Any("ref", ref), slog.Any("error", err))
+		dao.log.Error("program creation failed", slog.Any("ref", ref), slog.Any("providerTypeQN", providerTypeQN), slog.Any("error", err))
 	}
 	return err
 }
+
 
 
 func (dao *daoEnt) AdvanceRef(ctx context.Context, conn tx.Conn, id identity.ADT) (progroot.RootRef, error) {

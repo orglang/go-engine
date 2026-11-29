@@ -867,16 +867,6 @@ components:
       properties:
         link:
           $ref: '#/components/schemas/Any.Type.LinkSpec'
-    Pool.Type.LolliSpec:
-      type: object
-      required:
-        - val_expr
-        - cont_expr
-      properties:
-        val_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.OneSpec:
       type: object
     Pool.Type.PlusSpec:
@@ -889,16 +879,6 @@ components:
           type: array
           items:
             type: string
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
-    Pool.Type.TensorSpec:
-      type: object
-      required:
-        - val_expr
-        - cont_expr
-      properties:
-        val_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
         cont_expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.UpSpec:

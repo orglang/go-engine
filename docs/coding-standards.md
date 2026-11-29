@@ -90,11 +90,6 @@ Go has no private or public files. Visibility is determined by identifier capita
 - When renaming generated-code inputs, update generator configuration and regenerate outputs rather than editing generated code by hand.
 - Prefer small, behavior-preserving renames. Run `gofmt`, the affected module's tests, and the relevant build/CI checks after changes.
 
-## Generated DTO validation
+## Validation
 
-- Treat generated DTOs as the transport contract; do not introduce parallel VO/VP types that merely duplicate a DTO to attach validation rules or carry the same data.
-- Express constraints in TypeSpec/OpenAPI when the schema language and generator can represent them. Keep that schema as the source of truth for constraints that are part of the public API contract.
-- For additional structural validation that cannot be expressed in the schema, prefer a handwritten `Validate() error` method on the generated DTO when the DTO's Go package is owned by this repository and can contain handwritten files. Put the method in a separate, non-generated file in the same package (for example, `validation.go`); never edit generated files.
-- Implement such methods with ozzo-validation where appropriate. Keep validation rules cohesive and avoid duplicating constraints already enforced by generated schema validation.
-- If the generated DTO package is external, generated into a package that must remain generated-only, or otherwise cannot safely host handwritten files, validate the DTO in the owning adapter with a focused function. Do not create a duplicate VP type just to obtain a `Validate()` method.
-- Keep state-dependent checks and domain invariants in core. Adapter validation must not become the only enforcement point for domain rules.
+Follow [ADR-0005](adr/0005-validation-boundaries.md) for validation boundaries, TypeSpec/API contract ownership, `ozzo-validation` rule organization, generated DTO validation, and the separation of structural and domain invariants.

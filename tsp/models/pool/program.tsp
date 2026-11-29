@@ -1,10 +1,11 @@
 import "../any/prog/root.tsp";
+import "../any/identifiers.tsp";
 import "./type/def.tsp";
 
 namespace OrgLang.Pool;
 
 model CreateProgramRequest {
-  prog_ns: string;
+  prog_ns: Any.Uniqsym;
 }
 
 model CreateProgramResponse {

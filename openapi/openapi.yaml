@@ -582,6 +582,12 @@ components:
           type: integer
           format: int64
       description: Program aggregate identity and revision.
+    Any.Symbol:
+      type: string
+      minLength: 1
+      maxLength: 128
+      pattern: ^[0-9A-Za-z_-]+$
+      description: API contract scalar for a non-empty symbol.
     Any.TermRef:
       type: object
       required:
@@ -613,13 +619,19 @@ components:
           type: integer
           format: int64
       description: Shared type identity.
+    Any.Uniqsym:
+      type: string
+      minLength: 1
+      maxLength: 512
+      pattern: ^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$
+      description: API contract scalar for a non-empty, dot-separated unique symbol.
     Pool.CreateProgramRequest:
       type: object
       required:
         - prog_ns
       properties:
         prog_ns:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
     Pool.CreateProgramResponse:
       type: object
       required:
@@ -934,7 +946,7 @@ components:
         - expr
       properties:
         type_name:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.DownSpec:
@@ -1009,7 +1021,7 @@ components:
         - prog_ns
       properties:
         prog_ns:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
     Proc.CreateProgramResponse:
       type: object
       required:
@@ -1428,7 +1440,7 @@ components:
         - type_expr
       properties:
         type_name:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         type_expr:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
     Proc.Type.DownSpec:

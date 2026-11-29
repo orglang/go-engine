@@ -23,7 +23,7 @@ func TestRegisterGeneratedRoutesRegistersProgramScopedDeclarationPOSTOnly(t *tes
 		t.Fatal(err)
 	}
 
-	req := httptest.NewRequestWithContext(context.Background(), http.MethodPost, poolTermDeclarationRoute, nil)
+	req := httptest.NewRequestWithContext(context.Background(), http.MethodPost, poolTermDeclarationRoute+"?rn=1", nil)
 	rec := httptest.NewRecorder()
 	e.ServeHTTP(rec, req)
 	if rec.Code != http.StatusCreated {

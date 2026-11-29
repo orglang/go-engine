@@ -9,6 +9,7 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	webapi "orglang/go-engine/internal/app/web/api"
+	"orglang/go-engine/internal/adt/uniqsym"
 	termdec "orglang/go-engine/internal/proc/termdec/core"
 )
 
@@ -35,9 +36,25 @@ func (h *Controller) GetProcessDeclaration(c *echo.Context, id string, _ webapi.
 	return c.JSON(http.StatusOK, DecSnapToGenerated(snap))
 }
 
+func validateProcessDeclarationQNs(dto webapi.ProcDecSpec) error {
+	values := []string{dto.TermQn, dto.LiabVar.TypeQn}
+	for _, variable := range dto.AssetVars {
+		values = append(values, variable.TypeQn)
+	}
+	for _, value := range values {
+		if err := uniqsym.ValidateLtreeString(value); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 func (h *Controller) CreateProcessDeclaration(c *echo.Context) error {
 	var dto webapi.ProcDecSpec
 	if err := c.Bind(&dto); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := validateProcessDeclarationQNs(dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	spec, err := DecSpecFromGenerated(dto)

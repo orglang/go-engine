@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 	"net"
-	"os"
 	"net/url"
+	"os"
 	"path/filepath"
 	"sync"
 	"testing"
@@ -153,17 +153,11 @@ func (s *testSuite) prepareTemplate(ctx context.Context) error {
 		return fmt.Errorf("create migration template database: %w", err)
 	}
 
-	migrationURL := fmt.Sprintf(
-		"postgres://%s:%s@localhost:5432/%s?sslmode=disable&x-multi-statement=true",
-		postgresUser,
-		postgresPassword,
-		templateDatabase,
-	)
 	sourceURL, err := migrationSourceURL()
 	if err != nil {
 		return fmt.Errorf("resolve PostgreSQL migration source: %w", err)
 	}
-	m, err := migrate.New(sourceURL, s.databaseURL(templateDatabase))
+	m, err := migrate.New(sourceURL, s.databaseURL(templateDatabase)+"&x-multi-statement=true")
 	if err != nil {
 		return fmt.Errorf("initialize PostgreSQL migrations: %w", err)
 	}

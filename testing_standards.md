@@ -8,20 +8,21 @@ Tests are organized by the behavior they prove, not by a requirement to repeat e
 - Test adapters in isolation when the behavior belongs to the adapter: request validation, DTO conversion, expression conversion, serialization, and HTTP status mapping.
 - Prefer small fakes or stubs for ports when testing application services. Assert the service's decisions and interactions, not the implementation details of the fake.
 - Cover each supported expression variant and malformed input at the conversion/validation boundary where it is interpreted.
-- Keep tests deterministic; do not use sleeps, network services, or a real database for ordinary unit tests.
+- Keep tests deterministic; do not use network services or a real database for ordinary unit tests.
 
 ## Integration tests
 
-- Integration tests are selective, not mandatory for every repository or change.
-- Use a real PostgreSQL database only when correctness depends on PostgreSQL behavior that a unit test or a lightweight fake cannot faithfully establish. Examples include SQL constraints, query semantics, transaction commit/rollback, and concurrent updates guarded by database state.
-- Do not add integration tests merely to prove that PostgreSQL or Ent works, or duplicate unit-test cases against a real database without a distinct risk being covered.
-- Prefer testing a small number of representative persistence and transaction scenarios over exhaustively repeating domain and conversion cases.
-- Reuse the repository's existing integration-test harness and test utilities; do not introduce a second database lifecycle mechanism.
+- The canonical home for integration tests is `test/it`. Add cross-component, HTTP-plus-persistence, and real-PostgreSQL integration coverage there, using its shared harness.
+- Integration tests in other packages must be rare exceptions. Use one only when the integration boundary is inherently package-local and moving the test to `test/it` would obscure or prevent testing that boundary. Explain the reason in the test or its accompanying comment.
+- Use real PostgreSQL only when correctness depends on behavior that a unit test or fake cannot faithfully establish: SQL constraints, query semantics, transaction commit/rollback, or concurrency/isolation behavior.
+- Do not add tests merely to prove that PostgreSQL or Ent works, or duplicate unit-test cases against a real database without a distinct risk being covered.
+- Prefer a small number of representative persistence and transaction scenarios over exhaustively repeating domain and conversion cases.
+- Reuse `test/it` and its test utilities; do not introduce another database lifecycle mechanism.
 
 ## End-to-end tests
 
-- Use E2E tests for a small number of important externally observable workflows across the public HTTP API and application wiring.
-- Assert the public contract: routes, status codes, response shape, and the important lifecycle outcome.
+- Use E2E tests for a small number of important externally observable workflows across the public HTTP API and application wiring. In this repository, these normally belong in `test/it`.
+- Assert the public contract: routes, status codes, response shape, and important lifecycle outcomes.
 - Do not use E2E tests as a substitute for focused unit tests or to enumerate every validation error and expression variant.
 
 ## Choosing the level
@@ -30,7 +31,7 @@ Tests are organized by the behavior they prove, not by a requirement to repeat e
 - Add a test at a higher level only when it covers an additional boundary or risk, such as generated routing, serialization, persistence semantics, or cross-component lifecycle behavior.
 - Avoid testing the same input/output matrix at multiple levels. A higher-level test should cover a representative workflow, not repeat all lower-level cases.
 - For shared Proc and Pool behavior, cover common invariants in both bounded contexts where their implementations can diverge. Keep context-specific behavior and differences explicit rather than forcing artificial symmetry.
-- For transaction atomicity, test rollback or concurrency against PostgreSQL only when the guarantee depends on actual database transaction/isolation behavior. Otherwise, test orchestration and failure handling with a fake transactor/repository.
+- For transaction atomicity, test orchestration and failure handling with fakes when that is sufficient; verify actual rollback or concurrency guarantees in `test/it` when they depend on PostgreSQL semantics.
 
 ## Test file organization
 

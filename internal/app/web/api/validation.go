@@ -17,7 +17,7 @@ var (
 	}
 	nameRules = []validation.Rule{
 		validation.Required,
-		validation.Length(1, 256),
+		validation.Length(1, 128),
 		validation.Match(namePattern),
 	}
 )

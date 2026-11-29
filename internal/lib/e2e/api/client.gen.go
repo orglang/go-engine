@@ -1653,14 +1653,10 @@ func (t PoolTypeExprSpec) ValueByDiscriminator() (any, error) {
 		return t.AsPoolTypeDownSpec()
 	case "link":
 		return t.AsPoolTypeLinkSpec()
-	case "lolli":
-		return t.AsPoolTypeLolliSpec()
 	case "one":
 		return t.AsPoolTypeOneSpec()
 	case "plus":
 		return t.AsPoolTypePlusSpec()
-	case "tensor":
-		return t.AsPoolTypeTensorSpec()
 	case "up":
 		return t.AsPoolTypeUpSpec()
 	case "with":

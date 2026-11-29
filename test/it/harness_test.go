@@ -31,7 +31,7 @@ const (
 
 type testSuite struct {
 	container testcontainers.Container
-	dba     *pgxpool.Pool
+	dba       *pgxpool.Pool
 	host      string
 	port      string
 	dbMu      sync.Mutex
@@ -196,12 +196,10 @@ func (s *testSuite) dropDatabase(ctx context.Context, name string) error {
 	s.dbMu.Lock()
 	defer s.dbMu.Unlock()
 
-	_, terminateErr := s.dba.Exec(ctx,
-		"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()",
-		name,
-	)
-	_, dropErr := s.dba.Exec(ctx, "DROP DATABASE IF EXISTS "+pgx.Identifier{name}.Sanitize())
-	return errors.Join(terminateErr, dropErr)
+	if _, err := s.dba.Exec(ctx, "DROP DATABASE IF EXISTS "+pgx.Identifier{name}.Sanitize()); err != nil {
+		return fmt.Errorf("drop test database %q: %w", name, err)
+	}
+	return nil
 }
 
 func closeTestSuite() error {

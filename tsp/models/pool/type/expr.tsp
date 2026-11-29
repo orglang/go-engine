@@ -1,4 +1,4 @@
-import "../../any/type.tsp";
+import "../../any/type/link.tsp";
 
 namespace OrgLang.Pool.Type;
 

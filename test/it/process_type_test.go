@@ -104,3 +104,33 @@ func createProcessProgram(t *testing.T, client *api.ClientWithResponses, progNS 
 	program := decodeJSON[programResponse](t, createdProgram.Body)
 	return program.ProgRef.ProgID, program.ProgRef.ProgRN
 }
+
+func TestIntegrationConcurrentProcessTypeDefinitionCreationAdvancesRevisionOnce(t *testing.T) {
+	t.Parallel()
+	h := newTestHarness(t)
+	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	require.NoError(t, err)
+
+	progID, progRN := createProcessProgram(t, client, fmt.Sprintf("integration.process.concurrent.%s", xid.New().String()))
+	create := func(typeName string) int {
+		var expr api.ProcTypeExprSpec
+		require.NoError(t, expr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}))
+		response, requestErr := client.CreateProcessTypeDefinitionWithResponse(
+			t.Context(),
+			progID,
+			&api.CreateProcessTypeDefinitionParams{Rn: progRN},
+			api.CreateProcessTypeDefinitionJSONRequestBody{
+				Spec: api.ProcTypeDefSpec{TypeName: typeName, TypeExpr: expr},
+			},
+		)
+		require.NoError(t, requestErr)
+		return response.StatusCode()
+	}
+
+	statuses := make(chan int, 2)
+	go func() { statuses <- create("First") }()
+	go func() { statuses <- create("Second") }()
+	first, second := <-statuses, <-statuses
+
+	require.ElementsMatch(t, []int{http.StatusCreated, http.StatusConflict}, []int{first, second})
+}

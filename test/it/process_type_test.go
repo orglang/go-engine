@@ -18,7 +18,7 @@ func TestIntegrationCreateProgramAndAttachProcessType(t *testing.T) {
 	require.NoError(t, err)
 
 	providerTypeQN := fmt.Sprintf("integration.provider.%s", xid.New().String())
-	typeQN := fmt.Sprintf("integration.process.type.%s", xid.New().String())
+	typeQN := providerTypeQN
 
 	createdProgram, err := client.CreateProcProgramWithResponse(
 		t.Context(),

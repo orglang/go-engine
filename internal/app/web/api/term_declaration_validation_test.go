@@ -5,6 +5,10 @@ import (
 	"testing"
 )
 
+func validTermVar() AnyTermVarSpec {
+	return AnyTermVarSpec{CommPh: "liability", TypeQn: "example.Liability"}
+}
+
 func validTermDeclarationRequest() ProcCreateTermDeclarationRequest {
 	return ProcCreateTermDeclarationRequest{
 		TermQn: "example.Term",

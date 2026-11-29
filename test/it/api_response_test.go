@@ -40,6 +40,6 @@ type processTypeDefinitionRef struct {
 }
 
 type processTypeDefinitionSpec struct {
-	Name     string         `json:"name"`
+	TypeName string         `json:"type_name"`
 	TypeExpr map[string]any `json:"type_expr"`
 }

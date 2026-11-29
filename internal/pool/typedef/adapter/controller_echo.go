@@ -44,7 +44,11 @@ func (h *controllerEcho) CreatePoolProgram(c *echo.Context) error {
 	if err := dto.Validate(); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateProgram(c.Request().Context(), dto.ProgNs)
+	progNS, err := uniqsym.ConvertFromString(dto.ProgNs)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	ref, err := h.api.CreateProgram(c.Request().Context(), progNS)
 	if err != nil {
 		return err
 	}

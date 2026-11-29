@@ -13,7 +13,7 @@ import (
 func (s *service) CreateProgram(ctx context.Context, progNS string) (progroot.RootRef, error) {
 	ref := progroot.New()
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		return s.progRootRepo.AddRef(txCtx, conn, ref, progNS)
+		return s.progRootRepo.AddRec(txCtx, conn, ref, progNS)
 	})
 	if err != nil {
 		s.log.Error("program creation failed", slog.String("progNS", progNS))
@@ -39,10 +39,7 @@ func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroo
 		if err != nil {
 			return err
 		}
-		newDef.TypeQN, err = progroot.TypeQN(progRec.ProgNS, spec.TypeName)
-		if err != nil {
-			return err
-		}
+		newDef.TypeQN = progroot.TypeQN(progRec.ProgNS, spec.TypeName)
 		newDef.ProgRef = progRec.ProgRef
 		if err := s.typeDefRepo.AddExprRec(txCtx, conn, newExpr); err != nil {
 			return err

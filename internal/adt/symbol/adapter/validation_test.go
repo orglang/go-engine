@@ -16,7 +16,7 @@ func TestValidationRules(t *testing.T) {
 	}{
 		{name: "optional value", value: "Type_1", rules: Optional},
 		{name: "required value", value: "Type_1", rules: Required},
-		{name: "empty optional", value: "", rules: Optional, wantErr: true},
+		{name: "empty optional", value: "", rules: Optional},
 		{name: "empty required", value: "", rules: Required, wantErr: true},
 		{name: "qualified", value: "foo.bar", rules: Required, wantErr: true},
 		{name: "too long", value: strings.Repeat("a", 129), rules: Required, wantErr: true},

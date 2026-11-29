@@ -24,7 +24,9 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		api := &poolDecAPIStub{}
 		e := echo.New()
 		h := newControllerEcho(api)
-		e.POST(poolTermDeclarationRoute, h.CreatePoolTermDeclaration)
+		if err := RegisterGeneratedRoutes(e, h); err != nil {
+			t.Fatal(err)
+		}
 
 		const body = `{
 			"asset_vars": [{"comm_ph": "asset", "type_qn": "example.Asset"}],
@@ -85,7 +87,9 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		api := &poolDecAPIStub{}
 		e := echo.New()
 		h := newControllerEcho(api)
-		e.POST(poolTermDeclarationRoute, h.CreatePoolTermDeclaration)
+		if err := RegisterGeneratedRoutes(e, h); err != nil {
+			t.Fatal(err)
+		}
 
 		const body = `{"asset_vars":[],"liab_var":{"comm_ph":"liability","type_qn":""},"term_qn":"example.PoolTerm"}`
 		path := "/api/v1/pools/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"

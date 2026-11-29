@@ -2,12 +2,9 @@ package adapter
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"log/slog"
 	"reflect"
-
-	"github.com/jackc/pgx/v5"
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
@@ -41,7 +38,6 @@ VALUES ($1, $2, $3)
 	}
 	return err
 }
-
 
 func (dao *daoEnt) AdvanceRef(ctx context.Context, conn tx.Conn, id identity.ADT) (progroot.RootRef, error) {
 	const query = `

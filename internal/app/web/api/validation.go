@@ -55,7 +55,7 @@ func (dto AnyTermVarSpec) Validate() error {
 	)
 }
 
-func validateTermAssetVars(value interface{}) error {
+func validateTermAssetVars(value any) error {
 	variables, ok := value.([]AnyTermVarSpec)
 	if !ok || variables == nil {
 		return errors.New("asset_vars must be present")
@@ -71,7 +71,7 @@ func validateTermAssetVars(value interface{}) error {
 func (dto ProcCreateTermDeclarationRequest) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TermQn, qualifiedNameRules...),
-		validation.Field(&dto.LiabVar, validation.By(func(interface{}) error {
+		validation.Field(&dto.LiabVar, validation.By(func(any) error {
 			return dto.LiabVar.Validate()
 		})),
 		validation.Field(&dto.AssetVars, validation.By(validateTermAssetVars)),
@@ -81,7 +81,7 @@ func (dto ProcCreateTermDeclarationRequest) Validate() error {
 func (dto PoolCreateTermDeclarationRequest) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TermQn, qualifiedNameRules...),
-		validation.Field(&dto.LiabVar, validation.By(func(interface{}) error {
+		validation.Field(&dto.LiabVar, validation.By(func(any) error {
 			return dto.LiabVar.Validate()
 		})),
 		validation.Field(&dto.AssetVars, validation.By(validateTermAssetVars)),

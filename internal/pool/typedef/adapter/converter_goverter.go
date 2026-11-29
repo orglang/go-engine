@@ -1,7 +1,9 @@
 package adapter
 
 import (
+	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/uniqsym"
+	webapi "orglang/go-engine/internal/app/web/api"
 
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 )
@@ -13,6 +15,13 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/seqnum:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/contkey:Convert.*
 var (
+	// goverter:map ProgId ProgID
+	// goverter:map ProgRn ProgRN
+	ProgRefToRootRef func(webapi.AnyProgRef) (progroot.RootRef, error)
+	// goverter:map ProgID ProgId
+	// goverter:map ProgRN ProgRn
+	RootRefToProgRef func(progroot.RootRef) webapi.AnyProgRef
+
 	// goverter:map . ProgRef
 	// goverter:ignore TypeExpr
 	DataToDefRec    func(DefRec) (typedef.DefRec, error)

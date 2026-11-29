@@ -11,6 +11,7 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/seqnum"
+	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
@@ -50,13 +51,20 @@ WHERE prog_id = $1
 	var rec progroot.RootRec
 	rec.ProgRef.ProgID = progID
 	var progRN int64
-	if err := conn.Pgx.QueryRow(ctx, query, progID.String()).Scan(&progRN, &rec.ProgNS); err != nil {
+	var progNS string
+	if err := conn.Pgx.QueryRow(ctx, query, progID.String()).Scan(&progRN, &progNS); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return progroot.RootRec{}, progroot.DoesNotExist(progID)
 		}
 		return progroot.RootRec{}, err
 	}
 	rec.ProgRef.ProgRN = seqnum.ADT(progRN)
+	if progNS != "" {
+		rec.ProgNS, err = uniqsym.ConvertFromString(progNS)
+		if err != nil {
+			return progroot.RootRec{}, fmt.Errorf("invalid stored program namespace: %w", err)
+		}
+	}
 	return rec, nil
 }
 

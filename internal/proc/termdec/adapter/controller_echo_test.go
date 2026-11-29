@@ -53,7 +53,7 @@ func TestCreateProcessTermDeclarationHandler(t *testing.T) {
 		if decAPI.expectedRoot.ProgID != progID || decAPI.expectedRoot.ProgRN != 10 {
 			t.Fatalf("unexpected expected Program reference: %+v", decAPI.expectedRoot)
 		}
-		if got := symbol.ConvertToString(decAPI.spec.TermName); got != "example.Process" {
+		if got := symbol.ConvertToString(decAPI.spec.TermName); got != "Process" {
 			t.Errorf("unexpected term qn: got %q", got)
 		}
 		if got := uniqsym.ConvertToString(decAPI.spec.LiabVar.TypeQN); got != "example.Liability" {

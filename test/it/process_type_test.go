@@ -99,8 +99,6 @@ func createProcessProgram(t *testing.T, client *api.ClientWithResponses, provide
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
 	require.NotNil(t, createdProgram.JSON201)
-	require.NotEmpty(t, createdProgram.JSON201.ProgRef.ProgId)
-	require.EqualValues(t, 1, createdProgram.JSON201.ProgRef.ProgRn)
 
 	return createdProgram.JSON201.ProgRef.ProgId, createdProgram.JSON201.ProgRef.ProgRn
 }

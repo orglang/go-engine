@@ -263,7 +263,7 @@ func newTestHarness(t *testing.T) *testHarness {
 	config := viper.New()
 	config.Set("storage", map[string]any{
 		"protocol": map[string]any{
-			"mode": "postgres",
+			"mode":     "postgres",
 			"postgres": map[string]any{"url": databaseURL},
 		},
 		"driver": map[string]any{

@@ -18,6 +18,6 @@ func (ProgRootMixin) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("id").StorageKey("prog_id").Unique().Immutable(),
 		field.Int64("prog_rn"),
-		field.String("provider_type_qn").SchemaType(map[string]string{dialect.Postgres: "ltree"}),
+		field.String("provider_type_qn").SchemaType(map[string]string{dialect.Postgres: "ltree"}).Optional(),
 	}
 }

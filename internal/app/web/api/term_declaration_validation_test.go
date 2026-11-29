@@ -25,10 +25,7 @@ func TestProcCreateTermDeclarationRequestValidate(t *testing.T) {
 
 func TestPoolCreateTermDeclarationRequestValidate(t *testing.T) {
 	testTermDeclarationRequestValidation(t, func(request ProcCreateTermDeclarationRequest) error {
-		poolRequest := PoolCreateTermDeclarationRequest{
-			TermQn: request.TermQn, LiabVar: request.LiabVar, AssetVars: request.AssetVars,
-		}
-		return poolRequest.Validate()
+		return PoolCreateTermDeclarationRequest(request).Validate()
 	})
 }
 

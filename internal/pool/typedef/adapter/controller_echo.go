@@ -34,37 +34,15 @@ func newControllerEcho(a typedef.API, l *slog.Logger) *controllerEcho {
 	return &controllerEcho{api: a, log: l.With(name)}
 }
 
-type createProgramRequest struct {
-	TypeQN string `json:"type_qn"`
-}
-
-type programRefResponse struct {
-	ProgID string `json:"prog_id"`
-	ProgRN int64  `json:"prog_rn"`
-}
-
-type createProgramResponse struct {
-	ProgRef programRefResponse `json:"prog_ref"`
-}
-
-type createTypeDefinitionRequest struct {
-	Spec webapi.PoolTypeDefSpec `json:"spec"`
-}
-
-type createTypeDefinitionResponse struct {
-	TypeID  string             `json:"type_id"`
-	ProgRef programRefResponse `json:"prog_ref"`
-}
-
 func (h *controllerEcho) CreatePoolProgram(c *echo.Context) error {
-	var dto createProgramRequest
+	var dto webapi.PoolCreateProgramRequest
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	if err := webapi.ValidateQualifiedName(dto.TypeQN); err != nil {
+	if err := dto.Validate(); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	qn, err := uniqsym.ConvertFromString(dto.TypeQN)
+	qn, err := uniqsym.ConvertFromString(dto.TypeQn)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
@@ -72,9 +50,9 @@ func (h *controllerEcho) CreatePoolProgram(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusCreated, createProgramResponse{ProgRef: programRefResponse{
-		ProgID: identity.ConvertToString(ref.ProgID),
-		ProgRN: seqnum.ConvertToInt(ref.ProgRN),
+	return c.JSON(http.StatusCreated, webapi.PoolCreateProgramResponse{ProgRef: webapi.AnyProgRef{
+		ProgId: identity.ConvertToString(ref.ProgID),
+		ProgRn: seqnum.ConvertToInt(ref.ProgRN),
 	}})
 }
 
@@ -83,7 +61,7 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	var dto createTypeDefinitionRequest
+	var dto webapi.PoolCreateTypeDefinitionRequest
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
@@ -105,11 +83,11 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusCreated, createTypeDefinitionResponse{
-		TypeID: identity.ConvertToString(typeID),
-		ProgRef: programRefResponse{
-			ProgID: identity.ConvertToString(progRef.ProgID),
-			ProgRN: seqnum.ConvertToInt(progRef.ProgRN),
+	return c.JSON(http.StatusCreated, webapi.PoolCreateTypeDefinitionResponse{
+		TypeId: identity.ConvertToString(typeID),
+		ProgRef: webapi.AnyProgRef{
+			ProgId: identity.ConvertToString(progRef.ProgID),
+			ProgRn: seqnum.ConvertToInt(progRef.ProgRN),
 		},
 	})
 }

@@ -147,7 +147,7 @@ func poolStepSpecToCore(dto api.PoolStepSpec) (execstep.StepSpec, error) {
 	return execstep.StepSpec{RootRef: ref, PoolExpr: expr}, nil
 }
 
-func rootRefFromAPI(dto api.AnyRootRef) (execroot.RootRef, error) {
+func rootRefFromAPI(dto api.AnyExecRootRef) (execroot.RootRef, error) {
 	id, err := identity.ConvertFromString(dto.ExecId)
 	if err != nil {
 		return execroot.RootRef{}, err
@@ -155,8 +155,8 @@ func rootRefFromAPI(dto api.AnyRootRef) (execroot.RootRef, error) {
 	return execroot.RootRef{ExecID: id, ExecRN: seqnum.ConvertFromInt(dto.ExecRn)}, nil
 }
 
-func rootRefToAPI(ref execroot.RootRef) api.AnyRootRef {
-	return api.AnyRootRef{
+func rootRefToAPI(ref execroot.RootRef) api.AnyExecRootRef {
+	return api.AnyExecRootRef{
 		ExecId: identity.ConvertToString(ref.ExecID),
 		ExecRn: seqnum.ConvertToInt(ref.ExecRN),
 	}

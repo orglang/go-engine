@@ -18,6 +18,24 @@ type generatedAPI struct {
 	httpClient *http.Client
 }
 
+type programCreationResponse struct {
+	ProgRef programReferenceResponse `json:"prog_ref"`
+}
+
+type programReferenceResponse struct {
+	ProgID string `json:"prog_id"`
+	ProgRN int64  `json:"prog_rn"`
+}
+
+type typeDefinitionCreationResponse struct {
+	TypeID  string                     `json:"type_id"`
+	ProgRef programRevisionResponse    `json:"prog_ref"`
+}
+
+type programRevisionResponse struct {
+	ProgRN int64 `json:"prog_rn"`
+}
+
 func newGeneratedAPI(server string) (*generatedAPI, error) {
 	client, err := api.NewClientWithResponses(server)
 	if err != nil {
@@ -74,11 +92,21 @@ func (c *generatedAPI) createPoolTypeDefinition(spec api.PoolTypeDefSpec) (api.A
 	if err != nil {
 		return api.AnyTypeRef{}, err
 	}
-	programResponse, err := c.httpClient.Post(c.server+"/api/v1/pools/programs", "application/json", bytes.NewReader(programPayload))
+	programRequest, err := http.NewRequestWithContext(
+		context.Background(),
+		http.MethodPost,
+		c.server+"/api/v1/pools/programs",
+		bytes.NewReader(programPayload),
+	)
 	if err != nil {
 		return api.AnyTypeRef{}, err
 	}
-	defer programResponse.Body.Close()
+	programRequest.Header.Set("Content-Type", "application/json")
+	programResponse, err := c.httpClient.Do(programRequest)
+	if err != nil {
+		return api.AnyTypeRef{}, err
+	}
+	defer func() { _ = programResponse.Body.Close() }()
 	programBody, err := io.ReadAll(programResponse.Body)
 	if err != nil {
 		return api.AnyTypeRef{}, err
@@ -86,12 +114,7 @@ func (c *generatedAPI) createPoolTypeDefinition(spec api.PoolTypeDefSpec) (api.A
 	if err := responseError(programResponse.StatusCode, programBody); err != nil {
 		return api.AnyTypeRef{}, err
 	}
-	var program struct {
-		ProgRef struct {
-			ProgID string `json:"prog_id"`
-			ProgRN int64  `json:"prog_rn"`
-		} `json:"prog_ref"`
-	}
+	var program programCreationResponse
 	if err := json.Unmarshal(programBody, &program); err != nil {
 		return api.AnyTypeRef{}, err
 	}
@@ -101,11 +124,21 @@ func (c *generatedAPI) createPoolTypeDefinition(spec api.PoolTypeDefSpec) (api.A
 		return api.AnyTypeRef{}, err
 	}
 	typeURL := fmt.Sprintf("%s/api/v1/pools/programs/%s/type-definitions", c.server, program.ProgRef.ProgID)
-	typeResponse, err := c.httpClient.Post(typeURL, "application/json", bytes.NewReader(typePayload))
+	typeRequest, err := http.NewRequestWithContext(
+		context.Background(),
+		http.MethodPost,
+		typeURL,
+		bytes.NewReader(typePayload),
+	)
 	if err != nil {
 		return api.AnyTypeRef{}, err
 	}
-	defer typeResponse.Body.Close()
+	typeRequest.Header.Set("Content-Type", "application/json")
+	typeResponse, err := c.httpClient.Do(typeRequest)
+	if err != nil {
+		return api.AnyTypeRef{}, err
+	}
+	defer func() { _ = typeResponse.Body.Close() }()
 	typeBody, err := io.ReadAll(typeResponse.Body)
 	if err != nil {
 		return api.AnyTypeRef{}, err
@@ -113,12 +146,7 @@ func (c *generatedAPI) createPoolTypeDefinition(spec api.PoolTypeDefSpec) (api.A
 	if err := responseError(typeResponse.StatusCode, typeBody); err != nil {
 		return api.AnyTypeRef{}, err
 	}
-	var created struct {
-		TypeID  string `json:"type_id"`
-		ProgRef struct {
-			ProgRN int64 `json:"prog_rn"`
-		} `json:"prog_ref"`
-	}
+	var created typeDefinitionCreationResponse
 	if err := json.Unmarshal(typeBody, &created); err != nil {
 		return api.AnyTypeRef{}, err
 	}

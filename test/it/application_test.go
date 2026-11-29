@@ -26,9 +26,8 @@ import (
 )
 
 type testHarness struct {
-	Client   *http.Client
-	BaseURL  string
-	Database string
+	Client  *http.Client
+	BaseURL string
 }
 
 type testConfigLoader struct {
@@ -40,6 +39,13 @@ func (l testConfigLoader) Load(key string, dst any) error {
 }
 
 func newTestHarness(t *testing.T) *testHarness {
+	t.Helper()
+
+	h, _ := newTestHarnessWithDatabase(t)
+	return h
+}
+
+func newTestHarnessWithDatabase(t *testing.T) (*testHarness, string) {
 	t.Helper()
 
 	suite, err := getTestSuite(t.Context())
@@ -106,10 +112,9 @@ func newTestHarness(t *testing.T) *testHarness {
 
 	httpServer := httptest.NewTestServer(t, server)
 	return &testHarness{
-		Client:   httpServer.Client(),
-		BaseURL:  "http://engine.test",
-		Database: database,
-	}
+		Client:  httpServer.Client(),
+		BaseURL: "http://engine.test",
+	}, database
 }
 
 func TestIntegrationCreateAndRetrieveProcessType(t *testing.T) {
@@ -165,8 +170,8 @@ func TestIntegrationParallelDatabaseIsolation(t *testing.T) {
 			if err != nil {
 				t.Fatalf("initialize integration test suite: %v", err)
 			}
-			h := newTestHarness(t)
-			pool, err := pgxpool.New(t.Context(), suite.databaseURL(h.Database))
+			h, databaseName := newTestHarnessWithDatabase(t)
+			pool, err := pgxpool.New(t.Context(), suite.databaseURL(databaseName))
 			if err != nil {
 				t.Fatalf("connect to isolated database: %v", err)
 			}
@@ -183,8 +188,8 @@ func TestIntegrationParallelDatabaseIsolation(t *testing.T) {
 			if err := pool.QueryRow(t.Context(), "SELECT current_database()").Scan(&database); err != nil {
 				t.Fatalf("read current database: %v", err)
 			}
-			if database != h.Database {
-				t.Fatalf("connected to database %q, want isolated database %q", database, h.Database)
+			if database != databaseName {
+				t.Fatalf("connected to database %q, want isolated database %q", database, databaseName)
 			}
 		})
 	}

@@ -65,7 +65,7 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		}
 
 		var response struct {
-			TermID string `json:"term_id"`
+			TermID  string `json:"term_id"`
 			ProgRef struct {
 				ProgID string `json:"prog_id"`
 				ProgRN int64  `json:"prog_rn"`

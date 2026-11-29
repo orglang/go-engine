@@ -7,7 +7,7 @@ import (
 )
 
 const (
-	processDeclarationRoute = "/api/v1/processes/declarations"
+	processDeclarationRoute  = "/api/v1/processes/declarations"
 	procTermDeclarationRoute = "/api/v1/procs/programs/:progId/term-declarations"
 )
 

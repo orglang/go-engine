@@ -129,8 +129,8 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 
 	providerQN := progNS + ".Provider"
 	request := api.CreateProcessTermDeclarationJSONRequestBody{
-		TermQn: "implementation",
-		LiabVar: api.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
+		TermQn:    "implementation",
+		LiabVar:   api.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
 		AssetVars: []api.AnyTermVarSpec{},
 	}
 	createdDeclaration, err := client.CreateProcessTermDeclarationWithResponse(
@@ -182,6 +182,6 @@ type termDeclarationResponse struct {
 	TermID  string `json:"term_id"`
 	ProgRef struct {
 		ProgID string `json:"prog_id"`
-		ProgRN int64 `json:"prog_rn"`
+		ProgRN int64  `json:"prog_rn"`
 	} `json:"prog_ref"`
 }

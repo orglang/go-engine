@@ -196,7 +196,13 @@ func adapterDecSnapToProgrootRootRef(source DecSnap) (progroot.RootRef, error) {
 	return progrootRootRef, nil
 }
 func init() {
-	CommVarFromGenerated = func(source api.AnyCommVarSpec) (termvar.VarSpec, error) {
+	DecSnapToGenerated = func(source core.DecSnap) api.AnyTermRef {
+		var apiAnyTermRef api.AnyTermRef
+		apiAnyTermRef.ProgRn = int64(source.ProgRef.ProgRN)
+		apiAnyTermRef.TermId = identity.ConvertToString(source.TermID)
+		return apiAnyTermRef
+	}
+	TermVarFromGenerated = func(source api.AnyTermVarSpec) (termvar.VarSpec, error) {
 		var termvarVarSpec termvar.VarSpec
 		symbolADT, err := symbol.ConvertFromString(source.CommPh)
 		if err != nil {
@@ -209,35 +215,5 @@ func init() {
 		}
 		termvarVarSpec.TypeQN = uniqsymADT
 		return termvarVarSpec, nil
-	}
-	DecSnapToGenerated = func(source core.DecSnap) api.AnyTermRef {
-		var apiAnyTermRef api.AnyTermRef
-		apiAnyTermRef.ProgRn = seqnum.ConvertToInt(source.ProgRef.ProgRN)
-		apiAnyTermRef.TermId = identity.ConvertToString(source.TermID)
-		return apiAnyTermRef
-	}
-	DecSpecFromGenerated = func(source api.ProcDecSpec) (core.DecSpec, error) {
-		var coreDecSpec core.DecSpec
-		uniqsymADT, err := uniqsym.ConvertFromString(source.TermQn)
-		if err != nil {
-			return coreDecSpec, err
-		}
-		coreDecSpec.TermQN = uniqsymADT
-		termvarVarSpec, err := CommVarFromGenerated(source.LiabVar)
-		if err != nil {
-			return coreDecSpec, err
-		}
-		coreDecSpec.LiabVar = termvarVarSpec
-		if source.AssetVars != nil {
-			coreDecSpec.AssetVars = make([]termvar.VarSpec, len(source.AssetVars))
-			for i := 0; i < len(source.AssetVars); i++ {
-				termvarVarSpec2, err := CommVarFromGenerated(source.AssetVars[i])
-				if err != nil {
-					return coreDecSpec, err
-				}
-				coreDecSpec.AssetVars[i] = termvarVarSpec2
-			}
-		}
-		return coreDecSpec, nil
 	}
 }

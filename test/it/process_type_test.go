@@ -129,7 +129,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 
 	providerQN := progNS + ".Provider"
 	request := api.CreateProcessTermDeclarationJSONRequestBody{
-		TermQn:    "implementation",
+		TermName:  "implementation",
 		LiabVar:   api.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
 		AssetVars: []api.AnyTermVarSpec{},
 	}
@@ -156,7 +156,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusConflict, duplicate.StatusCode())
 
-	request.TermQn = "implementation.second"
+	request.TermName = "implementationSecond"
 	next, err := client.CreateProcessTermDeclarationWithResponse(
 		t.Context(),
 		progID,

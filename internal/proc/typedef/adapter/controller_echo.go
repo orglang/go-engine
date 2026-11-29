@@ -51,7 +51,7 @@ func (h *controllerEcho) CreateProcProgram(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.ProcCreateProgramResponse{ProgRef: webapi.AnyProgRef{
+	return c.JSON(http.StatusCreated, webapi.ProcCreateProgramResponse{ProgRef: webapi.AnyProgRootRef{
 		ProgId: identity.ConvertToString(ref.ProgID),
 		ProgRn: seqnum.ConvertToInt(ref.ProgRN),
 	}})
@@ -90,7 +90,7 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 	}
 	return c.JSON(http.StatusCreated, webapi.ProcCreateTypeDefinitionResponse{
 		TypeId: identity.ConvertToString(snap.TypeID),
-		ProgRef: webapi.AnyProgRef{
+		ProgRef: webapi.AnyProgRootRef{
 			ProgId: identity.ConvertToString(snap.ProgRef.ProgID),
 			ProgRn: seqnum.ConvertToInt(snap.ProgRef.ProgRN),
 		},

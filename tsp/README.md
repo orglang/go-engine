@@ -36,10 +36,10 @@ client configuration remains framework-independent and continues to generate
 only the HTTP client and models.
 
 The `task sources:generate` task generates Goverter adapters, the Echo server
-boundary, and the E2E HTTP client from `openapi/openapi.yaml`. The E2E client
-uses a separate `oapi-codegen` configuration and package under
-`internal/lib/e2e/api`; its generated models are intentionally isolated from
-the server package.
+boundary, and the E2E HTTP client from `openapi/openapi.yaml`. The shared test client uses a separate `oapi-codegen` configuration under
+`internal/lib/e2e/api` and generates `test/client.gen.go`. Its generated models
+are shared by integration and E2E tests, while remaining isolated from the
+server package.
 
 The generated `ServerInterface` and route registration are transport-layer
 artifacts. Implementations belong in Echo adapters; generated files must not
@@ -51,7 +51,8 @@ and domain types.
 
 TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
-- `OrgLang.Any` — shared semantic identities (`TypeRef`, `TermRef`, `RootRef`) and the shared `EvalSpec`
+- `OrgLang.Any` — shared semantic identities (`TypeRef`, `TermRef`, execution `RootRef`) and the shared `EvalSpec`
+- `OrgLang.Any.Prog` — Program aggregate identity and revision (`RootRef`)
 - `OrgLang.Any.Type` — shared type-link specification
 - `OrgLang.Any.Comm` — shared communication variable specs and records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution

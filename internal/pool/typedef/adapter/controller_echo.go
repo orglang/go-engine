@@ -36,6 +36,9 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
+	if err := (DefSpecVP{TypeQN: dto.Qn}).Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
 	qn, err := uniqsym.ConvertFromString(dto.Qn)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())

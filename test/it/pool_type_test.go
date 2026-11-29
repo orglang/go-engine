@@ -68,4 +68,17 @@ func TestIntegrationCreateProgramAndAttachPoolType(t *testing.T) {
 	require.NotEmpty(t, createdTypeDefinition.TypeID)
 	require.Equal(t, createdProgram.ProgRef.ProgID, createdTypeDefinition.ProgRef.ProgID)
 	require.EqualValues(t, 2, createdTypeDefinition.ProgRef.ProgRN)
+
+	staleRequest, err := http.NewRequestWithContext(
+		t.Context(),
+		http.MethodPost,
+		typeDefinitionURL,
+		bytes.NewReader(typeDefinitionPayload),
+	)
+	require.NoError(t, err)
+	staleRequest.Header.Set("Content-Type", "application/json")
+	staleResponse, err := h.Client.Do(staleRequest)
+	require.NoError(t, err)
+	defer func() { require.NoError(t, staleResponse.Body.Close()) }()
+	require.Equal(t, http.StatusConflict, staleResponse.StatusCode)
 }

@@ -162,12 +162,12 @@ func rootRefToAPI(ref execroot.RootRef) api.AnyExecRootRef {
 	}
 }
 
-func termRefFromAPI(dto api.AnyTermRef) (identity.ADT, seqnum.ADT, error) {
-	id, err := identity.ConvertFromString(dto.TermId)
+func termRefFromAPI(termIDValue string, progRef api.AnyProgRootRef) (identity.ADT, seqnum.ADT, error) {
+	id, err := identity.ConvertFromString(termIDValue)
 	if err != nil {
 		return identity.ADT{}, 0, err
 	}
-	return id, seqnum.ConvertFromInt(dto.ProgRn), nil
+	return id, seqnum.ConvertFromInt(progRef.ProgRn), nil
 }
 
 func poolTermExprToCore(dto api.PoolTermExprSpec) (execeval.ExprSpec, error) {
@@ -302,7 +302,7 @@ func poolTermExprToCore(dto api.PoolTermExprSpec) (execeval.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		termID, termRN, err := termRefFromAPI(value.ProcDr)
+		termID, termRN, err := termRefFromAPI(value.ProcTermId, value.ProcProgRef)
 		if err != nil {
 			return nil, err
 		}

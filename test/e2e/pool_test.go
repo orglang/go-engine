@@ -97,7 +97,7 @@ func (s *suite) waitClose(t *testing.T) {
 	poolTypeQN := progNS + "." + typeName
 
 	typeSpec := api.PoolTypeDefSpec{
-		Name: typeName,
+		TypeName: typeName,
 		Expr: poolTypeExpr("up", api.PoolTypeUpSpec{
 			ContExpr: poolTypeExpr("with", api.PoolTypeWithSpec{
 				ProcQns: []string{closerProcQN, waiterProcQN},

@@ -17,10 +17,10 @@ import (
 var (
 	// goverter:map ProgId ProgID
 	// goverter:map ProgRn ProgRN
-	ProgRefToRootRef func(webapi.AnyProgRef) (progroot.RootRef, error)
+	ProgRootRefToRootRef func(webapi.AnyProgRootRef) (progroot.RootRef, error)
 	// goverter:map ProgID ProgId
 	// goverter:map ProgRN ProgRn
-	RootRefToProgRef func(progroot.RootRef) webapi.AnyProgRef
+	RootRefToProgRootRef func(progroot.RootRef) webapi.AnyProgRootRef
 
 	// goverter:map . ProgRef
 	// goverter:ignore TypeExpr

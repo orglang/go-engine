@@ -19,7 +19,7 @@ run = "go test -tags=unit ./internal/... ./cmd/..."
 
 ["binaries:integration-test"]
 description = "Run integration tests"
-run = "go test -run=TestIntegration ./internal/... ./cmd/... ./test/it/..."
+run = "go test -timeout 5m -parallel 4 -run=TestIntegration ./internal/... ./cmd/... ./test/it/..."
 
 ["binaries:gate"]
 description = "Run Specs, Sources, then Binaries in the CI pipeline"

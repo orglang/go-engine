@@ -34,37 +34,15 @@ func newControllerEcho(a typedef.API, l *slog.Logger) *controllerEcho {
 	return &controllerEcho{api: a, log: l.With(name)}
 }
 
-type createProgramRequest struct {
-	TypeQN string `json:"type_qn"`
-}
-
-type programRefResponse struct {
-	ProgID string `json:"prog_id"`
-	ProgRN int64  `json:"prog_rn"`
-}
-
-type createProgramResponse struct {
-	ProgRef programRefResponse `json:"prog_ref"`
-}
-
-type createTypeDefinitionRequest struct {
-	Spec webapi.ProcTypeDefSpec `json:"spec"`
-}
-
-type createTypeDefinitionResponse struct {
-	TypeID  string             `json:"type_id"`
-	ProgRef programRefResponse `json:"prog_ref"`
-}
-
 func (h *controllerEcho) CreateProcProgram(c *echo.Context) error {
-	var dto createProgramRequest
+	var dto webapi.ProcCreateProgramRequest
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	if err := webapi.ValidateQualifiedName(dto.TypeQN); err != nil {
+	if err := dto.Validate(); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	qn, err := uniqsym.ConvertFromString(dto.TypeQN)
+	qn, err := uniqsym.ConvertFromString(dto.TypeQn)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
@@ -72,9 +50,9 @@ func (h *controllerEcho) CreateProcProgram(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusCreated, createProgramResponse{ProgRef: programRefResponse{
-		ProgID: identity.ConvertToString(ref.ProgID),
-		ProgRN: seqnum.ConvertToInt(ref.ProgRN),
+	return c.JSON(http.StatusCreated, webapi.ProcCreateProgramResponse{ProgRef: webapi.AnyProgRef{
+		ProgId: identity.ConvertToString(ref.ProgID),
+		ProgRn: seqnum.ConvertToInt(ref.ProgRN),
 	}})
 }
 
@@ -83,7 +61,7 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	var dto createTypeDefinitionRequest
+	var dto webapi.ProcCreateTypeDefinitionRequest
 	// TODO: Reject duplicate JSON object names, including inside expression unions.
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
@@ -102,11 +80,11 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusCreated, createTypeDefinitionResponse{
-		TypeID: identity.ConvertToString(snap.TypeID),
-		ProgRef: programRefResponse{
-			ProgID: identity.ConvertToString(snap.ProgRef.ProgID),
-			ProgRN: seqnum.ConvertToInt(snap.ProgRef.ProgRN),
+	return c.JSON(http.StatusCreated, webapi.ProcCreateTypeDefinitionResponse{
+		TypeId: identity.ConvertToString(snap.TypeID),
+		ProgRef: webapi.AnyProgRef{
+			ProgId: identity.ConvertToString(snap.ProgRef.ProgID),
+			ProgRn: seqnum.ConvertToInt(snap.ProgRef.ProgRN),
 		},
 	})
 }

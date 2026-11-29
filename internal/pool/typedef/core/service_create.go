@@ -14,14 +14,14 @@ import (
 func (s *service) CreateProgram(ctx context.Context, progNS uniqsym.ADT) (progroot.RootRef, error) {
 	ref := progroot.New()
 	rec := progroot.RootRec{ProgRef: ref, ProgNS: progNS}
-	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		return s.progRootRepo.AddRec(txCtx, conn, rec)
 	})
 	if err != nil {
 		s.log.Error("program creation failed", slog.String("progNS", uniqsym.ConvertToString(progNS)))
 		return progroot.RootRef{}, err
 	}
-	s.log.Debug("program creation succeeded", slog.String("progNS", progNS), slog.Any("progRef", ref))
+	s.log.Debug("program creation succeeded", slog.String("progNS", uniqsym.ConvertToString(progNS)), slog.Any("progRef", ref))
 	return ref, nil
 }
 

@@ -12,7 +12,8 @@ import (
 )
 
 type API interface {
-	Create(context.Context, DefSpec) (identity.ADT, progroot.RootRef, error)
+	CreateProgram(context.Context, uniqsym.ADT) (progroot.RootRef, error)
+	CreateTypeDefinition(context.Context, progroot.RootRef, DefSpec) (identity.ADT, progroot.RootRef, error)
 }
 
 type Repo interface {

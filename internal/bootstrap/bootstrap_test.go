@@ -65,7 +65,10 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		"POST /api/v1/processes/executions/:id/steps",
 		"POST /api/v1/pools/executions",
 		"POST /api/v1/processes/declarations",
-		"POST /api/v1/processes/types",
+		"POST /api/v1/procs/programs",
+		"POST /api/v1/procs/programs/:progId/type-definitions",
+		"POST /api/v1/pools/programs",
+		"POST /api/v1/pools/programs/:progId/type-definitions",
 		"GET /api/v1/processes/types/:id",
 		"POST /api/v1/programs",
 	}

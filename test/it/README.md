@@ -5,7 +5,7 @@ template before running tests. All tests in this package therefore require Docke
 (or a compatible Testcontainers runtime), including tests that only exercise HTTP
 adapters.
 
-Follow the repository's [testing standards](../../testing_standards.md).
+Follow the repository's [testing standards](../../docs/testing-standards.md).
 
 ## Run locally and in CI
 

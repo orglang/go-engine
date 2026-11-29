@@ -3,4 +3,4 @@ package: api
 generate:
   client: true
   models: true
-output: internal/lib/e2e/api/client.gen.go
+output: test/client.gen.go

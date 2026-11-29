@@ -8,29 +8,46 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/seqnum"
+	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-func (s *service) Create(ctx context.Context, spec DefSpec) (_ DefSnap, err error) {
+func (s *service) CreateProgram(ctx context.Context, providerTypeQN uniqsym.ADT) (progroot.RootRef, error) {
+	ref := progroot.New()
+	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		return s.progRootRepo.AddRef(txCtx, conn, ref, providerTypeQN)
+	})
+	if err != nil {
+		s.log.Error("program creation failed", slog.Any("providerTypeQN", providerTypeQN))
+		return progroot.RootRef{}, err
+	}
+	s.log.Debug("program creation succeeded", slog.Any("providerTypeQN", providerTypeQN), slog.Any("progRef", ref))
+	return ref, nil
+}
+
+func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroot.RootRef, spec DefSpec) (_ DefSnap, err error) {
 	qnAttr := slog.Any("qn", spec.TypeQN)
-	s.log.Debug("creation started", qnAttr, slog.Any("spec", spec))
+	s.log.Debug("type definition creation started", qnAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
 	newExpr, err := ConvertSpecToRec(spec.TypeExpr)
 	if err != nil {
 		return DefSnap{}, err
 	}
-	newDef := DefRec{TypeID: identity.New(), ProgRef: progroot.New(), TypeQN: spec.TypeQN, ExprCK: newExpr.Key()}
+	newDef := DefRec{TypeID: identity.New(), TypeQN: spec.TypeQN, ExprCK: newExpr.Key()}
+	newRoot := progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: seqnum.Next(expectedRoot.ProgRN)}
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if err := s.progRootRepo.AddRef(txCtx, conn, newDef.ProgRef); err != nil {
+		if err := s.progRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
 			return err
 		}
+		newDef.ProgRef = newRoot
 		if err := s.typeDefRepo.AddExprRec(txCtx, conn, newExpr); err != nil {
 			return err
 		}
 		return s.typeDefRepo.AddRec(txCtx, conn, newDef)
 	})
 	if err != nil {
-		s.log.Error("creation failed", qnAttr)
+		s.log.Error("type definition creation failed", qnAttr)
 		return DefSnap{}, err
 	}
-	s.log.Debug("creation succeed", qnAttr, slog.Any("typeID", newDef.TypeID), slog.Any("progRef", newDef.ProgRef))
-	return DefSnap{TypeID: newDef.TypeID, ProgRef: newDef.ProgRef, DefSpec: spec}, nil
+	s.log.Debug("type definition creation succeeded", qnAttr, slog.Any("typeID", newDef.TypeID), slog.Any("progRef", newRoot))
+	return DefSnap{TypeID: newDef.TypeID, ProgRef: newRoot, DefSpec: spec}, nil
 }

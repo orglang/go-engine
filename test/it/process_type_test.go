@@ -1,9 +1,6 @@
 package it
 
 import (
-	"bytes"
-	"context"
-	"encoding/json"
 	"fmt"
 	"net/http"
 	"testing"
@@ -12,60 +9,98 @@ import (
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	"orglang/go-engine/internal/lib/e2e/api"
+	api "orglang/go-engine/test"
 )
 
-func TestIntegrationCreateAndRetrieveProcessType(t *testing.T) {
+func TestIntegrationCreateProcessProgram(t *testing.T) {
 	t.Parallel()
-
 	h := newTestHarness(t)
-	client, err := api.NewClientWithResponses(
-		h.BaseURL,
-		api.WithHTTPClient(h.Client),
+	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	require.NoError(t, err)
+
+	providerTypeQN := fmt.Sprintf("integration.provider.%s", xid.New().String())
+	createdProgram, err := client.CreateProcProgramWithResponse(
+		t.Context(),
+		api.CreateProcProgramJSONRequestBody{TypeQn: providerTypeQN},
 	)
-	require.NoError(t, err, "create E2E API client")
+	require.NoError(t, err)
+	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
 
-	typeQN := fmt.Sprintf("integration.test.%s", xid.New().String())
-	var typeExpr api.ProcTypeExprSpec
-	require.NoError(t, typeExpr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}), "build process type expression")
+	program := decodeJSON[programResponse](t, createdProgram.Body)
+	require.NotEmpty(t, program.ProgRef.ProgID)
+	require.EqualValues(t, 1, program.ProgRef.ProgRN)
+}
 
-	created, err := client.CreateProcessTypeDefinitionWithResponse(
-		context.Background(),
-		api.CreateProcessTypeDefinitionJSONRequestBody{
-			TypeQn:   typeQN,
-			TypeExpr: typeExpr,
-		},
+func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
+	t.Parallel()
+	h := newTestHarness(t)
+	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	require.NoError(t, err)
+
+	providerTypeQN := fmt.Sprintf("integration.provider.%s", xid.New().String())
+	progID, progRN := createProcessProgram(t, client, providerTypeQN)
+
+	var expr api.ProcTypeExprSpec
+	require.NoError(t, expr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}))
+	typeDefinitionBody := api.CreateProcessTypeDefinitionJSONRequestBody{
+		Spec: api.ProcTypeDefSpec{TypeQn: providerTypeQN, TypeExpr: expr},
+	}
+
+	createdTypeDefinition, err := client.CreateProcessTypeDefinitionWithResponse(
+		t.Context(),
+		progID,
+		&api.CreateProcessTypeDefinitionParams{Rn: progRN},
+		typeDefinitionBody,
 	)
-	require.NoError(t, err, "create process type through E2E API client")
-	require.Equal(t, http.StatusCreated, created.StatusCode())
-	require.NotNil(t, created.JSON201, "create process type response should contain a type reference")
+	require.NoError(t, err)
+	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode())
 
-	retrieved, err := client.GetProcessTypeDefinitionWithResponse(
-		context.Background(),
-		created.JSON201.TypeId,
+	typeDefinition := decodeJSON[typeDefinitionResponse](t, createdTypeDefinition.Body)
+	require.NotEmpty(t, typeDefinition.TypeID)
+	require.Equal(t, progID, typeDefinition.ProgRef.ProgID)
+	require.EqualValues(t, 2, typeDefinition.ProgRef.ProgRN)
+
+	gotTypeDefinition, err := client.GetProcessTypeDefinitionWithResponse(
+		t.Context(),
+		typeDefinition.TypeID,
 		nil,
 	)
-	require.NoError(t, err, "retrieve process type through E2E API client")
-	require.Equal(t, http.StatusOK, retrieved.StatusCode())
-	require.NotNil(t, retrieved.JSON200, "retrieve process type response should contain a snapshot")
+	require.NoError(t, err)
+	require.Equal(t, http.StatusOK, gotTypeDefinition.StatusCode())
 
-	want := api.ProcTypeDefSnap{
-		Ref: *created.JSON201,
-		Spec: api.ProcTypeDefSpec{
-			TypeExpr: typeExpr,
-			TypeQn:   typeQN,
+	snapshot := decodeJSON[processTypeDefinitionSnapshot](t, gotTypeDefinition.Body)
+	expectedSnapshot := processTypeDefinitionSnapshot{
+		Ref: processTypeDefinitionRef{
+			ProgRN: 2,
+			TypeID: typeDefinition.TypeID,
+		},
+		Spec: processTypeDefinitionSpec{
+			TypeQN:   providerTypeQN,
+			TypeExpr: map[string]any{"kind": "one"},
 		},
 	}
-	diff := cmp.Diff(
-		want,
-		*retrieved.JSON200,
-		cmp.Comparer(func(x, y api.ProcTypeExprSpec) bool {
-			xJSON, xErr := json.Marshal(x)
-			yJSON, yErr := json.Marshal(y)
-			return xErr == nil && yErr == nil && bytes.Equal(xJSON, yJSON)
-		}),
+	require.Empty(t, cmp.Diff(expectedSnapshot, snapshot))
+
+	staleResponse, err := client.CreateProcessTypeDefinitionWithResponse(
+		t.Context(),
+		progID,
+		&api.CreateProcessTypeDefinitionParams{Rn: progRN},
+		typeDefinitionBody,
 	)
-	if diff != "" {
-		t.Errorf("retrieved process type mismatch (-want +got):\n%s", diff)
-	}
+	require.NoError(t, err)
+	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())
+}
+
+func createProcessProgram(t *testing.T, client *api.ClientWithResponses, providerTypeQN string) (string, int64) {
+	t.Helper()
+
+	createdProgram, err := client.CreateProcProgramWithResponse(
+		t.Context(),
+		api.CreateProcProgramJSONRequestBody{TypeQn: providerTypeQN},
+	)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
+
+	program := decodeJSON[programResponse](t, createdProgram.Body)
+	return program.ProgRef.ProgID, program.ProgRef.ProgRN
 }

@@ -9,7 +9,7 @@ import (
 
 func EvalSnapToGenerated(snap execeval.EvalSnap) webapi.ProcExecSnap {
 	return webapi.ProcExecSnap{
-		RootRef: webapi.AnyRootRef{
+		RootRef: webapi.AnyExecRootRef{
 			ExecId: identity.ConvertToString(snap.RootRef.ExecID),
 			ExecRn: seqnum.ConvertToInt(snap.RootRef.ExecRN),
 		},

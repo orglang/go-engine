@@ -31,14 +31,14 @@ The Go HTTP server boundary is generated from the emitted OpenAPI document with
 
 The application and all existing HTTP adapters use Echo v5. The server
 configuration enables `echo5-server`, ensuring the generated `ServerInterface`,
-route registration, and production runtime share the same Echo API. The E2E
-client configuration remains framework-independent and continues to generate
-only the HTTP client and models.
+route registration, and production runtime share the same Echo API. The shared
+test client configuration remains framework-independent and generates only
+the HTTP client and models.
 
 The `task sources:generate` task generates Goverter adapters, the Echo server
-boundary, and the E2E HTTP client from `openapi/openapi.yaml`. The E2E client
-uses a separate `oapi-codegen` configuration and package under
-`internal/lib/e2e/api`; its generated models are intentionally isolated from
+boundary, and the shared test HTTP client from `openapi/openapi.yaml`. The
+client uses `test/client.gen.yaml` and generates `test/client.gen.go`. Its
+models are shared by integration and E2E tests, while remaining isolated from
 the server package.
 
 The generated `ServerInterface` and route registration are transport-layer
@@ -51,7 +51,9 @@ and domain types.
 
 TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
-- `OrgLang.Any` — shared semantic identities (`TypeRef`, `TermRef`, `RootRef`) and the shared `EvalSpec`
+- `OrgLang.Any` — shared semantic identities (`TypeRef`, `TermRef`) and the shared `EvalSpec`
+- `OrgLang.Any.Exec` — shared execution aggregate root identity and revision (`RootRef`)
+- `OrgLang.Any.Prog` — Program aggregate identity and revision (`RootRef`)
 - `OrgLang.Any.Type` — shared type-link specification
 - `OrgLang.Any.Comm` — shared communication variable specs and records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
@@ -84,7 +86,7 @@ HTTP adapters map these generated transport models to engine-owned types.
 
 ## Naming
 
-`Any.RootRef` identifies the aggregate root shared by process and pool
+`Any.Exec.RootRef` identifies the aggregate root shared by process and pool
 executions. Context-specific execution models remain grouped in their owning
 `Proc.Exec` and `Pool.Exec` namespaces. The HTTP resource paths use the common
 term `executions` for both processes and pools. Nested collection
@@ -136,3 +138,8 @@ optional `rn` query parameter. For Term Definition retrieval, `rn` is the
 owning Program's `ProgRN`. When omitted, the current expression is
 returned. Historical Program snapshots are not persisted, so a supplied
 `rn` can identify only the current revision.
+
+Creating a Type Definition requires the expected Program revision in the
+required `rn` query parameter. The operation applies the Type Definition only
+if that revision is still current; a stale revision is rejected with
+`409 Conflict`.

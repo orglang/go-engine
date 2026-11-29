@@ -28,6 +28,20 @@ func (_c *ProgRootCreate) SetProgRn(v int64) *ProgRootCreate {
 	return _c
 }
 
+// SetProviderTypeQn sets the "provider_type_qn" field.
+func (_c *ProgRootCreate) SetProviderTypeQn(v string) *ProgRootCreate {
+	_c.mutation.SetProviderTypeQn(v)
+	return _c
+}
+
+// SetNillableProviderTypeQn sets the "provider_type_qn" field if the given value is not nil.
+func (_c *ProgRootCreate) SetNillableProviderTypeQn(v *string) *ProgRootCreate {
+	if v != nil {
+		_c.SetProviderTypeQn(*v)
+	}
+	return _c
+}
+
 // SetID sets the "id" field.
 func (_c *ProgRootCreate) SetID(v string) *ProgRootCreate {
 	_c.mutation.SetID(v)
@@ -111,6 +125,10 @@ func (_c *ProgRootCreate) createSpec() (*ProgRoot, *sqlgraph.CreateSpec) {
 		_spec.SetField(progroot.FieldProgRn, field.TypeInt64, value)
 		_node.ProgRn = value
 	}
+	if value, ok := _c.mutation.ProviderTypeQn(); ok {
+		_spec.SetField(progroot.FieldProviderTypeQn, field.TypeString, value)
+		_node.ProviderTypeQn = value
+	}
 	return _node, _spec
 }
 
@@ -181,6 +199,24 @@ func (u *ProgRootUpsert) AddProgRn(v int64) *ProgRootUpsert {
 	return u
 }
 
+// SetProviderTypeQn sets the "provider_type_qn" field.
+func (u *ProgRootUpsert) SetProviderTypeQn(v string) *ProgRootUpsert {
+	u.Set(progroot.FieldProviderTypeQn, v)
+	return u
+}
+
+// UpdateProviderTypeQn sets the "provider_type_qn" field to the value that was provided on create.
+func (u *ProgRootUpsert) UpdateProviderTypeQn() *ProgRootUpsert {
+	u.SetExcluded(progroot.FieldProviderTypeQn)
+	return u
+}
+
+// ClearProviderTypeQn clears the value of the "provider_type_qn" field.
+func (u *ProgRootUpsert) ClearProviderTypeQn() *ProgRootUpsert {
+	u.SetNull(progroot.FieldProviderTypeQn)
+	return u
+}
+
 // UpdateNewValues updates the mutable fields using the new values that were set on create except the ID field.
 // Using this option is equivalent to using:
 //
@@ -247,6 +283,27 @@ func (u *ProgRootUpsertOne) AddProgRn(v int64) *ProgRootUpsertOne {
 func (u *ProgRootUpsertOne) UpdateProgRn() *ProgRootUpsertOne {
 	return u.Update(func(s *ProgRootUpsert) {
 		s.UpdateProgRn()
+	})
+}
+
+// SetProviderTypeQn sets the "provider_type_qn" field.
+func (u *ProgRootUpsertOne) SetProviderTypeQn(v string) *ProgRootUpsertOne {
+	return u.Update(func(s *ProgRootUpsert) {
+		s.SetProviderTypeQn(v)
+	})
+}
+
+// UpdateProviderTypeQn sets the "provider_type_qn" field to the value that was provided on create.
+func (u *ProgRootUpsertOne) UpdateProviderTypeQn() *ProgRootUpsertOne {
+	return u.Update(func(s *ProgRootUpsert) {
+		s.UpdateProviderTypeQn()
+	})
+}
+
+// ClearProviderTypeQn clears the value of the "provider_type_qn" field.
+func (u *ProgRootUpsertOne) ClearProviderTypeQn() *ProgRootUpsertOne {
+	return u.Update(func(s *ProgRootUpsert) {
+		s.ClearProviderTypeQn()
 	})
 }
 
@@ -482,6 +539,27 @@ func (u *ProgRootUpsertBulk) AddProgRn(v int64) *ProgRootUpsertBulk {
 func (u *ProgRootUpsertBulk) UpdateProgRn() *ProgRootUpsertBulk {
 	return u.Update(func(s *ProgRootUpsert) {
 		s.UpdateProgRn()
+	})
+}
+
+// SetProviderTypeQn sets the "provider_type_qn" field.
+func (u *ProgRootUpsertBulk) SetProviderTypeQn(v string) *ProgRootUpsertBulk {
+	return u.Update(func(s *ProgRootUpsert) {
+		s.SetProviderTypeQn(v)
+	})
+}
+
+// UpdateProviderTypeQn sets the "provider_type_qn" field to the value that was provided on create.
+func (u *ProgRootUpsertBulk) UpdateProviderTypeQn() *ProgRootUpsertBulk {
+	return u.Update(func(s *ProgRootUpsert) {
+		s.UpdateProviderTypeQn()
+	})
+}
+
+// ClearProviderTypeQn clears the value of the "provider_type_qn" field.
+func (u *ProgRootUpsertBulk) ClearProviderTypeQn() *ProgRootUpsertBulk {
+	return u.Update(func(s *ProgRootUpsert) {
+		s.ClearProviderTypeQn()
 	})
 }
 

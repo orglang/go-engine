@@ -6,7 +6,8 @@ import (
 	webapi "orglang/go-engine/internal/app/web/api"
 )
 
-const poolTypeDefinitionsRoute = "/api/v1/pools/types"
+const createPoolProgramRoute = "/api/v1/pools/programs"
+const createPoolTypeDefinitionRoute = "/api/v1/pools/programs/:progId/type-definitions"
 
 type generatedRouteFilter struct {
 	webapi.EchoRouter
@@ -36,11 +37,8 @@ func (r generatedRouteFilter) PATCH(string, echo.HandlerFunc, ...echo.Middleware
 	return echo.RouteInfo{}
 }
 
-func (r generatedRouteFilter) POST(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo {
-	if path != poolTypeDefinitionsRoute {
-		return echo.RouteInfo{}
-	}
-	return r.EchoRouter.POST(path, h, m...)
+func (r generatedRouteFilter) POST(string, echo.HandlerFunc, ...echo.MiddlewareFunc) echo.RouteInfo {
+	return echo.RouteInfo{}
 }
 
 func (r generatedRouteFilter) PUT(string, echo.HandlerFunc, ...echo.MiddlewareFunc) echo.RouteInfo {
@@ -52,15 +50,12 @@ func (r generatedRouteFilter) TRACE(string, echo.HandlerFunc, ...echo.Middleware
 }
 
 func RegisterGeneratedRoutes(e *echo.Echo, h GeneratedController) error {
-	webapi.RegisterHandlers(generatedRouteFilter{EchoRouter: e}, generatedServer{handler: h})
+	webapi.RegisterHandlers(generatedRouteFilter{EchoRouter: e}, generatedServer{})
+	e.POST(createPoolProgramRoute, h.CreatePoolProgram)
+	e.POST(createPoolTypeDefinitionRoute, h.CreatePoolTypeDefinition)
 	return nil
 }
 
 type generatedServer struct {
 	webapi.ServerInterface
-	handler GeneratedController
-}
-
-func (s generatedServer) CreatePoolTypeDefinition(c *echo.Context) error {
-	return s.handler.CreatePoolTypeDefinition(c)
 }

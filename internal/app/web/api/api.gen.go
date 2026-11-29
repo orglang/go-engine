@@ -32,10 +32,16 @@ type AnyEvalSpec struct {
 	TermQn    string           `json:"term_qn"`
 }
 
-// AnyRootRef Shared root identity used by process and pool execution aggregates.
-type AnyRootRef struct {
+// AnyExecRootRef Identity and revision of a process or pool execution aggregate.
+type AnyExecRootRef struct {
 	ExecId string `json:"exec_id"`
 	ExecRn int64  `json:"exec_rn"`
+}
+
+// AnyProgRootRef Program aggregate identity and revision.
+type AnyProgRootRef struct {
+	ProgId string `json:"prog_id"`
+	ProgRn int64  `json:"prog_rn"`
 }
 
 // AnyTermRef Shared term identity.
@@ -53,6 +59,29 @@ type AnyTypeLinkSpec struct {
 type AnyTypeRef struct {
 	ProgRn int64  `json:"prog_rn"`
 	TypeId string `json:"type_id"`
+}
+
+// PoolCreateProgramRequest defines model for Pool.CreateProgramRequest.
+type PoolCreateProgramRequest struct {
+	TypeQn string `json:"type_qn"`
+}
+
+// PoolCreateProgramResponse defines model for Pool.CreateProgramResponse.
+type PoolCreateProgramResponse struct {
+	// ProgRef Program aggregate identity and revision.
+	ProgRef AnyProgRootRef `json:"prog_ref"`
+}
+
+// PoolCreateTypeDefinitionRequest defines model for Pool.CreateTypeDefinitionRequest.
+type PoolCreateTypeDefinitionRequest struct {
+	Spec PoolTypeDefSpec `json:"spec"`
+}
+
+// PoolCreateTypeDefinitionResponse defines model for Pool.CreateTypeDefinitionResponse.
+type PoolCreateTypeDefinitionResponse struct {
+	// ProgRef Program aggregate identity and revision.
+	ProgRef AnyProgRootRef `json:"prog_ref"`
+	TypeId  string         `json:"type_id"`
 }
 
 // PoolDecSnap defines model for Pool.DecSnap.
@@ -74,8 +103,8 @@ type PoolStepSpec struct {
 	// PoolExpr Pool term expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	PoolExpr PoolTermExprSpec `json:"pool_expr"`
 
-	// RootRef Shared root identity used by process and pool execution aggregates.
-	RootRef AnyRootRef `json:"root_ref"`
+	// RootRef Identity and revision of a process or pool execution aggregate.
+	RootRef AnyExecRootRef `json:"root_ref"`
 }
 
 // PoolTermAcceptSpec defines model for Pool.Term.AcceptSpec.
@@ -208,8 +237,8 @@ type PoolTermReleaseSpec struct {
 // PoolTermSpawnSpec defines model for Pool.Term.SpawnSpec.
 type PoolTermSpawnSpec struct {
 	// ProcDr Shared term identity.
-	ProcDr       AnyTermRef   `json:"proc_dr"`
-	ProcExecRefs []AnyRootRef `json:"proc_exec_refs"`
+	ProcDr       AnyTermRef       `json:"proc_dr"`
+	ProcExecRefs []AnyExecRootRef `json:"proc_exec_refs"`
 }
 
 // PoolTypeDefSnap defines model for Pool.Type.DefSnap.
@@ -267,6 +296,29 @@ type PoolTypeWithSpec struct {
 	ProcQns  []string         `json:"proc_qns"`
 }
 
+// ProcCreateProgramRequest defines model for Proc.CreateProgramRequest.
+type ProcCreateProgramRequest struct {
+	TypeQn string `json:"type_qn"`
+}
+
+// ProcCreateProgramResponse defines model for Proc.CreateProgramResponse.
+type ProcCreateProgramResponse struct {
+	// ProgRef Program aggregate identity and revision.
+	ProgRef AnyProgRootRef `json:"prog_ref"`
+}
+
+// ProcCreateTypeDefinitionRequest defines model for Proc.CreateTypeDefinitionRequest.
+type ProcCreateTypeDefinitionRequest struct {
+	Spec ProcTypeDefSpec `json:"spec"`
+}
+
+// ProcCreateTypeDefinitionResponse defines model for Proc.CreateTypeDefinitionResponse.
+type ProcCreateTypeDefinitionResponse struct {
+	// ProgRef Program aggregate identity and revision.
+	ProgRef AnyProgRootRef `json:"prog_ref"`
+	TypeId  string         `json:"type_id"`
+}
+
 // ProcDecSnap defines model for Proc.DecSnap.
 type ProcDecSnap struct {
 	// Ref Shared term identity.
@@ -283,8 +335,8 @@ type ProcDecSpec struct {
 
 // ProcExecSnap defines model for Proc.ExecSnap.
 type ProcExecSnap struct {
-	// RootRef Shared root identity used by process and pool execution aggregates.
-	RootRef AnyRootRef `json:"root_ref"`
+	// RootRef Identity and revision of a process or pool execution aggregate.
+	RootRef AnyExecRootRef `json:"root_ref"`
 }
 
 // ProcStepSpec defines model for Proc.StepSpec.
@@ -542,6 +594,11 @@ type ProcTypeWithSpec struct {
 	Choices map[string]ProcTypeExprSpec `json:"choices"`
 }
 
+// CreatePoolTypeDefinitionParams defines parameters for CreatePoolTypeDefinition.
+type CreatePoolTypeDefinitionParams struct {
+	Rn int64 `form:"rn" json:"rn"`
+}
+
 // GetPoolTypeDefinitionParams defines parameters for GetPoolTypeDefinition.
 type GetPoolTypeDefinitionParams struct {
 	Rn *int64 `form:"rn,omitempty" json:"rn,omitempty"`
@@ -592,6 +649,11 @@ type ExtendProcessDefinitionParams struct {
 	Rn int64 `form:"rn" json:"rn"`
 }
 
+// CreateProcessTypeDefinitionParams defines parameters for CreateProcessTypeDefinition.
+type CreateProcessTypeDefinitionParams struct {
+	Rn int64 `form:"rn" json:"rn"`
+}
+
 // CreateProgramTextBody defines body for CreateProgram for text/plain ContentType.
 type CreateProgramTextBody = string
 
@@ -607,8 +669,11 @@ type SpawnPoolExecutionJSONRequestBody = PoolStepSpec
 // StepPoolExecutionJSONRequestBody defines body for StepPoolExecution for application/json ContentType.
 type StepPoolExecutionJSONRequestBody = PoolStepSpec
 
+// CreatePoolProgramJSONRequestBody defines body for CreatePoolProgram for application/json ContentType.
+type CreatePoolProgramJSONRequestBody = PoolCreateProgramRequest
+
 // CreatePoolTypeDefinitionJSONRequestBody defines body for CreatePoolTypeDefinition for application/json ContentType.
-type CreatePoolTypeDefinitionJSONRequestBody = PoolTypeDefSpec
+type CreatePoolTypeDefinitionJSONRequestBody = PoolCreateTypeDefinitionRequest
 
 // ExtendPoolDefinitionJSONRequestBody defines body for ExtendPoolDefinition for application/json ContentType.
 type ExtendPoolDefinitionJSONRequestBody = PoolTermDefinitionSpec
@@ -619,11 +684,14 @@ type CreateProcessDeclarationJSONRequestBody = ProcDecSpec
 // StepProcessExecutionJSONRequestBody defines body for StepProcessExecution for application/json ContentType.
 type StepProcessExecutionJSONRequestBody = ProcStepSpec
 
-// CreateProcessTypeDefinitionJSONRequestBody defines body for CreateProcessTypeDefinition for application/json ContentType.
-type CreateProcessTypeDefinitionJSONRequestBody = ProcTypeDefSpec
-
 // ExtendProcessDefinitionJSONRequestBody defines body for ExtendProcessDefinition for application/json ContentType.
 type ExtendProcessDefinitionJSONRequestBody = ProcTermDefinitionSpec
+
+// CreateProcProgramJSONRequestBody defines body for CreateProcProgram for application/json ContentType.
+type CreateProcProgramJSONRequestBody = ProcCreateProgramRequest
+
+// CreateProcessTypeDefinitionJSONRequestBody defines body for CreateProcessTypeDefinition for application/json ContentType.
+type CreateProcessTypeDefinitionJSONRequestBody = ProcCreateTypeDefinitionRequest
 
 // CreateProgramTextRequestBody defines body for CreateProgram for text/plain ContentType.
 type CreateProgramTextRequestBody = CreateProgramTextBody
@@ -2797,8 +2865,11 @@ type ServerInterface interface {
 	// (POST /api/v1/pools/executions/steps)
 	StepPoolExecution(ctx *echo.Context) error
 
-	// (POST /api/v1/pools/types)
-	CreatePoolTypeDefinition(ctx *echo.Context) error
+	// (POST /api/v1/pools/programs)
+	CreatePoolProgram(ctx *echo.Context) error
+
+	// (POST /api/v1/pools/programs/{progId}/type-definitions)
+	CreatePoolTypeDefinition(ctx *echo.Context, progId string, params CreatePoolTypeDefinitionParams) error
 
 	// (GET /api/v1/pools/types/{id})
 	GetPoolTypeDefinition(ctx *echo.Context, id string, params GetPoolTypeDefinitionParams) error
@@ -2827,9 +2898,6 @@ type ServerInterface interface {
 	// (POST /api/v1/processes/executions/{id}/steps)
 	StepProcessExecution(ctx *echo.Context, id string) error
 
-	// (POST /api/v1/processes/types)
-	CreateProcessTypeDefinition(ctx *echo.Context) error
-
 	// (GET /api/v1/processes/types/{id})
 	GetProcessTypeDefinition(ctx *echo.Context, id string, params GetProcessTypeDefinitionParams) error
 
@@ -2844,6 +2912,12 @@ type ServerInterface interface {
 
 	// (GET /api/v1/processes/{id}/executions)
 	ListProcessExecutions(ctx *echo.Context, id string) error
+
+	// (POST /api/v1/procs/programs)
+	CreateProcProgram(ctx *echo.Context) error
+
+	// (POST /api/v1/procs/programs/{progId}/type-definitions)
+	CreateProcessTypeDefinition(ctx *echo.Context, progId string, params CreateProcessTypeDefinitionParams) error
 
 	// (POST /api/v1/programs)
 	CreateProgram(ctx *echo.Context) error
@@ -2890,12 +2964,37 @@ func (w *ServerInterfaceWrapper) StepPoolExecution(ctx *echo.Context) error {
 	return err
 }
 
-// CreatePoolTypeDefinition converts echo context to params.
-func (w *ServerInterfaceWrapper) CreatePoolTypeDefinition(ctx *echo.Context) error {
+// CreatePoolProgram converts echo context to params.
+func (w *ServerInterfaceWrapper) CreatePoolProgram(ctx *echo.Context) error {
 	var err error
 
 	// Invoke the callback with all the unmarshaled arguments
-	err = w.Handler.CreatePoolTypeDefinition(ctx)
+	err = w.Handler.CreatePoolProgram(ctx)
+	return err
+}
+
+// CreatePoolTypeDefinition converts echo context to params.
+func (w *ServerInterfaceWrapper) CreatePoolTypeDefinition(ctx *echo.Context) error {
+	var err error
+	// ------------- Path parameter "progId" -------------
+	var progId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "progId", ctx.Param("progId"), &progId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: ctx.Request().URL.RawPath == ""})
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter progId: %s", err))
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreatePoolTypeDefinitionParams
+	// ------------- Required query parameter "rn" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, true, "rn", ctx.QueryParams(), &params.Rn, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter rn: %s", err))
+	}
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.CreatePoolTypeDefinition(ctx, progId, params)
 	return err
 }
 
@@ -3090,15 +3189,6 @@ func (w *ServerInterfaceWrapper) StepProcessExecution(ctx *echo.Context) error {
 	return err
 }
 
-// CreateProcessTypeDefinition converts echo context to params.
-func (w *ServerInterfaceWrapper) CreateProcessTypeDefinition(ctx *echo.Context) error {
-	var err error
-
-	// Invoke the callback with all the unmarshaled arguments
-	err = w.Handler.CreateProcessTypeDefinition(ctx)
-	return err
-}
-
 // GetProcessTypeDefinition converts echo context to params.
 func (w *ServerInterfaceWrapper) GetProcessTypeDefinition(ctx *echo.Context) error {
 	var err error
@@ -3215,6 +3305,40 @@ func (w *ServerInterfaceWrapper) ListProcessExecutions(ctx *echo.Context) error 
 	return err
 }
 
+// CreateProcProgram converts echo context to params.
+func (w *ServerInterfaceWrapper) CreateProcProgram(ctx *echo.Context) error {
+	var err error
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.CreateProcProgram(ctx)
+	return err
+}
+
+// CreateProcessTypeDefinition converts echo context to params.
+func (w *ServerInterfaceWrapper) CreateProcessTypeDefinition(ctx *echo.Context) error {
+	var err error
+	// ------------- Path parameter "progId" -------------
+	var progId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "progId", ctx.Param("progId"), &progId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: ctx.Request().URL.RawPath == ""})
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter progId: %s", err))
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateProcessTypeDefinitionParams
+	// ------------- Required query parameter "rn" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, true, "rn", ctx.QueryParams(), &params.Rn, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter rn: %s", err))
+	}
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.CreateProcessTypeDefinition(ctx, progId, params)
+	return err
+}
+
 // CreateProgram converts echo context to params.
 func (w *ServerInterfaceWrapper) CreateProgram(ctx *echo.Context) error {
 	var err error
@@ -3275,7 +3399,8 @@ func RegisterHandlersWithOptions(router EchoRouter, si ServerInterface, options 
 	router.POST(options.BaseURL+"/api/v1/pools/executions", wrapper.CreatePoolExecution, options.OperationMiddlewares["createPoolExecution"]...)
 	router.POST(options.BaseURL+"/api/v1/pools/executions/spawns", wrapper.SpawnPoolExecution, options.OperationMiddlewares["spawnPoolExecution"]...)
 	router.POST(options.BaseURL+"/api/v1/pools/executions/steps", wrapper.StepPoolExecution, options.OperationMiddlewares["stepPoolExecution"]...)
-	router.POST(options.BaseURL+"/api/v1/pools/types", wrapper.CreatePoolTypeDefinition, options.OperationMiddlewares["createPoolTypeDefinition"]...)
+	router.POST(options.BaseURL+"/api/v1/pools/programs", wrapper.CreatePoolProgram, options.OperationMiddlewares["createPoolProgram"]...)
+	router.POST(options.BaseURL+"/api/v1/pools/programs/:progId/type-definitions", wrapper.CreatePoolTypeDefinition, options.OperationMiddlewares["createPoolTypeDefinition"]...)
 	router.GET(options.BaseURL+"/api/v1/pools/types/:id", wrapper.GetPoolTypeDefinition, options.OperationMiddlewares["getPoolTypeDefinition"]...)
 	router.GET(options.BaseURL+"/api/v1/pools/:id/declaration", wrapper.GetPoolAssociatedDeclaration, options.OperationMiddlewares["getPoolAssociatedDeclaration"]...)
 	router.GET(options.BaseURL+"/api/v1/pools/:id/definition", wrapper.GetPoolDefinition, options.OperationMiddlewares["getPoolDefinition"]...)
@@ -3285,12 +3410,13 @@ func RegisterHandlersWithOptions(router EchoRouter, si ServerInterface, options 
 	router.GET(options.BaseURL+"/api/v1/processes/declarations/:id", wrapper.GetProcessDeclaration, options.OperationMiddlewares["getProcessDeclaration"]...)
 	router.GET(options.BaseURL+"/api/v1/processes/executions/:id", wrapper.GetProcessExecution, options.OperationMiddlewares["getProcessExecution"]...)
 	router.POST(options.BaseURL+"/api/v1/processes/executions/:id/steps", wrapper.StepProcessExecution, options.OperationMiddlewares["stepProcessExecution"]...)
-	router.POST(options.BaseURL+"/api/v1/processes/types", wrapper.CreateProcessTypeDefinition, options.OperationMiddlewares["createProcessTypeDefinition"]...)
 	router.GET(options.BaseURL+"/api/v1/processes/types/:id", wrapper.GetProcessTypeDefinition, options.OperationMiddlewares["getProcessTypeDefinition"]...)
 	router.GET(options.BaseURL+"/api/v1/processes/:id/declaration", wrapper.GetProcessAssociatedDeclaration, options.OperationMiddlewares["getProcessAssociatedDeclaration"]...)
 	router.GET(options.BaseURL+"/api/v1/processes/:id/definition", wrapper.GetProcessDefinition, options.OperationMiddlewares["getProcessDefinition"]...)
 	router.PATCH(options.BaseURL+"/api/v1/processes/:id/definition", wrapper.ExtendProcessDefinition, options.OperationMiddlewares["extendProcessDefinition"]...)
 	router.GET(options.BaseURL+"/api/v1/processes/:id/executions", wrapper.ListProcessExecutions, options.OperationMiddlewares["listProcessExecutions"]...)
+	router.POST(options.BaseURL+"/api/v1/procs/programs", wrapper.CreateProcProgram, options.OperationMiddlewares["createProcProgram"]...)
+	router.POST(options.BaseURL+"/api/v1/procs/programs/:progId/type-definitions", wrapper.CreateProcessTypeDefinition, options.OperationMiddlewares["createProcessTypeDefinition"]...)
 	router.POST(options.BaseURL+"/api/v1/programs", wrapper.CreateProgram, options.OperationMiddlewares["createProgram"]...)
 
 }

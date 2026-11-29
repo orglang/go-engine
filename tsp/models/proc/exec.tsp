@@ -1,10 +1,10 @@
-import "../any/root.tsp";
+import "../any/exec/root.tsp";
 import "./term/expr.tsp";
 
 namespace OrgLang.Proc;
 
 model ExecSnap {
-  root_ref: Any.RootRef;
+  root_ref: Any.Exec.RootRef;
 }
 
 model StepSpec {

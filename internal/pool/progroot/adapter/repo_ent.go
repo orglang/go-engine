@@ -7,6 +7,7 @@ import (
 	"reflect"
 
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/ent"
@@ -24,16 +25,16 @@ func NewDaoEnt(client *ent.Client, log *slog.Logger) progroot.Repo {
 	return &daoEnt{client: client, log: log.With(name)}
 }
 
-func (dao *daoEnt) AddRef(ctx context.Context, conn tx.Conn, ref progroot.RootRef) error {
-	err := dao.client.ProgRoot.Create().
-		SetID(ref.ProgID.String()).
-		SetProgRn(int64(ref.ProgRN)).
-		Exec(entpgx.WithConn(ctx, conn.Pgx))
+func (dao *daoEnt) AddRef(ctx context.Context, conn tx.Conn, ref progroot.RootRef, providerTypeQN uniqsym.ADT) error {
+	const query = `
+INSERT INTO pool_prog_roots (prog_id, prog_rn, provider_type_qn)
+VALUES ($1, $2, $3)
+`
+	_, err := conn.Pgx.Exec(ctx, query, ref.ProgID.String(), int64(ref.ProgRN), uniqsym.ConvertToString(providerTypeQN))
 	if err != nil {
-		dao.log.Error("query execution failed", slog.Any("ref", ref))
-		return err
+		dao.log.Error("program creation failed", slog.Any("ref", ref), slog.Any("providerTypeQN", providerTypeQN), slog.Any("error", err))
 	}
-	return nil
+	return err
 }
 
 func (dao *daoEnt) TouchRef(ctx context.Context, conn tx.Conn, ref progroot.RootRef) error {
@@ -49,7 +50,7 @@ func (dao *daoEnt) TouchRef(ctx context.Context, conn tx.Conn, ref progroot.Root
 		return err
 	}
 	if updated == 0 {
-		return fmt.Errorf("concurrent modification: %v", ref)
+		return fmt.Errorf("%w: %v", progroot.ErrConcurrentModification, ref)
 	}
 	return nil
 }

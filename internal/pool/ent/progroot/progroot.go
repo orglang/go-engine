@@ -13,6 +13,8 @@ const (
 	FieldID = "prog_id"
 	// FieldProgRn holds the string denoting the prog_rn field in the database.
 	FieldProgRn = "prog_rn"
+	// FieldProviderTypeQn holds the string denoting the provider_type_qn field in the database.
+	FieldProviderTypeQn = "provider_type_qn"
 	// Table holds the table name of the progroot in the database.
 	Table = "pool_prog_roots"
 )
@@ -21,6 +23,7 @@ const (
 var Columns = []string{
 	FieldID,
 	FieldProgRn,
+	FieldProviderTypeQn,
 }
 
 // ValidColumn reports if the column name is valid (part of the table columns).
@@ -44,4 +47,9 @@ func ByID(opts ...sql.OrderTermOption) OrderOption {
 // ByProgRn orders the results by the prog_rn field.
 func ByProgRn(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldProgRn, opts...).ToFunc()
+}
+
+// ByProviderTypeQn orders the results by the provider_type_qn field.
+func ByProviderTypeQn(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldProviderTypeQn, opts...).ToFunc()
 }

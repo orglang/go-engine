@@ -4,7 +4,10 @@ import "@typespec/openapi3";
 import "./models/any/type.tsp";
 import "./models/any/type/link.tsp";
 import "./models/any/term.tsp";
-import "./models/any/root.tsp";
+import "./models/any/exec/root.tsp";
+import "./models/any/prog/root.tsp";
+import "./models/proc/program.tsp";
+import "./models/pool/program.tsp";
 import "./models/any/comm/var.tsp";
 import "./models/any/eval.tsp";
 import "./models/proc/type/expr.tsp";
@@ -56,14 +59,23 @@ model NoContent {
 @route("/programs")
 op createProgram(@body source: string): CreatedNoBody;
 
-// Pool type definitions
+// Pool Programs
 
-/** Create a pool-level type definition and return its identity. */
+/** Create a Pool Program independently from its Type Definition. */
 @post
-@route("/pools/types")
+@route("/pools/programs")
+op createPoolProgram(
+  @body request: Pool.CreateProgramRequest,
+): Created<Pool.CreateProgramResponse>;
+
+/** Add a Type Definition to an existing Pool Program using its expected revision. */
+@post
+@route("/pools/programs/{progId}/type-definitions")
 op createPoolTypeDefinition(
-  @body spec: Pool.Type.DefSpec,
-): Created<Any.TypeRef>;
+  @path progId: string,
+  @query rn: int64,
+  @body request: Pool.CreateTypeDefinitionRequest,
+): Created<Pool.CreateTypeDefinitionResponse>;
 
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
 @get
@@ -96,7 +108,7 @@ op getProcessAssociatedDeclaration(
 /** List execution identities associated with a process. */
 @get
 @route("/processes/{id}/executions")
-op listProcessExecutions(@path id: string): Ok<Any.RootRef[]>;
+op listProcessExecutions(@path id: string): Ok<Any.Exec.RootRef[]>;
 
 /** Get a process execution; omit rn to select the latest available revision. */
 @get
@@ -108,14 +120,23 @@ op getProcessExecution(@path id: string, @query rn?: int64): Ok<Proc.ExecSnap>;
 @route("/processes/executions/{id}/steps")
 op stepProcessExecution(@path id: string, @body spec: Proc.StepSpec): OkNoBody;
 
-// Process type definitions
+// Process Programs
 
-/** Create a process type definition and return its identity. */
+/** Create a Proc Program independently from its Type Definition. */
 @post
-@route("/processes/types")
+@route("/procs/programs")
+op createProcProgram(
+  @body request: Proc.CreateProgramRequest,
+): Created<Proc.CreateProgramResponse>;
+
+/** Add a Type Definition to an existing Proc Program using its expected revision. */
+@post
+@route("/procs/programs/{progId}/type-definitions")
 op createProcessTypeDefinition(
-  @body spec: Proc.Type.DefSpec,
-): Created<Any.TypeRef>;
+  @path progId: string,
+  @query rn: int64,
+  @body request: Proc.CreateTypeDefinitionRequest,
+): Created<Proc.CreateTypeDefinitionResponse>;
 
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
 @get
@@ -177,12 +198,12 @@ op extendPoolDefinition(
 /** List execution identities associated with a pool. */
 @get
 @route("/pools/{id}/executions")
-op listPoolExecutions(@path id: string): Ok<Any.RootRef[]>;
+op listPoolExecutions(@path id: string): Ok<Any.Exec.RootRef[]>;
 
 /** Create a pool execution and return its identity. */
 @post
 @route("/pools/executions")
-op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.RootRef>;
+op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.Exec.RootRef>;
 
 /** Apply a batch of steps to pool executions. */
 @post
@@ -192,4 +213,4 @@ op stepPoolExecution(@body spec: Pool.StepSpec): NoContent;
 /** Spawn a child execution from a pool execution and return its identity. */
 @post
 @route("/pools/executions/spawns")
-op spawnPoolExecution(@body spec: Pool.StepSpec): Created<Any.RootRef>;
+op spawnPoolExecution(@body spec: Pool.StepSpec): Created<Any.Exec.RootRef>;

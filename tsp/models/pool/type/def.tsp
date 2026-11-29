@@ -5,7 +5,7 @@ namespace OrgLang.Pool.Type;
 
 model DefSpec {
   /** Local name within the owning Program's namespace. */
-  name: string;
+  type_name: string;
   expr: ExprSpec;
 }
 

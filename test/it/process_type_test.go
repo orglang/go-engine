@@ -16,18 +16,33 @@ type programReference struct {
 	ProgRN int64  `json:"prog_rn"`
 }
 
+type processTypeSnapshot struct {
+	Spec processTypeSpec `json:"spec"`
+}
+
+type processTypeSpec struct {
+	TypeQN string `json:"type_qn"`
+}
+
 func TestIntegrationCreateProgramAndAttachProcessType(t *testing.T) {
 	t.Parallel()
-
 	h := newTestHarness(t)
 	typeQN := fmt.Sprintf("integration.provider.%s", xid.New().String())
 	typeDefQN := fmt.Sprintf("integration.process.type.%s", xid.New().String())
 
 	programPayload, err := json.Marshal(map[string]string{"type_qn": typeQN})
 	require.NoError(t, err)
-	programResponse, err := h.Client.Post(h.BaseURL+"/api/v1/procs/programs", "application/json", bytes.NewReader(programPayload))
+	programRequest, err := http.NewRequestWithContext(
+		t.Context(),
+		http.MethodPost,
+		h.BaseURL+"/api/v1/procs/programs",
+		bytes.NewReader(programPayload),
+	)
 	require.NoError(t, err)
-	defer programResponse.Body.Close()
+	programRequest.Header.Set("Content-Type", "application/json")
+	programResponse, err := h.Client.Do(programRequest)
+	require.NoError(t, err)
+	defer func() { require.NoError(t, programResponse.Body.Close()) }()
 	require.Equal(t, http.StatusCreated, programResponse.StatusCode)
 
 	var createdProgram struct {
@@ -45,9 +60,17 @@ func TestIntegrationCreateProgramAndAttachProcessType(t *testing.T) {
 	})
 	require.NoError(t, err)
 	typeDefinitionURL := fmt.Sprintf("%s/api/v1/procs/programs/%s/type-definitions", h.BaseURL, createdProgram.ProgRef.ProgID)
-	typeDefinitionResponse, err := h.Client.Post(typeDefinitionURL, "application/json", bytes.NewReader(typeDefinitionPayload))
+	typeDefinitionRequest, err := http.NewRequestWithContext(
+		t.Context(),
+		http.MethodPost,
+		typeDefinitionURL,
+		bytes.NewReader(typeDefinitionPayload),
+	)
 	require.NoError(t, err)
-	defer typeDefinitionResponse.Body.Close()
+	typeDefinitionRequest.Header.Set("Content-Type", "application/json")
+	typeDefinitionResponse, err := h.Client.Do(typeDefinitionRequest)
+	require.NoError(t, err)
+	defer func() { require.NoError(t, typeDefinitionResponse.Body.Close()) }()
 	require.Equal(t, http.StatusCreated, typeDefinitionResponse.StatusCode)
 
 	var createdTypeDefinition struct {
@@ -59,15 +82,18 @@ func TestIntegrationCreateProgramAndAttachProcessType(t *testing.T) {
 	require.Equal(t, createdProgram.ProgRef.ProgID, createdTypeDefinition.ProgRef.ProgID)
 	require.EqualValues(t, 2, createdTypeDefinition.ProgRef.ProgRN)
 
-	retrieved, err := h.Client.Get(fmt.Sprintf("%s/api/v1/processes/types/%s", h.BaseURL, createdTypeDefinition.TypeID))
+	retrievalRequest, err := http.NewRequestWithContext(
+		t.Context(),
+		http.MethodGet,
+		fmt.Sprintf("%s/api/v1/processes/types/%s", h.BaseURL, createdTypeDefinition.TypeID),
+		nil,
+	)
 	require.NoError(t, err)
-	defer retrieved.Body.Close()
+	retrieved, err := h.Client.Do(retrievalRequest)
+	require.NoError(t, err)
+	defer func() { require.NoError(t, retrieved.Body.Close()) }()
 	require.Equal(t, http.StatusOK, retrieved.StatusCode)
-	var snapshot struct {
-		Spec struct {
-			TypeQN string `json:"type_qn"`
-		} `json:"spec"`
-	}
+	var snapshot processTypeSnapshot
 	require.NoError(t, json.NewDecoder(retrieved.Body).Decode(&snapshot))
 	require.Equal(t, typeDefQN, snapshot.Spec.TypeQN)
 }

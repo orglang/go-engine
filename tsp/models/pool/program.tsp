@@ -17,5 +17,5 @@ model CreateTypeDefinitionRequest {
 
 model CreateTypeDefinitionResponse {
   type_id: string;
-  prog_ref: Any.ProgRef;
+  prog_ref: Any.Prog.RootRef;
 }

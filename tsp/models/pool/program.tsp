@@ -1,4 +1,5 @@
 import "../any/prog/root.tsp";
+import "../any/term-name.tsp";
 import "../any/term/var.tsp";
 import "./type/def.tsp";
 
@@ -22,10 +23,7 @@ model CreateTypeDefinitionResponse {
 }
 
 model CreateTermDeclarationRequest {
-  @minLength(1)
-  @maxLength(512)
-  @pattern("^[0-9A-Za-z_-]+(\\.[0-9A-Za-z_-]+)*$")
-  term_qn: string;
+  term_name: Any.TermName;
   liab_var: Any.Term.VarSpec;
   asset_vars: Any.Term.VarSpec[];
 }

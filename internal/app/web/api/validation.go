@@ -6,7 +6,7 @@ import (
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 )
 
-var qualifiedNamePattern = regexp.MustCompile(`^[0-9A-Za-z_-]+(\\.[0-9A-Za-z_-]+)*$`)
+var qualifiedNamePattern = regexp.MustCompile(`^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$`)
 
 func (dto ProcTypeDefSpec) Validate() error {
 	return validation.ValidateStruct(&dto,

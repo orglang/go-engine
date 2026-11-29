@@ -47,7 +47,7 @@ var Package = do.Package(
 		}
 		return termdec.NewService(termDecRepo, progRootRepo, typeDefRepo, transactor, logger), nil
 	}),
-	do.Lazy[*Controller](func(i do.Injector) (*Controller, error) {
+	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		api, err := do.Invoke[termdec.API](i)
 		if err != nil {
 			return nil, err

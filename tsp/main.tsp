@@ -1,10 +1,10 @@
 import "@typespec/http";
 import "@typespec/openapi3";
 
-import "./models/any/type.tsp";
 import "./models/any/type/link.tsp";
-import "./models/any/term.tsp";
 import "./models/any/term/var.tsp";
+import "./models/any/term-name.tsp";
+import "./models/any/type-name.tsp";
 import "./models/any/exec/root.tsp";
 import "./models/any/prog/root.tsp";
 import "./models/proc/program.tsp";
@@ -175,7 +175,7 @@ op extendProcessDefinition(
   @path id: string,
   @query rn: int64,
   @body extension: Proc.Term.DefinitionSpec,
-): Ok<Any.TermRef>;
+): Ok<Any.Prog.RootRef>;
 
 // Pool declarations and executions
 
@@ -202,7 +202,7 @@ op extendPoolDefinition(
   @path id: string,
   @query rn: int64,
   @body extension: Pool.Term.DefinitionSpec,
-): Ok<Any.TermRef>;
+): Ok<Any.Prog.RootRef>;
 
 /** List execution identities associated with a pool. */
 @get

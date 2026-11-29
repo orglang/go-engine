@@ -70,7 +70,7 @@ func validateTermAssetVars(value any) error {
 
 func (dto ProcCreateTermDeclarationRequest) Validate() error {
 	return validation.ValidateStruct(&dto,
-		validation.Field(&dto.TermQn, qualifiedNameRules...),
+		validation.Field(&dto.TermName, nameRules...),
 		validation.Field(&dto.LiabVar, validation.By(func(any) error {
 			return dto.LiabVar.Validate()
 		})),
@@ -80,7 +80,7 @@ func (dto ProcCreateTermDeclarationRequest) Validate() error {
 
 func (dto PoolCreateTermDeclarationRequest) Validate() error {
 	return validation.ValidateStruct(&dto,
-		validation.Field(&dto.TermQn, qualifiedNameRules...),
+		validation.Field(&dto.TermName, nameRules...),
 		validation.Field(&dto.LiabVar, validation.By(func(any) error {
 			return dto.LiabVar.Validate()
 		})),

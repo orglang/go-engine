@@ -38,12 +38,11 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	providerTypeQN := fmt.Sprintf("integration.provider.%s", xid.New().String())
 	progID, progRN := createProcessProgram(t, client, providerTypeQN)
-	typeQN := providerTypeQN
 
 	var expr api.ProcTypeExprSpec
 	require.NoError(t, expr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}))
 	typeDefinitionBody := api.CreateProcessTypeDefinitionJSONRequestBody{
-		Spec: api.ProcTypeDefSpec{TypeQn: typeQN, TypeExpr: expr},
+		Spec: api.ProcTypeDefSpec{TypeQn: providerTypeQN, TypeExpr: expr},
 	}
 
 	createdTypeDefinition, err := client.CreateProcessTypeDefinitionWithResponse(
@@ -73,7 +72,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 			TypeId: createdTypeDefinition.JSON201.TypeId,
 		},
 		Spec: api.ProcTypeDefSpec{
-			TypeQn:   typeQN,
+			TypeQn:   providerTypeQN,
 			TypeExpr: expr,
 		},
 	}

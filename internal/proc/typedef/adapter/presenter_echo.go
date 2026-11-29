@@ -62,7 +62,7 @@ func (p *echoPresenter) PostOne(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
-	snap, err := p.api.Create(ctx, progRef.ProgID, typedef.DefSpec{TypeQN: qn, TypeExpr: typedef.OneSpec{}})
+	snap, err := p.api.Create(ctx, progRef, typedef.DefSpec{TypeQN: qn, TypeExpr: typedef.OneSpec{}})
 	if err != nil {
 		return err
 	}

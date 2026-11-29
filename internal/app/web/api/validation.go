@@ -7,7 +7,16 @@ import (
 )
 
 var (
-	qualifiedNamePattern = regexp.MustCompile(`^[0-9A-Za-z_-]{1,256}(\.[0-9A-Za-z_-]{1,256})*$`)
+	qualifiedNamePattern = regexp.MustCompile(`^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*package api
+
+import (
+	"regexp"
+
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+)
+
+var (
+	)
 	namePattern          = regexp.MustCompile(`^[0-9A-Za-z_-]+$`)
 )
 

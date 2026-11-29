@@ -244,15 +244,6 @@ type PoolTypeLinkSpec struct {
 	Link AnyTypeLinkSpec `json:"link"`
 }
 
-// PoolTypeLolliSpec defines model for Pool.Type.LolliSpec.
-type PoolTypeLolliSpec struct {
-	// ContExpr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
-	ContExpr PoolTypeExprSpec `json:"cont_expr"`
-
-	// ValExpr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
-	ValExpr PoolTypeExprSpec `json:"val_expr"`
-}
-
 // PoolTypeOneSpec defines model for Pool.Type.OneSpec.
 type PoolTypeOneSpec = map[string]any
 
@@ -261,15 +252,6 @@ type PoolTypePlusSpec struct {
 	// ContExpr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr PoolTypeExprSpec `json:"cont_expr"`
 	ProcQns  []string         `json:"proc_qns"`
-}
-
-// PoolTypeTensorSpec defines model for Pool.Type.TensorSpec.
-type PoolTypeTensorSpec struct {
-	// ContExpr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
-	ContExpr PoolTypeExprSpec `json:"cont_expr"`
-
-	// ValExpr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
-	ValExpr PoolTypeExprSpec `json:"val_expr"`
 }
 
 // PoolTypeUpSpec defines model for Pool.Type.UpSpec.
@@ -1486,74 +1468,6 @@ func (t *PoolTypeExprSpec) MergePoolTypeWithSpec(v PoolTypeWithSpec) error {
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"kind":"with"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPoolTypeTensorSpec returns the union data inside the PoolTypeExprSpec as a PoolTypeTensorSpec
-func (t PoolTypeExprSpec) AsPoolTypeTensorSpec() (PoolTypeTensorSpec, error) {
-	var body PoolTypeTensorSpec
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPoolTypeTensorSpec overwrites any union data inside the PoolTypeExprSpec as the provided PoolTypeTensorSpec
-func (t *PoolTypeExprSpec) FromPoolTypeTensorSpec(v PoolTypeTensorSpec) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"kind":"tensor"}`))
-	t.union = b
-	return err
-}
-
-// MergePoolTypeTensorSpec performs a merge with any union data inside the PoolTypeExprSpec, using the provided PoolTypeTensorSpec
-func (t *PoolTypeExprSpec) MergePoolTypeTensorSpec(v PoolTypeTensorSpec) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"kind":"tensor"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPoolTypeLolliSpec returns the union data inside the PoolTypeExprSpec as a PoolTypeLolliSpec
-func (t PoolTypeExprSpec) AsPoolTypeLolliSpec() (PoolTypeLolliSpec, error) {
-	var body PoolTypeLolliSpec
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPoolTypeLolliSpec overwrites any union data inside the PoolTypeExprSpec as the provided PoolTypeLolliSpec
-func (t *PoolTypeExprSpec) FromPoolTypeLolliSpec(v PoolTypeLolliSpec) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"kind":"lolli"}`))
-	t.union = b
-	return err
-}
-
-// MergePoolTypeLolliSpec performs a merge with any union data inside the PoolTypeExprSpec, using the provided PoolTypeLolliSpec
-func (t *PoolTypeExprSpec) MergePoolTypeLolliSpec(v PoolTypeLolliSpec) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"kind":"lolli"}`))
 	if err != nil {
 		return err
 	}
@@ -2848,13 +2762,11 @@ func (t ProcTypeExprSpec) ValueByDiscriminator() (any, error) {
 		return t.AsProcTypeDownSpec()
 	case "link":
 		return t.AsProcTypeLinkSpec()
-	case "lolli":
 		return t.AsProcTypeLolliSpec()
 	case "one":
 		return t.AsProcTypeOneSpec()
 	case "plus":
 		return t.AsProcTypePlusSpec()
-	case "tensor":
 		return t.AsProcTypeTensorSpec()
 	case "up":
 		return t.AsProcTypeUpSpec()

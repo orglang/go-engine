@@ -7,11 +7,13 @@ import (
 	"testing"
 
 	"github.com/labstack/echo/v5"
+
+	webapi "orglang/go-engine/internal/app/web/api"
 )
 
 type generatedDeclarationControllerStub struct{}
 
-func (generatedDeclarationControllerStub) CreatePoolTermDeclaration(c *echo.Context) error {
+func (generatedDeclarationControllerStub) CreatePoolTermDeclaration(c *echo.Context, _ string, _ webapi.CreatePoolTermDeclarationParams) error {
 	return c.NoContent(http.StatusCreated)
 }
 

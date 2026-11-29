@@ -3,7 +3,7 @@ package adapter
 import (
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/seqnum"
-	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/symbol"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
@@ -14,7 +14,7 @@ type TypeRefView struct {
 }
 
 type DefSpecView struct {
-	TypeQN string `json:"type_qn"`
+	TypeName string `json:"type_name"`
 }
 
 type DefSnapView struct {
@@ -27,6 +27,6 @@ func ViewFromDefSnap(snap typedef.DefSnap) DefSnapView {
 	view.TypeRef.TypeID = snap.TypeID
 	view.TypeRef.ProgID = snap.ProgRef.ProgID
 	view.TypeRef.ProgRN = snap.ProgRef.ProgRN
-	view.DefSpec.TypeQN = uniqsym.ConvertToString(snap.DefSpec.TypeQN)
+	view.DefSpec.TypeName = symbol.ConvertToString(snap.DefSpec.TypeName)
 	return view
 }

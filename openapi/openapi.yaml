@@ -1277,16 +1277,6 @@ components:
           type: string
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.ExprSpec'
-    Proc.Type.ChoiceSpec:
-      type: object
-      required:
-        - lab_qn
-        - cont_expr
-      properties:
-        lab_qn:
-          type: string
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Type.ExprSpec'
     Proc.Type.DefSnap:
       type: object
       required:
@@ -1362,9 +1352,9 @@ components:
         - choices
       properties:
         choices:
-          type: array
-          items:
-            $ref: '#/components/schemas/Proc.Type.ChoiceSpec'
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/Proc.Type.ExprSpec'
     Proc.Type.TensorSpec:
       type: object
       required:
@@ -1388,9 +1378,9 @@ components:
         - choices
       properties:
         choices:
-          type: array
-          items:
-            $ref: '#/components/schemas/Proc.Type.ChoiceSpec'
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/Proc.Type.ExprSpec'
 servers:
   - url: http://localhost:8080
     description: Local development server

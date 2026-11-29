@@ -94,7 +94,7 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 }
 
 func poolTypeDefSpecToCore(dto webapi.PoolTypeDefSpec) (typedef.DefSpec, error) {
-	name, err := symbol.ConvertFromString(dto.Name)
+	name, err := symbol.ConvertFromString(dto.TypeName)
 	if err != nil {
 		return typedef.DefSpec{}, err
 	}

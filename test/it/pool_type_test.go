@@ -46,7 +46,7 @@ func TestIntegrationCreateProgramAndAttachPoolType(t *testing.T) {
 		},
 	})
 	require.NoError(t, err)
-	typeDefinitionURL := fmt.Sprintf("%s/api/v1/pools/programs/%s/type-definitions", h.BaseURL, createdProgram.ProgRef.ProgID)
+	typeDefinitionURL := fmt.Sprintf("%s/api/v1/pools/programs/%s/type-definitions?rn=%d", h.BaseURL, createdProgram.ProgRef.ProgID, createdProgram.ProgRef.ProgRN)
 	typeDefinitionRequest, err := http.NewRequestWithContext(
 		t.Context(),
 		http.MethodPost,

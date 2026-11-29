@@ -1,0 +1,117 @@
+package adapter
+
+import (
+	"context"
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+
+	"github.com/labstack/echo/v5"
+
+	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/pool/termdec/core"
+)
+
+type poolRequestContextKey struct{}
+
+func TestCreatePoolTermDeclarationHandler(t *testing.T) {
+	t.Run("creates a declaration under the supplied Program revision", func(t *testing.T) {
+		progID := identity.New()
+		api := &poolDecAPIStub{}
+		e := echo.New()
+		h := newControllerEcho(api)
+		e.POST(poolTermDeclarationRoute, h.CreatePoolTermDeclaration)
+
+		const body = `{
+			"asset_vars": [{"comm_ph": "asset", "type_qn": "example.Asset"}],
+			"liab_var": {"comm_ph": "liability", "type_qn": "example.Liability"},
+			"term_qn": "example.PoolTerm"
+		}`
+		requestCtx := context.WithValue(context.Background(), poolRequestContextKey{}, "request-context")
+		path := "/api/v1/pools/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
+		req := httptest.NewRequestWithContext(requestCtx, http.MethodPost, path, strings.NewReader(body))
+		req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)
+		rec := httptest.NewRecorder()
+		e.ServeHTTP(rec, req)
+		if rec.Code != http.StatusCreated {
+			t.Fatalf("unexpected status: got %d, want %d; body: %s", rec.Code, http.StatusCreated, rec.Body.String())
+		}
+		if !api.called {
+			t.Fatal("declaration API was not called")
+		}
+		if got := api.ctx.Value(poolRequestContextKey{}); got != "request-context" {
+			t.Fatalf("API did not receive request context: got %v", got)
+		}
+		if api.expectedRoot.ProgID != progID || api.expectedRoot.ProgRN != 10 {
+			t.Fatalf("unexpected expected Program reference: %+v", api.expectedRoot)
+		}
+		if got := uniqsym.ConvertToString(api.spec.TermQN); got != "example.PoolTerm" {
+			t.Errorf("unexpected term qn: got %q", got)
+		}
+		if got := uniqsym.ConvertToString(api.spec.LiabVar.TypeQN); got != "example.Liability" {
+			t.Errorf("unexpected liability type qn: got %q", got)
+		}
+		if got := string(api.spec.LiabVar.ChnlPH); got != "liability" {
+			t.Errorf("unexpected liability channel: got %q", got)
+		}
+		if len(api.spec.AssetVars) != 1 || uniqsym.ConvertToString(api.spec.AssetVars[0].TypeQN) != "example.Asset" {
+			t.Errorf("unexpected asset vars: %+v", api.spec.AssetVars)
+		}
+
+		var response struct {
+			TermID string `json:"term_id"`
+			ProgRef struct {
+				ProgID string `json:"prog_id"`
+				ProgRN int64  `json:"prog_rn"`
+			} `json:"prog_ref"`
+		}
+		if err := json.NewDecoder(rec.Body).Decode(&response); err != nil {
+			t.Fatalf("decode response: %v", err)
+		}
+		if response.ProgRef.ProgID != identity.ConvertToString(progID) || response.ProgRef.ProgRN != 11 {
+			t.Errorf("unexpected Program reference in response: %+v", response.ProgRef)
+		}
+		if response.TermID == "" {
+			t.Fatal("response omitted Term ID")
+		}
+	})
+
+	t.Run("rejects invalid DTO before creating", func(t *testing.T) {
+		progID := identity.New()
+		api := &poolDecAPIStub{}
+		e := echo.New()
+		h := newControllerEcho(api)
+		e.POST(poolTermDeclarationRoute, h.CreatePoolTermDeclaration)
+
+		const body = `{"asset_vars":[],"liab_var":{"comm_ph":"liability","type_qn":""},"term_qn":"example.PoolTerm"}`
+		path := "/api/v1/pools/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
+		req := httptest.NewRequestWithContext(context.Background(), http.MethodPost, path, strings.NewReader(body))
+		req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)
+		rec := httptest.NewRecorder()
+		e.ServeHTTP(rec, req)
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("unexpected status: got %d, want %d; body: %s", rec.Code, http.StatusBadRequest, rec.Body.String())
+		}
+		if api.called {
+			t.Fatal("declaration API was called for an invalid request")
+		}
+	})
+}
+
+type poolDecAPIStub struct {
+	core.API
+	called       bool
+	spec         core.DecSpec
+	expectedRoot progroot.RootRef
+	ctx          context.Context
+}
+
+func (s *poolDecAPIStub) Create(ctx context.Context, expectedRoot progroot.RootRef, spec core.DecSpec) (identity.ADT, progroot.RootRef, error) {
+	s.called, s.spec, s.expectedRoot, s.ctx = true, spec, expectedRoot, ctx
+	return identity.New(), progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: expectedRoot.ProgRN + 1}, nil
+}

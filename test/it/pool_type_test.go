@@ -38,12 +38,11 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 
 	providerTypeQN := fmt.Sprintf("integration.pool.provider.%s", xid.New().String())
 	progID, progRN := createPoolProgram(t, client, providerTypeQN)
-	typeQN := providerTypeQN
 
 	var expr api.PoolTypeExprSpec
 	require.NoError(t, expr.FromPoolTypeOneSpec(api.PoolTypeOneSpec{}))
 	typeDefinitionBody := api.CreatePoolTypeDefinitionJSONRequestBody{
-		Spec: api.PoolTypeDefSpec{Qn: typeQN, Expr: expr},
+		Spec: api.PoolTypeDefSpec{Qn: providerTypeQN, Expr: expr},
 	}
 
 	createdTypeDefinition, err := client.CreatePoolTypeDefinitionWithResponse(

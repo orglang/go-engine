@@ -65,10 +65,6 @@ type generatedServer struct {
 	handler GeneratedController
 }
 
-func (s generatedServer) CreateProcessTypeDefinition(c *echo.Context) error {
-	return s.handler.CreateProcessTypeDefinition(c)
-}
-
 func (s generatedServer) GetProcessTypeDefinition(c *echo.Context, id string, params webapi.GetProcessTypeDefinitionParams) error {
 	return s.handler.GetProcessTypeDefinition(c, id, params)
 }

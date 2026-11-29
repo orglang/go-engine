@@ -95,7 +95,7 @@ Go has no private or public files. Visibility is determined by identifier capita
 - Treat generated DTOs as the transport contract; do not introduce parallel VO/VP types that merely duplicate a DTO to attach validation rules or carry the same data.
 - Express constraints in TypeSpec/OpenAPI when the schema language and generator can represent them. Keep that schema as the source of truth for constraints that are part of the public API contract.
 - For additional structural validation that cannot be expressed in the schema, prefer a handwritten `Validate() error` method on the generated DTO when the DTO's Go package is owned by this repository and can contain handwritten files. Put the method in a separate, non-generated file in the same package (for example, `validation.go`); never edit generated files.
-- Keep reusable ozzo rules and `Validate() error` methods beside the Value Object that owns the constraint, following the `go-sdk` pattern. DTO validation should parse/construct the corresponding Value Object and call its `Validate()` method instead of copying its rules.
+- Define reusable ozzo rule sets beside the Value Object that owns the constraint, following the `go-sdk` pattern. Expose package-level slices such as `Optional` and `Required` (and conditional variants where needed). DTO `Validate() error` methods should compose those rules with `validation.ValidateStruct`; do not add `Validate()` methods to Value Objects solely to wrap their rule slices or copy the rules into DTO packages.
 - Use ozzo-validation for Value Object and structural validation where it improves clarity; keep core/application business operations independent of the validation library. Keep validation rules cohesive and avoid duplicating constraints already enforced by generated schema validation.
 - If the generated DTO package is external, generated into a package that must remain generated-only, or otherwise cannot safely host handwritten files, validate the DTO in the owning adapter with a focused function. Do not create a duplicate VP type just to obtain a `Validate()` method.
 - Keep state-dependent checks and domain invariants in core. Adapter validation must not become the only enforcement point for domain rules.
@@ -103,6 +103,6 @@ Go has no private or public files. Visibility is determined by identifier capita
 - Name handwritten validation files `validation.go` (or a domain-specific `<name>_validation.go` when needed); do not lead with the validator library name.
 - Validate a request after binding and before converting it to engine-owned models or invoking an application operation.
 - Keep converters focused on conversion. Core operations must independently enforce state-dependent invariants even when an adapter performs an early check.
-- Use package-local reusable rule sets next to their Value Objects and table-driven tests for valid, invalid, and boundary values. Cover conditional branches and nested collections where applicable.
+- Use package-level reusable rule slices next to their Value Objects and table-driven tests for valid, invalid, and boundary values. Cover conditional branches and nested collections where applicable.
 
 See [ADR-0005](adr/0005-validation-boundaries.md) for the validation boundaries and rationale.

@@ -22,7 +22,6 @@ import (
 )
 
 const (
-	postgresImage    = "postgres:17.11-alpine3.24"
 	templateDatabase = "it_template"
 	postgresUser     = "postgres"
 	postgresPassword = "postgres"

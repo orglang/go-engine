@@ -50,7 +50,7 @@ func (dao *daoEnt) TouchRef(ctx context.Context, conn tx.Conn, ref progroot.Root
 		return err
 	}
 	if updated == 0 {
-		return fmt.Errorf("concurrent modification: %v", ref)
+		return fmt.Errorf("%w: %v", progroot.ErrConcurrentModification, ref)
 	}
 	return nil
 }

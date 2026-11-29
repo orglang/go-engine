@@ -4,9 +4,7 @@ import "./type/def.tsp";
 namespace OrgLang.Pool;
 
 model CreateProgramRequest {
-  /**
-   * Namespace owned by this Program.
-   */
+  /** Namespace owned by this Program. */
   prog_ns: string;
 }
 

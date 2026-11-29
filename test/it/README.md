@@ -1,8 +1,9 @@
 # Integration tests
 
-The package uses one PostgreSQL Testcontainer per test process. The container and
-migration template are initialized lazily on the first test that needs a database;
-tests that only exercise HTTP adapters do not require Docker.
+The package starts one PostgreSQL Testcontainer and initializes its migration
+template before running tests. All tests in this package therefore require Docker
+(or a compatible Testcontainers runtime), including tests that only exercise HTTP
+adapters.
 
 Follow the repository's [testing standards](../../testing_standards.md).
 
@@ -52,11 +53,12 @@ independently for every harness.
 
 ## Lifecycle and timeouts
 
-The suite starts one `postgres:17.11-alpine3.24` Testcontainer. It applies the
-repository's `db/postgres/owner` migrations to `it_template` through the
-`golang-migrate` Go API and its embedded `io/fs` source, then clones that immutable
-template for each test. The Compose workflow continues to use the migration
-Docker image; the integration test harness does not need to build it.
+`TestMain` starts the shared `postgres:17.11-alpine3.24` Testcontainer before
+running any tests. It applies the repository's `db/postgres/owner` migrations to
+`it_template` through the `golang-migrate` Go API and its embedded `io/fs` source,
+then clones that immutable template for each test. The Compose workflow continues
+to use the migration Docker image; the integration test harness does not need to
+build it.
 
 Per-test cleanup runs in this order:
 

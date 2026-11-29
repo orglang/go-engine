@@ -112,6 +112,7 @@ func exprSpecFromGenerated(dto webapi.ProcTypeExprSpec) (typedef.ExprSpec, error
 			return nil, err
 		}
 		choices := make(map[uniqsym.ADT]typedef.ExprSpec, len(v.Choices))
+		seenLabels := make(map[string]struct{}, len(v.Choices))
 		for _, choice := range v.Choices {
 			label, err := uniqsym.ConvertFromString(choice.LabQn)
 			if err != nil {

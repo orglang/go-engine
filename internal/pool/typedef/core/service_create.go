@@ -36,7 +36,6 @@ func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spe
 	newRoot := progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: seqnum.Next(expectedRoot.ProgRN)}
 	newDef := DefRec{TypeID: typeID, TypeQN: spec.TypeQN, ExprCK: newExpr.Key(), TypeExpr: newExpr}
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		var err error
 		if err := s.progRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
 			return err
 		}

@@ -59,7 +59,7 @@ func TestIntegrationCreateProgramAndAttachProcessType(t *testing.T) {
 		},
 	})
 	require.NoError(t, err)
-	typeDefinitionURL := fmt.Sprintf("%s/api/v1/procs/programs/%s/type-definitions", h.BaseURL, createdProgram.ProgRef.ProgID)
+	typeDefinitionURL := fmt.Sprintf("%s/api/v1/procs/programs/%s/type-definitions?rn=%d", h.BaseURL, createdProgram.ProgRef.ProgID, createdProgram.ProgRef.ProgRN)
 	typeDefinitionRequest, err := http.NewRequestWithContext(
 		t.Context(),
 		http.MethodPost,

@@ -4,7 +4,7 @@ import "@typespec/openapi3";
 import "./models/any/type.tsp";
 import "./models/any/type/link.tsp";
 import "./models/any/term.tsp";
-import "./models/any/root.tsp";
+import "./models/any/exec/root.tsp";
 import "./models/any/prog/root.tsp";
 import "./models/proc/program.tsp";
 import "./models/pool/program.tsp";
@@ -68,11 +68,12 @@ op createPoolProgram(
   @body request: Pool.CreateProgramRequest,
 ): Created<Pool.CreateProgramResponse>;
 
-/** Add a Type Definition to an existing Pool Program. */
+/** Add a Type Definition to an existing Pool Program using its expected revision. */
 @post
 @route("/pools/programs/{progId}/type-definitions")
 op createPoolTypeDefinition(
   @path progId: string,
+  @query rn: int64,
   @body request: Pool.CreateTypeDefinitionRequest,
 ): Created<Pool.CreateTypeDefinitionResponse>;
 
@@ -128,11 +129,12 @@ op createProcProgram(
   @body request: Proc.CreateProgramRequest,
 ): Created<Proc.CreateProgramResponse>;
 
-/** Add a Type Definition to an existing Proc Program. */
+/** Add a Type Definition to an existing Proc Program using its expected revision. */
 @post
 @route("/procs/programs/{progId}/type-definitions")
 op createProcessTypeDefinition(
   @path progId: string,
+  @query rn: int64,
   @body request: Proc.CreateTypeDefinitionRequest,
 ): Created<Proc.CreateTypeDefinitionResponse>;
 

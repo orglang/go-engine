@@ -100,7 +100,7 @@ func poolTypeDefSpecToCore(dto webapi.PoolTypeDefSpec) (typedef.DefSpec, error) 
 	}
 	expr, err := poolTypeExprToCore(dto.Expr)
 	if err != nil {
-		return typedef.CreateSpec{}, err
+		return typedef.DefSpec{}, err
 	}
 	return typedef.DefSpec{TypeName: name, TypeExpr: expr}, nil
 }

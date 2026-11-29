@@ -35,10 +35,9 @@ func TestExprSpecFromGenerated(t *testing.T) {
 	}
 
 	plusSpec := webapi.ProcTypePlusSpec{
-		Choices: []webapi.ProcTypeChoiceSpec{{
-			LabQn:    "choice.a",
-			ContExpr: tensor,
-		}},
+		Choices: map[string]webapi.ProcTypeExprSpec{
+			"choice.a": tensor,
+		},
 	}
 	var plus webapi.ProcTypeExprSpec
 	err = plus.FromProcTypePlusSpec(plusSpec)

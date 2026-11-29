@@ -5,6 +5,8 @@ import "./models/any/type.tsp";
 import "./models/any/type/link.tsp";
 import "./models/any/term.tsp";
 import "./models/any/root.tsp";
+import "./models/proc/program.tsp";
+import "./models/pool/program.tsp";
 import "./models/any/comm/var.tsp";
 import "./models/any/eval.tsp";
 import "./models/proc/type/expr.tsp";
@@ -56,14 +58,22 @@ model NoContent {
 @route("/programs")
 op createProgram(@body source: string): CreatedNoBody;
 
-// Pool type definitions
+// Pool Programs
 
-/** Create a pool-level type definition and return its identity. */
+/** Create a Pool Program independently from its Type Definition. */
 @post
-@route("/pools/types")
+@route("/pools/programs")
+op createPoolProgram(
+  @body request: Pool.CreateProgramRequest,
+): Created<Pool.CreateProgramResponse>;
+
+/** Add a Type Definition to an existing Pool Program. */
+@post
+@route("/pools/programs/{progId}/type-definitions")
 op createPoolTypeDefinition(
-  @body spec: Pool.Type.DefSpec,
-): Created<Any.TypeRef>;
+  @path progId: string,
+  @body request: Pool.CreateTypeDefinitionRequest,
+): Created<Pool.CreateTypeDefinitionResponse>;
 
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
 @get
@@ -108,14 +118,22 @@ op getProcessExecution(@path id: string, @query rn?: int64): Ok<Proc.ExecSnap>;
 @route("/processes/executions/{id}/steps")
 op stepProcessExecution(@path id: string, @body spec: Proc.StepSpec): OkNoBody;
 
-// Process type definitions
+// Process Programs
 
-/** Create a process type definition and return its identity. */
+/** Create a Proc Program independently from its Type Definition. */
 @post
-@route("/processes/types")
+@route("/procs/programs")
+op createProcProgram(
+  @body request: Proc.CreateProgramRequest,
+): Created<Proc.CreateProgramResponse>;
+
+/** Add a Type Definition to an existing Proc Program. */
+@post
+@route("/procs/programs/{progId}/type-definitions")
 op createProcessTypeDefinition(
-  @body spec: Proc.Type.DefSpec,
-): Created<Any.TypeRef>;
+  @path progId: string,
+  @body request: Proc.CreateTypeDefinitionRequest,
+): Created<Proc.CreateTypeDefinitionResponse>;
 
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
 @get

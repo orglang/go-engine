@@ -19,7 +19,7 @@ import (
 )
 
 type GeneratedController interface {
-	CreateProcessTermDeclaration(*echo.Context) error
+	CreateProcessTermDeclaration(*echo.Context, string, webapi.CreateProcessTermDeclarationParams) error
 	GetProcessDeclaration(*echo.Context, string, webapi.GetProcessDeclarationParams) error
 }
 
@@ -46,13 +46,13 @@ func (h *Controller) GetProcessDeclaration(c *echo.Context, id string, _ webapi.
 	return c.JSON(http.StatusOK, DecSnapToGenerated(snap))
 }
 
-func (h *Controller) CreateProcessTermDeclaration(c *echo.Context) error {
-	progID, err := identity.ConvertFromString(c.Param("progId"))
+func (h *Controller) CreateProcessTermDeclaration(c *echo.Context, progIDValue string, params webapi.CreateProcessTermDeclarationParams) error {
+	progID, err := identity.ConvertFromString(progIDValue)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	revision, err := strconv.ParseInt(c.QueryParam("rn"), 10, 64)
-	if err != nil || revision < 1 {
+	revision := params.Rn
+	if revision < 1 {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid program revision")
 	}
 

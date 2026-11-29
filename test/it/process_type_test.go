@@ -85,7 +85,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	require.Equal(t, "one", discriminator)
 	gotOneSpec, err := gotExpr.AsProcTypeOneSpec()
 	require.NoError(t, err)
-	require.Empty(t, cmp.Diff(api.ProcTypeOneSpec{}, gotOneSpec))
+	require.Empty(t, cmp.Diff(api.ProcTypeOneSpec{"kind": "one"}, gotOneSpec))
 
 	staleResponse, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),

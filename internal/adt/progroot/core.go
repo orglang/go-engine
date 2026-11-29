@@ -3,7 +3,6 @@ package progroot
 
 import (
 	"fmt"
-	"strings"
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/seqnum"
@@ -31,21 +30,13 @@ func New() RootRef {
 
 // TypeQN qualifies a local Type Definition name with its Program namespace.
 func TypeQN(progNS string, name symbol.ADT) (uniqsym.ADT, error) {
-	if name == symbol.Zero || strings.Contains(string(name), ".") {
-		return uniqsym.ADT{}, fmt.Errorf("invalid local type definition name %q", name)
+	fullName := string(name)
+	if progNS != "" {
+		fullName = progNS + "." + fullName
 	}
-	var qn uniqsym.ADT
-	if progNS == "" {
-		qn = uniqsym.New(name)
-	} else {
-		ns, err := uniqsym.ConvertFromString(progNS)
-		if err != nil {
-			return uniqsym.ADT{}, fmt.Errorf("invalid program namespace: %w", err)
-		}
-		qn = ns.New(name)
-	}
-	if len(uniqsym.ConvertToString(qn)) > 512 {
-		return uniqsym.ADT{}, fmt.Errorf("qualified type name exceeds 512 characters")
+	qn, err := uniqsym.ConvertFromString(fullName)
+	if err != nil {
+		return uniqsym.ADT{}, fmt.Errorf("invalid qualified type name: %w", err)
 	}
 	return qn, nil
 }

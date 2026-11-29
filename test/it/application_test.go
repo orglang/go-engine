@@ -22,8 +22,8 @@ import (
 	"orglang/go-engine/internal/lib/kv"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/pool"
-	progadapter "orglang/go-engine/internal/prog/adapter"
 	"orglang/go-engine/internal/proc"
+	progadapter "orglang/go-engine/internal/prog/adapter"
 )
 
 type testHarness struct {

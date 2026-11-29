@@ -1,18 +1,17 @@
+import "../../any/prog/root.tsp";
+import "../../any/term-name.tsp";
 import "../../any/term/var.tsp";
-import "../../any/term.tsp";
 
 namespace OrgLang.Proc;
 
 model DecSpec {
-  @minLength(1)
-  @maxLength(512)
-  @pattern("^[0-9A-Za-z_-]+(\\.[0-9A-Za-z_-]+)*$")
-  term_qn: string;
+  term_name: Any.TermName;
   liab_var: Any.Term.VarSpec;
   asset_vars: Any.Term.VarSpec[];
 }
 
 model DecSnap {
-  ref: Any.TermRef;
+  term_id: string;
+  prog_ref: Any.Prog.RootRef;
   spec: DecSpec;
 }

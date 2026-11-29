@@ -1,16 +1,26 @@
 package adapter
 
 import (
+	"errors"
 	"log/slog"
 	"net/http"
 	"reflect"
+	"strconv"
 
 	"github.com/labstack/echo/v5"
 
 	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/seqnum"
+	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 	termdec "orglang/go-engine/internal/proc/termdec/core"
 )
+
+type GeneratedController interface {
+	CreateProcessTermDeclaration(*echo.Context) error
+	GetProcessDeclaration(*echo.Context, string, webapi.GetProcessDeclarationParams) error
+}
 
 type Controller struct {
 	api termdec.API
@@ -35,18 +45,57 @@ func (h *Controller) GetProcessDeclaration(c *echo.Context, id string, _ webapi.
 	return c.JSON(http.StatusOK, DecSnapToGenerated(snap))
 }
 
-func (h *Controller) CreateProcessDeclaration(c *echo.Context) error {
-	var dto webapi.ProcDecSpec
+func (h *Controller) CreateProcessTermDeclaration(c *echo.Context) error {
+	progID, err := identity.ConvertFromString(c.Param("progId"))
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	revision, err := strconv.ParseInt(c.QueryParam("rn"), 10, 64)
+	if err != nil || revision < 1 {
+		return echo.NewHTTPError(http.StatusBadRequest, "invalid program revision")
+	}
+
+	var dto webapi.ProcCreateTermDeclarationRequest
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	spec, err := DecSpecFromGenerated(dto)
+	if err := dto.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+
+	termQN, err := uniqsym.ConvertFromString(dto.TermQn)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	snap, err := h.api.Create(c.Request().Context(), spec)
+	liabVar, err := TermVarFromGenerated(dto.LiabVar)
 	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	assetVars := make([]termvar.VarSpec, len(dto.AssetVars))
+	for i, variable := range dto.AssetVars {
+		assetVars[i], err = TermVarFromGenerated(variable)
+		if err != nil {
+			return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+		}
+	}
+
+	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
+	termID, progRef, err := h.api.Create(c.Request().Context(), expectedRoot, termdec.DecSpec{
+		TermQN: termQN, LiabVar: liabVar, AssetVars: assetVars,
+	})
+	switch {
+	case errors.Is(err, progroot.ErrConcurrentModification):
+		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	case errors.Is(err, progroot.ErrDoesNotExist):
+		return echo.NewHTTPError(http.StatusNotFound, err.Error())
+	case err != nil:
 		return err
 	}
-	return c.JSON(http.StatusCreated, DecSnapToGenerated(snap))
+	return c.JSON(http.StatusCreated, webapi.ProcCreateTermDeclarationResponse{
+		TermId: identity.ConvertToString(termID),
+		ProgRef: webapi.AnyProgRootRef{
+			ProgId: identity.ConvertToString(progRef.ProgID),
+			ProgRn: seqnum.ConvertToInt(progRef.ProgRN),
+		},
+	})
 }

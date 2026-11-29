@@ -29,10 +29,9 @@ func TestTypeQN(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := TypeQN(tt.progNS, tt.typeName)
-			if err != nil {
-				t.Fatalf("TypeQN() error = %v", err)
-			}
+			ns, err := uniqsym.ConvertFromString(tt.progNS)
+			if err != nil { t.Fatalf("ConvertFromString() error = %v", err) }
+			got := TypeQN(ns, tt.typeName)
 			if value := uniqsym.ConvertToString(got); value != tt.want {
 				t.Fatalf("TypeQN() = %q, want %q", value, tt.want)
 			}

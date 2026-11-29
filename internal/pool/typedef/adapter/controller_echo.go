@@ -16,6 +16,7 @@ import (
 )
 
 type GeneratedController interface {
+	CreatePoolProgram(*echo.Context) error
 	CreatePoolTypeDefinition(*echo.Context) error
 }
 
@@ -31,29 +32,77 @@ func newControllerEcho(a typedef.API, l *slog.Logger) *controllerEcho {
 	return &controllerEcho{api: a, log: l.With(name)}
 }
 
-func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
-	var dto webapi.PoolTypeDefSpec
+type createProgramRequest struct {
+	TypeQN string `json:"type_qn"`
+}
+
+type programRefResponse struct {
+	ProgID string `json:"prog_id"`
+	ProgRN int64  `json:"prog_rn"`
+}
+
+type createProgramResponse struct {
+	ProgRef programRefResponse `json:"prog_ref"`
+}
+
+type createTypeDefinitionRequest struct {
+	Spec webapi.PoolTypeDefSpec `json:"spec"`
+}
+
+type createTypeDefinitionResponse struct {
+	TypeID string             `json:"type_id"`
+	ProgRef programRefResponse `json:"prog_ref"`
+}
+
+func (h *controllerEcho) CreatePoolProgram(c *echo.Context) error {
+	var dto createProgramRequest
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	if err := dto.Validate(); err != nil {
-		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
-	}
-	qn, err := uniqsym.ConvertFromString(dto.Qn)
+	qn, err := uniqsym.ConvertFromString(dto.TypeQN)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	expr, err := poolTypeExprToCore(dto.Expr)
-	if err != nil {
-		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
-	}
-	typeID, progRef, err := h.api.Create(c.Request().Context(), typedef.DefSpec{TypeQN: qn, TypeExpr: expr})
+	ref, err := h.api.CreateProgram(c.Request().Context(), qn)
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.AnyTypeRef{
-		TypeId: identity.ConvertToString(typeID),
-		ProgRn: seqnum.ConvertToInt(progRef.ProgRN),
+	return c.JSON(http.StatusCreated, createProgramResponse{ProgRef: programRefResponse{
+		ProgID: identity.ConvertToString(ref.ProgID),
+		ProgRN: seqnum.ConvertToInt(ref.ProgRN),
+	}})
+}
+
+func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
+	progID, err := identity.ConvertFromString(c.Param("progId"))
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	var dto createTypeDefinitionRequest
+	if err := c.Bind(&dto); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := dto.Spec.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	qn, err := uniqsym.ConvertFromString(dto.Spec.Qn)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	expr, err := poolTypeExprToCore(dto.Spec.Expr)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	typeID, progRef, err := h.api.Create(c.Request().Context(), progID, typedef.DefSpec{TypeQN: qn, TypeExpr: expr})
+	if err != nil {
+		return err
+	}
+	return c.JSON(http.StatusCreated, createTypeDefinitionResponse{
+		TypeID: identity.ConvertToString(typeID),
+		ProgRef: programRefResponse{
+			ProgID: identity.ConvertToString(progRef.ProgID),
+			ProgRN: seqnum.ConvertToInt(progRef.ProgRN),
+		},
 	})
 }
 

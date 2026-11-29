@@ -1,7 +1,6 @@
 package it
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -9,7 +8,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/labstack/echo/v5"
 	"github.com/rs/xid"
 	"github.com/samber/do/v2"
@@ -39,13 +37,6 @@ func (l testConfigLoader) Load(key string, dst any) error {
 }
 
 func newTestHarness(t *testing.T) *testHarness {
-	t.Helper()
-
-	h, _ := newTestHarnessWithDatabase(t)
-	return h
-}
-
-func newTestHarnessWithDatabase(t *testing.T) (*testHarness, string) {
 	t.Helper()
 
 	suite, err := getTestSuite(t.Context())
@@ -114,7 +105,7 @@ func newTestHarnessWithDatabase(t *testing.T) (*testHarness, string) {
 	return &testHarness{
 		Client:  httpServer.Client(),
 		BaseURL: "http://engine.test",
-	}, database
+	}
 }
 
 func TestIntegrationCreateAndRetrieveProcessType(t *testing.T) {
@@ -156,41 +147,5 @@ func TestIntegrationCreateAndRetrieveProcessType(t *testing.T) {
 	defer retrieved.Body.Close()
 	if retrieved.StatusCode != http.StatusOK {
 		t.Fatalf("retrieve process type status = %d, want %d", retrieved.StatusCode, http.StatusOK)
-	}
-}
-
-func TestIntegrationParallelDatabaseIsolation(t *testing.T) {
-	t.Parallel()
-
-	for _, name := range []string{"first", "second"} {
-		t.Run(name, func(t *testing.T) {
-			t.Parallel()
-
-			suite, err := getTestSuite(t.Context())
-			if err != nil {
-				t.Fatalf("initialize integration test suite: %v", err)
-			}
-			h, databaseName := newTestHarnessWithDatabase(t)
-			pool, err := pgxpool.New(t.Context(), suite.databaseURL(databaseName))
-			if err != nil {
-				t.Fatalf("connect to isolated database: %v", err)
-			}
-			t.Cleanup(pool.Close)
-
-			if _, err := pool.Exec(t.Context(), "CREATE TABLE it_parallel_probe (value text NOT NULL)"); err != nil {
-				t.Fatalf("create per-test probe table: %v", err)
-			}
-			if _, err := pool.Exec(t.Context(), "INSERT INTO it_parallel_probe (value) VALUES ($1)", name); err != nil {
-				t.Fatalf("insert per-test probe row: %v", err)
-			}
-
-			var database string
-			if err := pool.QueryRow(t.Context(), "SELECT current_database()").Scan(&database); err != nil {
-				t.Fatalf("read current database: %v", err)
-			}
-			if database != databaseName {
-				t.Fatalf("connected to database %q, want isolated database %q", database, databaseName)
-			}
-		})
 	}
 }

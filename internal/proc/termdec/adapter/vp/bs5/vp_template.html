@@ -11,31 +11,6 @@
             {{end}}
             </tbody>
         </table>
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newDecModal">New</button>
-        <div class="modal fade" id="newDecModal" tabindex="-1">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5">New signature</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                <div class="modal-body">
-                    <form id="newDecForm" hx-post="/ssr/decs" hx-target="#declarations" hx-swap="outerHTML" hx-boost="true">
-                        <div class="mb-3">
-                            <input class="form-control" name="ns" placeholder="Namespace">
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control" name="name" placeholder="Name">
-                        </div>
-                    </form>
-                </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" form="newDecForm" class="btn btn-primary" data-bs-dismiss="modal">Create</button>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 {{end}}
 

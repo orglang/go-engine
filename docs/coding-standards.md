@@ -90,21 +90,6 @@ Go has no private or public files. Visibility is determined by identifier capita
 - When renaming generated-code inputs, update generator configuration and regenerate outputs rather than editing generated code by hand.
 - Prefer small, behavior-preserving renames. Run `gofmt`, the affected module's tests, and the relevant build/CI checks after changes.
 
-## Generated DTO validation
+## Validation
 
-- Treat generated DTOs as the transport contract; do not introduce parallel VO/VP types that merely duplicate a DTO to attach validation rules or carry the same data.
-- Express public API constraints in TypeSpec. Use named reusable `scalar` types with decorators for recurring constrained strings (for example, `Symbol` and `Uniqsym`) rather than repeating decorator sets on individual properties. Keep TypeSpec as the source of truth for the API schema.
-- Add explicit handwritten runtime validation for API request DTOs at the HTTP boundary, even when generated binding also checks some schema constraints. Do not make the presence of these checks conditional on generated-code behavior. Prefer a handwritten `Validate() error` method on the generated DTO when its Go package is owned by this repository and can contain handwritten files. Put the method in a separate, non-generated file in the same package (for example, `validation.go`); never edit generated files.
-- Define reusable ozzo rule sets beside the Value Object that owns the constraint, following the `go-sdk` pattern. Expose package-level slices such as `Optional` and `Required` (and conditional variants where needed). DTO `Validate() error` methods should compose those rules with `validation.ValidateStruct`; do not add `Validate()` methods to Value Objects solely to wrap their rule slices or copy the rules into DTO packages.
-- Validating constructors may be used when construction itself must guarantee an intrinsic invariant of a Value Object or domain type. Do not make them the universal validation mechanism or use them as a replacement for API-boundary validation: request validation may need to collect multiple field errors, and some constraints belong to the API contract or depend on application state. When both constructors and DTO validation enforce the same value constraint, they must reuse the same rule specification.
-- Use ozzo-validation for Value Object and structural validation where it improves clarity; keep core/application business operations independent of the validation library. Keep Go rule slices beside their Value Objects and compose them in DTO validation. TypeSpec describes the public API schema; Go rule slices provide reusable runtime checks in Go. This overlap is intentional: do not generate or derive the Go rules from a particular API generator, and do not omit runtime checks merely because generated binding may perform equivalent checks.
-- Keep TypeSpec decorators and corresponding Go rules aligned. When a constraint changes, update both representations and cover valid, invalid, and boundary values in tests. This is deliberate cross-language duplication; avoid additional copies of the Go rule definitions.
-- If the generated DTO package is external, generated into a package that must remain generated-only, or otherwise cannot safely host handwritten files, validate the DTO in the owning adapter with a focused function. Do not create a duplicate VP type just to obtain a `Validate()` method.
-- Keep state-dependent checks and domain invariants in core. Adapter validation must not become the only enforcement point for domain rules.
-- Do not rely on generated binding as the runtime enforcement mechanism for the API contract. Explicit boundary validation is required and remains stable regardless of which checks a particular generator version happens to perform.
-- Name handwritten validation files `validation.go` (or a domain-specific `<name>_validation.go` when needed); do not lead with the validator library name.
-- Validate a request after binding and before converting it to engine-owned models or invoking an application operation.
-- Keep converters focused on conversion. Core operations must independently enforce state-dependent invariants even when an adapter performs an early check.
-- Use package-level reusable rule slices next to their Value Objects and table-driven tests for valid, invalid, and boundary values. Cover conditional branches and nested collections where applicable.
-
-See [ADR-0005](adr/0005-validation-boundaries.md) for the validation boundaries and rationale.
+Follow [ADR-0005](adr/0005-validation-boundaries.md) for validation boundaries, TypeSpec/API contract ownership, `ozzo-validation` rule organization, generated DTO validation, and the separation of structural and domain invariants.

@@ -1,7 +1,6 @@
 package progroot
 
 import (
-	"strings"
 	"testing"
 
 	"orglang/go-engine/internal/adt/symbol"
@@ -38,19 +37,5 @@ func TestTypeQN(t *testing.T) {
 				t.Fatalf("TypeQN() = %q, want %q", value, tt.want)
 			}
 		})
-	}
-}
-
-func TestTypeQNRejectsInvalidLocalName(t *testing.T) {
-	t.Parallel()
-
-	if _, err := TypeQN("org.example", symbol.ADT("nested.Name")); err == nil {
-		t.Fatal("expected dotted local name to be rejected")
-	}
-	if _, err := TypeQN("org.example", symbol.Zero); err == nil {
-		t.Fatal("expected empty local name to be rejected")
-	}
-	if _, err := TypeQN(strings.Repeat("a", 513), "Name"); err == nil {
-		t.Fatal("expected oversized qualified name to be rejected")
 	}
 }

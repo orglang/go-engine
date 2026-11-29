@@ -50,6 +50,9 @@ func exprSpecFromGenerated(dto webapi.ProcTypeExprSpec) (typedef.ExprSpec, error
 		if err != nil {
 			return nil, err
 		}
+		if err := uniqsym.ValidateLtreeString(v.Link.TypeQn); err != nil {
+			return nil, err
+		}
 		qn, err := uniqsym.ConvertFromString(v.Link.TypeQn)
 		if err != nil {
 			return nil, err
@@ -137,6 +140,9 @@ func exprChoicesFromGenerated(values map[string]webapi.ProcTypeExprSpec) (map[un
 
 	choices := make(map[uniqsym.ADT]typedef.ExprSpec, len(values))
 	for _, labelText := range labels {
+		if err := uniqsym.ValidateLtreeString(labelText); err != nil {
+			return nil, err
+		}
 		label, err := uniqsym.ConvertFromString(labelText)
 		if err != nil {
 			return nil, err

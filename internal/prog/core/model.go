@@ -6,6 +6,6 @@ import (
 )
 
 type Spec struct {
-	Pools []pooltypedef.DefSpec
-	Procs []proctypedef.DefSpec
+	Pools []pooltypedef.StoredDefSpec
+	Procs []proctypedef.StoredDefSpec
 }

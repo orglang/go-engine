@@ -24,9 +24,10 @@ func TestIntegrationCreatePoolProgram(t *testing.T) {
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
-	require.NotNil(t, createdProgram.JSON201)
-	require.NotEmpty(t, createdProgram.JSON201.ProgRef.ProgId)
-	require.EqualValues(t, 1, createdProgram.JSON201.ProgRef.ProgRn)
+
+	program := decodeJSON[programResponse](t, createdProgram.Body)
+	require.NotEmpty(t, program.ProgRef.ProgID)
+	require.EqualValues(t, 1, program.ProgRef.ProgRN)
 }
 
 func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
@@ -52,10 +53,11 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode())
-	require.NotNil(t, createdTypeDefinition.JSON201)
-	require.NotEmpty(t, createdTypeDefinition.JSON201.TypeId)
-	require.Equal(t, progID, createdTypeDefinition.JSON201.ProgRef.ProgId)
-	require.EqualValues(t, 2, createdTypeDefinition.JSON201.ProgRef.ProgRn)
+
+	typeDefinition := decodeJSON[typeDefinitionResponse](t, createdTypeDefinition.Body)
+	require.NotEmpty(t, typeDefinition.TypeID)
+	require.Equal(t, progID, typeDefinition.ProgRef.ProgID)
+	require.EqualValues(t, 2, typeDefinition.ProgRef.ProgRN)
 
 	staleResponse, err := client.CreatePoolTypeDefinitionWithResponse(
 		t.Context(),
@@ -76,7 +78,7 @@ func createPoolProgram(t *testing.T, client *api.ClientWithResponses, providerTy
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
-	require.NotNil(t, createdProgram.JSON201)
 
-	return createdProgram.JSON201.ProgRef.ProgId, createdProgram.JSON201.ProgRef.ProgRn
+	program := decodeJSON[programResponse](t, createdProgram.Body)
+	return program.ProgRef.ProgID, program.ProgRef.ProgRN
 }

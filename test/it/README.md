@@ -11,10 +11,11 @@ available:
 
     mise run binaries:integration-test
 
-The same command is used locally and in CI. Increase or reduce `-parallel` to
-match the resources available to the runner. Building the migration image and starting the suite container have a five-minute
-timeout; suite cleanup and per-test database cleanup each have a one-minute
-timeout.
+The same command is used locally and in CI; the mise task runs with
+`-parallel 4`. To tune concurrency, run the underlying `go test` command with a
+different `-parallel` value. Building the migration image and starting the suite
+container have a five-minute timeout; suite cleanup and per-test database
+cleanup each have a one-minute timeout.
 
 ## Add an integration test
 
@@ -52,7 +53,8 @@ independently for every harness.
 The suite builds the repository's `db/postgres/migrations.Dockerfile` once for
 its PostgreSQL Testcontainer. It runs the same `migrate` CLI and
 `file:///migrations/owner` source used by the Compose workflow against the
-`it_template` database, then clones that immutable template for each test. Per-test cleanup runs in this order:
+`it_template` database, then clones that immutable template for each test.
+Per-test cleanup runs in this order:
 
 1. Close the `httptest.NewTestServer` (registered by the standard library).
 2. Stop the application and its connection pools.

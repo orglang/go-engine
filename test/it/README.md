@@ -1,0 +1,63 @@
+# Integration tests
+
+The package uses one PostgreSQL Testcontainer per test process. The container and
+migration template are initialized lazily on the first test that needs a database;
+tests that only exercise HTTP adapters do not require Docker.
+
+## Run locally and in CI
+
+From the repository root, with Docker (or a compatible Testcontainers runtime)
+available:
+
+    go test -timeout 5m -parallel 4 -run '^TestIntegration' ./test/it/...
+
+The same command is used locally and in CI. Increase or reduce `-parallel` to
+match the resources available to the runner. The package-level container startup
+has a two-minute timeout; suite cleanup and per-test database cleanup each have
+a one-minute timeout.
+
+## Add an integration test
+
+Use `newTestHarness(t)` from a test in package `it`. It returns an independently
+composed application, an in-memory HTTP test server, an HTTP client, and the
+test database name/URL.
+
+    func TestIntegrationExample(t *testing.T) {
+        t.Parallel()
+
+        h := newTestHarness(t)
+        response, err := h.Client.Get(h.BaseURL + "/")
+        if err != nil {
+            t.Fatal(err)
+        }
+        defer response.Body.Close()
+        if response.StatusCode != http.StatusOK {
+            t.Fatalf("status = %d, want %d", response.StatusCode, http.StatusOK)
+        }
+    }
+
+Each call clones the immutable `it_template` database, so a test can freely
+insert data, advance sequences, take locks, and change its schema. Do not connect
+tests to the template database. Prefer testing externally observable HTTP
+behavior; use the returned database URL only when a focused database assertion
+is needed.
+
+Call `t.Parallel()` at the start of tests that do not depend on shared mutable
+state. Database cloning is synchronized only around `CREATE DATABASE ... TEMPLATE`;
+test bodies and HTTP requests remain concurrent. Database names are generated
+independently for every harness.
+
+## Lifecycle and timeouts
+
+The suite starts PostgreSQL, applies every sorted `*.up.sql` migration from
+`db/postgres/owner` once, and closes the template connection pool before any
+test database is cloned. Per-test cleanup runs in this order:
+
+1. Close the `httptest.NewTestServer` (registered by the standard library).
+2. Stop the application and its connection pools.
+3. Terminate any remaining sessions and drop the test database.
+
+The shared container is terminated by `TestMain` after all tests finish. Use
+`go test -timeout` to set the overall test-process deadline; use `-parallel`
+to tune concurrent test execution. Setup and cleanup errors fail the test run
+instead of silently reusing a shared database.

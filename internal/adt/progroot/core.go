@@ -18,6 +18,12 @@ type RootRef struct {
 	ProgRN seqnum.ADT
 }
 
+// RootRec contains the persisted Program root reference and its namespace.
+type RootRec struct {
+	ProgRef RootRef
+	ProgNS  string
+}
+
 // New creates a reference for a new Program aggregate.
 func New() RootRef {
 	return RootRef{ProgID: identity.New(), ProgRN: seqnum.New()}

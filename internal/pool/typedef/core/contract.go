@@ -13,7 +13,7 @@ import (
 
 type API interface {
 	CreateProgram(context.Context, uniqsym.ADT) (progroot.RootRef, error)
-	Create(context.Context, progroot.RootRef, DefSpec) (identity.ADT, progroot.RootRef, error)
+	Create(context.Context, identity.ADT, DefSpec) (identity.ADT, progroot.RootRef, error)
 }
 
 type Repo interface {

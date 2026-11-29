@@ -7,6 +7,7 @@ import (
 	"reflect"
 
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/ent"
@@ -34,6 +35,18 @@ func (dao *daoEnt) AddRef(ctx context.Context, conn tx.Conn, ref progroot.RootRe
 		return err
 	}
 	return nil
+}
+
+func (dao *daoEnt) AddProviderBinding(ctx context.Context, conn tx.Conn, qn uniqsym.ADT, ref progroot.RootRef) error {
+	const query = `
+INSERT INTO proc_prog_binds (prog_qn, prog_id, kind)
+VALUES ($1, $2, 0)
+`
+	_, err := conn.Pgx.Exec(ctx, query, uniqsym.ConvertToString(qn), ref.ProgID.String())
+	if err != nil {
+		dao.log.Error("provider binding insertion failed", slog.Any("qn", qn), slog.Any("ref", ref), slog.Any("error", err))
+	}
+	return err
 }
 
 func (dao *daoEnt) TouchRef(ctx context.Context, conn tx.Conn, ref progroot.RootRef) error {

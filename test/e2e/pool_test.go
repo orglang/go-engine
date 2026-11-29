@@ -8,7 +8,7 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
-	"orglang/go-engine/internal/lib/e2e/api"
+	api "orglang/go-engine/test"
 )
 
 func TestPool(t *testing.T) {

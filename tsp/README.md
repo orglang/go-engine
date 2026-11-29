@@ -36,10 +36,10 @@ client configuration remains framework-independent and continues to generate
 only the HTTP client and models.
 
 The `task sources:generate` task generates Goverter adapters, the Echo server
-boundary, and the E2E HTTP client from `openapi/openapi.yaml`. The shared test client uses the `test/client.gen.yaml` `oapi-codegen` configuration and generates
-`test/client.gen.go`. Its generated models
-are shared by integration and E2E tests, while remaining isolated from the
-server package.
+boundary, and the shared test HTTP client from `openapi/openapi.yaml`. The
+client uses `test/client.gen.yaml` and generates `test/client.gen.go`. Its
+models are shared by integration and E2E tests, while remaining isolated from
+the server package.
 
 The generated `ServerInterface` and route registration are transport-layer
 artifacts. Implementations belong in Echo adapters; generated files must not

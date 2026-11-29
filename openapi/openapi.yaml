@@ -616,9 +616,9 @@ components:
     Pool.CreateProgramRequest:
       type: object
       required:
-        - type_qn
+        - prog_ns
       properties:
-        type_qn:
+        prog_ns:
           type: string
     Pool.CreateProgramResponse:
       type: object
@@ -930,10 +930,10 @@ components:
     Pool.Type.DefSpec:
       type: object
       required:
-        - qn
+        - type_name
         - expr
       properties:
-        qn:
+        type_name:
           type: string
         expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
@@ -1006,9 +1006,9 @@ components:
     Proc.CreateProgramRequest:
       type: object
       required:
-        - type_qn
+        - prog_ns
       properties:
-        type_qn:
+        prog_ns:
           type: string
     Proc.CreateProgramResponse:
       type: object
@@ -1424,10 +1424,10 @@ components:
     Proc.Type.DefSpec:
       type: object
       required:
-        - type_qn
+        - type_name
         - type_expr
       properties:
-        type_qn:
+        type_name:
           type: string
         type_expr:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'

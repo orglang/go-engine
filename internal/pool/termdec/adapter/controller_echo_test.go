@@ -66,8 +66,8 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		}
 
 		var response struct {
-			TermID  string                     `json:"term_id"`
-			ProgRef termDeclarationProgRef    `json:"prog_ref"`
+			TermID  string                 `json:"term_id"`
+			ProgRef termDeclarationProgRef `json:"prog_ref"`
 		}
 		if err := json.NewDecoder(rec.Body).Decode(&response); err != nil {
 			t.Fatalf("decode response: %v", err)

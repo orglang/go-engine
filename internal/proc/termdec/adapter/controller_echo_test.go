@@ -66,7 +66,7 @@ func TestCreateProcessTermDeclarationHandler(t *testing.T) {
 			t.Errorf("unexpected asset vars: %+v", decAPI.spec.AssetVars)
 		}
 		var response struct {
-			TermID  string                  `json:"term_id"`
+			TermID  string                 `json:"term_id"`
 			ProgRef termDeclarationProgRef `json:"prog_ref"`
 		}
 		if err := json.NewDecoder(rec.Body).Decode(&response); err != nil {

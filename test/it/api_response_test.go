@@ -30,8 +30,8 @@ type typeDefinitionResponse struct {
 }
 
 type processTypeDefinitionSnapshot struct {
-	TypeID  string             `json:"type_id"`
-	ProgRef programRefResponse `json:"prog_ref"`
+	TypeID  string                    `json:"type_id"`
+	ProgRef programRefResponse        `json:"prog_ref"`
 	Spec    processTypeDefinitionSpec `json:"spec"`
 }
 

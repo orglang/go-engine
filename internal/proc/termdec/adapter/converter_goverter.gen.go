@@ -196,11 +196,11 @@ func adapterDecSnapToProgrootRootRef(source DecSnap) (progroot.RootRef, error) {
 	return progrootRootRef, nil
 }
 func init() {
-	DecSnapToGenerated = func(source core.DecSnap) api.AnyTermRef {
-		var apiAnyTermRef api.AnyTermRef
-		apiAnyTermRef.ProgRn = int64(source.ProgRef.ProgRN)
-		apiAnyTermRef.TermId = identity.ConvertToString(source.TermID)
-		return apiAnyTermRef
+	DecSnapToGenerated = func(source core.DecSnap) api.AnyProgRootRef {
+		var apiAnyProgRootRef api.AnyProgRootRef
+		apiAnyProgRootRef.ProgId = identity.ConvertToString(source.ProgRef.ProgID)
+		apiAnyProgRootRef.ProgRn = int64(source.ProgRef.ProgRN)
+		return apiAnyProgRootRef
 	}
 	TermVarFromGenerated = func(source api.AnyTermVarSpec) (termvar.VarSpec, error) {
 		var termvarVarSpec termvar.VarSpec

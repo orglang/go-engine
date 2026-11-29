@@ -11,7 +11,7 @@ func validTermVar() AnyTermVarSpec {
 
 func validTermDeclarationRequest() ProcCreateTermDeclarationRequest {
 	return ProcCreateTermDeclarationRequest{
-		TermName:    "Term",
+		TermName:  "Term",
 		LiabVar:   validTermVar(),
 		AssetVars: []AnyTermVarSpec{},
 	}

@@ -45,25 +45,21 @@ type AnyProgRootRef struct {
 // AnyTermVarSpec Communication variable specification used by Term declarations.
 type AnyTermVarSpec struct {
 	CommPh string `json:"comm_ph"`
-	TypeQn string `json:"type_qn"`
+
+	// TypeQn A qualified Type name.
+	TypeQn AnyTypeQN `json:"type_qn"`
 }
 
-// AnyTermRef A reference to a Term qualified by the revision of its owning Program aggregate.
-type AnyTermRef struct {
-	ProgRn int64  `json:"prog_rn"`
-	TermId string `json:"term_id"`
-}
+// AnyTermName A term name within its owning Program namespace.
+type AnyTermName = string
 
 // AnyTypeLinkSpec defines model for Any.Type.LinkSpec.
 type AnyTypeLinkSpec struct {
 	TypeQn string `json:"type_qn"`
 }
 
-// AnyTypeRef A Type reference qualified by the revision of its owning Program aggregate.
-type AnyTypeRef struct {
-	ProgRn int64  `json:"prog_rn"`
-	TypeId string `json:"type_id"`
-}
+// AnyTypeQN A qualified Type name.
+type AnyTypeQN = string
 
 // PoolCreateProgramRequest defines model for Pool.CreateProgramRequest.
 type PoolCreateProgramRequest struct {
@@ -82,7 +78,9 @@ type PoolCreateTermDeclarationRequest struct {
 
 	// LiabVar Communication variable specification used by Term declarations.
 	LiabVar AnyTermVarSpec `json:"liab_var"`
-	TermQn  string         `json:"term_qn"`
+
+	// TermName A term name within its owning Program namespace.
+	TermName AnyTermName `json:"term_name"`
 }
 
 // PoolCreateTermDeclarationResponse defines model for Pool.CreateTermDeclarationResponse.
@@ -106,9 +104,10 @@ type PoolCreateTypeDefinitionResponse struct {
 
 // PoolDecSnap defines model for Pool.DecSnap.
 type PoolDecSnap struct {
-	// Ref A reference to a Term qualified by the revision of its owning Program aggregate.
-	Ref  AnyTermRef  `json:"ref"`
-	Spec PoolDecSpec `json:"spec"`
+	// ProgRef Program aggregate identity and revision.
+	ProgRef AnyProgRootRef `json:"prog_ref"`
+	Spec    PoolDecSpec    `json:"spec"`
+	TermId  string         `json:"term_id"`
 }
 
 // PoolDecSpec defines model for Pool.DecSpec.
@@ -117,7 +116,9 @@ type PoolDecSpec struct {
 
 	// LiabVar Communication variable specification used by Term declarations.
 	LiabVar AnyTermVarSpec `json:"liab_var"`
-	TermQn  string         `json:"term_qn"`
+
+	// TermName A term name within its owning Program namespace.
+	TermName AnyTermName `json:"term_name"`
 }
 
 // PoolStepSpec defines model for Pool.StepSpec.
@@ -258,9 +259,11 @@ type PoolTermReleaseSpec struct {
 
 // PoolTermSpawnSpec defines model for Pool.Term.SpawnSpec.
 type PoolTermSpawnSpec struct {
-	// ProcDr A reference to a Term qualified by the revision of its owning Program aggregate.
-	ProcDr       AnyTermRef       `json:"proc_dr"`
 	ProcExecRefs []AnyExecRootRef `json:"proc_exec_refs"`
+
+	// ProcProgRef Program aggregate identity and revision.
+	ProcProgRef AnyProgRootRef `json:"proc_prog_ref"`
+	ProcTermId  string         `json:"proc_term_id"`
 }
 
 // PoolTypeDefSnap defines model for Pool.Type.DefSnap.
@@ -268,8 +271,9 @@ type PoolTypeDefSnap struct {
 	// Expr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	Expr PoolTypeExprSpec `json:"expr"`
 
-	// Ref A Type reference qualified by the revision of its owning Program aggregate.
-	Ref AnyTypeRef `json:"ref"`
+	// ProgRef Program aggregate identity and revision.
+	ProgRef AnyProgRootRef `json:"prog_ref"`
+	TypeId  string         `json:"type_id"`
 }
 
 // PoolTypeDefSpec defines model for Pool.Type.DefSpec.
@@ -335,7 +339,9 @@ type ProcCreateTermDeclarationRequest struct {
 
 	// LiabVar Communication variable specification used by Term declarations.
 	LiabVar AnyTermVarSpec `json:"liab_var"`
-	TermQn  string         `json:"term_qn"`
+
+	// TermName A term name within its owning Program namespace.
+	TermName AnyTermName `json:"term_name"`
 }
 
 // ProcCreateTermDeclarationResponse defines model for Proc.CreateTermDeclarationResponse.
@@ -359,9 +365,10 @@ type ProcCreateTypeDefinitionResponse struct {
 
 // ProcDecSnap defines model for Proc.DecSnap.
 type ProcDecSnap struct {
-	// Ref A reference to a Term qualified by the revision of its owning Program aggregate.
-	Ref  AnyTermRef  `json:"ref"`
-	Spec ProcDecSpec `json:"spec"`
+	// ProgRef Program aggregate identity and revision.
+	ProgRef AnyProgRootRef `json:"prog_ref"`
+	Spec    ProcDecSpec    `json:"spec"`
+	TermId  string         `json:"term_id"`
 }
 
 // ProcDecSpec defines model for Proc.DecSpec.
@@ -370,7 +377,9 @@ type ProcDecSpec struct {
 
 	// LiabVar Communication variable specification used by Term declarations.
 	LiabVar AnyTermVarSpec `json:"liab_var"`
-	TermQn  string         `json:"term_qn"`
+
+	// TermName A term name within its owning Program namespace.
+	TermName AnyTermName `json:"term_name"`
 }
 
 // ProcExecSnap defines model for Proc.ExecSnap.
@@ -569,9 +578,10 @@ type ProcTermWaitSpec struct {
 
 // ProcTypeDefSnap defines model for Proc.Type.DefSnap.
 type ProcTypeDefSnap struct {
-	// Ref A Type reference qualified by the revision of its owning Program aggregate.
-	Ref  AnyTypeRef      `json:"ref"`
-	Spec ProcTypeDefSpec `json:"spec"`
+	// ProgRef Program aggregate identity and revision.
+	ProgRef AnyProgRootRef  `json:"prog_ref"`
+	Spec    ProcTypeDefSpec `json:"spec"`
+	TypeId  string          `json:"type_id"`
 }
 
 // ProcTypeDefSpec defines model for Proc.Type.DefSpec.
@@ -5673,11 +5683,11 @@ type ExtendPoolDefinitionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AnyTermRef
+	JSON200 *AnyProgRootRef
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ExtendPoolDefinitionResponse) GetJSON200() *AnyTermRef {
+func (r ExtendPoolDefinitionResponse) GetJSON200() *AnyProgRootRef {
 	return r.JSON200
 }
 
@@ -5994,11 +6004,11 @@ type ExtendProcessDefinitionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AnyTermRef
+	JSON200 *AnyProgRootRef
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ExtendProcessDefinitionResponse) GetJSON200() *AnyTermRef {
+func (r ExtendProcessDefinitionResponse) GetJSON200() *AnyProgRootRef {
 	return r.JSON200
 }
 
@@ -6936,7 +6946,7 @@ func ParseExtendPoolDefinitionResponse(rsp *http.Response) (*ExtendPoolDefinitio
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AnyTermRef
+		var dest AnyProgRootRef
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -7134,7 +7144,7 @@ func ParseExtendProcessDefinitionResponse(rsp *http.Response) (*ExtendProcessDef
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AnyTermRef
+		var dest AnyProgRootRef
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

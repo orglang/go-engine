@@ -139,7 +139,7 @@ func (s *suite) waitClose(t *testing.T) {
 		&api.CreatePoolTermDeclarationParams{Rn: createdType.JSON201.ProgRef.ProgRn},
 		api.CreatePoolTermDeclarationJSONRequestBody{
 			TermName: poolTermName,
-			LiabVar: api.AnyTermVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},
+			LiabVar:  api.AnyTermVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},
 			AssetVars: []api.AnyTermVarSpec{
 				{CommPh: poolAssetPH, TypeQn: poolTypeQN},
 			},

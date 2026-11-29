@@ -54,8 +54,8 @@ type generatedServer struct {
 	controller *Controller
 }
 
-func (h generatedServer) CreateProcessTermDeclaration(c *echo.Context) error {
-	return h.controller.CreateProcessTermDeclaration(c)
+func (h generatedServer) CreateProcessTermDeclaration(c *echo.Context, progID string, params webapi.CreateProcessTermDeclarationParams) error {
+	return h.controller.CreateProcessTermDeclaration(c, progID, params)
 }
 
 func (h generatedServer) GetProcessDeclaration(c *echo.Context, id string, params webapi.GetProcessDeclarationParams) error {

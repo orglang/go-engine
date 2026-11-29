@@ -47,8 +47,13 @@ func testTermDeclarationRequestValidation(t *testing.T, validate func(ProcCreate
 		{name: "malformed term qn", request: func() ProcCreateTermDeclarationRequest { r := valid; r.TermQn = "example..Term"; return r }()},
 		{name: "overlong term qn", request: func() ProcCreateTermDeclarationRequest { r := valid; r.TermQn = strings.Repeat("a", 513); return r }()},
 		{name: "missing liability variable", request: func() ProcCreateTermDeclarationRequest { r := valid; r.LiabVar = AnyTermVarSpec{}; return r }()},
+		{name: "empty liability channel", request: func() ProcCreateTermDeclarationRequest { r := valid; r.LiabVar.CommPh = ""; return r }()},
+		{name: "empty liability type qn", request: func() ProcCreateTermDeclarationRequest { r := valid; r.LiabVar.TypeQn = ""; return r }()},
+		{name: "malformed liability type qn", request: func() ProcCreateTermDeclarationRequest { r := valid; r.LiabVar.TypeQn = "example..Type"; return r }()},
 		{name: "nil asset variables", request: func() ProcCreateTermDeclarationRequest { r := valid; r.AssetVars = nil; return r }()},
-		{name: "invalid asset variable", request: func() ProcCreateTermDeclarationRequest { r := valid; r.AssetVars = []AnyTermVarSpec{{CommPh: "", TypeQn: "example.Type"}}; return r }()},
+		{name: "empty asset channel", request: func() ProcCreateTermDeclarationRequest { r := valid; r.AssetVars = []AnyTermVarSpec{{CommPh: "", TypeQn: "example.Type"}}; return r }()},
+		{name: "empty asset type qn", request: func() ProcCreateTermDeclarationRequest { r := valid; r.AssetVars = []AnyTermVarSpec{{CommPh: "asset", TypeQn: ""}}; return r }()},
+		{name: "malformed asset type qn", request: func() ProcCreateTermDeclarationRequest { r := valid; r.AssetVars = []AnyTermVarSpec{{CommPh: "asset", TypeQn: "example..Type"}}; return r }()},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {

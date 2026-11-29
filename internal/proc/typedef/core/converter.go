@@ -1,9 +1,10 @@
 package core
 
 import (
+	"sort"
+
 	"orglang/go-engine/internal/adt/contkey"
 	"orglang/go-engine/internal/adt/uniqsym"
-	"sort"
 )
 
 func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {

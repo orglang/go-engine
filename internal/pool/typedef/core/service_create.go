@@ -8,6 +8,7 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	)
 
@@ -26,7 +27,7 @@ func (s *service) CreateProgram(ctx context.Context, progNS uniqsym.ADT) (progro
 }
 
 func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroot.RootRef, spec DefSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
-	nameAttr := slog.Any("name", spec.TypeQN.Sym())
+	nameAttr := slog.Any("name", spec.TypeName)
 	s.log.Debug("type definition creation started", nameAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
 	newExpr, convErr := ConvertSpecToRec(spec.TypeExpr)
 	if convErr != nil {
@@ -42,7 +43,7 @@ func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroo
 		if err != nil {
 			return err
 		}
-		newDef.TypeQN = progroot.TypeQN(progRec.ProgNS, spec.TypeQN.Sym())
+		newDef.TypeQN = progroot.TypeQN(progRec.ProgNS, spec.TypeName)
 		newDef.ProgRef = progRec.ProgRef
 		return s.typeDefRepo.AddRec(txCtx, conn, newDef)
 	})

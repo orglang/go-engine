@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
@@ -45,6 +46,15 @@ func TestIntegrationCreateAndRetrieveProcessType(t *testing.T) {
 	require.NoError(t, err, "retrieve process type through E2E API client")
 	require.Equal(t, http.StatusOK, retrieved.StatusCode())
 	require.NotNil(t, retrieved.JSON200, "retrieve process type response should contain a snapshot")
-	require.Equal(t, created.JSON201.TypeId, retrieved.JSON200.Ref.TypeId)
-	require.Equal(t, typeQN, retrieved.JSON200.Spec.TypeQn)
+
+	want := api.ProcTypeDefSnap{
+		Ref: *created.JSON201,
+		Spec: api.ProcTypeDefSpec{
+			TypeExpr: typeExpr,
+			TypeQn:   typeQN,
+		},
+	}
+	if diff := cmp.Diff(want, *retrieved.JSON200); diff != "" {
+		t.Errorf("retrieved process type mismatch (-want +got):\n%s", diff)
+	}
 }

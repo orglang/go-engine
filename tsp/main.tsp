@@ -203,7 +203,7 @@ op listPoolExecutions(@path id: string): Ok<Any.Exec.RootRef[]>;
 /** Create a pool execution and return its identity. */
 @post
 @route("/pools/executions")
-op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.RootRef>;
+op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.Exec.RootRef>;
 
 /** Apply a batch of steps to pool executions. */
 @post
@@ -213,4 +213,4 @@ op stepPoolExecution(@body spec: Pool.StepSpec): NoContent;
 /** Spawn a child execution from a pool execution and return its identity. */
 @post
 @route("/pools/executions/spawns")
-op spawnPoolExecution(@body spec: Pool.StepSpec): Created<Any.RootRef>;
+op spawnPoolExecution(@body spec: Pool.StepSpec): Created<Any.Exec.RootRef>;

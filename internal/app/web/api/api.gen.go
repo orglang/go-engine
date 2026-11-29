@@ -44,6 +44,9 @@ type AnyProgRootRef struct {
 	ProgRn int64  `json:"prog_rn"`
 }
 
+// AnySymbol API contract scalar for a non-empty symbol.
+type AnySymbol = string
+
 // AnyTermRef Shared term identity.
 type AnyTermRef struct {
 	ProgRn int64  `json:"prog_rn"`
@@ -61,9 +64,13 @@ type AnyTypeRef struct {
 	TypeId string `json:"type_id"`
 }
 
+// AnyUniqsym API contract scalar for a non-empty, dot-separated unique symbol.
+type AnyUniqsym = string
+
 // PoolCreateProgramRequest defines model for Pool.CreateProgramRequest.
 type PoolCreateProgramRequest struct {
-	ProgNs string `json:"prog_ns"`
+	// ProgNs API contract scalar for a non-empty, dot-separated unique symbol.
+	ProgNs AnyUniqsym `json:"prog_ns"`
 }
 
 // PoolCreateProgramResponse defines model for Pool.CreateProgramResponse.
@@ -253,8 +260,10 @@ type PoolTypeDefSnap struct {
 // PoolTypeDefSpec defines model for Pool.Type.DefSpec.
 type PoolTypeDefSpec struct {
 	// Expr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
-	Expr     PoolTypeExprSpec `json:"expr"`
-	TypeName string           `json:"type_name"`
+	Expr PoolTypeExprSpec `json:"expr"`
+
+	// TypeName API contract scalar for a non-empty symbol.
+	TypeName AnySymbol `json:"type_name"`
 }
 
 // PoolTypeDownSpec defines model for Pool.Type.DownSpec.
@@ -298,7 +307,8 @@ type PoolTypeWithSpec struct {
 
 // ProcCreateProgramRequest defines model for Proc.CreateProgramRequest.
 type ProcCreateProgramRequest struct {
-	ProgNs string `json:"prog_ns"`
+	// ProgNs API contract scalar for a non-empty, dot-separated unique symbol.
+	ProgNs AnyUniqsym `json:"prog_ns"`
 }
 
 // ProcCreateProgramResponse defines model for Proc.CreateProgramResponse.
@@ -538,7 +548,9 @@ type ProcTypeDefSnap struct {
 type ProcTypeDefSpec struct {
 	// TypeExpr Process type expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	TypeExpr ProcTypeExprSpec `json:"type_expr"`
-	TypeName string           `json:"type_name"`
+
+	// TypeName API contract scalar for a non-empty symbol.
+	TypeName AnySymbol `json:"type_name"`
 }
 
 // ProcTypeDownSpec defines model for Proc.Type.DownSpec.

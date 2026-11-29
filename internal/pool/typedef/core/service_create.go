@@ -30,7 +30,7 @@ func (s *service) CreateProgram(ctx context.Context, progNS string) (progroot.Ro
 }
 
 func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroot.RootRef, spec DefSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
-	nameAttr := slog.Any("name", spec.TypeName)
+	nameAttr := slog.Any("name", spec.TypeQN.Sym())
 	s.log.Debug("type definition creation started", nameAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
 	newExpr, convErr := ConvertSpecToRec(spec.TypeExpr)
 	if convErr != nil {

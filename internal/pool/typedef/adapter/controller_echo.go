@@ -63,7 +63,7 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	revision, err := strconv.ParseInt(c.QueryParam("rn"), 10, 64)
-	if err != nil {
+	if err != nil || revision < 1 {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid program revision")
 	}
 	var dto webapi.PoolCreateTypeDefinitionRequest

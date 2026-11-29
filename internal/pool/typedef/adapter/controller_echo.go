@@ -1,10 +1,8 @@
 package adapter
 
 import (
-	"bytes"
 	"errors"
 	"fmt"
-	"io"
 	"log/slog"
 	"net/http"
 	"reflect"
@@ -18,7 +16,6 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
-	"orglang/go-engine/internal/lib/jsonx"
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 )
 
@@ -71,14 +68,6 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid program revision")
 	}
 	var dto webapi.PoolCreateTypeDefinitionRequest
-	body, err := io.ReadAll(c.Request().Body)
-	if err != nil {
-		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
-	}
-	if err := jsonx.RejectDuplicateObjectKeys(body); err != nil {
-		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
-	}
-	c.Request().Body = io.NopCloser(bytes.NewReader(body))
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}

@@ -31,7 +31,7 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		const body = `{
 			"asset_vars": [{"comm_ph": "asset", "type_qn": "example.Asset"}],
 			"liab_var": {"comm_ph": "liability", "type_qn": "example.Liability"},
-			"term_qn": "example.PoolTerm"
+			"term_name": "PoolTerm"
 		}`
 		requestCtx := context.WithValue(context.Background(), poolRequestContextKey{}, "request-context")
 		path := "/api/v1/pools/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
@@ -51,7 +51,7 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		if api.expectedRoot.ProgID != progID || api.expectedRoot.ProgRN != 10 {
 			t.Fatalf("unexpected expected Program reference: %+v", api.expectedRoot)
 		}
-		if got := uniqsym.ConvertToString(api.spec.TermQN); got != "example.PoolTerm" {
+		if got := symbol.ConvertToString(api.spec.TermName); got != "example.PoolTerm" {
 			t.Errorf("unexpected term qn: got %q", got)
 		}
 		if got := uniqsym.ConvertToString(api.spec.LiabVar.TypeQN); got != "example.Liability" {
@@ -88,7 +88,7 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		const body = `{"asset_vars":[],"liab_var":{"comm_ph":"liability","type_qn":""},"term_qn":"example.PoolTerm"}`
+		const body = `{"asset_vars":[],"liab_var":{"comm_ph":"liability","type_qn":""},"term_name":"PoolTerm"}`
 		path := "/api/v1/pools/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
 		req := httptest.NewRequestWithContext(context.Background(), http.MethodPost, path, strings.NewReader(body))
 		req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)

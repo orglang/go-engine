@@ -8,7 +8,6 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
-	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
@@ -54,5 +53,5 @@ func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroo
 		return DefSnap{}, err
 	}
 	s.log.Debug("type definition creation succeeded", nameAttr, slog.Any("typeID", newDef.TypeID), slog.Any("progRef", newDef.ProgRef))
-	return DefSnap{TypeID: newDef.TypeID, ProgRef: newDef.ProgRef, DefSpec: DefSpec{TypeName: symbol.ADT(newDef.TypeQN.Sym()), TypeExpr: spec.TypeExpr}}, nil
+	return DefSnap{TypeID: newDef.TypeID, ProgRef: newDef.ProgRef, DefSpec: DefSpec{TypeName: newDef.TypeQN.Sym(), TypeExpr: spec.TypeExpr}}, nil
 }

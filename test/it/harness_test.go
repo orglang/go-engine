@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net"
 	"os"
 	"path/filepath"
@@ -16,6 +17,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/testcontainers/testcontainers-go"
+	tcexec "github.com/testcontainers/testcontainers-go/exec"
 	"github.com/testcontainers/testcontainers-go/wait"
 )
 
@@ -66,9 +68,20 @@ func startTestSuite(parent context.Context) (_ *testSuite, err error) {
 	ctx, cancel := context.WithTimeout(parent, setupTimeout)
 	defer cancel()
 
+	buildContext, err := migrationBuildContext()
+	if err != nil {
+		return nil, err
+	}
+
 	container, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{
 		ContainerRequest: testcontainers.ContainerRequest{
-			Image:        postgresImage,
+			FromDockerfile: testcontainers.FromDockerfile{
+				Context:    buildContext,
+				Dockerfile: "migrations.Dockerfile",
+				Repo:       "orglang-go-engine-it",
+				Tag:        "postgres-17.11",
+				KeepImage:  true,
+			},
 			ExposedPorts: []string{"5432/tcp"},
 			Env: map[string]string{
 				"POSTGRES_USER":     postgresUser,
@@ -106,7 +119,7 @@ func startTestSuite(parent context.Context) (_ *testSuite, err error) {
 	}
 
 	s := &testSuite{container: container, host: host, port: port.Port()}
-	s.admin, err = openPool(ctx, s.databaseURL("postgres"), false)
+	s.admin, err = openPool(ctx, s.databaseURL("postgres"))
 	if err != nil {
 		return nil, fmt.Errorf("connect to PostgreSQL testcontainer: %w", err)
 	}
@@ -129,15 +142,12 @@ func (s *testSuite) databaseURL(database string) string {
 	)
 }
 
-func openPool(ctx context.Context, dsn string, simpleProtocol bool) (*pgxpool.Pool, error) {
+func openPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
 	config, err := pgxpool.ParseConfig(dsn)
 	if err != nil {
 		return nil, err
 	}
 	config.MaxConns = 8
-	if simpleProtocol {
-		config.ConnConfig.DefaultQueryExecMode = pgx.QueryExecModeSimpleProtocol
-	}
 	pool, err := pgxpool.NewWithConfig(ctx, config)
 	if err != nil {
 		return nil, err
@@ -155,63 +165,32 @@ func (s *testSuite) prepareTemplate(ctx context.Context) error {
 		return fmt.Errorf("create migration template database: %w", err)
 	}
 
-	migrationPool, err := openPool(ctx, s.databaseURL(templateDatabase), true)
+	migrationURL := s.databaseURL(templateDatabase) + "&x-multi-statement=true"
+	exitCode, output, err := s.container.Exec(ctx, []string{
+		"/usr/local/bin/migrate",
+		"-source", "file:///migrations/owner",
+		"-database", migrationURL,
+		"up",
+	}, tcexec.Multiplexed())
 	if err != nil {
-		return fmt.Errorf("connect to migration template database: %w", err)
+		return fmt.Errorf("run PostgreSQL owner migrations: %w", err)
 	}
-	migrationDir, err := ownerMigrationDirectory()
+	outputText, err := io.ReadAll(output)
 	if err != nil {
-		migrationPool.Close()
-		return err
+		return fmt.Errorf("read PostgreSQL migration output: %w", err)
 	}
-
-	entries, err := os.ReadDir(migrationDir)
-	if err != nil {
-		migrationPool.Close()
-		return fmt.Errorf("read PostgreSQL migrations: %w", err)
-	}
-
-	applied := 0
-	for _, entry := range entries {
-		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".up.sql") {
-			continue
-		}
-		migration, readErr := os.ReadFile(filepath.Join(migrationDir, entry.Name()))
-		if readErr != nil {
-			migrationPool.Close()
-			return fmt.Errorf("read migration %s: %w", entry.Name(), readErr)
-		}
-
-		tx, beginErr := migrationPool.Begin(ctx)
-		if beginErr != nil {
-			migrationPool.Close()
-			return fmt.Errorf("begin migration %s: %w", entry.Name(), beginErr)
-		}
-		if _, execErr := tx.Exec(ctx, string(migration)); execErr != nil {
-			_ = tx.Rollback(ctx)
-			migrationPool.Close()
-			return fmt.Errorf("apply migration %s: %w", entry.Name(), execErr)
-		}
-		if commitErr := tx.Commit(ctx); commitErr != nil {
-			migrationPool.Close()
-			return fmt.Errorf("commit migration %s: %w", entry.Name(), commitErr)
-		}
-		applied++
-	}
-	migrationPool.Close()
-
-	if applied == 0 {
-		return fmt.Errorf("no up migrations found in %s", migrationDir)
+	if exitCode != 0 {
+		return fmt.Errorf("PostgreSQL owner migrations exited with status %d: %s", exitCode, strings.TrimSpace(string(outputText)))
 	}
 	return nil
 }
 
-func ownerMigrationDirectory() (string, error) {
+func migrationBuildContext() (string, error) {
 	_, source, _, ok := runtime.Caller(0)
 	if !ok {
 		return "", errors.New("locate integration harness source file")
 	}
-	return filepath.Join(filepath.Dir(source), "..", "..", "db", "postgres", "owner"), nil
+	return filepath.Join(filepath.Dir(source), "..", "..", "db", "postgres"), nil
 }
 
 func (s *testSuite) createDatabase(ctx context.Context, name string) error {

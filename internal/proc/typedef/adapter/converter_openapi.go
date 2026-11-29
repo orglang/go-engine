@@ -2,6 +2,7 @@ package adapter
 
 import (
 	"fmt"
+	"slices"
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/seqnum"
@@ -86,17 +87,9 @@ func exprSpecFromGenerated(dto webapi.ProcTypeExprSpec) (typedef.ExprSpec, error
 		if err != nil {
 			return nil, err
 		}
-		choices := make(map[uniqsym.ADT]typedef.ExprSpec, len(v.Choices))
-		for _, choice := range v.Choices {
-			label, err := uniqsym.ConvertFromString(choice.LabQn)
-			if err != nil {
-				return nil, err
-			}
-			cont, err := exprSpecFromGenerated(choice.ContExpr)
-			if err != nil {
-				return nil, err
-			}
-			choices[label] = cont
+		choices, err := exprChoicesFromGenerated(v.Choices)
+		if err != nil {
+			return nil, err
 		}
 		return typedef.PlusSpec{Choices: choices}, nil
 	case "with":
@@ -104,17 +97,9 @@ func exprSpecFromGenerated(dto webapi.ProcTypeExprSpec) (typedef.ExprSpec, error
 		if err != nil {
 			return nil, err
 		}
-		choices := make(map[uniqsym.ADT]typedef.ExprSpec, len(v.Choices))
-		for _, choice := range v.Choices {
-			label, err := uniqsym.ConvertFromString(choice.LabQn)
-			if err != nil {
-				return nil, err
-			}
-			cont, err := exprSpecFromGenerated(choice.ContExpr)
-			if err != nil {
-				return nil, err
-			}
-			choices[label] = cont
+		choices, err := exprChoicesFromGenerated(v.Choices)
+		if err != nil {
+			return nil, err
 		}
 		return typedef.WithSpec{Choices: choices}, nil
 	case "up":
@@ -142,6 +127,36 @@ func exprSpecFromGenerated(dto webapi.ProcTypeExprSpec) (typedef.ExprSpec, error
 	}
 }
 
+func exprChoicesFromGenerated(values map[string]webapi.ProcTypeExprSpec) (map[uniqsym.ADT]typedef.ExprSpec, error) {
+	labels := make([]string, 0, len(values))
+	for label := range values {
+		labels = append(labels, label)
+	}
+	slices.Sort(labels)
+
+	choices := make(map[uniqsym.ADT]typedef.ExprSpec, len(values))
+	for _, labelText := range labels {
+		label, err := uniqsym.ConvertFromString(labelText)
+		if err != nil {
+			return nil, err
+		}
+		cont, err := exprSpecFromGenerated(values[labelText])
+		if err != nil {
+			return nil, err
+		}
+		choices[label] = cont
+	}
+	return choices, nil
+}
+
+func exprChoicesToGenerated(values map[uniqsym.ADT]typedef.ExprSpec) map[string]webapi.ProcTypeExprSpec {
+	choices := make(map[string]webapi.ProcTypeExprSpec, len(values))
+	for label, cont := range values {
+		choices[uniqsym.ConvertToString(label)] = exprSpecToGenerated(cont)
+	}
+	return choices
+}
+
 func exprSpecToGenerated(spec typedef.ExprSpec) webapi.ProcTypeExprSpec {
 	var dto webapi.ProcTypeExprSpec
 	switch spec := spec.(type) {
@@ -162,22 +177,10 @@ func exprSpecToGenerated(spec typedef.ExprSpec) webapi.ProcTypeExprSpec {
 			ContExpr: exprSpecToGenerated(spec.Cont),
 		})
 	case typedef.PlusSpec:
-		choices := make([]webapi.ProcTypeChoiceSpec, 0, len(spec.Choices))
-		for label, cont := range spec.Choices {
-			choices = append(choices, webapi.ProcTypeChoiceSpec{
-				LabQn:    uniqsym.ConvertToString(label),
-				ContExpr: exprSpecToGenerated(cont),
-			})
-		}
+		choices := exprChoicesToGenerated(spec.Choices)
 		_ = dto.FromProcTypePlusSpec(webapi.ProcTypePlusSpec{Choices: choices})
 	case typedef.WithSpec:
-		choices := make([]webapi.ProcTypeChoiceSpec, 0, len(spec.Choices))
-		for label, cont := range spec.Choices {
-			choices = append(choices, webapi.ProcTypeChoiceSpec{
-				LabQn:    uniqsym.ConvertToString(label),
-				ContExpr: exprSpecToGenerated(cont),
-			})
-		}
+		choices := exprChoicesToGenerated(spec.Choices)
 		_ = dto.FromProcTypeWithSpec(webapi.ProcTypeWithSpec{Choices: choices})
 	case typedef.UpSpec:
 		_ = dto.FromProcTypeUpSpec(webapi.ProcTypeUpSpec{

@@ -1,11 +1,13 @@
-package adapter
+package api
 
 import (
 	"strings"
 	"testing"
 )
 
-func TestDecSpecVPValidate(t *testing.T) {
+func testQualifiedNameValidation(t *testing.T, validate func(string) error) {
+	t.Helper()
+
 	tests := []struct {
 		name  string
 		value string
@@ -13,6 +15,8 @@ func TestDecSpecVPValidate(t *testing.T) {
 	}{
 		{name: "simple", value: "alpha", valid: true},
 		{name: "qualified", value: "alpha.beta_2", valid: true},
+		{name: "hyphen", value: "alpha-beta", valid: true},
+		{name: "qualified hyphen", value: "alpha.alpha-beta", valid: true},
 		{name: "maximum length", value: strings.Repeat("a", 512), valid: true},
 		{name: "empty", value: "", valid: false},
 		{name: "empty segment", value: "alpha..beta", valid: false},
@@ -22,8 +26,7 @@ func TestDecSpecVPValidate(t *testing.T) {
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			dto := DecSpecVP{TermQN: test.value}
-			err := dto.Validate()
+			err := validate(test.value)
 			if test.valid && err != nil {
 				t.Fatalf("unexpected validation error: %v", err)
 			}

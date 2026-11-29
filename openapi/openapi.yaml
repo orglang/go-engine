@@ -848,8 +848,6 @@ components:
         - $ref: '#/components/schemas/Pool.Type.LinkSpec'
         - $ref: '#/components/schemas/Pool.Type.PlusSpec'
         - $ref: '#/components/schemas/Pool.Type.WithSpec'
-        - $ref: '#/components/schemas/Pool.Type.TensorSpec'
-        - $ref: '#/components/schemas/Pool.Type.LolliSpec'
         - $ref: '#/components/schemas/Pool.Type.UpSpec'
         - $ref: '#/components/schemas/Pool.Type.DownSpec'
       discriminator:
@@ -859,8 +857,6 @@ components:
           link: '#/components/schemas/Pool.Type.LinkSpec'
           plus: '#/components/schemas/Pool.Type.PlusSpec'
           with: '#/components/schemas/Pool.Type.WithSpec'
-          tensor: '#/components/schemas/Pool.Type.TensorSpec'
-          lolli: '#/components/schemas/Pool.Type.LolliSpec'
           up: '#/components/schemas/Pool.Type.UpSpec'
           down: '#/components/schemas/Pool.Type.DownSpec'
       description: Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
@@ -871,16 +867,6 @@ components:
       properties:
         link:
           $ref: '#/components/schemas/Any.Type.LinkSpec'
-    Pool.Type.LolliSpec:
-      type: object
-      required:
-        - val_expr
-        - cont_expr
-      properties:
-        val_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.OneSpec:
       type: object
     Pool.Type.PlusSpec:
@@ -893,16 +879,6 @@ components:
           type: array
           items:
             type: string
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
-    Pool.Type.TensorSpec:
-      type: object
-      required:
-        - val_expr
-        - cont_expr
-      properties:
-        val_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
         cont_expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.UpSpec:
@@ -1301,16 +1277,6 @@ components:
           type: string
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.ExprSpec'
-    Proc.Type.ChoiceSpec:
-      type: object
-      required:
-        - lab_qn
-        - cont_expr
-      properties:
-        lab_qn:
-          type: string
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Type.ExprSpec'
     Proc.Type.DefSnap:
       type: object
       required:
@@ -1386,9 +1352,9 @@ components:
         - choices
       properties:
         choices:
-          type: array
-          items:
-            $ref: '#/components/schemas/Proc.Type.ChoiceSpec'
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/Proc.Type.ExprSpec'
     Proc.Type.TensorSpec:
       type: object
       required:
@@ -1412,9 +1378,9 @@ components:
         - choices
       properties:
         choices:
-          type: array
-          items:
-            $ref: '#/components/schemas/Proc.Type.ChoiceSpec'
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/Proc.Type.ExprSpec'
 servers:
   - url: http://localhost:8080
     description: Local development server

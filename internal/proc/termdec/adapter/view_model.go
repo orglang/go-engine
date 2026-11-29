@@ -6,22 +6,18 @@ import (
 	termdec "orglang/go-engine/internal/proc/termdec/core"
 )
 
-type DecSpecVP struct {
-	TermQN string `form:"qn" json:"qn"`
-}
-
-type TermRefVP struct {
+type TermRefView struct {
 	TermID identity.ADT `json:"TermID"`
 	ProgID identity.ADT `json:"ProgID"`
 	ProgRN seqnum.ADT   `json:"ProgRN"`
 }
 
-type DecSnapVP struct {
-	TermRef TermRefVP `json:"ref"`
+type DecSnapView struct {
+	TermRef TermRefView `json:"ref"`
 }
 
-func ViewFromDecSnap(snap termdec.DecSnap) DecSnapVP {
-	var view DecSnapVP
+func ViewFromDecSnap(snap termdec.DecSnap) DecSnapView {
+	var view DecSnapView
 	view.TermRef.TermID = snap.TermID
 	view.TermRef.ProgID = snap.ProgRef.ProgID
 	view.TermRef.ProgRN = snap.ProgRef.ProgRN

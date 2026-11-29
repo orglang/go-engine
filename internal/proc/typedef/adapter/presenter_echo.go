@@ -12,6 +12,7 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/uniqsym"
+	webapi "orglang/go-engine/internal/app/web/api"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
@@ -41,7 +42,7 @@ func RegisterPresenterRoutes(e *echo.Echo, p Presenter) error {
 func cfgEchoPresenter(e *echo.Echo, p *echoPresenter) error { return RegisterPresenterRoutes(e, p) }
 
 func (p *echoPresenter) PostOne(c *echo.Context) error {
-	var dto DefSpecVP
+	var dto webapi.ProcTypeDefSpec
 	if err := c.Bind(&dto); err != nil {
 		p.log.Error("binding failed", slog.Any("dto", reflect.TypeOf(dto)))
 		return err
@@ -52,7 +53,7 @@ func (p *echoPresenter) PostOne(c *echo.Context) error {
 		p.log.Error("validation failed", slog.Any("dto", dto))
 		return err
 	}
-	qn, err := uniqsym.ConvertFromString(dto.TypeQN)
+	qn, err := uniqsym.ConvertFromString(dto.TypeQn)
 	if err != nil {
 		p.log.Error("conversion failed", slog.Any("dto", dto))
 		return err

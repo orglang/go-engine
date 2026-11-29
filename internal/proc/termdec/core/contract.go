@@ -4,7 +4,6 @@ import (
 	"context"
 
 	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 )
@@ -19,7 +18,6 @@ type Repo interface {
 }
 
 type API interface {
-	Incept(context.Context, uniqsym.ADT) (identity.ADT, progroot.RootRef, error)
 	Create(context.Context, DecSpec) (DecSnap, error)
 	RetrieveSnap(context.Context, identity.ADT) (DecSnap, error)
 	RetreiveRefs(context.Context) ([]identity.ADT, error)

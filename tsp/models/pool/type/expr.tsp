@@ -9,8 +9,6 @@ union ExprSpec {
   link: LinkSpec,
   plus: PlusSpec,
   with: WithSpec,
-  tensor: TensorSpec,
-  lolli: LolliSpec,
   up: UpSpec,
   down: DownSpec,
 }
@@ -25,14 +23,6 @@ model PlusSpec {
 }
 model WithSpec {
   proc_qns: string[];
-  cont_expr: ExprSpec;
-}
-model TensorSpec {
-  val_expr: ExprSpec;
-  cont_expr: ExprSpec;
-}
-model LolliSpec {
-  val_expr: ExprSpec;
   cont_expr: ExprSpec;
 }
 model UpSpec {

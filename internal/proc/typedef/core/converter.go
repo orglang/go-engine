@@ -1,6 +1,9 @@
 package core
 
 import (
+	"slices"
+	"strings"
+
 	"orglang/go-engine/internal/adt/contkey"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
@@ -42,8 +45,16 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		return LolliRec{ExprCK: key, Val: val, Cont: cont}, nil
 	case WithSpec:
 		conts := make(map[uniqsym.ADT]ExprRec, len(spec.Choices))
-		keys := make([]contkey.ADT, len(spec.Choices)*2)
-		for lab, spec := range spec.Choices {
+		keys := make([]contkey.ADT, 0, len(spec.Choices)*2)
+		labels := make([]uniqsym.ADT, 0, len(spec.Choices))
+		for lab := range spec.Choices {
+			labels = append(labels, lab)
+		}
+		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
+			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
+		})
+		for _, lab := range labels {
+			spec := spec.Choices[lab]
 			cont, err := ConvertSpecToRec(spec)
 			if err != nil {
 				return nil, err
@@ -62,8 +73,16 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		return WithRec{ExprCK: exprCK, Choices: conts}, nil
 	case PlusSpec:
 		conts := make(map[uniqsym.ADT]ExprRec, len(spec.Choices))
-		keys := make([]contkey.ADT, len(spec.Choices)*2)
-		for lab, spec := range spec.Choices {
+		keys := make([]contkey.ADT, 0, len(spec.Choices)*2)
+		labels := make([]uniqsym.ADT, 0, len(spec.Choices))
+		for lab := range spec.Choices {
+			labels = append(labels, lab)
+		}
+		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
+			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
+		})
+		for _, lab := range labels {
+			spec := spec.Choices[lab]
 			cont, err := ConvertSpecToRec(spec)
 			if err != nil {
 				return nil, err

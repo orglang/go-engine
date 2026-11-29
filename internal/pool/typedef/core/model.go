@@ -4,7 +4,7 @@ import (
 	"orglang/go-engine/internal/adt/contkey"
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
-		"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/uniqsym"
 )
 
 // DefSpec describes a Type Definition to be created in a Program.

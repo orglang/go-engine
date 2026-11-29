@@ -13,6 +13,7 @@ import (
 	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/seqnum"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/termvar"
 	webapi "orglang/go-engine/internal/app/web/api"
 	termdec "orglang/go-engine/internal/proc/termdec/core"
 )
@@ -88,8 +89,6 @@ func (h *Controller) CreateProcessTermDeclaration(c *echo.Context) error {
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	case errors.Is(err, progroot.ErrDoesNotExist):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
-	case errors.Is(err, core.ErrAlreadyExists):
-		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	case errors.Is(err, termdec.ErrAlreadyExists):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	case err != nil:

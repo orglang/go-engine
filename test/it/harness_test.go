@@ -163,7 +163,12 @@ func (s *testSuite) prepareTemplate(ctx context.Context) error {
 		return fmt.Errorf("create migration template database: %w", err)
 	}
 
-	migrationURL := s.databaseURL(templateDatabase) + "&x-multi-statement=true"
+	migrationURL := fmt.Sprintf(
+		"postgres://%s:%s@localhost:5432/%s?sslmode=disable&x-multi-statement=true",
+		postgresUser,
+		postgresPassword,
+		templateDatabase,
+	)
 	exitCode, output, err := s.container.Exec(ctx, []string{
 		"/usr/local/bin/migrate",
 		"-source", "file:///migrations/owner",

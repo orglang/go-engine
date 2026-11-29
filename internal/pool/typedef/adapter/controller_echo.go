@@ -51,7 +51,7 @@ func (h *controllerEcho) CreatePoolProgram(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.PoolCreateProgramResponse{ProgRef: webapi.AnyProgRef{
+	return c.JSON(http.StatusCreated, webapi.PoolCreateProgramResponse{ProgRef: webapi.AnyProgRootRef{
 		ProgId: identity.ConvertToString(ref.ProgID),
 		ProgRn: seqnum.ConvertToInt(ref.ProgRN),
 	}})
@@ -89,7 +89,7 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 	}
 	return c.JSON(http.StatusCreated, webapi.PoolCreateTypeDefinitionResponse{
 		TypeId: identity.ConvertToString(typeID),
-		ProgRef: webapi.AnyProgRef{
+		ProgRef: webapi.AnyProgRootRef{
 			ProgId: identity.ConvertToString(progRef.ProgID),
 			ProgRn: seqnum.ConvertToInt(progRef.ProgRN),
 		},

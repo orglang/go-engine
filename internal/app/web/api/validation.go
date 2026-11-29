@@ -36,12 +36,12 @@ func (dto PoolCreateProgramRequest) Validate() error {
 
 func (dto ProcTypeDefSpec) Validate() error {
 	return validation.ValidateStruct(&dto,
-		validation.Field(&dto.Name, nameRules...),
+		validation.Field(&dto.TypeName, nameRules...),
 	)
 }
 
 func (dto PoolTypeDefSpec) Validate() error {
 	return validation.ValidateStruct(&dto,
-		validation.Field(&dto.Name, nameRules...),
+		validation.Field(&dto.TypeName, nameRules...),
 	)
 }

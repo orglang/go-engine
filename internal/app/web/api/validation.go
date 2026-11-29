@@ -27,7 +27,7 @@ func DecodeJSON(reader io.Reader, dst any) error {
 	}
 	if _, err := decoder.ReadValue(); err == nil {
 		return errors.New("multiple JSON values")
-	} else if err != io.EOF {
+	} else if !errors.Is(err, io.EOF) {
 		return err
 	}
 

@@ -28,14 +28,10 @@ model LolliSpec {
   cont_expr: ExprSpec;
 }
 model PlusSpec {
-  choices: ChoiceSpec[];
+  choices: Record<ExprSpec>;
 }
 model WithSpec {
-  choices: ChoiceSpec[];
-}
-model ChoiceSpec {
-  lab_qn: string;
-  cont_expr: ExprSpec;
+  choices: Record<ExprSpec>;
 }
 model UpSpec {
   cont_expr: ExprSpec;

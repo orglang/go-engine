@@ -620,6 +620,7 @@ components:
       properties:
         prog_ns:
           type: string
+          description: Namespace owned by this Program.
     Pool.CreateProgramResponse:
       type: object
       required:
@@ -935,6 +936,7 @@ components:
       properties:
         type_name:
           type: string
+          description: Local name within the owning Program's namespace.
         expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.DownSpec:
@@ -1010,6 +1012,7 @@ components:
       properties:
         prog_ns:
           type: string
+          description: Namespace owned by this Program.
     Proc.CreateProgramResponse:
       type: object
       required:
@@ -1429,6 +1432,7 @@ components:
       properties:
         type_name:
           type: string
+          description: Local name within the owning Program's namespace.
         type_expr:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
     Proc.Type.DownSpec:

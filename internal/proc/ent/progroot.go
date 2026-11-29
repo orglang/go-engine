@@ -18,9 +18,9 @@ type ProgRoot struct {
 	ID string `json:"id,omitempty"`
 	// ProgRn holds the value of the "prog_rn" field.
 	ProgRn int64 `json:"prog_rn,omitempty"`
-	// ProviderTypeQn holds the value of the "provider_type_qn" field.
-	ProviderTypeQn string `json:"provider_type_qn,omitempty"`
-	selectValues   sql.SelectValues
+	// ProgNs holds the value of the "prog_ns" field.
+	ProgNs       string `json:"prog_ns,omitempty"`
+	selectValues sql.SelectValues
 }
 
 // scanValues returns the types for scanning values from sql.Rows.
@@ -30,7 +30,7 @@ func (*ProgRoot) scanValues(columns []string) ([]any, error) {
 		switch columns[i] {
 		case progroot.FieldProgRn:
 			values[i] = new(sql.NullInt64)
-		case progroot.FieldID, progroot.FieldProviderTypeQn:
+		case progroot.FieldID, progroot.FieldProgNs:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -59,11 +59,11 @@ func (_m *ProgRoot) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				_m.ProgRn = value.Int64
 			}
-		case progroot.FieldProviderTypeQn:
+		case progroot.FieldProgNs:
 			if value, ok := values[i].(*sql.NullString); !ok {
-				return fmt.Errorf("unexpected type %T for field provider_type_qn", values[i])
+				return fmt.Errorf("unexpected type %T for field prog_ns", values[i])
 			} else if value.Valid {
-				_m.ProviderTypeQn = value.String
+				_m.ProgNs = value.String
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
@@ -104,8 +104,8 @@ func (_m *ProgRoot) String() string {
 	builder.WriteString("prog_rn=")
 	builder.WriteString(fmt.Sprintf("%v", _m.ProgRn))
 	builder.WriteString(", ")
-	builder.WriteString("provider_type_qn=")
-	builder.WriteString(_m.ProviderTypeQn)
+	builder.WriteString("prog_ns=")
+	builder.WriteString(_m.ProgNs)
 	builder.WriteByte(')')
 	return builder.String()
 }

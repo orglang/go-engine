@@ -68,9 +68,9 @@ func ProgRn(v int64) predicate.ProgRoot {
 	return predicate.ProgRoot(sql.FieldEQ(FieldProgRn, v))
 }
 
-// ProviderTypeQn applies equality check predicate on the "provider_type_qn" field. It's identical to ProviderTypeQnEQ.
-func ProviderTypeQn(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldEQ(FieldProviderTypeQn, v))
+// ProgNs applies equality check predicate on the "prog_ns" field. It's identical to ProgNsEQ.
+func ProgNs(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldEQ(FieldProgNs, v))
 }
 
 // ProgRnEQ applies the EQ predicate on the "prog_rn" field.
@@ -113,79 +113,69 @@ func ProgRnLTE(v int64) predicate.ProgRoot {
 	return predicate.ProgRoot(sql.FieldLTE(FieldProgRn, v))
 }
 
-// ProviderTypeQnEQ applies the EQ predicate on the "provider_type_qn" field.
-func ProviderTypeQnEQ(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldEQ(FieldProviderTypeQn, v))
+// ProgNsEQ applies the EQ predicate on the "prog_ns" field.
+func ProgNsEQ(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldEQ(FieldProgNs, v))
 }
 
-// ProviderTypeQnNEQ applies the NEQ predicate on the "provider_type_qn" field.
-func ProviderTypeQnNEQ(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldNEQ(FieldProviderTypeQn, v))
+// ProgNsNEQ applies the NEQ predicate on the "prog_ns" field.
+func ProgNsNEQ(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldNEQ(FieldProgNs, v))
 }
 
-// ProviderTypeQnIn applies the In predicate on the "provider_type_qn" field.
-func ProviderTypeQnIn(vs ...string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldIn(FieldProviderTypeQn, vs...))
+// ProgNsIn applies the In predicate on the "prog_ns" field.
+func ProgNsIn(vs ...string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldIn(FieldProgNs, vs...))
 }
 
-// ProviderTypeQnNotIn applies the NotIn predicate on the "provider_type_qn" field.
-func ProviderTypeQnNotIn(vs ...string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldNotIn(FieldProviderTypeQn, vs...))
+// ProgNsNotIn applies the NotIn predicate on the "prog_ns" field.
+func ProgNsNotIn(vs ...string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldNotIn(FieldProgNs, vs...))
 }
 
-// ProviderTypeQnGT applies the GT predicate on the "provider_type_qn" field.
-func ProviderTypeQnGT(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldGT(FieldProviderTypeQn, v))
+// ProgNsGT applies the GT predicate on the "prog_ns" field.
+func ProgNsGT(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldGT(FieldProgNs, v))
 }
 
-// ProviderTypeQnGTE applies the GTE predicate on the "provider_type_qn" field.
-func ProviderTypeQnGTE(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldGTE(FieldProviderTypeQn, v))
+// ProgNsGTE applies the GTE predicate on the "prog_ns" field.
+func ProgNsGTE(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldGTE(FieldProgNs, v))
 }
 
-// ProviderTypeQnLT applies the LT predicate on the "provider_type_qn" field.
-func ProviderTypeQnLT(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldLT(FieldProviderTypeQn, v))
+// ProgNsLT applies the LT predicate on the "prog_ns" field.
+func ProgNsLT(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldLT(FieldProgNs, v))
 }
 
-// ProviderTypeQnLTE applies the LTE predicate on the "provider_type_qn" field.
-func ProviderTypeQnLTE(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldLTE(FieldProviderTypeQn, v))
+// ProgNsLTE applies the LTE predicate on the "prog_ns" field.
+func ProgNsLTE(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldLTE(FieldProgNs, v))
 }
 
-// ProviderTypeQnContains applies the Contains predicate on the "provider_type_qn" field.
-func ProviderTypeQnContains(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldContains(FieldProviderTypeQn, v))
+// ProgNsContains applies the Contains predicate on the "prog_ns" field.
+func ProgNsContains(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldContains(FieldProgNs, v))
 }
 
-// ProviderTypeQnHasPrefix applies the HasPrefix predicate on the "provider_type_qn" field.
-func ProviderTypeQnHasPrefix(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldHasPrefix(FieldProviderTypeQn, v))
+// ProgNsHasPrefix applies the HasPrefix predicate on the "prog_ns" field.
+func ProgNsHasPrefix(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldHasPrefix(FieldProgNs, v))
 }
 
-// ProviderTypeQnHasSuffix applies the HasSuffix predicate on the "provider_type_qn" field.
-func ProviderTypeQnHasSuffix(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldHasSuffix(FieldProviderTypeQn, v))
+// ProgNsHasSuffix applies the HasSuffix predicate on the "prog_ns" field.
+func ProgNsHasSuffix(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldHasSuffix(FieldProgNs, v))
 }
 
-// ProviderTypeQnIsNil applies the IsNil predicate on the "provider_type_qn" field.
-func ProviderTypeQnIsNil() predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldIsNull(FieldProviderTypeQn))
+// ProgNsEqualFold applies the EqualFold predicate on the "prog_ns" field.
+func ProgNsEqualFold(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldEqualFold(FieldProgNs, v))
 }
 
-// ProviderTypeQnNotNil applies the NotNil predicate on the "provider_type_qn" field.
-func ProviderTypeQnNotNil() predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldNotNull(FieldProviderTypeQn))
-}
-
-// ProviderTypeQnEqualFold applies the EqualFold predicate on the "provider_type_qn" field.
-func ProviderTypeQnEqualFold(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldEqualFold(FieldProviderTypeQn, v))
-}
-
-// ProviderTypeQnContainsFold applies the ContainsFold predicate on the "provider_type_qn" field.
-func ProviderTypeQnContainsFold(v string) predicate.ProgRoot {
-	return predicate.ProgRoot(sql.FieldContainsFold(FieldProviderTypeQn, v))
+// ProgNsContainsFold applies the ContainsFold predicate on the "prog_ns" field.
+func ProgNsContainsFold(v string) predicate.ProgRoot {
+	return predicate.ProgRoot(sql.FieldContainsFold(FieldProgNs, v))
 }
 
 // And groups predicates with the AND operator between them.

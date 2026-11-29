@@ -19,10 +19,10 @@ func TestTypeQN(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name    string
-		progNS  string
+		name     string
+		progNS   string
 		typeName symbol.ADT
-		want    string
+		want     string
 	}{
 		{name: "namespace and local name", progNS: "org.example", typeName: "Address", want: "org.example.Address"},
 		{name: "root namespace", progNS: "", typeName: "Address", want: "Address"},

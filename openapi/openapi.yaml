@@ -4,6 +4,24 @@ info:
   version: 0.0.0
 tags: []
 paths:
+  /api/v1/pools/declarations:
+    post:
+      operationId: createPoolDeclaration
+      description: Create a pool declaration and return its identity.
+      parameters: []
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Any.TermRef'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.DecSpec'
   /api/v1/pools/executions:
     post:
       operationId: createPoolExecution
@@ -72,36 +90,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Pool.CreateProgramRequest'
-  /api/v1/pools/programs/{progId}/term-declarations:
-    post:
-      operationId: createPoolTermDeclaration
-      description: Add a Term Declaration to an existing Pool Program using its expected revision.
-      parameters:
-        - name: progId
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: rn
-          in: query
-          required: true
-          schema:
-            type: integer
-            format: int64
-          explode: false
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Pool.CreateTermDeclarationResponse'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Pool.CreateTermDeclarationRequest'
   /api/v1/pools/programs/{progId}/type-definitions:
     post:
       operationId: createPoolTypeDefinition
@@ -226,7 +214,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.Prog.RootRef'
+                $ref: '#/components/schemas/Any.TermRef'
       requestBody:
         required: true
         content:
@@ -252,6 +240,24 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Any.Exec.RootRef'
+  /api/v1/processes/declarations:
+    post:
+      operationId: createProcessDeclaration
+      description: Create a process declaration and return its identity.
+      parameters: []
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Any.TermRef'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Proc.DecSpec'
   /api/v1/processes/declarations/{id}:
     get:
       operationId: getProcessDeclaration
@@ -413,7 +419,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.Prog.RootRef'
+                $ref: '#/components/schemas/Any.TermRef'
       requestBody:
         required: true
         content:
@@ -457,36 +463,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Proc.CreateProgramRequest'
-  /api/v1/procs/programs/{progId}/term-declarations:
-    post:
-      operationId: createProcessTermDeclaration
-      description: Add a Term Declaration to an existing Proc Program using its expected revision.
-      parameters:
-        - name: progId
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: rn
-          in: query
-          required: true
-          schema:
-            type: integer
-            format: int64
-          explode: false
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Proc.CreateTermDeclarationResponse'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Proc.CreateTermDeclarationRequest'
   /api/v1/procs/programs/{progId}/type-definitions:
     post:
       operationId: createProcessTypeDefinition
@@ -536,20 +512,27 @@ components:
     Any.Comm.VarRec:
       type: object
       required:
-        - prog_ref
-        - type_id
+        - type_ref
         - comm_ph
         - expr_ck
       properties:
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
-        type_id:
-          type: string
+        type_ref:
+          $ref: '#/components/schemas/Any.TypeRef'
         comm_ph:
           type: string
         expr_ck:
           type: integer
           format: int64
+    Any.Comm.VarSpec:
+      type: object
+      required:
+        - comm_ph
+        - type_qn
+      properties:
+        comm_ph:
+          type: string
+        type_qn:
+          type: string
     Any.Eval.VarSpec:
       type: object
       required:
@@ -599,74 +582,61 @@ components:
           type: integer
           format: int64
       description: Program aggregate identity and revision.
-    Any.Term.VarSpec:
-      type: object
-      required:
-        - comm_ph
-        - type_qn
-      properties:
-        comm_ph:
-          type: string
-          minLength: 1
-        type_qn:
-          $ref: '#/components/schemas/Any.TypeQN'
-      description: Communication variable specification used by Term declarations.
-    Any.TermName:
+    Any.Symbol:
       type: string
       minLength: 1
       maxLength: 128
       pattern: ^[0-9A-Za-z_-]+$
-      description: A term name within its owning Program namespace.
+      description: API contract scalar for a non-empty symbol.
+    Any.TermRef:
+      type: object
+      required:
+        - term_id
+        - prog_rn
+      properties:
+        term_id:
+          type: string
+        prog_rn:
+          type: integer
+          format: int64
+      description: Shared term identity.
     Any.Type.LinkSpec:
       type: object
       required:
         - type_qn
       properties:
         type_qn:
-          $ref: '#/components/schemas/Any.TypeQN'
-    Any.TypeQN:
+          type: string
+    Any.TypeRef:
+      type: object
+      required:
+        - type_id
+        - prog_rn
+      properties:
+        type_id:
+          type: string
+        prog_rn:
+          type: integer
+          format: int64
+      description: Shared type identity.
+    Any.Uniqsym:
       type: string
       minLength: 1
       maxLength: 512
-      pattern: ^[0-9A-Za-z_-]+(\\.[0-9A-Za-z_-]+)*$
-      description: A qualified Type name.
+      pattern: ^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$
+      description: API contract scalar for a non-empty, dot-separated unique symbol.
     Pool.CreateProgramRequest:
       type: object
       required:
         - prog_ns
       properties:
         prog_ns:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
     Pool.CreateProgramResponse:
       type: object
       required:
         - prog_ref
       properties:
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
-    Pool.CreateTermDeclarationRequest:
-      type: object
-      required:
-        - term_name
-        - liab_var
-        - asset_vars
-      properties:
-        term_name:
-          $ref: '#/components/schemas/Any.TermName'
-        liab_var:
-          $ref: '#/components/schemas/Any.Term.VarSpec'
-        asset_vars:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Term.VarSpec'
-    Pool.CreateTermDeclarationResponse:
-      type: object
-      required:
-        - term_id
-        - prog_ref
-      properties:
-        term_id:
-          type: string
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
     Pool.CreateTypeDefinitionRequest:
@@ -689,31 +659,28 @@ components:
     Pool.DecSnap:
       type: object
       required:
-        - term_id
-        - prog_ref
+        - ref
         - spec
       properties:
-        term_id:
-          type: string
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        ref:
+          $ref: '#/components/schemas/Any.TermRef'
         spec:
           $ref: '#/components/schemas/Pool.DecSpec'
     Pool.DecSpec:
       type: object
       required:
-        - term_name
+        - prog_qn
         - liab_var
         - asset_vars
       properties:
-        term_name:
-          $ref: '#/components/schemas/Any.TermName'
+        prog_qn:
+          type: string
         liab_var:
-          $ref: '#/components/schemas/Any.Term.VarSpec'
+          $ref: '#/components/schemas/Any.Comm.VarSpec'
         asset_vars:
           type: array
           items:
-            $ref: '#/components/schemas/Any.Term.VarSpec'
+            $ref: '#/components/schemas/Any.Comm.VarSpec'
     Pool.ExecSnap:
       type: object
       required:
@@ -953,14 +920,11 @@ components:
     Pool.Term.SpawnSpec:
       type: object
       required:
-        - proc_term_id
-        - proc_prog_ref
+        - proc_dr
         - proc_exec_refs
       properties:
-        proc_term_id:
-          type: string
-        proc_prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        proc_dr:
+          $ref: '#/components/schemas/Any.TermRef'
         proc_exec_refs:
           type: array
           items:
@@ -968,14 +932,11 @@ components:
     Pool.Type.DefSnap:
       type: object
       required:
-        - type_id
-        - prog_ref
+        - ref
         - expr
       properties:
-        type_id:
-          type: string
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        ref:
+          $ref: '#/components/schemas/Any.TypeRef'
         expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.DefSpec:
@@ -985,7 +946,7 @@ components:
         - expr
       properties:
         type_name:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.DownSpec:
@@ -1060,37 +1021,12 @@ components:
         - prog_ns
       properties:
         prog_ns:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
     Proc.CreateProgramResponse:
       type: object
       required:
         - prog_ref
       properties:
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
-    Proc.CreateTermDeclarationRequest:
-      type: object
-      required:
-        - term_name
-        - liab_var
-        - asset_vars
-      properties:
-        term_name:
-          $ref: '#/components/schemas/Any.TermName'
-        liab_var:
-          $ref: '#/components/schemas/Any.Term.VarSpec'
-        asset_vars:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Term.VarSpec'
-    Proc.CreateTermDeclarationResponse:
-      type: object
-      required:
-        - term_id
-        - prog_ref
-      properties:
-        term_id:
-          type: string
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
     Proc.CreateTypeDefinitionRequest:
@@ -1113,31 +1049,28 @@ components:
     Proc.DecSnap:
       type: object
       required:
-        - term_id
-        - prog_ref
+        - ref
         - spec
       properties:
-        term_id:
-          type: string
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        ref:
+          $ref: '#/components/schemas/Any.TermRef'
         spec:
           $ref: '#/components/schemas/Proc.DecSpec'
     Proc.DecSpec:
       type: object
       required:
-        - term_name
+        - term_qn
         - liab_var
         - asset_vars
       properties:
-        term_name:
-          $ref: '#/components/schemas/Any.TermName'
+        term_qn:
+          type: string
         liab_var:
-          $ref: '#/components/schemas/Any.Term.VarSpec'
+          $ref: '#/components/schemas/Any.Comm.VarSpec'
         asset_vars:
           type: array
           items:
-            $ref: '#/components/schemas/Any.Term.VarSpec'
+            $ref: '#/components/schemas/Any.Comm.VarSpec'
     Proc.ExecSnap:
       type: object
       required:
@@ -1493,14 +1426,11 @@ components:
     Proc.Type.DefSnap:
       type: object
       required:
-        - type_id
-        - prog_ref
+        - ref
         - spec
       properties:
-        type_id:
-          type: string
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        ref:
+          $ref: '#/components/schemas/Any.TypeRef'
         spec:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
     Proc.Type.DefSpec:
@@ -1510,7 +1440,7 @@ components:
         - type_expr
       properties:
         type_name:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         type_expr:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
     Proc.Type.DownSpec:

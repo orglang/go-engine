@@ -1,7 +1,9 @@
 package it
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"testing"
@@ -54,7 +56,15 @@ func TestIntegrationCreateAndRetrieveProcessType(t *testing.T) {
 			TypeQn:   typeQN,
 		},
 	}
-	if diff := cmp.Diff(want, *retrieved.JSON200); diff != "" {
+	if diff := cmp.Diff(
+		want,
+		*retrieved.JSON200,
+		cmp.Comparer(func(x, y api.ProcTypeExprSpec) bool {
+			xJSON, xErr := json.Marshal(x)
+			yJSON, yErr := json.Marshal(y)
+			return xErr == nil && yErr == nil && bytes.Equal(xJSON, yJSON)
+		}),
+	); diff != "" {
 		t.Errorf("retrieved process type mismatch (-want +got):\n%s", diff)
 	}
 }

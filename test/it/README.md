@@ -49,9 +49,10 @@ independently for every harness.
 
 ## Lifecycle and timeouts
 
-The suite starts PostgreSQL, applies every sorted `*.up.sql` migration from
-`db/postgres/owner` once, and closes the template connection pool before any
-test database is cloned. Per-test cleanup runs in this order:
+The suite builds the repository's `db/postgres/migrations.Dockerfile` once for
+its PostgreSQL Testcontainer. It runs the same `migrate` CLI and
+`file:///migrations/owner` source used by the Compose workflow against the
+`it_template` database, then clones that immutable template for each test. Per-test cleanup runs in this order:
 
 1. Close the `httptest.NewTestServer` (registered by the standard library).
 2. Stop the application and its connection pools.

@@ -38,11 +38,8 @@ func (r generatedRouteFilter) PATCH(string, echo.HandlerFunc, ...echo.Middleware
 	return echo.RouteInfo{}
 }
 
-func (r generatedRouteFilter) POST(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo {
-	if path != createPoolProgramRoute && path != createPoolTypeDefinitionRoute {
-		return echo.RouteInfo{}
-	}
-	return r.EchoRouter.POST(path, h, m...)
+func (r generatedRouteFilter) POST(string, echo.HandlerFunc, ...echo.MiddlewareFunc) echo.RouteInfo {
+	return echo.RouteInfo{}
 }
 
 func (r generatedRouteFilter) PUT(string, echo.HandlerFunc, ...echo.MiddlewareFunc) echo.RouteInfo {

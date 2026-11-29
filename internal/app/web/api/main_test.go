@@ -15,12 +15,13 @@ func testQualifiedNameValidation(t *testing.T, validate func(string) error) {
 	}{
 		{name: "simple", value: "alpha", valid: true},
 		{name: "qualified", value: "alpha.beta_2", valid: true},
+		{name: "hyphen", value: "alpha-beta", valid: true},
+		{name: "qualified hyphen", value: "alpha.alpha-beta", valid: true},
 		{name: "maximum length", value: strings.Repeat("a", 512), valid: true},
 		{name: "empty", value: "", valid: false},
 		{name: "empty segment", value: "alpha..beta", valid: false},
 		{name: "whitespace", value: "alpha beta", valid: false},
 		{name: "slash", value: "alpha/beta", valid: false},
-		{name: "hyphen", value: "alpha-beta", valid: false},
 		{name: "too long", value: strings.Repeat("a", 513), valid: false},
 	}
 	for _, test := range tests {

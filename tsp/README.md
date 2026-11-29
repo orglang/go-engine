@@ -51,7 +51,8 @@ and domain types.
 
 TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
-- `OrgLang.Any` — shared semantic identities (`TypeRef`, `TermRef`, execution `RootRef`) and the shared `EvalSpec`
+- `OrgLang.Any` — shared semantic identities (`TypeRef`, `TermRef`) and the shared `EvalSpec`
+- `OrgLang.Any.Exec` — shared execution aggregate root identity and revision (`RootRef`)
 - `OrgLang.Any.Prog` — Program aggregate identity and revision (`RootRef`)
 - `OrgLang.Any.Type` — shared type-link specification
 - `OrgLang.Any.Comm` — shared communication variable specs and records, defined in `any/comm/var.tsp`
@@ -85,7 +86,7 @@ HTTP adapters map these generated transport models to engine-owned types.
 
 ## Naming
 
-`Any.RootRef` identifies the aggregate root shared by process and pool
+`Any.Exec.RootRef` identifies the aggregate root shared by process and pool
 executions. Context-specific execution models remain grouped in their owning
 `Proc.Exec` and `Pool.Exec` namespaces. The HTTP resource paths use the common
 term `executions` for both processes and pools. Nested collection
@@ -137,3 +138,8 @@ optional `rn` query parameter. For Term Definition retrieval, `rn` is the
 owning Program's `ProgRN`. When omitted, the current expression is
 returned. Historical Program snapshots are not persisted, so a supplied
 `rn` can identify only the current revision.
+
+Creating a Type Definition requires the expected Program revision in the
+required `rn` query parameter. The operation applies the Type Definition only
+if that revision is still current; a stale revision is rejected with
+`409 Conflict`.

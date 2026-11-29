@@ -6,6 +6,9 @@ import (
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 )
 
+// These rules mirror the TypeSpec constraints at the HTTP boundary. The current
+// oapi-codegen server does not enforce OpenAPI string constraints while binding,
+// so keep runtime checks here until generated runtime validation is available.
 var (
 	qualifiedNamePattern = regexp.MustCompile(`^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$`)
 	namePattern          = regexp.MustCompile(`^[0-9A-Za-z_-]+$`)

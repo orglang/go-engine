@@ -88,6 +88,10 @@ func (h *Controller) CreateProcessTermDeclaration(c *echo.Context) error {
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	case errors.Is(err, progroot.ErrDoesNotExist):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
+	case errors.Is(err, core.ErrAlreadyExists):
+		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	case errors.Is(err, termdec.ErrAlreadyExists):
+		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	case err != nil:
 		return err
 	}

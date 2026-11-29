@@ -30,7 +30,7 @@ func NewDaoEnt(client *ent.Client, log *slog.Logger) progroot.Repo {
 	return &daoEnt{client: client, log: log.With(name)}
 }
 
-func (dao *daoEnt) AddRef(ctx context.Context, conn tx.Conn, ref progroot.RootRef, progNS string) error {
+func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, ref progroot.RootRef, progNS string) error {
 	const query = `
 INSERT INTO proc_prog_roots (prog_id, prog_rn, prog_ns)
 VALUES ($1, $2, $3)

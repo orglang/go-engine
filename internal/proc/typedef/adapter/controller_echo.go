@@ -34,7 +34,7 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	if err := (DefSpecVP{TypeQN: dto.TypeQn}).Validate(); err != nil {
+	if err := dto.Validate(); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	spec, err := DefSpecFromGenerated(dto)

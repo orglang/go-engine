@@ -8,6 +8,8 @@ import (
 
 	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/seqnum"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/ent"
@@ -47,6 +49,22 @@ VALUES ($1, $2, 0)
 		dao.log.Error("provider binding insertion failed", slog.Any("qn", qn), slog.Any("ref", ref), slog.Any("error", err))
 	}
 	return err
+}
+
+
+func (dao *daoEnt) AdvanceRef(ctx context.Context, conn tx.Conn, id identity.ADT) (progroot.RootRef, error) {
+	const query = `
+UPDATE proc_prog_roots
+SET prog_rn = prog_rn + 1
+WHERE prog_id = $1
+RETURNING prog_rn
+`
+	var revision int64
+	if err := conn.Pgx.QueryRow(ctx, query, id.String()).Scan(&revision); err != nil {
+		dao.log.Error("program revision advance failed", slog.Any("progID", id), slog.Any("error", err))
+		return progroot.RootRef{}, err
+	}
+	return progroot.RootRef{ProgID: id, ProgRN: seqnum.ADT(revision)}, nil
 }
 
 func (dao *daoEnt) TouchRef(ctx context.Context, conn tx.Conn, ref progroot.RootRef) error {

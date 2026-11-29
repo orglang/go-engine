@@ -80,13 +80,12 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 	}
 	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
 	snap, err := h.api.CreateTypeDefinition(c.Request().Context(), expectedRoot, spec)
-	if errors.Is(err, progroot.ErrConcurrentModification) {
+	switch {
+	case errors.Is(err, progroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
-	}
-	if errors.Is(err, progroot.ErrDoesNotExist) {
+	case errors.Is(err, progroot.ErrDoesNotExist):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
-	}
-	if err != nil {
+	case err != nil:
 		return err
 	}
 	return c.JSON(http.StatusCreated, webapi.ProcCreateTypeDefinitionResponse{

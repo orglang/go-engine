@@ -52,7 +52,7 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		if api.expectedRoot.ProgID != progID || api.expectedRoot.ProgRN != 10 {
 			t.Fatalf("unexpected expected Program reference: %+v", api.expectedRoot)
 		}
-		if got := symbol.ConvertToString(api.spec.TermName); got != "example.PoolTerm" {
+		if got := symbol.ConvertToString(api.spec.TermName); got != "PoolTerm" {
 			t.Errorf("unexpected term qn: got %q", got)
 		}
 		if got := uniqsym.ConvertToString(api.spec.LiabVar.TypeQN); got != "example.Liability" {

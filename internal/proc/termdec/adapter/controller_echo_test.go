@@ -14,6 +14,7 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	termdec "orglang/go-engine/internal/proc/termdec/core"
 )
@@ -32,7 +33,7 @@ func TestCreateProcessTermDeclarationHandler(t *testing.T) {
 		const body = `{
 			"asset_vars": [{"comm_ph": "asset", "type_qn": "example.Asset"}],
 			"liab_var": {"comm_ph": "liability", "type_qn": "example.Liability"},
-			"term_qn": "example.Process"
+			"term_name": "Process"
 		}`
 		requestCtx := context.WithValue(context.Background(), requestContextKey{}, "request-context")
 		path := "/api/v1/procs/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
@@ -52,7 +53,7 @@ func TestCreateProcessTermDeclarationHandler(t *testing.T) {
 		if decAPI.expectedRoot.ProgID != progID || decAPI.expectedRoot.ProgRN != 10 {
 			t.Fatalf("unexpected expected Program reference: %+v", decAPI.expectedRoot)
 		}
-		if got := uniqsym.ConvertToString(decAPI.spec.TermQN); got != "example.Process" {
+		if got := symbol.ConvertToString(decAPI.spec.TermName); got != "example.Process" {
 			t.Errorf("unexpected term qn: got %q", got)
 		}
 		if got := uniqsym.ConvertToString(decAPI.spec.LiabVar.TypeQN); got != "example.Liability" {
@@ -86,7 +87,7 @@ func TestCreateProcessTermDeclarationHandler(t *testing.T) {
 		if err := RegisterGeneratedRoutes(e, h); err != nil {
 			t.Fatal(err)
 		}
-		const body = `{"asset_vars":[],"liab_var":{"comm_ph":"liability","type_qn":""},"term_qn":"example.Process"}`
+		const body = `{"asset_vars":[],"liab_var":{"comm_ph":"liability","type_qn":""},"term_name":"Process"}`
 		path := "/api/v1/procs/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
 		req := httptest.NewRequestWithContext(context.Background(), http.MethodPost, path, strings.NewReader(body))
 		req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)

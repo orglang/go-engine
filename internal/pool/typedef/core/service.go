@@ -6,6 +6,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/uniqsym"
 )
 
 type service struct {

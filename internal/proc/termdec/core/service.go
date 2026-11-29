@@ -39,6 +39,9 @@ func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spe
 	assetQNs = append(assetQNs, spec.LiabVar.TypeQN)
 
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		if _, err := s.progRootRepo.GetRec(txCtx, conn, expectedRoot.ProgID); err != nil {
+			return err
+		}
 		if err := s.progRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
 			return err
 		}

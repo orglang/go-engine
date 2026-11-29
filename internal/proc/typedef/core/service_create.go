@@ -11,18 +11,14 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-func (s *service) CreateProgram(ctx context.Context, progNS string) (progroot.RootRef, error) {
+func (s *service) CreateProgram(ctx context.Context, progNS uniqsym.ADT) (progroot.RootRef, error) {
 	ref := progroot.New()
-	ns, err := uniqsym.ConvertFromString(progNS)
-	if err != nil {
-		return progroot.RootRef{}, err
-	}
-	rec := progroot.RootRec{ProgRef: ref, ProgNS: ns}
+	rec := progroot.RootRec{ProgRef: ref, ProgNS: progNS}
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		return s.progRootRepo.AddRec(txCtx, conn, rec)
 	})
 	if err != nil {
-		s.log.Error("program creation failed", slog.String("progNS", progNS))
+		s.log.Error("program creation failed", slog.String("progNS", uniqsym.ConvertToString(progNS)))
 		return progroot.RootRef{}, err
 	}
 	s.log.Debug("program creation succeeded", slog.String("progNS", progNS), slog.Any("progRef", ref))

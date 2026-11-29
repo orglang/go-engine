@@ -8,7 +8,6 @@ import (
 	"net"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -181,15 +180,23 @@ func (s *testSuite) prepareTemplate(ctx context.Context) error {
 	if exitCode != 0 {
 		return fmt.Errorf("PostgreSQL owner migrations exited with status %d: %s", exitCode, strings.TrimSpace(string(outputText)))
 	}
+
+	var templateSessions int
+	if err := s.admin.QueryRow(ctx, "SELECT count(*) FROM pg_stat_activity WHERE datname = $1", templateDatabase).Scan(&templateSessions); err != nil {
+		return fmt.Errorf("check migration template sessions: %w", err)
+	}
+	if templateSessions != 0 {
+		return fmt.Errorf("migration template still has %d active sessions", templateSessions)
+	}
 	return nil
 }
 
 func migrationBuildContext() (string, error) {
-	_, source, _, ok := runtime.Caller(0)
-	if !ok {
-		return "", errors.New("locate integration harness source file")
+	workingDir, err := os.Getwd()
+	if err != nil {
+		return "", fmt.Errorf("locate integration test working directory: %w", err)
 	}
-	return filepath.Join(filepath.Dir(source), "..", "..", "db", "postgres"), nil
+	return filepath.Abs(filepath.Join(workingDir, "..", "..", "db", "postgres"))
 }
 
 func (s *testSuite) createDatabase(ctx context.Context, name string) error {

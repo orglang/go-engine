@@ -39,14 +39,14 @@ Start with a single `adapter` package and responsibility-first filenames, append
 ```text
 adapter/
 ├── repo_ent.go
-├── definition_model_ent.go
-├── create_repo_ent.go
+├── expr_repo_ent.go
+├── model_ent.go
+├── controller_echo.go
 ├── user_controller_echo.go
-├── request_model_echo.go
-├── create_controller_echo.go
+├── presenter_echo.go
 ├── user_presenter_echo.go
 ├── converter_goverter.go
-└── do_wirer.go
+└── wirer_do.go
 ```
 
 Move to technology-specific subpackages (such as `adapter/ent` or `adapter/echo`) when an adapter grows enough to benefit from independent encapsulation, navigation, or reuse. In such a package, use responsibility-based names such as `definition_model.go`, `create_repo.go`, and `user_controller.go`; do not repeat the technology suffix.
@@ -86,7 +86,7 @@ Go has no private or public files. Visibility is determined by identifier capita
 
 - Keep dependencies pointing inward: core owns the ports; adapters implement them.
 - Do not change architecture or public APIs merely to make filenames uniform.
-- Do not retain obsolete files or create formal replacements for integrations that have been removed. In particular, after the Uber Fx migration, do not add an Fx-named wiring file; name the remaining composition responsibility (for example, `do_wirer.go`) only where a distinct wirer file is useful.
+- Do not retain obsolete files or create formal replacements for integrations that have been removed. Name a composition file by its responsibility followed by the technology when that distinction is useful (for example, `wirer_do.go`); do not introduce a technology-named wiring file for a framework that is no longer used.
 - When renaming generated-code inputs, update generator configuration and regenerate outputs rather than editing generated code by hand.
 - Prefer small, behavior-preserving renames. Run `gofmt`, the affected module's tests, and the relevant build/CI checks after changes.
 

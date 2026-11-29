@@ -82,3 +82,33 @@ func createPoolProgram(t *testing.T, client *api.ClientWithResponses, progNS str
 	program := decodeJSON[programResponse](t, createdProgram.Body)
 	return program.ProgRef.ProgID, program.ProgRef.ProgRN
 }
+
+func TestIntegrationConcurrentPoolTypeDefinitionCreationAdvancesRevisionOnce(t *testing.T) {
+	t.Parallel()
+	h := newTestHarness(t)
+	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	require.NoError(t, err)
+
+	progID, progRN := createPoolProgram(t, client, fmt.Sprintf("integration.pool.concurrent.%s", xid.New().String()))
+	create := func(typeName string) int {
+		var expr api.PoolTypeExprSpec
+		require.NoError(t, expr.FromPoolTypeOneSpec(api.PoolTypeOneSpec{}))
+		response, requestErr := client.CreatePoolTypeDefinitionWithResponse(
+			t.Context(),
+			progID,
+			&api.CreatePoolTypeDefinitionParams{Rn: progRN},
+			api.CreatePoolTypeDefinitionJSONRequestBody{
+				Spec: api.PoolTypeDefSpec{TypeName: typeName, Expr: expr},
+			},
+		)
+		require.NoError(t, requestErr)
+		return response.StatusCode()
+	}
+
+	statuses := make(chan int, 2)
+	go func() { statuses <- create("First") }()
+	go func() { statuses <- create("Second") }()
+	first, second := <-statuses, <-statuses
+
+	require.ElementsMatch(t, []int{http.StatusCreated, http.StatusConflict}, []int{first, second})
+}

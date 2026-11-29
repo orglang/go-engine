@@ -28,20 +28,23 @@ func (s *service) CreateProgram(ctx context.Context, providerTypeQN uniqsym.ADT)
 	return ref, nil
 }
 
-func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spec DefSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
+func (s *service) Create(ctx context.Context, progID identity.ADT, spec DefSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
 	qnAttr := slog.Any("qn", spec.TypeQN)
-	s.log.Debug("type definition creation started", qnAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
+	s.log.Debug("type definition creation started", qnAttr, slog.Any("progID", progID), slog.Any("spec", spec))
 	newExpr, convErr := ConvertSpecToRec(spec.TypeExpr)
 	if convErr != nil {
 		return identity.ADT{}, progroot.RootRef{}, convErr
 	}
-	newRoot := progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: seqnum.Next(expectedRoot.ProgRN)}
 	typeID := identity.New()
-	newDef := DefRec{TypeID: typeID, ProgRef: newRoot, TypeQN: spec.TypeQN, ExprCK: newExpr.Key(), TypeExpr: newExpr}
+	var newRoot progroot.RootRef
+	newDef := DefRec{TypeID: typeID, TypeQN: spec.TypeQN, ExprCK: newExpr.Key(), TypeExpr: newExpr}
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if err := s.progRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
+		var err error
+		newRoot, err = s.progRootRepo.AdvanceRef(txCtx, conn, progID)
+		if err != nil {
 			return err
 		}
+		newDef.ProgRef = newRoot
 		return s.typeDefRepo.AddRec(txCtx, conn, newDef)
 	})
 	if transactErr != nil {

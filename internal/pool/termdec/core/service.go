@@ -29,7 +29,7 @@ func NewService(repo Repo, progRootRepo progroot.Repo, typeDefRepo typedef.Repo,
 var _ API = (*service)(nil)
 
 func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spec DecSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
-	qnAttr := slog.Any("qn", spec.TermQN)
+	qnAttr := slog.Any("termName", spec.TermName)
 	s.log.Debug("creation started", qnAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
 
 	termID := identity.New()
@@ -41,7 +41,8 @@ func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spe
 	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
 
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if _, err := s.progRootRepo.GetRec(txCtx, conn, expectedRoot.ProgID); err != nil {
+		progRec, err := s.progRootRepo.GetRec(txCtx, conn, expectedRoot.ProgID)
+		if err != nil {
 			return err
 		}
 		if err := s.progRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
@@ -72,7 +73,7 @@ func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spe
 			newAssetVars = append(newAssetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: variable.ChnlPH, ExprCK: typeDef.ExprCK})
 		}
 
-		newDec := DecRec{TermQN: spec.TermQN, TermID: termID, ProgRef: newRoot, LiabVar: newLiabVar, AssetVars: newAssetVars}
+		newDec := DecRec{TermQN: progRec.ProgNS.New(spec.TermName), TermID: termID, ProgRef: newRoot, LiabVar: newLiabVar, AssetVars: newAssetVars}
 		return s.repo.AddRec(txCtx, conn, newDec)
 	})
 	if transactErr != nil {

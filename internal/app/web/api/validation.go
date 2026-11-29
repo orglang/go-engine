@@ -1,10 +1,8 @@
 package api
 
 import (
-	"io"
-
 	jsonv2 "encoding/json/v2"
-
+	"io"
 	"regexp"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"

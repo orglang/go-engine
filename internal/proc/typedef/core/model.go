@@ -13,6 +13,11 @@ type DefSpec struct {
 	TypeExpr ExprSpec
 }
 
+type CreateSpec struct {
+	TypeName symbol.ADT
+	TypeExpr ExprSpec
+}
+
 type DefRec struct {
 	TypeQN  uniqsym.ADT
 	TypeID  identity.ADT

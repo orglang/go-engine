@@ -4,7 +4,8 @@ import "./expr.tsp";
 namespace OrgLang.Proc.Type;
 
 model DefSpec {
-  type_qn: string;
+  /** Local name within the owning Program's namespace. */
+  name: string;
   type_expr: ExprSpec;
 }
 

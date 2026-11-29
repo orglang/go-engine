@@ -92,10 +92,12 @@ func decodeUnion[T any](kind string, value any) T {
 func (s *suite) waitClose(t *testing.T) {
 	s.beforeEach(t)
 	closerProcQN, waiterProcQN := "closer-proc-qn", "waiter-proc-qn"
-	poolTypeQN := "pool-type-qn"
+	progNS := "pool"
+	typeName := "pool-type"
+	poolTypeQN := progNS + "." + typeName
 
 	typeSpec := api.PoolTypeDefSpec{
-		Qn: poolTypeQN,
+		Name: typeName,
 		Expr: poolTypeExpr("up", api.PoolTypeUpSpec{
 			ContExpr: poolTypeExpr("with", api.PoolTypeWithSpec{
 				ProcQns: []string{closerProcQN, waiterProcQN},
@@ -107,7 +109,7 @@ func (s *suite) waitClose(t *testing.T) {
 			}),
 		}),
 	}
-	createdProgram, err := s.api.CreatePoolProgramWithResponse(t.Context(), api.CreatePoolProgramJSONRequestBody{TypeQn: typeSpec.Qn})
+	createdProgram, err := s.api.CreatePoolProgramWithResponse(t.Context(), api.CreatePoolProgramJSONRequestBody{ProgNs: progNS})
 	if err != nil {
 		t.Fatal(err)
 	}

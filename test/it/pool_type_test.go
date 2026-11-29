@@ -17,10 +17,10 @@ func TestIntegrationCreatePoolProgram(t *testing.T) {
 	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
-	providerTypeQN := fmt.Sprintf("integration.pool.provider.%s", xid.New().String())
+	progNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
 	createdProgram, err := client.CreatePoolProgramWithResponse(
 		t.Context(),
-		api.CreatePoolProgramJSONRequestBody{TypeQn: providerTypeQN},
+		api.CreatePoolProgramJSONRequestBody{ProgNs: progNS},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
@@ -36,13 +36,13 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
-	providerTypeQN := fmt.Sprintf("integration.pool.provider.%s", xid.New().String())
-	progID, progRN := createPoolProgram(t, client, providerTypeQN)
+	progNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
+	progID, progRN := createPoolProgram(t, client, progNS)
 
 	var expr api.PoolTypeExprSpec
 	require.NoError(t, expr.FromPoolTypeOneSpec(api.PoolTypeOneSpec{}))
 	typeDefinitionBody := api.CreatePoolTypeDefinitionJSONRequestBody{
-		Spec: api.PoolTypeDefSpec{Qn: providerTypeQN, Expr: expr},
+		Spec: api.PoolTypeDefSpec{Name: "Provider", Expr: expr},
 	}
 
 	createdTypeDefinition, err := client.CreatePoolTypeDefinitionWithResponse(
@@ -69,12 +69,12 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())
 }
 
-func createPoolProgram(t *testing.T, client *api.ClientWithResponses, providerTypeQN string) (string, int64) {
+func createPoolProgram(t *testing.T, client *api.ClientWithResponses, progNS string) (string, int64) {
 	t.Helper()
 
 	createdProgram, err := client.CreatePoolProgramWithResponse(
 		t.Context(),
-		api.CreatePoolProgramJSONRequestBody{TypeQn: providerTypeQN},
+		api.CreatePoolProgramJSONRequestBody{ProgNs: progNS},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())

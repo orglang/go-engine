@@ -25,7 +25,7 @@ type programResponse struct {
 }
 
 type typeDefinitionResponse struct {
-	TypeID string             `json:"type_id"`
+	TypeID  string             `json:"type_id"`
 	ProgRef programRefResponse `json:"prog_ref"`
 }
 
@@ -40,6 +40,6 @@ type processTypeDefinitionRef struct {
 }
 
 type processTypeDefinitionSpec struct {
-	TypeQN   string         `json:"type_qn"`
+	Name     string         `json:"name"`
 	TypeExpr map[string]any `json:"type_expr"`
 }

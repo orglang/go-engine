@@ -23,6 +23,7 @@ func testQualifiedNameValidation(t *testing.T, validate func(string) error) {
 		{name: "whitespace", value: "alpha beta", valid: false},
 		{name: "slash", value: "alpha/beta", valid: false},
 		{name: "too long", value: strings.Repeat("a", 513), valid: false},
+		{name: "segment too long", value: strings.Repeat("a", 257), valid: false},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -35,4 +36,46 @@ func testQualifiedNameValidation(t *testing.T, validate func(string) error) {
 			}
 		})
 	}
+}
+
+func testNameValidation(t *testing.T, validate func(string) error) {
+	t.Helper()
+
+	tests := []struct {
+		name  string
+		value string
+		valid bool
+	}{
+		{name: "simple", value: "alpha", valid: true},
+		{name: "underscore", value: "alpha_2", valid: true},
+		{name: "hyphen", value: "alpha-beta", valid: true},
+		{name: "empty", value: "", valid: false},
+		{name: "qualified", value: "alpha.beta", valid: false},
+		{name: "whitespace", value: "alpha beta", valid: false},
+		{name: "slash", value: "alpha/beta", valid: false},
+		{name: "too long", value: strings.Repeat("a", 257), valid: false},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			err := validate(test.value)
+			if test.valid && err != nil {
+				t.Fatalf("unexpected validation error: %v", err)
+			}
+			if !test.valid && err == nil {
+				t.Fatal("expected validation error")
+			}
+		})
+	}
+}
+
+func TestProcCreateProgramRequestValidate(t *testing.T) {
+	testQualifiedNameValidation(t, func(value string) error {
+		return (ProcCreateProgramRequest{ProgNs: value}).Validate()
+	})
+}
+
+func TestPoolCreateProgramRequestValidate(t *testing.T) {
+	testQualifiedNameValidation(t, func(value string) error {
+		return (PoolCreateProgramRequest{ProgNs: value}).Validate()
+	})
 }

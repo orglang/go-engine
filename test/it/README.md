@@ -12,9 +12,9 @@ available:
     mise run binaries:integration-test
 
 The same command is used locally and in CI. Increase or reduce `-parallel` to
-match the resources available to the runner. The package-level container startup
-has a two-minute timeout; suite cleanup and per-test database cleanup each have
-a one-minute timeout.
+match the resources available to the runner. Building the migration image and starting the suite container have a five-minute
+timeout; suite cleanup and per-test database cleanup each have a one-minute
+timeout.
 
 ## Add an integration test
 

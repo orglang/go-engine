@@ -9,6 +9,7 @@ import (
 	progroot "orglang/go-engine/internal/adt/progroot"
 	seqnum "orglang/go-engine/internal/adt/seqnum"
 	uniqsym "orglang/go-engine/internal/adt/uniqsym"
+	api "orglang/go-engine/internal/app/web/api"
 	core "orglang/go-engine/internal/pool/typedef/core"
 )
 
@@ -87,6 +88,22 @@ func init() {
 			}
 		}
 		return coreDefRecList, nil
+	}
+	ProgRootRefToRootRef = func(source api.AnyProgRootRef) (progroot.RootRef, error) {
+		var progrootRootRef progroot.RootRef
+		identityADT, err := identity.ConvertFromString(source.ProgId)
+		if err != nil {
+			return progrootRootRef, err
+		}
+		progrootRootRef.ProgID = identityADT
+		progrootRootRef.ProgRN = seqnum.ConvertFromInt(source.ProgRn)
+		return progrootRootRef, nil
+	}
+	RootRefToProgRootRef = func(source progroot.RootRef) api.AnyProgRootRef {
+		var apiAnyProgRootRef api.AnyProgRootRef
+		apiAnyProgRootRef.ProgId = identity.ConvertToString(source.ProgID)
+		apiAnyProgRootRef.ProgRn = seqnum.ConvertToInt(source.ProgRN)
+		return apiAnyProgRootRef
 	}
 }
 func adapterDefRecToProgrootRootRef(source DefRec) (progroot.RootRef, error) {

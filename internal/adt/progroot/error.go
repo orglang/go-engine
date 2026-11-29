@@ -8,7 +8,7 @@ import (
 )
 
 var (
-	ErrDoesNotExist = errors.New("program does not exist")
+	ErrDoesNotExist           = errors.New("program does not exist")
 	ErrConcurrentModification = errors.New("program was concurrently modified")
 )
 

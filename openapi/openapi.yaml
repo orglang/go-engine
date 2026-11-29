@@ -33,7 +33,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.RootRef'
+                $ref: '#/components/schemas/Any.Exec.RootRef'
       requestBody:
         required: true
         content:
@@ -51,7 +51,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.RootRef'
+                $ref: '#/components/schemas/Any.Exec.RootRef'
       requestBody:
         required: true
         content:
@@ -93,13 +93,20 @@ paths:
   /api/v1/pools/programs/{progId}/type-definitions:
     post:
       operationId: createPoolTypeDefinition
-      description: Add a Type Definition to an existing Pool Program.
+      description: Add a Type Definition to an existing Pool Program using its expected revision.
       parameters:
         - name: progId
           in: path
           required: true
           schema:
             type: string
+        - name: rn
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+          explode: false
       responses:
         '201':
           description: The request has succeeded and a new resource has been created as a result.
@@ -232,7 +239,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Any.RootRef'
+                  $ref: '#/components/schemas/Any.Exec.RootRef'
   /api/v1/processes/declarations:
     post:
       operationId: createProcessDeclaration
@@ -437,7 +444,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Any.RootRef'
+                  $ref: '#/components/schemas/Any.Exec.RootRef'
   /api/v1/procs/programs:
     post:
       operationId: createProcProgram
@@ -459,13 +466,20 @@ paths:
   /api/v1/procs/programs/{progId}/type-definitions:
     post:
       operationId: createProcessTypeDefinition
-      description: Add a Type Definition to an existing Proc Program.
+      description: Add a Type Definition to an existing Proc Program using its expected revision.
       parameters:
         - name: progId
           in: path
           required: true
           schema:
             type: string
+        - name: rn
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+          explode: false
       responses:
         '201':
           description: The request has succeeded and a new resource has been created as a result.
@@ -544,7 +558,19 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Eval.VarSpec'
-    Any.ProgRef:
+    Any.Exec.RootRef:
+      type: object
+      required:
+        - exec_id
+        - exec_rn
+      properties:
+        exec_id:
+          type: string
+        exec_rn:
+          type: integer
+          format: int64
+      description: Identity and revision of a process or pool execution aggregate.
+    Any.Prog.RootRef:
       type: object
       required:
         - prog_id
@@ -556,18 +582,6 @@ components:
           type: integer
           format: int64
       description: Program aggregate identity and revision.
-    Any.RootRef:
-      type: object
-      required:
-        - exec_id
-        - exec_rn
-      properties:
-        exec_id:
-          type: string
-        exec_rn:
-          type: integer
-          format: int64
-      description: Shared root identity used by process and pool execution aggregates.
     Any.TermRef:
       type: object
       required:
@@ -612,7 +626,7 @@ components:
         - prog_ref
       properties:
         prog_ref:
-          $ref: '#/components/schemas/Any.ProgRef'
+          $ref: '#/components/schemas/Any.Prog.RootRef'
     Pool.CreateTypeDefinitionRequest:
       type: object
       required:
@@ -629,7 +643,7 @@ components:
         type_id:
           type: string
         prog_ref:
-          $ref: '#/components/schemas/Any.ProgRef'
+          $ref: '#/components/schemas/Any.Prog.RootRef'
     Pool.DecSnap:
       type: object
       required:
@@ -661,7 +675,7 @@ components:
         - root_ref
       properties:
         root_ref:
-          $ref: '#/components/schemas/Any.RootRef'
+          $ref: '#/components/schemas/Any.Exec.RootRef'
     Pool.StepSpec:
       type: object
       required:
@@ -669,7 +683,7 @@ components:
         - pool_expr
       properties:
         root_ref:
-          $ref: '#/components/schemas/Any.RootRef'
+          $ref: '#/components/schemas/Any.Exec.RootRef'
         pool_expr:
           $ref: '#/components/schemas/Pool.Term.ExprSpec'
     Pool.Term.AcceptSpec:
@@ -902,7 +916,7 @@ components:
         proc_exec_refs:
           type: array
           items:
-            $ref: '#/components/schemas/Any.RootRef'
+            $ref: '#/components/schemas/Any.Exec.RootRef'
     Pool.Type.DefSnap:
       type: object
       required:
@@ -1002,7 +1016,7 @@ components:
         - prog_ref
       properties:
         prog_ref:
-          $ref: '#/components/schemas/Any.ProgRef'
+          $ref: '#/components/schemas/Any.Prog.RootRef'
     Proc.CreateTypeDefinitionRequest:
       type: object
       required:
@@ -1019,7 +1033,7 @@ components:
         type_id:
           type: string
         prog_ref:
-          $ref: '#/components/schemas/Any.ProgRef'
+          $ref: '#/components/schemas/Any.Prog.RootRef'
     Proc.DecSnap:
       type: object
       required:
@@ -1051,7 +1065,7 @@ components:
         - root_ref
       properties:
         root_ref:
-          $ref: '#/components/schemas/Any.RootRef'
+          $ref: '#/components/schemas/Any.Exec.RootRef'
     Proc.StepSpec:
       type: object
       required:

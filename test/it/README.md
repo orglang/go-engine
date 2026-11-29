@@ -40,8 +40,8 @@ test database name/URL.
 Each call clones the immutable `it_template` database, so a test can freely
 insert data, advance sequences, take locks, and change its schema. Do not connect
 tests to the template database. Prefer testing externally observable HTTP
-behavior; use the returned database URL only when a focused database assertion
-is needed.
+behavior; for a focused database assertion, resolve the test database URL with
+`getTestSuite(t.Context()).databaseURL(h.Database)`.
 
 Call `t.Parallel()` at the start of tests that do not depend on shared mutable
 state. Database cloning is synchronized only around `CREATE DATABASE ... TEMPLATE`;
@@ -50,10 +50,11 @@ independently for every harness.
 
 ## Lifecycle and timeouts
 
-The suite builds the repository's `db/postgres/migrations.Dockerfile` once for
-its PostgreSQL Testcontainer. It runs the same `migrate` CLI and
-`file:///migrations/owner` source used by the Compose workflow against the
-`it_template` database, then clones that immutable template for each test.
+The suite starts one `postgres:17.11-alpine3.24` Testcontainer. It applies the
+repository's `db/postgres/owner` migrations to `it_template` through the
+`golang-migrate` Go API and its filesystem source, then clones that immutable
+template for each test. The Compose workflow continues to use the migration
+Docker image; the integration test harness does not need to build it.
 Per-test cleanup runs in this order:
 
 1. Close the `httptest.NewTestServer` (registered by the standard library).

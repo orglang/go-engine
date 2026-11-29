@@ -33,8 +33,14 @@ func (h *controllerEcho) CreatePoolDeclaration(c *echo.Context) error {
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
+	if err := uniqsym.ValidateLtreeString(dto.ProgQn); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
 	qn, err := uniqsym.ConvertFromString(dto.ProgQn)
 	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := uniqsym.ValidateLtreeString(dto.LiabVar.TypeQn); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	liabVar, err := commVarFromGenerated(dto.LiabVar)
@@ -43,6 +49,9 @@ func (h *controllerEcho) CreatePoolDeclaration(c *echo.Context) error {
 	}
 	assetVars := make([]termvar.VarSpec, len(dto.AssetVars))
 	for i, variable := range dto.AssetVars {
+		if err := uniqsym.ValidateLtreeString(variable.TypeQn); err != nil {
+			return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+		}
 		assetVars[i], err = commVarFromGenerated(variable)
 		if err != nil {
 			return echo.NewHTTPError(http.StatusBadRequest, err.Error())

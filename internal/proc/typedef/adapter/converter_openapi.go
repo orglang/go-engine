@@ -88,14 +88,17 @@ func exprSpecFromGenerated(dto webapi.ProcTypeExprSpec) (typedef.ExprSpec, error
 			return nil, err
 		}
 		choices := make(map[uniqsym.ADT]typedef.ExprSpec, len(v.Choices))
+		seenLabels := make(map[string]struct{}, len(v.Choices))
 		for _, choice := range v.Choices {
 			label, err := uniqsym.ConvertFromString(choice.LabQn)
 			if err != nil {
 				return nil, err
 			}
-			if _, exists := choices[label]; exists {
+			labelKey := uniqsym.ConvertToString(label)
+			if _, exists := seenLabels[labelKey]; exists {
 				return nil, fmt.Errorf("duplicate choice label %q", strings.TrimSpace(choice.LabQn))
 			}
+			seenLabels[labelKey] = struct{}{}
 			cont, err := exprSpecFromGenerated(choice.ContExpr)
 			if err != nil {
 				return nil, err
@@ -114,9 +117,11 @@ func exprSpecFromGenerated(dto webapi.ProcTypeExprSpec) (typedef.ExprSpec, error
 			if err != nil {
 				return nil, err
 			}
-			if _, exists := choices[label]; exists {
+			labelKey := uniqsym.ConvertToString(label)
+			if _, exists := seenLabels[labelKey]; exists {
 				return nil, fmt.Errorf("duplicate choice label %q", strings.TrimSpace(choice.LabQn))
 			}
+			seenLabels[labelKey] = struct{}{}
 			cont, err := exprSpecFromGenerated(choice.ContExpr)
 			if err != nil {
 				return nil, err

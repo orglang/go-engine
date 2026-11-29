@@ -4,7 +4,6 @@ import "./type/def.tsp";
 namespace OrgLang.Proc;
 
 model CreateProgramRequest {
-  /** Namespace owned by this Program. */
   prog_ns: string;
 }
 

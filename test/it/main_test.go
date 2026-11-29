@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
-	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -52,17 +51,19 @@ type testSuite struct {
 	dbMu      sync.Mutex
 }
 
-var (
-	suiteOnce sync.Once
-	shared    *testSuite
-	suiteErr  error
-)
+type testSuiteLifecycle struct {
+	once  sync.Once
+	suite *testSuite
+	err   error
+}
+
+var suiteLifecycle testSuiteLifecycle
 
 // TestMain owns the one-container-per-package lifecycle. The container is
 // started lazily so tests that do not need PostgreSQL can run without Docker.
 func TestMain(m *testing.M) {
 	code := m.Run()
-	if err := closeTestSuite(); err != nil {
+	if err := suiteLifecycle.close(); err != nil {
 		fmt.Fprintf(os.Stderr, "close integration test suite: %v\n", err)
 		if code == 0 {
 			code = 1
@@ -71,11 +72,25 @@ func TestMain(m *testing.M) {
 	os.Exit(code)
 }
 
-func getTestSuite(ctx context.Context) (*testSuite, error) {
-	suiteOnce.Do(func() {
-		shared, suiteErr = startTestSuite(ctx)
+func (l *testSuiteLifecycle) get(ctx context.Context) (*testSuite, error) {
+	l.once.Do(func() {
+		l.suite, l.err = startTestSuite(ctx)
 	})
-	return shared, suiteErr
+	return l.suite, l.err
+}
+
+func (l *testSuiteLifecycle) close() error {
+	if l.suite == nil {
+		return nil
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), cleanupTimeout)
+	defer cancel()
+
+	l.suite.dba.Close()
+	if err := l.suite.container.Terminate(ctx); err != nil {
+		return fmt.Errorf("terminate PostgreSQL testcontainer: %w", err)
+	}
+	return nil
 }
 
 func startTestSuite(parent context.Context) (_ *testSuite, err error) {
@@ -217,20 +232,6 @@ func (s *testSuite) dropDatabase(ctx context.Context, name string) error {
 	return nil
 }
 
-func closeTestSuite() error {
-	if shared == nil {
-		return nil
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), cleanupTimeout)
-	defer cancel()
-
-	shared.dba.Close()
-	if err := shared.container.Terminate(ctx); err != nil {
-		return fmt.Errorf("terminate PostgreSQL testcontainer: %w", err)
-	}
-	return nil
-}
-
 type testHarness struct {
 	Client  *http.Client
 	BaseURL string
@@ -247,7 +248,7 @@ func (l testConfigLoader) Load(key string, dst any) error {
 func newTestHarness(t *testing.T) *testHarness {
 	t.Helper()
 
-	suite, err := getTestSuite(t.Context())
+	suite, err := suiteLifecycle.get(t.Context())
 	if err != nil {
 		t.Fatalf("initialize integration test suite: %v", err)
 	}

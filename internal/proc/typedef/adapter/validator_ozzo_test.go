@@ -18,6 +18,7 @@ func TestDefSpecVPValidate(t *testing.T) {
 		{name: "empty segment", value: "alpha..beta", valid: false},
 		{name: "whitespace", value: "alpha beta", valid: false},
 		{name: "slash", value: "alpha/beta", valid: false},
+		{name: "hyphen", value: "alpha-beta", valid: false},
 		{name: "too long", value: strings.Repeat("a", 513), valid: false},
 	}
 	for _, test := range tests {

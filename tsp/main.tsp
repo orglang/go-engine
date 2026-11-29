@@ -97,11 +97,6 @@ op getPoolTypeDefinition(
 
 // Process declarations and executions
 
-/** Create a process declaration and return its identity. */
-@post
-@route("/processes/declarations")
-op createProcessDeclaration(@body spec: Proc.DecSpec): Created<Any.TermRef>;
-
 /** Get a process declaration by identity and revision. */
 @get
 @route("/processes/declarations/{id}")
@@ -183,11 +178,6 @@ op extendProcessDefinition(
 ): Ok<Any.TermRef>;
 
 // Pool declarations and executions
-
-/** Create a pool declaration and return its identity. */
-@post
-@route("/pools/declarations")
-op createPoolDeclaration(@body spec: Pool.DecSpec): Created<Any.TermRef>;
 
 /** Get the declaration associated with a pool. */
 @get

@@ -5,20 +5,20 @@ import (
 	"errors"
 	"fmt"
 	"net"
-	"net/url"
 	"os"
-	"path/filepath"
 	"sync"
 	"testing"
 	"time"
 
 	"github.com/golang-migrate/migrate/v4"
 	_ "github.com/golang-migrate/migrate/v4/database/postgres"
-	_ "github.com/golang-migrate/migrate/v4/source/file"
+	"github.com/golang-migrate/migrate/v4/source/iofs"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
+
+	ownermigrations "orglang/go-engine/db/postgres/owner"
 )
 
 const (
@@ -153,11 +153,11 @@ func (s *testSuite) prepareTemplate(ctx context.Context) error {
 		return fmt.Errorf("create migration template database: %w", err)
 	}
 
-	sourceURL, err := migrationSourceURL()
+	source, err := iofs.New(ownermigrations.FS, ".")
 	if err != nil {
-		return fmt.Errorf("resolve PostgreSQL migration source: %w", err)
+		return fmt.Errorf("initialize embedded PostgreSQL migrations: %w", err)
 	}
-	m, err := migrate.New(sourceURL, s.databaseURL(templateDatabase)+"&x-multi-statement=true")
+	m, err := migrate.NewWithSourceInstance("iofs", source, s.databaseURL(templateDatabase)+"&x-multi-statement=true")
 	if err != nil {
 		return fmt.Errorf("initialize PostgreSQL migrations: %w", err)
 	}
@@ -178,18 +178,6 @@ func (s *testSuite) prepareTemplate(ctx context.Context) error {
 		return fmt.Errorf("migration template still has %d active sessions", templateSessions)
 	}
 	return nil
-}
-
-func migrationSourceURL() (string, error) {
-	workingDir, err := os.Getwd()
-	if err != nil {
-		return "", fmt.Errorf("locate integration test working directory: %w", err)
-	}
-	migrationsDir, err := filepath.Abs(filepath.Join(workingDir, "..", "..", "db", "postgres", "owner"))
-	if err != nil {
-		return "", fmt.Errorf("resolve PostgreSQL owner migrations directory: %w", err)
-	}
-	return (&url.URL{Scheme: "file", Path: migrationsDir}).String(), nil
 }
 
 func (s *testSuite) createDatabase(ctx context.Context, name string) error {

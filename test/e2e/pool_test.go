@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"testing"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
@@ -22,7 +23,7 @@ func TestPool(t *testing.T) {
 }
 
 type suite struct {
-	api *generatedAPI
+	api *api.ClientWithResponses
 	db  *sql.DB
 }
 
@@ -37,9 +38,12 @@ func (s *suite) beforeAll(t *testing.T) {
 		}
 	})
 	s.db = db
-	s.api, err = newGeneratedAPI("http://localhost:8080")
+	s.api, err = api.NewClientWithResponses("http://localhost:8080")
 	if err != nil {
 		t.Fatal(err)
+	}
+	if stepped.StatusCode() >= http.StatusBadRequest {
+		t.Fatalf("step pool execution: status %d: %s", stepped.StatusCode(), stepped.GetBody())
 	}
 }
 
@@ -93,7 +97,7 @@ func (s *suite) waitClose(t *testing.T) {
 	closerProcQN, waiterProcQN := "closer-proc-qn", "waiter-proc-qn"
 	poolTypeQN := "pool-type-qn"
 
-	_, err := s.api.createPoolTypeDefinition(api.PoolTypeDefSpec{
+	typeSpec := api.PoolTypeDefSpec{
 		Qn: poolTypeQN,
 		Expr: poolTypeExpr("up", api.PoolTypeUpSpec{
 			ContExpr: poolTypeExpr("with", api.PoolTypeWithSpec{
@@ -105,14 +109,31 @@ func (s *suite) waitClose(t *testing.T) {
 				}),
 			}),
 		}),
-	})
+	}
+	createdProgram, err := s.api.CreatePoolProgramWithResponse(t.Context(), api.CreatePoolProgramJSONRequestBody{TypeQn: typeSpec.Qn})
 	if err != nil {
 		t.Fatal(err)
+	}
+	if createdProgram.StatusCode() != http.StatusCreated || createdProgram.JSON201 == nil {
+		t.Fatalf("create pool program: status %d: %s", createdProgram.StatusCode(), createdProgram.GetBody())
+	}
+
+	createdType, err := s.api.CreatePoolTypeDefinitionWithResponse(
+		t.Context(),
+		createdProgram.JSON201.ProgRef.ProgId,
+		&api.CreatePoolTypeDefinitionParams{Rn: createdProgram.JSON201.ProgRef.ProgRn},
+		api.CreatePoolTypeDefinitionJSONRequestBody{Spec: typeSpec},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if createdType.StatusCode() != http.StatusCreated || createdType.JSON201 == nil {
+		t.Fatalf("create pool type definition: status %d: %s", createdType.StatusCode(), createdType.GetBody())
 	}
 
 	poolTermQN, poolExecQN := "pool-term-qn", "pool-exec-qn"
 	poolAssetPH, poolLiabPH := "pool-asset-ph", "pool-liab-ph"
-	_, err = s.api.createPoolDeclaration(api.PoolDecSpec{
+	createdDeclaration, err := s.api.CreatePoolDeclarationWithResponse(t.Context(), api.CreatePoolDeclarationJSONRequestBody{
 		ProgQn:  poolTermQN,
 		LiabVar: api.AnyCommVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},
 		AssetVars: []api.AnyCommVarSpec{
@@ -122,8 +143,11 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if createdDeclaration.StatusCode() != http.StatusCreated || createdDeclaration.JSON201 == nil {
+		t.Fatalf("create pool declaration: status %d: %s", createdDeclaration.StatusCode(), createdDeclaration.GetBody())
+	}
 
-	poolExecRef, err := s.api.createPoolExecution(api.AnyEvalSpec{
+	createdExecution, err := s.api.CreatePoolExecutionWithResponse(t.Context(), api.CreatePoolExecutionJSONRequestBody{
 		TermQn:  poolTermQN,
 		LiabVar: api.AnyEvalVarSpec{CommPh: poolLiabPH, TermQn: poolExecQN},
 		AssetVars: []api.AnyEvalVarSpec{
@@ -133,8 +157,12 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if createdExecution.StatusCode() != http.StatusCreated || createdExecution.JSON201 == nil {
+		t.Fatalf("create pool execution: status %d: %s", createdExecution.StatusCode(), createdExecution.GetBody())
+	}
+	poolExecRef := *createdExecution.JSON201
 
-	err = s.api.stepPoolExecution(api.PoolStepSpec{
+	stepped, err := s.api.StepPoolExecutionWithResponse(t.Context(), api.StepPoolExecutionJSONRequestBody{
 		RootRef: poolExecRef,
 		PoolExpr: poolTermExpr("acquire", api.PoolTermAcquireSpec{
 			CommPh: poolAssetPH,
@@ -148,8 +176,11 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if stepped.StatusCode() >= http.StatusBadRequest {
+		t.Fatalf("step pool execution: status %d: %s", stepped.StatusCode(), stepped.GetBody())
+	}
 
-	err = s.api.stepPoolExecution(api.PoolStepSpec{
+	stepped, err = s.api.StepPoolExecutionWithResponse(t.Context(), api.StepPoolExecutionJSONRequestBody{
 		RootRef: poolExecRef,
 		PoolExpr: poolTermExpr("accept", api.PoolTermAcceptSpec{
 			CommPh: poolLiabPH,

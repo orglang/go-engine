@@ -2,12 +2,9 @@ package adapter
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"log/slog"
 	"reflect"
-
-	"github.com/jackc/pgx/v5"
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
@@ -30,43 +27,36 @@ func NewDaoEnt(client *ent.Client, log *slog.Logger) progroot.Repo {
 	return &daoEnt{client: client, log: log.With(name)}
 }
 
-func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, ref progroot.RootRef, progNS string) error {
-	const query = `
-INSERT INTO proc_prog_roots (prog_id, prog_rn, prog_ns)
-VALUES ($1, $2, $3)
-`
-	_, err := conn.Pgx.Exec(ctx, query, ref.ProgID.String(), int64(ref.ProgRN), progNS)
+func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec progroot.RootRec) error {
+	_, err := dao.client.ProgRoot.Create().
+		SetID(rec.ProgRef.ProgID.String()).
+		SetProgRn(int64(rec.ProgRef.ProgRN)).
+		SetProgNs(uniqsym.ConvertToString(rec.ProgNS)).
+		Save(entpgx.WithConn(ctx, conn.Pgx))
 	if err != nil {
-		dao.log.Error("program creation failed", slog.Any("ref", ref), slog.String("progNS", progNS), slog.Any("error", err))
+		dao.log.Error("program creation failed", slog.Any("rec", rec), slog.Any("error", err))
 	}
 	return err
 }
 
 func (dao *daoEnt) GetRec(ctx context.Context, conn tx.Conn, progID identity.ADT) (progroot.RootRec, error) {
-	const query = `
-SELECT prog_rn, prog_ns
-FROM proc_prog_roots
-WHERE prog_id = $1
-`
-	var rec progroot.RootRec
-	rec.ProgRef.ProgID = progID
-	var progRN int64
-	var progNS string
-	if err := conn.Pgx.QueryRow(ctx, query, progID.String()).Scan(&progRN, &progNS); err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+	entity, err := dao.client.ProgRoot.Query().
+		Where(progrootent.ID(progID.String())).
+		Only(entpgx.WithConn(ctx, conn.Pgx))
+	if err != nil {
+		if ent.IsNotFound(err) {
 			return progroot.RootRec{}, progroot.DoesNotExist(progID)
 		}
 		return progroot.RootRec{}, err
 	}
-	rec.ProgRef.ProgRN = seqnum.ADT(progRN)
-	if progNS != "" {
-		ns, err := uniqsym.ConvertFromString(progNS)
-		if err != nil {
-			return progroot.RootRec{}, fmt.Errorf("invalid stored program namespace: %w", err)
-		}
-		rec.ProgNS = ns
+	progNS, err := uniqsym.ConvertFromString(entity.ProgNs)
+	if err != nil {
+		return progroot.RootRec{}, fmt.Errorf("invalid stored program namespace: %w", err)
 	}
-	return rec, nil
+	return progroot.RootRec{
+		ProgRef: progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(entity.ProgRn)},
+		ProgNS:  progNS,
+	}, nil
 }
 
 func (dao *daoEnt) TouchRef(ctx context.Context, conn tx.Conn, ref progroot.RootRef) error {

@@ -8,12 +8,18 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/uniqsym"
 )
 
 func (s *service) CreateProgram(ctx context.Context, progNS string) (progroot.RootRef, error) {
 	ref := progroot.New()
-	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		return s.progRootRepo.AddRec(txCtx, conn, ref, progNS)
+	ns, err := uniqsym.ConvertFromString(progNS)
+	if err != nil {
+		return progroot.RootRef{}, err
+	}
+	rec := progroot.RootRec{ProgRef: ref, ProgNS: ns}
+	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		return s.progRootRepo.AddRec(txCtx, conn, rec)
 	})
 	if err != nil {
 		s.log.Error("program creation failed", slog.String("progNS", progNS))
@@ -23,7 +29,7 @@ func (s *service) CreateProgram(ctx context.Context, progNS string) (progroot.Ro
 	return ref, nil
 }
 
-func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroot.RootRef, spec CreateSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
+func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroot.RootRef, spec DefSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
 	nameAttr := slog.Any("name", spec.TypeName)
 	s.log.Debug("type definition creation started", nameAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
 	newExpr, convErr := ConvertSpecToRec(spec.TypeExpr)

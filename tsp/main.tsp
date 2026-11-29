@@ -4,6 +4,7 @@ import "@typespec/openapi3";
 import "./models/any/type.tsp";
 import "./models/any/type/link.tsp";
 import "./models/any/term.tsp";
+import "./models/any/term/var.tsp";
 import "./models/any/exec/root.tsp";
 import "./models/any/prog/root.tsp";
 import "./models/proc/program.tsp";
@@ -77,6 +78,15 @@ op createPoolTypeDefinition(
   @body request: Pool.CreateTypeDefinitionRequest,
 ): Created<Pool.CreateTypeDefinitionResponse>;
 
+/** Add a Term Declaration to an existing Pool Program using its expected revision. */
+@post
+@route("/pools/programs/{progId}/term-declarations")
+op createPoolTermDeclaration(
+  @path progId: string,
+  @query rn: int64,
+  @body request: Pool.CreateTermDeclarationRequest,
+): Created<Pool.CreateTermDeclarationResponse>;
+
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/pools/types/{id}")
@@ -137,6 +147,15 @@ op createProcessTypeDefinition(
   @query rn: int64,
   @body request: Proc.CreateTypeDefinitionRequest,
 ): Created<Proc.CreateTypeDefinitionResponse>;
+
+/** Add a Term Declaration to an existing Proc Program using its expected revision. */
+@post
+@route("/procs/programs/{progId}/term-declarations")
+op createProcessTermDeclaration(
+  @path progId: string,
+  @query rn: int64,
+  @body request: Proc.CreateTermDeclarationRequest,
+): Created<Proc.CreateTermDeclarationResponse>;
 
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
 @get

@@ -9,7 +9,7 @@ tests that only exercise HTTP adapters do not require Docker.
 From the repository root, with Docker (or a compatible Testcontainers runtime)
 available:
 
-    go test -timeout 5m -parallel 4 -run '^TestIntegration' ./test/it/...
+    mise run binaries:integration-test
 
 The same command is used locally and in CI. Increase or reduce `-parallel` to
 match the resources available to the runner. The package-level container startup

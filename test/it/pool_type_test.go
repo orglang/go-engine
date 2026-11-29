@@ -2,6 +2,7 @@ package it
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -13,16 +14,23 @@ import (
 
 func TestIntegrationCreateProgramAndAttachPoolType(t *testing.T) {
 	t.Parallel()
-
 	h := newTestHarness(t)
 	providerTypeQN := fmt.Sprintf("integration.pool.provider.%s", xid.New().String())
 	typeQN := fmt.Sprintf("integration.pool.type.%s", xid.New().String())
 
 	programPayload, err := json.Marshal(map[string]string{"type_qn": providerTypeQN})
 	require.NoError(t, err)
-	programResponse, err := h.Client.Post(h.BaseURL+"/api/v1/pools/programs", "application/json", bytes.NewReader(programPayload))
+	programRequest, err := http.NewRequestWithContext(
+		t.Context(),
+		http.MethodPost,
+		h.BaseURL+"/api/v1/pools/programs",
+		bytes.NewReader(programPayload),
+	)
 	require.NoError(t, err)
-	defer programResponse.Body.Close()
+	programRequest.Header.Set("Content-Type", "application/json")
+	programResponse, err := h.Client.Do(programRequest)
+	require.NoError(t, err)
+	defer func() { require.NoError(t, programResponse.Body.Close()) }()
 	require.Equal(t, http.StatusCreated, programResponse.StatusCode)
 
 	var createdProgram struct {
@@ -40,9 +48,17 @@ func TestIntegrationCreateProgramAndAttachPoolType(t *testing.T) {
 	})
 	require.NoError(t, err)
 	typeDefinitionURL := fmt.Sprintf("%s/api/v1/pools/programs/%s/type-definitions", h.BaseURL, createdProgram.ProgRef.ProgID)
-	typeDefinitionResponse, err := h.Client.Post(typeDefinitionURL, "application/json", bytes.NewReader(typeDefinitionPayload))
+	typeDefinitionRequest, err := http.NewRequestWithContext(
+		t.Context(),
+		http.MethodPost,
+		typeDefinitionURL,
+		bytes.NewReader(typeDefinitionPayload),
+	)
 	require.NoError(t, err)
-	defer typeDefinitionResponse.Body.Close()
+	typeDefinitionRequest.Header.Set("Content-Type", "application/json")
+	typeDefinitionResponse, err := h.Client.Do(typeDefinitionRequest)
+	require.NoError(t, err)
+	defer func() { require.NoError(t, typeDefinitionResponse.Body.Close()) }()
 	require.Equal(t, http.StatusCreated, typeDefinitionResponse.StatusCode)
 
 	var createdTypeDefinition struct {
@@ -53,5 +69,4 @@ func TestIntegrationCreateProgramAndAttachPoolType(t *testing.T) {
 	require.NotEmpty(t, createdTypeDefinition.TypeID)
 	require.Equal(t, createdProgram.ProgRef.ProgID, createdTypeDefinition.ProgRef.ProgID)
 	require.EqualValues(t, 2, createdTypeDefinition.ProgRef.ProgRN)
-
 }

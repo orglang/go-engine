@@ -2,10 +2,13 @@ package adapter
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"log/slog"
 	"reflect"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
@@ -50,6 +53,10 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec)
 		SetAssetVars(assetVars).
 		Save(entpgx.WithConn(ctx, conn.Pgx))
 	if err != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+			return fmt.Errorf("%w: %s", termdec.ErrAlreadyExists, pgErr.ConstraintName)
+		}
 		dao.log.Error("query execution failed", refAttr)
 		return err
 	}
@@ -58,6 +65,10 @@ INSERT INTO pool_prog_binds (prog_qn, prog_id, kind)
 VALUES ($1, $2, 2)
 `
 	if _, err := conn.Pgx.Exec(ctx, bindQuery, uniqsym.ConvertToString(rec.TermQN), rec.TermID.String()); err != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+			return fmt.Errorf("%w: %s", termdec.ErrAlreadyExists, pgErr.ConstraintName)
+		}
 		dao.log.Error("program binding insertion failed", refAttr, slog.Any("error", err))
 		return err
 	}

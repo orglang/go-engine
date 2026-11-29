@@ -28,8 +28,8 @@ type programReferenceResponse struct {
 }
 
 type typeDefinitionCreationResponse struct {
-	TypeID  string                     `json:"type_id"`
-	ProgRef programRevisionResponse    `json:"prog_ref"`
+	TypeID  string                  `json:"type_id"`
+	ProgRef programRevisionResponse `json:"prog_ref"`
 }
 
 type programRevisionResponse struct {

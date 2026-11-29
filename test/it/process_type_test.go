@@ -10,7 +10,7 @@ import (
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	"orglang/go-engine/internal/lib/e2e/api"
+	api "orglang/go-engine/test"
 )
 
 func TestIntegrationCreateProgramAndAttachProcessType(t *testing.T) {

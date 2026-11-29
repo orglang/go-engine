@@ -2,14 +2,11 @@ name: Generation
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - feat/239-term-declaration-create
 
 permissions: {}
 
 concurrency:
-  group: generation-termdec-${{ github.ref }}
+  group: generation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

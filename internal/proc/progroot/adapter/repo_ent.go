@@ -40,20 +40,23 @@ VALUES ($1, $2, $3)
 	return err
 }
 
-func (dao *daoEnt) GetNS(ctx context.Context, conn tx.Conn, progID identity.ADT) (string, error) {
+func (dao *daoEnt) GetRec(ctx context.Context, conn tx.Conn, progID identity.ADT) (progroot.RootRec, error) {
 	const query = `
-SELECT prog_ns
+SELECT prog_rn, prog_ns
 FROM proc_prog_roots
 WHERE prog_id = $1
 `
-	var progNS string
-	if err := conn.Pgx.QueryRow(ctx, query, progID.String()).Scan(&progNS); err != nil {
+	var rec progroot.RootRec
+	rec.ProgRef.ProgID = progID
+	var progRN int64
+	if err := conn.Pgx.QueryRow(ctx, query, progID.String()).Scan(&progRN, &rec.ProgNS); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
-			return "", progroot.DoesNotExist(progID)
+			return progroot.RootRec{}, progroot.DoesNotExist(progID)
 		}
-		return "", err
+		return progroot.RootRec{}, err
 	}
-	return progNS, nil
+	rec.ProgRef.ProgRN = seqnum.ADT(progRN)
+	return rec, nil
 }
 
 func (dao *daoEnt) TouchRef(ctx context.Context, conn tx.Conn, ref progroot.RootRef) error {

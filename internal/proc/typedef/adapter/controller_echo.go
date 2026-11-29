@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"net/http"
 	"reflect"
+	"strconv"
 
 	"github.com/labstack/echo/v5"
 
@@ -61,6 +62,10 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
+	revision, err := strconv.ParseInt(c.QueryParam("rn"), 10, 64)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, "invalid program revision")
+	}
 	var dto webapi.ProcCreateTypeDefinitionRequest
 	// TODO: Reject duplicate JSON object names, including inside expression unions.
 	if err := c.Bind(&dto); err != nil {
@@ -73,7 +78,11 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	snap, err := h.api.Create(c.Request().Context(), progID, spec)
+	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
+	snap, err := h.api.Create(c.Request().Context(), expectedRoot, spec)
+	if errors.Is(err, progroot.ErrConcurrentModification) {
+		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	}
 	if errors.Is(err, progroot.ErrDoesNotExist) {
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
 	}

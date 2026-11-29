@@ -8,11 +8,23 @@ import (
 
 var qualifiedNamePattern = regexp.MustCompile(`^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$`)
 
-func ValidateQualifiedName(value string) error {
-	return validation.Validate(value,
-		validation.Required,
-		validation.Length(1, 512),
-		validation.Match(qualifiedNamePattern),
+func (dto ProcCreateProgramRequest) Validate() error {
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.TypeQn,
+			validation.Required,
+			validation.Length(1, 512),
+			validation.Match(qualifiedNamePattern),
+		),
+	)
+}
+
+func (dto PoolCreateProgramRequest) Validate() error {
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.TypeQn,
+			validation.Required,
+			validation.Length(1, 512),
+			validation.Match(qualifiedNamePattern),
+		),
 	)
 }
 

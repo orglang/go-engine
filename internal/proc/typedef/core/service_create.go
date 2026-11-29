@@ -25,7 +25,7 @@ func (s *service) CreateProgram(ctx context.Context, providerTypeQN uniqsym.ADT)
 	return ref, nil
 }
 
-func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spec DefSpec) (_ DefSnap, err error) {
+func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroot.RootRef, spec DefSpec) (_ DefSnap, err error) {
 	qnAttr := slog.Any("qn", spec.TypeQN)
 	s.log.Debug("type definition creation started", qnAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
 	newExpr, err := ConvertSpecToRec(spec.TypeExpr)

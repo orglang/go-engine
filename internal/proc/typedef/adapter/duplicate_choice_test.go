@@ -12,15 +12,32 @@ func TestExprSpecFromGeneratedRejectsDuplicateChoiceLabels(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	var dto webapi.ProcTypeExprSpec
-	if err := dto.FromProcTypePlusSpec(webapi.ProcTypePlusSpec{Choices: []webapi.ProcTypeChoiceSpec{
-		{LabQn: "choice.same", ContExpr: one},
-		{LabQn: "choice.same", ContExpr: one},
-	}}); err != nil {
-		t.Fatal(err)
+	tests := []struct {
+		name string
+		encode func(*webapi.ProcTypeExprSpec) error
+	}{
+		{name: "plus", encode: func(dto *webapi.ProcTypeExprSpec) error {
+			return dto.FromProcTypePlusSpec(webapi.ProcTypePlusSpec{Choices: []webapi.ProcTypeChoiceSpec{
+				{LabQn: "choice.same", ContExpr: one},
+				{LabQn: "choice.same", ContExpr: one},
+			}})
+		}},
+		{name: "with", encode: func(dto *webapi.ProcTypeExprSpec) error {
+			return dto.FromProcTypeWithSpec(webapi.ProcTypeWithSpec{Choices: []webapi.ProcTypeChoiceSpec{
+				{LabQn: "choice.same", ContExpr: one},
+				{LabQn: "choice.same", ContExpr: one},
+			}})
+		}},
 	}
-
-	if _, err := exprSpecFromGenerated(dto); err == nil {
-		t.Fatal("expected duplicate choice label error")
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			var dto webapi.ProcTypeExprSpec
+			if err := test.encode(&dto); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := exprSpecFromGenerated(dto); err == nil {
+				t.Fatal("expected duplicate choice label error")
+			}
+		})
 	}
 }

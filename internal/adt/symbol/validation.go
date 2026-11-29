@@ -1,6 +1,8 @@
 package symbol
 
 import (
+	"regexp"
+
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 )
 

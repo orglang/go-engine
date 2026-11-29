@@ -20,8 +20,9 @@ have a one-minute timeout.
 ## Add an integration test
 
 Use `newTestHarness(t)` from a test in package `it`. It returns an independently
-composed application, an in-memory HTTP test server, an HTTP client, and its own isolated database (the database name is kept
-internal to the harness).
+composed application, an in-memory HTTP test server, and an HTTP client. Each
+harness gets its own isolated database; the database name and connection details
+remain internal to the harness.
 
     func TestIntegrationExample(t *testing.T) {
         t.Parallel()
@@ -40,8 +41,7 @@ internal to the harness).
 Each call clones the immutable `it_template` database, so a test can freely
 insert data, advance sequences, take locks, and change its schema. Do not connect
 tests to the template database. Prefer testing externally observable HTTP
-behavior. Tests that need direct SQL access can use the suite's database helpers
-rather than exposing connection details on the HTTP harness.
+behavior rather than depending on database internals.
 
 Call `t.Parallel()` at the start of tests that do not depend on shared mutable
 state. Database cloning is synchronized only around `CREATE DATABASE ... TEMPLATE`;

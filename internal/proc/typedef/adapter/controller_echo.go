@@ -12,6 +12,7 @@ import (
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/seqnum"
+	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
@@ -42,7 +43,11 @@ func (h *controllerEcho) CreateProcProgram(c *echo.Context) error {
 	if err := dto.Validate(); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateProgram(c.Request().Context(), dto.ProgNs)
+	progNS, err := uniqsym.ConvertFromString(dto.ProgNs)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	ref, err := h.api.CreateProgram(c.Request().Context(), progNS)
 	if err != nil {
 		return err
 	}

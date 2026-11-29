@@ -63,6 +63,9 @@ func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spe
 			if !ok {
 				return fmt.Errorf("asset type definition does not exist: %v", variable.TypeQN)
 			}
+			if typeDef.ProgRef.ProgID != expectedRoot.ProgID {
+				return fmt.Errorf("asset type definition %v does not belong to program %v", variable.TypeQN, expectedRoot.ProgID)
+			}
 			newAssetVars = append(newAssetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: variable.ChnlPH, ExprCK: typeDef.ExprCK})
 		}
 

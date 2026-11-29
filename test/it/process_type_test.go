@@ -70,9 +70,10 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	snapshot := decodeJSON[processTypeDefinitionSnapshot](t, gotTypeDefinition.Body)
 	expectedSnapshot := processTypeDefinitionSnapshot{
-		Ref: processTypeDefinitionRef{
+		TypeID: typeDefinition.TypeID,
+		ProgRef: programRefResponse{
+			ProgID: progID,
 			ProgRN: 2,
-			TypeID: typeDefinition.TypeID,
 		},
 		Spec: processTypeDefinitionSpec{
 			TypeName: "Provider",

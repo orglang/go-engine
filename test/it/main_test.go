@@ -45,26 +45,24 @@ const (
 
 type testSuite struct {
 	postgres testcontainers.Container
-	dba       *pgxpool.Pool
-	host      string
-	port      string
-	dbMu      sync.Mutex
+	dba      *pgxpool.Pool
+	host     string
+	port     string
+	dbMu     sync.Mutex
 }
 
-type testLifecycle struct {
-	once  sync.Once
-	suite *testSuite
-	err   error
-}
+var suite testSuite
 
-var testLifecycle testLifecycle
-
-// TestMain owns the one-container-per-package lifecycle. The container is
-// started lazily so tests that do not need PostgreSQL can run without Docker.
+// TestMain owns the one-container-per-package lifecycle.
 func TestMain(m *testing.M) {
+	if err := suite.setUp(context.Background()); err != nil {
+		fmt.Fprintf(os.Stderr, "set up integration test suite: %v\n", err)
+		os.Exit(1)
+	}
+
 	code := m.Run()
-	if err := testLifecycle.close(); err != nil {
-		fmt.Fprintf(os.Stderr, "close integration test suite: %v\n", err)
+	if err := suite.tearDown(); err != nil {
+		fmt.Fprintf(os.Stderr, "tear down integration test suite: %v\n", err)
 		if code == 0 {
 			code = 1
 		}
@@ -72,28 +70,7 @@ func TestMain(m *testing.M) {
 	os.Exit(code)
 }
 
-func (l *testLifecycle) get(ctx context.Context) (*testSuite, error) {
-	l.once.Do(func() {
-		l.suite, l.err = startTestSuite(ctx)
-	})
-	return l.suite, l.err
-}
-
-func (l *testLifecycle) close() error {
-	if l.suite == nil {
-		return nil
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), cleanupTimeout)
-	defer cancel()
-
-	l.suite.dba.Close()
-	if err := l.suite.postgres.Terminate(ctx); err != nil {
-		return fmt.Errorf("terminate PostgreSQL testcontainer: %w", err)
-	}
-	return nil
-}
-
-func startTestSuite(parent context.Context) (_ *testSuite, err error) {
+func (s *testSuite) setUp(parent context.Context) (err error) {
 	ctx, cancel := context.WithTimeout(parent, setupTimeout)
 	defer cancel()
 
@@ -116,6 +93,7 @@ func startTestSuite(parent context.Context) (_ *testSuite, err error) {
 		return nil, fmt.Errorf("start PostgreSQL testcontainer: %w", err)
 	}
 
+	s.postgres = container
 	keepContainer := false
 	defer func() {
 		if !keepContainer {
@@ -124,6 +102,7 @@ func startTestSuite(parent context.Context) (_ *testSuite, err error) {
 			if terminateErr := container.Terminate(terminateCtx); terminateErr != nil {
 				err = errors.Join(err, fmt.Errorf("terminate PostgreSQL after setup failure: %w", terminateErr))
 			}
+			s.postgres = nil
 		}
 	}()
 
@@ -136,18 +115,38 @@ func startTestSuite(parent context.Context) (_ *testSuite, err error) {
 		return nil, fmt.Errorf("resolve PostgreSQL mapped port: %w", err)
 	}
 
-	s := &testSuite{postgres: container, host: host, port: port.Port()}
+	s.host = host
+	s.port = port.Port()
 	s.dba, err = openPool(ctx, s.databaseURL("postgres"))
 	if err != nil {
-		return nil, fmt.Errorf("connect to PostgreSQL testcontainer: %w", err)
+		return fmt.Errorf("connect to PostgreSQL testcontainer: %w", err)
 	}
 	if err := s.prepareTemplate(ctx); err != nil {
 		s.dba.Close()
-		return nil, err
+		s.dba = nil
+		return err
 	}
 
 	keepContainer = true
-	return s, nil
+	return nil
+}
+
+func (s *testSuite) tearDown() error {
+	ctx, cancel := context.WithTimeout(context.Background(), cleanupTimeout)
+	defer cancel()
+
+	if s.dba != nil {
+		s.dba.Close()
+		s.dba = nil
+	}
+	if s.postgres == nil {
+		return nil
+	}
+	if err := s.postgres.Terminate(ctx); err != nil {
+		return fmt.Errorf("terminate PostgreSQL testcontainer: %w", err)
+	}
+	s.postgres = nil
+	return nil
 }
 
 func (s *testSuite) databaseURL(database string) string {
@@ -247,11 +246,6 @@ func (l testConfigLoader) Load(key string, dst any) error {
 
 func newTestHarness(t *testing.T) *testHarness {
 	t.Helper()
-
-	suite, err := testLifecycle.get(t.Context())
-	if err != nil {
-		t.Fatalf("initialize integration test suite: %v", err)
-	}
 
 	database := "it_" + xid.New().String()
 	databaseURL := suite.databaseURL(database)

@@ -122,6 +122,9 @@ func poolTypeExprToCore(dto webapi.PoolTypeExprSpec) (typedef.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
+		if err := uniqsym.ValidateLtreeString(spec.Link.TypeQn); err != nil {
+			return nil, err
+		}
 		qn, err := uniqsym.ConvertFromString(spec.Link.TypeQn)
 		if err != nil {
 			return nil, err
@@ -183,6 +186,9 @@ func poolTypeExprToCore(dto webapi.PoolTypeExprSpec) (typedef.ExprSpec, error) {
 func poolTypeQNsToCore(values []string) ([]uniqsym.ADT, error) {
 	result := make([]uniqsym.ADT, len(values))
 	for i, value := range values {
+		if err := uniqsym.ValidateLtreeString(value); err != nil {
+			return nil, err
+		}
 		qn, err := uniqsym.ConvertFromString(value)
 		if err != nil {
 			return nil, err

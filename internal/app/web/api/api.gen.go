@@ -2762,11 +2762,13 @@ func (t ProcTypeExprSpec) ValueByDiscriminator() (any, error) {
 		return t.AsProcTypeDownSpec()
 	case "link":
 		return t.AsProcTypeLinkSpec()
+	case "lolli":
 		return t.AsProcTypeLolliSpec()
 	case "one":
 		return t.AsProcTypeOneSpec()
 	case "plus":
 		return t.AsProcTypePlusSpec()
+	case "tensor":
 		return t.AsProcTypeTensorSpec()
 	case "up":
 		return t.AsProcTypeUpSpec()

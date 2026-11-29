@@ -13,7 +13,7 @@ func TestExprSpecFromGeneratedRejectsDuplicateChoiceLabels(t *testing.T) {
 	}
 
 	tests := []struct {
-		name string
+		name   string
 		encode func(*webapi.ProcTypeExprSpec) error
 	}{
 		{name: "plus", encode: func(dto *webapi.ProcTypeExprSpec) error {

@@ -73,23 +73,18 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 	if err := dto.Spec.Validate(); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	qn, err := uniqsym.ConvertFromString(dto.Spec.Qn)
-	if err != nil {
-		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
-	}
-	expr, err := poolTypeExprToCore(dto.Spec.Expr)
+	spec, err := poolTypeDefSpecToCore(dto.Spec)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
-	typeID, progRef, err := h.api.CreateTypeDefinition(c.Request().Context(), expectedRoot, typedef.DefSpec{TypeQN: qn, TypeExpr: expr})
-	if errors.Is(err, progroot.ErrConcurrentModification) {
+	typeID, progRef, err := h.api.CreateTypeDefinition(c.Request().Context(), expectedRoot, spec)
+	switch {
+	case errors.Is(err, progroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
-	}
-	if errors.Is(err, progroot.ErrDoesNotExist) {
+	case errors.Is(err, progroot.ErrDoesNotExist):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
-	}
-	if err != nil {
+	case err != nil:
 		return err
 	}
 	return c.JSON(http.StatusCreated, webapi.PoolCreateTypeDefinitionResponse{
@@ -99,6 +94,18 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 			ProgRn: seqnum.ConvertToInt(progRef.ProgRN),
 		},
 	})
+}
+
+func poolTypeDefSpecToCore(dto webapi.PoolTypeDefSpec) (typedef.DefSpec, error) {
+	qn, err := uniqsym.ConvertFromString(dto.Qn)
+	if err != nil {
+		return typedef.DefSpec{}, err
+	}
+	expr, err := poolTypeExprToCore(dto.Expr)
+	if err != nil {
+		return typedef.DefSpec{}, err
+	}
+	return typedef.DefSpec{TypeQN: qn, TypeExpr: expr}, nil
 }
 
 func poolTypeExprToCore(dto webapi.PoolTypeExprSpec) (typedef.ExprSpec, error) {

@@ -7,7 +7,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
-	"os"
+	"log"
 	"sync"
 	"testing"
 	"time"
@@ -56,13 +56,13 @@ var suite testSuite
 // TestMain owns the one-container-per-package lifecycle.
 func TestMain(m *testing.M) {
 	if err := suite.setUp(context.Background()); err != nil {
-		fmt.Fprintf(os.Stderr, "set up integration test suite: %v\n", err)
+		log.Printf("set up integration test suite: %v", err)
 		os.Exit(1)
 	}
 
 	code := m.Run()
 	if err := suite.tearDown(); err != nil {
-		fmt.Fprintf(os.Stderr, "tear down integration test suite: %v\n", err)
+		log.Printf("tear down integration test suite: %v", err)
 		if code == 0 {
 			code = 1
 		}
@@ -95,16 +95,16 @@ func (s *testSuite) setUp(parent context.Context) (err error) {
 
 	s.postgres = container
 	keepContainer := false
-	defer func() {
+	defer func(cleanupParent context.Context) {
 		if !keepContainer {
-			terminateCtx, terminateCancel := context.WithTimeout(context.Background(), cleanupTimeout)
+			terminateCtx, terminateCancel := context.WithTimeout(cleanupParent, cleanupTimeout)
 			defer terminateCancel()
 			if terminateErr := container.Terminate(terminateCtx); terminateErr != nil {
 				err = errors.Join(err, fmt.Errorf("terminate PostgreSQL after setup failure: %w", terminateErr))
 			}
 			s.postgres = nil
 		}
-	}()
+	}(context.Background())
 
 	host, err := container.Host(ctx)
 	if err != nil {
@@ -165,15 +165,15 @@ func openPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
 		return nil, err
 	}
 	config.MaxConns = 8
-	pool, err := pgxpool.NewWithConfig(ctx, config)
+	connPool, err := pgxpool.NewWithConfig(ctx, config)
 	if err != nil {
 		return nil, err
 	}
-	if err := pool.Ping(ctx); err != nil {
-		pool.Close()
+	if err := connPool.Ping(ctx); err != nil {
+		connPool.Close()
 		return nil, err
 	}
-	return pool, nil
+	return connPool, nil
 }
 
 func (s *testSuite) prepareTemplate(ctx context.Context) error {

@@ -10,9 +10,9 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/seqnum"
 	"orglang/go-engine/internal/adt/uniqsym"
-	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/ent"
@@ -60,10 +60,11 @@ WHERE prog_id = $1
 	}
 	rec.ProgRef.ProgRN = seqnum.ADT(progRN)
 	if progNS != "" {
-		rec.ProgNS, err = uniqsym.ConvertFromString(progNS)
+		ns, err := uniqsym.ConvertFromString(progNS)
 		if err != nil {
 			return progroot.RootRec{}, fmt.Errorf("invalid stored program namespace: %w", err)
 		}
+		rec.ProgNS = ns
 	}
 	return rec, nil
 }

@@ -1,10 +1,8 @@
 package it
 
 import (
-	"context"
 	"fmt"
 	"net/http"
-	"strconv"
 	"testing"
 
 	"github.com/rs/xid"
@@ -37,20 +35,12 @@ func TestIntegrationCreateProgramAndAttachPoolType(t *testing.T) {
 	typeDefinitionBody := api.CreatePoolTypeDefinitionJSONRequestBody{
 		Spec: api.PoolTypeDefSpec{Qn: typeQN, Expr: expr},
 	}
-	withRevision := func(revision int64) api.RequestEditorFn {
-		return func(_ context.Context, req *http.Request) error {
-			query := req.URL.Query()
-			query.Set("rn", strconv.FormatInt(revision, 10))
-			req.URL.RawQuery = query.Encode()
-			return nil
-		}
-	}
 
 	createdTypeDefinition, err := client.CreatePoolTypeDefinitionWithResponse(
 		t.Context(),
 		createdProgram.JSON201.ProgRef.ProgId,
+		&api.CreatePoolTypeDefinitionParams{Rn: createdProgram.JSON201.ProgRef.ProgRn},
 		typeDefinitionBody,
-		withRevision(createdProgram.JSON201.ProgRef.ProgRn),
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode())
@@ -62,8 +52,8 @@ func TestIntegrationCreateProgramAndAttachPoolType(t *testing.T) {
 	staleResponse, err := client.CreatePoolTypeDefinitionWithResponse(
 		t.Context(),
 		createdProgram.JSON201.ProgRef.ProgId,
+		&api.CreatePoolTypeDefinitionParams{Rn: createdProgram.JSON201.ProgRef.ProgRn},
 		typeDefinitionBody,
-		withRevision(createdProgram.JSON201.ProgRef.ProgRn),
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())

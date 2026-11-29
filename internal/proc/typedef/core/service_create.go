@@ -53,6 +53,6 @@ func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroo
 		s.log.Error("type definition creation failed", nameAttr)
 		return DefSnap{}, err
 	}
-	s.log.Debug("type definition creation succeeded", nameAttr, slog.Any("typeID", newDef.TypeID), slog.Any("progRef", newRoot))
+	s.log.Debug("type definition creation succeeded", nameAttr, slog.Any("typeID", newDef.TypeID), slog.Any("progRef", newDef.ProgRef))
 	return DefSnap{TypeID: newDef.TypeID, ProgRef: newDef.ProgRef, DefSpec: DefSpec{TypeQN: newDef.TypeQN, TypeExpr: spec.TypeExpr}}, nil
 }

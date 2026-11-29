@@ -1,8 +1,8 @@
 ["sources:generate"]
 description = "Generate source artifacts"
 run = [
-  # Generate the E2E client first: Goverter loads ./... and needs this package
-  # to exist even on a clean checkout.
+  # Generate the shared test client first: Goverter loads ./... and needs
+  # this package to exist even on a clean checkout.
   "oapi-codegen -config internal/lib/e2e/api/cfg.yaml openapi/openapi.yaml",
   # Goverter loads ./... and needs the web API package to match the current OpenAPI spec.
   "oapi-codegen -config internal/app/web/api/cfg.yaml openapi/openapi.yaml",

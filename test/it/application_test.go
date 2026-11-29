@@ -21,7 +21,6 @@ import (
 	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/kv"
 	"orglang/go-engine/internal/lib/lf"
-	"orglang/go-engine/internal/lib/ws"
 	"orglang/go-engine/internal/pool"
 	progadapter "orglang/go-engine/internal/prog/adapter"
 	"orglang/go-engine/internal/proc"
@@ -76,23 +75,15 @@ func newTestHarness(t *testing.T) *testHarness {
 			"pgx":  map[string]any{"max_conns": 8},
 		},
 	})
-	config.Set("exchange", map[string]any{
-		"protocol": map[string]any{
-			"modes": []string{"http"},
-			"http":  map[string]any{"port": 8080},
-		},
-		"server": map[string]any{"mode": "echo"},
-	})
-
 	configPackage := do.Package(func(i do.Injector) {
 		do.ProvideValue[kv.Loader](i, testConfigLoader{config: config})
+		do.ProvideValue[*echo.Echo](i, echo.New())
 	})
 	application, err := bootstrap.NewWithPackages(
 		lf.Package,
 		web.Package,
 		configPackage,
 		db.Package,
-		ws.Package,
 		pool.Package,
 		proc.Package,
 		progadapter.Package,
@@ -111,6 +102,10 @@ func newTestHarness(t *testing.T) *testHarness {
 	server, err := do.Invoke[*echo.Echo](application.Container())
 	if err != nil {
 		t.Fatalf("resolve application HTTP handler: %v", err)
+	}
+
+	if err := application.Start(t.Context()); err != nil {
+		t.Fatalf("start application for database %q: %v", database, err)
 	}
 
 	httpServer := httptest.NewTestServer(t, server)

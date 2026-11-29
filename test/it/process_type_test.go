@@ -43,7 +43,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	var expr api.ProcTypeExprSpec
 	require.NoError(t, expr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}))
 	typeDefinitionBody := api.CreateProcessTypeDefinitionJSONRequestBody{
-		Spec: api.ProcTypeDefSpec{Name: "Provider", TypeExpr: expr},
+		Spec: api.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	}
 
 	createdTypeDefinition, err := client.CreateProcessTypeDefinitionWithResponse(
@@ -75,7 +75,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 			TypeID: typeDefinition.TypeID,
 		},
 		Spec: processTypeDefinitionSpec{
-			TypeQN:   progNS + ".Provider",
+			TypeName: "Provider",
 			TypeExpr: map[string]any{"kind": "one"},
 		},
 	}

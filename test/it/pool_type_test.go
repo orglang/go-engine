@@ -42,7 +42,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	var expr api.PoolTypeExprSpec
 	require.NoError(t, expr.FromPoolTypeOneSpec(api.PoolTypeOneSpec{}))
 	typeDefinitionBody := api.CreatePoolTypeDefinitionJSONRequestBody{
-		Spec: api.PoolTypeDefSpec{Name: "Provider", Expr: expr},
+		Spec: api.PoolTypeDefSpec{TypeName: "Provider", Expr: expr},
 	}
 
 	createdTypeDefinition, err := client.CreatePoolTypeDefinitionWithResponse(

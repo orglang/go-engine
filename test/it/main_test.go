@@ -90,7 +90,7 @@ func (s *testSuite) setUp(parent context.Context) (err error) {
 		Started: true,
 	})
 	if err != nil {
-		return nil, fmt.Errorf("start PostgreSQL testcontainer: %w", err)
+		return fmt.Errorf("start PostgreSQL testcontainer: %w", err)
 	}
 
 	s.postgres = container
@@ -108,11 +108,11 @@ func (s *testSuite) setUp(parent context.Context) (err error) {
 
 	host, err := container.Host(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("resolve PostgreSQL container host: %w", err)
+		return fmt.Errorf("resolve PostgreSQL container host: %w", err)
 	}
 	port, err := container.MappedPort(ctx, "5432/tcp")
 	if err != nil {
-		return nil, fmt.Errorf("resolve PostgreSQL mapped port: %w", err)
+		return fmt.Errorf("resolve PostgreSQL mapped port: %w", err)
 	}
 
 	s.host = host

@@ -479,13 +479,6 @@ type ProcTermWaitSpec struct {
 	ContExpr ProcTermExprSpec `json:"cont_expr"`
 }
 
-// ProcTypeChoiceSpec defines model for Proc.Type.ChoiceSpec.
-type ProcTypeChoiceSpec struct {
-	// ContExpr Process type expression specification. Exactly one variant is serialized inline with its kind discriminator.
-	ContExpr ProcTypeExprSpec `json:"cont_expr"`
-	LabQn    string           `json:"lab_qn"`
-}
-
 // ProcTypeDefSnap defines model for Proc.Type.DefSnap.
 type ProcTypeDefSnap struct {
 	// Ref Shared type identity.
@@ -530,7 +523,7 @@ type ProcTypeOneSpec = map[string]any
 
 // ProcTypePlusSpec defines model for Proc.Type.PlusSpec.
 type ProcTypePlusSpec struct {
-	Choices []ProcTypeChoiceSpec `json:"choices"`
+	Choices map[string]ProcTypeExprSpec `json:"choices"`
 }
 
 // ProcTypeTensorSpec defines model for Proc.Type.TensorSpec.
@@ -550,7 +543,7 @@ type ProcTypeUpSpec struct {
 
 // ProcTypeWithSpec defines model for Proc.Type.WithSpec.
 type ProcTypeWithSpec struct {
-	Choices []ProcTypeChoiceSpec `json:"choices"`
+	Choices map[string]ProcTypeExprSpec `json:"choices"`
 }
 
 // GetPoolTypeDefinitionParams defines parameters for GetPoolTypeDefinition.

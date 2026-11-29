@@ -9,7 +9,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: generation-${{ github.ref }}
+  group: generation-termdec-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

@@ -1,6 +1,8 @@
 package adapter
 
 import (
+	"bytes"
+	"io"
 	"errors"
 	"log/slog"
 	"net/http"
@@ -14,6 +16,7 @@ import (
 	"orglang/go-engine/internal/adt/seqnum"
 	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
+	"orglang/go-engine/internal/lib/jsonx"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
@@ -67,7 +70,14 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid program revision")
 	}
 	var dto webapi.ProcCreateTypeDefinitionRequest
-	// TODO: Reject duplicate JSON object names, including inside expression unions.
+	body, err := io.ReadAll(c.Request().Body)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := jsonx.RejectDuplicateObjectKeys(body); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	c.Request().Body = io.NopCloser(bytes.NewReader(body))
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}

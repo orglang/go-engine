@@ -108,7 +108,7 @@ op getProcessAssociatedDeclaration(
 /** List execution identities associated with a process. */
 @get
 @route("/processes/{id}/executions")
-op listProcessExecutions(@path id: string): Ok<Any.RootRef[]>;
+op listProcessExecutions(@path id: string): Ok<Any.Exec.RootRef[]>;
 
 /** Get a process execution; omit rn to select the latest available revision. */
 @get
@@ -198,7 +198,7 @@ op extendPoolDefinition(
 /** List execution identities associated with a pool. */
 @get
 @route("/pools/{id}/executions")
-op listPoolExecutions(@path id: string): Ok<Any.RootRef[]>;
+op listPoolExecutions(@path id: string): Ok<Any.Exec.RootRef[]>;
 
 /** Create a pool execution and return its identity. */
 @post

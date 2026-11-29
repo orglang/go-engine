@@ -8,6 +8,7 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/seqnum"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
@@ -24,19 +25,18 @@ func (s *service) CreateProgram(ctx context.Context, providerTypeQN uniqsym.ADT)
 	return ref, nil
 }
 
-func (s *service) Create(ctx context.Context, progID identity.ADT, spec DefSpec) (_ DefSnap, err error) {
+func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spec DefSpec) (_ DefSnap, err error) {
 	qnAttr := slog.Any("qn", spec.TypeQN)
-	s.log.Debug("type definition creation started", qnAttr, slog.Any("progID", progID), slog.Any("spec", spec))
+	s.log.Debug("type definition creation started", qnAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
 	newExpr, err := ConvertSpecToRec(spec.TypeExpr)
 	if err != nil {
 		return DefSnap{}, err
 	}
 	newDef := DefRec{TypeID: identity.New(), TypeQN: spec.TypeQN, ExprCK: newExpr.Key()}
-	var newRoot progroot.RootRef
+	newRoot := progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: seqnum.Next(expectedRoot.ProgRN)}
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		var err error
-		newRoot, err = s.progRootRepo.AdvanceRef(txCtx, conn, progID)
-		if err != nil {
+		if err := s.progRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
 			return err
 		}
 		newDef.ProgRef = newRoot

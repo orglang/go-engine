@@ -50,11 +50,23 @@ SET prog_rn = prog_rn + 1
 WHERE prog_id = $1
 RETURNING prog_rn
 `
-	var revision int64
-	if err := conn.Pgx.QueryRow(ctx, query, id.String()).Scan(&revision); err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return progroot.RootRef{}, progroot.DoesNotExist(id)
+	rows, err := conn.Pgx.Query(ctx, query, id.String())
+	if err != nil {
+		dao.log.Error("program revision advance failed", slog.Any("progID", id), slog.Any("error", err))
+		return progroot.RootRef{}, err
+	}
+	defer rows.Close()
+
+	if !rows.Next() {
+		if err := rows.Err(); err != nil {
+			dao.log.Error("program revision advance failed", slog.Any("progID", id), slog.Any("error", err))
+			return progroot.RootRef{}, err
 		}
+		return progroot.RootRef{}, progroot.DoesNotExist(id)
+	}
+
+	var revision int64
+	if err := rows.Scan(&revision); err != nil {
 		dao.log.Error("program revision advance failed", slog.Any("progID", id), slog.Any("error", err))
 		return progroot.RootRef{}, err
 	}

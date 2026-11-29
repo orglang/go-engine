@@ -15,7 +15,6 @@ import (
 	"github.com/samber/do/v2"
 	"github.com/spf13/viper"
 
-	"orglang/go-engine/internal/app"
 	"orglang/go-engine/internal/app/web"
 	"orglang/go-engine/internal/bootstrap"
 	"orglang/go-engine/internal/lib/db"
@@ -27,12 +26,9 @@ import (
 )
 
 type testHarness struct {
-	Application *app.App
-	Server      *httptest.Server
-	Client      *http.Client
-	BaseURL     string
-	Database    string
-	DatabaseURL string
+	Client   *http.Client
+	BaseURL  string
+	Database string
 }
 
 type testConfigLoader struct {
@@ -110,12 +106,9 @@ func newTestHarness(t *testing.T) *testHarness {
 
 	httpServer := httptest.NewTestServer(t, server)
 	return &testHarness{
-		Application: application,
-		Server:      httpServer,
-		Client:      httpServer.Client(),
-		BaseURL:     "http://engine.test",
-		Database:    database,
-		DatabaseURL: databaseURL,
+		Client:   httpServer.Client(),
+		BaseURL:  "http://engine.test",
+		Database: database,
 	}
 }
 
@@ -168,8 +161,12 @@ func TestIntegrationParallelDatabaseIsolation(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
+			suite, err := getTestSuite(t.Context())
+			if err != nil {
+				t.Fatalf("initialize integration test suite: %v", err)
+			}
 			h := newTestHarness(t)
-			pool, err := pgxpool.New(t.Context(), h.DatabaseURL)
+			pool, err := pgxpool.New(t.Context(), suite.databaseURL(h.Database))
 			if err != nil {
 				t.Fatalf("connect to isolated database: %v", err)
 			}

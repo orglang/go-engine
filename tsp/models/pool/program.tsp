@@ -1,4 +1,4 @@
-import "../any/prog/root-ref.tsp";
+import "../any/prog/root.tsp";
 import "./type/def.tsp";
 
 namespace OrgLang.Pool;

@@ -18,7 +18,7 @@ func TestIntegrationCreateProgramAndAttachPoolType(t *testing.T) {
 	require.NoError(t, err)
 
 	providerTypeQN := fmt.Sprintf("integration.pool.provider.%s", xid.New().String())
-	typeQN := fmt.Sprintf("integration.pool.type.%s", xid.New().String())
+	typeQN := providerTypeQN
 
 	createdProgram, err := client.CreatePoolProgramWithResponse(
 		t.Context(),

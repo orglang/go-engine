@@ -11,6 +11,7 @@ import (
 	"orglang/go-engine/internal/lib/te"
 
 	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
@@ -53,16 +54,16 @@ func (p *echoPresenter) PostOne(c *echo.Context) error {
 		p.log.Error("validation failed", slog.Any("dto", dto))
 		return err
 	}
-	qn, err := uniqsym.ConvertFromString(dto.TypeQn)
+	name, err := symbol.ConvertFromString(dto.TypeName)
 	if err != nil {
 		p.log.Error("conversion failed", slog.Any("dto", dto))
 		return err
 	}
-	progRef, err := p.api.CreateProgram(ctx, qn)
+	progRef, err := p.api.CreateProgram(ctx, dto.TypeName)
 	if err != nil {
 		return err
 	}
-	snap, err := p.api.CreateTypeDefinition(ctx, progRef, typedef.DefSpec{TypeQN: qn, TypeExpr: typedef.OneSpec{}})
+	snap, err := p.api.CreateTypeDefinition(ctx, progRef, typedef.DefSpec{TypeQN: uniqsym.New(name), TypeExpr: typedef.OneSpec{}})
 	if err != nil {
 		return err
 	}

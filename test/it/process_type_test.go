@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
@@ -68,10 +69,17 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	require.Equal(t, http.StatusOK, gotTypeDefinition.StatusCode())
 
 	snapshot := decodeJSON[processTypeDefinitionSnapshot](t, gotTypeDefinition.Body)
-	require.Equal(t, typeDefinition.TypeID, snapshot.Ref.TypeID)
-	require.EqualValues(t, 2, snapshot.Ref.ProgRN)
-	require.Equal(t, providerTypeQN, snapshot.Spec.TypeQN)
-	require.Equal(t, map[string]any{"kind": "one"}, snapshot.Spec.TypeExpr)
+	expectedSnapshot := processTypeDefinitionSnapshot{
+		Ref: processTypeDefinitionRef{
+			ProgRN: 2,
+			TypeID: typeDefinition.TypeID,
+		},
+		Spec: processTypeDefinitionSpec{
+			TypeQN:   providerTypeQN,
+			TypeExpr: map[string]any{"kind": "one"},
+		},
+	}
+	require.Empty(t, cmp.Diff(expectedSnapshot, snapshot))
 
 	staleResponse, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),

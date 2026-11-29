@@ -5,6 +5,7 @@ import "./models/any/type.tsp";
 import "./models/any/type/link.tsp";
 import "./models/any/term.tsp";
 import "./models/any/root.tsp";
+import "./models/any/prog/root-ref.tsp";
 import "./models/proc/program.tsp";
 import "./models/pool/program.tsp";
 import "./models/any/comm/var.tsp";

@@ -51,19 +51,19 @@ type testSuite struct {
 	dbMu      sync.Mutex
 }
 
-type testSuiteLifecycle struct {
+type testLifecycle struct {
 	once  sync.Once
 	suite *testSuite
 	err   error
 }
 
-var suiteLifecycle testSuiteLifecycle
+var testLifecycle testLifecycle
 
 // TestMain owns the one-container-per-package lifecycle. The container is
 // started lazily so tests that do not need PostgreSQL can run without Docker.
 func TestMain(m *testing.M) {
 	code := m.Run()
-	if err := suiteLifecycle.close(); err != nil {
+	if err := testLifecycle.close(); err != nil {
 		fmt.Fprintf(os.Stderr, "close integration test suite: %v\n", err)
 		if code == 0 {
 			code = 1
@@ -72,14 +72,14 @@ func TestMain(m *testing.M) {
 	os.Exit(code)
 }
 
-func (l *testSuiteLifecycle) get(ctx context.Context) (*testSuite, error) {
+func (l *testLifecycle) get(ctx context.Context) (*testSuite, error) {
 	l.once.Do(func() {
 		l.suite, l.err = startTestSuite(ctx)
 	})
 	return l.suite, l.err
 }
 
-func (l *testSuiteLifecycle) close() error {
+func (l *testLifecycle) close() error {
 	if l.suite == nil {
 		return nil
 	}
@@ -248,7 +248,7 @@ func (l testConfigLoader) Load(key string, dst any) error {
 func newTestHarness(t *testing.T) *testHarness {
 	t.Helper()
 
-	suite, err := suiteLifecycle.get(t.Context())
+	suite, err := testLifecycle.get(t.Context())
 	if err != nil {
 		t.Fatalf("initialize integration test suite: %v", err)
 	}

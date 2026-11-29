@@ -2,8 +2,8 @@ package adapter
 
 import (
 	"bytes"
-	"io"
 	"errors"
+	"io"
 	"log/slog"
 	"net/http"
 	"reflect"

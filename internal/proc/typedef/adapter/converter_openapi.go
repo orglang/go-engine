@@ -21,7 +21,7 @@ func DefSpecFromGenerated(dto webapi.ProcTypeDefSpec) (typedef.DefSpec, error) {
 	if err != nil {
 		return typedef.DefSpec{}, err
 	}
-	return typedef.DefSpec{TypeName: name, TypeExpr: expr}, nil
+	return typedef.DefSpec{TypeQN: uniqsym.New(name), TypeExpr: expr}, nil
 }
 
 func DefSnapToGenerated(snap typedef.DefSnap) webapi.ProcTypeDefSnap {

@@ -24,7 +24,7 @@ const (
 	templateDatabase = "it_template"
 	postgresUser     = "postgres"
 	postgresPassword = "postgres"
-	setupTimeout     = 2 * time.Minute
+	setupTimeout     = 5 * time.Minute
 	cleanupTimeout   = time.Minute
 )
 

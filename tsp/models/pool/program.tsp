@@ -1,0 +1,21 @@
+import "../any/root.tsp";
+import "./type/def.tsp";
+
+namespace OrgLang.Pool;
+
+model CreateProgramRequest {
+  type_qn: string;
+}
+
+model CreateProgramResponse {
+  prog_ref: Any.ProgRef;
+}
+
+model CreateTypeDefinitionRequest {
+  spec: Type.DefSpec;
+}
+
+model CreateTypeDefinitionResponse {
+  type_id: string;
+  prog_ref: Any.ProgRef;
+}

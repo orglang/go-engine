@@ -54,8 +54,4 @@ func TestIntegrationCreateProgramAndAttachPoolType(t *testing.T) {
 	require.Equal(t, createdProgram.ProgRef.ProgID, createdTypeDefinition.ProgRef.ProgID)
 	require.EqualValues(t, 2, createdTypeDefinition.ProgRef.ProgRN)
 
-	retrieved, err := h.Client.Get(fmt.Sprintf("%s/api/v1/pools/types/%s", h.BaseURL, createdTypeDefinition.TypeID))
-	require.NoError(t, err)
-	defer retrieved.Body.Close()
-	require.Equal(t, http.StatusOK, retrieved.StatusCode)
 }

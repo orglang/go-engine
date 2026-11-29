@@ -79,7 +79,7 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
-	snap, err := h.api.Create(c.Request().Context(), expectedRoot, spec)
+	snap, err := h.api.CreateTypeDefinition(c.Request().Context(), expectedRoot, spec)
 	if errors.Is(err, progroot.ErrConcurrentModification) {
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	}

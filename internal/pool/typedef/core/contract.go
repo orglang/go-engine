@@ -3,9 +3,8 @@ package core
 import (
 	"context"
 
-	"orglang/go-engine/internal/adt/identity"
-
 	"orglang/go-engine/internal/adt/contkey"
+	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -14,7 +13,7 @@ import (
 
 type API interface {
 	CreateProgram(context.Context, uniqsym.ADT) (progroot.RootRef, error)
-	Create(context.Context, progroot.RootRef, DefSpec) (identity.ADT, progroot.RootRef, error)
+	CreateTypeDefinition(context.Context, progroot.RootRef, DefSpec) (identity.ADT, progroot.RootRef, error)
 }
 
 type Repo interface {

@@ -2,7 +2,7 @@ package adapter
 
 import (
 	"fmt"
-	"sort"
+	"slices"
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/seqnum"
@@ -132,7 +132,7 @@ func exprChoicesFromGenerated(values map[string]webapi.ProcTypeExprSpec) (map[un
 	for label := range values {
 		labels = append(labels, label)
 	}
-	sort.Strings(labels)
+	slices.Sort(labels)
 
 	choices := make(map[uniqsym.ADT]typedef.ExprSpec, len(values))
 	for _, labelText := range labels {

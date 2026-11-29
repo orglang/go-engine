@@ -1279,16 +1279,16 @@ func (m *ExecEvalMutation) ResetEdge(name string) error {
 // ProgRootMutation represents an operation that mutates the ProgRoot nodes in the graph.
 type ProgRootMutation struct {
 	config
-	op               Op
-	typ              string
-	id               *string
-	prog_rn          *int64
-	addprog_rn       *int64
-	provider_type_qn *string
-	clearedFields    map[string]struct{}
-	done             bool
-	oldValue         func(context.Context) (*ProgRoot, error)
-	predicates       []predicate.ProgRoot
+	op            Op
+	typ           string
+	id            *string
+	prog_rn       *int64
+	addprog_rn    *int64
+	prog_ns       *string
+	clearedFields map[string]struct{}
+	done          bool
+	oldValue      func(context.Context) (*ProgRoot, error)
+	predicates    []predicate.ProgRoot
 }
 
 var _ ent.Mutation = (*ProgRootMutation)(nil)
@@ -1451,53 +1451,40 @@ func (m *ProgRootMutation) ResetProgRn() {
 	m.addprog_rn = nil
 }
 
-// SetProviderTypeQn sets the "provider_type_qn" field.
-func (m *ProgRootMutation) SetProviderTypeQn(s string) {
-	m.provider_type_qn = &s
+// SetProgNs sets the "prog_ns" field.
+func (m *ProgRootMutation) SetProgNs(s string) {
+	m.prog_ns = &s
 }
 
-// ProviderTypeQn returns the value of the "provider_type_qn" field in the mutation.
-func (m *ProgRootMutation) ProviderTypeQn() (r string, exists bool) {
-	v := m.provider_type_qn
+// ProgNs returns the value of the "prog_ns" field in the mutation.
+func (m *ProgRootMutation) ProgNs() (r string, exists bool) {
+	v := m.prog_ns
 	if v == nil {
 		return
 	}
 	return *v, true
 }
 
-// OldProviderTypeQn returns the old "provider_type_qn" field's value of the ProgRoot entity.
+// OldProgNs returns the old "prog_ns" field's value of the ProgRoot entity.
 // If the ProgRoot object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *ProgRootMutation) OldProviderTypeQn(ctx context.Context) (v string, err error) {
+func (m *ProgRootMutation) OldProgNs(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
-		return v, errors.New("OldProviderTypeQn is only allowed on UpdateOne operations")
+		return v, errors.New("OldProgNs is only allowed on UpdateOne operations")
 	}
 	if m.id == nil || m.oldValue == nil {
-		return v, errors.New("OldProviderTypeQn requires an ID field in the mutation")
+		return v, errors.New("OldProgNs requires an ID field in the mutation")
 	}
 	oldValue, err := m.oldValue(ctx)
 	if err != nil {
-		return v, fmt.Errorf("querying old value for OldProviderTypeQn: %w", err)
+		return v, fmt.Errorf("querying old value for OldProgNs: %w", err)
 	}
-	return oldValue.ProviderTypeQn, nil
+	return oldValue.ProgNs, nil
 }
 
-// ClearProviderTypeQn clears the value of the "provider_type_qn" field.
-func (m *ProgRootMutation) ClearProviderTypeQn() {
-	m.provider_type_qn = nil
-	m.clearedFields[progroot.FieldProviderTypeQn] = struct{}{}
-}
-
-// ProviderTypeQnCleared returns if the "provider_type_qn" field was cleared in this mutation.
-func (m *ProgRootMutation) ProviderTypeQnCleared() bool {
-	_, ok := m.clearedFields[progroot.FieldProviderTypeQn]
-	return ok
-}
-
-// ResetProviderTypeQn resets all changes to the "provider_type_qn" field.
-func (m *ProgRootMutation) ResetProviderTypeQn() {
-	m.provider_type_qn = nil
-	delete(m.clearedFields, progroot.FieldProviderTypeQn)
+// ResetProgNs resets all changes to the "prog_ns" field.
+func (m *ProgRootMutation) ResetProgNs() {
+	m.prog_ns = nil
 }
 
 // Where appends a list predicates to the ProgRootMutation builder.
@@ -1538,8 +1525,8 @@ func (m *ProgRootMutation) Fields() []string {
 	if m.prog_rn != nil {
 		fields = append(fields, progroot.FieldProgRn)
 	}
-	if m.provider_type_qn != nil {
-		fields = append(fields, progroot.FieldProviderTypeQn)
+	if m.prog_ns != nil {
+		fields = append(fields, progroot.FieldProgNs)
 	}
 	return fields
 }
@@ -1551,8 +1538,8 @@ func (m *ProgRootMutation) Field(name string) (ent.Value, bool) {
 	switch name {
 	case progroot.FieldProgRn:
 		return m.ProgRn()
-	case progroot.FieldProviderTypeQn:
-		return m.ProviderTypeQn()
+	case progroot.FieldProgNs:
+		return m.ProgNs()
 	}
 	return nil, false
 }
@@ -1564,8 +1551,8 @@ func (m *ProgRootMutation) OldField(ctx context.Context, name string) (ent.Value
 	switch name {
 	case progroot.FieldProgRn:
 		return m.OldProgRn(ctx)
-	case progroot.FieldProviderTypeQn:
-		return m.OldProviderTypeQn(ctx)
+	case progroot.FieldProgNs:
+		return m.OldProgNs(ctx)
 	}
 	return nil, fmt.Errorf("unknown ProgRoot field %s", name)
 }
@@ -1582,12 +1569,12 @@ func (m *ProgRootMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetProgRn(v)
 		return nil
-	case progroot.FieldProviderTypeQn:
+	case progroot.FieldProgNs:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
-		m.SetProviderTypeQn(v)
+		m.SetProgNs(v)
 		return nil
 	}
 	return fmt.Errorf("unknown ProgRoot field %s", name)
@@ -1633,11 +1620,7 @@ func (m *ProgRootMutation) AddField(name string, value ent.Value) error {
 // ClearedFields returns all nullable fields that were cleared during this
 // mutation.
 func (m *ProgRootMutation) ClearedFields() []string {
-	var fields []string
-	if m.FieldCleared(progroot.FieldProviderTypeQn) {
-		fields = append(fields, progroot.FieldProviderTypeQn)
-	}
-	return fields
+	return nil
 }
 
 // FieldCleared returns a boolean indicating if a field with the given name was
@@ -1650,11 +1633,6 @@ func (m *ProgRootMutation) FieldCleared(name string) bool {
 // ClearField clears the value of the field with the given name. It returns an
 // error if the field is not defined in the schema.
 func (m *ProgRootMutation) ClearField(name string) error {
-	switch name {
-	case progroot.FieldProviderTypeQn:
-		m.ClearProviderTypeQn()
-		return nil
-	}
 	return fmt.Errorf("unknown ProgRoot nullable field %s", name)
 }
 
@@ -1665,8 +1643,8 @@ func (m *ProgRootMutation) ResetField(name string) error {
 	case progroot.FieldProgRn:
 		m.ResetProgRn()
 		return nil
-	case progroot.FieldProviderTypeQn:
-		m.ResetProviderTypeQn()
+	case progroot.FieldProgNs:
+		m.ResetProgNs()
 		return nil
 	}
 	return fmt.Errorf("unknown ProgRoot field %s", name)

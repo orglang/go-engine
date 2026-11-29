@@ -13,6 +13,7 @@ import (
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/seqnum"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 	typedef "orglang/go-engine/internal/pool/typedef/core"
@@ -43,11 +44,11 @@ func (h *controllerEcho) CreatePoolProgram(c *echo.Context) error {
 	if err := dto.Validate(); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	qn, err := uniqsym.ConvertFromString(dto.TypeQn)
+	progNS, err := uniqsym.ConvertFromString(dto.ProgNs)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateProgram(c.Request().Context(), qn)
+	ref, err := h.api.CreateProgram(c.Request().Context(), progNS)
 	if err != nil {
 		return err
 	}
@@ -97,7 +98,7 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 }
 
 func poolTypeDefSpecToCore(dto webapi.PoolTypeDefSpec) (typedef.DefSpec, error) {
-	qn, err := uniqsym.ConvertFromString(dto.Qn)
+	name, err := symbol.ConvertFromString(dto.TypeName)
 	if err != nil {
 		return typedef.DefSpec{}, err
 	}
@@ -105,7 +106,7 @@ func poolTypeDefSpecToCore(dto webapi.PoolTypeDefSpec) (typedef.DefSpec, error) 
 	if err != nil {
 		return typedef.DefSpec{}, err
 	}
-	return typedef.DefSpec{TypeQN: qn, TypeExpr: expr}, nil
+	return typedef.DefSpec{TypeName: name, TypeExpr: expr}, nil
 }
 
 func poolTypeExprToCore(dto webapi.PoolTypeExprSpec) (typedef.ExprSpec, error) {

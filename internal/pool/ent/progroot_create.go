@@ -28,17 +28,9 @@ func (_c *ProgRootCreate) SetProgRn(v int64) *ProgRootCreate {
 	return _c
 }
 
-// SetProviderTypeQn sets the "provider_type_qn" field.
-func (_c *ProgRootCreate) SetProviderTypeQn(v string) *ProgRootCreate {
-	_c.mutation.SetProviderTypeQn(v)
-	return _c
-}
-
-// SetNillableProviderTypeQn sets the "provider_type_qn" field if the given value is not nil.
-func (_c *ProgRootCreate) SetNillableProviderTypeQn(v *string) *ProgRootCreate {
-	if v != nil {
-		_c.SetProviderTypeQn(*v)
-	}
+// SetProgNs sets the "prog_ns" field.
+func (_c *ProgRootCreate) SetProgNs(v string) *ProgRootCreate {
+	_c.mutation.SetProgNs(v)
 	return _c
 }
 
@@ -85,6 +77,9 @@ func (_c *ProgRootCreate) check() error {
 	if _, ok := _c.mutation.ProgRn(); !ok {
 		return &ValidationError{Name: "prog_rn", err: errors.New(`ent: missing required field "ProgRoot.prog_rn"`)}
 	}
+	if _, ok := _c.mutation.ProgNs(); !ok {
+		return &ValidationError{Name: "prog_ns", err: errors.New(`ent: missing required field "ProgRoot.prog_ns"`)}
+	}
 	return nil
 }
 
@@ -125,9 +120,9 @@ func (_c *ProgRootCreate) createSpec() (*ProgRoot, *sqlgraph.CreateSpec) {
 		_spec.SetField(progroot.FieldProgRn, field.TypeInt64, value)
 		_node.ProgRn = value
 	}
-	if value, ok := _c.mutation.ProviderTypeQn(); ok {
-		_spec.SetField(progroot.FieldProviderTypeQn, field.TypeString, value)
-		_node.ProviderTypeQn = value
+	if value, ok := _c.mutation.ProgNs(); ok {
+		_spec.SetField(progroot.FieldProgNs, field.TypeString, value)
+		_node.ProgNs = value
 	}
 	return _node, _spec
 }
@@ -199,21 +194,15 @@ func (u *ProgRootUpsert) AddProgRn(v int64) *ProgRootUpsert {
 	return u
 }
 
-// SetProviderTypeQn sets the "provider_type_qn" field.
-func (u *ProgRootUpsert) SetProviderTypeQn(v string) *ProgRootUpsert {
-	u.Set(progroot.FieldProviderTypeQn, v)
+// SetProgNs sets the "prog_ns" field.
+func (u *ProgRootUpsert) SetProgNs(v string) *ProgRootUpsert {
+	u.Set(progroot.FieldProgNs, v)
 	return u
 }
 
-// UpdateProviderTypeQn sets the "provider_type_qn" field to the value that was provided on create.
-func (u *ProgRootUpsert) UpdateProviderTypeQn() *ProgRootUpsert {
-	u.SetExcluded(progroot.FieldProviderTypeQn)
-	return u
-}
-
-// ClearProviderTypeQn clears the value of the "provider_type_qn" field.
-func (u *ProgRootUpsert) ClearProviderTypeQn() *ProgRootUpsert {
-	u.SetNull(progroot.FieldProviderTypeQn)
+// UpdateProgNs sets the "prog_ns" field to the value that was provided on create.
+func (u *ProgRootUpsert) UpdateProgNs() *ProgRootUpsert {
+	u.SetExcluded(progroot.FieldProgNs)
 	return u
 }
 
@@ -286,24 +275,17 @@ func (u *ProgRootUpsertOne) UpdateProgRn() *ProgRootUpsertOne {
 	})
 }
 
-// SetProviderTypeQn sets the "provider_type_qn" field.
-func (u *ProgRootUpsertOne) SetProviderTypeQn(v string) *ProgRootUpsertOne {
+// SetProgNs sets the "prog_ns" field.
+func (u *ProgRootUpsertOne) SetProgNs(v string) *ProgRootUpsertOne {
 	return u.Update(func(s *ProgRootUpsert) {
-		s.SetProviderTypeQn(v)
+		s.SetProgNs(v)
 	})
 }
 
-// UpdateProviderTypeQn sets the "provider_type_qn" field to the value that was provided on create.
-func (u *ProgRootUpsertOne) UpdateProviderTypeQn() *ProgRootUpsertOne {
+// UpdateProgNs sets the "prog_ns" field to the value that was provided on create.
+func (u *ProgRootUpsertOne) UpdateProgNs() *ProgRootUpsertOne {
 	return u.Update(func(s *ProgRootUpsert) {
-		s.UpdateProviderTypeQn()
-	})
-}
-
-// ClearProviderTypeQn clears the value of the "provider_type_qn" field.
-func (u *ProgRootUpsertOne) ClearProviderTypeQn() *ProgRootUpsertOne {
-	return u.Update(func(s *ProgRootUpsert) {
-		s.ClearProviderTypeQn()
+		s.UpdateProgNs()
 	})
 }
 
@@ -542,24 +524,17 @@ func (u *ProgRootUpsertBulk) UpdateProgRn() *ProgRootUpsertBulk {
 	})
 }
 
-// SetProviderTypeQn sets the "provider_type_qn" field.
-func (u *ProgRootUpsertBulk) SetProviderTypeQn(v string) *ProgRootUpsertBulk {
+// SetProgNs sets the "prog_ns" field.
+func (u *ProgRootUpsertBulk) SetProgNs(v string) *ProgRootUpsertBulk {
 	return u.Update(func(s *ProgRootUpsert) {
-		s.SetProviderTypeQn(v)
+		s.SetProgNs(v)
 	})
 }
 
-// UpdateProviderTypeQn sets the "provider_type_qn" field to the value that was provided on create.
-func (u *ProgRootUpsertBulk) UpdateProviderTypeQn() *ProgRootUpsertBulk {
+// UpdateProgNs sets the "prog_ns" field to the value that was provided on create.
+func (u *ProgRootUpsertBulk) UpdateProgNs() *ProgRootUpsertBulk {
 	return u.Update(func(s *ProgRootUpsert) {
-		s.UpdateProviderTypeQn()
-	})
-}
-
-// ClearProviderTypeQn clears the value of the "provider_type_qn" field.
-func (u *ProgRootUpsertBulk) ClearProviderTypeQn() *ProgRootUpsertBulk {
-	return u.Update(func(s *ProgRootUpsert) {
-		s.ClearProviderTypeQn()
+		s.UpdateProgNs()
 	})
 }
 

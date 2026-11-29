@@ -18,10 +18,10 @@ func TestIntegrationCreateProcessProgram(t *testing.T) {
 	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
-	providerTypeQN := fmt.Sprintf("integration.provider.%s", xid.New().String())
+	progNS := fmt.Sprintf("integration.process.%s", xid.New().String())
 	createdProgram, err := client.CreateProcProgramWithResponse(
 		t.Context(),
-		api.CreateProcProgramJSONRequestBody{TypeQn: providerTypeQN},
+		api.CreateProcProgramJSONRequestBody{ProgNs: progNS},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
@@ -37,13 +37,13 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
-	providerTypeQN := fmt.Sprintf("integration.provider.%s", xid.New().String())
-	progID, progRN := createProcessProgram(t, client, providerTypeQN)
+	progNS := fmt.Sprintf("integration.process.%s", xid.New().String())
+	progID, progRN := createProcessProgram(t, client, progNS)
 
 	var expr api.ProcTypeExprSpec
 	require.NoError(t, expr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}))
 	typeDefinitionBody := api.CreateProcessTypeDefinitionJSONRequestBody{
-		Spec: api.ProcTypeDefSpec{TypeQn: providerTypeQN, TypeExpr: expr},
+		Spec: api.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	}
 
 	createdTypeDefinition, err := client.CreateProcessTypeDefinitionWithResponse(
@@ -75,7 +75,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 			TypeID: typeDefinition.TypeID,
 		},
 		Spec: processTypeDefinitionSpec{
-			TypeQN:   providerTypeQN,
+			TypeName: "Provider",
 			TypeExpr: map[string]any{"kind": "one"},
 		},
 	}
@@ -91,12 +91,12 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())
 }
 
-func createProcessProgram(t *testing.T, client *api.ClientWithResponses, providerTypeQN string) (string, int64) {
+func createProcessProgram(t *testing.T, client *api.ClientWithResponses, progNS string) (string, int64) {
 	t.Helper()
 
 	createdProgram, err := client.CreateProcProgramWithResponse(
 		t.Context(),
-		api.CreateProcProgramJSONRequestBody{TypeQn: providerTypeQN},
+		api.CreateProcProgramJSONRequestBody{ProgNs: progNS},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())

@@ -4,7 +4,8 @@ import "./expr.tsp";
 namespace OrgLang.Pool.Type;
 
 model DefSpec {
-  qn: string;
+  type_name: string;
+
   expr: ExprSpec;
 }
 

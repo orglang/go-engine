@@ -6,13 +6,14 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/seqnum"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
 func DefSpecFromGenerated(dto webapi.ProcTypeDefSpec) (typedef.DefSpec, error) {
-	qn, err := uniqsym.ConvertFromString(dto.TypeQn)
+	name, err := symbol.ConvertFromString(dto.TypeName)
 	if err != nil {
 		return typedef.DefSpec{}, err
 	}
@@ -20,7 +21,7 @@ func DefSpecFromGenerated(dto webapi.ProcTypeDefSpec) (typedef.DefSpec, error) {
 	if err != nil {
 		return typedef.DefSpec{}, err
 	}
-	return typedef.DefSpec{TypeQN: qn, TypeExpr: expr}, nil
+	return typedef.DefSpec{TypeName: name, TypeExpr: expr}, nil
 }
 
 func DefSnapToGenerated(snap typedef.DefSnap) webapi.ProcTypeDefSnap {
@@ -30,7 +31,7 @@ func DefSnapToGenerated(snap typedef.DefSnap) webapi.ProcTypeDefSnap {
 			ProgRn: seqnum.ConvertToInt(snap.ProgRef.ProgRN),
 		},
 		Spec: webapi.ProcTypeDefSpec{
-			TypeQn:   uniqsym.ConvertToString(snap.DefSpec.TypeQN),
+			TypeName: symbol.ConvertToString(snap.DefSpec.TypeName),
 			TypeExpr: exprSpecToGenerated(snap.DefSpec.TypeExpr),
 		},
 	}

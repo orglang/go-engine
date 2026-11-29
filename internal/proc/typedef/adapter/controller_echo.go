@@ -43,11 +43,11 @@ func (h *controllerEcho) CreateProcProgram(c *echo.Context) error {
 	if err := dto.Validate(); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	qn, err := uniqsym.ConvertFromString(dto.TypeQn)
+	progNS, err := uniqsym.ConvertFromString(dto.ProgNs)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateProgram(c.Request().Context(), qn)
+	ref, err := h.api.CreateProgram(c.Request().Context(), progNS)
 	if err != nil {
 		return err
 	}

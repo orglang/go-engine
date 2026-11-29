@@ -3,7 +3,7 @@ CREATE EXTENSION IF NOT EXISTS ltree;
 CREATE TABLE pool_prog_roots (
     prog_id varchar PRIMARY KEY,
     prog_rn bigint NOT NULL,
-    provider_type_qn ltree
+    prog_ns varchar NOT NULL
 );
 
 CREATE TABLE pool_prog_binds (
@@ -95,7 +95,7 @@ CREATE TABLE pool_comm_acts (
 CREATE TABLE proc_prog_roots (
     prog_id varchar PRIMARY KEY,
     prog_rn bigint NOT NULL,
-    provider_type_qn ltree
+    prog_ns varchar NOT NULL
 );
 
 CREATE TABLE proc_prog_binds (

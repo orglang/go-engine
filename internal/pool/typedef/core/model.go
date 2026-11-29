@@ -4,10 +4,14 @@ import (
 	"orglang/go-engine/internal/adt/contkey"
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
+// DefSpec describes a Type Definition to be created in a Program.
 type DefSpec struct {
+	TypeName symbol.ADT
+	// Deprecated: use TypeName for the local Type Definition name.
 	TypeQN   uniqsym.ADT
 	TypeExpr ExprSpec
 }

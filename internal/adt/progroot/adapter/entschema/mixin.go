@@ -2,7 +2,6 @@ package entschema
 
 import (
 	"entgo.io/ent"
-	"entgo.io/ent/dialect"
 	"entgo.io/ent/schema/field"
 	"entgo.io/ent/schema/mixin"
 )
@@ -18,6 +17,6 @@ func (ProgRootMixin) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("id").StorageKey("prog_id").Unique().Immutable(),
 		field.Int64("prog_rn"),
-		field.String("provider_type_qn").SchemaType(map[string]string{dialect.Postgres: "ltree"}).Optional(),
+		field.String("prog_ns"),
 	}
 }

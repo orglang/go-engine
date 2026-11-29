@@ -44,7 +44,7 @@ const (
 )
 
 type testSuite struct {
-	container testcontainers.Container
+	postgres testcontainers.Container
 	dba       *pgxpool.Pool
 	host      string
 	port      string
@@ -87,7 +87,7 @@ func (l *testSuiteLifecycle) close() error {
 	defer cancel()
 
 	l.suite.dba.Close()
-	if err := l.suite.container.Terminate(ctx); err != nil {
+	if err := l.suite.postgres.Terminate(ctx); err != nil {
 		return fmt.Errorf("terminate PostgreSQL testcontainer: %w", err)
 	}
 	return nil
@@ -136,7 +136,7 @@ func startTestSuite(parent context.Context) (_ *testSuite, err error) {
 		return nil, fmt.Errorf("resolve PostgreSQL mapped port: %w", err)
 	}
 
-	s := &testSuite{container: container, host: host, port: port.Port()}
+	s := &testSuite{postgres: container, host: host, port: port.Port()}
 	s.dba, err = openPool(ctx, s.databaseURL("postgres"))
 	if err != nil {
 		return nil, fmt.Errorf("connect to PostgreSQL testcontainer: %w", err)

@@ -495,68 +495,6 @@ paths:
               type: string
 components:
   schemas:
-    Pool.CreateProgramRequest:
-      type: object
-      required:
-        - type_qn
-      properties:
-        type_qn:
-          type: string
-    Pool.CreateProgramResponse:
-      type: object
-      required:
-        - prog_ref
-      properties:
-        prog_ref:
-          $ref: '#/components/schemas/Any.ProgRef'
-    Pool.CreateTypeDefinitionRequest:
-      type: object
-      required:
-        - spec
-      properties:
-        spec:
-          $ref: '#/components/schemas/Pool.Type.DefSpec'
-    Pool.CreateTypeDefinitionResponse:
-      type: object
-      required:
-        - type_id
-        - prog_ref
-      properties:
-        type_id:
-          type: string
-        prog_ref:
-          $ref: '#/components/schemas/Any.ProgRef'
-    Proc.CreateProgramRequest:
-      type: object
-      required:
-        - type_qn
-      properties:
-        type_qn:
-          type: string
-    Proc.CreateProgramResponse:
-      type: object
-      required:
-        - prog_ref
-      properties:
-        prog_ref:
-          $ref: '#/components/schemas/Any.ProgRef'
-    Proc.CreateTypeDefinitionRequest:
-      type: object
-      required:
-        - spec
-      properties:
-        spec:
-          $ref: '#/components/schemas/Proc.Type.DefSpec'
-    Proc.CreateTypeDefinitionResponse:
-      type: object
-      required:
-        - type_id
-        - prog_ref
-      properties:
-        type_id:
-          type: string
-        prog_ref:
-          $ref: '#/components/schemas/Any.ProgRef'
     Any.Comm.VarRec:
       type: object
       required:
@@ -661,6 +599,37 @@ components:
           type: integer
           format: int64
       description: Shared type identity.
+    Pool.CreateProgramRequest:
+      type: object
+      required:
+        - type_qn
+      properties:
+        type_qn:
+          type: string
+    Pool.CreateProgramResponse:
+      type: object
+      required:
+        - prog_ref
+      properties:
+        prog_ref:
+          $ref: '#/components/schemas/Any.ProgRef'
+    Pool.CreateTypeDefinitionRequest:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Pool.Type.DefSpec'
+    Pool.CreateTypeDefinitionResponse:
+      type: object
+      required:
+        - type_id
+        - prog_ref
+      properties:
+        type_id:
+          type: string
+        prog_ref:
+          $ref: '#/components/schemas/Any.ProgRef'
     Pool.DecSnap:
       type: object
       required:
@@ -1020,6 +989,37 @@ components:
             type: string
         cont_expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
+    Proc.CreateProgramRequest:
+      type: object
+      required:
+        - type_qn
+      properties:
+        type_qn:
+          type: string
+    Proc.CreateProgramResponse:
+      type: object
+      required:
+        - prog_ref
+      properties:
+        prog_ref:
+          $ref: '#/components/schemas/Any.ProgRef'
+    Proc.CreateTypeDefinitionRequest:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Proc.Type.DefSpec'
+    Proc.CreateTypeDefinitionResponse:
+      type: object
+      required:
+        - type_id
+        - prog_ref
+      properties:
+        type_id:
+          type: string
+        prog_ref:
+          $ref: '#/components/schemas/Any.ProgRef'
     Proc.DecSnap:
       type: object
       required:

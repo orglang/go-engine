@@ -31,9 +31,9 @@ The Go HTTP server boundary is generated from the emitted OpenAPI document with
 
 The application and all existing HTTP adapters use Echo v5. The server
 configuration enables `echo5-server`, ensuring the generated `ServerInterface`,
-route registration, and production runtime share the same Echo API. The E2E
-client configuration remains framework-independent and continues to generate
-only the HTTP client and models.
+route registration, and production runtime share the same Echo API. The shared
+test client configuration remains framework-independent and generates only
+the HTTP client and models.
 
 The `task sources:generate` task generates Goverter adapters, the Echo server
 boundary, and the shared test HTTP client from `openapi/openapi.yaml`. The

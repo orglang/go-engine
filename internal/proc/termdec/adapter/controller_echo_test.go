@@ -20,19 +20,21 @@ import (
 
 type requestContextKey struct{}
 
-func TestCreateProcessDeclarationHandler(t *testing.T) {
-	t.Run("creates a declaration and returns its identity", func(t *testing.T) {
+func TestCreateProcessTermDeclarationHandler(t *testing.T) {
+	t.Run("creates a declaration under the supplied Program revision", func(t *testing.T) {
+		progID := identity.New()
 		decAPI := &generatedDecAPIStub{}
 		e := echo.New()
 		h := NewControllerEcho(decAPI, slog.New(slog.NewTextHandler(io.Discard, nil)))
-		e.POST("/api/v1/processes/declarations", h.CreateProcessDeclaration)
+		e.POST("/api/v1/procs/programs/:progId/term-declarations", h.CreateProcessTermDeclaration)
 		const body = `{
 			"asset_vars": [{"comm_ph": "asset", "type_qn": "example.Asset"}],
 			"liab_var": {"comm_ph": "liability", "type_qn": "example.Liability"},
 			"term_qn": "example.Process"
 		}`
 		requestCtx := context.WithValue(context.Background(), requestContextKey{}, "request-context")
-		req := httptest.NewRequestWithContext(requestCtx, http.MethodPost, "/api/v1/processes/declarations", strings.NewReader(body))
+		path := "/api/v1/procs/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
+		req := httptest.NewRequestWithContext(requestCtx, http.MethodPost, path, strings.NewReader(body))
 		req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)
 		rec := httptest.NewRecorder()
 		e.ServeHTTP(rec, req)
@@ -44,6 +46,9 @@ func TestCreateProcessDeclarationHandler(t *testing.T) {
 		}
 		if got := decAPI.ctx.Value(requestContextKey{}); got != "request-context" {
 			t.Fatalf("API did not receive request context: got %v", got)
+		}
+		if decAPI.expectedRoot.ProgID != progID || decAPI.expectedRoot.ProgRN != 10 {
+			t.Fatalf("unexpected expected Program reference: %+v", decAPI.expectedRoot)
 		}
 		if got := uniqsym.ConvertToString(decAPI.spec.TermQN); got != "example.Process" {
 			t.Errorf("unexpected term qn: got %q", got)
@@ -59,22 +64,30 @@ func TestCreateProcessDeclarationHandler(t *testing.T) {
 		}
 		var response struct {
 			TermID string `json:"term_id"`
-			ProgRn int64  `json:"prog_rn"`
+			ProgRef struct {
+				ProgID string `json:"prog_id"`
+				ProgRN int64 `json:"prog_rn"`
+			} `json:"prog_ref"`
 		}
 		if err := json.NewDecoder(rec.Body).Decode(&response); err != nil {
 			t.Fatalf("decode response: %v", err)
 		}
-		if response.ProgRn != 11 {
-			t.Errorf("unexpected description revision: got %d, want 11", response.ProgRn)
+		if response.ProgRef.ProgID != identity.ConvertToString(progID) || response.ProgRef.ProgRN != 11 {
+			t.Errorf("unexpected Program reference in response: %+v", response.ProgRef)
+		}
+		if response.TermID == "" {
+			t.Fatal("response omitted Term ID")
 		}
 	})
-	t.Run("rejects invalid qualified names before creating", func(t *testing.T) {
+	t.Run("rejects invalid DTO before creating", func(t *testing.T) {
+		progID := identity.New()
 		decAPI := &generatedDecAPIStub{}
 		e := echo.New()
 		h := NewControllerEcho(decAPI, slog.New(slog.NewTextHandler(io.Discard, nil)))
-		e.POST("/api/v1/processes/declarations", h.CreateProcessDeclaration)
+		e.POST("/api/v1/procs/programs/:progId/term-declarations", h.CreateProcessTermDeclaration)
 		const body = `{"asset_vars":[],"liab_var":{"comm_ph":"liability","type_qn":""},"term_qn":"example.Process"}`
-		req := httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/api/v1/processes/declarations", strings.NewReader(body))
+		path := "/api/v1/procs/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
+		req := httptest.NewRequestWithContext(context.Background(), http.MethodPost, path, strings.NewReader(body))
 		req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)
 		rec := httptest.NewRecorder()
 		e.ServeHTTP(rec, req)
@@ -89,12 +102,13 @@ func TestCreateProcessDeclarationHandler(t *testing.T) {
 
 type generatedDecAPIStub struct {
 	termdec.API
-	called bool
-	spec   termdec.DecSpec
-	ctx    context.Context
+	called       bool
+	spec         termdec.DecSpec
+	expectedRoot progroot.RootRef
+	ctx          context.Context
 }
 
-func (s *generatedDecAPIStub) Create(ctx context.Context, spec termdec.DecSpec) (termdec.DecSnap, error) {
-	s.called, s.spec, s.ctx = true, spec, ctx
-	return termdec.DecSnap{TermID: identity.New(), ProgRef: progroot.RootRef{ProgID: identity.New(), ProgRN: 11}}, nil
+func (s *generatedDecAPIStub) Create(ctx context.Context, expectedRoot progroot.RootRef, spec termdec.DecSpec) (identity.ADT, progroot.RootRef, error) {
+	s.called, s.spec, s.expectedRoot, s.ctx = true, spec, expectedRoot, ctx
+	return identity.New(), progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: 11}, nil
 }

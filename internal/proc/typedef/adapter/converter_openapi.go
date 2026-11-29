@@ -2,6 +2,7 @@ package adapter
 
 import (
 	"fmt"
+	"strings"
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/seqnum"
@@ -92,6 +93,9 @@ func exprSpecFromGenerated(dto webapi.ProcTypeExprSpec) (typedef.ExprSpec, error
 			if err != nil {
 				return nil, err
 			}
+			if _, exists := choices[label]; exists {
+				return nil, fmt.Errorf("duplicate choice label %q", strings.TrimSpace(choice.LabQn))
+			}
 			cont, err := exprSpecFromGenerated(choice.ContExpr)
 			if err != nil {
 				return nil, err
@@ -109,6 +113,9 @@ func exprSpecFromGenerated(dto webapi.ProcTypeExprSpec) (typedef.ExprSpec, error
 			label, err := uniqsym.ConvertFromString(choice.LabQn)
 			if err != nil {
 				return nil, err
+			}
+			if _, exists := choices[label]; exists {
+				return nil, fmt.Errorf("duplicate choice label %q", strings.TrimSpace(choice.LabQn))
 			}
 			cont, err := exprSpecFromGenerated(choice.ContExpr)
 			if err != nil {

@@ -1,7 +1,10 @@
 package api
 
 import (
+	"bytes"
 	jsonv2 "encoding/json/v2"
+	"encoding/json/jsontext"
+	"errors"
 	"io"
 	"regexp"
 
@@ -10,10 +13,25 @@ import (
 
 var qualifiedNamePattern = regexp.MustCompile(`^[0-9A-Za-z_]+(\.[0-9A-Za-z_]+)*$`)
 
-// DecodeJSON decodes a request body using the strict JSON v2 defaults.
-// In particular, duplicate object member names are rejected.
+// DecodeJSON decodes a request body using strict JSON syntax and v2 semantics.
+// The syntax pass rejects duplicate names even inside generated raw-message unions.
 func DecodeJSON(reader io.Reader, dst any) error {
-	return jsonv2.UnmarshalRead(reader, dst)
+	data, err := io.ReadAll(reader)
+	if err != nil {
+		return err
+	}
+
+	decoder := jsontext.NewDecoder(bytes.NewReader(data))
+	if _, err := decoder.ReadValue(); err != nil {
+		return err
+	}
+	if _, err := decoder.ReadValue(); err == nil {
+		return errors.New("multiple JSON values")
+	} else if err != io.EOF {
+		return err
+	}
+
+	return jsonv2.Unmarshal(data, dst)
 }
 
 func (dto ProcTypeDefSpec) Validate() error {

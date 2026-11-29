@@ -1,7 +1,8 @@
 package core
 
 import (
-	"sort"
+	"slices"
+	"strings"
 
 	"orglang/go-engine/internal/adt/contkey"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -49,7 +50,9 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		for lab := range spec.Choices {
 			labels = append(labels, lab)
 		}
-		sort.Slice(labels, func(i, j int) bool { return uniqsym.ConvertToString(labels[i]) < uniqsym.ConvertToString(labels[j]) })
+		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
+			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
+		})
 		for _, lab := range labels {
 			spec := spec.Choices[lab]
 			cont, err := ConvertSpecToRec(spec)
@@ -75,7 +78,9 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		for lab := range spec.Choices {
 			labels = append(labels, lab)
 		}
-		sort.Slice(labels, func(i, j int) bool { return uniqsym.ConvertToString(labels[i]) < uniqsym.ConvertToString(labels[j]) })
+		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
+			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
+		})
 		for _, lab := range labels {
 			spec := spec.Choices[lab]
 			cont, err := ConvertSpecToRec(spec)

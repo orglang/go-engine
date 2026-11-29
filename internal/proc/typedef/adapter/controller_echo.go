@@ -31,7 +31,8 @@ func newControllerEcho(a typedef.API, l *slog.Logger) *controllerEcho {
 
 func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 	var dto webapi.ProcTypeDefSpec
-	if err := webapi.DecodeJSON(c.Request().Body, &dto); err != nil {
+	// TODO: Reject duplicate JSON object names, including inside expression unions.
+	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	if err := dto.Validate(); err != nil {

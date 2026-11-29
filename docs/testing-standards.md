@@ -21,8 +21,9 @@ Tests are organized by the behavior they prove, not by a requirement to repeat e
 
 ## End-to-end tests
 
-- Use E2E tests for a small number of important externally observable workflows across the public HTTP API and application wiring. In this repository, these normally belong in `test/it`.
+- Use E2E tests for a small number of important externally observable workflows across the public HTTP API and application wiring. These belong in `test/e2e`.
 - Assert the public contract: routes, status codes, response shape, and important lifecycle outcomes.
+- Keep integration tests in `test/it` focused on integration boundaries such as HTTP-plus-persistence and PostgreSQL semantics; keep full externally observable workflows in `test/e2e`.
 - Do not use E2E tests as a substitute for focused unit tests or to enumerate every validation error and expression variant.
 
 ## Choosing the level

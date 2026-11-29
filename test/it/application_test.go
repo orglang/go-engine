@@ -162,6 +162,8 @@ func TestIntegrationCreateAndRetrieveProcessType(t *testing.T) {
 }
 
 func TestIntegrationParallelDatabaseIsolation(t *testing.T) {
+	t.Parallel()
+
 	for _, name := range []string{"first", "second"} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()

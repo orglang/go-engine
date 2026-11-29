@@ -51,11 +51,11 @@ and domain types.
 
 TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
-- `OrgLang.Any` — shared semantic identities (`TypeRef`, `TermRef`) and the shared `EvalSpec`
+- `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
 - `OrgLang.Any.Exec` — shared execution aggregate root identity and revision (`RootRef`)
 - `OrgLang.Any.Prog` — Program aggregate identity and revision (`RootRef`)
 - `OrgLang.Any.Type` — shared type-link specification
-- `OrgLang.Any.Comm` — shared communication variable specs and records, defined in `any/comm/var.tsp`
+- `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
 - `OrgLang.Proc` — process declarations and snapshots
 - `OrgLang.Proc.Type` / `OrgLang.Proc.Term` — process type and term expressions; type definitions live in `Proc.Type.DefSpec` / `DefSnap`
@@ -103,7 +103,7 @@ The term definition subresource is consistent for processes and pools:
 
 - `GET /api/v1/processes/{id}/definition` returns `Proc.Term.ExprSpec`.
 - `PATCH /api/v1/processes/{id}/definition` accepts a `Proc.Term.ExprSpec`
-  fragment and returns the updated `Any.TermRef`.
+  fragment and returns the updated `Any.Prog.RootRef`.
 - `GET /api/v1/pools/{id}/definition` returns `Pool.Term.ExprSpec`.
 - `PATCH /api/v1/pools/{id}/definition` accepts a `Pool.Term.ExprSpec`
   fragment and returns the updated `Any.TermRef`.

@@ -67,12 +67,11 @@ op createPoolProgram(
   @body request: Pool.CreateProgramRequest,
 ): Created<Pool.CreateProgramResponse>;
 
-/** Add a Type Definition to an existing Pool Program at the expected revision. */
+/** Add a Type Definition to an existing Pool Program. */
 @post
 @route("/pools/programs/{progId}/type-definitions")
 op createPoolTypeDefinition(
   @path progId: string,
-  @query rn: int64,
   @body request: Pool.CreateTypeDefinitionRequest,
 ): Created<Pool.CreateTypeDefinitionResponse>;
 
@@ -128,12 +127,11 @@ op createProcProgram(
   @body request: Proc.CreateProgramRequest,
 ): Created<Proc.CreateProgramResponse>;
 
-/** Add a Type Definition to an existing Proc Program at the expected revision. */
+/** Add a Type Definition to an existing Proc Program. */
 @post
 @route("/procs/programs/{progId}/type-definitions")
 op createProcessTypeDefinition(
   @path progId: string,
-  @query rn: int64,
   @body request: Proc.CreateTypeDefinitionRequest,
 ): Created<Proc.CreateTypeDefinitionResponse>;
 

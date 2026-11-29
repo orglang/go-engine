@@ -16,6 +16,7 @@ import (
 	"github.com/spf13/viper"
 
 	"orglang/go-engine/internal/app"
+	"orglang/go-engine/internal/app/web"
 	"orglang/go-engine/internal/bootstrap"
 	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/kv"
@@ -88,6 +89,7 @@ func newTestHarness(t *testing.T) *testHarness {
 	})
 	application, err := bootstrap.NewWithPackages(
 		lf.Package,
+		web.Package,
 		configPackage,
 		db.Package,
 		ws.Package,

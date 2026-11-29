@@ -12,7 +12,7 @@ import (
 )
 
 type API interface {
-	CreateProgram(context.Context, string) (progroot.RootRef, error)
+	CreateProgram(context.Context, uniqsym.ADT) (progroot.RootRef, error)
 	CreateTypeDefinition(context.Context, progroot.RootRef, DefSpec) (DefSnap, error)
 	Modify(context.Context, DefSnap) (DefSnap, error)
 	RetrieveSnap(context.Context, identity.ADT) (DefSnap, error)

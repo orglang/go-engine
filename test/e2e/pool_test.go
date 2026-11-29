@@ -42,9 +42,6 @@ func (s *suite) beforeAll(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if stepped.StatusCode() >= http.StatusBadRequest {
-		t.Fatalf("step pool execution: status %d: %s", stepped.StatusCode(), stepped.GetBody())
-	}
 }
 
 func (s *suite) beforeEach(t *testing.T) {
@@ -193,5 +190,8 @@ func (s *suite) waitClose(t *testing.T) {
 	})
 	if err != nil {
 		t.Fatal(err)
+	}
+	if stepped.StatusCode() >= http.StatusBadRequest {
+		t.Fatalf("step pool execution: status %d: %s", stepped.StatusCode(), stepped.GetBody())
 	}
 }

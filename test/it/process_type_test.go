@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
@@ -48,6 +49,26 @@ func TestIntegrationCreateProgramAndAttachProcessType(t *testing.T) {
 	require.NotEmpty(t, createdTypeDefinition.JSON201.TypeId)
 	require.Equal(t, createdProgram.JSON201.ProgRef.ProgId, createdTypeDefinition.JSON201.ProgRef.ProgId)
 	require.EqualValues(t, 2, createdTypeDefinition.JSON201.ProgRef.ProgRn)
+
+	gotTypeDefinition, err := client.GetProcessTypeDefinitionWithResponse(
+		t.Context(),
+		createdTypeDefinition.JSON201.TypeId,
+		nil,
+	)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusOK, gotTypeDefinition.StatusCode())
+	require.NotNil(t, gotTypeDefinition.JSON200)
+	expectedTypeDefinition := api.ProcTypeDefSnap{
+		Ref: api.AnyTypeRef{
+			ProgRn: createdTypeDefinition.JSON201.ProgRef.ProgRn,
+			TypeId: createdTypeDefinition.JSON201.TypeId,
+		},
+		Spec: api.ProcTypeDefSpec{
+			TypeQn:   typeQN,
+			TypeExpr: expr,
+		},
+	}
+	require.Empty(t, cmp.Diff(expectedTypeDefinition, *gotTypeDefinition.JSON200))
 
 	staleResponse, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),

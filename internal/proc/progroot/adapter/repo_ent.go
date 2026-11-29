@@ -2,14 +2,17 @@ package adapter
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"reflect"
 
-	"orglang/go-engine/internal/adt/progroot"
-	"orglang/go-engine/internal/adt/uniqsym"
+	"github.com/jackc/pgx/v5"
+
 	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/seqnum"
+	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/ent"
@@ -40,7 +43,6 @@ VALUES ($1, $2, $3)
 }
 
 
-
 func (dao *daoEnt) AdvanceRef(ctx context.Context, conn tx.Conn, id identity.ADT) (progroot.RootRef, error) {
 	const query = `
 UPDATE proc_prog_roots
@@ -50,6 +52,9 @@ RETURNING prog_rn
 `
 	var revision int64
 	if err := conn.Pgx.QueryRow(ctx, query, id.String()).Scan(&revision); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return progroot.RootRef{}, progroot.DoesNotExist(id)
+		}
 		dao.log.Error("program revision advance failed", slog.Any("progID", id), slog.Any("error", err))
 		return progroot.RootRef{}, err
 	}

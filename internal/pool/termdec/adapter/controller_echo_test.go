@@ -65,11 +65,8 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		}
 
 		var response struct {
-			TermID  string `json:"term_id"`
-			ProgRef struct {
-				ProgID string `json:"prog_id"`
-				ProgRN int64  `json:"prog_rn"`
-			} `json:"prog_ref"`
+			TermID  string                     `json:"term_id"`
+			ProgRef termDeclarationProgRef    `json:"prog_ref"`
 		}
 		if err := json.NewDecoder(rec.Body).Decode(&response); err != nil {
 			t.Fatalf("decode response: %v", err)
@@ -104,6 +101,11 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 			t.Fatal("declaration API was called for an invalid request")
 		}
 	})
+}
+
+type termDeclarationProgRef struct {
+	ProgID string `json:"prog_id"`
+	ProgRN int64  `json:"prog_rn"`
 }
 
 type poolDecAPIStub struct {

@@ -4,6 +4,8 @@ The package uses one PostgreSQL Testcontainer per test process. The container an
 migration template are initialized lazily on the first test that needs a database;
 tests that only exercise HTTP adapters do not require Docker.
 
+Follow the repository's [testing standards](../../testing_standards.md).
+
 ## Run locally and in CI
 
 From the repository root, with Docker (or a compatible Testcontainers runtime)
@@ -28,13 +30,13 @@ remain internal to the harness.
         t.Parallel()
 
         h := newTestHarness(t)
-        response, err := h.Client.Get(h.BaseURL + \"/\")
+        response, err := h.Client.Get(h.BaseURL + "/")
         if err != nil {
             t.Fatal(err)
         }
         defer response.Body.Close()
         if response.StatusCode != http.StatusOK {
-            t.Fatalf(\"status = %d, want %d\", response.StatusCode, http.StatusOK)
+            t.Fatalf("status = %d, want %d", response.StatusCode, http.StatusOK)
         }
     }
 

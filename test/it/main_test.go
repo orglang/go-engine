@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"net"
 	"net/http"
 	"net/http/httptest"
-	"log"
 	"os"
 	"sync"
 	"testing"
@@ -95,17 +95,20 @@ func (s *testSuite) setUp(parent context.Context) (err error) {
 	}
 
 	s.postgres = container
-	keepContainer := false
-	defer func(cleanupParent context.Context) {
-		if !keepContainer {
-			terminateCtx, terminateCancel := context.WithTimeout(cleanupParent, cleanupTimeout)
-			defer terminateCancel()
-			if terminateErr := container.Terminate(terminateCtx); terminateErr != nil {
-				err = errors.Join(err, fmt.Errorf("terminate PostgreSQL after setup failure: %w", terminateErr))
-			}
-			s.postgres = nil
+	setupComplete := false
+	cleanupParent := context.WithoutCancel(parent)
+	defer func() {
+		if setupComplete {
+			return
 		}
-	}(context.Background())
+
+		terminateCtx, terminateCancel := context.WithTimeout(cleanupParent, cleanupTimeout)
+		defer terminateCancel()
+		if terminateErr := container.Terminate(terminateCtx); terminateErr != nil {
+			err = errors.Join(err, fmt.Errorf("terminate PostgreSQL after setup failure: %w", terminateErr))
+		}
+		s.postgres = nil
+	}()
 
 	host, err := container.Host(ctx)
 	if err != nil {
@@ -128,7 +131,7 @@ func (s *testSuite) setUp(parent context.Context) (err error) {
 		return err
 	}
 
-	keepContainer = true
+	setupComplete = true
 	return nil
 }
 

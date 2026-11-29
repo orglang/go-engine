@@ -45,6 +45,16 @@ func TestExprSpecFromGenerated(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	withSpec := webapi.ProcTypeWithSpec{
+		Choices: map[string]webapi.ProcTypeExprSpec{
+			"choice.a": tensor,
+		},
+	}
+	var with webapi.ProcTypeExprSpec
+	if err = with.FromProcTypeWithSpec(withSpec); err != nil {
+		t.Fatal(err)
+	}
+
 	var up webapi.ProcTypeExprSpec
 	if err = up.FromProcTypeUpSpec(webapi.ProcTypeUpSpec{ContExpr: link}); err != nil {
 		t.Fatal(err)
@@ -63,6 +73,7 @@ func TestExprSpecFromGenerated(t *testing.T) {
 		{name: "link", dto: link, want: "link"},
 		{name: "tensor", dto: tensor, want: "tensor"},
 		{name: "plus", dto: plus, want: "plus"},
+		{name: "with", dto: with, want: "with"},
 		{name: "up", dto: up, want: "up"},
 		{name: "down", dto: down, want: "down"},
 	}
@@ -91,6 +102,11 @@ func TestExprSpecFromGenerated(t *testing.T) {
 				value, ok := got.(typedef.PlusSpec)
 				if !ok || len(value.Choices) != 1 {
 					t.Fatalf("unexpected plus expression: %#v", got)
+				}
+			case "with":
+				value, ok := got.(typedef.WithSpec)
+				if !ok || len(value.Choices) != 1 {
+					t.Fatalf("unexpected with expression: %#v", got)
 				}
 			case "up":
 				if _, ok := got.(typedef.UpSpec); !ok {

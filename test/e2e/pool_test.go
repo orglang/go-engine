@@ -90,8 +90,8 @@ func decodeUnion[T any](kind string, value any) T {
 
 func (s *suite) waitClose(t *testing.T) {
 	s.beforeEach(t)
-	closerProcQN, waiterProcQN := "closer-proc-qn", "waiter-proc-qn"
-	poolTypeQN := "pool-type-qn"
+	closerProcQN, waiterProcQN := "closer_proc_qn", "waiter_proc_qn"
+	poolTypeQN := "pool_type_qn"
 
 	_, err := s.api.createPoolTypeDefinition(api.PoolTypeDefSpec{
 		Qn: poolTypeQN,
@@ -110,8 +110,8 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	poolTermQN, poolExecQN := "pool-term-qn", "pool-exec-qn"
-	poolAssetPH, poolLiabPH := "pool-asset-ph", "pool-liab-ph"
+	poolTermQN, poolExecQN := "pool_term_qn", "pool_exec_qn"
+	poolAssetPH, poolLiabPH := "pool_asset_ph", "pool_liab_ph"
 	_, err = s.api.createPoolDeclaration(api.PoolDecSpec{
 		ProgQn:  poolTermQN,
 		LiabVar: api.AnyCommVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},

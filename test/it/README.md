@@ -40,8 +40,8 @@ test database name/URL.
 Each call clones the immutable `it_template` database, so a test can freely
 insert data, advance sequences, take locks, and change its schema. Do not connect
 tests to the template database. Prefer testing externally observable HTTP
-behavior; for a focused database assertion, resolve the test database URL with
-`getTestSuite(t.Context()).databaseURL(h.Database)`.
+behavior; for a focused database assertion, resolve the suite with `getTestSuite(t.Context())` and build the URL with
+`suite.databaseURL(h.Database)`.
 
 Call `t.Parallel()` at the start of tests that do not depend on shared mutable
 state. Database cloning is synchronized only around `CREATE DATABASE ... TEMPLATE`;

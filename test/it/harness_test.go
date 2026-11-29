@@ -4,19 +4,20 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"io"
 	"net"
 	"os"
+	"net/url"
 	"path/filepath"
-	"strings"
 	"sync"
 	"testing"
 	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/golang-migrate/migrate/v4"
+	_ "github.com/golang-migrate/migrate/v4/database/postgres"
+	_ "github.com/golang-migrate/migrate/v4/source/file"
 	"github.com/testcontainers/testcontainers-go"
-	tcexec "github.com/testcontainers/testcontainers-go/exec"
 	"github.com/testcontainers/testcontainers-go/wait"
 )
 
@@ -66,20 +67,9 @@ func startTestSuite(parent context.Context) (_ *testSuite, err error) {
 	ctx, cancel := context.WithTimeout(parent, setupTimeout)
 	defer cancel()
 
-	buildContext, err := migrationBuildContext()
-	if err != nil {
-		return nil, err
-	}
-
 	container, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{
 		ContainerRequest: testcontainers.ContainerRequest{
-			FromDockerfile: testcontainers.FromDockerfile{
-				Context:    buildContext,
-				Dockerfile: "migrations.Dockerfile",
-				Repo:       "orglang-go-engine-it",
-				Tag:        "postgres-17.11",
-				KeepImage:  true,
-			},
+			Image:        "postgres:17.11-alpine3.24",
 			ExposedPorts: []string{"5432/tcp"},
 			Env: map[string]string{
 				"POSTGRES_USER":     postgresUser,
@@ -169,21 +159,21 @@ func (s *testSuite) prepareTemplate(ctx context.Context) error {
 		postgresPassword,
 		templateDatabase,
 	)
-	exitCode, output, err := s.container.Exec(ctx, []string{
-		"/usr/local/bin/migrate",
-		"-source", "file:///migrations/owner",
-		"-database", migrationURL,
-		"up",
-	}, tcexec.Multiplexed())
+	sourceURL, err := migrationSourceURL()
 	if err != nil {
-		return fmt.Errorf("run PostgreSQL owner migrations: %w", err)
+		return fmt.Errorf("resolve PostgreSQL migration source: %w", err)
 	}
-	outputText, err := io.ReadAll(output)
+	m, err := migrate.New(sourceURL, s.databaseURL(templateDatabase))
 	if err != nil {
-		return fmt.Errorf("read PostgreSQL migration output: %w", err)
+		return fmt.Errorf("initialize PostgreSQL migrations: %w", err)
 	}
-	if exitCode != 0 {
-		return fmt.Errorf("PostgreSQL owner migrations exited with status %d: %s", exitCode, strings.TrimSpace(string(outputText)))
+	migrationErr := m.Up()
+	sourceErr, databaseErr := m.Close()
+	if migrationErr != nil && !errors.Is(migrationErr, migrate.ErrNoChange) {
+		return fmt.Errorf("run PostgreSQL owner migrations: %w", migrationErr)
+	}
+	if err := errors.Join(sourceErr, databaseErr); err != nil {
+		return fmt.Errorf("close PostgreSQL migration resources: %w", err)
 	}
 
 	var templateSessions int
@@ -196,12 +186,16 @@ func (s *testSuite) prepareTemplate(ctx context.Context) error {
 	return nil
 }
 
-func migrationBuildContext() (string, error) {
+func migrationSourceURL() (string, error) {
 	workingDir, err := os.Getwd()
 	if err != nil {
 		return "", fmt.Errorf("locate integration test working directory: %w", err)
 	}
-	return filepath.Abs(filepath.Join(workingDir, "..", "..", "db", "postgres"))
+	migrationsDir, err := filepath.Abs(filepath.Join(workingDir, "..", "..", "db", "postgres", "owner"))
+	if err != nil {
+		return "", fmt.Errorf("resolve PostgreSQL owner migrations directory: %w", err)
+	}
+	return (&url.URL{Scheme: "file", Path: migrationsDir}).String(), nil
 }
 
 func (s *testSuite) createDatabase(ctx context.Context, name string) error {

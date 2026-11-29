@@ -11,8 +11,8 @@ import (
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/seqnum"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 	termdec "orglang/go-engine/internal/proc/termdec/core"
 )
@@ -63,7 +63,7 @@ func (h *Controller) CreateProcessTermDeclaration(c *echo.Context, progIDValue s
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 
-	termQN, err := uniqsym.ConvertFromString(dto.TermQn)
+	termName, err := symbol.ConvertFromString(dto.TermName)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
@@ -81,7 +81,7 @@ func (h *Controller) CreateProcessTermDeclaration(c *echo.Context, progIDValue s
 
 	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
 	termID, progRef, err := h.api.Create(c.Request().Context(), expectedRoot, termdec.DecSpec{
-		TermQN: termQN, LiabVar: liabVar, AssetVars: assetVars,
+		TermName: termName, LiabVar: liabVar, AssetVars: assetVars,
 	})
 	switch {
 	case errors.Is(err, progroot.ErrConcurrentModification):

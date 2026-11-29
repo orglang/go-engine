@@ -2,70 +2,72 @@ package it
 
 import (
 	"bytes"
-	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"testing"
 
-	"github.com/google/go-cmp/cmp"
-	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
-
-	"orglang/go-engine/internal/lib/e2e/api"
+	"github.com/rs/xid"
 )
 
-func TestIntegrationCreateAndRetrieveProcessType(t *testing.T) {
+type programReference struct {
+	ProgID string `json:"prog_id"`
+	ProgRN int64  `json:"prog_rn"`
+}
+
+func TestIntegrationCreateProgramAndAttachProcessType(t *testing.T) {
 	t.Parallel()
 
 	h := newTestHarness(t)
-	client, err := api.NewClientWithResponses(
-		h.BaseURL,
-		api.WithHTTPClient(h.Client),
-	)
-	require.NoError(t, err, "create E2E API client")
+	typeQN := fmt.Sprintf("integration.provider.%s", xid.New().String())
+	typeDefQN := fmt.Sprintf("integration.process.type.%s", xid.New().String())
 
-	typeQN := fmt.Sprintf("integration.test.%s", xid.New().String())
-	var typeExpr api.ProcTypeExprSpec
-	require.NoError(t, typeExpr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}), "build process type expression")
+	programPayload, err := json.Marshal(map[string]string{"type_qn": typeQN})
+	require.NoError(t, err)
+	programResponse, err := h.Client.Post(h.BaseURL+"/api/v1/procs/programs", "application/json", bytes.NewReader(programPayload))
+	require.NoError(t, err)
+	defer programResponse.Body.Close()
+	require.Equal(t, http.StatusCreated, programResponse.StatusCode)
 
-	created, err := client.CreateProcessTypeDefinitionWithResponse(
-		context.Background(),
-		api.CreateProcessTypeDefinitionJSONRequestBody{
-			TypeQn:   typeQN,
-			TypeExpr: typeExpr,
-		},
-	)
-	require.NoError(t, err, "create process type through E2E API client")
-	require.Equal(t, http.StatusCreated, created.StatusCode())
-	require.NotNil(t, created.JSON201, "create process type response should contain a type reference")
-
-	retrieved, err := client.GetProcessTypeDefinitionWithResponse(
-		context.Background(),
-		created.JSON201.TypeId,
-		nil,
-	)
-	require.NoError(t, err, "retrieve process type through E2E API client")
-	require.Equal(t, http.StatusOK, retrieved.StatusCode())
-	require.NotNil(t, retrieved.JSON200, "retrieve process type response should contain a snapshot")
-
-	want := api.ProcTypeDefSnap{
-		Ref: *created.JSON201,
-		Spec: api.ProcTypeDefSpec{
-			TypeExpr: typeExpr,
-			TypeQn:   typeQN,
-		},
+	var createdProgram struct {
+		ProgRef programReference `json:"prog_ref"`
 	}
-	diff := cmp.Diff(
-		want,
-		*retrieved.JSON200,
-		cmp.Comparer(func(x, y api.ProcTypeExprSpec) bool {
-			xJSON, xErr := json.Marshal(x)
-			yJSON, yErr := json.Marshal(y)
-			return xErr == nil && yErr == nil && bytes.Equal(xJSON, yJSON)
-		}),
-	)
-	if diff != "" {
-		t.Errorf("retrieved process type mismatch (-want +got):\n%s", diff)
+	require.NoError(t, json.NewDecoder(programResponse.Body).Decode(&createdProgram))
+	require.NotEmpty(t, createdProgram.ProgRef.ProgID)
+	require.EqualValues(t, 1, createdProgram.ProgRef.ProgRN)
+
+	typeDefinitionPayload, err := json.Marshal(map[string]any{
+		"spec": map[string]any{
+			"type_qn": typeDefQN,
+			"type_expr": map[string]any{"kind": "one"},
+		},
+	})
+	require.NoError(t, err)
+	typeDefinitionURL := fmt.Sprintf("%s/api/v1/procs/programs/%s/type-definitions", h.BaseURL, createdProgram.ProgRef.ProgID)
+	typeDefinitionResponse, err := h.Client.Post(typeDefinitionURL, "application/json", bytes.NewReader(typeDefinitionPayload))
+	require.NoError(t, err)
+	defer typeDefinitionResponse.Body.Close()
+	require.Equal(t, http.StatusCreated, typeDefinitionResponse.StatusCode)
+
+	var createdTypeDefinition struct {
+		TypeID string          `json:"type_id"`
+		ProgRef programReference `json:"prog_ref"`
 	}
+	require.NoError(t, json.NewDecoder(typeDefinitionResponse.Body).Decode(&createdTypeDefinition))
+	require.NotEmpty(t, createdTypeDefinition.TypeID)
+	require.Equal(t, createdProgram.ProgRef.ProgID, createdTypeDefinition.ProgRef.ProgID)
+	require.EqualValues(t, 2, createdTypeDefinition.ProgRef.ProgRN)
+
+	retrieved, err := h.Client.Get(fmt.Sprintf("%s/api/v1/processes/types/%s", h.BaseURL, createdTypeDefinition.TypeID))
+	require.NoError(t, err)
+	defer retrieved.Body.Close()
+	require.Equal(t, http.StatusOK, retrieved.StatusCode)
+	var snapshot struct {
+		Spec struct {
+			TypeQN string `json:"type_qn"`
+		} `json:"spec"`
+	}
+	require.NoError(t, json.NewDecoder(retrieved.Body).Decode(&snapshot))
+	require.Equal(t, typeDefQN, snapshot.Spec.TypeQN)
 }

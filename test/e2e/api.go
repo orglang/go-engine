@@ -9,7 +9,7 @@ import (
 	"io"
 	"net/http"
 
-	"orglang/go-engine/internal/lib/e2e/api"
+	api "orglang/go-engine/test"
 )
 
 type generatedAPI struct {

@@ -26,7 +26,9 @@ func TestCreateProcessTermDeclarationHandler(t *testing.T) {
 		decAPI := &generatedDecAPIStub{}
 		e := echo.New()
 		h := NewControllerEcho(decAPI, slog.New(slog.NewTextHandler(io.Discard, nil)))
-		e.POST("/api/v1/procs/programs/:progId/term-declarations", h.CreateProcessTermDeclaration)
+		if err := RegisterGeneratedRoutes(e, h); err != nil {
+			t.Fatal(err)
+		}
 		const body = `{
 			"asset_vars": [{"comm_ph": "asset", "type_qn": "example.Asset"}],
 			"liab_var": {"comm_ph": "liability", "type_qn": "example.Liability"},
@@ -84,7 +86,9 @@ func TestCreateProcessTermDeclarationHandler(t *testing.T) {
 		decAPI := &generatedDecAPIStub{}
 		e := echo.New()
 		h := NewControllerEcho(decAPI, slog.New(slog.NewTextHandler(io.Discard, nil)))
-		e.POST("/api/v1/procs/programs/:progId/term-declarations", h.CreateProcessTermDeclaration)
+		if err := RegisterGeneratedRoutes(e, h); err != nil {
+			t.Fatal(err)
+		}
 		const body = `{"asset_vars":[],"liab_var":{"comm_ph":"liability","type_qn":""},"term_qn":"example.Process"}`
 		path := "/api/v1/procs/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
 		req := httptest.NewRequestWithContext(context.Background(), http.MethodPost, path, strings.NewReader(body))

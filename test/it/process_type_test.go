@@ -1,53 +1,69 @@
 package it
 
 import (
-	"encoding/json"
+	"context"
 	"fmt"
 	"net/http"
-	"strings"
 	"testing"
 
 	"github.com/rs/xid"
+
+	"orglang/go-engine/internal/lib/e2e/api"
 )
 
 func TestIntegrationCreateAndRetrieveProcessType(t *testing.T) {
 	t.Parallel()
 
 	h := newTestHarness(t)
-	typeQN := fmt.Sprintf("integration.test.%s", xid.New().String())
-	body := fmt.Sprintf("{\"type_qn\":%q,\"type_expr\":{\"kind\":\"one\"}}", typeQN)
-
-	response, err := h.Client.Post(
-		h.BaseURL+"/api/v1/processes/types",
-		"application/json",
-		strings.NewReader(body),
+	client, err := api.NewClientWithResponses(
+		h.BaseURL,
+		api.WithHTTPClient(h.Client),
 	)
 	if err != nil {
-		t.Fatalf("create process type through HTTP: %v", err)
-	}
-	defer response.Body.Close()
-	if response.StatusCode != http.StatusCreated {
-		t.Fatalf("create process type status = %d, want %d", response.StatusCode, http.StatusCreated)
+		t.Fatalf("create E2E API client: %v", err)
 	}
 
-	var created map[string]json.RawMessage
-	if err := json.NewDecoder(response.Body).Decode(&created); err != nil {
-		t.Fatalf("decode created process type reference: %v", err)
-	}
-	var typeID string
-	if err := json.Unmarshal(created["type_id"], &typeID); err != nil {
-		t.Fatalf("decode created process type id: %v", err)
-	}
-	if typeID == "" {
-		t.Fatal("create process type response did not contain type_id")
+	typeQN := fmt.Sprintf("integration.test.%s", xid.New().String())
+	var typeExpr api.ProcTypeExprSpec
+	if err := typeExpr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}); err != nil {
+		t.Fatalf("build process type expression: %v", err)
 	}
 
-	retrieved, err := h.Client.Get(h.BaseURL + "/api/v1/processes/types/" + typeID)
+	created, err := client.CreateProcessTypeDefinitionWithResponse(
+		context.Background(),
+		api.CreateProcessTypeDefinitionJSONRequestBody{
+			TypeQn:   typeQN,
+			TypeExpr: typeExpr,
+		},
+	)
 	if err != nil {
-		t.Fatalf("retrieve process type through HTTP: %v", err)
+		t.Fatalf("create process type through E2E API client: %v", err)
 	}
-	defer retrieved.Body.Close()
-	if retrieved.StatusCode != http.StatusOK {
-		t.Fatalf("retrieve process type status = %d, want %d", retrieved.StatusCode, http.StatusOK)
+	if created.StatusCode() != http.StatusCreated {
+		t.Fatalf("create process type status = %d, want %d", created.StatusCode(), http.StatusCreated)
+	}
+	if created.JSON201 == nil {
+		t.Fatal("create process type response did not contain a type reference")
+	}
+
+	retrieved, err := client.GetProcessTypeDefinitionWithResponse(
+		context.Background(),
+		created.JSON201.TypeId,
+		nil,
+	)
+	if err != nil {
+		t.Fatalf("retrieve process type through E2E API client: %v", err)
+	}
+	if retrieved.StatusCode() != http.StatusOK {
+		t.Fatalf("retrieve process type status = %d, want %d", retrieved.StatusCode(), http.StatusOK)
+	}
+	if retrieved.JSON200 == nil {
+		t.Fatal("retrieve process type response did not contain a snapshot")
+	}
+	if retrieved.JSON200.Ref.TypeId != created.JSON201.TypeId {
+		t.Errorf("retrieved process type id = %q, want %q", retrieved.JSON200.Ref.TypeId, created.JSON201.TypeId)
+	}
+	if retrieved.JSON200.Spec.TypeQn != typeQN {
+		t.Errorf("retrieved process type qualified name = %q, want %q", retrieved.JSON200.Spec.TypeQn, typeQN)
 	}
 }

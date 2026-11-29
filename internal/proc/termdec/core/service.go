@@ -25,25 +25,6 @@ func NewService(termDecRepo Repo, progRootRepo progroot.Repo, typeDefRepo typede
 	return &service{termDecRepo: termDecRepo, progRootRepo: progRootRepo, typeDefRepo: typeDefRepo, transactor: transactor, log: log}
 }
 
-func (s *service) Incept(ctx context.Context, termQN uniqsym.ADT) (_ identity.ADT, _ progroot.RootRef, err error) {
-	qnAttr := slog.Any("qn", termQN)
-	s.log.Debug("inception started", qnAttr)
-	termID, newRoot := identity.New(), progroot.New()
-	newDec := DecRec{TermID: termID, ProgRef: newRoot, TermQN: termQN}
-	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if err := s.progRootRepo.AddRef(txCtx, conn, newRoot); err != nil {
-			return err
-		}
-		return s.termDecRepo.AddRec(txCtx, conn, newDec)
-	})
-	if err != nil {
-		s.log.Error("inception failed", qnAttr)
-		return identity.ADT{}, progroot.RootRef{}, err
-	}
-	s.log.Debug("inception succeed", qnAttr, slog.Any("termID", termID), slog.Any("progRef", newRoot))
-	return termID, newRoot, nil
-}
-
 func (s *service) Create(ctx context.Context, spec DecSpec) (_ DecSnap, err error) {
 	qnAttr := slog.Any("qn", spec.TermQN)
 	s.log.Debug("creation started", qnAttr, slog.Any("spec", spec))

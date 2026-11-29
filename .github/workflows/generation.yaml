@@ -2,6 +2,9 @@ name: Generation
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feat/239-term-declaration-create
 
 permissions: {}
 

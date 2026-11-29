@@ -5,8 +5,6 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
@@ -26,9 +24,10 @@ func TestIntegrationCreateProcessProgram(t *testing.T) {
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
-	require.NotNil(t, createdProgram.JSON201)
-	require.NotEmpty(t, createdProgram.JSON201.ProgRef.ProgId)
-	require.EqualValues(t, 1, createdProgram.JSON201.ProgRef.ProgRn)
+
+	program := decodeJSON[programResponse](t, createdProgram.Body)
+	require.NotEmpty(t, program.ProgRef.ProgID)
+	require.EqualValues(t, 1, program.ProgRef.ProgRN)
 }
 
 func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
@@ -54,38 +53,25 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode())
-	require.NotNil(t, createdTypeDefinition.JSON201)
-	require.NotEmpty(t, createdTypeDefinition.JSON201.TypeId)
-	require.Equal(t, progID, createdTypeDefinition.JSON201.ProgRef.ProgId)
-	require.EqualValues(t, 2, createdTypeDefinition.JSON201.ProgRef.ProgRn)
+
+	typeDefinition := decodeJSON[typeDefinitionResponse](t, createdTypeDefinition.Body)
+	require.NotEmpty(t, typeDefinition.TypeID)
+	require.Equal(t, progID, typeDefinition.ProgRef.ProgID)
+	require.EqualValues(t, 2, typeDefinition.ProgRef.ProgRN)
 
 	gotTypeDefinition, err := client.GetProcessTypeDefinitionWithResponse(
 		t.Context(),
-		createdTypeDefinition.JSON201.TypeId,
+		typeDefinition.TypeID,
 		nil,
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, gotTypeDefinition.StatusCode())
-	require.NotNil(t, gotTypeDefinition.JSON200)
-	expectedTypeDefinition := api.ProcTypeDefSnap{
-		Ref: api.AnyTypeRef{
-			ProgRn: createdTypeDefinition.JSON201.ProgRef.ProgRn,
-			TypeId: createdTypeDefinition.JSON201.TypeId,
-		},
-		Spec: api.ProcTypeDefSpec{
-			TypeQn:   providerTypeQN,
-			TypeExpr: expr,
-		},
-	}
-	require.Empty(t, cmp.Diff(expectedTypeDefinition, *gotTypeDefinition.JSON200, cmpopts.IgnoreUnexported(api.ProcTypeExprSpec{})))
 
-	gotExpr := gotTypeDefinition.JSON200.Spec.TypeExpr
-	discriminator, err := gotExpr.Discriminator()
-	require.NoError(t, err)
-	require.Equal(t, "one", discriminator)
-	gotOneSpec, err := gotExpr.AsProcTypeOneSpec()
-	require.NoError(t, err)
-	require.Empty(t, cmp.Diff(api.ProcTypeOneSpec{"kind": "one"}, gotOneSpec))
+	snapshot := decodeJSON[processTypeDefinitionSnapshot](t, gotTypeDefinition.Body)
+	require.Equal(t, typeDefinition.TypeID, snapshot.Ref.TypeID)
+	require.EqualValues(t, 2, snapshot.Ref.ProgRN)
+	require.Equal(t, providerTypeQN, snapshot.Spec.TypeQN)
+	require.Equal(t, map[string]any{"kind": "one"}, snapshot.Spec.TypeExpr)
 
 	staleResponse, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),
@@ -106,7 +92,7 @@ func createProcessProgram(t *testing.T, client *api.ClientWithResponses, provide
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
-	require.NotNil(t, createdProgram.JSON201)
 
-	return createdProgram.JSON201.ProgRef.ProgId, createdProgram.JSON201.ProgRef.ProgRn
+	program := decodeJSON[programResponse](t, createdProgram.Body)
+	return program.ProgRef.ProgID, program.ProgRef.ProgRN
 }

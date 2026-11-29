@@ -98,3 +98,10 @@ Go has no private or public files. Visibility is determined by identifier capita
 - Implement such methods with ozzo-validation where appropriate. Keep validation rules cohesive and avoid duplicating constraints already enforced by generated schema validation.
 - If the generated DTO package is external, generated into a package that must remain generated-only, or otherwise cannot safely host handwritten files, validate the DTO in the owning adapter with a focused function. Do not create a duplicate VP type just to obtain a `Validate()` method.
 - Keep state-dependent checks and domain invariants in core. Adapter validation must not become the only enforcement point for domain rules.
+- Do not assume that OpenAPI constraints are enforced at runtime: verify the generated server's behavior. With the current `oapi-codegen` setup, add explicit boundary validation for constraints that are not checked during binding.
+- Name handwritten validation files `validation.go` (or a domain-specific `<name>_validation.go` when needed); do not lead with the validator library name.
+- Validate a request after binding and before converting it to engine-owned models or invoking an application operation.
+- Keep converters focused on conversion. Core operations must independently enforce state-dependent invariants even when an adapter performs an early check.
+- Use package-local reusable rule sets and table-driven tests for valid, invalid, and boundary values. Cover conditional branches and nested collections where applicable.
+
+See [ADR-0005](adr/0005-validation-boundaries.md) for the validation boundaries and rationale.

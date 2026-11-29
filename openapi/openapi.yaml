@@ -848,8 +848,6 @@ components:
         - $ref: '#/components/schemas/Pool.Type.LinkSpec'
         - $ref: '#/components/schemas/Pool.Type.PlusSpec'
         - $ref: '#/components/schemas/Pool.Type.WithSpec'
-        - $ref: '#/components/schemas/Pool.Type.TensorSpec'
-        - $ref: '#/components/schemas/Pool.Type.LolliSpec'
         - $ref: '#/components/schemas/Pool.Type.UpSpec'
         - $ref: '#/components/schemas/Pool.Type.DownSpec'
       discriminator:
@@ -859,8 +857,6 @@ components:
           link: '#/components/schemas/Pool.Type.LinkSpec'
           plus: '#/components/schemas/Pool.Type.PlusSpec'
           with: '#/components/schemas/Pool.Type.WithSpec'
-          tensor: '#/components/schemas/Pool.Type.TensorSpec'
-          lolli: '#/components/schemas/Pool.Type.LolliSpec'
           up: '#/components/schemas/Pool.Type.UpSpec'
           down: '#/components/schemas/Pool.Type.DownSpec'
       description: Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.

@@ -63,7 +63,6 @@ type AnyTypeRef struct {
 
 // PoolCreateProgramRequest defines model for Pool.CreateProgramRequest.
 type PoolCreateProgramRequest struct {
-	// ProgNs Namespace owned by this Program.
 	ProgNs string `json:"prog_ns"`
 }
 
@@ -254,10 +253,8 @@ type PoolTypeDefSnap struct {
 // PoolTypeDefSpec defines model for Pool.Type.DefSpec.
 type PoolTypeDefSpec struct {
 	// Expr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
-	Expr PoolTypeExprSpec `json:"expr"`
-
-	// TypeName Local name within the owning Program's namespace.
-	TypeName string `json:"type_name"`
+	Expr     PoolTypeExprSpec `json:"expr"`
+	TypeName string           `json:"type_name"`
 }
 
 // PoolTypeDownSpec defines model for Pool.Type.DownSpec.
@@ -301,7 +298,6 @@ type PoolTypeWithSpec struct {
 
 // ProcCreateProgramRequest defines model for Proc.CreateProgramRequest.
 type ProcCreateProgramRequest struct {
-	// ProgNs Namespace owned by this Program.
 	ProgNs string `json:"prog_ns"`
 }
 
@@ -542,9 +538,7 @@ type ProcTypeDefSnap struct {
 type ProcTypeDefSpec struct {
 	// TypeExpr Process type expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	TypeExpr ProcTypeExprSpec `json:"type_expr"`
-
-	// TypeName Local name within the owning Program's namespace.
-	TypeName string `json:"type_name"`
+	TypeName string           `json:"type_name"`
 }
 
 // ProcTypeDownSpec defines model for Proc.Type.DownSpec.

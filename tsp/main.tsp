@@ -72,6 +72,7 @@ op createPoolProgram(
 @route("/pools/programs/{progId}/type-definitions")
 op createPoolTypeDefinition(
   @path progId: string,
+  @query rn: int64,
   @body request: Pool.CreateTypeDefinitionRequest,
 ): Created<Pool.CreateTypeDefinitionResponse>;
 
@@ -132,6 +133,7 @@ op createProcProgram(
 @route("/procs/programs/{progId}/type-definitions")
 op createProcessTypeDefinition(
   @path progId: string,
+  @query rn: int64,
   @body request: Proc.CreateTypeDefinitionRequest,
 ): Created<Proc.CreateTypeDefinitionResponse>;
 

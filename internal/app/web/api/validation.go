@@ -7,8 +7,8 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-// These DTO checks enforce TypeSpec constraints that oapi-codegen does not
-// enforce while binding. Reusable field rules are owned by their Value Objects.
+// API contract validation is explicit and independent of checks performed by
+// generated binding. Reusable field rules are owned by their Value Objects.
 func (dto ProcCreateProgramRequest) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.ProgNs, uniqsym.Required...),

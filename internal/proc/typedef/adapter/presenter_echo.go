@@ -58,7 +58,11 @@ func (p *echoPresenter) PostOne(c *echo.Context) error {
 		p.log.Error("conversion failed", slog.Any("dto", dto))
 		return err
 	}
-	snap, err := p.api.Create(ctx, typedef.DefSpec{TypeQN: qn, TypeExpr: typedef.OneSpec{}})
+	progRef, err := p.api.CreateProgram(ctx, qn)
+	if err != nil {
+		return err
+	}
+	snap, err := p.api.Create(ctx, progRef.ProgID, typedef.DefSpec{TypeQN: qn, TypeExpr: typedef.OneSpec{}})
 	if err != nil {
 		return err
 	}

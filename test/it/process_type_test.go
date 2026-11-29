@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
@@ -76,7 +77,15 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 			TypeExpr: expr,
 		},
 	}
-	require.Empty(t, cmp.Diff(expectedTypeDefinition, *gotTypeDefinition.JSON200))
+	require.Empty(t, cmp.Diff(expectedTypeDefinition, *gotTypeDefinition.JSON200, cmpopts.IgnoreUnexported(api.ProcTypeExprSpec{})))
+
+	gotExpr := gotTypeDefinition.JSON200.Spec.TypeExpr
+	discriminator, err := gotExpr.Discriminator()
+	require.NoError(t, err)
+	require.Equal(t, "one", discriminator)
+	gotOneSpec, err := gotExpr.AsProcTypeOneSpec()
+	require.NoError(t, err)
+	require.Empty(t, cmp.Diff(api.ProcTypeOneSpec{}, gotOneSpec))
 
 	staleResponse, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),

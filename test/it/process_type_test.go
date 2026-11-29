@@ -19,10 +19,15 @@ func TestIntegrationCreateProcessProgram(t *testing.T) {
 	require.NoError(t, err)
 
 	providerTypeQN := fmt.Sprintf("integration.provider.%s", xid.New().String())
-	progID, progRN := createProcessProgram(t, client, providerTypeQN)
-
-	require.NotEmpty(t, progID)
-	require.EqualValues(t, 1, progRN)
+	createdProgram, err := client.CreateProcProgramWithResponse(
+		t.Context(),
+		api.CreateProcProgramJSONRequestBody{TypeQn: providerTypeQN},
+	)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
+	require.NotNil(t, createdProgram.JSON201)
+	require.NotEmpty(t, createdProgram.JSON201.ProgRef.ProgId)
+	require.EqualValues(t, 1, createdProgram.JSON201.ProgRef.ProgRn)
 }
 
 func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {

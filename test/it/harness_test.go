@@ -31,7 +31,7 @@ const (
 
 type testSuite struct {
 	container testcontainers.Container
-	admin     *pgxpool.Pool
+	dba     *pgxpool.Pool
 	host      string
 	port      string
 	dbMu      sync.Mutex
@@ -107,12 +107,12 @@ func startTestSuite(parent context.Context) (_ *testSuite, err error) {
 	}
 
 	s := &testSuite{container: container, host: host, port: port.Port()}
-	s.admin, err = openPool(ctx, s.databaseURL("postgres"))
+	s.dba, err = openPool(ctx, s.databaseURL("postgres"))
 	if err != nil {
 		return nil, fmt.Errorf("connect to PostgreSQL testcontainer: %w", err)
 	}
 	if err := s.prepareTemplate(ctx); err != nil {
-		s.admin.Close()
+		s.dba.Close()
 		return nil, err
 	}
 
@@ -149,7 +149,7 @@ func openPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
 
 func (s *testSuite) prepareTemplate(ctx context.Context) error {
 	templateID := pgx.Identifier{templateDatabase}.Sanitize()
-	if _, err := s.admin.Exec(ctx, "CREATE DATABASE "+templateID); err != nil {
+	if _, err := s.dba.Exec(ctx, "CREATE DATABASE "+templateID); err != nil {
 		return fmt.Errorf("create migration template database: %w", err)
 	}
 
@@ -171,7 +171,7 @@ func (s *testSuite) prepareTemplate(ctx context.Context) error {
 	}
 
 	var templateSessions int
-	if err := s.admin.QueryRow(ctx, "SELECT count(*) FROM pg_stat_activity WHERE datname = $1", templateDatabase).Scan(&templateSessions); err != nil {
+	if err := s.dba.QueryRow(ctx, "SELECT count(*) FROM pg_stat_activity WHERE datname = $1", templateDatabase).Scan(&templateSessions); err != nil {
 		return fmt.Errorf("check migration template sessions: %w", err)
 	}
 	if templateSessions != 0 {
@@ -186,7 +186,7 @@ func (s *testSuite) createDatabase(ctx context.Context, name string) error {
 
 	query := "CREATE DATABASE " + pgx.Identifier{name}.Sanitize() +
 		" WITH TEMPLATE " + pgx.Identifier{templateDatabase}.Sanitize()
-	if _, err := s.admin.Exec(ctx, query); err != nil {
+	if _, err := s.dba.Exec(ctx, query); err != nil {
 		return fmt.Errorf("clone template database %q: %w", name, err)
 	}
 	return nil
@@ -196,11 +196,11 @@ func (s *testSuite) dropDatabase(ctx context.Context, name string) error {
 	s.dbMu.Lock()
 	defer s.dbMu.Unlock()
 
-	_, terminateErr := s.admin.Exec(ctx,
+	_, terminateErr := s.dba.Exec(ctx,
 		"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()",
 		name,
 	)
-	_, dropErr := s.admin.Exec(ctx, "DROP DATABASE IF EXISTS "+pgx.Identifier{name}.Sanitize())
+	_, dropErr := s.dba.Exec(ctx, "DROP DATABASE IF EXISTS "+pgx.Identifier{name}.Sanitize())
 	return errors.Join(terminateErr, dropErr)
 }
 
@@ -211,7 +211,7 @@ func closeTestSuite() error {
 	ctx, cancel := context.WithTimeout(context.Background(), cleanupTimeout)
 	defer cancel()
 
-	shared.admin.Close()
+	shared.dba.Close()
 	if err := shared.container.Terminate(ctx); err != nil {
 		return fmt.Errorf("terminate PostgreSQL testcontainer: %w", err)
 	}

@@ -13,9 +13,9 @@ available:
 
 The same command is used locally and in CI; the mise task runs with
 `-parallel 4`. To tune concurrency, run the underlying `go test` command with a
-different `-parallel` value. Building the migration image and starting the suite
-container have a five-minute timeout; suite cleanup and per-test database
-cleanup each have a one-minute timeout.
+different `-parallel` value. Starting PostgreSQL and applying the template migrations
+have a five-minute timeout; suite cleanup and per-test database cleanup each
+have a one-minute timeout.
 
 ## Add an integration test
 
@@ -55,6 +55,7 @@ repository's `db/postgres/owner` migrations to `it_template` through the
 `golang-migrate` Go API and its filesystem source, then clones that immutable
 template for each test. The Compose workflow continues to use the migration
 Docker image; the integration test harness does not need to build it.
+
 Per-test cleanup runs in this order:
 
 1. Close the `httptest.NewTestServer` (registered by the standard library).

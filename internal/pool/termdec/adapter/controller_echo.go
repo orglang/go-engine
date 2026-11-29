@@ -48,7 +48,7 @@ func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, progIDValue 
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 
-	termQN, err := uniqsym.ConvertFromString(dto.TermQn)
+	termName, err := symbol.ConvertFromString(dto.TermName)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
@@ -66,7 +66,7 @@ func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, progIDValue 
 
 	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
 	termID, progRef, err := h.api.Create(c.Request().Context(), expectedRoot, core.DecSpec{
-		TermQN: termQN, LiabVar: liabVar, AssetVars: assetVars,
+		TermName: termName, LiabVar: liabVar, AssetVars: assetVars,
 	})
 	switch {
 	case errors.Is(err, progroot.ErrConcurrentModification):

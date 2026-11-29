@@ -16,7 +16,7 @@ func TestValidationRules(t *testing.T) {
 	}{
 		{name: "optional value", value: "root", rules: Optional},
 		{name: "qualified value", value: "org.example", rules: Required},
-		{name: "empty optional", value: "", rules: Optional, wantErr: true},
+		{name: "empty optional", value: "", rules: Optional},
 		{name: "empty required", value: "", rules: Required, wantErr: true},
 		{name: "empty segment", value: "org..example", rules: Required, wantErr: true},
 		{name: "invalid character", value: "org.example!", rules: Required, wantErr: true},

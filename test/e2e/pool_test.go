@@ -132,13 +132,18 @@ func (s *suite) waitClose(t *testing.T) {
 
 	poolTermQN, poolExecQN := "pool-term-qn", "pool-exec-qn"
 	poolAssetPH, poolLiabPH := "pool-asset-ph", "pool-liab-ph"
-	createdDeclaration, err := s.api.CreatePoolDeclarationWithResponse(t.Context(), api.CreatePoolDeclarationJSONRequestBody{
-		ProgQn:  poolTermQN,
-		LiabVar: api.AnyCommVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},
-		AssetVars: []api.AnyCommVarSpec{
-			{CommPh: poolAssetPH, TypeQn: poolTypeQN},
+	createdDeclaration, err := s.api.CreatePoolTermDeclarationWithResponse(
+		t.Context(),
+		createdProgram.JSON201.ProgRef.ProgId,
+		&api.CreatePoolTermDeclarationParams{Rn: createdType.JSON201.ProgRef.ProgRn},
+		api.CreatePoolTermDeclarationJSONRequestBody{
+			TermQn:  poolTermQN,
+			LiabVar: api.AnyTermVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},
+			AssetVars: []api.AnyTermVarSpec{
+				{CommPh: poolAssetPH, TypeQn: poolTypeQN},
+			},
 		},
-	})
+	)
 	if err != nil {
 		t.Fatal(err)
 	}

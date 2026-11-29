@@ -48,6 +48,26 @@ func (_u *ProgRootUpdate) AddProgRn(v int64) *ProgRootUpdate {
 	return _u
 }
 
+// SetProviderTypeQn sets the "provider_type_qn" field.
+func (_u *ProgRootUpdate) SetProviderTypeQn(v string) *ProgRootUpdate {
+	_u.mutation.SetProviderTypeQn(v)
+	return _u
+}
+
+// SetNillableProviderTypeQn sets the "provider_type_qn" field if the given value is not nil.
+func (_u *ProgRootUpdate) SetNillableProviderTypeQn(v *string) *ProgRootUpdate {
+	if v != nil {
+		_u.SetProviderTypeQn(*v)
+	}
+	return _u
+}
+
+// ClearProviderTypeQn clears the value of the "provider_type_qn" field.
+func (_u *ProgRootUpdate) ClearProviderTypeQn() *ProgRootUpdate {
+	_u.mutation.ClearProviderTypeQn()
+	return _u
+}
+
 // Mutation returns the ProgRootMutation object of the builder.
 func (_u *ProgRootUpdate) Mutation() *ProgRootMutation {
 	return _u.mutation
@@ -95,6 +115,12 @@ func (_u *ProgRootUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.AddedProgRn(); ok {
 		_spec.AddField(progroot.FieldProgRn, field.TypeInt64, value)
 	}
+	if value, ok := _u.mutation.ProviderTypeQn(); ok {
+		_spec.SetField(progroot.FieldProviderTypeQn, field.TypeString, value)
+	}
+	if _u.mutation.ProviderTypeQnCleared() {
+		_spec.ClearField(progroot.FieldProviderTypeQn, field.TypeString)
+	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{progroot.Label}
@@ -133,6 +159,26 @@ func (_u *ProgRootUpdateOne) SetNillableProgRn(v *int64) *ProgRootUpdateOne {
 // AddProgRn adds value to the "prog_rn" field.
 func (_u *ProgRootUpdateOne) AddProgRn(v int64) *ProgRootUpdateOne {
 	_u.mutation.AddProgRn(v)
+	return _u
+}
+
+// SetProviderTypeQn sets the "provider_type_qn" field.
+func (_u *ProgRootUpdateOne) SetProviderTypeQn(v string) *ProgRootUpdateOne {
+	_u.mutation.SetProviderTypeQn(v)
+	return _u
+}
+
+// SetNillableProviderTypeQn sets the "provider_type_qn" field if the given value is not nil.
+func (_u *ProgRootUpdateOne) SetNillableProviderTypeQn(v *string) *ProgRootUpdateOne {
+	if v != nil {
+		_u.SetProviderTypeQn(*v)
+	}
+	return _u
+}
+
+// ClearProviderTypeQn clears the value of the "provider_type_qn" field.
+func (_u *ProgRootUpdateOne) ClearProviderTypeQn() *ProgRootUpdateOne {
+	_u.mutation.ClearProviderTypeQn()
 	return _u
 }
 
@@ -212,6 +258,12 @@ func (_u *ProgRootUpdateOne) sqlSave(ctx context.Context) (_node *ProgRoot, err 
 	}
 	if value, ok := _u.mutation.AddedProgRn(); ok {
 		_spec.AddField(progroot.FieldProgRn, field.TypeInt64, value)
+	}
+	if value, ok := _u.mutation.ProviderTypeQn(); ok {
+		_spec.SetField(progroot.FieldProviderTypeQn, field.TypeString, value)
+	}
+	if _u.mutation.ProviderTypeQnCleared() {
+		_spec.ClearField(progroot.FieldProviderTypeQn, field.TypeString)
 	}
 	_node = &ProgRoot{config: _u.config}
 	_spec.Assign = _node.assignValues

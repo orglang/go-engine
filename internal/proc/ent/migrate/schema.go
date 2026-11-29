@@ -41,6 +41,7 @@ var (
 	ProcProgRootsColumns = []*schema.Column{
 		{Name: "prog_id", Type: field.TypeString, Unique: true},
 		{Name: "prog_rn", Type: field.TypeInt64},
+		{Name: "provider_type_qn", Type: field.TypeString, Nullable: true, SchemaType: map[string]string{"postgres": "ltree"}},
 	}
 	// ProcProgRootsTable holds the schema information for the "proc_prog_roots" table.
 	ProcProgRootsTable = &schema.Table{

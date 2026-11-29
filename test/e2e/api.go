@@ -114,7 +114,7 @@ func (c *generatedAPI) createPoolTypeDefinition(spec api.PoolTypeDefSpec) (api.A
 		return api.AnyTypeRef{}, err
 	}
 	var created struct {
-		TypeID string `json:"type_id"`
+		TypeID  string `json:"type_id"`
 		ProgRef struct {
 			ProgRN int64 `json:"prog_rn"`
 		} `json:"prog_ref"`

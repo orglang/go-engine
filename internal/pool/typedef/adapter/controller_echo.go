@@ -52,7 +52,7 @@ type createTypeDefinitionRequest struct {
 }
 
 type createTypeDefinitionResponse struct {
-	TypeID string             `json:"type_id"`
+	TypeID  string             `json:"type_id"`
 	ProgRef programRefResponse `json:"prog_ref"`
 }
 

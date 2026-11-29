@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/stretchr/testify/require"
 	"github.com/rs/xid"
+	"github.com/stretchr/testify/require"
 )
 
 type programReference struct {
@@ -39,7 +39,7 @@ func TestIntegrationCreateProgramAndAttachProcessType(t *testing.T) {
 
 	typeDefinitionPayload, err := json.Marshal(map[string]any{
 		"spec": map[string]any{
-			"type_qn": typeDefQN,
+			"type_qn":   typeDefQN,
 			"type_expr": map[string]any{"kind": "one"},
 		},
 	})
@@ -51,7 +51,7 @@ func TestIntegrationCreateProgramAndAttachProcessType(t *testing.T) {
 	require.Equal(t, http.StatusCreated, typeDefinitionResponse.StatusCode)
 
 	var createdTypeDefinition struct {
-		TypeID string          `json:"type_id"`
+		TypeID  string           `json:"type_id"`
 		ProgRef programReference `json:"prog_ref"`
 	}
 	require.NoError(t, json.NewDecoder(typeDefinitionResponse.Body).Decode(&createdTypeDefinition))

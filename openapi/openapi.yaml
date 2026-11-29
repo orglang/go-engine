@@ -72,10 +72,10 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Pool.StepSpec'
-  /api/v1/pools/types:
+  /api/v1/pools/programs:
     post:
-      operationId: createPoolTypeDefinition
-      description: Create a pool-level type definition and return its identity.
+      operationId: createPoolProgram
+      description: Create a Pool Program independently from its Type Definition.
       parameters: []
       responses:
         '201':
@@ -83,13 +83,36 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.TypeRef'
+                $ref: '#/components/schemas/Pool.CreateProgramResponse'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.Type.DefSpec'
+              $ref: '#/components/schemas/Pool.CreateProgramRequest'
+  /api/v1/pools/programs/{progId}/type-definitions:
+    post:
+      operationId: createPoolTypeDefinition
+      description: Add a Type Definition to an existing Pool Program.
+      parameters:
+        - name: progId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.CreateTypeDefinitionResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.CreateTypeDefinitionRequest'
   /api/v1/pools/types/{id}:
     get:
       operationId: getPoolTypeDefinition
@@ -295,24 +318,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Proc.StepSpec'
-  /api/v1/processes/types:
-    post:
-      operationId: createProcessTypeDefinition
-      description: Create a process type definition and return its identity.
-      parameters: []
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Any.TypeRef'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Proc.Type.DefSpec'
   /api/v1/processes/types/{id}:
     get:
       operationId: getProcessTypeDefinition
@@ -433,6 +438,47 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Any.RootRef'
+  /api/v1/procs/programs:
+    post:
+      operationId: createProcProgram
+      description: Create a Proc Program independently from its Type Definition.
+      parameters: []
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc.CreateProgramResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Proc.CreateProgramRequest'
+  /api/v1/procs/programs/{progId}/type-definitions:
+    post:
+      operationId: createProcessTypeDefinition
+      description: Add a Type Definition to an existing Proc Program.
+      parameters:
+        - name: progId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc.CreateTypeDefinitionResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Proc.CreateTypeDefinitionRequest'
   /api/v1/programs:
     post:
       operationId: createProgram
@@ -498,6 +544,18 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Eval.VarSpec'
+    Any.ProgRef:
+      type: object
+      required:
+        - prog_id
+        - prog_rn
+      properties:
+        prog_id:
+          type: string
+        prog_rn:
+          type: integer
+          format: int64
+      description: Program aggregate identity and revision.
     Any.RootRef:
       type: object
       required:
@@ -541,6 +599,37 @@ components:
           type: integer
           format: int64
       description: Shared type identity.
+    Pool.CreateProgramRequest:
+      type: object
+      required:
+        - type_qn
+      properties:
+        type_qn:
+          type: string
+    Pool.CreateProgramResponse:
+      type: object
+      required:
+        - prog_ref
+      properties:
+        prog_ref:
+          $ref: '#/components/schemas/Any.ProgRef'
+    Pool.CreateTypeDefinitionRequest:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Pool.Type.DefSpec'
+    Pool.CreateTypeDefinitionResponse:
+      type: object
+      required:
+        - type_id
+        - prog_ref
+      properties:
+        type_id:
+          type: string
+        prog_ref:
+          $ref: '#/components/schemas/Any.ProgRef'
     Pool.DecSnap:
       type: object
       required:
@@ -900,6 +989,37 @@ components:
             type: string
         cont_expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
+    Proc.CreateProgramRequest:
+      type: object
+      required:
+        - type_qn
+      properties:
+        type_qn:
+          type: string
+    Proc.CreateProgramResponse:
+      type: object
+      required:
+        - prog_ref
+      properties:
+        prog_ref:
+          $ref: '#/components/schemas/Any.ProgRef'
+    Proc.CreateTypeDefinitionRequest:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Proc.Type.DefSpec'
+    Proc.CreateTypeDefinitionResponse:
+      type: object
+      required:
+        - type_id
+        - prog_ref
+      properties:
+        type_id:
+          type: string
+        prog_ref:
+          $ref: '#/components/schemas/Any.ProgRef'
     Proc.DecSnap:
       type: object
       required:

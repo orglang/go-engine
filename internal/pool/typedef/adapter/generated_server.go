@@ -59,4 +59,3 @@ func RegisterGeneratedRoutes(e *echo.Echo, h GeneratedController) error {
 type generatedServer struct {
 	webapi.ServerInterface
 }
-

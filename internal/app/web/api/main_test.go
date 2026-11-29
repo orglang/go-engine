@@ -23,7 +23,7 @@ func testQualifiedNameValidation(t *testing.T, validate func(string) error) {
 		{name: "whitespace", value: "alpha beta", valid: false},
 		{name: "slash", value: "alpha/beta", valid: false},
 		{name: "too long", value: strings.Repeat("a", 513), valid: false},
-		{name: "segment too long", value: strings.Repeat("a", 257), valid: false},
+		{name: "long segment", value: strings.Repeat("a", 257), valid: true},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -53,7 +53,8 @@ func testNameValidation(t *testing.T, validate func(string) error) {
 		{name: "qualified", value: "alpha.beta", valid: false},
 		{name: "whitespace", value: "alpha beta", valid: false},
 		{name: "slash", value: "alpha/beta", valid: false},
-		{name: "too long", value: strings.Repeat("a", 257), valid: false},
+		{name: "maximum length", value: strings.Repeat("a", 128), valid: true},
+		{name: "too long", value: strings.Repeat("a", 129), valid: false},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {

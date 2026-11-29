@@ -1,15 +1,15 @@
-import "../../any/type.tsp";
+import "../../any/prog/root.tsp";
 import "./expr.tsp";
 
 namespace OrgLang.Proc.Type;
 
 model DefSpec {
   type_name: string;
-
   type_expr: ExprSpec;
 }
 
 model DefSnap {
-  ref: Any.TypeRef;
+  type_id: string;
+  prog_ref: Any.Prog.RootRef;
   spec: DefSpec;
 }

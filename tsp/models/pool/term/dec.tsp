@@ -1,12 +1,12 @@
-import "../../any/comm/var.tsp";
+import "../../any/term/var.tsp";
 import "../../any/term.tsp";
 
 namespace OrgLang.Pool;
 
 model DecSpec {
-  prog_qn: string;
-  liab_var: Any.Comm.VarSpec;
-  asset_vars: Any.Comm.VarSpec[];
+  term_qn: string;
+  liab_var: Any.Term.VarSpec;
+  asset_vars: Any.Term.VarSpec[];
 }
 
 model DecSnap {

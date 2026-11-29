@@ -62,6 +62,3 @@ type generatedServer struct {
 	handler GeneratedController
 }
 
-func (s generatedServer) CreatePoolTypeDefinition(c *echo.Context) error {
-	return s.handler.CreatePoolTypeDefinition(c)
-}

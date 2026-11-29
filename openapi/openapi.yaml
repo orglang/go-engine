@@ -623,7 +623,7 @@ components:
         - type_qn
       properties:
         type_qn:
-          type: string
+          $ref: '#/components/schemas/Any.TypeQN'
     Any.TypeQN:
       type: string
       minLength: 1

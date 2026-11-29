@@ -55,7 +55,8 @@ type AnyTermName = string
 
 // AnyTypeLinkSpec defines model for Any.Type.LinkSpec.
 type AnyTypeLinkSpec struct {
-	TypeQn string `json:"type_qn"`
+	// TypeQn A qualified Type name.
+	TypeQn AnyTypeQN `json:"type_qn"`
 }
 
 // AnyTypeQN A qualified Type name.

@@ -61,6 +61,9 @@ func (h *controllerEcho) CreateProcProgram(c *echo.Context) error {
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
+	if err := webapi.ValidateQualifiedName(dto.TypeQN); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
 	qn, err := uniqsym.ConvertFromString(dto.TypeQN)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())

@@ -38,7 +38,7 @@ var (
 	// goverter:map CommPh ChnlPH
 	// goverter:map TypeQn TypeQN
 	TermVarFromGenerated func(webapi.AnyTermVarSpec) (termvar.VarSpec, error)
-	// goverter:map TermID TermId
+	// goverter:map ProgRef.ProgID ProgId
 	// goverter:map ProgRef.ProgRN ProgRn
-	DecSnapToGenerated func(termdec.DecSnap) webapi.AnyTermRef
+	DecSnapToGenerated func(termdec.DecSnap) webapi.AnyProgRootRef
 )

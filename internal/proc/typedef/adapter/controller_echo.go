@@ -1,6 +1,7 @@
 package adapter
 
 import (
+	"errors"
 	"log/slog"
 	"net/http"
 	"reflect"
@@ -8,6 +9,7 @@ import (
 	"github.com/labstack/echo/v5"
 
 	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/seqnum"
 	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
@@ -91,6 +93,9 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	snap, err := h.api.Create(c.Request().Context(), progID, spec)
+	if errors.Is(err, progroot.ErrDoesNotExist) {
+		return echo.NewHTTPError(http.StatusNotFound, err.Error())
+	}
 	if err != nil {
 		return err
 	}

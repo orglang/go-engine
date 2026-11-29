@@ -14,10 +14,7 @@ import (
 func (s *service) CreateProgram(ctx context.Context, providerTypeQN uniqsym.ADT) (progroot.RootRef, error) {
 	ref := progroot.New()
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if err := s.progRootRepo.AddRef(txCtx, conn, ref); err != nil {
-			return err
-		}
-		return s.progRootRepo.AddProviderBinding(txCtx, conn, providerTypeQN, ref)
+		return s.progRootRepo.AddRef(txCtx, conn, ref, providerTypeQN)
 	})
 	if err != nil {
 		s.log.Error("program creation failed", slog.Any("providerTypeQN", providerTypeQN))

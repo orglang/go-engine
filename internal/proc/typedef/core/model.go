@@ -10,12 +10,6 @@ import (
 
 // DefSpec describes a Type Definition to be created in a Program.
 type DefSpec struct {
-	TypeName symbol.ADT
-	TypeExpr ExprSpec
-}
-
-// StoredDefSpec describes a persisted Type Definition using its fully qualified name.
-type StoredDefSpec struct {
 	TypeQN   uniqsym.ADT
 	TypeExpr ExprSpec
 }
@@ -30,7 +24,7 @@ type DefRec struct {
 type DefSnap struct {
 	TypeID  identity.ADT
 	ProgRef progroot.RootRef
-	DefSpec StoredDefSpec
+	DefSpec DefSpec
 }
 
 type Context struct {

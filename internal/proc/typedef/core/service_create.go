@@ -8,6 +8,7 @@ import (
 
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
@@ -26,7 +27,7 @@ func (s *service) CreateProgram(ctx context.Context, progNS uniqsym.ADT) (progro
 }
 
 func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroot.RootRef, spec DefSpec) (_ DefSnap, err error) {
-	nameAttr := slog.Any("name", spec.TypeQN.Sym())
+	nameAttr := slog.Any("name", spec.TypeName)
 	s.log.Debug("type definition creation started", nameAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
 	newExpr, err := ConvertSpecToRec(spec.TypeExpr)
 	if err != nil {
@@ -41,7 +42,7 @@ func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroo
 		if err != nil {
 			return err
 		}
-		newDef.TypeQN = progroot.TypeQN(progRec.ProgNS, spec.TypeQN.Sym())
+		newDef.TypeQN = progroot.TypeQN(progRec.ProgNS, spec.TypeName)
 		newDef.ProgRef = progRec.ProgRef
 		if err := s.typeDefRepo.AddExprRec(txCtx, conn, newExpr); err != nil {
 			return err
@@ -53,5 +54,5 @@ func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroo
 		return DefSnap{}, err
 	}
 	s.log.Debug("type definition creation succeeded", nameAttr, slog.Any("typeID", newDef.TypeID), slog.Any("progRef", newDef.ProgRef))
-	return DefSnap{TypeID: newDef.TypeID, ProgRef: newDef.ProgRef, DefSpec: DefSpec{TypeQN: newDef.TypeQN, TypeExpr: spec.TypeExpr}}, nil
+	return DefSnap{TypeID: newDef.TypeID, ProgRef: newDef.ProgRef, DefSpec: DefSpec{TypeName: symbol.ADT(newDef.TypeQN.Sym()), TypeExpr: spec.TypeExpr}}, nil
 }

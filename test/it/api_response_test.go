@@ -15,28 +15,31 @@ func decodeJSON[T any](t *testing.T, body []byte) T {
 	return result
 }
 
+type programRefResponse struct {
+	ProgID string `json:"prog_id"`
+	ProgRN int64  `json:"prog_rn"`
+}
+
 type programResponse struct {
-	ProgRef struct {
-		ProgID string `json:"prog_id"`
-		ProgRN int64  `json:"prog_rn"`
-	} `json:"prog_ref"`
+	ProgRef programRefResponse `json:"prog_ref"`
 }
 
 type typeDefinitionResponse struct {
-	TypeID string `json:"type_id"`
-	ProgRef struct {
-		ProgID string `json:"prog_id"`
-		ProgRN int64  `json:"prog_rn"`
-	} `json:"prog_ref"`
+	TypeID string             `json:"type_id"`
+	ProgRef programRefResponse `json:"prog_ref"`
 }
 
 type processTypeDefinitionSnapshot struct {
-	Ref struct {
-		ProgRN int64  `json:"prog_rn"`
-		TypeID string `json:"type_id"`
-	} `json:"ref"`
-	Spec struct {
-		TypeQN   string         `json:"type_qn"`
-		TypeExpr map[string]any `json:"type_expr"`
-	} `json:"spec"`
+	Ref  processTypeDefinitionRef  `json:"ref"`
+	Spec processTypeDefinitionSpec `json:"spec"`
+}
+
+type processTypeDefinitionRef struct {
+	ProgRN int64  `json:"prog_rn"`
+	TypeID string `json:"type_id"`
+}
+
+type processTypeDefinitionSpec struct {
+	TypeQN   string         `json:"type_qn"`
+	TypeExpr map[string]any `json:"type_expr"`
 }

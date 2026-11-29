@@ -2,8 +2,6 @@
 package progroot
 
 import (
-	"fmt"
-
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/seqnum"
 	"orglang/go-engine/internal/adt/symbol"
@@ -20,7 +18,7 @@ type RootRef struct {
 // RootRec contains the persisted Program root reference and its namespace.
 type RootRec struct {
 	ProgRef RootRef
-	ProgNS  string
+	ProgNS  uniqsym.ADT
 }
 
 // New creates a reference for a new Program aggregate.
@@ -29,13 +27,9 @@ func New() RootRef {
 }
 
 // TypeQN qualifies a local Type Definition name with its Program namespace.
-func TypeQN(progNS string, name symbol.ADT) (uniqsym.ADT, error) {
-	if progNS == "" {
-		return uniqsym.New(name), nil
+func TypeQN(progNS uniqsym.ADT, name symbol.ADT) uniqsym.ADT {
+	if progNS == (uniqsym.ADT{}) {
+		return uniqsym.New(name)
 	}
-	ns, err := uniqsym.ConvertFromString(progNS)
-	if err != nil {
-		return uniqsym.ADT{}, fmt.Errorf("invalid program namespace: %w", err)
-	}
-	return ns.New(name), nil
+	return progNS.New(name)
 }

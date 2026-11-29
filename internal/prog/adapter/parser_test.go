@@ -22,6 +22,12 @@ proc type ProcA { tensor { one } { plus { @ok { one } @fail { link PoolA } } } }
 	if len(spec.Pools) != 1 || len(spec.Procs) != 1 {
 		t.Fatalf("unexpected definition counts: pools=%d procs=%d", len(spec.Pools), len(spec.Procs))
 	}
+	if spec.Pools[0].TypeName != "PoolA" {
+		t.Fatalf("unexpected pool type name: %q", spec.Pools[0].TypeName)
+	}
+	if spec.Procs[0].TypeName != "ProcA" {
+		t.Fatalf("unexpected proc type name: %q", spec.Procs[0].TypeName)
+	}
 	if _, ok := spec.Pools[0].TypeExpr.(pooltypedef.PlusSpec); !ok {
 		t.Fatalf("unexpected pool expression type: %T", spec.Pools[0].TypeExpr)
 	}

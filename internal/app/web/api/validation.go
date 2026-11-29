@@ -30,9 +30,13 @@ func (dto AnyTermVarSpec) Validate() error {
 }
 func validateTermAssetVars(value any) error {
 	variables, ok := value.([]AnyTermVarSpec)
-	if !ok || variables == nil { return errors.New("asset_vars must be present") }
+	if !ok || variables == nil {
+		return errors.New("asset_vars must be present")
+	}
 	for i, variable := range variables {
-		if err := variable.Validate(); err != nil { return fmt.Errorf("asset_vars[%d]: %w", i, err) }
+		if err := variable.Validate(); err != nil {
+			return fmt.Errorf("asset_vars[%d]: %w", i, err)
+		}
 	}
 	return nil
 }

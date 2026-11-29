@@ -1,4 +1,4 @@
-import "../any/root.tsp";
+import "../any/prog/root-ref.tsp";
 import "./type/def.tsp";
 
 namespace OrgLang.Pool;
@@ -8,7 +8,7 @@ model CreateProgramRequest {
 }
 
 model CreateProgramResponse {
-  prog_ref: Any.ProgRef;
+  prog_ref: Any.Prog.RootRef;
 }
 
 model CreateTypeDefinitionRequest {

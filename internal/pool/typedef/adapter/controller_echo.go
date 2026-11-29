@@ -82,7 +82,7 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
-	typeID, progRef, err := h.api.Create(c.Request().Context(), expectedRoot, typedef.DefSpec{TypeQN: qn, TypeExpr: expr})
+	typeID, progRef, err := h.api.CreateTypeDefinition(c.Request().Context(), expectedRoot, typedef.DefSpec{TypeQN: qn, TypeExpr: expr})
 	if errors.Is(err, progroot.ErrConcurrentModification) {
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	}

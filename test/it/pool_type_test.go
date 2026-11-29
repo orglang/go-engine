@@ -19,10 +19,15 @@ func TestIntegrationCreatePoolProgram(t *testing.T) {
 	require.NoError(t, err)
 
 	providerTypeQN := fmt.Sprintf("integration.pool.provider.%s", xid.New().String())
-	progID, progRN := createPoolProgram(t, client, providerTypeQN)
-
-	require.NotEmpty(t, progID)
-	require.EqualValues(t, 1, progRN)
+	createdProgram, err := client.CreatePoolProgramWithResponse(
+		t.Context(),
+		api.CreatePoolProgramJSONRequestBody{TypeQn: providerTypeQN},
+	)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
+	require.NotNil(t, createdProgram.JSON201)
+	require.NotEmpty(t, createdProgram.JSON201.ProgRef.ProgId)
+	require.EqualValues(t, 1, createdProgram.JSON201.ProgRef.ProgRn)
 }
 
 func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {

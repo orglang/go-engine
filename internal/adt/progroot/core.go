@@ -30,13 +30,12 @@ func New() RootRef {
 
 // TypeQN qualifies a local Type Definition name with its Program namespace.
 func TypeQN(progNS string, name symbol.ADT) (uniqsym.ADT, error) {
-	fullName := string(name)
-	if progNS != "" {
-		fullName = progNS + "." + fullName
+	if progNS == "" {
+		return uniqsym.New(name), nil
 	}
-	qn, err := uniqsym.ConvertFromString(fullName)
+	ns, err := uniqsym.ConvertFromString(progNS)
 	if err != nil {
-		return uniqsym.ADT{}, fmt.Errorf("invalid qualified type name: %w", err)
+		return uniqsym.ADT{}, fmt.Errorf("invalid program namespace: %w", err)
 	}
-	return qn, nil
+	return ns.New(name), nil
 }

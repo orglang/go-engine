@@ -53,6 +53,6 @@ type generatedServer struct {
 	handler GeneratedController
 }
 
-func (s generatedServer) CreatePoolTermDeclaration(c *echo.Context) error {
-	return s.handler.CreatePoolTermDeclaration(c)
+func (s generatedServer) CreatePoolTermDeclaration(c *echo.Context, progID string, params webapi.CreatePoolTermDeclarationParams) error {
+	return s.handler.CreatePoolTermDeclaration(c, progID, params)
 }

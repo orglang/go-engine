@@ -28,13 +28,13 @@ remain internal to the harness.
         t.Parallel()
 
         h := newTestHarness(t)
-        response, err := h.Client.Get(h.BaseURL + "/")
+        response, err := h.Client.Get(h.BaseURL + \"/\")
         if err != nil {
             t.Fatal(err)
         }
         defer response.Body.Close()
         if response.StatusCode != http.StatusOK {
-            t.Fatalf("status = %d, want %d", response.StatusCode, http.StatusOK)
+            t.Fatalf(\"status = %d, want %d\", response.StatusCode, http.StatusOK)
         }
     }
 
@@ -60,7 +60,8 @@ Per-test cleanup runs in this order:
 
 1. Close the `httptest.NewTestServer` (registered by the standard library).
 2. Stop the application and its connection pools.
-3. Terminate any remaining sessions and drop the test database.
+3. Drop the test database. If application connections remain open, dropping the
+   database fails and reports the leaked-session problem.
 
 The shared container is terminated by `TestMain` after all tests finish. Use
 `go test -timeout` to set the overall test-process deadline; use `-parallel`

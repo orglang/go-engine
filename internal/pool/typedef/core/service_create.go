@@ -46,7 +46,7 @@ func (s *service) CreateTypeDefinition(ctx context.Context, expectedRoot progroo
 		if err != nil {
 			return err
 		}
-		newDef.TypeQN = progroot.TypeQN(progRec.ProgNS, spec.TypeName)
+		newDef.TypeQN = progroot.TypeQN(progRec.ProgNS, spec.TypeQN.Sym())
 		newDef.ProgRef = progRec.ProgRef
 		return s.typeDefRepo.AddRec(txCtx, conn, newDef)
 	})

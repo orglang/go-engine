@@ -108,6 +108,13 @@ func TestIntegrationTypedefCreateRollsBackAllRepositories(t *testing.T) {
 			t.Errorf("%s contains %d rows after failed Type Definition creation, want %d", table, count, want)
 		}
 	}
+	var revision int64
+	if err := verifyConn.QueryRow(ctx, "SELECT prog_rn FROM pool_prog_roots WHERE prog_id = $1", progRef.ProgID.String()).Scan(&revision); err != nil {
+		t.Fatalf("read Program revision after rollback: %v", err)
+	}
+	if revision != 1 {
+		t.Errorf("Program revision after failed Type Definition creation = %d, want 1", revision)
+	}
 }
 
 func TestIntegrationTypedefCreatePersistsAllRepositories(t *testing.T) {
@@ -122,7 +129,7 @@ func TestIntegrationTypedefCreatePersistsAllRepositories(t *testing.T) {
 	}
 	_, err = conn.Exec(ctx, `
 		CREATE EXTENSION IF NOT EXISTS ltree;
-		CREATE TEMP TABLE pool_prog_roots (prog_id varchar PRIMARY KEY, prog_rn bigint NOT NULL);
+		CREATE TEMP TABLE pool_prog_roots (prog_id varchar PRIMARY KEY, prog_rn bigint NOT NULL, provider_type_qn ltree);
 		CREATE TEMP TABLE pool_prog_binds (
 			prog_qn ltree UNIQUE,
 			prog_id varchar,

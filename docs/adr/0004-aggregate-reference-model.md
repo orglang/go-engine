@@ -49,6 +49,8 @@ Identity Program и принадлежащих ему сущностей раз�
 
 Отдельные `TypeRN` и `TermRN` в целевой модели не вводятся. Команды с optimistic concurrency используют expected `ProgRN`.
 
+Wire references that carry `ProgRN` (such as `Any.TypeRef` and `Any.TermRef`) combine an entity identity with the revision of its owning Program aggregate. They are not plain identity values, and `ProgRN` is not a separate Type or Term revision.
+
 ## 2. QN и единое пространство имён
 
 QN принадлежит непосредственно Type или Term. Program собственного QN не имеет.

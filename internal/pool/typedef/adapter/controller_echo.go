@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 	"reflect"
+	"strconv"
 
 	"github.com/labstack/echo/v5"
 
@@ -61,6 +62,10 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
+	revision, err := strconv.ParseInt(c.QueryParam("rn"), 10, 64)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, "invalid program revision")
+	}
 	var dto webapi.PoolCreateTypeDefinitionRequest
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
@@ -76,7 +81,11 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	typeID, progRef, err := h.api.Create(c.Request().Context(), progID, typedef.DefSpec{TypeQN: qn, TypeExpr: expr})
+	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
+	typeID, progRef, err := h.api.Create(c.Request().Context(), expectedRoot, typedef.DefSpec{TypeQN: qn, TypeExpr: expr})
+	if errors.Is(err, progroot.ErrConcurrentModification) {
+		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	}
 	if errors.Is(err, progroot.ErrDoesNotExist) {
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
 	}

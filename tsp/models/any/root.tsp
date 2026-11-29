@@ -6,8 +6,3 @@ model RootRef {
   exec_rn: int64;
 }
 
-/** Program aggregate identity and revision. */
-model ProgRef {
-  prog_id: string;
-  prog_rn: int64;
-}

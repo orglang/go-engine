@@ -67,7 +67,7 @@ op createPoolProgram(
   @body request: Pool.CreateProgramRequest,
 ): Created<Pool.CreateProgramResponse>;
 
-/** Add a Type Definition to an existing Pool Program. */
+/** Add a Type Definition to an existing Pool Program at the expected revision. */
 @post
 @route("/pools/programs/{progId}/type-definitions")
 op createPoolTypeDefinition(
@@ -128,7 +128,7 @@ op createProcProgram(
   @body request: Proc.CreateProgramRequest,
 ): Created<Proc.CreateProgramResponse>;
 
-/** Add a Type Definition to an existing Proc Program. */
+/** Add a Type Definition to an existing Proc Program at the expected revision. */
 @post
 @route("/procs/programs/{progId}/type-definitions")
 op createProcessTypeDefinition(

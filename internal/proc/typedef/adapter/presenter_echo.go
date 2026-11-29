@@ -59,7 +59,11 @@ func (p *echoPresenter) PostOne(c *echo.Context) error {
 		p.log.Error("conversion failed", slog.Any("dto", dto))
 		return err
 	}
-	progRef, err := p.api.CreateProgram(ctx, dto.TypeName)
+	progNS, err := uniqsym.ConvertFromString(dto.TypeName)
+	if err != nil {
+		return err
+	}
+	progRef, err := p.api.CreateProgram(ctx, progNS)
 	if err != nil {
 		return err
 	}

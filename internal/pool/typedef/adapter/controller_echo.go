@@ -106,7 +106,7 @@ func poolTypeDefSpecToCore(dto webapi.PoolTypeDefSpec) (typedef.DefSpec, error) 
 	if err != nil {
 		return typedef.DefSpec{}, err
 	}
-	return typedef.DefSpec{TypeQN: uniqsym.New(name), TypeExpr: expr}, nil
+	return typedef.DefSpec{TypeName: name, TypeExpr: expr}, nil
 }
 
 func poolTypeExprToCore(dto webapi.PoolTypeExprSpec) (typedef.ExprSpec, error) {

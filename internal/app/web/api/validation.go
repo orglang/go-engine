@@ -1,6 +1,8 @@
 package api
 
 import (
+	"errors"
+	"fmt"
 	"regexp"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
@@ -43,5 +45,45 @@ func (dto ProcTypeDefSpec) Validate() error {
 func (dto PoolTypeDefSpec) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TypeName, nameRules...),
+	)
+}
+
+func (dto AnyTermVarSpec) Validate() error {
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.CommPh, validation.Required),
+		validation.Field(&dto.TypeQn, qualifiedNameRules...),
+	)
+}
+
+func validateTermAssetVars(value interface{}) error {
+	variables, ok := value.([]AnyTermVarSpec)
+	if !ok || variables == nil {
+		return errors.New("asset_vars must be present")
+	}
+	for i, variable := range variables {
+		if err := variable.Validate(); err != nil {
+			return fmt.Errorf("asset_vars[%d]: %w", i, err)
+		}
+	}
+	return nil
+}
+
+func (dto ProcCreateTermDeclarationRequest) Validate() error {
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.TermQn, qualifiedNameRules...),
+		validation.Field(&dto.LiabVar, validation.By(func(interface{}) error {
+			return dto.LiabVar.Validate()
+		})),
+		validation.Field(&dto.AssetVars, validation.By(validateTermAssetVars)),
+	)
+}
+
+func (dto PoolCreateTermDeclarationRequest) Validate() error {
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.TermQn, qualifiedNameRules...),
+		validation.Field(&dto.LiabVar, validation.By(func(interface{}) error {
+			return dto.LiabVar.Validate()
+		})),
+		validation.Field(&dto.AssetVars, validation.By(validateTermAssetVars)),
 	)
 }

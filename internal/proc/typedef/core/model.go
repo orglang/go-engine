@@ -8,13 +8,15 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
+// DefSpec describes a Type Definition to be created in a Program.
 type DefSpec struct {
-	TypeQN   uniqsym.ADT
+	TypeName symbol.ADT
 	TypeExpr ExprSpec
 }
 
-type CreateSpec struct {
-	TypeName symbol.ADT
+// StoredDefSpec describes a persisted Type Definition using its fully qualified name.
+type StoredDefSpec struct {
+	TypeQN   uniqsym.ADT
 	TypeExpr ExprSpec
 }
 
@@ -28,7 +30,7 @@ type DefRec struct {
 type DefSnap struct {
 	TypeID  identity.ADT
 	ProgRef progroot.RootRef
-	DefSpec DefSpec
+	DefSpec StoredDefSpec
 }
 
 type Context struct {

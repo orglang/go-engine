@@ -1,84 +1,70 @@
 package it
 
 import (
-	"bytes"
-	"encoding/json"
+	"context"
 	"fmt"
 	"net/http"
+	"strconv"
 	"testing"
 
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
+
+	"orglang/go-engine/internal/lib/e2e/api"
 )
 
 func TestIntegrationCreateProgramAndAttachPoolType(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
+	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	require.NoError(t, err)
+
 	providerTypeQN := fmt.Sprintf("integration.pool.provider.%s", xid.New().String())
 	typeQN := fmt.Sprintf("integration.pool.type.%s", xid.New().String())
 
-	programPayload, err := json.Marshal(map[string]string{"type_qn": providerTypeQN})
-	require.NoError(t, err)
-	programRequest, err := http.NewRequestWithContext(
+	createdProgram, err := client.CreatePoolProgramWithResponse(
 		t.Context(),
-		http.MethodPost,
-		h.BaseURL+"/api/v1/pools/programs",
-		bytes.NewReader(programPayload),
+		api.CreatePoolProgramJSONRequestBody{TypeQn: providerTypeQN},
 	)
 	require.NoError(t, err)
-	programRequest.Header.Set("Content-Type", "application/json")
-	programResponse, err := h.Client.Do(programRequest)
-	require.NoError(t, err)
-	defer func() { require.NoError(t, programResponse.Body.Close()) }()
-	require.Equal(t, http.StatusCreated, programResponse.StatusCode)
+	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
+	require.NotNil(t, createdProgram.JSON201)
+	require.NotEmpty(t, createdProgram.JSON201.ProgRef.ProgId)
+	require.EqualValues(t, 1, createdProgram.JSON201.ProgRef.ProgRn)
 
-	var createdProgram struct {
-		ProgRef programReference `json:"prog_ref"`
+	var expr api.PoolTypeExprSpec
+	require.NoError(t, expr.FromPoolTypeOneSpec(api.PoolTypeOneSpec{}))
+	typeDefinitionBody := api.CreatePoolTypeDefinitionJSONRequestBody{
+		Spec: api.PoolTypeDefSpec{Qn: typeQN, Expr: expr},
 	}
-	require.NoError(t, json.NewDecoder(programResponse.Body).Decode(&createdProgram))
-	require.NotEmpty(t, createdProgram.ProgRef.ProgID)
-	require.EqualValues(t, 1, createdProgram.ProgRef.ProgRN)
-
-	typeDefinitionPayload, err := json.Marshal(map[string]any{
-		"spec": map[string]any{
-			"qn":   typeQN,
-			"expr": map[string]any{"kind": "one"},
-		},
-	})
-	require.NoError(t, err)
-	typeDefinitionURL := fmt.Sprintf("%s/api/v1/pools/programs/%s/type-definitions?rn=%d", h.BaseURL, createdProgram.ProgRef.ProgID, createdProgram.ProgRef.ProgRN)
-	typeDefinitionRequest, err := http.NewRequestWithContext(
-		t.Context(),
-		http.MethodPost,
-		typeDefinitionURL,
-		bytes.NewReader(typeDefinitionPayload),
-	)
-	require.NoError(t, err)
-	typeDefinitionRequest.Header.Set("Content-Type", "application/json")
-	typeDefinitionResponse, err := h.Client.Do(typeDefinitionRequest)
-	require.NoError(t, err)
-	defer func() { require.NoError(t, typeDefinitionResponse.Body.Close()) }()
-	require.Equal(t, http.StatusCreated, typeDefinitionResponse.StatusCode)
-
-	var createdTypeDefinition struct {
-		TypeID  string           `json:"type_id"`
-		ProgRef programReference `json:"prog_ref"`
+	withRevision := func(revision int64) api.RequestEditorFn {
+		return func(_ context.Context, req *http.Request) error {
+			query := req.URL.Query()
+			query.Set("rn", strconv.FormatInt(revision, 10))
+			req.URL.RawQuery = query.Encode()
+			return nil
+		}
 	}
-	require.NoError(t, json.NewDecoder(typeDefinitionResponse.Body).Decode(&createdTypeDefinition))
-	require.NotEmpty(t, createdTypeDefinition.TypeID)
-	require.Equal(t, createdProgram.ProgRef.ProgID, createdTypeDefinition.ProgRef.ProgID)
-	require.EqualValues(t, 2, createdTypeDefinition.ProgRef.ProgRN)
 
-	staleRequest, err := http.NewRequestWithContext(
+	createdTypeDefinition, err := client.CreatePoolTypeDefinitionWithResponse(
 		t.Context(),
-		http.MethodPost,
-		typeDefinitionURL,
-		bytes.NewReader(typeDefinitionPayload),
+		createdProgram.JSON201.ProgRef.ProgId,
+		typeDefinitionBody,
+		withRevision(createdProgram.JSON201.ProgRef.ProgRn),
 	)
 	require.NoError(t, err)
-	staleRequest.Header.Set("Content-Type", "application/json")
-	staleResponse, err := h.Client.Do(staleRequest)
+	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode())
+	require.NotNil(t, createdTypeDefinition.JSON201)
+	require.NotEmpty(t, createdTypeDefinition.JSON201.TypeId)
+	require.Equal(t, createdProgram.JSON201.ProgRef.ProgId, createdTypeDefinition.JSON201.ProgRef.ProgId)
+	require.EqualValues(t, 2, createdTypeDefinition.JSON201.ProgRef.ProgRn)
+
+	staleResponse, err := client.CreatePoolTypeDefinitionWithResponse(
+		t.Context(),
+		createdProgram.JSON201.ProgRef.ProgId,
+		typeDefinitionBody,
+		withRevision(createdProgram.JSON201.ProgRef.ProgRn),
+	)
 	require.NoError(t, err)
-	defer func() { require.NoError(t, staleResponse.Body.Close()) }()
-	require.Equal(t, http.StatusConflict, staleResponse.StatusCode)
+	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())
 }

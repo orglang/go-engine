@@ -49,8 +49,8 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		if got := api.ctx.Value(poolRequestContextKey{}); got != "request-context" {
 			t.Fatalf("API did not receive request context: got %v", got)
 		}
-		if api.expectedRoot.ProgID != progID || api.expectedRoot.ProgRN != 10 {
-			t.Fatalf("unexpected expected Program reference: %+v", api.expectedRoot)
+		if api.progRef.ProgID != progID || api.progRef.ProgRN != 10 {
+			t.Fatalf("unexpected expected Program reference: %+v", api.progRef)
 		}
 		if got := symbol.ConvertToString(api.spec.TermName); got != "PoolTerm" {
 			t.Errorf("unexpected term qn: got %q", got)
@@ -113,11 +113,11 @@ type poolDecAPIStub struct {
 	core.API
 	called       bool
 	spec         core.DecSpec
-	expectedRoot progroot.RootRef
+	progRef progroot.RootRef
 	ctx          context.Context
 }
 
-func (s *poolDecAPIStub) Create(ctx context.Context, expectedRoot progroot.RootRef, spec core.DecSpec) (identity.ADT, progroot.RootRef, error) {
-	s.called, s.spec, s.expectedRoot, s.ctx = true, spec, expectedRoot, ctx
-	return identity.New(), progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: expectedRoot.ProgRN + 1}, nil
+func (s *poolDecAPIStub) Create(ctx context.Context, progRef progroot.RootRef, spec core.DecSpec) (identity.ADT, progroot.RootRef, error) {
+	s.called, s.spec, s.progRef, s.ctx = true, spec, progRef, ctx
+	return identity.New(), progroot.RootRef{ProgID: progRef.ProgID, ProgRN: progRef.ProgRN + 1}, nil
 }

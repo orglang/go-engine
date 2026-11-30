@@ -48,8 +48,8 @@ func (h *DefinitionController) GetProcessDefinition(c *echo.Context, id string, 
 	return c.JSON(http.StatusOK, dto)
 }
 
-func (h *DefinitionController) CreateProcessTermDefinition(c *echo.Context, descId string, params webapi.CreateProcessTermDefinitionParams) error {
-	descID, err := identity.ConvertFromString(descId)
+func (h *DefinitionController) CreateProcessTermDefinition(c *echo.Context, descID string, params webapi.CreateProcessTermDefinitionParams) error {
+	descID, err := identity.ConvertFromString(descID)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}

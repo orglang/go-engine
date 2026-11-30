@@ -1,5 +1,5 @@
 import "../../any/identifiers.tsp";
-import "../../any/prog/root.tsp";
+import "../../any/desc/root.tsp";
 import "../../any/exec/root.tsp";
 
 namespace OrgLang.Pool.Term;
@@ -26,4 +26,4 @@ model AcquireSpec { comm_ph: Any.Symbol; cont_expr: ExprSpec; }
 model ReleaseSpec { comm_ph: Any.Symbol; }
 model AcceptSpec { comm_ph: Any.Symbol; cont_expr: ExprSpec; }
 model DetachSpec { comm_ph: Any.Symbol; }
-model SpawnSpec { proc_term_id: Any.Identity; proc_prog_ref: Any.Prog.RootRef; proc_exec_refs: Any.Exec.RootRef[]; }
+model SpawnSpec { proc_term_id: Any.Identity; proc_desc_ref: Any.Desc.RootRef; proc_exec_refs: Any.Exec.RootRef[]; }

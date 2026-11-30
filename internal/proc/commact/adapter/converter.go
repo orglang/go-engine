@@ -3,8 +3,8 @@ package adapter
 import (
 	"fmt"
 
-	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 

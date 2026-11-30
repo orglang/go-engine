@@ -4,37 +4,37 @@
 package adapter
 
 import (
-	execroot "orglang/go-engine/internal/adt/execroot"
-	execvar "orglang/go-engine/internal/adt/execvar"
-	identity "orglang/go-engine/internal/adt/identity"
+	core3 "orglang/go-engine/internal/adt/execroot/core"
+	core2 "orglang/go-engine/internal/adt/execvar/core"
+	core1 "orglang/go-engine/internal/adt/identity/core"
 	core "orglang/go-engine/internal/proc/execeval/core"
 )
 
 func init() {
 	DataFromEvalRec = func(source core.EvalRec) EvalRec {
 		var adapterEvalRec EvalRec
-		adapterEvalRec.ExecID = identity.ConvertToString(source.RootRef.ExecID)
+		adapterEvalRec.ExecID = core1.ConvertToString(source.RootRef.ExecID)
 		adapterEvalRec.ExecRN = int64(source.RootRef.ExecRN)
 		adapterEvalRec.LiabMode = int16(source.LiabMode)
 		return adapterEvalRec
 	}
 	DataToEvalRec = func(source EvalRec) (core.EvalRec, error) {
 		var coreEvalRec core.EvalRec
-		execrootRootRef, err := dataToRootRef(source)
+		coreRootRef, err := dataToRootRef(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.RootRef = execrootRootRef
-		coreEvalRec.LiabMode = execvar.Mode(source.LiabMode)
+		coreEvalRec.RootRef = coreRootRef
+		coreEvalRec.LiabMode = core2.Mode(source.LiabMode)
 		return coreEvalRec, nil
 	}
-	dataToRootRef = func(source EvalRec) (execroot.RootRef, error) {
-		var execrootRootRef execroot.RootRef
-		identityADT, err := identity.ConvertFromString(source.ExecID)
+	dataToRootRef = func(source EvalRec) (core3.RootRef, error) {
+		var coreRootRef core3.RootRef
+		coreADT, err := core1.ConvertFromString(source.ExecID)
 		if err != nil {
-			return execrootRootRef, err
+			return coreRootRef, err
 		}
-		execrootRootRef.ExecID = identityADT
-		return execrootRootRef, nil
+		coreRootRef.ExecID = coreADT
+		return coreRootRef, nil
 	}
 }

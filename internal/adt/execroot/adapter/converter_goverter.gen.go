@@ -4,20 +4,20 @@
 package adapter
 
 import (
-	execroot "orglang/go-engine/internal/adt/execroot"
-	identity "orglang/go-engine/internal/adt/identity"
-	seqnum "orglang/go-engine/internal/adt/seqnum"
+	core "orglang/go-engine/internal/adt/execroot/core"
+	core1 "orglang/go-engine/internal/adt/identity/core"
+	core2 "orglang/go-engine/internal/adt/seqnum/core"
 	uniqsym "orglang/go-engine/internal/adt/uniqsym"
 )
 
 func init() {
-	DataFromRef = func(source execroot.RootRef) RootRef {
+	DataFromRef = func(source core.RootRef) RootRef {
 		var adapterRootRef RootRef
-		adapterRootRef.ExecID = identity.ConvertToString(source.ExecID)
-		adapterRootRef.ExecRN = seqnum.ConvertToInt(source.ExecRN)
+		adapterRootRef.ExecID = core1.ConvertToString(source.ExecID)
+		adapterRootRef.ExecRN = core2.ConvertToInt(source.ExecRN)
 		return adapterRootRef
 	}
-	DataFromRefs = func(source []execroot.RootRef) ([]RootRef, error) {
+	DataFromRefs = func(source []core.RootRef) ([]RootRef, error) {
 		var adapterRootRefList []RootRef
 		if source != nil {
 			adapterRootRefList = make([]RootRef, len(source))
@@ -27,42 +27,42 @@ func init() {
 		}
 		return adapterRootRefList, nil
 	}
-	DataToRef = func(source RootRef) (execroot.RootRef, error) {
-		var execrootRootRef execroot.RootRef
-		identityADT, err := identity.ConvertFromString(source.ExecID)
+	DataToRef = func(source RootRef) (core.RootRef, error) {
+		var coreRootRef core.RootRef
+		coreADT, err := core1.ConvertFromString(source.ExecID)
 		if err != nil {
-			return execrootRootRef, err
+			return coreRootRef, err
 		}
-		execrootRootRef.ExecID = identityADT
-		execrootRootRef.ExecRN = seqnum.ConvertFromInt(source.ExecRN)
-		return execrootRootRef, nil
+		coreRootRef.ExecID = coreADT
+		coreRootRef.ExecRN = core2.ConvertFromInt(source.ExecRN)
+		return coreRootRef, nil
 	}
-	DataToRefMap = func(source map[uniqsym.ADT]RootRef) (map[uniqsym.ADT]execroot.RootRef, error) {
-		var mapUniqsymADTExecrootRootRef map[uniqsym.ADT]execroot.RootRef
+	DataToRefMap = func(source map[uniqsym.ADT]RootRef) (map[uniqsym.ADT]core.RootRef, error) {
+		var mapUniqsymADTCoreRootRef map[uniqsym.ADT]core.RootRef
 		if source != nil {
-			mapUniqsymADTExecrootRootRef = make(map[uniqsym.ADT]execroot.RootRef, len(source))
+			mapUniqsymADTCoreRootRef = make(map[uniqsym.ADT]core.RootRef, len(source))
 			for key, value := range source {
-				execrootRootRef, err := DataToRef(value)
+				coreRootRef, err := DataToRef(value)
 				if err != nil {
 					return nil, err
 				}
-				mapUniqsymADTExecrootRootRef[key] = execrootRootRef
+				mapUniqsymADTCoreRootRef[key] = coreRootRef
 			}
 		}
-		return mapUniqsymADTExecrootRootRef, nil
+		return mapUniqsymADTCoreRootRef, nil
 	}
-	DataToRefs = func(source []RootRef) ([]execroot.RootRef, error) {
-		var execrootRootRefList []execroot.RootRef
+	DataToRefs = func(source []RootRef) ([]core.RootRef, error) {
+		var coreRootRefList []core.RootRef
 		if source != nil {
-			execrootRootRefList = make([]execroot.RootRef, len(source))
+			coreRootRefList = make([]core.RootRef, len(source))
 			for i := 0; i < len(source); i++ {
-				execrootRootRef, err := DataToRef(source[i])
+				coreRootRef, err := DataToRef(source[i])
 				if err != nil {
 					return nil, err
 				}
-				execrootRootRefList[i] = execrootRootRef
+				coreRootRefList[i] = coreRootRef
 			}
 		}
-		return execrootRootRefList, nil
+		return coreRootRefList, nil
 	}
 }

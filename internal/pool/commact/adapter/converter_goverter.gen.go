@@ -4,9 +4,9 @@
 package adapter
 
 import (
-	execroot "orglang/go-engine/internal/adt/execroot"
-	identity "orglang/go-engine/internal/adt/identity"
-	seqnum "orglang/go-engine/internal/adt/seqnum"
+	core3 "orglang/go-engine/internal/adt/execroot/core"
+	core1 "orglang/go-engine/internal/adt/identity/core"
+	core2 "orglang/go-engine/internal/adt/seqnum/core"
 	core "orglang/go-engine/internal/pool/commact/core"
 	adapter "orglang/go-engine/internal/pool/execeval/adapter"
 )
@@ -14,22 +14,22 @@ import (
 func init() {
 	DataToPubRec = func(source ActRec) (core.PubRec, error) {
 		var corePubRec core.PubRec
-		identityADT, err := identity.ConvertFromString(source.CommID)
+		coreADT, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.CommID = identityADT
-		corePubRec.ActNr = seqnum.ConvertFromInt(source.ActNr)
-		execrootRootRef, err := DataToRootRef(source)
+		corePubRec.CommID = coreADT
+		corePubRec.ActNr = core2.ConvertFromInt(source.ActNr)
+		coreRootRef, err := DataToRootRef(source)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.RootRef = execrootRootRef
-		identityADT2, err := identity.ConvertFromString(source.ChnlID)
+		corePubRec.RootRef = coreRootRef
+		coreADT2, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.ChnlID = identityADT2
+		corePubRec.ChnlID = coreADT2
 		coreExprRec, err := adapter.DataToExprRec(source.Expr)
 		if err != nil {
 			return corePubRec, err
@@ -37,34 +37,34 @@ func init() {
 		corePubRec.ValExpr = coreExprRec
 		return corePubRec, nil
 	}
-	DataToRootRef = func(source ActRec) (execroot.RootRef, error) {
-		var execrootRootRef execroot.RootRef
-		identityADT, err := identity.ConvertFromString(source.ExecID)
+	DataToRootRef = func(source ActRec) (core3.RootRef, error) {
+		var coreRootRef core3.RootRef
+		coreADT, err := core1.ConvertFromString(source.ExecID)
 		if err != nil {
-			return execrootRootRef, err
+			return coreRootRef, err
 		}
-		execrootRootRef.ExecID = identityADT
-		execrootRootRef.ExecRN = seqnum.ConvertFromInt(source.ExecRN)
-		return execrootRootRef, nil
+		coreRootRef.ExecID = coreADT
+		coreRootRef.ExecRN = core2.ConvertFromInt(source.ExecRN)
+		return coreRootRef, nil
 	}
 	DataToSubRec = func(source ActRec) (core.SubRec, error) {
 		var coreSubRec core.SubRec
-		identityADT, err := identity.ConvertFromString(source.CommID)
+		coreADT, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.CommID = identityADT
-		coreSubRec.ActNr = seqnum.ConvertFromInt(source.ActNr)
-		execrootRootRef, err := DataToRootRef(source)
+		coreSubRec.CommID = coreADT
+		coreSubRec.ActNr = core2.ConvertFromInt(source.ActNr)
+		coreRootRef, err := DataToRootRef(source)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.RootRef = execrootRootRef
-		identityADT2, err := identity.ConvertFromString(source.ChnlID)
+		coreSubRec.RootRef = coreRootRef
+		coreADT2, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.ChnlID = identityADT2
+		coreSubRec.ChnlID = coreADT2
 		coreExprRec, err := adapter.DataToExprRec(source.Expr)
 		if err != nil {
 			return coreSubRec, err

@@ -2,8 +2,8 @@ package adapter
 
 import (
 	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
-	execvar "orglang/go-engine/internal/adt/execvar/core"
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 )

@@ -7,7 +7,7 @@ import (
 	"github.com/alitto/pond/v2"
 	"github.com/samber/do/v2"
 
-	"orglang/go-engine/internal/adt/execroot"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/ent"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"

@@ -18,7 +18,7 @@ import (
 	termdef "orglang/go-engine/internal/pool/termdef/core"
 )
 
-func (dao *daoEnt) insertSpec(ctx context.Context, conn tx.Conn, spec termdef.ExprSpec) error {
+func (dao *daoEnt) InsertSpec(ctx context.Context, conn tx.Conn, spec termdef.ExprSpec) error {
 	rec, err := termdef.ConvertSpecToRec(spec)
 	if err != nil {
 		return err

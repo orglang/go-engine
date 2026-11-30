@@ -1,7 +1,7 @@
 package adapter
 
 import (
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/seqnum"
 	webapi "orglang/go-engine/internal/app/web/api"
 	execeval "orglang/go-engine/internal/proc/execeval/core"

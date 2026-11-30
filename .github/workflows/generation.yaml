@@ -50,6 +50,7 @@ jobs:
       - name: Install dependencies
         run: mise run deps:install
 
+      # Match specs:gate so OpenAPI is generated from formatted TypeSpec sources.
       - name: Format specs
         run: mise run specs:format
 

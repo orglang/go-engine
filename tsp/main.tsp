@@ -52,7 +52,7 @@ op createPoolProgram(@body request: Pool.CreateProgramRequest): Created<Pool.Cre
 op createPoolTypeDefinition(@path progId: string, @query rn: int64, @body request: Pool.CreateTypeDefinitionRequest): Created<Pool.CreateTypeDefinitionResponse>;
 /** Add a Term Declaration to an existing Pool Program using its expected revision. */
 @post @route("/pools/programs/{progId}/term-declarations")
-op createPoolTermDeclaration(@path progId: string, @query rn: int64, @body request: Pool.CreateTermDeclarationRequest): Created<Pool.CreateTermDeclarationResponse>;
+op createPoolTermDeclaration(@path progId: string, @query @minValue(1) rn: int64, @body request: Pool.CreateTermDeclarationRequest): Created<Pool.CreateTermDeclarationResponse>;
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
 @get @route("/pools/types/{id}")
 op getPoolTypeDefinition(@path id: string, @query rn?: int64): Ok<Pool.Type.DefSnap>;
@@ -83,7 +83,7 @@ op createProcProgram(@body request: Proc.CreateProgramRequest): Created<Proc.Cre
 op createProcessTypeDefinition(@path progId: string, @query rn: int64, @body request: Proc.CreateTypeDefinitionRequest): Created<Proc.CreateTypeDefinitionResponse>;
 /** Add a Term Declaration to an existing Proc Program using its expected revision. */
 @post @route("/procs/programs/{progId}/term-declarations")
-op createProcessTermDeclaration(@path progId: string, @query rn: int64, @body request: Proc.CreateTermDeclarationRequest): Created<Proc.CreateTermDeclarationResponse>;
+op createProcessTermDeclaration(@path progId: string, @query @minValue(1) rn: int64, @body request: Proc.CreateTermDeclarationRequest): Created<Proc.CreateTermDeclarationResponse>;
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
 @get @route("/processes/types/{id}")
 op getProcessTypeDefinition(@path id: string, @query rn?: int64): Ok<Proc.Type.DefSnap>;

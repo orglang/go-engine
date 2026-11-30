@@ -55,12 +55,6 @@ func (s *suite) beforeEach(t *testing.T) {
 	}
 }
 
-// Generated request unions keep their discriminator private. Build them from
-// the same JSON representation sent to the API.
-func poolTypeExpr(kind string, value any) harness.PoolTypeExprSpec {
-	return decodeUnion[harness.PoolTypeExprSpec](kind, value)
-}
-
 func poolTermExpr(kind string, value any) harness.PoolTermExprSpec {
 	return decodeUnion[harness.PoolTermExprSpec](kind, value)
 }
@@ -93,18 +87,30 @@ func (s *suite) waitClose(t *testing.T) {
 	typeName := "pool-type"
 	poolTypeQN := descNS + "." + typeName
 
-	typeSpec := harness.PoolTypeDefSpec{
-		TypeName: typeName,
-		Expr: poolTypeExpr("up", harness.PoolTypeUpSpec{
-			ContExpr: poolTypeExpr("with", harness.PoolTypeWithSpec{
+	fixtureTypeSpec := poolfixture.NewTypeDefinitionSpec(
+		poolfixture.WithTypeName(typeName),
+		poolfixture.WithTypeExpr(poolfixture.TypeExpr{
+			Kind: "up",
+			ContExpr: &poolfixture.TypeExpr{
+				Kind: "with",
 				ProcQns: []string{closerProcQN, waiterProcQN},
-				ContExpr: poolTypeExpr("down", harness.PoolTypeDownSpec{
-					ContExpr: poolTypeExpr("link", harness.PoolTypeLinkSpec{
-						Link: harness.AnyTypeLinkSpec{TypeQn: poolTypeQN},
-					}),
-				}),
-			}),
+				ContExpr: &poolfixture.TypeExpr{
+					Kind: "down",
+					ContExpr: &poolfixture.TypeExpr{
+						Kind: "link",
+						Link: &poolfixture.TypeLink{TypeQn: poolTypeQN},
+					},
+				},
+			},
 		}),
+	)
+	payload, err := json.Marshal(fixtureTypeSpec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var typeSpec harness.PoolTypeDefSpec
+	if err := json.Unmarshal(payload, &typeSpec); err != nil {
+		t.Fatal(err)
 	}
 	createdDescription, err := s.api.CreatePoolDescription(t.Context(), harness.CreatePoolDescriptionJSONRequestBody{DescNs: descNS})
 	if err != nil {

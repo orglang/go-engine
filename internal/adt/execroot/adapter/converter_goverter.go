@@ -7,8 +7,8 @@ import (
 
 // goverter:variables
 // goverter:output:format assign-variable
-// goverter:extend orglang/go-engine/internal/adt/identity:Convert.*
-// goverter:extend orglang/go-engine/internal/adt/seqnum:Convert.*
+// goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
+// goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 var (
 	DataFromRef  func(execroot.RootRef) RootRef
 	DataFromRefs func([]execroot.RootRef) ([]RootRef, error)

@@ -69,7 +69,7 @@ func (dto PoolCreateTermDeclarationRequest) Validate() error {
 }
 
 func (params CreateProcessTermDeclarationParams) Validate() error {
-	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, seqnumadapter.Required...))
 }
 
 func (params CreatePoolTermDeclarationParams) Validate() error {

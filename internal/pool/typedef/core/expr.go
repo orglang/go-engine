@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	"orglang/go-engine/internal/adt/contkey"
-	"orglang/go-engine/internal/adt/polarity"
+	polarity "orglang/go-engine/internal/adt/polarity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 

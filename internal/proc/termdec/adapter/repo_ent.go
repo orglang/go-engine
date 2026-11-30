@@ -266,6 +266,6 @@ func classifyPGError(err error, alreadyExists error) (bool, error) {
 	case "23505":
 		return true, fmt.Errorf("%w: %s", alreadyExists, pgErr.ConstraintName)
 	default:
-		return err, false
+		return false, err
 	}
 }

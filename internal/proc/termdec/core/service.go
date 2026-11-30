@@ -26,12 +26,12 @@ func NewService(termDecRepo Repo, progRootRepo progroot.Repo, typeDefRepo typede
 	return &service{termDecRepo: termDecRepo, progRootRepo: progRootRepo, typeDefRepo: typeDefRepo, transactor: transactor, log: log}
 }
 
-func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spec DecSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
+func (s *service) Create(ctx context.Context, progRef progroot.RootRef, spec DecSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
 	qnAttr := slog.Any("termName", spec.TermName)
-	s.log.Debug("creation started", qnAttr, slog.Any("progRef", expectedRoot), slog.Any("spec", spec))
+	s.log.Debug("creation started", qnAttr, slog.Any("progRef", progRef), slog.Any("spec", spec))
 
 	termID := identity.New()
-	newRoot := progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: seqnum.Next(expectedRoot.ProgRN)}
+	newRoot := progroot.RootRef{ProgID: progRef.ProgID, ProgRN: seqnum.Next(progRef.ProgRN)}
 	assetQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
 		assetQNs = append(assetQNs, assetVar.TypeQN)
@@ -39,11 +39,11 @@ func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spe
 	assetQNs = append(assetQNs, spec.LiabVar.TypeQN)
 
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		progRec, err := s.progRootRepo.GetRec(txCtx, conn, expectedRoot.ProgID)
+		progRec, err := s.progRootRepo.GetRec(txCtx, conn, progRef.ProgID)
 		if err != nil {
 			return err
 		}
-		if err := s.progRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
+		if err := s.progRootRepo.TouchRef(txCtx, conn, progRef); err != nil {
 			return err
 		}
 		typeDefs, err := s.typeDefRepo.SelectEnv(txCtx, conn, assetQNs)
@@ -54,8 +54,8 @@ func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spe
 		if !ok {
 			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
 		}
-		if liabTypeDef.ProgRef.ProgID != expectedRoot.ProgID {
-			return fmt.Errorf("provider type definition does not belong to program %v", expectedRoot.ProgID)
+		if liabTypeDef.ProgRef.ProgID != progRef.ProgID {
+			return fmt.Errorf("provider type definition does not belong to program %v", progRef.ProgID)
 		}
 
 		newLiabVar := termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK}
@@ -65,16 +65,13 @@ func (s *service) Create(ctx context.Context, expectedRoot progroot.RootRef, spe
 			if !ok {
 				return fmt.Errorf("asset type definition does not exist: %v", assetVar.TypeQN)
 			}
-			if typeDef.ProgRef.ProgID != expectedRoot.ProgID {
-				return fmt.Errorf("asset type definition %v does not belong to program %v", assetVar.TypeQN, expectedRoot.ProgID)
-			}
 			newAssetVars = append(newAssetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
 		}
 		newDec := DecRec{TermID: termID, ProgRef: newRoot, TermQN: progRec.ProgNS.New(spec.TermName), LiabVar: newLiabVar, AssetVars: newAssetVars}
 		return s.termDecRepo.AddRec(txCtx, conn, newDec)
 	})
 	if transactErr != nil {
-		s.log.Error("creation failed", qnAttr, slog.Any("progRef", expectedRoot), slog.Any("error", transactErr))
+		s.log.Error("creation failed", qnAttr, slog.Any("progRef", progRef), slog.Any("error", transactErr))
 		return identity.ADT{}, progroot.RootRef{}, transactErr
 	}
 	s.log.Debug("creation succeeded", qnAttr, slog.Any("termID", termID), slog.Any("progRef", newRoot))

@@ -550,8 +550,11 @@ components:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
         expr_ck:
-          type: integer
-          format: int64
+          $ref: '#/components/schemas/Any.Contkey'
+    Any.Contkey:
+      type: integer
+      format: int64
+      description: API contract scalar for a content key.
     Any.Eval.VarSpec:
       type: object
       required:

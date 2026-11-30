@@ -8,7 +8,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 
 	commact "orglang/go-engine/internal/pool/commact/core"

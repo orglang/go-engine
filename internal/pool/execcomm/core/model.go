@@ -1,7 +1,7 @@
 package core
 
 import (
-	"orglang/go-engine/internal/adt/execroot"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/adt/identity"
 	option "orglang/go-engine/internal/adt/option/core"
 	"orglang/go-engine/internal/adt/seqnum"

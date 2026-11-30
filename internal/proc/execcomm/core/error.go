@@ -2,7 +2,7 @@ package core
 
 import (
 	"fmt"
-	"orglang/go-engine/internal/adt/seqnum"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
 func ErrOffsetConflict(got seqnum.ADT) error {

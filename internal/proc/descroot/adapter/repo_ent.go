@@ -63,7 +63,7 @@ func (dao *daoEnt) TouchRef(ctx context.Context, conn tx.Conn, ref descroot.Root
 	updated, err := dao.client.DescRoot.Update().
 		AddDescRn(1).
 		Where(
-			descriptionrootent.ID(ref.DescID.String()),
+			descrootent.ID(ref.DescID.String()),
 			descrootent.DescRn(int64(ref.DescRN)),
 		).
 		Save(entpgx.WithConn(ctx, conn.Pgx))

@@ -24,7 +24,7 @@ func (s *generatedServerStub) GetProcessDefinition(c *echo.Context, id string, p
 	return c.NoContent(http.StatusOK)
 }
 
-func (s *generatedServerStub) CreateProcessTermDefinition(c *echo.Context) error {
+func (s *generatedServerStub) CreateProcessTermDefinition(c *echo.Context, _ string, _ webapi.CreateProcessTermDefinitionParams) error {
 	return c.NoContent(http.StatusCreated)
 }
 

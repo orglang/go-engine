@@ -25,3 +25,11 @@ model CreateTermDeclarationResponse {
   term_id: Any.Identity;
   desc_ref: Any.Desc.RootRef;
 }
+model CreateTermDefinitionRequest {
+  term_id: Any.Identity;
+  spec: Term.DefinitionSpec;
+}
+model CreateTermDefinitionResponse {
+  term_id: Any.Identity;
+  desc_ref: Any.Desc.RootRef;
+}

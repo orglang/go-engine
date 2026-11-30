@@ -2,6 +2,7 @@ import "../any/desc/root.tsp";
 import "../any/identifiers.tsp";
 import "../any/term/var.tsp";
 import "./type/def.tsp";
+import "./term/def.tsp";
 namespace OrgLang.Pool;
 model CreateDescriptionRequest {
   desc_ns: Any.Uniqsym;

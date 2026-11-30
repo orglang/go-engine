@@ -1,7 +1,6 @@
+import "./identifiers.tsp";
+
 namespace OrgLang.Any;
 
-/** A qualified Type name. */
-@minLength(1)
-@maxLength(512)
-@pattern("^[0-9A-Za-z_-]+(\\\\.[0-9A-Za-z_-]+)*$")
-scalar TypeQN extends string;
+/** A qualified Type name; shares the canonical Uniqsym API constraints. */
+scalar TypeQN extends Uniqsym;

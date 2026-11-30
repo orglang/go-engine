@@ -9,7 +9,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"orglang/go-engine/internal/adt/execroot"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/adt/execvar"
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
 	"orglang/go-engine/internal/adt/seqnum"

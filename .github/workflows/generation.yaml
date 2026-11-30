@@ -10,7 +10,6 @@ on:
       - "tsp/**"
       - ".mise/tasks/sources.toml"
       - "internal/app/web/api/**"
-      - "internal/pool/execeval/adapter/**"
       - ".github/workflows/generation.yaml"
   workflow_dispatch:
 

@@ -6,7 +6,7 @@ import (
 	webapi "orglang/go-engine/internal/app/web/api"
 )
 
-const poolTermDeclarationRoute = "/api/v1/pools/programs/:progId/term-declarations"
+const poolTermDeclarationRoute = "/api/v1/pools/descriptions/:descId/term-declarations"
 
 type generatedRouteFilter struct {
 	webapi.EchoRouter
@@ -53,6 +53,6 @@ type generatedServer struct {
 	handler GeneratedController
 }
 
-func (s generatedServer) CreatePoolTermDeclaration(c *echo.Context, progID string, params webapi.CreatePoolTermDeclarationParams) error {
-	return s.handler.CreatePoolTermDeclaration(c, progID, params)
+func (s generatedServer) CreatePoolTermDeclaration(c *echo.Context, descID string, params webapi.CreatePoolTermDeclarationParams) error {
+	return s.handler.CreatePoolTermDeclaration(c, descID, params)
 }

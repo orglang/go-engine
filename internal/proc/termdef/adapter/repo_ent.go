@@ -45,7 +45,7 @@ WHERE term_id = $2
 		return err
 	}
 	if result.RowsAffected() == 0 {
-		return termdef.ErrDoesNotExist(termID)
+		return termdef.ErrDefinitionAlreadyExists
 	}
 	return nil
 }

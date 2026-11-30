@@ -2,8 +2,8 @@
 package core
 
 import (
-	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/seqnum"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
 // RootRef identifies an execution aggregate at a specific OCC revision.

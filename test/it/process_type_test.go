@@ -12,23 +12,23 @@ import (
 	api "orglang/go-engine/test"
 )
 
-func TestIntegrationCreateProcessProgram(t *testing.T) {
+func TestIntegrationCreateProcessDescription(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
 	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
-	progNS := fmt.Sprintf("integration.process.%s", xid.New().String())
-	createdProgram, err := client.CreateProcProgramWithResponse(
+	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
+	createdDescription, err := client.CreateProcDescriptionWithResponse(
 		t.Context(),
-		api.CreateProcProgramJSONRequestBody{ProgNs: progNS},
+		api.CreateProcDescriptionJSONRequestBody{DescNs: descNS},
 	)
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
+	require.Equal(t, http.StatusCreated, createdDescription.StatusCode())
 
-	program := decodeJSON[programResponse](t, createdProgram.Body)
-	require.NotEmpty(t, program.ProgRef.ProgID)
-	require.EqualValues(t, 1, program.ProgRef.ProgRN)
+	description := decodeJSON[descriptionResponse](t, createdDescription.Body)
+	require.NotEmpty(t, description.DescRef.DescID)
+	require.EqualValues(t, 1, description.DescRef.DescRN)
 }
 
 func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
@@ -37,8 +37,8 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
-	progNS := fmt.Sprintf("integration.process.%s", xid.New().String())
-	progID, progRN := createProcessProgram(t, client, progNS)
+	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
+	descID, descRN := createProcessDescription(t, client, descNS)
 
 	var expr api.ProcTypeExprSpec
 	require.NoError(t, expr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}))
@@ -48,8 +48,8 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	createdTypeDefinition, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),
-		progID,
-		&api.CreateProcessTypeDefinitionParams{Rn: progRN},
+		descID,
+		&api.CreateProcessTypeDefinitionParams{Rn: descRN},
 		typeDefinitionBody,
 	)
 	require.NoError(t, err)
@@ -57,8 +57,8 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	typeDefinition := decodeJSON[typeDefinitionResponse](t, createdTypeDefinition.Body)
 	require.NotEmpty(t, typeDefinition.TypeID)
-	require.Equal(t, progID, typeDefinition.ProgRef.ProgID)
-	require.EqualValues(t, 2, typeDefinition.ProgRef.ProgRN)
+	require.Equal(t, descID, typeDefinition.DescRef.DescID)
+	require.EqualValues(t, 2, typeDefinition.DescRef.DescRN)
 
 	gotTypeDefinition, err := client.GetProcessTypeDefinitionWithResponse(
 		t.Context(),
@@ -71,9 +71,9 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	snapshot := decodeJSON[processTypeDefinitionSnapshot](t, gotTypeDefinition.Body)
 	expectedSnapshot := processTypeDefinitionSnapshot{
 		TypeID: typeDefinition.TypeID,
-		ProgRef: programRefResponse{
-			ProgID: progID,
-			ProgRN: 2,
+		DescRef: descriptionRefResponse{
+			DescID: descID,
+			DescRN: 2,
 		},
 		Spec: processTypeDefinitionSpec{
 			TypeName: "Provider",
@@ -84,26 +84,26 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	staleResponse, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),
-		progID,
-		&api.CreateProcessTypeDefinitionParams{Rn: progRN},
+		descID,
+		&api.CreateProcessTypeDefinitionParams{Rn: descRN},
 		typeDefinitionBody,
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())
 }
 
-func createProcessProgram(t *testing.T, client *api.ClientWithResponses, progNS string) (string, int64) {
+func createProcessDescription(t *testing.T, client *api.ClientWithResponses, descNS string) (string, int64) {
 	t.Helper()
 
-	createdProgram, err := client.CreateProcProgramWithResponse(
+	createdDescription, err := client.CreateProcDescriptionWithResponse(
 		t.Context(),
-		api.CreateProcProgramJSONRequestBody{ProgNs: progNS},
+		api.CreateProcDescriptionJSONRequestBody{DescNs: descNS},
 	)
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
+	require.Equal(t, http.StatusCreated, createdDescription.StatusCode())
 
-	program := decodeJSON[programResponse](t, createdProgram.Body)
-	return program.ProgRef.ProgID, program.ProgRef.ProgRN
+	description := decodeJSON[descriptionResponse](t, createdDescription.Body)
+	return description.DescRef.DescID, description.DescRef.DescRN
 }
 
 func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
@@ -112,15 +112,15 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
-	progNS := fmt.Sprintf("integration.process.%s", xid.New().String())
-	progID, progRN := createProcessProgram(t, client, progNS)
+	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
+	descID, descRN := createProcessDescription(t, client, descNS)
 
 	var expr api.ProcTypeExprSpec
 	require.NoError(t, expr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}))
 	createdType, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),
-		progID,
-		&api.CreateProcessTypeDefinitionParams{Rn: progRN},
+		descID,
+		&api.CreateProcessTypeDefinitionParams{Rn: descRN},
 		api.CreateProcessTypeDefinitionJSONRequestBody{
 			Spec: api.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 		},
@@ -128,7 +128,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdType.StatusCode())
 
-	providerQN := progNS + ".Provider"
+	providerQN := descNS + ".Provider"
 	request := api.CreateProcessTermDeclarationJSONRequestBody{
 		TermName:  "implementation",
 		LiabVar:   api.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
@@ -136,7 +136,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	}
 	createdDeclaration, err := client.CreateProcessTermDeclarationWithResponse(
 		t.Context(),
-		progID,
+		descID,
 		&api.CreateProcessTermDeclarationParams{Rn: 2},
 		request,
 	)
@@ -145,12 +145,12 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 
 	created := decodeJSON[termDeclarationResponse](t, createdDeclaration.Body)
 	require.NotEmpty(t, created.TermID)
-	require.Equal(t, progID, created.ProgRef.ProgID)
-	require.EqualValues(t, 3, created.ProgRef.ProgRN)
+	require.Equal(t, descID, created.DescRef.DescID)
+	require.EqualValues(t, 3, created.DescRef.DescRN)
 
 	duplicate, err := client.CreateProcessTermDeclarationWithResponse(
 		t.Context(),
-		progID,
+		descID,
 		&api.CreateProcessTermDeclarationParams{Rn: 3},
 		request,
 	)
@@ -160,18 +160,18 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	request.TermName = "implementationSecond"
 	next, err := client.CreateProcessTermDeclarationWithResponse(
 		t.Context(),
-		progID,
+		descID,
 		&api.CreateProcessTermDeclarationParams{Rn: 3},
 		request,
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, next.StatusCode())
 	nextDeclaration := decodeJSON[termDeclarationResponse](t, next.Body)
-	require.EqualValues(t, 4, nextDeclaration.ProgRef.ProgRN)
+	require.EqualValues(t, 4, nextDeclaration.DescRef.DescRN)
 
 	stale, err := client.CreateProcessTermDeclarationWithResponse(
 		t.Context(),
-		progID,
+		descID,
 		&api.CreateProcessTermDeclarationParams{Rn: 3},
 		request,
 	)
@@ -180,6 +180,6 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 }
 
 type termDeclarationResponse struct {
-	TermID  string             `json:"term_id"`
-	ProgRef programRefResponse `json:"prog_ref"`
+	TermID  string                 `json:"term_id"`
+	DescRef descriptionRefResponse `json:"desc_ref"`
 }

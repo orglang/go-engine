@@ -65,14 +65,14 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		"POST /api/v1/processes/executions/:id/steps",
 		"POST /api/v1/pools/executions",
 		"GET /api/v1/processes/declarations/:id",
-		"POST /api/v1/procs/programs/:progId/term-declarations",
-		"POST /api/v1/pools/programs/:progId/term-declarations",
-		"POST /api/v1/procs/programs",
-		"POST /api/v1/procs/programs/:progId/type-definitions",
-		"POST /api/v1/pools/programs",
-		"POST /api/v1/pools/programs/:progId/type-definitions",
+		"POST /api/v1/procs/descriptions/:descId/term-declarations",
+		"POST /api/v1/pools/descriptions/:descId/term-declarations",
+		"POST /api/v1/procs/descriptions",
+		"POST /api/v1/procs/descriptions/:descId/type-definitions",
+		"POST /api/v1/pools/descriptions",
+		"POST /api/v1/pools/descriptions/:descId/type-definitions",
 		"GET /api/v1/processes/types/:id",
-		"POST /api/v1/programs",
+		"POST /api/v1/descriptions",
 	}
 	for _, route := range required {
 		if _, ok := routes[route]; !ok {

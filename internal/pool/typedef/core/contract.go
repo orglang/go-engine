@@ -4,16 +4,16 @@ import (
 	"context"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 )
 
 type API interface {
-	CreateProgram(context.Context, uniqsym.ADT) (progroot.RootRef, error)
-	CreateTypeDefinition(context.Context, progroot.RootRef, DefSpec) (identity.ADT, progroot.RootRef, error)
+	CreateDescription(context.Context, uniqsym.ADT) (descroot.RootRef, error)
+	CreateTypeDefinition(context.Context, descroot.RootRef, DefSpec) (identity.ADT, descroot.RootRef, error)
 }
 
 type Repo interface {

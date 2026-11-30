@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"log/slog"
 
+	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/progroot"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -16,22 +16,22 @@ import (
 
 type service struct {
 	termDecRepo  Repo
-	progRootRepo progroot.Repo
+	descRootRepo descroot.Repo
 	typeDefRepo  typedef.Repo
 	transactor   tx.Transactor
 	log          *slog.Logger
 }
 
-func NewService(termDecRepo Repo, progRootRepo progroot.Repo, typeDefRepo typedef.Repo, transactor tx.Transactor, log *slog.Logger) API {
-	return &service{termDecRepo: termDecRepo, progRootRepo: progRootRepo, typeDefRepo: typeDefRepo, transactor: transactor, log: log}
+func NewService(termDecRepo Repo, descRootRepo descroot.Repo, typeDefRepo typedef.Repo, transactor tx.Transactor, log *slog.Logger) API {
+	return &service{termDecRepo: termDecRepo, descRootRepo: descRootRepo, typeDefRepo: typeDefRepo, transactor: transactor, log: log}
 }
 
-func (s *service) Create(ctx context.Context, progRef progroot.RootRef, spec DecSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
+func (s *service) Create(ctx context.Context, descRef descroot.RootRef, spec DecSpec) (_ identity.ADT, _ descroot.RootRef, err error) {
 	qnAttr := slog.Any("termName", spec.TermName)
-	s.log.Debug("creation started", qnAttr, slog.Any("progRef", progRef), slog.Any("spec", spec))
+	s.log.Debug("creation started", qnAttr, slog.Any("descRef", descRef), slog.Any("spec", spec))
 
 	termID := identity.New()
-	newRoot := progroot.RootRef{ProgID: progRef.ProgID, ProgRN: seqnum.Next(progRef.ProgRN)}
+	newRoot := descroot.RootRef{DescID: descRef.DescID, DescRN: seqnum.Next(descRef.DescRN)}
 	assetQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
 		assetQNs = append(assetQNs, assetVar.TypeQN)
@@ -39,11 +39,11 @@ func (s *service) Create(ctx context.Context, progRef progroot.RootRef, spec Dec
 	assetQNs = append(assetQNs, spec.LiabVar.TypeQN)
 
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		progRec, err := s.progRootRepo.GetRec(txCtx, conn, progRef.ProgID)
+		descRec, err := s.descRootRepo.GetRec(txCtx, conn, descRef.DescID)
 		if err != nil {
 			return err
 		}
-		if err := s.progRootRepo.TouchRef(txCtx, conn, progRef); err != nil {
+		if err := s.descRootRepo.TouchRef(txCtx, conn, descRef); err != nil {
 			return err
 		}
 		typeDefs, err := s.typeDefRepo.SelectEnv(txCtx, conn, assetQNs)
@@ -54,8 +54,8 @@ func (s *service) Create(ctx context.Context, progRef progroot.RootRef, spec Dec
 		if !ok {
 			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
 		}
-		if liabTypeDef.ProgRef.ProgID != progRef.ProgID {
-			return fmt.Errorf("provider type definition does not belong to program %v", progRef.ProgID)
+		if liabTypeDef.DescRef.DescID != descRef.DescID {
+			return fmt.Errorf("provider type definition does not belong to description %v", descRef.DescID)
 		}
 
 		newLiabVar := termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK}
@@ -67,14 +67,14 @@ func (s *service) Create(ctx context.Context, progRef progroot.RootRef, spec Dec
 			}
 			newAssetVars = append(newAssetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
 		}
-		newDec := DecRec{TermID: termID, ProgRef: newRoot, TermQN: progRec.ProgNS.New(spec.TermName), LiabVar: newLiabVar, AssetVars: newAssetVars}
+		newDec := DecRec{TermID: termID, DescRef: newRoot, TermQN: descRec.DescNS.New(spec.TermName), LiabVar: newLiabVar, AssetVars: newAssetVars}
 		return s.termDecRepo.AddRec(txCtx, conn, newDec)
 	})
 	if transactErr != nil {
-		s.log.Error("creation failed", qnAttr, slog.Any("progRef", progRef), slog.Any("error", transactErr))
-		return identity.ADT{}, progroot.RootRef{}, transactErr
+		s.log.Error("creation failed", qnAttr, slog.Any("descRef", descRef), slog.Any("error", transactErr))
+		return identity.ADT{}, descroot.RootRef{}, transactErr
 	}
-	s.log.Debug("creation succeeded", qnAttr, slog.Any("termID", termID), slog.Any("progRef", newRoot))
+	s.log.Debug("creation succeeded", qnAttr, slog.Any("termID", termID), slog.Any("descRef", newRoot))
 	return termID, newRoot, nil
 }
 

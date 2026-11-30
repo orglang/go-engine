@@ -6,7 +6,7 @@ import (
 
 	"orglang/go-engine/internal/lib/tx"
 
-	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/descroot"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
@@ -20,9 +20,9 @@ func (s *service) Modify(ctx context.Context, snap DefSnap) (_ DefSnap, err erro
 		s.log.Error("modification failed", refAttr)
 		return DefSnap{}, err
 	}
-	if snap.ProgRef.ProgRN != rec.ProgRef.ProgRN {
+	if snap.DescRef.DescRN != rec.DescRef.DescRN {
 		s.log.Error("modification failed", refAttr)
-		return DefSnap{}, errConcurrentModification(snap.ProgRef.ProgRN, rec.ProgRef.ProgRN)
+		return DefSnap{}, errConcurrentModification(snap.DescRef.DescRN, rec.DescRef.DescRN)
 	}
 	curSnap, err := s.snapFromRec(ctx, rec)
 	if err != nil {
@@ -36,11 +36,11 @@ func (s *service) Modify(ctx context.Context, snap DefSnap) (_ DefSnap, err erro
 	if err != nil {
 		return DefSnap{}, err
 	}
-	expectedRoot := progroot.RootRef{ProgID: rec.ProgRef.ProgID, ProgRN: snap.ProgRef.ProgRN}
-	snap.ProgRef.ProgRN = seqnum.Next(snap.ProgRef.ProgRN)
+	expectedRoot := descroot.RootRef{DescID: rec.DescRef.DescID, DescRN: snap.DescRef.DescRN}
+	snap.DescRef.DescRN = seqnum.Next(snap.DescRef.DescRN)
 	rec.ExprCK = newExpr.Key()
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if err := s.progRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
+		if err := s.descRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
 			return err
 		}
 		if err := s.typeDefRepo.AddExprRec(txCtx, conn, newExpr); err != nil {

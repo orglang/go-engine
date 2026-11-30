@@ -16,7 +16,7 @@ type TypeDef struct {
 func (TypeDef) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("id").StorageKey("type_id").Immutable(),
-		field.String("prog_id"),
+		field.String("desc_id"),
 		field.Int64("expr_ck").StorageKey("expr_ck"),
 	}
 }

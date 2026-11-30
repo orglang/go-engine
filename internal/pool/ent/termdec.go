@@ -18,8 +18,8 @@ type TermDec struct {
 	config `json:"-"`
 	// ID of the ent.
 	ID string `json:"id,omitempty"`
-	// ProgID holds the value of the "prog_id" field.
-	ProgID string `json:"prog_id,omitempty"`
+	// DescID holds the value of the "desc_id" field.
+	DescID string `json:"desc_id,omitempty"`
 	// ExprCk holds the value of the "expr_ck" field.
 	ExprCk int64 `json:"expr_ck,omitempty"`
 	// LiabVar holds the value of the "liab_var" field.
@@ -38,7 +38,7 @@ func (*TermDec) scanValues(columns []string) ([]any, error) {
 			values[i] = new([]byte)
 		case termdec.FieldExprCk:
 			values[i] = new(sql.NullInt64)
-		case termdec.FieldID, termdec.FieldProgID:
+		case termdec.FieldID, termdec.FieldDescID:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -61,11 +61,11 @@ func (_m *TermDec) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				_m.ID = value.String
 			}
-		case termdec.FieldProgID:
+		case termdec.FieldDescID:
 			if value, ok := values[i].(*sql.NullString); !ok {
-				return fmt.Errorf("unexpected type %T for field prog_id", values[i])
+				return fmt.Errorf("unexpected type %T for field desc_id", values[i])
 			} else if value.Valid {
-				_m.ProgID = value.String
+				_m.DescID = value.String
 			}
 		case termdec.FieldExprCk:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
@@ -125,8 +125,8 @@ func (_m *TermDec) String() string {
 	var builder strings.Builder
 	builder.WriteString("TermDec(")
 	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
-	builder.WriteString("prog_id=")
-	builder.WriteString(_m.ProgID)
+	builder.WriteString("desc_id=")
+	builder.WriteString(_m.DescID)
 	builder.WriteString(", ")
 	builder.WriteString("expr_ck=")
 	builder.WriteString(fmt.Sprintf("%v", _m.ExprCk))

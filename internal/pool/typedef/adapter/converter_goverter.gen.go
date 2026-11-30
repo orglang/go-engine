@@ -5,8 +5,8 @@ package adapter
 
 import (
 	core3 "orglang/go-engine/internal/adt/contkey/core"
+	descroot "orglang/go-engine/internal/adt/descroot"
 	core1 "orglang/go-engine/internal/adt/identity/core"
-	progroot "orglang/go-engine/internal/adt/progroot"
 	core2 "orglang/go-engine/internal/adt/seqnum/core"
 	uniqsym "orglang/go-engine/internal/adt/uniqsym"
 	api "orglang/go-engine/internal/app/web/api"
@@ -18,8 +18,8 @@ func init() {
 		var adapterDefRec DefRec
 		adapterDefRec.TypeQN = uniqsym.ConvertToString(source.TypeQN)
 		adapterDefRec.TypeID = core1.ConvertToString(source.TypeID)
-		adapterDefRec.ProgID = core1.ConvertToString(source.ProgRef.ProgID)
-		adapterDefRec.ProgRN = core2.ConvertToInt(source.ProgRef.ProgRN)
+		adapterDefRec.DescID = core1.ConvertToString(source.DescRef.DescID)
+		adapterDefRec.DescRN = core2.ConvertToInt(source.DescRef.DescRN)
 		adapterDefRec.ExprCK = core3.ConvertToInt(source.ExprCK)
 		return adapterDefRec, nil
 	}
@@ -49,11 +49,11 @@ func init() {
 			return coreDefRec, err
 		}
 		coreDefRec.TypeID = coreADT
-		progrootRootRef, err := adapterDefRecToProgrootRootRef(source)
+		descrootRootRef, err := adapterDefRecToDescrootRootRef(source)
 		if err != nil {
 			return coreDefRec, err
 		}
-		coreDefRec.ProgRef = progrootRootRef
+		coreDefRec.DescRef = descrootRootRef
 		coreADT2, err := core3.ConvertFromInt(source.ExprCK)
 		if err != nil {
 			return coreDefRec, err
@@ -89,30 +89,30 @@ func init() {
 		}
 		return coreDefRecList, nil
 	}
-	ProgRootRefToRootRef = func(source api.AnyProgRootRef) (progroot.RootRef, error) {
-		var progrootRootRef progroot.RootRef
-		coreADT, err := core1.ConvertFromString(source.ProgId)
+	DescRootRefToRootRef = func(source api.AnyDescRootRef) (descroot.RootRef, error) {
+		var descrootRootRef descroot.RootRef
+		coreADT, err := core1.ConvertFromString(source.DescId)
 		if err != nil {
-			return progrootRootRef, err
+			return descrootRootRef, err
 		}
-		progrootRootRef.ProgID = coreADT
-		progrootRootRef.ProgRN = core2.ConvertFromInt(source.ProgRn)
-		return progrootRootRef, nil
+		descrootRootRef.DescID = coreADT
+		descrootRootRef.DescRN = core2.ConvertFromInt(source.DescRn)
+		return descrootRootRef, nil
 	}
-	RootRefToProgRootRef = func(source progroot.RootRef) api.AnyProgRootRef {
-		var apiAnyProgRootRef api.AnyProgRootRef
-		apiAnyProgRootRef.ProgId = core1.ConvertToString(source.ProgID)
-		apiAnyProgRootRef.ProgRn = core2.ConvertToInt(source.ProgRN)
-		return apiAnyProgRootRef
+	RootRefToDescRootRef = func(source descroot.RootRef) api.AnyDescRootRef {
+		var apiAnyDescRootRef api.AnyDescRootRef
+		apiAnyDescRootRef.DescId = core1.ConvertToString(source.DescID)
+		apiAnyDescRootRef.DescRn = core2.ConvertToInt(source.DescRN)
+		return apiAnyDescRootRef
 	}
 }
-func adapterDefRecToProgrootRootRef(source DefRec) (progroot.RootRef, error) {
-	var progrootRootRef progroot.RootRef
-	coreADT, err := core1.ConvertFromString(source.ProgID)
+func adapterDefRecToDescrootRootRef(source DefRec) (descroot.RootRef, error) {
+	var descrootRootRef descroot.RootRef
+	coreADT, err := core1.ConvertFromString(source.DescID)
 	if err != nil {
-		return progrootRootRef, err
+		return descrootRootRef, err
 	}
-	progrootRootRef.ProgID = coreADT
-	progrootRootRef.ProgRN = core2.ConvertFromInt(source.ProgRN)
-	return progrootRootRef, nil
+	descrootRootRef.DescID = coreADT
+	descrootRootRef.DescRN = core2.ConvertFromInt(source.DescRN)
+	return descrootRootRef, nil
 }

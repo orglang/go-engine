@@ -7,8 +7,8 @@ import (
 )
 
 const processTypeDefinitionsRoute = "/api/v1/processes/types"
-const createProcProgramRoute = "/api/v1/procs/programs"
-const createProcTypeDefinitionRoute = "/api/v1/procs/programs/:progId/type-definitions"
+const createProcDescriptionRoute = "/api/v1/procs/descriptions"
+const createProcTypeDefinitionRoute = "/api/v1/procs/descriptions/:descId/type-definitions"
 
 type generatedRouteFilter struct {
 	webapi.EchoRouter
@@ -55,7 +55,7 @@ func (r generatedRouteFilter) TRACE(string, echo.HandlerFunc, ...echo.Middleware
 
 func RegisterGeneratedRoutes(e *echo.Echo, h GeneratedController) error {
 	webapi.RegisterHandlers(generatedRouteFilter{EchoRouter: e}, generatedServer{handler: h})
-	e.POST(createProcProgramRoute, h.CreateProcProgram)
+	e.POST(createProcDescriptionRoute, h.CreateProcDescription)
 	e.POST(createProcTypeDefinitionRoute, h.CreateProcessTypeDefinition)
 	return nil
 }

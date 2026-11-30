@@ -28,7 +28,7 @@ func (s *service) snapFromRec(ctx context.Context, rec DefRec) (_ DefSnap, err e
 		s.log.Error("retrieval failed", slog.Any("typeID", rec.TypeID))
 		return DefSnap{}, err
 	}
-	return DefSnap{TypeID: rec.TypeID, ProgRef: rec.ProgRef, DefSpec: DefSpec{TypeName: rec.TypeQN.Sym(), TypeExpr: ConvertRecToSpec(exprRec)}}, nil
+	return DefSnap{TypeID: rec.TypeID, DescRef: rec.DescRef, DefSpec: DefSpec{TypeName: rec.TypeQN.Sym(), TypeExpr: ConvertRecToSpec(exprRec)}}, nil
 }
 
 func (s *service) RetreiveRefs(ctx context.Context) (refs []identity.ADT, err error) {

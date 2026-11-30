@@ -7,8 +7,8 @@ import (
 	"log/slog"
 	"testing"
 
+	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/lib/tx"
 )
 
@@ -22,30 +22,30 @@ func (immediateTransactor) ImplicitTx(ctx context.Context, fn func(context.Conte
 	return fn(ctx, tx.Conn{})
 }
 
-type missingProgramRepo struct {
-	progroot.Repo
+type missingDescriptionRepo struct {
+	descroot.Repo
 	touchCalled bool
 }
 
-func (r *missingProgramRepo) GetRec(_ context.Context, _ tx.Conn, id identity.ADT) (progroot.RootRec, error) {
-	return progroot.RootRec{}, progroot.DoesNotExist(id)
+func (r *missingDescriptionRepo) GetRec(_ context.Context, _ tx.Conn, id identity.ADT) (descroot.RootRec, error) {
+	return descroot.RootRec{}, descroot.DoesNotExist(id)
 }
 
-func (r *missingProgramRepo) TouchRef(context.Context, tx.Conn, progroot.RootRef) error {
+func (r *missingDescriptionRepo) TouchRef(context.Context, tx.Conn, descroot.RootRef) error {
 	r.touchCalled = true
 	return nil
 }
 
-func TestCreateRejectsUnknownProgramBeforeAdvancingRevision(t *testing.T) {
-	progRepo := &missingProgramRepo{}
+func TestCreateRejectsUnknownDescriptionBeforeAdvancingRevision(t *testing.T) {
+	descRepo := &missingDescriptionRepo{}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
-	api := NewService(nil, progRepo, nil, immediateTransactor{}, logger)
+	api := NewService(nil, descRepo, nil, immediateTransactor{}, logger)
 
-	_, _, err := api.Create(context.Background(), progroot.RootRef{ProgID: identity.New(), ProgRN: 1}, DecSpec{})
-	if !errors.Is(err, progroot.ErrDoesNotExist) {
-		t.Fatalf("Create() error = %v, want %v", err, progroot.ErrDoesNotExist)
+	_, _, err := api.Create(context.Background(), descroot.RootRef{DescID: identity.New(), DescRN: 1}, DecSpec{})
+	if !errors.Is(err, descroot.ErrDoesNotExist) {
+		t.Fatalf("Create() error = %v, want %v", err, descroot.ErrDoesNotExist)
 	}
-	if progRepo.touchCalled {
-		t.Fatal("TouchRef was called for an unknown Program")
+	if descRepo.touchCalled {
+		t.Fatal("TouchRef was called for an unknown Description")
 	}
 }

@@ -1,10 +1,10 @@
-import "../prog/root.tsp";
+import "../desc/root.tsp";
 import "../identifiers.tsp";
 
 namespace OrgLang.Any.Comm;
 
 model VarRec {
-  prog_ref: Any.Prog.RootRef;
+  desc_ref: Any.Desc.RootRef;
   type_id: Identity;
   comm_ph: Symbol;
   expr_ck: Contkey;

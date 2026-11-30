@@ -4,8 +4,8 @@
 package adapter
 
 import (
+	descroot "orglang/go-engine/internal/adt/descroot"
 	core1 "orglang/go-engine/internal/adt/identity/core"
-	progroot "orglang/go-engine/internal/adt/progroot"
 	core2 "orglang/go-engine/internal/adt/seqnum/core"
 	symbol "orglang/go-engine/internal/adt/symbol"
 	termvar "orglang/go-engine/internal/adt/termvar"
@@ -19,8 +19,8 @@ func init() {
 	DataFromTermDecRec = func(source core.DecRec) (DecRec, error) {
 		var adapterDecRec DecRec
 		adapterDecRec.TermID = core1.ConvertToString(source.TermID)
-		adapterDecRec.ProgID = core1.ConvertToString(source.ProgRef.ProgID)
-		adapterDecRec.ProgRN = core2.ConvertToInt(source.ProgRef.ProgRN)
+		adapterDecRec.DescID = core1.ConvertToString(source.DescRef.DescID)
+		adapterDecRec.DescRN = core2.ConvertToInt(source.DescRef.DescRN)
 		adapterVarRec, err := adapter.DataFromVarRec(source.LiabVar)
 		if err != nil {
 			return adapterDecRec, err
@@ -55,8 +55,8 @@ func init() {
 	DataFromTermDecSnap = func(source core.DecSnap) (DecSnap, error) {
 		var adapterDecSnap DecSnap
 		adapterDecSnap.TermID = core1.ConvertToString(source.TermID)
-		adapterDecSnap.ProgID = core1.ConvertToString(source.ProgRef.ProgID)
-		adapterDecSnap.ProgRN = core2.ConvertToInt(source.ProgRef.ProgRN)
+		adapterDecSnap.DescID = core1.ConvertToString(source.DescRef.DescID)
+		adapterDecSnap.DescRN = core2.ConvertToInt(source.DescRef.DescRN)
 		adapterVarRec, err := adapter.DataFromVarRec(source.LiabVar)
 		if err != nil {
 			return adapterDecSnap, err
@@ -95,11 +95,11 @@ func init() {
 			return coreDecRec, err
 		}
 		coreDecRec.TermID = coreADT
-		progrootRootRef, err := adapterDecRecToProgrootRootRef(source)
+		descrootRootRef, err := adapterDecRecToDescrootRootRef(source)
 		if err != nil {
 			return coreDecRec, err
 		}
-		coreDecRec.ProgRef = progrootRootRef
+		coreDecRec.DescRef = descrootRootRef
 		termvarVarRec, err := adapter.DataToVarRec(source.LiabVar)
 		if err != nil {
 			return coreDecRec, err
@@ -138,11 +138,11 @@ func init() {
 			return coreDecSnap, err
 		}
 		coreDecSnap.TermID = coreADT
-		progrootRootRef, err := adapterDecSnapToProgrootRootRef(source)
+		descrootRootRef, err := adapterDecSnapToDescrootRootRef(source)
 		if err != nil {
 			return coreDecSnap, err
 		}
-		coreDecSnap.ProgRef = progrootRootRef
+		coreDecSnap.DescRef = descrootRootRef
 		termvarVarRec, err := adapter.DataToVarRec(source.LiabVar)
 		if err != nil {
 			return coreDecSnap, err
@@ -175,32 +175,32 @@ func init() {
 		return coreDecSnapList, nil
 	}
 }
-func adapterDecRecToProgrootRootRef(source DecRec) (progroot.RootRef, error) {
-	var progrootRootRef progroot.RootRef
-	coreADT, err := core1.ConvertFromString(source.ProgID)
+func adapterDecRecToDescrootRootRef(source DecRec) (descroot.RootRef, error) {
+	var descrootRootRef descroot.RootRef
+	coreADT, err := core1.ConvertFromString(source.DescID)
 	if err != nil {
-		return progrootRootRef, err
+		return descrootRootRef, err
 	}
-	progrootRootRef.ProgID = coreADT
-	progrootRootRef.ProgRN = core2.ConvertFromInt(source.ProgRN)
-	return progrootRootRef, nil
+	descrootRootRef.DescID = coreADT
+	descrootRootRef.DescRN = core2.ConvertFromInt(source.DescRN)
+	return descrootRootRef, nil
 }
-func adapterDecSnapToProgrootRootRef(source DecSnap) (progroot.RootRef, error) {
-	var progrootRootRef progroot.RootRef
-	coreADT, err := core1.ConvertFromString(source.ProgID)
+func adapterDecSnapToDescrootRootRef(source DecSnap) (descroot.RootRef, error) {
+	var descrootRootRef descroot.RootRef
+	coreADT, err := core1.ConvertFromString(source.DescID)
 	if err != nil {
-		return progrootRootRef, err
+		return descrootRootRef, err
 	}
-	progrootRootRef.ProgID = coreADT
-	progrootRootRef.ProgRN = core2.ConvertFromInt(source.ProgRN)
-	return progrootRootRef, nil
+	descrootRootRef.DescID = coreADT
+	descrootRootRef.DescRN = core2.ConvertFromInt(source.DescRN)
+	return descrootRootRef, nil
 }
 func init() {
-	DecSnapToGenerated = func(source core.DecSnap) api.AnyProgRootRef {
-		var apiAnyProgRootRef api.AnyProgRootRef
-		apiAnyProgRootRef.ProgId = core1.ConvertToString(source.ProgRef.ProgID)
-		apiAnyProgRootRef.ProgRn = int64(source.ProgRef.ProgRN)
-		return apiAnyProgRootRef
+	DecSnapToGenerated = func(source core.DecSnap) api.AnyDescRootRef {
+		var apiAnyDescRootRef api.AnyDescRootRef
+		apiAnyDescRootRef.DescId = core1.ConvertToString(source.DescRef.DescID)
+		apiAnyDescRootRef.DescRn = int64(source.DescRef.DescRN)
+		return apiAnyDescRootRef
 	}
 	TermVarFromGenerated = func(source api.AnyTermVarSpec) (termvar.VarSpec, error) {
 		var termvarVarSpec termvar.VarSpec

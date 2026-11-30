@@ -10,8 +10,8 @@ import (
 
 	"github.com/labstack/echo/v5"
 
+	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/pool/termdec/core"
@@ -20,8 +20,8 @@ import (
 type poolRequestContextKey struct{}
 
 func TestCreatePoolTermDeclarationHandler(t *testing.T) {
-	t.Run("creates a declaration under the supplied Program revision", func(t *testing.T) {
-		progID := identity.New()
+	t.Run("creates a declaration under the supplied Description revision", func(t *testing.T) {
+		descID := identity.New()
 		api := &poolDecAPIStub{}
 		e := echo.New()
 		h := newControllerEcho(api)
@@ -35,7 +35,7 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 			"term_name": "PoolTerm"
 		}`
 		requestCtx := context.WithValue(context.Background(), poolRequestContextKey{}, "request-context")
-		path := "/api/v1/pools/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
+		path := "/api/v1/pools/descriptions/" + identity.ConvertToString(descID) + "/term-declarations?rn=10"
 		req := httptest.NewRequestWithContext(requestCtx, http.MethodPost, path, strings.NewReader(body))
 		req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)
 		rec := httptest.NewRecorder()
@@ -49,8 +49,8 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		if got := api.ctx.Value(poolRequestContextKey{}); got != "request-context" {
 			t.Fatalf("API did not receive request context: got %v", got)
 		}
-		if api.progRef.ProgID != progID || api.progRef.ProgRN != 10 {
-			t.Fatalf("unexpected expected Program reference: %+v", api.progRef)
+		if api.descRef.DescID != descID || api.descRef.DescRN != 10 {
+			t.Fatalf("unexpected expected Description reference: %+v", api.descRef)
 		}
 		if got := symbol.ConvertToString(api.spec.TermName); got != "PoolTerm" {
 			t.Errorf("unexpected term qn: got %q", got)
@@ -67,13 +67,13 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 
 		var response struct {
 			TermID  string                 `json:"term_id"`
-			ProgRef termDeclarationProgRef `json:"prog_ref"`
+			DescRef termDeclarationDescRef `json:"desc_ref"`
 		}
 		if err := json.NewDecoder(rec.Body).Decode(&response); err != nil {
 			t.Fatalf("decode response: %v", err)
 		}
-		if response.ProgRef.ProgID != identity.ConvertToString(progID) || response.ProgRef.ProgRN != 11 {
-			t.Errorf("unexpected Program reference in response: %+v", response.ProgRef)
+		if response.DescRef.DescID != identity.ConvertToString(descID) || response.DescRef.DescRN != 11 {
+			t.Errorf("unexpected Description reference in response: %+v", response.DescRef)
 		}
 		if response.TermID == "" {
 			t.Fatal("response omitted Term ID")
@@ -81,7 +81,7 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 	})
 
 	t.Run("rejects invalid DTO before creating", func(t *testing.T) {
-		progID := identity.New()
+		descID := identity.New()
 		api := &poolDecAPIStub{}
 		e := echo.New()
 		h := newControllerEcho(api)
@@ -90,7 +90,7 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 		}
 
 		const body = `{"asset_vars":[],"liab_var":{"comm_ph":"liability","type_qn":""},"term_name":"PoolTerm"}`
-		path := "/api/v1/pools/programs/" + identity.ConvertToString(progID) + "/term-declarations?rn=10"
+		path := "/api/v1/pools/descriptions/" + identity.ConvertToString(descID) + "/term-declarations?rn=10"
 		req := httptest.NewRequestWithContext(context.Background(), http.MethodPost, path, strings.NewReader(body))
 		req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)
 		rec := httptest.NewRecorder()
@@ -104,20 +104,20 @@ func TestCreatePoolTermDeclarationHandler(t *testing.T) {
 	})
 }
 
-type termDeclarationProgRef struct {
-	ProgID string `json:"prog_id"`
-	ProgRN int64  `json:"prog_rn"`
+type termDeclarationDescRef struct {
+	DescID string `json:"desc_id"`
+	DescRN int64  `json:"desc_rn"`
 }
 
 type poolDecAPIStub struct {
 	core.API
 	called  bool
 	spec    core.DecSpec
-	progRef progroot.RootRef
+	descRef descroot.RootRef
 	ctx     context.Context
 }
 
-func (s *poolDecAPIStub) Create(ctx context.Context, progRef progroot.RootRef, spec core.DecSpec) (identity.ADT, progroot.RootRef, error) {
-	s.called, s.spec, s.progRef, s.ctx = true, spec, progRef, ctx
-	return identity.New(), progroot.RootRef{ProgID: progRef.ProgID, ProgRN: progRef.ProgRN + 1}, nil
+func (s *poolDecAPIStub) Create(ctx context.Context, descRef descroot.RootRef, spec core.DecSpec) (identity.ADT, descroot.RootRef, error) {
+	s.called, s.spec, s.descRef, s.ctx = true, spec, descRef, ctx
+	return identity.New(), descroot.RootRef{DescID: descRef.DescID, DescRN: descRef.DescRN + 1}, nil
 }

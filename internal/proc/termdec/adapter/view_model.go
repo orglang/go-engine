@@ -8,8 +8,8 @@ import (
 
 type TermRefView struct {
 	TermID identity.ADT `json:"TermID"`
-	ProgID identity.ADT `json:"ProgID"`
-	ProgRN seqnum.ADT   `json:"ProgRN"`
+	DescID identity.ADT `json:"DescID"`
+	DescRN seqnum.ADT   `json:"DescRN"`
 }
 
 type DecSnapView struct {
@@ -19,7 +19,7 @@ type DecSnapView struct {
 func ViewFromDecSnap(snap termdec.DecSnap) DecSnapView {
 	var view DecSnapView
 	view.TermRef.TermID = snap.TermID
-	view.TermRef.ProgID = snap.ProgRef.ProgID
-	view.TermRef.ProgRN = snap.ProgRef.ProgRN
+	view.TermRef.DescID = snap.DescRef.DescID
+	view.TermRef.DescRN = snap.DescRef.DescRN
 	return view
 }

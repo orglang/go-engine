@@ -27,9 +27,9 @@ func DefSpecFromGenerated(dto webapi.ProcTypeDefSpec) (typedef.DefSpec, error) {
 func DefSnapToGenerated(snap typedef.DefSnap) webapi.ProcTypeDefSnap {
 	return webapi.ProcTypeDefSnap{
 		TypeId: identity.ConvertToString(snap.TypeID),
-		ProgRef: webapi.AnyProgRootRef{
-			ProgId: identity.ConvertToString(snap.ProgRef.ProgID),
-			ProgRn: seqnum.ConvertToInt(snap.ProgRef.ProgRN),
+		DescRef: webapi.AnyDescRootRef{
+			DescId: identity.ConvertToString(snap.DescRef.DescID),
+			DescRn: seqnum.ConvertToInt(snap.DescRef.DescRN),
 		},
 		Spec: webapi.ProcTypeDefSpec{
 			TypeName: symbol.ConvertToString(snap.DefSpec.TypeName),

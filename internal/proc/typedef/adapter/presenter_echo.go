@@ -59,15 +59,15 @@ func (p *echoPresenter) PostOne(c *echo.Context) error {
 		p.log.Error("conversion failed", slog.Any("dto", dto))
 		return err
 	}
-	progNS, err := uniqsym.ConvertFromString(dto.TypeName)
+	descriptionNS, err := uniqsym.ConvertFromString(dto.TypeName)
 	if err != nil {
 		return err
 	}
-	progRef, err := p.api.CreateProgram(ctx, progNS)
+	descriptionRef, err := p.api.CreateDescription(ctx, descriptionNS)
 	if err != nil {
 		return err
 	}
-	snap, err := p.api.CreateTypeDefinition(ctx, progRef, typedef.DefSpec{TypeName: name, TypeExpr: typedef.OneSpec{}})
+	snap, err := p.api.CreateTypeDefinition(ctx, descriptionRef, typedef.DefSpec{TypeName: name, TypeExpr: typedef.OneSpec{}})
 	if err != nil {
 		return err
 	}

@@ -11,10 +11,10 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/contkey/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
 var (
-	// goverter:map . ProgRef
+	// goverter:map . DescRef
 	DataToDefRec  func(DefRec) (typedef.DefRec, error)
 	DataToDefRecs func([]DefRec) ([]typedef.DefRec, error)
-	// goverter:autoMap ProgRef
+	// goverter:autoMap DescRef
 	DataFromDefRec  func(typedef.DefRec) (DefRec, error)
 	DataFromDefRecs func([]typedef.DefRec) ([]DefRec, error)
 )

@@ -4,6 +4,99 @@ info:
   version: 0.0.0
 tags: []
 paths:
+  /api/v1/descriptions:
+    post:
+      operationId: createDescription
+      description: Submit description source text for parsing and registration.
+      parameters: []
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+  /api/v1/pools/descriptions:
+    post:
+      operationId: createPoolDescription
+      description: Create a Pool Description independently from its Type Definition.
+      parameters: []
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.CreateDescriptionResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.CreateDescriptionRequest'
+  /api/v1/pools/descriptions/{descId}/term-declarations:
+    post:
+      operationId: createPoolTermDeclaration
+      description: Add a Term Declaration to an existing Pool Description using its expected revision.
+      parameters:
+        - name: descId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: rn
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          explode: false
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.CreateTermDeclarationResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.CreateTermDeclarationRequest'
+  /api/v1/pools/descriptions/{descId}/type-definitions:
+    post:
+      operationId: createPoolTypeDefinition
+      description: Add a Type Definition to an existing Pool Description using its expected revision.
+      parameters:
+        - name: descId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: rn
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+          explode: false
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.CreateTypeDefinitionResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.CreateTypeDefinitionRequest'
   /api/v1/pools/executions:
     post:
       operationId: createPoolExecution
@@ -54,85 +147,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Pool.StepSpec'
-  /api/v1/pools/programs:
-    post:
-      operationId: createPoolProgram
-      description: Create a Pool Program independently from its Type Definition.
-      parameters: []
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Pool.CreateProgramResponse'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Pool.CreateProgramRequest'
-  /api/v1/pools/programs/{progId}/term-declarations:
-    post:
-      operationId: createPoolTermDeclaration
-      description: Add a Term Declaration to an existing Pool Program using its expected revision.
-      parameters:
-        - name: progId
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: rn
-          in: query
-          required: true
-          schema:
-            type: integer
-            format: int64
-            minimum: 1
-          explode: false
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Pool.CreateTermDeclarationResponse'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Pool.CreateTermDeclarationRequest'
-  /api/v1/pools/programs/{progId}/type-definitions:
-    post:
-      operationId: createPoolTypeDefinition
-      description: Add a Type Definition to an existing Pool Program using its expected revision.
-      parameters:
-        - name: progId
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: rn
-          in: query
-          required: true
-          schema:
-            type: integer
-            format: int64
-          explode: false
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Pool.CreateTypeDefinitionResponse'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Pool.CreateTypeDefinitionRequest'
   /api/v1/pools/types/{id}:
     get:
       operationId: getPoolTypeDefinition
@@ -227,7 +241,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.Prog.RootRef'
+                $ref: '#/components/schemas/Any.Desc.RootRef'
       requestBody:
         required: true
         content:
@@ -414,7 +428,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.Prog.RootRef'
+                $ref: '#/components/schemas/Any.Desc.RootRef'
       requestBody:
         required: true
         content:
@@ -440,10 +454,10 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Any.Exec.RootRef'
-  /api/v1/procs/programs:
+  /api/v1/procs/descriptions:
     post:
-      operationId: createProcProgram
-      description: Create a Proc Program independently from its Type Definition.
+      operationId: createProcDescription
+      description: Create a Proc Description independently from its Type Definition.
       parameters: []
       responses:
         '201':
@@ -451,19 +465,19 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.CreateProgramResponse'
+                $ref: '#/components/schemas/Proc.CreateDescriptionResponse'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.CreateProgramRequest'
-  /api/v1/procs/programs/{progId}/term-declarations:
+              $ref: '#/components/schemas/Proc.CreateDescriptionRequest'
+  /api/v1/procs/descriptions/{descId}/term-declarations:
     post:
       operationId: createProcessTermDeclaration
-      description: Add a Term Declaration to an existing Proc Program using its expected revision.
+      description: Add a Term Declaration to an existing Proc Description using its expected revision.
       parameters:
-        - name: progId
+        - name: descId
           in: path
           required: true
           schema:
@@ -489,12 +503,12 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Proc.CreateTermDeclarationRequest'
-  /api/v1/procs/programs/{progId}/type-definitions:
+  /api/v1/procs/descriptions/{descId}/type-definitions:
     post:
       operationId: createProcessTypeDefinition
-      description: Add a Type Definition to an existing Proc Program using its expected revision.
+      description: Add a Type Definition to an existing Proc Description using its expected revision.
       parameters:
-        - name: progId
+        - name: descId
           in: path
           required: true
           schema:
@@ -519,32 +533,18 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Proc.CreateTypeDefinitionRequest'
-  /api/v1/programs:
-    post:
-      operationId: createProgram
-      description: Submit program source text for parsing and registration.
-      parameters: []
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-      requestBody:
-        required: true
-        content:
-          text/plain:
-            schema:
-              type: string
 components:
   schemas:
     Any.Comm.VarRec:
       type: object
       required:
-        - prog_ref
+        - desc_ref
         - type_id
         - comm_ph
         - expr_ck
       properties:
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
         type_id:
           $ref: '#/components/schemas/Any.Identity'
         comm_ph:
@@ -555,6 +555,17 @@ components:
       type: integer
       format: int64
       description: API contract scalar for a content key.
+    Any.Desc.RootRef:
+      type: object
+      required:
+        - desc_id
+        - desc_rn
+      properties:
+        desc_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_rn:
+          $ref: '#/components/schemas/Any.Seqnum'
+      description: Description aggregate identity and revision.
     Any.Eval.VarSpec:
       type: object
       required:
@@ -597,17 +608,6 @@ components:
       maxLength: 20
       pattern: ^[0-9a-v]+$
       description: API contract scalar for an xid identity.
-    Any.Prog.RootRef:
-      type: object
-      required:
-        - prog_id
-        - prog_rn
-      properties:
-        prog_id:
-          $ref: '#/components/schemas/Any.Identity'
-        prog_rn:
-          $ref: '#/components/schemas/Any.Seqnum'
-      description: Program aggregate identity and revision.
     Any.Seqnum:
       type: integer
       format: int64
@@ -643,20 +643,20 @@ components:
       maxLength: 512
       pattern: ^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$
       description: API contract scalar for a non-empty, dot-separated unique symbol.
-    Pool.CreateProgramRequest:
+    Pool.CreateDescriptionRequest:
       type: object
       required:
-        - prog_ns
+        - desc_ns
       properties:
-        prog_ns:
+        desc_ns:
           $ref: '#/components/schemas/Any.Uniqsym'
-    Pool.CreateProgramResponse:
+    Pool.CreateDescriptionResponse:
       type: object
       required:
-        - prog_ref
+        - desc_ref
       properties:
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
     Pool.CreateTermDeclarationRequest:
       type: object
       required:
@@ -676,12 +676,12 @@ components:
       type: object
       required:
         - term_id
-        - prog_ref
+        - desc_ref
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
     Pool.CreateTypeDefinitionRequest:
       type: object
       required:
@@ -693,23 +693,23 @@ components:
       type: object
       required:
         - type_id
-        - prog_ref
+        - desc_ref
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
     Pool.DecSnap:
       type: object
       required:
         - term_id
-        - prog_ref
+        - desc_ref
         - spec
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
         spec:
           $ref: '#/components/schemas/Pool.DecSpec'
     Pool.DecSpec:
@@ -967,13 +967,13 @@ components:
       type: object
       required:
         - proc_term_id
-        - proc_prog_ref
+        - proc_desc_ref
         - proc_exec_refs
       properties:
         proc_term_id:
           $ref: '#/components/schemas/Any.Identity'
-        proc_prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        proc_desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
         proc_exec_refs:
           type: array
           items:
@@ -982,13 +982,13 @@ components:
       type: object
       required:
         - type_id
-        - prog_ref
+        - desc_ref
         - expr
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
         expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.DefSpec:
@@ -1067,20 +1067,20 @@ components:
             $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
-    Proc.CreateProgramRequest:
+    Proc.CreateDescriptionRequest:
       type: object
       required:
-        - prog_ns
+        - desc_ns
       properties:
-        prog_ns:
+        desc_ns:
           $ref: '#/components/schemas/Any.Uniqsym'
-    Proc.CreateProgramResponse:
+    Proc.CreateDescriptionResponse:
       type: object
       required:
-        - prog_ref
+        - desc_ref
       properties:
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
     Proc.CreateTermDeclarationRequest:
       type: object
       required:
@@ -1100,12 +1100,12 @@ components:
       type: object
       required:
         - term_id
-        - prog_ref
+        - desc_ref
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
     Proc.CreateTypeDefinitionRequest:
       type: object
       required:
@@ -1117,23 +1117,23 @@ components:
       type: object
       required:
         - type_id
-        - prog_ref
+        - desc_ref
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
     Proc.DecSnap:
       type: object
       required:
         - term_id
-        - prog_ref
+        - desc_ref
         - spec
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
         spec:
           $ref: '#/components/schemas/Proc.DecSpec'
     Proc.DecSpec:
@@ -1507,13 +1507,13 @@ components:
       type: object
       required:
         - type_id
-        - prog_ref
+        - desc_ref
         - spec
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        prog_ref:
-          $ref: '#/components/schemas/Any.Prog.RootRef'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
         spec:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
     Proc.Type.DefSpec:

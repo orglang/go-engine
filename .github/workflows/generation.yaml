@@ -8,6 +8,9 @@ on:
       - synchronize
     paths:
       - "tsp/**"
+      - ".mise/tasks/sources.toml"
+      - "internal/app/web/api/**"
+      - ".github/workflows/generation.yaml"
   workflow_dispatch:
 
 permissions: {}
@@ -45,6 +48,10 @@ jobs:
 
       - name: Install dependencies
         run: mise run deps:install
+
+      # Match specs:gate so OpenAPI is generated from formatted TypeSpec sources.
+      - name: Format specs
+        run: mise run specs:format
 
       - name: Generate specs
         run: mise run specs:generate

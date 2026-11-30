@@ -8,8 +8,8 @@ import (
 
 	"github.com/labstack/echo/v5"
 
+	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/progroot"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/termvar"
@@ -45,8 +45,8 @@ func (h *Controller) GetProcessDeclaration(c *echo.Context, id string, _ webapi.
 	return c.JSON(http.StatusOK, DecSnapToGenerated(snap))
 }
 
-func (h *Controller) CreateProcessTermDeclaration(c *echo.Context, progIDValue string, params webapi.CreateProcessTermDeclarationParams) error {
-	progID, err := identity.ConvertFromString(progIDValue)
+func (h *Controller) CreateProcessTermDeclaration(c *echo.Context, descIDValue string, params webapi.CreateProcessTermDeclarationParams) error {
+	descID, err := identity.ConvertFromString(descIDValue)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
@@ -79,14 +79,14 @@ func (h *Controller) CreateProcessTermDeclaration(c *echo.Context, progIDValue s
 		}
 	}
 
-	progRef := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
-	termID, progRef, err := h.api.Create(c.Request().Context(), progRef, termdec.DecSpec{
+	descRef := descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(revision)}
+	termID, descRef, err := h.api.Create(c.Request().Context(), descRef, termdec.DecSpec{
 		TermName: termName, LiabVar: liabVar, AssetVars: assetVars,
 	})
 	switch {
-	case errors.Is(err, progroot.ErrConcurrentModification):
+	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
-	case errors.Is(err, progroot.ErrDoesNotExist):
+	case errors.Is(err, descroot.ErrDoesNotExist):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
 	case errors.Is(err, termdec.ErrAlreadyExists):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
@@ -95,9 +95,9 @@ func (h *Controller) CreateProcessTermDeclaration(c *echo.Context, progIDValue s
 	}
 	return c.JSON(http.StatusCreated, webapi.ProcCreateTermDeclarationResponse{
 		TermId: identity.ConvertToString(termID),
-		ProgRef: webapi.AnyProgRootRef{
-			ProgId: identity.ConvertToString(progRef.ProgID),
-			ProgRn: seqnum.ConvertToInt(progRef.ProgRN),
+		DescRef: webapi.AnyDescRootRef{
+			DescId: identity.ConvertToString(descRef.DescID),
+			DescRn: seqnum.ConvertToInt(descRef.DescRN),
 		},
 	})
 }

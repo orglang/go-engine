@@ -10,8 +10,8 @@ import (
 
 	"github.com/labstack/echo/v5"
 
+	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/progroot"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -20,7 +20,7 @@ import (
 )
 
 type GeneratedController interface {
-	CreatePoolProgram(*echo.Context) error
+	CreatePoolDescription(*echo.Context) error
 	CreatePoolTypeDefinition(*echo.Context) error
 }
 
@@ -36,36 +36,36 @@ func newControllerEcho(a typedef.API, l *slog.Logger) *controllerEcho {
 	return &controllerEcho{api: a, log: l.With(name)}
 }
 
-func (h *controllerEcho) CreatePoolProgram(c *echo.Context) error {
-	var dto webapi.PoolCreateProgramRequest
+func (h *controllerEcho) CreatePoolDescription(c *echo.Context) error {
+	var dto webapi.PoolCreateDescriptionRequest
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	if err := dto.Validate(); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	progNS, err := uniqsym.ConvertFromString(dto.ProgNs)
+	descNS, err := uniqsym.ConvertFromString(dto.DescNs)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateProgram(c.Request().Context(), progNS)
+	ref, err := h.api.CreateDescription(c.Request().Context(), descNS)
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.PoolCreateProgramResponse{ProgRef: webapi.AnyProgRootRef{
-		ProgId: identity.ConvertToString(ref.ProgID),
-		ProgRn: seqnum.ConvertToInt(ref.ProgRN),
+	return c.JSON(http.StatusCreated, webapi.PoolCreateDescriptionResponse{DescRef: webapi.AnyDescRootRef{
+		DescId: identity.ConvertToString(ref.DescID),
+		DescRn: seqnum.ConvertToInt(ref.DescRN),
 	}})
 }
 
 func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
-	progID, err := identity.ConvertFromString(c.Param("progId"))
+	descID, err := identity.ConvertFromString(c.Param("descId"))
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	revision, err := strconv.ParseInt(c.QueryParam("rn"), 10, 64)
 	if err != nil || revision < 1 {
-		return echo.NewHTTPError(http.StatusBadRequest, "invalid program revision")
+		return echo.NewHTTPError(http.StatusBadRequest, "invalid description revision")
 	}
 	var dto webapi.PoolCreateTypeDefinitionRequest
 	if err := c.Bind(&dto); err != nil {
@@ -78,21 +78,21 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
-	typeID, progRef, err := h.api.CreateTypeDefinition(c.Request().Context(), expectedRoot, spec)
+	expectedRoot := descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(revision)}
+	typeID, descRef, err := h.api.CreateTypeDefinition(c.Request().Context(), expectedRoot, spec)
 	switch {
-	case errors.Is(err, progroot.ErrConcurrentModification):
+	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
-	case errors.Is(err, progroot.ErrDoesNotExist):
+	case errors.Is(err, descroot.ErrDoesNotExist):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
 	case err != nil:
 		return err
 	}
 	return c.JSON(http.StatusCreated, webapi.PoolCreateTypeDefinitionResponse{
 		TypeId: identity.ConvertToString(typeID),
-		ProgRef: webapi.AnyProgRootRef{
-			ProgId: identity.ConvertToString(progRef.ProgID),
-			ProgRn: seqnum.ConvertToInt(progRef.ProgRN),
+		DescRef: webapi.AnyDescRootRef{
+			DescId: identity.ConvertToString(descRef.DescID),
+			DescRn: seqnum.ConvertToInt(descRef.DescRN),
 		},
 	})
 }

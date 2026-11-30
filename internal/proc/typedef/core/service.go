@@ -3,19 +3,19 @@ package core
 import (
 	"log/slog"
 
-	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 )
 
 type service struct {
 	typeDefRepo  Repo
-	progRootRepo progroot.Repo
+	descRootRepo descroot.Repo
 	transactor   tx.Transactor
 	log          *slog.Logger
 }
 
 func newAPI() API { return new(service) }
 
-func NewService(typeDefRepo Repo, progRootRepo progroot.Repo, transactor tx.Transactor, log *slog.Logger) API {
-	return &service{typeDefRepo: typeDefRepo, progRootRepo: progRootRepo, transactor: transactor, log: log}
+func NewService(typeDefRepo Repo, descRootRepo descroot.Repo, transactor tx.Transactor, log *slog.Logger) API {
+	return &service{typeDefRepo: typeDefRepo, descRootRepo: descRootRepo, transactor: transactor, log: log}
 }

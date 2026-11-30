@@ -307,7 +307,7 @@ func poolTermExprToCore(dto api.PoolTermExprSpec) (execeval.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		termRN := seqnum.ConvertFromInt(value.ProcProgRef.ProgRn)
+		termRN := seqnum.ConvertFromInt(value.ProcDescRef.DescRn)
 		procExecRefs := make([]execroot.RootRef, len(value.ProcExecRefs))
 		for i, item := range value.ProcExecRefs {
 			procExecRefs[i], err = rootRefFromAPI(item)

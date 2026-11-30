@@ -69,14 +69,14 @@ func testNameValidation(t *testing.T, validate func(string) error) {
 	}
 }
 
-func TestProcCreateProgramRequestValidate(t *testing.T) {
+func TestProcCreateDescriptionRequestValidate(t *testing.T) {
 	testQualifiedNameValidation(t, func(value string) error {
-		return (ProcCreateProgramRequest{ProgNs: value}).Validate()
+		return (ProcCreateDescriptionRequest{DescNs: value}).Validate()
 	})
 }
 
-func TestPoolCreateProgramRequestValidate(t *testing.T) {
+func TestPoolCreateDescriptionRequestValidate(t *testing.T) {
 	testQualifiedNameValidation(t, func(value string) error {
-		return (PoolCreateProgramRequest{ProgNs: value}).Validate()
+		return (PoolCreateDescriptionRequest{DescNs: value}).Validate()
 	})
 }

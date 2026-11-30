@@ -1,5 +1,7 @@
+import "../identifiers.tsp";
+
 namespace OrgLang.Any.Type;
 
 model LinkSpec {
-  type_qn: string;
+  type_qn: Any.Uniqsym;
 }

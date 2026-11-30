@@ -10,7 +10,7 @@ import (
 )
 
 type API interface {
-	Create(context.Context, DecSpec) (identity.ADT, progroot.RootRef, error)
+	Create(context.Context, progroot.RootRef, DecSpec) (identity.ADT, progroot.RootRef, error)
 }
 
 type Repo interface {

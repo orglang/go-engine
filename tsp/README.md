@@ -51,11 +51,11 @@ and domain types.
 
 TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
-- `OrgLang.Any` — shared semantic identities (`TypeRef`, `TermRef`) and the shared `EvalSpec`
+- `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
 - `OrgLang.Any.Exec` — shared execution aggregate root identity and revision (`RootRef`)
 - `OrgLang.Any.Prog` — Program aggregate identity and revision (`RootRef`)
 - `OrgLang.Any.Type` — shared type-link specification
-- `OrgLang.Any.Comm` — shared communication variable specs and records, defined in `any/comm/var.tsp`
+- `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
 - `OrgLang.Proc` — process declarations and snapshots
 - `OrgLang.Proc.Type` / `OrgLang.Proc.Term` — process type and term expressions; type definitions live in `Proc.Type.DefSpec` / `DefSnap`
@@ -103,10 +103,10 @@ The term definition subresource is consistent for processes and pools:
 
 - `GET /api/v1/processes/{id}/definition` returns `Proc.Term.ExprSpec`.
 - `PATCH /api/v1/processes/{id}/definition` accepts a `Proc.Term.ExprSpec`
-  fragment and returns the updated `Any.TermRef`.
+  fragment and returns the updated `Any.Prog.RootRef`.
 - `GET /api/v1/pools/{id}/definition` returns `Pool.Term.ExprSpec`.
 - `PATCH /api/v1/pools/{id}/definition` accepts a `Pool.Term.ExprSpec`
-  fragment and returns the updated `Any.TermRef`.
+  fragment and returns the updated `Any.Prog.RootRef`.
 
 Both GET operations accept the optional `rn` revision query. Both PATCH
 operations apply the supplied expression as an additive extension to the
@@ -124,8 +124,9 @@ in this contract.
 ## Response conventions
 
 POST operations that create a resource return `201 Created` with the created
-resource's reference (`TypeRef`, `TermRef`, or `RootRef`) rather than its
-full snapshot. Program submission is command-style and returns `201` without
+entity ID together with its owning Program reference rather than an
+entity-specific reference type. Program and execution creation return their
+aggregate `RootRef`. Program submission is command-style and returns `201` without
 a body. PATCH extension operations return `200 OK` with the new reference.
 Read operations return the requested snapshot, expression, or reference collection.
 Command-style operations that do not create a distinct resource return an

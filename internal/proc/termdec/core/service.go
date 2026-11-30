@@ -2,6 +2,7 @@ package core
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 
 	"orglang/go-engine/internal/adt/identity"
@@ -25,42 +26,56 @@ func NewService(termDecRepo Repo, progRootRepo progroot.Repo, typeDefRepo typede
 	return &service{termDecRepo: termDecRepo, progRootRepo: progRootRepo, typeDefRepo: typeDefRepo, transactor: transactor, log: log}
 }
 
-func (s *service) Create(ctx context.Context, spec DecSpec) (_ DecSnap, err error) {
-	qnAttr := slog.Any("qn", spec.TermQN)
-	s.log.Debug("creation started", qnAttr, slog.Any("spec", spec))
+func (s *service) Create(ctx context.Context, progRef progroot.RootRef, spec DecSpec) (_ identity.ADT, _ progroot.RootRef, err error) {
+	qnAttr := slog.Any("termName", spec.TermName)
+	s.log.Debug("creation started", qnAttr, slog.Any("progRef", progRef), slog.Any("spec", spec))
+
+	termID := identity.New()
+	newRoot := progroot.RootRef{ProgID: progRef.ProgID, ProgRN: seqnum.Next(progRef.ProgRN)}
 	assetQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
 		assetQNs = append(assetQNs, assetVar.TypeQN)
 	}
-	typeDefs, getErr := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (map[uniqsym.ADT]typedef.DefRec, error) {
-		return s.typeDefRepo.SelectEnv(txCtx, conn, append(assetQNs, spec.LiabVar.TypeQN))
-	})
-	if getErr != nil {
-		return DecSnap{}, getErr
-	}
-	providerDef := typeDefs[spec.LiabVar.TypeQN]
-	newLiabVar := termvar.VarRec{TypeID: providerDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: providerDef.ExprCK}
-	newAssetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
-	for _, assetVar := range spec.AssetVars {
-		typeDef := typeDefs[assetVar.TypeQN]
-		newAssetVars = append(newAssetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
-	}
-	expectedRoot := providerDef.ProgRef
-	newRoot := progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: seqnum.Next(expectedRoot.ProgRN)}
-	termID := identity.New()
-	newDec := DecRec{TermID: termID, ProgRef: newRoot, TermQN: spec.TermQN, LiabVar: newLiabVar, AssetVars: newAssetVars}
+	assetQNs = append(assetQNs, spec.LiabVar.TypeQN)
+
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if err := s.progRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
+		progRec, err := s.progRootRepo.GetRec(txCtx, conn, progRef.ProgID)
+		if err != nil {
 			return err
 		}
+		if err := s.progRootRepo.TouchRef(txCtx, conn, progRef); err != nil {
+			return err
+		}
+		typeDefs, err := s.typeDefRepo.SelectEnv(txCtx, conn, assetQNs)
+		if err != nil {
+			return err
+		}
+		liabTypeDef, ok := typeDefs[spec.LiabVar.TypeQN]
+		if !ok {
+			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
+		}
+		if liabTypeDef.ProgRef.ProgID != progRef.ProgID {
+			return fmt.Errorf("provider type definition does not belong to program %v", progRef.ProgID)
+		}
+
+		newLiabVar := termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK}
+		newAssetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
+		for _, assetVar := range spec.AssetVars {
+			typeDef, ok := typeDefs[assetVar.TypeQN]
+			if !ok {
+				return fmt.Errorf("asset type definition does not exist: %v", assetVar.TypeQN)
+			}
+			newAssetVars = append(newAssetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
+		}
+		newDec := DecRec{TermID: termID, ProgRef: newRoot, TermQN: progRec.ProgNS.New(spec.TermName), LiabVar: newLiabVar, AssetVars: newAssetVars}
 		return s.termDecRepo.AddRec(txCtx, conn, newDec)
 	})
 	if transactErr != nil {
-		s.log.Error("creation failed", qnAttr)
-		return DecSnap{}, transactErr
+		s.log.Error("creation failed", qnAttr, slog.Any("progRef", progRef), slog.Any("error", transactErr))
+		return identity.ADT{}, progroot.RootRef{}, transactErr
 	}
-	s.log.Debug("creation succeed", qnAttr, slog.Any("termID", termID), slog.Any("progRef", newRoot))
-	return DecSnap{TermID: termID, ProgRef: newRoot, LiabVar: newLiabVar, AssetVars: newAssetVars}, nil
+	s.log.Debug("creation succeeded", qnAttr, slog.Any("termID", termID), slog.Any("progRef", newRoot))
+	return termID, newRoot, nil
 }
 
 func (s *service) RetrieveSnap(ctx context.Context, id identity.ADT) (snap DecSnap, err error) {

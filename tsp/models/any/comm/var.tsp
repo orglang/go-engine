@@ -1,14 +1,10 @@
-import "../type.tsp";
+import "../prog/root.tsp";
 
 namespace OrgLang.Any.Comm;
 
-model VarSpec {
-  comm_ph: string;
-  type_qn: string;
-}
-
 model VarRec {
-  type_ref: TypeRef;
+  prog_ref: Any.Prog.RootRef;
+  type_id: string;
   comm_ph: string;
   expr_ck: int64;
 }

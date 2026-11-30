@@ -1,4 +1,4 @@
-import "../../any/term.tsp";
+import "../../any/prog/root.tsp";
 import "../../any/exec/root.tsp";
 
 namespace OrgLang.Pool.Term;
@@ -49,6 +49,7 @@ model DetachSpec {
   comm_ph: string;
 }
 model SpawnSpec {
-  proc_dr: Any.TermRef;
+  proc_term_id: string;
+  proc_prog_ref: Any.Prog.RootRef;
   proc_exec_refs: Any.Exec.RootRef[];
 }

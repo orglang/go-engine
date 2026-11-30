@@ -34,14 +34,11 @@ var (
 // goverter:extend orglang/go-engine/internal/adt/identity:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/symbol:Convert.*
-// goverter:extend orglang/go-engine/internal/adt/seqnum:Convert.*
 var (
 	// goverter:map CommPh ChnlPH
 	// goverter:map TypeQn TypeQN
-	CommVarFromGenerated func(webapi.AnyCommVarSpec) (termvar.VarSpec, error)
-	// goverter:map TermQn TermQN
-	DecSpecFromGenerated func(webapi.ProcDecSpec) (termdec.DecSpec, error)
-	// goverter:map TermID TermId
+	TermVarFromGenerated func(webapi.AnyTermVarSpec) (termvar.VarSpec, error)
+	// goverter:map ProgRef.ProgID ProgId
 	// goverter:map ProgRef.ProgRN ProgRn
-	DecSnapToGenerated func(termdec.DecSnap) webapi.AnyTermRef
+	DecSnapToGenerated func(termdec.DecSnap) webapi.AnyProgRootRef
 )

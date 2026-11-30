@@ -1,17 +1,26 @@
 name: Generation
 
 on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+    paths:
+      - "tsp/**"
   workflow_dispatch:
 
 permissions: {}
 
 concurrency:
-  group: generation-${{ github.ref }}
+  group: generation-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   generation:
-    if: github.ref_type == 'branch' && github.ref != 'refs/heads/main'
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && github.ref != 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -20,7 +29,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
           fetch-depth: 0
 
       - name: Set up mise
@@ -55,4 +64,4 @@ jobs:
           fi
           git diff --cached --check
           git commit -m "chore(generated): refresh artifacts [generated]"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git push origin "HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}"

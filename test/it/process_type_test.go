@@ -70,9 +70,10 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	snapshot := decodeJSON[processTypeDefinitionSnapshot](t, gotTypeDefinition.Body)
 	expectedSnapshot := processTypeDefinitionSnapshot{
-		Ref: processTypeDefinitionRef{
+		TypeID: typeDefinition.TypeID,
+		ProgRef: programRefResponse{
+			ProgID: progID,
 			ProgRN: 2,
-			TypeID: typeDefinition.TypeID,
 		},
 		Spec: processTypeDefinitionSpec{
 			TypeName: "Provider",
@@ -103,4 +104,82 @@ func createProcessProgram(t *testing.T, client *api.ClientWithResponses, progNS 
 
 	program := decodeJSON[programResponse](t, createdProgram.Body)
 	return program.ProgRef.ProgID, program.ProgRef.ProgRN
+}
+
+func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
+	t.Parallel()
+	h := newTestHarness(t)
+	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	require.NoError(t, err)
+
+	progNS := fmt.Sprintf("integration.process.%s", xid.New().String())
+	progID, progRN := createProcessProgram(t, client, progNS)
+
+	var expr api.ProcTypeExprSpec
+	require.NoError(t, expr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}))
+	createdType, err := client.CreateProcessTypeDefinitionWithResponse(
+		t.Context(),
+		progID,
+		&api.CreateProcessTypeDefinitionParams{Rn: progRN},
+		api.CreateProcessTypeDefinitionJSONRequestBody{
+			Spec: api.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
+		},
+	)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusCreated, createdType.StatusCode())
+
+	providerQN := progNS + ".Provider"
+	request := api.CreateProcessTermDeclarationJSONRequestBody{
+		TermName:  "implementation",
+		LiabVar:   api.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
+		AssetVars: []api.AnyTermVarSpec{},
+	}
+	createdDeclaration, err := client.CreateProcessTermDeclarationWithResponse(
+		t.Context(),
+		progID,
+		&api.CreateProcessTermDeclarationParams{Rn: 2},
+		request,
+	)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusCreated, createdDeclaration.StatusCode())
+
+	created := decodeJSON[termDeclarationResponse](t, createdDeclaration.Body)
+	require.NotEmpty(t, created.TermID)
+	require.Equal(t, progID, created.ProgRef.ProgID)
+	require.EqualValues(t, 3, created.ProgRef.ProgRN)
+
+	duplicate, err := client.CreateProcessTermDeclarationWithResponse(
+		t.Context(),
+		progID,
+		&api.CreateProcessTermDeclarationParams{Rn: 3},
+		request,
+	)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusConflict, duplicate.StatusCode())
+
+	request.TermName = "implementationSecond"
+	next, err := client.CreateProcessTermDeclarationWithResponse(
+		t.Context(),
+		progID,
+		&api.CreateProcessTermDeclarationParams{Rn: 3},
+		request,
+	)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusCreated, next.StatusCode())
+	nextDeclaration := decodeJSON[termDeclarationResponse](t, next.Body)
+	require.EqualValues(t, 4, nextDeclaration.ProgRef.ProgRN)
+
+	stale, err := client.CreateProcessTermDeclarationWithResponse(
+		t.Context(),
+		progID,
+		&api.CreateProcessTermDeclarationParams{Rn: 3},
+		request,
+	)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusConflict, stale.StatusCode())
+}
+
+type termDeclarationResponse struct {
+	TermID  string             `json:"term_id"`
+	ProgRef programRefResponse `json:"prog_ref"`
 }

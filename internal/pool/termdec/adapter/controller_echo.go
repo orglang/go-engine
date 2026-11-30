@@ -1,11 +1,13 @@
 package adapter
 
 import (
+	"errors"
 	"net/http"
 
 	"github.com/labstack/echo/v5"
 
 	"orglang/go-engine/internal/adt/identity"
+	"orglang/go-engine/internal/adt/progroot"
 	"orglang/go-engine/internal/adt/seqnum"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/termvar"
@@ -15,7 +17,7 @@ import (
 )
 
 type GeneratedController interface {
-	CreatePoolDeclaration(*echo.Context) error
+	CreatePoolTermDeclaration(*echo.Context, string, webapi.CreatePoolTermDeclarationParams) error
 }
 
 type controllerEcho struct {
@@ -28,37 +30,64 @@ func newControllerEcho(api core.API) *controllerEcho {
 	return &controllerEcho{api: api}
 }
 
-func (h *controllerEcho) CreatePoolDeclaration(c *echo.Context) error {
-	var dto webapi.PoolDecSpec
-	if err := c.Bind(&dto); err != nil {
-		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
-	}
-	qn, err := uniqsym.ConvertFromString(dto.ProgQn)
+func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, progIDValue string, params webapi.CreatePoolTermDeclarationParams) error {
+	progID, err := identity.ConvertFromString(progIDValue)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	liabVar, err := commVarFromGenerated(dto.LiabVar)
+	if err := params.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	revision := params.Rn
+
+	var dto webapi.PoolCreateTermDeclarationRequest
+	if err := c.Bind(&dto); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := dto.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+
+	termName, err := symbol.ConvertFromString(dto.TermName)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	liabVar, err := termVarFromGenerated(dto.LiabVar)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	assetVars := make([]termvar.VarSpec, len(dto.AssetVars))
 	for i, variable := range dto.AssetVars {
-		assetVars[i], err = commVarFromGenerated(variable)
+		assetVars[i], err = termVarFromGenerated(variable)
 		if err != nil {
 			return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 		}
 	}
-	termID, progRef, err := h.api.Create(c.Request().Context(), core.DecSpec{TermQN: qn, LiabVar: liabVar, AssetVars: assetVars})
-	if err != nil {
+
+	progRef := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
+	termID, progRef, err := h.api.Create(c.Request().Context(), progRef, core.DecSpec{
+		TermName: termName, LiabVar: liabVar, AssetVars: assetVars,
+	})
+	switch {
+	case errors.Is(err, progroot.ErrConcurrentModification):
+		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	case errors.Is(err, progroot.ErrDoesNotExist):
+		return echo.NewHTTPError(http.StatusNotFound, err.Error())
+	case errors.Is(err, core.ErrAlreadyExists):
+		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	case err != nil:
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.AnyTermRef{
+	return c.JSON(http.StatusCreated, webapi.PoolCreateTermDeclarationResponse{
 		TermId: identity.ConvertToString(termID),
-		ProgRn: seqnum.ConvertToInt(progRef.ProgRN),
+		ProgRef: webapi.AnyProgRootRef{
+			ProgId: identity.ConvertToString(progRef.ProgID),
+			ProgRn: seqnum.ConvertToInt(progRef.ProgRN),
+		},
 	})
 }
 
-func commVarFromGenerated(dto webapi.AnyCommVarSpec) (termvar.VarSpec, error) {
+func termVarFromGenerated(dto webapi.AnyTermVarSpec) (termvar.VarSpec, error) {
 	channel, err := symbol.ConvertFromString(dto.CommPh)
 	if err != nil {
 		return termvar.VarSpec{}, err

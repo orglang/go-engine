@@ -1,15 +1,16 @@
-import "../../any/comm/var.tsp";
-import "../../any/term.tsp";
+import "../../any/prog/root.tsp";
+import "../../any/term/var.tsp";
 
 namespace OrgLang.Proc;
 
 model DecSpec {
-  term_qn: string;
-  liab_var: Any.Comm.VarSpec;
-  asset_vars: Any.Comm.VarSpec[];
+  term_name: Any.Symbol;
+  liab_var: Any.Term.VarSpec;
+  asset_vars: Any.Term.VarSpec[];
 }
 
 model DecSnap {
-  ref: Any.TermRef;
+  term_id: string;
+  prog_ref: Any.Prog.RootRef;
   spec: DecSpec;
 }

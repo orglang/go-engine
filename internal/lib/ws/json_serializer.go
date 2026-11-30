@@ -16,7 +16,10 @@ type jsonSerializer struct{}
 // Serialize writes a JSON response, retaining encoding/json's wire-format
 // compatibility while using the v2 encoder.
 func (jsonSerializer) Serialize(c *echo.Context, target any, indent string) error {
-	opts := []json.Options{json.DefaultOptionsV1()}
+	opts := []json.Options{
+		json.DefaultOptionsV1(),
+		jsontext.AllowDuplicateNames(false),
+	}
 	if indent != "" {
 		opts = append(opts, jsontext.WithIndent(indent))
 	}

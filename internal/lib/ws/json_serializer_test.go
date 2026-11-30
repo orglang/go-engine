@@ -76,6 +76,23 @@ func TestJSONSerializerAcceptsUniqueChoiceLabels(t *testing.T) {
 	}
 }
 
+type duplicateJSONMarshaler struct{}
+
+func (duplicateJSONMarshaler) MarshalJSON() ([]byte, error) {
+	return []byte(`{"choice":"first","choice":"second"}`), nil
+}
+
+func TestJSONSerializerSerializeRejectsDuplicateNames(t *testing.T) {
+	server := echo.New()
+	recorder := httptest.NewRecorder()
+	context := server.NewContext(httptest.NewRequest(http.MethodGet, "/", nil), recorder)
+
+	err := (jsonSerializer{}).Serialize(context, duplicateJSONMarshaler{}, "")
+	if err == nil || !strings.Contains(err.Error(), "duplicate") {
+		t.Fatalf("Serialize() error = %v, want duplicate-name error", err)
+	}
+}
+
 func TestJSONSerializerSerialize(t *testing.T) {
 	server := echo.New()
 	recorder := httptest.NewRecorder()

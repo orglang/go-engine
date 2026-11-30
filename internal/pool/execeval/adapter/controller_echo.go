@@ -162,14 +162,6 @@ func rootRefToAPI(ref execroot.RootRef) api.AnyExecRootRef {
 	}
 }
 
-func termRefFromAPI(termIDValue string, progRef api.AnyProgRootRef) (identity.ADT, seqnum.ADT, error) {
-	id, err := identity.ConvertFromString(termIDValue)
-	if err != nil {
-		return identity.ADT{}, 0, err
-	}
-	return id, seqnum.ConvertFromInt(progRef.ProgRn), nil
-}
-
 func poolTermExprToCore(dto api.PoolTermExprSpec) (execeval.ExprSpec, error) {
 	data, err := json.Marshal(dto)
 	if err != nil {
@@ -302,10 +294,11 @@ func poolTermExprToCore(dto api.PoolTermExprSpec) (execeval.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		termID, termRN, err := termRefFromAPI(value.ProcTermId, value.ProcProgRef)
+		termID, err := identity.ConvertFromString(value.ProcTermId)
 		if err != nil {
 			return nil, err
 		}
+		termRN := seqnum.ConvertFromInt(value.ProcProgRef.ProgRn)
 		procExecRefs := make([]execroot.RootRef, len(value.ProcExecRefs))
 		for i, item := range value.ProcExecRefs {
 			procExecRefs[i], err = rootRefFromAPI(item)

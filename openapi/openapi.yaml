@@ -595,7 +595,7 @@ components:
       type: string
       minLength: 20
       maxLength: 20
-      pattern: ^[0-9a-v]{20}$
+      pattern: ^[0-9a-v]+$
       description: API contract scalar for an xid identity.
     Any.Prog.RootRef:
       type: object

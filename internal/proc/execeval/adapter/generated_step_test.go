@@ -3,7 +3,7 @@ package adapter
 import (
 	"testing"
 
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	webapi "orglang/go-engine/internal/app/web/api"
 	commact "orglang/go-engine/internal/proc/commact/core"

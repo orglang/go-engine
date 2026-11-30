@@ -8,24 +8,24 @@ import (
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	api "orglang/go-engine/test"
+	poolfixture "orglang/go-engine/test/fixture/pool"
+	harness "orglang/go-engine/test/harness"
 )
 
 func TestIntegrationCreatePoolDescription(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
-	client, err := harness.NewClientWithResponses(h.BaseURL, harness.WithHTTPClient(h.Client))
+	client, err := harness.NewAPIClient(h.BaseURL, h.Client)
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
-	createdDescription, err := client.CreatePoolDescriptionWithResponse(
-		t.Context(),
-		harness.CreatePoolDescriptionJSONRequestBody{DescNs: descNS},
-	)
+	createdDescription, err := client.CreatePoolDescription(t.Context(), harness.PoolCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdDescription.StatusCode())
+	defer createdDescription.Body.Close()
+	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)
 
-	description := decodeJSON[descriptionResponse](t, createdDescription.Body)
+	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription.Body)
+	require.NoError(t, err)
 	require.NotEmpty(t, description.DescRef.DescID)
 	require.EqualValues(t, 1, description.DescRef.DescRN)
 }
@@ -33,7 +33,7 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
-	client, err := harness.NewClientWithResponses(h.BaseURL, harness.WithHTTPClient(h.Client))
+	client, err := harness.NewAPIClient(h.BaseURL, h.Client)
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
@@ -45,40 +45,32 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 		Spec: harness.PoolTypeDefSpec{TypeName: "Provider", Expr: expr},
 	}
 
-	createdTypeDefinition, err := client.CreatePoolTypeDefinitionWithResponse(
-		t.Context(),
-		descID,
-		&harness.CreatePoolTypeDefinitionParams{Rn: descRN},
-		typeDefinitionBody,
-	)
+	createdTypeDefinition, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefinitionBody)
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode())
+	defer createdTypeDefinition.Body.Close()
+	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode)
 
-	typeDefinition := decodeJSON[typeDefinitionResponse](t, createdTypeDefinition.Body)
+	typeDefinition, err := harness.DecodeJSON[poolfixture.TypeDefinitionResponse](createdTypeDefinition.Body)
+	require.NoError(t, err)
 	require.NotEmpty(t, typeDefinition.TypeID)
 	require.Equal(t, descID, typeDefinition.DescRef.DescID)
 	require.EqualValues(t, 2, typeDefinition.DescRef.DescRN)
 
-	staleResponse, err := client.CreatePoolTypeDefinitionWithResponse(
-		t.Context(),
-		descID,
-		&harness.CreatePoolTypeDefinitionParams{Rn: descRN},
-		typeDefinitionBody,
-	)
+	staleResponse, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefinitionBody)
 	require.NoError(t, err)
-	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())
+	defer staleResponse.Body.Close()
+	require.Equal(t, http.StatusConflict, staleResponse.StatusCode)
 }
 
-func createPoolDescription(t *testing.T, client *harness.ClientWithResponses, descNS string) (string, int64) {
+func createPoolDescription(t *testing.T, client *harness.Client, descNS string) (string, int64) {
 	t.Helper()
 
-	createdDescription, err := client.CreatePoolDescriptionWithResponse(
-		t.Context(),
-		harness.CreatePoolDescriptionJSONRequestBody{DescNs: descNS},
-	)
+	createdDescription, err := client.CreatePoolDescription(t.Context(), harness.PoolCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdDescription.StatusCode())
+	defer createdDescription.Body.Close()
+	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)
 
-	description := decodeJSON[descriptionResponse](t, createdDescription.Body)
+	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription.Body)
+	require.NoError(t, err)
 	return description.DescRef.DescID, description.DescRef.DescRN
 }

@@ -49,7 +49,7 @@ func (h *DefinitionController) GetProcessDefinition(c *echo.Context, id string, 
 }
 
 func (h *DefinitionController) CreateProcessTermDefinition(c *echo.Context, descID string, params webapi.CreateProcessTermDefinitionParams) error {
-	descID, err := identity.ConvertFromString(descID)
+	descIdentity, err := identity.ConvertFromString(descID)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
@@ -69,7 +69,7 @@ func (h *DefinitionController) CreateProcessTermDefinition(c *echo.Context, desc
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateDefinition(c.Request().Context(), descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(revision)}, termID, spec)
+	ref, err := h.api.CreateDefinition(c.Request().Context(), descroot.RootRef{DescID: descIdentity, DescRN: seqnum.ADT(revision)}, termID, spec)
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())

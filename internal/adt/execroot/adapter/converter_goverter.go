@@ -1,7 +1,7 @@
 package adapter
 
 import (
-	"orglang/go-engine/internal/adt/execroot"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 

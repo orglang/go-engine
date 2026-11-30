@@ -160,5 +160,3 @@ The audit identified concrete sites requiring fixes/tests, including:
 - `internal/adt/execvar/adapter/converter.go`: nondeterministic map-to-slice conversion.
 - `internal/proc/execeval/adapter/expr_converter.go`: sort map-derived branches consistently when emitting slices.
 - Test coverage gaps listed in the test-support audit comments above.
-
-**No source files have been changed as part of this ADR consolidation.**

@@ -1,3 +1,4 @@
+import "../../any/identifiers.tsp";
 import "../../any/prog/root.tsp";
 import "../../any/exec/root.tsp";
 
@@ -17,39 +18,12 @@ union ExprSpec {
   spawn: SpawnSpec,
 }
 
-model HireSpec {
-  comm_ph: string;
-  proc_qn: string;
-  cont_expr: ExprSpec;
-}
-model FireSpec {
-  comm_ph: string;
-}
-model ApplySpec {
-  comm_ph: string;
-  proc_qn: string;
-  cont_expr: ExprSpec;
-}
-model QuitSpec {
-  comm_ph: string;
-  proc_qn: string;
-}
-model AcquireSpec {
-  comm_ph: string;
-  cont_expr: ExprSpec;
-}
-model ReleaseSpec {
-  comm_ph: string;
-}
-model AcceptSpec {
-  comm_ph: string;
-  cont_expr: ExprSpec;
-}
-model DetachSpec {
-  comm_ph: string;
-}
-model SpawnSpec {
-  proc_term_id: string;
-  proc_prog_ref: Any.Prog.RootRef;
-  proc_exec_refs: Any.Exec.RootRef[];
-}
+model HireSpec { comm_ph: Any.Symbol; proc_qn: Any.Uniqsym; cont_expr: ExprSpec; }
+model FireSpec { comm_ph: Any.Symbol; }
+model ApplySpec { comm_ph: Any.Symbol; proc_qn: Any.Uniqsym; cont_expr: ExprSpec; }
+model QuitSpec { comm_ph: Any.Symbol; proc_qn: Any.Uniqsym; }
+model AcquireSpec { comm_ph: Any.Symbol; cont_expr: ExprSpec; }
+model ReleaseSpec { comm_ph: Any.Symbol; }
+model AcceptSpec { comm_ph: Any.Symbol; cont_expr: ExprSpec; }
+model DetachSpec { comm_ph: Any.Symbol; }
+model SpawnSpec { proc_term_id: Any.Identity; proc_prog_ref: Any.Prog.RootRef; proc_exec_refs: Any.Exec.RootRef[]; }

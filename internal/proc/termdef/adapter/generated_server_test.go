@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/labstack/echo/v5"
@@ -45,7 +46,8 @@ func TestCfgGeneratedServerRegistersGeneratedRoutes(t *testing.T) {
 		t.Errorf("unexpected Definition rn: got %v, want 9", stub.gotDefinitionRN)
 	}
 
-	req = httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/api/v1/procs/descriptions/desc-1/term-definitions?rn=1", nil)
+	req = httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/api/v1/procs/descriptions/desc-1/term-definitions?rn=1", strings.NewReader(`{"term_id":"term-1","spec":{"kind":"close","cont_ph":"c"}}`))
+	req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)
 	rec = httptest.NewRecorder()
 	e.ServeHTTP(rec, req)
 	if rec.Code != http.StatusCreated {

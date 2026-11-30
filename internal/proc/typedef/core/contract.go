@@ -5,14 +5,14 @@ import (
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 )
 
 type API interface {
-	CreateProgram(context.Context, uniqsym.ADT) (progroot.RootRef, error)
-	CreateTypeDefinition(context.Context, progroot.RootRef, DefSpec) (DefSnap, error)
+	CreateDescription(context.Context, uniqsym.ADT) (descroot.RootRef, error)
+	CreateTypeDefinition(context.Context, descroot.RootRef, DefSpec) (DefSnap, error)
 	Modify(context.Context, DefSnap) (DefSnap, error)
 	RetrieveSnap(context.Context, identity.ADT) (DefSnap, error)
 	RetreiveRefs(context.Context) ([]identity.ADT, error)

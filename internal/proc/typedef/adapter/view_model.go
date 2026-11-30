@@ -9,8 +9,8 @@ import (
 
 type TypeRefView struct {
 	TypeID identity.ADT `json:"TypeID"`
-	ProgID identity.ADT `json:"ProgID"`
-	ProgRN seqnum.ADT   `json:"ProgRN"`
+	DescID identity.ADT `json:"DescID"`
+	DescRN seqnum.ADT   `json:"DescRN"`
 }
 
 type DefSpecView struct {
@@ -25,8 +25,8 @@ type DefSnapView struct {
 func ViewFromDefSnap(snap typedef.DefSnap) DefSnapView {
 	var view DefSnapView
 	view.TypeRef.TypeID = snap.TypeID
-	view.TypeRef.ProgID = snap.ProgRef.ProgID
-	view.TypeRef.ProgRN = snap.ProgRef.ProgRN
+	view.TypeRef.DescID = snap.DescRef.DescID
+	view.TypeRef.DescRN = snap.DescRef.DescRN
 	view.DefSpec.TypeName = symbol.ConvertToString(snap.DefSpec.TypeName)
 	return view
 }

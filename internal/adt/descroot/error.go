@@ -1,4 +1,4 @@
-package progroot
+package descroot
 
 import (
 	"errors"
@@ -8,8 +8,8 @@ import (
 )
 
 var (
-	ErrDoesNotExist           = errors.New("program does not exist")
-	ErrConcurrentModification = errors.New("program was concurrently modified")
+	ErrDoesNotExist           = errors.New("description does not exist")
+	ErrConcurrentModification = errors.New("description was concurrently modified")
 )
 
 func DoesNotExist(id identity.ADT) error {

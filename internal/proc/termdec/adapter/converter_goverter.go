@@ -14,16 +14,16 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/termvar/adapter:Data.*
 var (
-	// goverter:map . ProgRef
+	// goverter:map . DescRef
 	// goverter:ignore TermQN
 	DataToTermDecRec func(DecRec) (termdec.DecRec, error)
-	// goverter:autoMap ProgRef
+	// goverter:autoMap DescRef
 	DataFromTermDecRec  func(termdec.DecRec) (DecRec, error)
 	DataToTermDecRecs   func([]DecRec) ([]termdec.DecRec, error)
 	DataFromTermDecRecs func([]termdec.DecRec) ([]DecRec, error)
-	// goverter:map . ProgRef
+	// goverter:map . DescRef
 	DataToTermDecSnap func(DecSnap) (termdec.DecSnap, error)
-	// goverter:autoMap ProgRef
+	// goverter:autoMap DescRef
 	DataFromTermDecSnap  func(termdec.DecSnap) (DecSnap, error)
 	DataToTermDecSnaps   func([]DecSnap) ([]termdec.DecSnap, error)
 	DataFromTermDecSnaps func([]termdec.DecSnap) ([]DecSnap, error)
@@ -38,7 +38,7 @@ var (
 	// goverter:map CommPh ChnlPH
 	// goverter:map TypeQn TypeQN
 	TermVarFromGenerated func(webapi.AnyTermVarSpec) (termvar.VarSpec, error)
-	// goverter:map ProgRef.ProgID ProgId
-	// goverter:map ProgRef.ProgRN ProgRn
-	DecSnapToGenerated func(termdec.DecSnap) webapi.AnyProgRootRef
+	// goverter:map DescRef.DescID DescId
+	// goverter:map DescRef.DescRN DescRn
+	DecSnapToGenerated func(termdec.DecSnap) webapi.AnyDescRootRef
 )

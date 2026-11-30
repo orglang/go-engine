@@ -1,22 +1,22 @@
 CREATE EXTENSION IF NOT EXISTS ltree;
 
-CREATE TABLE pool_prog_roots (
-    prog_id varchar PRIMARY KEY,
-    prog_rn bigint NOT NULL,
-    prog_ns varchar NOT NULL
+CREATE TABLE pool_desc_roots (
+    desc_id varchar PRIMARY KEY,
+    desc_rn bigint NOT NULL,
+    desc_ns varchar NOT NULL
 );
 
-CREATE TABLE pool_prog_binds (
-    prog_qn ltree UNIQUE,
-    prog_id varchar,
+CREATE TABLE pool_desc_binds (
+    desc_qn ltree UNIQUE,
+    desc_id varchar,
     kind smallint
 );
 
-CREATE INDEX pool_prog_qn_gist_idx ON pool_prog_binds USING GIST (prog_qn);
+CREATE INDEX pool_desc_qn_gist_idx ON pool_desc_binds USING GIST (desc_qn);
 
 CREATE TABLE pool_type_defs (
     type_id varchar UNIQUE,
-    prog_id varchar NOT NULL,
+    desc_id varchar NOT NULL,
     expr_ck bigint
 );
 
@@ -27,9 +27,9 @@ CREATE TABLE pool_type_exprs (
     spec jsonb
 );
 
-CREATE TABLE pool_prog_terms (
+CREATE TABLE pool_desc_terms (
     term_id varchar UNIQUE,
-    prog_id varchar NOT NULL,
+    desc_id varchar NOT NULL,
     expr_ck bigint,
     liab_var jsonb,
     asset_vars jsonb
@@ -92,23 +92,23 @@ CREATE TABLE pool_comm_acts (
     expr jsonb
 );
 
-CREATE TABLE proc_prog_roots (
-    prog_id varchar PRIMARY KEY,
-    prog_rn bigint NOT NULL,
-    prog_ns varchar NOT NULL
+CREATE TABLE proc_desc_roots (
+    desc_id varchar PRIMARY KEY,
+    desc_rn bigint NOT NULL,
+    desc_ns varchar NOT NULL
 );
 
-CREATE TABLE proc_prog_binds (
-    prog_qn ltree UNIQUE,
-    prog_id varchar,
+CREATE TABLE proc_desc_binds (
+    desc_qn ltree UNIQUE,
+    desc_id varchar,
     kind smallint
 );
 
-CREATE INDEX proc_prog_qn_gist_idx ON proc_prog_binds USING GIST (prog_qn);
+CREATE INDEX proc_desc_qn_gist_idx ON proc_desc_binds USING GIST (desc_qn);
 
 CREATE TABLE proc_type_defs (
     type_id varchar UNIQUE,
-    prog_id varchar NOT NULL,
+    desc_id varchar NOT NULL,
     expr_ck bigint
 );
 
@@ -119,9 +119,9 @@ CREATE TABLE proc_type_exprs (
     spec jsonb
 );
 
-CREATE TABLE proc_prog_terms (
+CREATE TABLE proc_desc_terms (
     term_id varchar UNIQUE,
-    prog_id varchar NOT NULL,
+    desc_id varchar NOT NULL,
     expr_ck bigint,
     liab_var jsonb,
     asset_vars jsonb

@@ -3,7 +3,7 @@ package core
 import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
@@ -17,13 +17,13 @@ type DefSpec struct {
 type DefRec struct {
 	TypeQN  uniqsym.ADT
 	TypeID  identity.ADT
-	ProgRef progroot.RootRef
+	DescRef descroot.RootRef
 	ExprCK  contkey.ADT
 }
 
 type DefSnap struct {
 	TypeID  identity.ADT
-	ProgRef progroot.RootRef
+	DescRef descroot.RootRef
 	DefSpec DefSpec
 }
 

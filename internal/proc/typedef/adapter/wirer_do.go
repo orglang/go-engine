@@ -5,7 +5,7 @@ import (
 
 	"github.com/samber/do/v2"
 
-	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/ent"
 	"orglang/go-engine/internal/proc/typedef/core"
@@ -29,7 +29,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		progRootRepo, err := do.InvokeNamed[progroot.Repo](i, "proc-progroot")
+		descRootRepo, err := do.InvokeNamed[descroot.Repo](i, "proc-descroot")
 		if err != nil {
 			return nil, err
 		}
@@ -41,7 +41,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return core.NewService(typeDefRepo, progRootRepo, transactor, logger), nil
+		return core.NewService(typeDefRepo, descRootRepo, transactor, logger), nil
 	}),
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		api, err := do.Invoke[core.API](i)

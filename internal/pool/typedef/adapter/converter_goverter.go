@@ -1,7 +1,7 @@
 package adapter
 
 import (
-	"orglang/go-engine/internal/adt/progroot"
+	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 
@@ -15,19 +15,19 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/contkey/core:Convert.*
 var (
-	// goverter:map ProgId ProgID
-	// goverter:map ProgRn ProgRN
-	ProgRootRefToRootRef func(webapi.AnyProgRootRef) (progroot.RootRef, error)
-	// goverter:map ProgID ProgId
-	// goverter:map ProgRN ProgRn
-	RootRefToProgRootRef func(progroot.RootRef) webapi.AnyProgRootRef
+	// goverter:map DescId DescID
+	// goverter:map DescRn DescRN
+	DescRootRefToRootRef func(webapi.AnyDescRootRef) (descroot.RootRef, error)
+	// goverter:map DescID DescId
+	// goverter:map DescRN DescRn
+	RootRefToDescRootRef func(descroot.RootRef) webapi.AnyDescRootRef
 
-	// goverter:map . ProgRef
+	// goverter:map . DescRef
 	// goverter:ignore TypeExpr
 	DataToDefRec    func(DefRec) (typedef.DefRec, error)
 	DataToDefRecs   func([]DefRec) ([]typedef.DefRec, error)
 	DataToDefRecMap func(map[uniqsym.ADT]DefRec) (map[uniqsym.ADT]typedef.DefRec, error)
-	// goverter:autoMap ProgRef
+	// goverter:autoMap DescRef
 	DataFromDefRec  func(typedef.DefRec) (DefRec, error)
 	DataFromDefRecs func([]typedef.DefRec) ([]DefRec, error)
 )

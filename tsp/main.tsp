@@ -5,9 +5,9 @@ import "./models/any/identifiers.tsp";
 import "./models/any/term/var.tsp";
 import "./models/any/type/link.tsp";
 import "./models/any/exec/root.tsp";
-import "./models/any/prog/root.tsp";
-import "./models/proc/program.tsp";
-import "./models/pool/program.tsp";
+import "./models/any/description/root.tsp";
+import "./models/proc/description.tsp";
+import "./models/pool/description.tsp";
 import "./models/any/comm/var.tsp";
 import "./models/any/eval.tsp";
 import "./models/proc/type/expr.tsp";
@@ -36,21 +36,21 @@ model Ok<T> { @statusCode statusCode: 200; @body body: T; }
 model OkNoBody { @statusCode statusCode: 200; }
 model NoContent { @statusCode statusCode: 204; }
 
-// Programs
-/** Submit program source text for parsing and registration. */
-@post @route("/programs")
-op createProgram(@body source: string): CreatedNoBody;
+// Descriptions
+/** Submit description source text for parsing and registration. */
+@post @route("/descriptions")
+op createDescription(@body source: string): CreatedNoBody;
 
-// Pool Programs
-/** Create a Pool Program independently from its Type Definition. */
-@post @route("/pools/programs")
-op createPoolProgram(@body request: Pool.CreateProgramRequest): Created<Pool.CreateProgramResponse>;
-/** Add a Type Definition to an existing Pool Program using its expected revision. */
-@post @route("/pools/programs/{progId}/type-definitions")
-op createPoolTypeDefinition(@path progId: string, @query rn: int64, @body request: Pool.CreateTypeDefinitionRequest): Created<Pool.CreateTypeDefinitionResponse>;
-/** Add a Term Declaration to an existing Pool Program using its expected revision. */
-@post @route("/pools/programs/{progId}/term-declarations")
-op createPoolTermDeclaration(@path progId: string, @query @minValue(1) rn: int64, @body request: Pool.CreateTermDeclarationRequest): Created<Pool.CreateTermDeclarationResponse>;
+// Pool Descriptions
+/** Create a Pool Description independently from its Type Definition. */
+@post @route("/pools/descriptions")
+op createPoolDescription(@body request: Pool.CreateDescriptionRequest): Created<Pool.CreateDescriptionResponse>;
+/** Add a Type Definition to an existing Pool Description using its expected revision. */
+@post @route("/pools/descriptions/{descId}/type-definitions")
+op createPoolTypeDefinition(@path descId: string, @query rn: int64, @body request: Pool.CreateTypeDefinitionRequest): Created<Pool.CreateTypeDefinitionResponse>;
+/** Add a Term Declaration to an existing Pool Description using its expected revision. */
+@post @route("/pools/descriptions/{descId}/term-declarations")
+op createPoolTermDeclaration(@path descId: string, @query @minValue(1) rn: int64, @body request: Pool.CreateTermDeclarationRequest): Created<Pool.CreateTermDeclarationResponse>;
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
 @get @route("/pools/types/{id}")
 op getPoolTypeDefinition(@path id: string, @query rn?: int64): Ok<Pool.Type.DefSnap>;
@@ -72,16 +72,16 @@ op getProcessExecution(@path id: string, @query rn?: int64): Ok<Proc.ExecSnap>;
 @post @route("/processes/executions/{id}/steps")
 op stepProcessExecution(@path id: string, @body spec: Proc.StepSpec): OkNoBody;
 
-// Process Programs
-/** Create a Proc Program independently from its Type Definition. */
-@post @route("/procs/programs")
-op createProcProgram(@body request: Proc.CreateProgramRequest): Created<Proc.CreateProgramResponse>;
-/** Add a Type Definition to an existing Proc Program using its expected revision. */
-@post @route("/procs/programs/{progId}/type-definitions")
-op createProcessTypeDefinition(@path progId: string, @query rn: int64, @body request: Proc.CreateTypeDefinitionRequest): Created<Proc.CreateTypeDefinitionResponse>;
-/** Add a Term Declaration to an existing Proc Program using its expected revision. */
-@post @route("/procs/programs/{progId}/term-declarations")
-op createProcessTermDeclaration(@path progId: string, @query @minValue(1) rn: int64, @body request: Proc.CreateTermDeclarationRequest): Created<Proc.CreateTermDeclarationResponse>;
+// Process Descriptions
+/** Create a Proc Description independently from its Type Definition. */
+@post @route("/procs/descriptions")
+op createProcDescription(@body request: Proc.CreateDescriptionRequest): Created<Proc.CreateDescriptionResponse>;
+/** Add a Type Definition to an existing Proc Description using its expected revision. */
+@post @route("/procs/descriptions/{descId}/type-definitions")
+op createProcessTypeDefinition(@path descId: string, @query rn: int64, @body request: Proc.CreateTypeDefinitionRequest): Created<Proc.CreateTypeDefinitionResponse>;
+/** Add a Term Declaration to an existing Proc Description using its expected revision. */
+@post @route("/procs/descriptions/{descId}/term-declarations")
+op createProcessTermDeclaration(@path descId: string, @query @minValue(1) rn: int64, @body request: Proc.CreateTermDeclarationRequest): Created<Proc.CreateTermDeclarationResponse>;
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
 @get @route("/processes/types/{id}")
 op getProcessTypeDefinition(@path id: string, @query rn?: int64): Ok<Proc.Type.DefSnap>;
@@ -90,7 +90,7 @@ op getProcessTypeDefinition(@path id: string, @query rn?: int64): Ok<Proc.Type.D
 op getProcessDefinition(@path id: string, @query rn?: int64): Ok<Proc.Term.DefinitionSpec>;
 /** Extend a process term Definition using the expected Description revision. */
 @patch @route("/processes/{id}/definition")
-op extendProcessDefinition(@path id: string, @query rn: int64, @body extension: Proc.Term.DefinitionSpec): Ok<Any.Prog.RootRef>;
+op extendProcessDefinition(@path id: string, @query rn: int64, @body extension: Proc.Term.DefinitionSpec): Ok<Any.Desc.RootRef>;
 
 // Pool declarations and executions
 /** Get the declaration associated with a pool. */
@@ -101,7 +101,7 @@ op getPoolAssociatedDeclaration(@path id: string, @query rn?: int64): Ok<Pool.De
 op getPoolDefinition(@path id: string, @query rn?: int64): Ok<Pool.Term.DefinitionSpec>;
 /** Extend a pool term Definition using the expected Description revision. */
 @patch @route("/pools/{id}/definition")
-op extendPoolDefinition(@path id: string, @query rn: int64, @body extension: Pool.Term.DefinitionSpec): Ok<Any.Prog.RootRef>;
+op extendPoolDefinition(@path id: string, @query rn: int64, @body extension: Pool.Term.DefinitionSpec): Ok<Any.Desc.RootRef>;
 /** List execution identities associated with a pool. */
 @get @route("/pools/{id}/executions")
 op listPoolExecutions(@path id: string): Ok<Any.Exec.RootRef[]>;

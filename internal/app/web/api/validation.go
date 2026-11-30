@@ -24,11 +24,11 @@ var (
 )
 
 func (dto ProcCreateProgramRequest) Validate() error {
-	return validation.ValidateStruct(&dto, validation.Field(&dto.ProgNs, uniqsymadapter.Required...))
+	return validation.ValidateStruct(&dto, validation.Field(&dto.DescNs, uniqsymadapter.Required...))
 }
 
 func (dto PoolCreateProgramRequest) Validate() error {
-	return validation.ValidateStruct(&dto, validation.Field(&dto.ProgNs, uniqsymadapter.Required...))
+	return validation.ValidateStruct(&dto, validation.Field(&dto.DescNs, uniqsymadapter.Required...))
 }
 
 func (dto ProcTypeDefSpec) Validate() error {
@@ -118,9 +118,9 @@ func (dto AnyExecRootRef) Validate() error {
 	)
 }
 
-func (dto AnyProgRootRef) Validate() error {
+func (dto AnyDescRootRef) Validate() error {
 	return validation.ValidateStruct(&dto,
-		validation.Field(&dto.ProgId, identityadapter.Required...),
-		validation.Field(&dto.ProgRn, seqnumadapter.Required...),
+		validation.Field(&dto.DescId, identityadapter.Required...),
+		validation.Field(&dto.DescRn, seqnumadapter.Required...),
 	)
 }

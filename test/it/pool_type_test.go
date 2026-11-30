@@ -17,17 +17,17 @@ func TestIntegrationCreatePoolProgram(t *testing.T) {
 	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
-	progNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
+	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
 	createdProgram, err := client.CreatePoolProgramWithResponse(
 		t.Context(),
-		api.CreatePoolProgramJSONRequestBody{ProgNs: progNS},
+		api.CreatePoolProgramJSONRequestBody{DescNs: descNS},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
 
-	program := decodeJSON[programResponse](t, createdProgram.Body)
-	require.NotEmpty(t, program.ProgRef.ProgID)
-	require.EqualValues(t, 1, program.ProgRef.ProgRN)
+	description := decodeJSON[programResponse](t, createdProgram.Body)
+	require.NotEmpty(t, description.DescRef.DescID)
+	require.EqualValues(t, 1, description.DescRef.DescRN)
 }
 
 func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
@@ -36,8 +36,8 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
-	progNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
-	progID, progRN := createPoolProgram(t, client, progNS)
+	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
+	descID, descRN := createPoolProgram(t, client, descNS)
 
 	var expr api.PoolTypeExprSpec
 	require.NoError(t, expr.FromPoolTypeOneSpec(api.PoolTypeOneSpec{}))
@@ -47,8 +47,8 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 
 	createdTypeDefinition, err := client.CreatePoolTypeDefinitionWithResponse(
 		t.Context(),
-		progID,
-		&api.CreatePoolTypeDefinitionParams{Rn: progRN},
+		descID,
+		&api.CreatePoolTypeDefinitionParams{Rn: descRN},
 		typeDefinitionBody,
 	)
 	require.NoError(t, err)
@@ -56,29 +56,29 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 
 	typeDefinition := decodeJSON[typeDefinitionResponse](t, createdTypeDefinition.Body)
 	require.NotEmpty(t, typeDefinition.TypeID)
-	require.Equal(t, progID, typeDefinition.ProgRef.ProgID)
-	require.EqualValues(t, 2, typeDefinition.ProgRef.ProgRN)
+	require.Equal(t, descID, typeDefinition.DescRef.DescID)
+	require.EqualValues(t, 2, typeDefinition.DescRef.DescRN)
 
 	staleResponse, err := client.CreatePoolTypeDefinitionWithResponse(
 		t.Context(),
-		progID,
-		&api.CreatePoolTypeDefinitionParams{Rn: progRN},
+		descID,
+		&api.CreatePoolTypeDefinitionParams{Rn: descRN},
 		typeDefinitionBody,
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())
 }
 
-func createPoolProgram(t *testing.T, client *api.ClientWithResponses, progNS string) (string, int64) {
+func createPoolProgram(t *testing.T, client *api.ClientWithResponses, descNS string) (string, int64) {
 	t.Helper()
 
 	createdProgram, err := client.CreatePoolProgramWithResponse(
 		t.Context(),
-		api.CreatePoolProgramJSONRequestBody{ProgNs: progNS},
+		api.CreatePoolProgramJSONRequestBody{DescNs: descNS},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
 
-	program := decodeJSON[programResponse](t, createdProgram.Body)
-	return program.ProgRef.ProgID, program.ProgRef.ProgRN
+	description := decodeJSON[programResponse](t, createdProgram.Body)
+	return description.DescRef.DescID, description.DescRef.DescRN
 }

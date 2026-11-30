@@ -46,9 +46,9 @@ func (s *suite) beforeAll(t *testing.T) {
 
 func (s *suite) beforeEach(t *testing.T) {
 	tables := []string{
-		"pool_prog_roots", "pool_prog_binds", "pool_type_defs", "pool_type_exprs", "pool_prog_terms", "pool_term_exprs",
+		"pool_desc_roots", "pool_desc_binds", "pool_type_defs", "pool_type_exprs", "pool_desc_terms", "pool_term_exprs",
 		"pool_impl_binds", "pool_exec_evals", "pool_exec_vars", "pool_exec_comms", "pool_comm_acts",
-		"proc_prog_roots", "proc_prog_binds", "proc_type_defs", "proc_type_exprs", "proc_prog_terms", "proc_term_exprs",
+		"proc_desc_roots", "proc_desc_binds", "proc_type_defs", "proc_type_exprs", "proc_desc_terms", "proc_term_exprs",
 		"proc_impl_binds", "proc_exec_evals", "proc_exec_vars", "proc_exec_comms", "proc_comm_acts",
 	}
 	for _, table := range tables {
@@ -92,9 +92,9 @@ func decodeUnion[T any](kind string, value any) T {
 func (s *suite) waitClose(t *testing.T) {
 	s.beforeEach(t)
 	closerProcQN, waiterProcQN := "closer-proc-qn", "waiter-proc-qn"
-	progNS := "pool"
+	descNS := "pool"
 	typeName := "pool-type"
-	poolTypeQN := progNS + "." + typeName
+	poolTypeQN := descNS + "." + typeName
 
 	typeSpec := api.PoolTypeDefSpec{
 		TypeName: typeName,
@@ -109,18 +109,18 @@ func (s *suite) waitClose(t *testing.T) {
 			}),
 		}),
 	}
-	createdProgram, err := s.api.CreatePoolProgramWithResponse(t.Context(), api.CreatePoolProgramJSONRequestBody{ProgNs: progNS})
+	createdProgram, err := s.api.CreatePoolProgramWithResponse(t.Context(), api.CreatePoolProgramJSONRequestBody{DescNs: descNS})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if createdProgram.StatusCode() != http.StatusCreated || createdProgram.JSON201 == nil {
-		t.Fatalf("create pool program: status %d: %s", createdProgram.StatusCode(), createdProgram.GetBody())
+		t.Fatalf("create pool description: status %d: %s", createdProgram.StatusCode(), createdProgram.GetBody())
 	}
 
 	createdType, err := s.api.CreatePoolTypeDefinitionWithResponse(
 		t.Context(),
-		createdProgram.JSON201.ProgRef.ProgId,
-		&api.CreatePoolTypeDefinitionParams{Rn: createdProgram.JSON201.ProgRef.ProgRn},
+		createdProgram.JSON201.DescRef.DescId,
+		&api.CreatePoolTypeDefinitionParams{Rn: createdProgram.JSON201.DescRef.DescRn},
 		api.CreatePoolTypeDefinitionJSONRequestBody{Spec: typeSpec},
 	)
 	if err != nil {
@@ -131,12 +131,12 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	poolTermName, poolExecQN := "pool-term-qn", "pool-exec-qn"
-	poolTermQN := progNS + "." + poolTermName
+	poolTermQN := descNS + "." + poolTermName
 	poolAssetPH, poolLiabPH := "pool-asset-ph", "pool-liab-ph"
 	createdDeclaration, err := s.api.CreatePoolTermDeclarationWithResponse(
 		t.Context(),
-		createdProgram.JSON201.ProgRef.ProgId,
-		&api.CreatePoolTermDeclarationParams{Rn: createdType.JSON201.ProgRef.ProgRn},
+		createdProgram.JSON201.DescRef.DescId,
+		&api.CreatePoolTermDeclarationParams{Rn: createdType.JSON201.DescRef.DescRn},
 		api.CreatePoolTermDeclarationJSONRequestBody{
 			TermName: poolTermName,
 			LiabVar:  api.AnyTermVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},

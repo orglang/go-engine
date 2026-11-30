@@ -53,7 +53,7 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
 - `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
 - `OrgLang.Any.Exec` — shared execution aggregate root identity and revision (`RootRef`)
-- `OrgLang.Any.Prog` — Program aggregate identity and revision (`RootRef`)
+- `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootRef`)
 - `OrgLang.Any.Type` — shared type-link specification
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
@@ -103,17 +103,17 @@ The term definition subresource is consistent for processes and pools:
 
 - `GET /api/v1/processes/{id}/definition` returns `Proc.Term.ExprSpec`.
 - `PATCH /api/v1/processes/{id}/definition` accepts a `Proc.Term.ExprSpec`
-  fragment and returns the updated `Any.Prog.RootRef`.
+  fragment and returns the updated `Any.Desc.RootRef`.
 - `GET /api/v1/pools/{id}/definition` returns `Pool.Term.ExprSpec`.
 - `PATCH /api/v1/pools/{id}/definition` accepts a `Pool.Term.ExprSpec`
-  fragment and returns the updated `Any.Prog.RootRef`.
+  fragment and returns the updated `Any.Desc.RootRef`.
 
 Both GET operations accept the optional `rn` revision query. Both PATCH
 operations apply the supplied expression as an additive extension to the
 existing term definition; they do not replace it. Existing expression parts
 cannot be removed or changed. The extension must be applied atomically: if
 any part conflicts or violates expression constraints, the whole operation is
-rejected. A successful extension advances the owning Program's `ProgRN`
+rejected. A successful extension advances the owning Description's `DescRN`
 exactly once; it does not create a separate Term revision.
 
 Type definitions remain separate resources, retrieved through
@@ -124,9 +124,9 @@ in this contract.
 ## Response conventions
 
 POST operations that create a resource return `201 Created` with the created
-entity ID together with its owning Program reference rather than an
-entity-specific reference type. Program and execution creation return their
-aggregate `RootRef`. Program submission is command-style and returns `201` without
+entity ID together with its owning Description reference rather than an
+entity-specific reference type. Description and execution creation return their
+aggregate `RootRef`. Description submission is command-style and returns `201` without
 a body. PATCH extension operations return `200 OK` with the new reference.
 Read operations return the requested snapshot, expression, or reference collection.
 Command-style operations that do not create a distinct resource return an
@@ -136,11 +136,11 @@ empty `200 OK` or `204 No Content` response as specified by the operation.
 
 Single-resource retrieval operations that expose revisioned data accept an
 optional `rn` query parameter. For Term Definition retrieval, `rn` is the
-owning Program's `ProgRN`. When omitted, the current expression is
-returned. Historical Program snapshots are not persisted, so a supplied
+owning Description's `DescRN`. When omitted, the current expression is
+returned. Historical Description snapshots are not persisted, so a supplied
 `rn` can identify only the current revision.
 
-Creating a Type Definition requires the expected Program revision in the
+Creating a Type Definition requires the expected Description revision in the
 required `rn` query parameter. The operation applies the Type Definition only
 if that revision is still current; a stale revision is rejected with
 `409 Conflict`.

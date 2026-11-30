@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
 var (

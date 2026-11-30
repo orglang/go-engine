@@ -12,7 +12,7 @@ import (
 
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/progroot"
-	"orglang/go-engine/internal/adt/seqnum"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/termvar"
 	termvaradapter "orglang/go-engine/internal/adt/termvar/adapter"
 	"orglang/go-engine/internal/adt/uniqsym"

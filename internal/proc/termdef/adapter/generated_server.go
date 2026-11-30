@@ -6,8 +6,8 @@ import (
 	webapi "orglang/go-engine/internal/app/web/api"
 )
 
-// generatedRouteFilter limits generated registration to the Definition read
-// operation. Other contract operations remain available for later migrations.
+// generatedRouteFilter limits generated registration to Definition read and creation
+// operations. Other contract operations remain available for later migrations.
 type generatedRouteFilter struct {
 	webapi.EchoRouter
 }
@@ -33,8 +33,11 @@ func (r generatedRouteFilter) OPTIONS(string, echo.HandlerFunc, ...echo.Middlewa
 func (r generatedRouteFilter) PATCH(string, echo.HandlerFunc, ...echo.MiddlewareFunc) echo.RouteInfo {
 	return echo.RouteInfo{}
 }
-func (generatedRouteFilter) POST(string, echo.HandlerFunc, ...echo.MiddlewareFunc) echo.RouteInfo {
-	return echo.RouteInfo{}
+func (r generatedRouteFilter) POST(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo {
+	if path != "/api/v1/procs/descriptions/:descId/term-definitions" {
+		return echo.RouteInfo{}
+	}
+	return r.EchoRouter.POST(path, h, m...)
 }
 func (r generatedRouteFilter) PUT(string, echo.HandlerFunc, ...echo.MiddlewareFunc) echo.RouteInfo {
 	return echo.RouteInfo{}

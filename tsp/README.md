@@ -110,7 +110,19 @@ The term definition subresource is consistent for processes and pools:
 
 Both GET operations accept the optional `rn` revision query. Both PATCH
 operations apply the supplied expression as an additive extension to the
-existing term definition; they do not replace it. Existing expression parts
+existing term definition; they do not replace it.
+
+Initial Term Definitions are created through the Description-scoped routes:
+
+- `POST /api/v1/procs/descriptions/{descId}/term-definitions?rn={descRn}`
+- `POST /api/v1/pools/descriptions/{descId}/term-definitions?rn={descRn}`
+
+The request identifies an existing `term_id` and carries the matching
+`Proc.Term.DefinitionSpec` or `Pool.Term.DefinitionSpec`. Creation is allowed
+only when the Term belongs to the supplied Description and has no Definition;
+a duplicate initialization returns `409 Conflict`. The expression tree,
+root-expression attachment, and Description revision increment are committed
+atomically. PATCH remains the separate additive-extension operation. Existing expression parts
 cannot be removed or changed. The extension must be applied atomically: if
 any part conflicts or violates expression constraints, the whole operation is
 rejected. A successful extension advances the owning Description's `DescRN`

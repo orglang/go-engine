@@ -128,7 +128,6 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	request.TermName = "implementationSecond"
 	next, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 3}, request)
 	require.NoError(t, err)
-	defer next.Body.Close()
 	require.Equal(t, http.StatusCreated, next.StatusCode)
 	nextDeclaration, err := harness.DecodeJSON[procfixture.TermDeclarationResponse](next)
 	require.NoError(t, err)

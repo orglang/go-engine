@@ -4,7 +4,6 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
-	"strconv"
 	"reflect"
 
 	"github.com/labstack/echo/v5"
@@ -18,7 +17,7 @@ import (
 
 type GeneratedController interface {
 	GetPoolDefinition(*echo.Context, string, webapi.GetPoolDefinitionParams) error
-	CreatePoolTermDefinition(*echo.Context) error
+	CreatePoolTermDefinition(*echo.Context, string, webapi.CreatePoolTermDefinitionParams) error
 }
 
 type controllerEcho struct {
@@ -55,13 +54,13 @@ func (h *controllerEcho) GetPoolDefinition(c *echo.Context, id string, _ webapi.
 	return c.JSON(http.StatusOK, dto)
 }
 
-func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context) error {
-	descID, err := identity.ConvertFromString(c.Param("descId"))
+func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descId string, params webapi.CreatePoolTermDefinitionParams) error {
+	descID, err := identity.ConvertFromString(descId)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	revision, err := strconv.ParseInt(c.QueryParam("rn"), 10, 64)
-	if err != nil || revision < 1 {
+	revision := params.Rn
+	if revision < 1 {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid description revision")
 	}
 	var dto webapi.PoolCreateTermDefinitionRequest

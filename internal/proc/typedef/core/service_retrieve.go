@@ -6,7 +6,7 @@ import (
 
 	"orglang/go-engine/internal/lib/tx"
 
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
 func (s *service) RetrieveSnap(ctx context.Context, id identity.ADT) (_ DefSnap, err error) {

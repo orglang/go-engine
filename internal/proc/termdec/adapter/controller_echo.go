@@ -79,8 +79,8 @@ func (h *Controller) CreateProcessTermDeclaration(c *echo.Context, progIDValue s
 		}
 	}
 
-	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
-	termID, progRef, err := h.api.Create(c.Request().Context(), expectedRoot, termdec.DecSpec{
+	progRef := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
+	termID, progRef, err := h.api.Create(c.Request().Context(), progRef, termdec.DecSpec{
 		TermName: termName, LiabVar: liabVar, AssetVars: assetVars,
 	})
 	switch {

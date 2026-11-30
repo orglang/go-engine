@@ -25,13 +25,13 @@ type descriptionResponse struct {
 }
 
 type typeDefinitionResponse struct {
-	TypeID  string             `json:"type_id"`
+	TypeID  string                 `json:"type_id"`
 	DescRef descriptionRefResponse `json:"desc_ref"`
 }
 
 type processTypeDefinitionSnapshot struct {
 	TypeID  string                    `json:"type_id"`
-	DescRef descriptionRefResponse        `json:"desc_ref"`
+	DescRef descriptionRefResponse    `json:"desc_ref"`
 	Spec    processTypeDefinitionSpec `json:"spec"`
 }
 

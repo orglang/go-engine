@@ -7,8 +7,8 @@ import (
 	"log/slog"
 	"testing"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/descroot"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/tx"
 )
 

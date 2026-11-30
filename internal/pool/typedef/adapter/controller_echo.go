@@ -10,8 +10,8 @@ import (
 
 	"github.com/labstack/echo/v5"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/descroot"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"

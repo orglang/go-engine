@@ -63,9 +63,9 @@ func IDContainsFold(id string) predicate.TypeDef {
 	return predicate.TypeDef(sql.FieldContainsFold(FieldID, id))
 }
 
-// ProgID applies equality check predicate on the "prog_id" field. It's identical to ProgIDEQ.
-func ProgID(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldEQ(FieldProgID, v))
+// DescID applies equality check predicate on the "desc_id" field. It's identical to DescIDEQ.
+func DescID(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldEQ(FieldDescID, v))
 }
 
 // ExprCk applies equality check predicate on the "expr_ck" field. It's identical to ExprCkEQ.
@@ -73,69 +73,69 @@ func ExprCk(v int64) predicate.TypeDef {
 	return predicate.TypeDef(sql.FieldEQ(FieldExprCk, v))
 }
 
-// ProgIDEQ applies the EQ predicate on the "prog_id" field.
-func ProgIDEQ(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldEQ(FieldProgID, v))
+// DescIDEQ applies the EQ predicate on the "desc_id" field.
+func DescIDEQ(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldEQ(FieldDescID, v))
 }
 
-// ProgIDNEQ applies the NEQ predicate on the "prog_id" field.
-func ProgIDNEQ(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldNEQ(FieldProgID, v))
+// DescIDNEQ applies the NEQ predicate on the "desc_id" field.
+func DescIDNEQ(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldNEQ(FieldDescID, v))
 }
 
-// ProgIDIn applies the In predicate on the "prog_id" field.
-func ProgIDIn(vs ...string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldIn(FieldProgID, vs...))
+// DescIDIn applies the In predicate on the "desc_id" field.
+func DescIDIn(vs ...string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldIn(FieldDescID, vs...))
 }
 
-// ProgIDNotIn applies the NotIn predicate on the "prog_id" field.
-func ProgIDNotIn(vs ...string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldNotIn(FieldProgID, vs...))
+// DescIDNotIn applies the NotIn predicate on the "desc_id" field.
+func DescIDNotIn(vs ...string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldNotIn(FieldDescID, vs...))
 }
 
-// ProgIDGT applies the GT predicate on the "prog_id" field.
-func ProgIDGT(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldGT(FieldProgID, v))
+// DescIDGT applies the GT predicate on the "desc_id" field.
+func DescIDGT(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldGT(FieldDescID, v))
 }
 
-// ProgIDGTE applies the GTE predicate on the "prog_id" field.
-func ProgIDGTE(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldGTE(FieldProgID, v))
+// DescIDGTE applies the GTE predicate on the "desc_id" field.
+func DescIDGTE(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldGTE(FieldDescID, v))
 }
 
-// ProgIDLT applies the LT predicate on the "prog_id" field.
-func ProgIDLT(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldLT(FieldProgID, v))
+// DescIDLT applies the LT predicate on the "desc_id" field.
+func DescIDLT(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldLT(FieldDescID, v))
 }
 
-// ProgIDLTE applies the LTE predicate on the "prog_id" field.
-func ProgIDLTE(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldLTE(FieldProgID, v))
+// DescIDLTE applies the LTE predicate on the "desc_id" field.
+func DescIDLTE(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldLTE(FieldDescID, v))
 }
 
-// ProgIDContains applies the Contains predicate on the "prog_id" field.
-func ProgIDContains(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldContains(FieldProgID, v))
+// DescIDContains applies the Contains predicate on the "desc_id" field.
+func DescIDContains(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldContains(FieldDescID, v))
 }
 
-// ProgIDHasPrefix applies the HasPrefix predicate on the "prog_id" field.
-func ProgIDHasPrefix(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldHasPrefix(FieldProgID, v))
+// DescIDHasPrefix applies the HasPrefix predicate on the "desc_id" field.
+func DescIDHasPrefix(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldHasPrefix(FieldDescID, v))
 }
 
-// ProgIDHasSuffix applies the HasSuffix predicate on the "prog_id" field.
-func ProgIDHasSuffix(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldHasSuffix(FieldProgID, v))
+// DescIDHasSuffix applies the HasSuffix predicate on the "desc_id" field.
+func DescIDHasSuffix(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldHasSuffix(FieldDescID, v))
 }
 
-// ProgIDEqualFold applies the EqualFold predicate on the "prog_id" field.
-func ProgIDEqualFold(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldEqualFold(FieldProgID, v))
+// DescIDEqualFold applies the EqualFold predicate on the "desc_id" field.
+func DescIDEqualFold(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldEqualFold(FieldDescID, v))
 }
 
-// ProgIDContainsFold applies the ContainsFold predicate on the "prog_id" field.
-func ProgIDContainsFold(v string) predicate.TypeDef {
-	return predicate.TypeDef(sql.FieldContainsFold(FieldProgID, v))
+// DescIDContainsFold applies the ContainsFold predicate on the "desc_id" field.
+func DescIDContainsFold(v string) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldContainsFold(FieldDescID, v))
 }
 
 // ExprCkEQ applies the EQ predicate on the "expr_ck" field.

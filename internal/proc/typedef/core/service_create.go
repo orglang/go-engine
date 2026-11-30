@@ -6,8 +6,8 @@ import (
 
 	"orglang/go-engine/internal/lib/tx"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/descroot"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 

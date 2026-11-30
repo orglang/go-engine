@@ -4,33 +4,33 @@ package ent
 
 import (
 	"fmt"
-	"orglang/go-engine/internal/pool/ent/progroot"
+	"orglang/go-engine/internal/pool/ent/descroot"
 	"strings"
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 )
 
-// ProgRoot is the model entity for the ProgRoot schema.
-type ProgRoot struct {
+// DescRoot is the model entity for the DescRoot schema.
+type DescRoot struct {
 	config `json:"-"`
 	// ID of the ent.
 	ID string `json:"id,omitempty"`
-	// ProgRn holds the value of the "prog_rn" field.
-	ProgRn int64 `json:"prog_rn,omitempty"`
-	// ProgNs holds the value of the "prog_ns" field.
-	ProgNs       string `json:"prog_ns,omitempty"`
+	// DescRn holds the value of the "desc_rn" field.
+	DescRn int64 `json:"desc_rn,omitempty"`
+	// DescNs holds the value of the "desc_ns" field.
+	DescNs       string `json:"desc_ns,omitempty"`
 	selectValues sql.SelectValues
 }
 
 // scanValues returns the types for scanning values from sql.Rows.
-func (*ProgRoot) scanValues(columns []string) ([]any, error) {
+func (*DescRoot) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case progroot.FieldProgRn:
+		case descroot.FieldDescRn:
 			values[i] = new(sql.NullInt64)
-		case progroot.FieldID, progroot.FieldProgNs:
+		case descroot.FieldID, descroot.FieldDescNs:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -40,30 +40,30 @@ func (*ProgRoot) scanValues(columns []string) ([]any, error) {
 }
 
 // assignValues assigns the values that were returned from sql.Rows (after scanning)
-// to the ProgRoot fields.
-func (_m *ProgRoot) assignValues(columns []string, values []any) error {
+// to the DescRoot fields.
+func (_m *DescRoot) assignValues(columns []string, values []any) error {
 	if m, n := len(values), len(columns); m < n {
 		return fmt.Errorf("mismatch number of scan values: %d != %d", m, n)
 	}
 	for i := range columns {
 		switch columns[i] {
-		case progroot.FieldID:
+		case descroot.FieldID:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value.Valid {
 				_m.ID = value.String
 			}
-		case progroot.FieldProgRn:
+		case descroot.FieldDescRn:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
-				return fmt.Errorf("unexpected type %T for field prog_rn", values[i])
+				return fmt.Errorf("unexpected type %T for field desc_rn", values[i])
 			} else if value.Valid {
-				_m.ProgRn = value.Int64
+				_m.DescRn = value.Int64
 			}
-		case progroot.FieldProgNs:
+		case descroot.FieldDescNs:
 			if value, ok := values[i].(*sql.NullString); !ok {
-				return fmt.Errorf("unexpected type %T for field prog_ns", values[i])
+				return fmt.Errorf("unexpected type %T for field desc_ns", values[i])
 			} else if value.Valid {
-				_m.ProgNs = value.String
+				_m.DescNs = value.String
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
@@ -72,43 +72,43 @@ func (_m *ProgRoot) assignValues(columns []string, values []any) error {
 	return nil
 }
 
-// Value returns the ent.Value that was dynamically selected and assigned to the ProgRoot.
+// Value returns the ent.Value that was dynamically selected and assigned to the DescRoot.
 // This includes values selected through modifiers, order, etc.
-func (_m *ProgRoot) Value(name string) (ent.Value, error) {
+func (_m *DescRoot) Value(name string) (ent.Value, error) {
 	return _m.selectValues.Get(name)
 }
 
-// Update returns a builder for updating this ProgRoot.
-// Note that you need to call ProgRoot.Unwrap() before calling this method if this ProgRoot
+// Update returns a builder for updating this DescRoot.
+// Note that you need to call DescRoot.Unwrap() before calling this method if this DescRoot
 // was returned from a transaction, and the transaction was committed or rolled back.
-func (_m *ProgRoot) Update() *ProgRootUpdateOne {
-	return NewProgRootClient(_m.config).UpdateOne(_m)
+func (_m *DescRoot) Update() *DescRootUpdateOne {
+	return NewDescRootClient(_m.config).UpdateOne(_m)
 }
 
-// Unwrap unwraps the ProgRoot entity that was returned from a transaction after it was closed,
+// Unwrap unwraps the DescRoot entity that was returned from a transaction after it was closed,
 // so that all future queries will be executed through the driver which created the transaction.
-func (_m *ProgRoot) Unwrap() *ProgRoot {
+func (_m *DescRoot) Unwrap() *DescRoot {
 	_tx, ok := _m.config.driver.(*txDriver)
 	if !ok {
-		panic("ent: ProgRoot is not a transactional entity")
+		panic("ent: DescRoot is not a transactional entity")
 	}
 	_m.config.driver = _tx.drv
 	return _m
 }
 
 // String implements the fmt.Stringer.
-func (_m *ProgRoot) String() string {
+func (_m *DescRoot) String() string {
 	var builder strings.Builder
-	builder.WriteString("ProgRoot(")
+	builder.WriteString("DescRoot(")
 	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
-	builder.WriteString("prog_rn=")
-	builder.WriteString(fmt.Sprintf("%v", _m.ProgRn))
+	builder.WriteString("desc_rn=")
+	builder.WriteString(fmt.Sprintf("%v", _m.DescRn))
 	builder.WriteString(", ")
-	builder.WriteString("prog_ns=")
-	builder.WriteString(_m.ProgNs)
+	builder.WriteString("desc_ns=")
+	builder.WriteString(_m.DescNs)
 	builder.WriteByte(')')
 	return builder.String()
 }
 
-// ProgRoots is a parsable slice of ProgRoot.
-type ProgRoots []*ProgRoot
+// DescRoots is a parsable slice of DescRoot.
+type DescRoots []*DescRoot

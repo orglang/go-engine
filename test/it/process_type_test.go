@@ -180,6 +180,6 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 }
 
 type termDeclarationResponse struct {
-	TermID  string             `json:"term_id"`
+	TermID  string                 `json:"term_id"`
 	DescRef descriptionRefResponse `json:"desc_ref"`
 }

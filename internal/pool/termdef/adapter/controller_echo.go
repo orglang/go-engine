@@ -4,17 +4,21 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"strconv"
 	"reflect"
 
 	"github.com/labstack/echo/v5"
 
+	identity "orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	webapi "orglang/go-engine/internal/app/web/api"
 	termdef "orglang/go-engine/internal/pool/termdef/core"
 )
 
 type GeneratedController interface {
 	GetPoolDefinition(*echo.Context, string, webapi.GetPoolDefinitionParams) error
+	CreatePoolTermDefinition(*echo.Context) error
 }
 
 type controllerEcho struct {
@@ -49,4 +53,45 @@ func (h *controllerEcho) GetPoolDefinition(c *echo.Context, id string, _ webapi.
 		return echo.NewHTTPError(http.StatusInternalServerError, err.Error())
 	}
 	return c.JSON(http.StatusOK, dto)
+}
+
+func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context) error {
+	descID, err := identity.ConvertFromString(c.Param("descId"))
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	revision, err := strconv.ParseInt(c.QueryParam("rn"), 10, 64)
+	if err != nil || revision < 1 {
+		return echo.NewHTTPError(http.StatusBadRequest, "invalid description revision")
+	}
+	var dto webapi.PoolCreateTermDefinitionRequest
+	if err := c.Bind(&dto); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	termID, err := identity.ConvertFromString(dto.TermId)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	spec, err := DefinitionSpecFromGenerated(dto.Spec)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	ref, err := h.api.CreateDefinition(c.Request().Context(), descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(revision)}, termID, spec)
+	switch {
+	case errors.Is(err, descroot.ErrConcurrentModification):
+		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	case errors.Is(err, termdef.ErrDefinitionAlreadyExists):
+		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	case errors.Is(err, descroot.ErrDoesNotExist), errors.Is(err, termdef.ErrTermDoesNotExist):
+		return echo.NewHTTPError(http.StatusNotFound, err.Error())
+	case err != nil:
+		return err
+	}
+	return c.JSON(http.StatusCreated, webapi.PoolCreateTermDefinitionResponse{
+		TermId: identity.ConvertToString(termID),
+		DescRef: webapi.AnyDescRootRef{
+			DescId: identity.ConvertToString(ref.DescID),
+			DescRn: seqnum.ConvertToInt(ref.DescRN),
+		},
+	})
 }

@@ -4,7 +4,7 @@ import (
 	"database/sql"
 
 	option "orglang/go-engine/internal/adt/option/core"
-	"orglang/go-engine/internal/adt/seqnum"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
 func ConvertToNullInt(a seqnum.ADT) sql.NullInt64 {

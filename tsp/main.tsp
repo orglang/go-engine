@@ -69,6 +69,14 @@ op createPoolTypeDefinition(
   @query rn: int64,
   @body request: Pool.CreateTypeDefinitionRequest,
 ): Created<Pool.CreateTypeDefinitionResponse>;
+/** Create the initial Definition for a Term in an existing Pool Description. */
+@post
+@route("/pools/descriptions/{descId}/term-definitions")
+op createPoolTermDefinition(
+  @path descId: string,
+  @query @minValue(1) rn: int64,
+  @body request: Pool.CreateTermDefinitionRequest,
+): Created<Pool.CreateTermDefinitionResponse>;
 /** Add a Term Declaration to an existing Pool Description using its expected revision. */
 @post
 @route("/pools/descriptions/{descId}/term-declarations")
@@ -125,6 +133,14 @@ op createProcessTypeDefinition(
   @query rn: int64,
   @body request: Proc.CreateTypeDefinitionRequest,
 ): Created<Proc.CreateTypeDefinitionResponse>;
+/** Create the initial Definition for a Term in an existing Proc Description. */
+@post
+@route("/procs/descriptions/{descId}/term-definitions")
+op createProcessTermDefinition(
+  @path descId: string,
+  @query @minValue(1) rn: int64,
+  @body request: Proc.CreateTermDefinitionRequest,
+): Created<Proc.CreateTermDefinitionResponse>;
 /** Add a Term Declaration to an existing Proc Description using its expected revision. */
 @post
 @route("/procs/descriptions/{descId}/term-declarations")

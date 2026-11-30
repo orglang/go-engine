@@ -1,9 +1,6 @@
 package api
 
 import (
-	"errors"
-	"fmt"
-
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 
 	symboladapter "orglang/go-engine/internal/adt/symbol/adapter"
@@ -28,29 +25,23 @@ func (dto AnyTermVarSpec) Validate() error {
 		validation.Field(&dto.TypeQn, uniqsymadapter.Required...),
 	)
 }
-func validateTermAssetVars(value any) error {
-	variables, ok := value.([]AnyTermVarSpec)
-	if !ok || variables == nil {
-		return errors.New("asset_vars must be present")
-	}
-	for i, variable := range variables {
-		if err := variable.Validate(); err != nil {
-			return fmt.Errorf("asset_vars[%d]: %w", i, err)
-		}
-	}
-	return nil
-}
 func (dto ProcCreateTermDeclarationRequest) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TermName, symboladapter.Required...),
-		validation.Field(&dto.LiabVar, validation.By(func(any) error { return dto.LiabVar.Validate() })),
-		validation.Field(&dto.AssetVars, validation.By(validateTermAssetVars)),
+		validation.Field(&dto.LiabVar, validation.Required),
+		validation.Field(&dto.AssetVars, validation.NotNil, validation.Each(validation.Required)),
 	)
 }
 func (dto PoolCreateTermDeclarationRequest) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TermName, symboladapter.Required...),
-		validation.Field(&dto.LiabVar, validation.By(func(any) error { return dto.LiabVar.Validate() })),
-		validation.Field(&dto.AssetVars, validation.By(validateTermAssetVars)),
+		validation.Field(&dto.LiabVar, validation.Required),
+		validation.Field(&dto.AssetVars, validation.NotNil, validation.Each(validation.Required)),
 	)
+}
+func (params CreateProcessTermDeclarationParams) Validate() error {
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Min(int64(1))))
+}
+func (params CreatePoolTermDeclarationParams) Validate() error {
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Min(int64(1))))
 }

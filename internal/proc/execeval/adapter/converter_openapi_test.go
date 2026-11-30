@@ -3,7 +3,7 @@ package adapter
 import (
 	"testing"
 
-	"orglang/go-engine/internal/adt/execroot"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/adt/identity"
 	"orglang/go-engine/internal/adt/seqnum"
 	execeval "orglang/go-engine/internal/proc/execeval/core"

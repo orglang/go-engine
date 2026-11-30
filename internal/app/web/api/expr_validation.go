@@ -46,10 +46,11 @@ func (dto PoolTermExprSpec) Validate() error {
 		if err != nil {
 			return err
 		}
-		if err := validation.ValidateStruct(&spec,
+		err = validation.ValidateStruct(&spec,
 			validation.Field(&spec.CommPh, symboladapter.Required...),
 			validation.Field(&spec.ProcQn, uniqsymadapter.Required...),
-		); err != nil {
+		)
+		if err != nil {
 			return err
 		}
 		return spec.ContExpr.Validate()
@@ -196,7 +197,7 @@ func (dto ProcTermExprSpec) Validate() error {
 		if err := validation.ValidateStruct(&spec, validation.Field(&spec.BindPh, symboladapter.Required...), validation.Field(&spec.ProcQn, uniqsymadapter.Required...), validation.Field(&spec.ValPhs, validation.Length(0, 10))); err != nil {
 			return err
 		}
-		if err := validation.Validate(spec.ValPhs, validation.Each(validation.By(func(v interface{}) error { return validation.Validate(v, symboladapter.Required...) }))); err != nil {
+		if err := validation.Validate(spec.ValPhs, validation.Each(validation.By(func(v any) error { return validation.Validate(v, symboladapter.Required...) }))); err != nil {
 			return err
 		}
 		return spec.ContExpr.Validate()

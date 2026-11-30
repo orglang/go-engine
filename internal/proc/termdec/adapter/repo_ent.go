@@ -58,7 +58,7 @@ VALUES ($1, $2, 2)
 		if ok, classified := classifyPGError(err, termdec.ErrAlreadyExists); ok {
 			return classified
 		}
-		dao.log.Error("program binding insertion failed", slog.Any("termID", rec.TermID), slog.Any("error", err))
+		dao.log.Error("description binding insertion failed", slog.Any("termID", rec.TermID), slog.Any("error", err))
 		return err
 	}
 	return nil

@@ -8,8 +8,9 @@ import (
 )
 
 var (
-	ErrTermDoesNotExist  = errors.New("process term does not exist")
-	ErrDefinitionMissing = errors.New("process term has no Definition")
+	ErrTermDoesNotExist      = errors.New("process term does not exist")
+	ErrDefinitionMissing     = errors.New("process term has no Definition")
+	ErrDefinitionAlreadyExists = errors.New("process term already has a Definition")
 )
 
 func ErrTermMissing(termID identity.ADT) error {

@@ -1,6 +1,7 @@
 package ws
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -14,7 +15,7 @@ func deserializeJSON(t *testing.T, body string, target any) error {
 	t.Helper()
 
 	server := echo.New()
-	request := httptest.NewRequest(http.MethodPost, "/", strings.NewReader(body))
+	request := httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/", strings.NewReader(body))
 	context := server.NewContext(request, httptest.NewRecorder())
 	return (jsonSerializer{}).Deserialize(context, target)
 }
@@ -85,9 +86,10 @@ func (duplicateJSONMarshaler) MarshalJSON() ([]byte, error) {
 func TestJSONSerializerSerializeRejectsDuplicateNames(t *testing.T) {
 	server := echo.New()
 	recorder := httptest.NewRecorder()
-	context := server.NewContext(httptest.NewRequest(http.MethodGet, "/", nil), recorder)
+	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/", nil)
+	echoContext := server.NewContext(request, recorder)
 
-	err := (jsonSerializer{}).Serialize(context, duplicateJSONMarshaler{}, "")
+	err := (jsonSerializer{}).Serialize(echoContext, duplicateJSONMarshaler{}, "")
 	if err == nil || !strings.Contains(err.Error(), "duplicate") {
 		t.Fatalf("Serialize() error = %v, want duplicate-name error", err)
 	}
@@ -96,11 +98,13 @@ func TestJSONSerializerSerializeRejectsDuplicateNames(t *testing.T) {
 func TestJSONSerializerSerialize(t *testing.T) {
 	server := echo.New()
 	recorder := httptest.NewRecorder()
-	context := server.NewContext(httptest.NewRequest(http.MethodGet, "/", nil), recorder)
-
-	if err := (jsonSerializer{}).Serialize(context, struct {
+	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/", nil)
+	echoContext := server.NewContext(request, recorder)
+	payload := struct {
 		Name string `json:"name"`
-	}{Name: "<value>"}, ""); err != nil {
+	}{Name: "<value>"}
+
+	if err := (jsonSerializer{}).Serialize(echoContext, payload, ""); err != nil {
 		t.Fatalf("Serialize() error = %v", err)
 	}
 	if got, want := recorder.Body.String(), "{\"name\":\"\\u003cvalue\\u003e\"}\n"; got != want {

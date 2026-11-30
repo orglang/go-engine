@@ -5,10 +5,18 @@ import (
 	"testing"
 )
 
+func checkOneExpr(t *testing.T, got TypeExpr) {
+	t.Helper()
+	if got.Link != nil || got.ValExpr != nil || got.ContExpr != nil || len(got.Choices) != 0 {
+		t.Fatalf("unexpected fields for one expression: %#v", got)
+	}
+}
+
 func checkBinaryExpr(t *testing.T, got TypeExpr) {
 	t.Helper()
 
-	if got.ValExpr == nil || got.ValExpr.Kind != "one" ||
+	if got.Link != nil || len(got.Choices) != 0 ||
+		got.ValExpr == nil || got.ValExpr.Kind != "one" ||
 		got.ContExpr == nil || got.ContExpr.Kind != "one" {
 		t.Fatalf("unexpected binary expression: %#v", got)
 	}
@@ -25,14 +33,16 @@ func TestTypeExprJSONDecoding(t *testing.T) {
 			name: "one",
 			json: `{"kind":"one"}`,
 			kind: "one",
+			check: checkOneExpr,
 		},
 		{
 			name: "link",
 			json: `{"kind":"link","link":{"type_qn":"test.Type"}}`,
 			kind: "link",
 			check: func(t *testing.T, got TypeExpr) {
-				if got.Link == nil || got.Link.TypeQn != "test.Type" {
-					t.Fatalf("unexpected link: %#v", got.Link)
+				if got.Link == nil || got.Link.TypeQn != "test.Type" ||
+					got.ValExpr != nil || got.ContExpr != nil || len(got.Choices) != 0 {
+					t.Fatalf("unexpected link expression: %#v", got)
 				}
 			},
 		},
@@ -54,7 +64,8 @@ func TestTypeExprJSONDecoding(t *testing.T) {
 			kind: "plus",
 			check: func(t *testing.T, got TypeExpr) {
 				right := got.Choices["right"]
-				if len(got.Choices) != 2 || right.Link == nil || right.Link.TypeQn != "test.Right" {
+				if got.Link != nil || got.ValExpr != nil || got.ContExpr != nil ||
+					len(got.Choices) != 2 || right.Link == nil || right.Link.TypeQn != "test.Right" {
 					t.Fatalf("unexpected choices: %#v", got.Choices)
 				}
 			},
@@ -64,7 +75,8 @@ func TestTypeExprJSONDecoding(t *testing.T) {
 			json: `{"kind":"with","choices":{"left":{"kind":"one"},"right":{"kind":"one"}}}`,
 			kind: "with",
 			check: func(t *testing.T, got TypeExpr) {
-				if len(got.Choices) != 2 ||
+				if got.Link != nil || got.ValExpr != nil || got.ContExpr != nil ||
+					len(got.Choices) != 2 ||
 					got.Choices["left"].Kind != "one" ||
 					got.Choices["right"].Kind != "one" {
 					t.Fatalf("unexpected choices: %#v", got.Choices)

@@ -63,7 +63,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	require.NoError(t, err)
 	expectedSnapshot := procfixture.NewTypeDefinitionSnapshotWith(
 		procfixture.WithSnapshotTypeID(typeDefinition.TypeID),
-		procfixture.WithSnapshotDescriptionRef(procfixture.DescriptionRef{DescID: descID, DescRN: 2}),
+		procfixture.WithSnapshotDescriptionRef(procfixture.NewDescriptionRefWith(procfixture.WithDescID(descID), procfixture.WithDescRN(2))),
 		procfixture.WithSnapshotSpec(procfixture.NewTypeDefinitionSpecWith(procfixture.WithTypeName("Provider"))),
 	)
 	require.Empty(t, cmp.Diff(expectedSnapshot, snapshot))

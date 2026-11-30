@@ -2,6 +2,9 @@ package adapter
 
 import (
 	"database/sql"
+	"fmt"
+	"slices"
+	"strings"
 
 	contkeyadapter "orglang/go-engine/internal/adt/contkey/adapter"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
@@ -48,9 +51,17 @@ func DataFromLinearRec(rec execvar.LinearRec) VarRec {
 }
 
 func DataFromStructMap(recMap map[symbol.ADT]execvar.StructRec) []VarRec {
+	keys := make([]symbol.ADT, 0, len(recMap))
+	for key := range recMap {
+		keys = append(keys, key)
+	}
+	slices.SortFunc(keys, func(a, b symbol.ADT) int {
+		return strings.Compare(symbol.ConvertToString(a), symbol.ConvertToString(b))
+	})
+
 	dtos := make([]VarRec, 0, len(recMap))
-	for _, rec := range recMap {
-		dtos = append(dtos, DataFromStructRec(rec))
+	for _, key := range keys {
+		dtos = append(dtos, DataFromStructRec(recMap[key]))
 	}
 	return dtos
 }
@@ -62,15 +73,26 @@ func DataToStructMap(dtos []VarRec) (map[symbol.ADT]execvar.StructRec, error) {
 		if err != nil {
 			return nil, err
 		}
+		if _, exists := recMap[rec.ChnlPH]; exists {
+			return nil, fmt.Errorf("duplicate struct execution variable channel placeholder %q", symbol.ConvertToString(rec.ChnlPH))
+		}
 		recMap[rec.ChnlPH] = rec
 	}
 	return recMap, nil
 }
 
 func DataFromLinearMap(recMap map[symbol.ADT]execvar.LinearRec) []VarRec {
+	keys := make([]symbol.ADT, 0, len(recMap))
+	for key := range recMap {
+		keys = append(keys, key)
+	}
+	slices.SortFunc(keys, func(a, b symbol.ADT) int {
+		return strings.Compare(symbol.ConvertToString(a), symbol.ConvertToString(b))
+	})
+
 	dtos := make([]VarRec, 0, len(recMap))
-	for _, rec := range recMap {
-		dtos = append(dtos, DataFromLinearRec(rec))
+	for _, key := range keys {
+		dtos = append(dtos, DataFromLinearRec(recMap[key]))
 	}
 	return dtos
 }
@@ -81,6 +103,9 @@ func DataToLinearMap(dtos []VarRec) (map[symbol.ADT]execvar.LinearRec, error) {
 		rec, err := DataToLinearRec(dto)
 		if err != nil {
 			return nil, err
+		}
+		if _, exists := recMap[rec.ChnlPH]; exists {
+			return nil, fmt.Errorf("duplicate linear execution variable channel placeholder %q", symbol.ConvertToString(rec.ChnlPH))
 		}
 		recMap[rec.ChnlPH] = rec
 	}

@@ -23,11 +23,11 @@ var (
 	}
 )
 
-func (dto ProcCreateProgramRequest) Validate() error {
+func (dto ProcCreateDescriptionRequest) Validate() error {
 	return validation.ValidateStruct(&dto, validation.Field(&dto.DescNs, uniqsymadapter.Required...))
 }
 
-func (dto PoolCreateProgramRequest) Validate() error {
+func (dto PoolCreateDescriptionRequest) Validate() error {
 	return validation.ValidateStruct(&dto, validation.Field(&dto.DescNs, uniqsymadapter.Required...))
 }
 

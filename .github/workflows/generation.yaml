@@ -9,6 +9,7 @@ on:
     paths:
       - "tsp/**"
       - ".mise/tasks/sources.toml"
+      - "internal/app/web/api/**"
   workflow_dispatch:
 
 permissions: {}

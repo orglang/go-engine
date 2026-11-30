@@ -18,6 +18,13 @@ func (s *service) CreateDefinition(ctx context.Context, expectedRoot descroot.Ro
 
 	var updatedRoot descroot.RootRef
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		initialRoot, err := s.descRootRepo.GetRec(txCtx, conn, expectedRoot.DescID)
+		if err != nil {
+			return err
+		}
+		if initialRoot.DescRef.DescRN != expectedRoot.DescRN {
+			return descroot.ErrConcurrentModification
+		}
 		if err := s.descRootRepo.TouchRef(txCtx, conn, expectedRoot); err != nil {
 			return err
 		}
@@ -30,7 +37,7 @@ func (s *service) CreateDefinition(ctx context.Context, expectedRoot descroot.Ro
 			return err
 		}
 		if termRec.DescID != expectedRoot.DescID {
-			return fmt.Errorf("term %v does not belong to description %v", termID, expectedRoot.DescID)
+			return fmt.Errorf("%w: %v does not belong to description %v", ErrTermDoesNotExist, termID, expectedRoot.DescID)
 		}
 		if termRec.ExprCK != 0 {
 			return fmt.Errorf("%w: %v", ErrDefinitionAlreadyExists, termID)

@@ -72,3 +72,30 @@ func TestAnyEvalSpecValidate(t *testing.T) {
 		t.Fatal("expected invalid liability variable to be rejected")
 	}
 }
+
+
+func TestProcTermExprValidateRecursive(t *testing.T) {
+	terminal := ProcTermExprSpec{}
+	if err := terminal.FromProcTermCloseSpec(ProcTermCloseSpec{CommPh: "channel"}); err != nil {
+		t.Fatalf("build terminal expression: %v", err)
+	}
+	expr := ProcTermExprSpec{}
+	if err := expr.FromProcTermWaitSpec(ProcTermWaitSpec{CommPh: "channel", ContExpr: terminal}); err != nil {
+		t.Fatalf("build wait expression: %v", err)
+	}
+	if err := expr.Validate(); err != nil {
+		t.Fatalf("valid recursive process expression rejected: %v", err)
+	}
+
+	invalidTerminal := ProcTermExprSpec{}
+	if err := invalidTerminal.FromProcTermCloseSpec(ProcTermCloseSpec{}); err != nil {
+		t.Fatalf("build invalid terminal expression: %v", err)
+	}
+	invalid := ProcTermExprSpec{}
+	if err := invalid.FromProcTermWaitSpec(ProcTermWaitSpec{CommPh: "channel", ContExpr: invalidTerminal}); err != nil {
+		t.Fatalf("build invalid wait expression: %v", err)
+	}
+	if err := invalid.Validate(); err == nil {
+		t.Fatal("expected nested process expression validation error")
+	}
+}

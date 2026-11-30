@@ -3,7 +3,7 @@ package api
 import (
 	"testing"
 
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
 func TestPoolStepSpecValidateRecursive(t *testing.T) {

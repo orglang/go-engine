@@ -7,5 +7,5 @@ model VarRec {
   prog_ref: Any.Prog.RootRef;
   type_id: Identity;
   comm_ph: Symbol;
-  expr_ck: int64;
+  expr_ck: Contkey;
 }

@@ -14,7 +14,7 @@ import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/seqnum"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	commact "orglang/go-engine/internal/proc/commact/core"

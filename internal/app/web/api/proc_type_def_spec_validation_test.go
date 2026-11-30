@@ -4,6 +4,8 @@ import "testing"
 
 func TestProcTypeDefSpecValidate(t *testing.T) {
 	testNameValidation(t, func(value string) error {
-		return (ProcTypeDefSpec{TypeName: value}).Validate()
+		var expr ProcTypeExprSpec
+		expr.FromProcTypeOneSpec(ProcTypeOneSpec{})
+		return (ProcTypeDefSpec{TypeName: value, TypeExpr: expr}).Validate()
 	})
 }

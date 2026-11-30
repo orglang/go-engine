@@ -6,7 +6,7 @@ import (
 
 	"orglang/go-engine/internal/lib/tx"
 
-	"orglang/go-engine/internal/adt/contkey"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/execvar"
 	"orglang/go-engine/internal/adt/identity"
 	option "orglang/go-engine/internal/adt/option/core"

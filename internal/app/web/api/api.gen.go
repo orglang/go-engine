@@ -15,28 +15,45 @@ import (
 
 // AnyEvalVarSpec defines model for Any.Eval.VarSpec.
 type AnyEvalVarSpec struct {
-	CommPh string `json:"comm_ph"`
-	TermQn string `json:"term_qn"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
+
+	// TermQn API contract scalar for a non-empty, dot-separated unique symbol.
+	TermQn AnyUniqsym `json:"term_qn"`
 }
 
 // AnyEvalSpec defines model for Any.EvalSpec.
 type AnyEvalSpec struct {
 	AssetVars []AnyEvalVarSpec `json:"asset_vars"`
 	LiabVar   AnyEvalVarSpec   `json:"liab_var"`
-	TermQn    string           `json:"term_qn"`
+
+	// TermQn API contract scalar for a non-empty, dot-separated unique symbol.
+	TermQn AnyUniqsym `json:"term_qn"`
 }
 
 // AnyExecRootRef Identity and revision of a process or pool execution aggregate.
 type AnyExecRootRef struct {
-	ExecId string `json:"exec_id"`
-	ExecRn int64  `json:"exec_rn"`
+	// ExecId API contract scalar for an xid identity.
+	ExecId AnyIdentity `json:"exec_id"`
+
+	// ExecRn API contract scalar for a positive aggregate revision.
+	ExecRn AnySeqnum `json:"exec_rn"`
 }
+
+// AnyIdentity API contract scalar for an xid identity.
+type AnyIdentity = string
 
 // AnyProgRootRef Program aggregate identity and revision.
 type AnyProgRootRef struct {
-	ProgId string `json:"prog_id"`
-	ProgRn int64  `json:"prog_rn"`
+	// ProgId API contract scalar for an xid identity.
+	ProgId AnyIdentity `json:"prog_id"`
+
+	// ProgRn API contract scalar for a positive aggregate revision.
+	ProgRn AnySeqnum `json:"prog_rn"`
 }
+
+// AnySeqnum API contract scalar for a positive aggregate revision.
+type AnySeqnum = int64
 
 // AnySymbol API contract scalar for a non-empty symbol.
 type AnySymbol = string
@@ -86,7 +103,9 @@ type PoolCreateTermDeclarationRequest struct {
 type PoolCreateTermDeclarationResponse struct {
 	// ProgRef Program aggregate identity and revision.
 	ProgRef AnyProgRootRef `json:"prog_ref"`
-	TermId  string         `json:"term_id"`
+
+	// TermId API contract scalar for an xid identity.
+	TermId AnyIdentity `json:"term_id"`
 }
 
 // PoolCreateTypeDefinitionRequest defines model for Pool.CreateTypeDefinitionRequest.
@@ -98,7 +117,9 @@ type PoolCreateTypeDefinitionRequest struct {
 type PoolCreateTypeDefinitionResponse struct {
 	// ProgRef Program aggregate identity and revision.
 	ProgRef AnyProgRootRef `json:"prog_ref"`
-	TypeId  string         `json:"type_id"`
+
+	// TypeId API contract scalar for an xid identity.
+	TypeId AnyIdentity `json:"type_id"`
 }
 
 // PoolDecSnap defines model for Pool.DecSnap.
@@ -106,7 +127,9 @@ type PoolDecSnap struct {
 	// ProgRef Program aggregate identity and revision.
 	ProgRef AnyProgRootRef `json:"prog_ref"`
 	Spec    PoolDecSpec    `json:"spec"`
-	TermId  string         `json:"term_id"`
+
+	// TermId API contract scalar for an xid identity.
+	TermId AnyIdentity `json:"term_id"`
 }
 
 // PoolDecSpec defines model for Pool.DecSpec.
@@ -131,7 +154,8 @@ type PoolStepSpec struct {
 
 // PoolTermAcceptSpec defines model for Pool.Term.AcceptSpec.
 type PoolTermAcceptSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Pool term expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr PoolTermExprSpec `json:"cont_expr"`
@@ -139,7 +163,8 @@ type PoolTermAcceptSpec struct {
 
 // PoolTermAcquireSpec defines model for Pool.Term.AcquireSpec.
 type PoolTermAcquireSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Pool term expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr PoolTermExprSpec `json:"cont_expr"`
@@ -147,16 +172,20 @@ type PoolTermAcquireSpec struct {
 
 // PoolTermApplySpec defines model for Pool.Term.ApplySpec.
 type PoolTermApplySpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Pool term expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr PoolTermExprSpec `json:"cont_expr"`
-	ProcQn   string           `json:"proc_qn"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
 }
 
 // PoolTermDefAcceptSpec defines model for Pool.Term.DefAcceptSpec.
 type PoolTermDefAcceptSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Declarative pool term Definition persisted independently from execution expressions.
 	ContExpr PoolTermDefinitionSpec `json:"cont_expr"`
@@ -164,7 +193,8 @@ type PoolTermDefAcceptSpec struct {
 
 // PoolTermDefAcquireSpec defines model for Pool.Term.DefAcquireSpec.
 type PoolTermDefAcquireSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Declarative pool term Definition persisted independently from execution expressions.
 	ContExpr PoolTermDefinitionSpec `json:"cont_expr"`
@@ -172,48 +202,64 @@ type PoolTermDefAcquireSpec struct {
 
 // PoolTermDefApplySpec defines model for Pool.Term.DefApplySpec.
 type PoolTermDefApplySpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Declarative pool term Definition persisted independently from execution expressions.
 	ContExpr PoolTermDefinitionSpec `json:"cont_expr"`
-	ProcQn   string                 `json:"proc_qn"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
 }
 
 // PoolTermDefDetachSpec defines model for Pool.Term.DefDetachSpec.
 type PoolTermDefDetachSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // PoolTermDefFireSpec defines model for Pool.Term.DefFireSpec.
 type PoolTermDefFireSpec struct {
-	CommPh string `json:"comm_ph"`
-	ProcQn string `json:"proc_qn"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
 }
 
 // PoolTermDefHireSpec defines model for Pool.Term.DefHireSpec.
 type PoolTermDefHireSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Declarative pool term Definition persisted independently from execution expressions.
 	ContExpr PoolTermDefinitionSpec `json:"cont_expr"`
-	ProcQn   string                 `json:"proc_qn"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
 }
 
 // PoolTermDefQuitSpec defines model for Pool.Term.DefQuitSpec.
 type PoolTermDefQuitSpec struct {
-	CommPh string `json:"comm_ph"`
-	ProcQn string `json:"proc_qn"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
 }
 
 // PoolTermDefReleaseSpec defines model for Pool.Term.DefReleaseSpec.
 type PoolTermDefReleaseSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // PoolTermDefSpawnSpec defines model for Pool.Term.DefSpawnSpec.
 type PoolTermDefSpawnSpec struct {
-	ProcExecQns []string `json:"proc_exec_qns"`
-	ProcQn      string   `json:"proc_qn"`
+	ProcExecQns []AnyUniqsym `json:"proc_exec_qns"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
 }
 
 // PoolTermDefinitionSpec Declarative pool term Definition persisted independently from execution expressions.
@@ -223,7 +269,8 @@ type PoolTermDefinitionSpec struct {
 
 // PoolTermDetachSpec defines model for Pool.Term.DetachSpec.
 type PoolTermDetachSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // PoolTermExprSpec Pool term expression specification. Exactly one variant is serialized inline with its kind discriminator.
@@ -233,27 +280,35 @@ type PoolTermExprSpec struct {
 
 // PoolTermFireSpec defines model for Pool.Term.FireSpec.
 type PoolTermFireSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // PoolTermHireSpec defines model for Pool.Term.HireSpec.
 type PoolTermHireSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Pool term expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr PoolTermExprSpec `json:"cont_expr"`
-	ProcQn   string           `json:"proc_qn"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
 }
 
 // PoolTermQuitSpec defines model for Pool.Term.QuitSpec.
 type PoolTermQuitSpec struct {
-	CommPh string `json:"comm_ph"`
-	ProcQn string `json:"proc_qn"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
 }
 
 // PoolTermReleaseSpec defines model for Pool.Term.ReleaseSpec.
 type PoolTermReleaseSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // PoolTermSpawnSpec defines model for Pool.Term.SpawnSpec.
@@ -262,7 +317,9 @@ type PoolTermSpawnSpec struct {
 
 	// ProcProgRef Program aggregate identity and revision.
 	ProcProgRef AnyProgRootRef `json:"proc_prog_ref"`
-	ProcTermId  string         `json:"proc_term_id"`
+
+	// ProcTermId API contract scalar for an xid identity.
+	ProcTermId AnyIdentity `json:"proc_term_id"`
 }
 
 // PoolTypeDefSnap defines model for Pool.Type.DefSnap.
@@ -272,7 +329,9 @@ type PoolTypeDefSnap struct {
 
 	// ProgRef Program aggregate identity and revision.
 	ProgRef AnyProgRootRef `json:"prog_ref"`
-	TypeId  string         `json:"type_id"`
+
+	// TypeId API contract scalar for an xid identity.
+	TypeId AnyIdentity `json:"type_id"`
 }
 
 // PoolTypeDefSpec defines model for Pool.Type.DefSpec.
@@ -307,7 +366,7 @@ type PoolTypeOneSpec = map[string]any
 type PoolTypePlusSpec struct {
 	// ContExpr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr PoolTypeExprSpec `json:"cont_expr"`
-	ProcQns  []string         `json:"proc_qns"`
+	ProcQns  []AnyUniqsym     `json:"proc_qns"`
 }
 
 // PoolTypeUpSpec defines model for Pool.Type.UpSpec.
@@ -320,7 +379,7 @@ type PoolTypeUpSpec struct {
 type PoolTypeWithSpec struct {
 	// ContExpr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr PoolTypeExprSpec `json:"cont_expr"`
-	ProcQns  []string         `json:"proc_qns"`
+	ProcQns  []AnyUniqsym     `json:"proc_qns"`
 }
 
 // ProcCreateProgramRequest defines model for Proc.CreateProgramRequest.
@@ -350,7 +409,9 @@ type ProcCreateTermDeclarationRequest struct {
 type ProcCreateTermDeclarationResponse struct {
 	// ProgRef Program aggregate identity and revision.
 	ProgRef AnyProgRootRef `json:"prog_ref"`
-	TermId  string         `json:"term_id"`
+
+	// TermId API contract scalar for an xid identity.
+	TermId AnyIdentity `json:"term_id"`
 }
 
 // ProcCreateTypeDefinitionRequest defines model for Proc.CreateTypeDefinitionRequest.
@@ -362,7 +423,9 @@ type ProcCreateTypeDefinitionRequest struct {
 type ProcCreateTypeDefinitionResponse struct {
 	// ProgRef Program aggregate identity and revision.
 	ProgRef AnyProgRootRef `json:"prog_ref"`
-	TypeId  string         `json:"type_id"`
+
+	// TypeId API contract scalar for an xid identity.
+	TypeId AnyIdentity `json:"type_id"`
 }
 
 // ProcDecSnap defines model for Proc.DecSnap.
@@ -370,7 +433,9 @@ type ProcDecSnap struct {
 	// ProgRef Program aggregate identity and revision.
 	ProgRef AnyProgRootRef `json:"prog_ref"`
 	Spec    ProcDecSpec    `json:"spec"`
-	TermId  string         `json:"term_id"`
+
+	// TermId API contract scalar for an xid identity.
+	TermId AnyIdentity `json:"term_id"`
 }
 
 // ProcDecSpec defines model for Proc.DecSpec.
@@ -399,34 +464,42 @@ type ProcStepSpec struct {
 // ProcTermBranchSpec defines model for Proc.Term.BranchSpec.
 type ProcTermBranchSpec struct {
 	// ContExpr Process term expression specification. Exactly one variant is serialized inline with its kind discriminator.
-	ContExpr  ProcTermExprSpec `json:"cont_expr"`
-	PatternQn string           `json:"pattern_qn"`
+	ContExpr ProcTermExprSpec `json:"cont_expr"`
+
+	// PatternQn API contract scalar for a non-empty, dot-separated unique symbol.
+	PatternQn AnyUniqsym `json:"pattern_qn"`
 }
 
 // ProcTermCallSpec defines model for Proc.Term.CallSpec.
 type ProcTermCallSpec struct {
-	BindPh string `json:"bind_ph"`
+	// BindPh API contract scalar for a non-empty symbol.
+	BindPh AnySymbol `json:"bind_ph"`
 
 	// ContExpr Process term expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr ProcTermExprSpec `json:"cont_expr"`
-	ProcQn   string           `json:"proc_qn"`
-	ValPhs   []string         `json:"val_phs"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym  `json:"proc_qn"`
+	ValPhs []AnySymbol `json:"val_phs"`
 }
 
 // ProcTermCaseSpec defines model for Proc.Term.CaseSpec.
 type ProcTermCaseSpec struct {
-	CommPh   string               `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh   AnySymbol            `json:"comm_ph"`
 	ContBses []ProcTermBranchSpec `json:"cont_bses"`
 }
 
 // ProcTermCloseSpec defines model for Proc.Term.CloseSpec.
 type ProcTermCloseSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // ProcTermDefAcceptSpec defines model for Proc.Term.DefAcceptSpec.
 type ProcTermDefAcceptSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Declarative process term Definition persisted independently from execution expressions.
 	ContExpr ProcTermDefinitionSpec `json:"cont_expr"`
@@ -434,7 +507,8 @@ type ProcTermDefAcceptSpec struct {
 
 // ProcTermDefAcquireSpec defines model for Proc.Term.DefAcquireSpec.
 type ProcTermDefAcquireSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Declarative process term Definition persisted independently from execution expressions.
 	ContExpr ProcTermDefinitionSpec `json:"cont_expr"`
@@ -442,88 +516,117 @@ type ProcTermDefAcquireSpec struct {
 
 // ProcTermDefCallSpec defines model for Proc.Term.DefCallSpec.
 type ProcTermDefCallSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Declarative process term Definition persisted independently from execution expressions.
 	ContExpr ProcTermDefinitionSpec `json:"cont_expr"`
-	NewPh    string                 `json:"new_ph"`
-	ProcQn   string                 `json:"proc_qn"`
-	ValPhs   []string               `json:"val_phs"`
+
+	// NewPh API contract scalar for a non-empty symbol.
+	NewPh AnySymbol `json:"new_ph"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym  `json:"proc_qn"`
+	ValPhs []AnySymbol `json:"val_phs"`
 }
 
 // ProcTermDefCaseSpec defines model for Proc.Term.DefCaseSpec.
 type ProcTermDefCaseSpec struct {
-	CommPh   string                            `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh   AnySymbol                         `json:"comm_ph"`
 	ContExps map[string]ProcTermDefinitionSpec `json:"cont_exps"`
 }
 
 // ProcTermDefCloseSpec defines model for Proc.Term.DefCloseSpec.
 type ProcTermDefCloseSpec struct {
-	ContPh string `json:"cont_ph"`
+	// ContPh API contract scalar for a non-empty symbol.
+	ContPh AnySymbol `json:"cont_ph"`
 }
 
 // ProcTermDefDetachSpec defines model for Proc.Term.DefDetachSpec.
 type ProcTermDefDetachSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // ProcTermDefFwdSpec defines model for Proc.Term.DefFwdSpec.
 type ProcTermDefFwdSpec struct {
-	CommPh string `json:"comm_ph"`
-	ContPh string `json:"cont_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
+
+	// ContPh API contract scalar for a non-empty symbol.
+	ContPh AnySymbol `json:"cont_ph"`
 }
 
 // ProcTermDefLabSpec defines model for Proc.Term.DefLabSpec.
 type ProcTermDefLabSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Declarative process term Definition persisted independently from execution expressions.
 	ContExpr ProcTermDefinitionSpec `json:"cont_expr"`
-	ValLabQn string                 `json:"val_lab_qn"`
+
+	// ValLabQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ValLabQn AnyUniqsym `json:"val_lab_qn"`
 }
 
 // ProcTermDefLinkSpec defines model for Proc.Term.DefLinkSpec.
 type ProcTermDefLinkSpec struct {
-	ProcQn string   `json:"proc_qn"`
-	X      string   `json:"x"`
-	Ys     []string `json:"ys"`
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
+
+	// X API contract scalar for a non-empty symbol.
+	X  AnySymbol   `json:"x"`
+	Ys []AnySymbol `json:"ys"`
 }
 
 // ProcTermDefRecvSpec defines model for Proc.Term.DefRecvSpec.
 type ProcTermDefRecvSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Declarative process term Definition persisted independently from execution expressions.
 	ContExpr ProcTermDefinitionSpec `json:"cont_expr"`
-	NewPh    string                 `json:"new_ph"`
+
+	// NewPh API contract scalar for a non-empty symbol.
+	NewPh AnySymbol `json:"new_ph"`
 }
 
 // ProcTermDefReleaseSpec defines model for Proc.Term.DefReleaseSpec.
 type ProcTermDefReleaseSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // ProcTermDefSendSpec defines model for Proc.Term.DefSendSpec.
 type ProcTermDefSendSpec struct {
-	CommPh string `json:"comm_ph"`
-	ValPh  string `json:"val_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
+
+	// ValPh API contract scalar for a non-empty symbol.
+	ValPh AnySymbol `json:"val_ph"`
 }
 
 // ProcTermDefSpawnSpec defines model for Proc.Term.DefSpawnSpec.
 type ProcTermDefSpawnSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Declarative process term Definition persisted independently from execution expressions.
 	ContExpr ProcTermDefinitionSpec `json:"cont_expr"`
-	NewPhs   []string               `json:"new_phs"`
-	ProcQn   string                 `json:"proc_qn"`
+	NewPhs   []AnySymbol            `json:"new_phs"`
+
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
 }
 
 // ProcTermDefWaitSpec defines model for Proc.Term.DefWaitSpec.
 type ProcTermDefWaitSpec struct {
 	// ContExpr Declarative process term Definition persisted independently from execution expressions.
 	ContExpr ProcTermDefinitionSpec `json:"cont_expr"`
-	ContPh   string                 `json:"cont_ph"`
+
+	// ContPh API contract scalar for a non-empty symbol.
+	ContPh AnySymbol `json:"cont_ph"`
 }
 
 // ProcTermDefinitionSpec Declarative process term Definition persisted independently from execution expressions.
@@ -538,27 +641,39 @@ type ProcTermExprSpec struct {
 
 // ProcTermFwdSpec defines model for Proc.Term.FwdSpec.
 type ProcTermFwdSpec struct {
-	CommPh string `json:"comm_ph"`
-	ContPh string `json:"cont_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
+
+	// ContPh API contract scalar for a non-empty symbol.
+	ContPh AnySymbol `json:"cont_ph"`
 }
 
 // ProcTermLabSpec defines model for Proc.Term.LabSpec.
 type ProcTermLabSpec struct {
-	CommPh    string `json:"comm_ph"`
-	PatternQn string `json:"pattern_qn"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
+
+	// PatternQn API contract scalar for a non-empty, dot-separated unique symbol.
+	PatternQn AnyUniqsym `json:"pattern_qn"`
 }
 
 // ProcTermLinkSpec defines model for Proc.Term.LinkSpec.
 type ProcTermLinkSpec struct {
-	ProcQn string   `json:"proc_qn"`
-	X      string   `json:"x"`
-	Ys     []string `json:"ys"`
+	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
+	ProcQn AnyUniqsym `json:"proc_qn"`
+
+	// X API contract scalar for a non-empty symbol.
+	X  AnySymbol   `json:"x"`
+	Ys []AnySymbol `json:"ys"`
 }
 
 // ProcTermRecvSpec defines model for Proc.Term.RecvSpec.
 type ProcTermRecvSpec struct {
-	BindPh string `json:"bind_ph"`
-	CommPh string `json:"comm_ph"`
+	// BindPh API contract scalar for a non-empty symbol.
+	BindPh AnySymbol `json:"bind_ph"`
+
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Process term expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr ProcTermExprSpec `json:"cont_expr"`
@@ -566,13 +681,17 @@ type ProcTermRecvSpec struct {
 
 // ProcTermSendSpec defines model for Proc.Term.SendSpec.
 type ProcTermSendSpec struct {
-	CommPh string `json:"comm_ph"`
-	ValPh  string `json:"val_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
+
+	// ValPh API contract scalar for a non-empty symbol.
+	ValPh AnySymbol `json:"val_ph"`
 }
 
 // ProcTermWaitSpec defines model for Proc.Term.WaitSpec.
 type ProcTermWaitSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
 	// ContExpr Process term expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr ProcTermExprSpec `json:"cont_expr"`
@@ -583,7 +702,9 @@ type ProcTypeDefSnap struct {
 	// ProgRef Program aggregate identity and revision.
 	ProgRef AnyProgRootRef  `json:"prog_ref"`
 	Spec    ProcTypeDefSpec `json:"spec"`
-	TypeId  string          `json:"type_id"`
+
+	// TypeId API contract scalar for an xid identity.
+	TypeId AnyIdentity `json:"type_id"`
 }
 
 // ProcTypeDefSpec defines model for Proc.Type.DefSpec.

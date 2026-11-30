@@ -76,7 +76,6 @@ func (params CreatePoolTermDeclarationParams) Validate() error {
 	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
 }
 
-
 func (dto AnyEvalVarSpec) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.CommPh, symboladapter.Required...),

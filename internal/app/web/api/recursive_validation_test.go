@@ -16,7 +16,7 @@ func TestPoolStepSpecValidateRecursive(t *testing.T) {
 		t.Fatalf("build acquire expression: %v", err)
 	}
 	request := PoolStepSpec{
-		RootRef: AnyExecRootRef{ExecId: identity.New().String(), ExecRn: 1},
+		RootRef:  AnyExecRootRef{ExecId: identity.New().String(), ExecRn: 1},
 		PoolExpr: expr,
 	}
 	if err := request.Validate(); err != nil {
@@ -61,7 +61,7 @@ func TestTypeDefinitionValidatesNestedExpressions(t *testing.T) {
 
 func TestAnyEvalSpecValidate(t *testing.T) {
 	request := AnyEvalSpec{
-		TermQn: "example.Term",
+		TermQn:  "example.Term",
 		LiabVar: AnyEvalVarSpec{CommPh: "liability", TermQn: "example.Liab"},
 	}
 	if err := request.Validate(); err != nil {
@@ -72,7 +72,6 @@ func TestAnyEvalSpecValidate(t *testing.T) {
 		t.Fatal("expected invalid liability variable to be rejected")
 	}
 }
-
 
 func TestProcTermExprValidateRecursive(t *testing.T) {
 	terminal := ProcTermExprSpec{}

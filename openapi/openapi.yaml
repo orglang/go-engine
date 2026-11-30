@@ -546,9 +546,9 @@ components:
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
         type_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         expr_ck:
           type: integer
           format: int64
@@ -559,9 +559,9 @@ components:
         - term_qn
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         term_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
     Any.EvalSpec:
       type: object
       required:
@@ -570,7 +570,7 @@ components:
         - asset_vars
       properties:
         term_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         liab_var:
           $ref: '#/components/schemas/Any.Eval.VarSpec'
         asset_vars:
@@ -584,11 +584,16 @@ components:
         - exec_rn
       properties:
         exec_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         exec_rn:
-          type: integer
-          format: int64
+          $ref: '#/components/schemas/Any.Seqnum'
       description: Identity and revision of a process or pool execution aggregate.
+    Any.Identity:
+      type: string
+      minLength: 20
+      maxLength: 20
+      pattern: ^[0-9a-v]{20}$
+      description: API contract scalar for an xid identity.
     Any.Prog.RootRef:
       type: object
       required:
@@ -596,11 +601,15 @@ components:
         - prog_rn
       properties:
         prog_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         prog_rn:
-          type: integer
-          format: int64
+          $ref: '#/components/schemas/Any.Seqnum'
       description: Program aggregate identity and revision.
+    Any.Seqnum:
+      type: integer
+      format: int64
+      minimum: 1
+      description: API contract scalar for a positive aggregate revision.
     Any.Symbol:
       type: string
       minLength: 1
@@ -667,7 +676,7 @@ components:
         - prog_ref
       properties:
         term_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
     Pool.CreateTypeDefinitionRequest:
@@ -684,7 +693,7 @@ components:
         - prog_ref
       properties:
         type_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
     Pool.DecSnap:
@@ -695,7 +704,7 @@ components:
         - spec
       properties:
         term_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
         spec:
@@ -739,7 +748,7 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Pool.Term.ExprSpec'
     Pool.Term.AcquireSpec:
@@ -749,7 +758,7 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Pool.Term.ExprSpec'
     Pool.Term.ApplySpec:
@@ -760,9 +769,9 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Term.ExprSpec'
     Pool.Term.DefAcceptSpec:
@@ -772,7 +781,7 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Pool.Term.DefinitionSpec'
     Pool.Term.DefAcquireSpec:
@@ -782,7 +791,7 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Pool.Term.DefinitionSpec'
     Pool.Term.DefApplySpec:
@@ -793,9 +802,9 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Term.DefinitionSpec'
     Pool.Term.DefDetachSpec:
@@ -804,7 +813,7 @@ components:
         - comm_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Pool.Term.DefFireSpec:
       type: object
       required:
@@ -812,9 +821,9 @@ components:
         - proc_qn
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
     Pool.Term.DefHireSpec:
       type: object
       required:
@@ -823,9 +832,9 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Term.DefinitionSpec'
     Pool.Term.DefQuitSpec:
@@ -835,16 +844,16 @@ components:
         - proc_qn
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
     Pool.Term.DefReleaseSpec:
       type: object
       required:
         - comm_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Pool.Term.DefSpawnSpec:
       type: object
       required:
@@ -852,11 +861,11 @@ components:
         - proc_exec_qns
       properties:
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         proc_exec_qns:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/Any.Uniqsym'
     Pool.Term.DefinitionSpec:
       type: object
       oneOf:
@@ -888,7 +897,7 @@ components:
         - comm_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Pool.Term.ExprSpec:
       type: object
       oneOf:
@@ -920,7 +929,7 @@ components:
         - comm_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Pool.Term.HireSpec:
       type: object
       required:
@@ -929,9 +938,9 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Term.ExprSpec'
     Pool.Term.QuitSpec:
@@ -941,16 +950,16 @@ components:
         - proc_qn
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
     Pool.Term.ReleaseSpec:
       type: object
       required:
         - comm_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Pool.Term.SpawnSpec:
       type: object
       required:
@@ -959,7 +968,7 @@ components:
         - proc_exec_refs
       properties:
         proc_term_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         proc_prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
         proc_exec_refs:
@@ -974,7 +983,7 @@ components:
         - expr
       properties:
         type_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
         expr:
@@ -1033,7 +1042,7 @@ components:
         proc_qns:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.UpSpec:
@@ -1052,7 +1061,7 @@ components:
         proc_qns:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Proc.CreateProgramRequest:
@@ -1091,7 +1100,7 @@ components:
         - prog_ref
       properties:
         term_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
     Proc.CreateTypeDefinitionRequest:
@@ -1108,7 +1117,7 @@ components:
         - prog_ref
       properties:
         type_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
     Proc.DecSnap:
@@ -1119,7 +1128,7 @@ components:
         - spec
       properties:
         term_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
         spec:
@@ -1160,7 +1169,7 @@ components:
         - cont_expr
       properties:
         pattern_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.ExprSpec'
     Proc.Term.CallSpec:
@@ -1172,13 +1181,13 @@ components:
         - cont_expr
       properties:
         bind_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         val_phs:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.ExprSpec'
     Proc.Term.CaseSpec:
@@ -1188,7 +1197,7 @@ components:
         - cont_bses
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_bses:
           type: array
           items:
@@ -1199,7 +1208,7 @@ components:
         - comm_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.DefAcceptSpec:
       type: object
       required:
@@ -1207,7 +1216,7 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
     Proc.Term.DefAcquireSpec:
@@ -1217,7 +1226,7 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
     Proc.Term.DefCallSpec:
@@ -1230,15 +1239,15 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         new_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         val_phs:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
     Proc.Term.DefCaseSpec:
@@ -1248,7 +1257,7 @@ components:
         - cont_exps
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_exps:
           type: object
           additionalProperties:
@@ -1259,14 +1268,14 @@ components:
         - cont_ph
       properties:
         cont_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.DefDetachSpec:
       type: object
       required:
         - comm_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.DefFwdSpec:
       type: object
       required:
@@ -1274,9 +1283,9 @@ components:
         - cont_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.DefLabSpec:
       type: object
       required:
@@ -1285,9 +1294,9 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         val_lab_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
     Proc.Term.DefLinkSpec:
@@ -1298,13 +1307,13 @@ components:
         - ys
       properties:
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         x:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         ys:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.DefRecvSpec:
       type: object
       required:
@@ -1313,9 +1322,9 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         new_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
     Proc.Term.DefReleaseSpec:
@@ -1324,7 +1333,7 @@ components:
         - comm_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.DefSendSpec:
       type: object
       required:
@@ -1332,9 +1341,9 @@ components:
         - val_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         val_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.DefSpawnSpec:
       type: object
       required:
@@ -1344,13 +1353,13 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         new_phs:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
     Proc.Term.DefWaitSpec:
@@ -1360,7 +1369,7 @@ components:
         - cont_expr
       properties:
         cont_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
     Proc.Term.DefinitionSpec:
@@ -1430,9 +1439,9 @@ components:
         - cont_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.LabSpec:
       type: object
       required:
@@ -1440,9 +1449,9 @@ components:
         - pattern_qn
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         pattern_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
     Proc.Term.LinkSpec:
       type: object
       required:
@@ -1451,13 +1460,13 @@ components:
         - ys
       properties:
         proc_qn:
-          type: string
+          $ref: '#/components/schemas/Any.Uniqsym'
         x:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         ys:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.RecvSpec:
       type: object
       required:
@@ -1466,9 +1475,9 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         bind_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.ExprSpec'
     Proc.Term.SendSpec:
@@ -1478,9 +1487,9 @@ components:
         - val_ph
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         val_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.WaitSpec:
       type: object
       required:
@@ -1488,7 +1497,7 @@ components:
         - cont_expr
       properties:
         comm_ph:
-          type: string
+          $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.ExprSpec'
     Proc.Type.DefSnap:
@@ -1499,7 +1508,7 @@ components:
         - spec
       properties:
         type_id:
-          type: string
+          $ref: '#/components/schemas/Any.Identity'
         prog_ref:
           $ref: '#/components/schemas/Any.Prog.RootRef'
         spec:

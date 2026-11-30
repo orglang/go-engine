@@ -634,8 +634,8 @@ components:
       type: string
       minLength: 1
       maxLength: 512
-      pattern: ^[0-9A-Za-z_-]+(\\.[0-9A-Za-z_-]+)*$
-      description: A qualified Type name.
+      pattern: ^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$
+      description: A qualified Type name; shares the canonical Uniqsym API constraints.
     Any.Uniqsym:
       type: string
       minLength: 1

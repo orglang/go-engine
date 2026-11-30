@@ -49,7 +49,7 @@ type AnySymbol = string
 type AnyTermVarSpec struct {
 	CommPh string `json:"comm_ph"`
 
-	// TypeQn A qualified Type name.
+	// TypeQn A qualified Type name; shares the canonical Uniqsym API constraints.
 	TypeQn AnyTypeQN `json:"type_qn"`
 }
 
@@ -58,11 +58,11 @@ type AnyTermName = string
 
 // AnyTypeLinkSpec defines model for Any.Type.LinkSpec.
 type AnyTypeLinkSpec struct {
-	// TypeQn A qualified Type name.
+	// TypeQn A qualified Type name; shares the canonical Uniqsym API constraints.
 	TypeQn AnyTypeQN `json:"type_qn"`
 }
 
-// AnyTypeQN A qualified Type name.
+// AnyTypeQN A qualified Type name; shares the canonical Uniqsym API constraints.
 type AnyTypeQN = string
 
 // AnyUniqsym API contract scalar for a non-empty, dot-separated unique symbol.

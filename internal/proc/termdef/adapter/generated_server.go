@@ -55,8 +55,8 @@ func (h generatedServer) GetProcessDefinition(c *echo.Context, id string, params
 	return h.controller.GetProcessDefinition(c, id, params)
 }
 
-func (h generatedServer) CreateProcessTermDefinition(c *echo.Context, descId string, params webapi.CreateProcessTermDefinitionParams) error {
-	return h.controller.CreateProcessTermDefinition(c, descId, params)
+func (h generatedServer) CreateProcessTermDefinition(c *echo.Context, descID string, params webapi.CreateProcessTermDefinitionParams) error {
+	return h.controller.CreateProcessTermDefinition(c, descID, params)
 }
 
 // RegisterGeneratedRoutes mounts the generated process Definition read and creation operations.

@@ -17,3 +17,7 @@ scalar Uniqsym extends string;
 @maxLength(20)
 @pattern("^[0-9a-v]{20}$")
 scalar Identity extends string;
+
+/** API contract scalar for a positive aggregate revision. */
+@minValue(1)
+scalar Seqnum extends int64;

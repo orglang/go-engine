@@ -17,7 +17,7 @@ func (generatedDeclarationControllerStub) CreatePoolTermDeclaration(c *echo.Cont
 	return c.NoContent(http.StatusCreated)
 }
 
-func TestRegisterGeneratedRoutesRegistersProgramScopedDeclarationPOSTOnly(t *testing.T) {
+func TestRegisterGeneratedRoutesRegistersDescriptionScopedDeclarationPOSTOnly(t *testing.T) {
 	e := echo.New()
 	if err := RegisterGeneratedRoutes(e, generatedDeclarationControllerStub{}); err != nil {
 		t.Fatal(err)

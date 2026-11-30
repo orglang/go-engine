@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"testing"
 
-	"orglang/go-engine/internal/adt/option"
+	option "orglang/go-engine/internal/adt/option/core"
 	"orglang/go-engine/internal/adt/seqnum"
 )
 

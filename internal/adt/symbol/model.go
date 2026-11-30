@@ -1,7 +1,7 @@
 package symbol
 
 import (
-	"orglang/go-engine/internal/adt/contkey"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 )
 
 var Zero ADT = ""

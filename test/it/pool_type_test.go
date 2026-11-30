@@ -11,21 +11,21 @@ import (
 	api "orglang/go-engine/test"
 )
 
-func TestIntegrationCreatePoolProgram(t *testing.T) {
+func TestIntegrationCreatePoolDescription(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
 	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
-	createdProgram, err := client.CreatePoolProgramWithResponse(
+	createdDescription, err := client.CreatePoolDescriptionWithResponse(
 		t.Context(),
-		api.CreatePoolProgramJSONRequestBody{DescNs: descNS},
+		api.CreatePoolDescriptionJSONRequestBody{DescNs: descNS},
 	)
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
+	require.Equal(t, http.StatusCreated, createdDescription.StatusCode())
 
-	description := decodeJSON[programResponse](t, createdProgram.Body)
+	description := decodeJSON[descriptionResponse](t, createdDescription.Body)
 	require.NotEmpty(t, description.DescRef.DescID)
 	require.EqualValues(t, 1, description.DescRef.DescRN)
 }
@@ -37,7 +37,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
-	descID, descRN := createPoolProgram(t, client, descNS)
+	descID, descRN := createPoolDescription(t, client, descNS)
 
 	var expr api.PoolTypeExprSpec
 	require.NoError(t, expr.FromPoolTypeOneSpec(api.PoolTypeOneSpec{}))
@@ -69,16 +69,16 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())
 }
 
-func createPoolProgram(t *testing.T, client *api.ClientWithResponses, descNS string) (string, int64) {
+func createPoolDescription(t *testing.T, client *api.ClientWithResponses, descNS string) (string, int64) {
 	t.Helper()
 
-	createdProgram, err := client.CreatePoolProgramWithResponse(
+	createdDescription, err := client.CreatePoolDescriptionWithResponse(
 		t.Context(),
-		api.CreatePoolProgramJSONRequestBody{DescNs: descNS},
+		api.CreatePoolDescriptionJSONRequestBody{DescNs: descNS},
 	)
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdProgram.StatusCode())
+	require.Equal(t, http.StatusCreated, createdDescription.StatusCode())
 
-	description := decodeJSON[programResponse](t, createdProgram.Body)
+	description := decodeJSON[descriptionResponse](t, createdDescription.Body)
 	return description.DescRef.DescID, description.DescRef.DescRN
 }

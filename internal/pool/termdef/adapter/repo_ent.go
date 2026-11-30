@@ -71,3 +71,20 @@ WHERE def.term_id = $1
 	}
 	return termdef.DefRec{TermID: termID, DescID: descID, Expr: expr, ExprCK: exprCK}, nil
 }
+
+func (dao *daoEnt) SetExprCK(ctx context.Context, conn tx.Conn, termID identity.ADT, exprCK contkey.ADT) error {
+	const query = `
+UPDATE pool_desc_terms
+SET expr_ck = $1
+WHERE term_id = $2
+  AND expr_ck IS NULL
+`
+	result, err := conn.Pgx.Exec(ctx, query, int64(exprCK), termID.String())
+	if err != nil {
+		return err
+	}
+	if result.RowsAffected() == 0 {
+		return termdef.ErrDefinitionAlreadyExists
+	}
+	return nil
+}

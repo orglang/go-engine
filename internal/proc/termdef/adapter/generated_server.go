@@ -52,7 +52,11 @@ func (h generatedServer) GetProcessDefinition(c *echo.Context, id string, params
 	return h.controller.GetProcessDefinition(c, id, params)
 }
 
-// RegisterGeneratedRoutes mounts the generated process Definition-read operation.
+func (h generatedServer) CreateProcessTermDefinition(c *echo.Context) error {
+	return h.controller.CreateProcessTermDefinition(c)
+}
+
+// RegisterGeneratedRoutes mounts the generated process Definition read and creation operations.
 func RegisterGeneratedRoutes(e *echo.Echo, h *DefinitionController) error {
 	webapi.RegisterHandlers(generatedRouteFilter{EchoRouter: e}, generatedServer{controller: h})
 	return nil

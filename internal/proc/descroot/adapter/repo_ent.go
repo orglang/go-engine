@@ -13,7 +13,7 @@ import (
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/ent"
-	descriptionrootent "orglang/go-engine/internal/proc/ent/descriptionroot"
+	descrootent "orglang/go-engine/internal/proc/ent/descroot"
 )
 
 type daoEnt struct {

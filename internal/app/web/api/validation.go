@@ -5,9 +5,9 @@ import (
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 
+	identityadapter "orglang/go-engine/internal/adt/identity/adapter"
 	symboladapter "orglang/go-engine/internal/adt/symbol/adapter"
 	uniqsymadapter "orglang/go-engine/internal/adt/uniqsym/adapter"
-	identityadapter "orglang/go-engine/internal/adt/identity/adapter"
 	seqnumadapter "orglang/go-engine/internal/adt/seqnum/adapter"
 )
 

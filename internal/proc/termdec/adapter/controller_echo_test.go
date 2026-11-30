@@ -50,8 +50,8 @@ func TestCreateProcessTermDeclarationHandler(t *testing.T) {
 		if got := decAPI.ctx.Value(requestContextKey{}); got != "request-context" {
 			t.Fatalf("API did not receive request context: got %v", got)
 		}
-		if decAPI.expectedRoot.ProgID != progID || decAPI.expectedRoot.ProgRN != 10 {
-			t.Fatalf("unexpected expected Program reference: %+v", decAPI.expectedRoot)
+		if decAPI.progRef.ProgID != progID || decAPI.progRef.ProgRN != 10 {
+			t.Fatalf("unexpected expected Program reference: %+v", decAPI.progRef)
 		}
 		if got := symbol.ConvertToString(decAPI.spec.TermName); got != "Process" {
 			t.Errorf("unexpected term qn: got %q", got)
@@ -111,11 +111,11 @@ type generatedDecAPIStub struct {
 	termdec.API
 	called       bool
 	spec         termdec.DecSpec
-	expectedRoot progroot.RootRef
+	progRef progroot.RootRef
 	ctx          context.Context
 }
 
-func (s *generatedDecAPIStub) Create(ctx context.Context, expectedRoot progroot.RootRef, spec termdec.DecSpec) (identity.ADT, progroot.RootRef, error) {
-	s.called, s.spec, s.expectedRoot, s.ctx = true, spec, expectedRoot, ctx
-	return identity.New(), progroot.RootRef{ProgID: expectedRoot.ProgID, ProgRN: 11}, nil
+func (s *generatedDecAPIStub) Create(ctx context.Context, progRef progroot.RootRef, spec termdec.DecSpec) (identity.ADT, progroot.RootRef, error) {
+	s.called, s.spec, s.progRef, s.ctx = true, spec, progRef, ctx
+	return identity.New(), progroot.RootRef{ProgID: progRef.ProgID, ProgRN: 11}, nil
 }

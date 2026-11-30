@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"maps"
 
-	"orglang/go-engine/internal/adt/execvar"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 	commact "orglang/go-engine/internal/proc/commact/core"
 	termdef "orglang/go-engine/internal/proc/termdef/core"
 	typedef "orglang/go-engine/internal/proc/typedef/core"

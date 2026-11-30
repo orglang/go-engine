@@ -35,10 +35,10 @@ func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, progIDValue 
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	revision := params.Rn
-	if revision < 1 {
-		return echo.NewHTTPError(http.StatusBadRequest, "invalid program revision")
+	if err := params.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
+	revision := params.Rn
 
 	var dto webapi.PoolCreateTermDeclarationRequest
 	if err := c.Bind(&dto); err != nil {

@@ -6,8 +6,8 @@ import (
 	webapi "orglang/go-engine/internal/app/web/api"
 )
 
-const createPoolProgramRoute = "/api/v1/pools/programs"
-const createPoolTypeDefinitionRoute = "/api/v1/pools/programs/:progId/type-definitions"
+const createPoolDescriptionRoute = "/api/v1/pools/descriptions"
+const createPoolTypeDefinitionRoute = "/api/v1/pools/descriptions/:descId/type-definitions"
 
 type generatedRouteFilter struct {
 	webapi.EchoRouter
@@ -51,7 +51,7 @@ func (r generatedRouteFilter) TRACE(string, echo.HandlerFunc, ...echo.Middleware
 
 func RegisterGeneratedRoutes(e *echo.Echo, h GeneratedController) error {
 	webapi.RegisterHandlers(generatedRouteFilter{EchoRouter: e}, generatedServer{})
-	e.POST(createPoolProgramRoute, h.CreatePoolProgram)
+	e.POST(createPoolDescriptionRoute, h.CreatePoolDescription)
 	e.POST(createPoolTypeDefinitionRoute, h.CreatePoolTypeDefinition)
 	return nil
 }

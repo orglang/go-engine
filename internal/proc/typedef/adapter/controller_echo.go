@@ -67,7 +67,6 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid description revision")
 	}
 	var dto webapi.ProcCreateTypeDefinitionRequest
-	// TODO: Reject duplicate JSON object names, including inside expression unions.
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}

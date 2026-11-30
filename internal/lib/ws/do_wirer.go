@@ -66,6 +66,7 @@ var Package = do.Package(
 
 func newEcho(logger *slog.Logger) *echo.Echo {
 	server := echo.New()
+	server.JSONSerializer = jsonSerializer{}
 	log := logger.With(slog.String("name", "echoServer"))
 	server.Logger = log
 	server.Use(middleware.RequestLoggerWithConfig(middleware.RequestLoggerConfig{

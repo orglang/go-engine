@@ -53,9 +53,8 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec)
 		SetAssetVars(assetVars).
 		Save(entpgx.WithConn(ctx, conn.Pgx))
 	if err != nil {
-		var pgErr *pgconn.PgError
-		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
-			return fmt.Errorf("%w: %s", termdec.ErrAlreadyExists, pgErr.ConstraintName)
+		if classified, ok := classifyPGError(err, termdec.ErrAlreadyExists); ok {
+			return classified
 		}
 		dao.log.Error("query execution failed", refAttr)
 		return err
@@ -65,9 +64,8 @@ INSERT INTO pool_prog_binds (prog_qn, prog_id, kind)
 VALUES ($1, $2, 2)
 `
 	if _, err := conn.Pgx.Exec(ctx, bindQuery, uniqsym.ConvertToString(rec.TermQN), rec.TermID.String()); err != nil {
-		var pgErr *pgconn.PgError
-		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
-			return fmt.Errorf("%w: %s", termdec.ErrAlreadyExists, pgErr.ConstraintName)
+		if classified, ok := classifyPGError(err, termdec.ErrAlreadyExists); ok {
+			return classified
 		}
 		dao.log.Error("program binding insertion failed", refAttr, slog.Any("error", err))
 		return err
@@ -140,3 +138,16 @@ WHERE prog_id = $1
 }
 
 var _ termdec.Repo = (*daoEnt)(nil)
+
+func classifyPGError(err error, alreadyExists error) (error, bool) {
+	var pgErr *pgconn.PgError
+	if !errors.As(err, &pgErr) {
+		return err, false
+	}
+	switch pgErr.Code {
+	case "23505":
+		return fmt.Errorf("%w: %s", alreadyExists, pgErr.ConstraintName), true
+	default:
+		return err, false
+	}
+}

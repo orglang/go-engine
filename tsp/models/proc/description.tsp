@@ -1,4 +1,4 @@
-import "../any/description/root.tsp";
+import "../any/desc/root.tsp";
 import "../any/identifiers.tsp";
 import "../any/term/var.tsp";
 import "./type/def.tsp";

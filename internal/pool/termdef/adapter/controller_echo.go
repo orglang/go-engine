@@ -55,7 +55,7 @@ func (h *controllerEcho) GetPoolDefinition(c *echo.Context, id string, _ webapi.
 }
 
 func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descID string, params webapi.CreatePoolTermDefinitionParams) error {
-	descID, err := identity.ConvertFromString(descID)
+	descIdentity, err := identity.ConvertFromString(descID)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
@@ -75,7 +75,7 @@ func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descID string
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateDefinition(c.Request().Context(), descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(revision)}, termID, spec)
+	ref, err := h.api.CreateDefinition(c.Request().Context(), descroot.RootRef{DescID: descIdentity, DescRN: seqnum.ADT(revision)}, termID, spec)
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())

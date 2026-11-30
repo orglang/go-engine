@@ -23,6 +23,10 @@ func (s *generatedServerStub) GetProcessDefinition(c *echo.Context, id string, p
 	return c.NoContent(http.StatusOK)
 }
 
+func (s *generatedServerStub) CreateProcessTermDefinition(c *echo.Context) error {
+	return c.NoContent(http.StatusCreated)
+}
+
 func TestCfgGeneratedServerRegistersGeneratedRoutes(t *testing.T) {
 	e := echo.New()
 	stub := &generatedServerStub{}
@@ -39,6 +43,13 @@ func TestCfgGeneratedServerRegistersGeneratedRoutes(t *testing.T) {
 	}
 	if stub.gotDefinitionRN == nil || *stub.gotDefinitionRN != 9 {
 		t.Errorf("unexpected Definition rn: got %v, want 9", stub.gotDefinitionRN)
+	}
+
+	req = httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/api/v1/procs/descriptions/desc-1/term-definitions?rn=1", nil)
+	rec = httptest.NewRecorder()
+	e.ServeHTTP(rec, req)
+	if rec.Code != http.StatusCreated {
+		t.Errorf("unexpected Definition POST status: got %d, want %d", rec.Code, http.StatusCreated)
 	}
 
 	for _, route := range []struct {

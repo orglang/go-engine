@@ -67,6 +67,37 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Pool.CreateTermDeclarationRequest'
+  /api/v1/pools/descriptions/{descId}/term-definitions:
+    post:
+      operationId: createPoolTermDefinition
+      description: Create the initial Definition for a Term in an existing Pool Description.
+      parameters:
+        - name: descId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: rn
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          explode: false
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.CreateTermDefinitionResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.CreateTermDefinitionRequest'
   /api/v1/pools/descriptions/{descId}/type-definitions:
     post:
       operationId: createPoolTypeDefinition
@@ -503,6 +534,37 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Proc.CreateTermDeclarationRequest'
+  /api/v1/procs/descriptions/{descId}/term-definitions:
+    post:
+      operationId: createProcessTermDefinition
+      description: Create the initial Definition for a Term in an existing Proc Description.
+      parameters:
+        - name: descId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: rn
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          explode: false
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc.CreateTermDefinitionResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Proc.CreateTermDefinitionRequest'
   /api/v1/procs/descriptions/{descId}/type-definitions:
     post:
       operationId: createProcessTypeDefinition
@@ -673,6 +735,26 @@ components:
           items:
             $ref: '#/components/schemas/Any.Term.VarSpec'
     Pool.CreateTermDeclarationResponse:
+      type: object
+      required:
+        - term_id
+        - desc_ref
+      properties:
+        term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
+    Pool.CreateTermDefinitionRequest:
+      type: object
+      required:
+        - term_id
+        - spec
+      properties:
+        term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        spec:
+          $ref: '#/components/schemas/Pool.Term.DefinitionSpec'
+    Pool.CreateTermDefinitionResponse:
       type: object
       required:
         - term_id
@@ -1097,6 +1179,26 @@ components:
           items:
             $ref: '#/components/schemas/Any.Term.VarSpec'
     Proc.CreateTermDeclarationResponse:
+      type: object
+      required:
+        - term_id
+        - desc_ref
+      properties:
+        term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
+    Proc.CreateTermDefinitionRequest:
+      type: object
+      required:
+        - term_id
+        - spec
+      properties:
+        term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        spec:
+          $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
+    Proc.CreateTermDefinitionResponse:
       type: object
       required:
         - term_id

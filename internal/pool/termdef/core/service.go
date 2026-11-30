@@ -3,8 +3,8 @@ package core
 import (
 	"context"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/descroot"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/tx"
 	termdec "orglang/go-engine/internal/pool/termdec/core"
 )

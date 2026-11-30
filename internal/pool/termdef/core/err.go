@@ -8,8 +8,8 @@ import (
 )
 
 var (
-	ErrTermDoesNotExist      = errors.New("pool term does not exist")
-	ErrDefinitionMissing     = errors.New("pool term has no Definition")
+	ErrTermDoesNotExist        = errors.New("pool term does not exist")
+	ErrDefinitionMissing       = errors.New("pool term has no Definition")
 	ErrDefinitionAlreadyExists = errors.New("pool term already has a Definition")
 )
 

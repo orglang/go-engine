@@ -31,7 +31,9 @@ func (r *definitionTestRepo) GetByTermID(context.Context, tx.Conn, identity.ADT)
 	return r.rec, r.err
 }
 func (*definitionTestRepo) InsertSpec(context.Context, tx.Conn, ExprSpec) error { return nil }
-func (*definitionTestRepo) SetExprCK(context.Context, tx.Conn, identity.ADT, contkey.ADT) error { return nil }
+func (*definitionTestRepo) SetExprCK(context.Context, tx.Conn, identity.ADT, contkey.ADT) error {
+	return nil
+}
 
 type definitionTestDecRepo struct {
 	qn uniqsym.ADT

@@ -23,7 +23,7 @@ func (s *generatedControllerStub) GetPoolDefinition(c *echo.Context, id string, 
 	return c.NoContent(http.StatusOK)
 }
 
-func (s *generatedControllerStub) CreatePoolTermDefinition(c *echo.Context) error {
+func (s *generatedControllerStub) CreatePoolTermDefinition(c *echo.Context, _ string, _ webapi.CreatePoolTermDefinitionParams) error {
 	return c.NoContent(http.StatusCreated)
 }
 

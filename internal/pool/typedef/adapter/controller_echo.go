@@ -59,7 +59,7 @@ func (h *controllerEcho) CreatePoolDescription(c *echo.Context) error {
 }
 
 func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context) error {
-	descID, err := identity.ConvertFromString(c.Param("descriptionId"))
+	descID, err := identity.ConvertFromString(c.Param("descId"))
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}

@@ -16,8 +16,8 @@ func deserializeJSON(t *testing.T, body string, target any) error {
 
 	server := echo.New()
 	request := httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/", strings.NewReader(body))
-	context := server.NewContext(request, httptest.NewRecorder())
-	return (jsonSerializer{}).Deserialize(context, target)
+	echoContext := server.NewContext(request, httptest.NewRecorder())
+	return (jsonSerializer{}).Deserialize(echoContext, target)
 }
 
 func TestJSONSerializerDeserialize(t *testing.T) {

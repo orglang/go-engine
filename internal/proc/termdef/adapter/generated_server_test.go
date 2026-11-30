@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/labstack/echo/v5"
@@ -23,6 +24,10 @@ func (s *generatedServerStub) GetProcessDefinition(c *echo.Context, id string, p
 	return c.NoContent(http.StatusOK)
 }
 
+func (s *generatedServerStub) CreateProcessTermDefinition(c *echo.Context, _ string, _ webapi.CreateProcessTermDefinitionParams) error {
+	return c.NoContent(http.StatusCreated)
+}
+
 func TestCfgGeneratedServerRegistersGeneratedRoutes(t *testing.T) {
 	e := echo.New()
 	stub := &generatedServerStub{}
@@ -39,6 +44,14 @@ func TestCfgGeneratedServerRegistersGeneratedRoutes(t *testing.T) {
 	}
 	if stub.gotDefinitionRN == nil || *stub.gotDefinitionRN != 9 {
 		t.Errorf("unexpected Definition rn: got %v, want 9", stub.gotDefinitionRN)
+	}
+
+	req = httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/api/v1/procs/descriptions/desc-1/term-definitions?rn=1", strings.NewReader(`{"term_id":"term-1","spec":{"kind":"close","cont_ph":"c"}}`))
+	req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)
+	rec = httptest.NewRecorder()
+	e.ServeHTTP(rec, req)
+	if rec.Code != http.StatusCreated {
+		t.Errorf("unexpected Definition POST status: got %d, want %d", rec.Code, http.StatusCreated)
 	}
 
 	for _, route := range []struct {

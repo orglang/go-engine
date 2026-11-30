@@ -4,11 +4,13 @@ import (
 	"context"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/tx"
 )
 
 type API interface {
+	CreateDefinition(context.Context, descroot.RootRef, identity.ADT, ExprSpec) (descroot.RootRef, error)
 	RetrieveDefinition(context.Context, identity.ADT) (DefSpec, error)
 }
 

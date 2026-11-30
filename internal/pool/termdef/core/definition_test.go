@@ -5,6 +5,7 @@ import (
 	"errors"
 	"testing"
 
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
@@ -28,6 +29,10 @@ type definitionTestRepo struct {
 
 func (r *definitionTestRepo) GetByTermID(context.Context, tx.Conn, identity.ADT) (DefRec, error) {
 	return r.rec, r.err
+}
+func (*definitionTestRepo) InsertSpec(context.Context, tx.Conn, ExprSpec) error { return nil }
+func (*definitionTestRepo) SetExprCK(context.Context, tx.Conn, identity.ADT, contkey.ADT) error {
+	return nil
 }
 
 type definitionTestDecRepo struct {
@@ -55,7 +60,7 @@ func TestRetrieveDefinition(t *testing.T) {
 
 	t.Run("returns current definition", func(t *testing.T) {
 		repo := &definitionTestRepo{rec: DefRec{TermID: termID, Expr: ExprReleaseSpec{}}}
-		service := NewService(definitionTestDecRepo{qn: wantQN}, repo, definitionTestTransactor{})
+		service := NewService(nil, definitionTestDecRepo{qn: wantQN}, repo, definitionTestTransactor{})
 
 		got, err := service.RetrieveDefinition(context.Background(), termID)
 		if err != nil {
@@ -71,7 +76,7 @@ func TestRetrieveDefinition(t *testing.T) {
 
 	t.Run("returns missing term error", func(t *testing.T) {
 		repo := &definitionTestRepo{err: ErrTermMissing(termID)}
-		service := NewService(definitionTestDecRepo{}, repo, definitionTestTransactor{})
+		service := NewService(nil, definitionTestDecRepo{}, repo, definitionTestTransactor{})
 
 		_, err := service.RetrieveDefinition(context.Background(), termID)
 		if !errors.Is(err, ErrTermDoesNotExist) {
@@ -81,7 +86,7 @@ func TestRetrieveDefinition(t *testing.T) {
 
 	t.Run("returns missing definition error", func(t *testing.T) {
 		repo := &definitionTestRepo{rec: DefRec{TermID: termID}}
-		service := NewService(definitionTestDecRepo{}, repo, definitionTestTransactor{})
+		service := NewService(nil, definitionTestDecRepo{}, repo, definitionTestTransactor{})
 
 		_, err := service.RetrieveDefinition(context.Background(), termID)
 		if !errors.Is(err, ErrDefinitionMissing) {

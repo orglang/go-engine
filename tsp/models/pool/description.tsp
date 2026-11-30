@@ -2,6 +2,7 @@ import "../any/desc/root.tsp";
 import "../any/identifiers.tsp";
 import "../any/term/var.tsp";
 import "./type/def.tsp";
+import "./term/def.tsp";
 namespace OrgLang.Pool;
 model CreateDescriptionRequest {
   desc_ns: Any.Uniqsym;
@@ -22,6 +23,14 @@ model CreateTermDeclarationRequest {
   asset_vars: Any.Term.VarSpec[];
 }
 model CreateTermDeclarationResponse {
+  term_id: Any.Identity;
+  desc_ref: Any.Desc.RootRef;
+}
+model CreateTermDefinitionRequest {
+  term_id: Any.Identity;
+  spec: Term.DefinitionSpec;
+}
+model CreateTermDefinitionResponse {
   term_id: Any.Identity;
   desc_ref: Any.Desc.RootRef;
 }

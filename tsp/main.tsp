@@ -65,50 +65,67 @@ op createPoolDescription(
 @post
 @route("/pools/descriptions/{descId}/type-definitions")
 op createPoolTypeDefinition(
-  @path descId: string,
-  @query rn: int64,
+  @path descId: Any.Identity,
+  @query rn: Any.Seqnum,
   @body request: Pool.CreateTypeDefinitionRequest,
 ): Created<Pool.CreateTypeDefinitionResponse>;
+/** Create the initial Definition for a Term in an existing Pool Description. */
+@post
+@route("/pools/descriptions/{descId}/term-definitions")
+op createPoolTermDefinition(
+  @path descId: Any.Identity,
+  @query rn: Any.Seqnum,
+  @body request: Pool.CreateTermDefinitionRequest,
+): Created<Pool.CreateTermDefinitionResponse>;
 /** Add a Term Declaration to an existing Pool Description using its expected revision. */
 @post
 @route("/pools/descriptions/{descId}/term-declarations")
 op createPoolTermDeclaration(
-  @path descId: string,
-  @query @minValue(1) rn: int64,
+  @path descId: Any.Identity,
+  @query rn: Any.Seqnum,
   @body request: Pool.CreateTermDeclarationRequest,
 ): Created<Pool.CreateTermDeclarationResponse>;
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/pools/types/{id}")
 op getPoolTypeDefinition(
-  @path id: string,
-  @query rn?: int64,
+  @path id: Any.Identity,
+  @query rn?: Any.Seqnum,
 ): Ok<Pool.Type.DefSnap>;
 
 // Process declarations and executions
 /** Get a process declaration by identity and revision. */
 @get
 @route("/processes/declarations/{id}")
-op getProcessDeclaration(@path id: string, @query rn?: int64): Ok<Proc.DecSnap>;
+op getProcessDeclaration(
+  @path id: Any.Identity,
+  @query rn?: Any.Seqnum,
+): Ok<Proc.DecSnap>;
 /** Get the declaration associated with a process. */
 @get
 @route("/processes/{id}/declaration")
 op getProcessAssociatedDeclaration(
-  @path id: string,
-  @query rn?: int64,
+  @path id: Any.Identity,
+  @query rn?: Any.Seqnum,
 ): Ok<Proc.DecSnap>;
 /** List execution identities associated with a process. */
 @get
 @route("/processes/{id}/executions")
-op listProcessExecutions(@path id: string): Ok<Any.Exec.RootRef[]>;
+op listProcessExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
 /** Get a process execution; omit rn to select the latest available revision. */
 @get
 @route("/processes/executions/{id}")
-op getProcessExecution(@path id: string, @query rn?: int64): Ok<Proc.ExecSnap>;
+op getProcessExecution(
+  @path id: Any.Identity,
+  @query rn?: Any.Seqnum,
+): Ok<Proc.ExecSnap>;
 /** Apply one step to a process execution. */
 @post
 @route("/processes/executions/{id}/steps")
-op stepProcessExecution(@path id: string, @body spec: Proc.StepSpec): OkNoBody;
+op stepProcessExecution(
+  @path id: Any.Identity,
+  @body spec: Proc.StepSpec,
+): OkNoBody;
 
 // Process Descriptions
 /** Create a Proc Description independently from its Type Definition. */
@@ -121,38 +138,46 @@ op createProcDescription(
 @post
 @route("/procs/descriptions/{descId}/type-definitions")
 op createProcessTypeDefinition(
-  @path descId: string,
-  @query rn: int64,
+  @path descId: Any.Identity,
+  @query rn: Any.Seqnum,
   @body request: Proc.CreateTypeDefinitionRequest,
 ): Created<Proc.CreateTypeDefinitionResponse>;
+/** Create the initial Definition for a Term in an existing Proc Description. */
+@post
+@route("/procs/descriptions/{descId}/term-definitions")
+op createProcessTermDefinition(
+  @path descId: Any.Identity,
+  @query rn: Any.Seqnum,
+  @body request: Proc.CreateTermDefinitionRequest,
+): Created<Proc.CreateTermDefinitionResponse>;
 /** Add a Term Declaration to an existing Proc Description using its expected revision. */
 @post
 @route("/procs/descriptions/{descId}/term-declarations")
 op createProcessTermDeclaration(
-  @path descId: string,
-  @query @minValue(1) rn: int64,
+  @path descId: Any.Identity,
+  @query rn: Any.Seqnum,
   @body request: Proc.CreateTermDeclarationRequest,
 ): Created<Proc.CreateTermDeclarationResponse>;
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/processes/types/{id}")
 op getProcessTypeDefinition(
-  @path id: string,
-  @query rn?: int64,
+  @path id: Any.Identity,
+  @query rn?: Any.Seqnum,
 ): Ok<Proc.Type.DefSnap>;
 /** Get the current declarative term Definition; rn is reserved and currently ignored. */
 @get
 @route("/processes/{id}/definition")
 op getProcessDefinition(
-  @path id: string,
-  @query rn?: int64,
+  @path id: Any.Identity,
+  @query rn?: Any.Seqnum,
 ): Ok<Proc.Term.DefinitionSpec>;
 /** Extend a process term Definition using the expected Description revision. */
 @patch
 @route("/processes/{id}/definition")
 op extendProcessDefinition(
-  @path id: string,
-  @query rn: int64,
+  @path id: Any.Identity,
+  @query rn: Any.Seqnum,
   @body extension: Proc.Term.DefinitionSpec,
 ): Ok<Any.Desc.RootRef>;
 
@@ -161,28 +186,28 @@ op extendProcessDefinition(
 @get
 @route("/pools/{id}/declaration")
 op getPoolAssociatedDeclaration(
-  @path id: string,
-  @query rn?: int64,
+  @path id: Any.Identity,
+  @query rn?: Any.Seqnum,
 ): Ok<Pool.DecSnap>;
 /** Get the current declarative term Definition; rn is reserved and currently ignored. */
 @get
 @route("/pools/{id}/definition")
 op getPoolDefinition(
-  @path id: string,
-  @query rn?: int64,
+  @path id: Any.Identity,
+  @query rn?: Any.Seqnum,
 ): Ok<Pool.Term.DefinitionSpec>;
 /** Extend a pool term Definition using the expected Description revision. */
 @patch
 @route("/pools/{id}/definition")
 op extendPoolDefinition(
-  @path id: string,
-  @query rn: int64,
+  @path id: Any.Identity,
+  @query rn: Any.Seqnum,
   @body extension: Pool.Term.DefinitionSpec,
 ): Ok<Any.Desc.RootRef>;
 /** List execution identities associated with a pool. */
 @get
 @route("/pools/{id}/executions")
-op listPoolExecutions(@path id: string): Ok<Any.Exec.RootRef[]>;
+op listPoolExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
 /** Create a pool execution and return its identity. */
 @post
 @route("/pools/executions")

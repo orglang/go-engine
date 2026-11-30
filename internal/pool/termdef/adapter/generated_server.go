@@ -31,8 +31,11 @@ func (r generatedRouteFilter) OPTIONS(string, echo.HandlerFunc, ...echo.Middlewa
 func (r generatedRouteFilter) PATCH(string, echo.HandlerFunc, ...echo.MiddlewareFunc) echo.RouteInfo {
 	return echo.RouteInfo{}
 }
-func (r generatedRouteFilter) POST(string, echo.HandlerFunc, ...echo.MiddlewareFunc) echo.RouteInfo {
-	return echo.RouteInfo{}
+func (r generatedRouteFilter) POST(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo {
+	if path != "/api/v1/pools/descriptions/:descId/term-definitions" {
+		return echo.RouteInfo{}
+	}
+	return r.EchoRouter.POST(path, h, m...)
 }
 func (r generatedRouteFilter) PUT(string, echo.HandlerFunc, ...echo.MiddlewareFunc) echo.RouteInfo {
 	return echo.RouteInfo{}
@@ -53,4 +56,8 @@ type generatedServer struct {
 
 func (s generatedServer) GetPoolDefinition(c *echo.Context, id string, params webapi.GetPoolDefinitionParams) error {
 	return s.handler.GetPoolDefinition(c, id, params)
+}
+
+func (s generatedServer) CreatePoolTermDefinition(c *echo.Context, descID string, params webapi.CreatePoolTermDefinitionParams) error {
+	return s.handler.CreatePoolTermDefinition(c, descID, params)
 }

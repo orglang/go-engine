@@ -3,19 +3,21 @@ package core
 import (
 	"context"
 
+	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/tx"
 	termdec "orglang/go-engine/internal/pool/termdec/core"
 )
 
-func NewService(termDecRepo termdec.Repo, termDefRepo Repo, transactor tx.Transactor) API {
-	return &service{termDecRepo: termDecRepo, termDefRepo: termDefRepo, transactor: transactor}
+func NewService(descRootRepo descroot.Repo, termDecRepo termdec.Repo, termDefRepo Repo, transactor tx.Transactor) API {
+	return &service{descRootRepo: descRootRepo, termDecRepo: termDecRepo, termDefRepo: termDefRepo, transactor: transactor}
 }
 
 type service struct {
-	termDecRepo termdec.Repo
-	termDefRepo Repo
-	transactor  tx.Transactor
+	descRootRepo descroot.Repo
+	termDecRepo  termdec.Repo
+	termDefRepo  Repo
+	transactor   tx.Transactor
 }
 
 var _ API = (*service)(nil)

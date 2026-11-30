@@ -13,5 +13,6 @@ type DefSpec struct {
 
 type DefRec struct {
 	TermID identity.ADT
+	DescID identity.ADT
 	ExprCK contkey.ADT
 }

@@ -30,9 +30,9 @@ func TestTypeExprJSONDecoding(t *testing.T) {
 		check func(*testing.T, TypeExpr)
 	}{
 		{
-			name: "one",
-			json: `{"kind":"one"}`,
-			kind: "one",
+			name:  "one",
+			json:  `{"kind":"one"}`,
+			kind:  "one",
 			check: checkOneExpr,
 		},
 		{

@@ -10,12 +10,12 @@ type DescriptionResponse struct {
 }
 
 type TypeDefinitionResponse struct {
-	TypeID  string        `json:"type_id"`
+	TypeID  string         `json:"type_id"`
 	DescRef DescriptionRef `json:"desc_ref"`
 }
 
 type TermDeclarationResponse struct {
-	TermID  string        `json:"term_id"`
+	TermID  string         `json:"term_id"`
 	DescRef DescriptionRef `json:"desc_ref"`
 }
 

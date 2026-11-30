@@ -106,8 +106,8 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 
 	providerQN := descNS + ".Provider"
 	request := harness.ProcCreateTermDeclarationRequest{
-		TermName: "implementation",
-		LiabVar: harness.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
+		TermName:  "implementation",
+		LiabVar:   harness.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
 		AssetVars: []harness.AnyTermVarSpec{},
 	}
 	createdDeclaration, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 2}, request)

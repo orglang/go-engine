@@ -92,7 +92,7 @@ func (s *suite) waitClose(t *testing.T) {
 		poolfixture.WithTypeExpr(poolfixture.TypeExpr{
 			Kind: "up",
 			ContExpr: &poolfixture.TypeExpr{
-				Kind: "with",
+				Kind:    "with",
 				ProcQns: []string{closerProcQN, waiterProcQN},
 				ContExpr: &poolfixture.TypeExpr{
 					Kind: "down",
@@ -150,7 +150,7 @@ func (s *suite) waitClose(t *testing.T) {
 		&harness.CreatePoolTermDeclarationParams{Rn: typeDefinition.DescRef.DescRN},
 		harness.CreatePoolTermDeclarationJSONRequestBody{
 			TermName: poolTermName,
-			LiabVar: harness.AnyTermVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},
+			LiabVar:  harness.AnyTermVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},
 			AssetVars: []harness.AnyTermVarSpec{
 				{CommPh: poolAssetPH, TypeQn: poolTypeQN},
 			},
@@ -167,7 +167,7 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	createdExecution, err := s.api.CreatePoolExecution(t.Context(), harness.CreatePoolExecutionJSONRequestBody{
-		TermQn: poolTermQN,
+		TermQn:  poolTermQN,
 		LiabVar: harness.AnyEvalVarSpec{CommPh: poolLiabPH, TermQn: poolExecQN},
 		AssetVars: []harness.AnyEvalVarSpec{
 			{CommPh: poolAssetPH, TermQn: poolExecQN},
@@ -189,8 +189,8 @@ func (s *suite) waitClose(t *testing.T) {
 		PoolExpr: poolTermExpr("acquire", harness.PoolTermAcquireSpec{
 			CommPh: poolAssetPH,
 			ContExpr: poolTermExpr("hire", harness.PoolTermHireSpec{
-				CommPh: poolAssetPH,
-				ProcQn: closerProcQN,
+				CommPh:   poolAssetPH,
+				ProcQn:   closerProcQN,
 				ContExpr: poolTermExpr("release", harness.PoolTermReleaseSpec{CommPh: poolAssetPH}),
 			}),
 		}),
@@ -208,8 +208,8 @@ func (s *suite) waitClose(t *testing.T) {
 		PoolExpr: poolTermExpr("accept", harness.PoolTermAcceptSpec{
 			CommPh: poolLiabPH,
 			ContExpr: poolTermExpr("apply", harness.PoolTermApplySpec{
-				CommPh: poolLiabPH,
-				ProcQn: closerProcQN,
+				CommPh:   poolLiabPH,
+				ProcQn:   closerProcQN,
 				ContExpr: poolTermExpr("detach", harness.PoolTermDetachSpec{CommPh: poolLiabPH}),
 			}),
 		}),

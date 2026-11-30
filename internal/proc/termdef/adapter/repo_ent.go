@@ -17,6 +17,7 @@ import (
 
 type defRecDTO struct {
 	TermID string `db:"term_id"`
+	DescID string `db:"desc_id"`
 	ExprCK int64  `db:"expr_ck"`
 }
 
@@ -37,6 +38,7 @@ func (dao *daoEnt) SetExprCK(ctx context.Context, conn tx.Conn, termID identity.
 UPDATE proc_desc_terms
 SET expr_ck = $1
 WHERE term_id = $2
+  AND expr_ck IS NULL
 `
 	result, err := conn.Pgx.Exec(ctx, query, int64(exprCK), termID.String())
 	if err != nil {
@@ -53,7 +55,7 @@ func (dao *daoEnt) GetRecByID(ctx context.Context, conn tx.Conn, termID identity
 		return termdef.DefRec{}, identity.ErrEmpty
 	}
 	const query = `
-SELECT pd.term_id, COALESCE(pd.expr_ck, 0) AS expr_ck
+SELECT pd.term_id, pd.desc_id, COALESCE(pd.expr_ck, 0) AS expr_ck
 FROM proc_desc_terms AS pd
 WHERE pd.term_id = $1
 `
@@ -69,9 +71,13 @@ WHERE pd.term_id = $1
 		}
 		return termdef.DefRec{}, err
 	}
+	descID, err := identity.ConvertFromString(dto.DescID)
+	if err != nil {
+		return termdef.DefRec{}, err
+	}
 	exprCK, err := contkey.ConvertFromInt(dto.ExprCK)
 	if err != nil {
 		return termdef.DefRec{}, err
 	}
-	return termdef.DefRec{TermID: termID, ExprCK: exprCK}, nil
+	return termdef.DefRec{TermID: termID, DescID: descID, ExprCK: exprCK}, nil
 }

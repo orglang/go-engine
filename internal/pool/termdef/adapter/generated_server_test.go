@@ -22,6 +22,10 @@ func (s *generatedControllerStub) GetPoolDefinition(c *echo.Context, id string, 
 	return c.NoContent(http.StatusOK)
 }
 
+func (s *generatedControllerStub) CreatePoolTermDefinition(c *echo.Context) error {
+	return c.NoContent(http.StatusCreated)
+}
+
 func TestRegisterGeneratedRoutesRegistersDefinitionGET(t *testing.T) {
 	e := echo.New()
 	stub := &generatedControllerStub{}
@@ -40,6 +44,13 @@ func TestRegisterGeneratedRoutesRegistersDefinitionGET(t *testing.T) {
 	}
 	if stub.gotRN == nil || *stub.gotRN != 4 {
 		t.Errorf("unexpected rn: got %v, want 4", stub.gotRN)
+	}
+
+	req = httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/api/v1/pools/descriptions/desc-1/term-definitions?rn=1", nil)
+	rec = httptest.NewRecorder()
+	e.ServeHTTP(rec, req)
+	if rec.Code != http.StatusCreated {
+		t.Errorf("unexpected Definition POST status: got %d, want %d", rec.Code, http.StatusCreated)
 	}
 
 	req = httptest.NewRequestWithContext(context.Background(), http.MethodPatch, "/api/v1/pools/pool-1/definition?rn=4", nil)

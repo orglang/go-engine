@@ -64,8 +64,8 @@ func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, progIDValue 
 		}
 	}
 
-	expectedRoot := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
-	termID, progRef, err := h.api.Create(c.Request().Context(), expectedRoot, core.DecSpec{
+	progRef := progroot.RootRef{ProgID: progID, ProgRN: seqnum.ADT(revision)}
+	termID, progRef, err := h.api.Create(c.Request().Context(), progRef, core.DecSpec{
 		TermName: termName, LiabVar: liabVar, AssetVars: assetVars,
 	})
 	switch {

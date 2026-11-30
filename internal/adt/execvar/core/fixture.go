@@ -2,7 +2,7 @@ package core
 
 import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
 func SampleVarRec() LinearRec {

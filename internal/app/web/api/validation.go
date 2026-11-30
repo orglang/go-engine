@@ -13,6 +13,7 @@ var (
 		validation.Each(validation.Required),
 	}
 	poolTermVarsRequired = []validation.Rule{
+		validation.Required,
 		validation.Length(1, 10),
 		validation.Each(validation.Required),
 	}
@@ -58,7 +59,7 @@ func (dto PoolCreateTermDeclarationRequest) Validate() error {
 }
 
 func (params CreateProcessTermDeclarationParams) Validate() error {
-	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Min(int64(1))))
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
 }
 
 func (params CreatePoolTermDeclarationParams) Validate() error {

@@ -1,11 +1,10 @@
 import "../../any/prog/root.tsp";
-import "../../any/term-name.tsp";
 import "../../any/term/var.tsp";
 
 namespace OrgLang.Proc;
 
 model DecSpec {
-  term_name: Any.TermName;
+  term_name: Any.Symbol;
   liab_var: Any.Term.VarSpec;
   asset_vars: Any.Term.VarSpec[];
 }

@@ -109,18 +109,18 @@ func (s *suite) waitClose(t *testing.T) {
 			}),
 		}),
 	}
-	createdProgram, err := s.api.CreatePoolProgramWithResponse(t.Context(), api.CreatePoolProgramJSONRequestBody{DescNs: descNS})
+	createdDescription, err := s.api.CreatePoolDescriptionWithResponse(t.Context(), api.CreatePoolDescriptionJSONRequestBody{DescNs: descNS})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if createdProgram.StatusCode() != http.StatusCreated || createdProgram.JSON201 == nil {
-		t.Fatalf("create pool description: status %d: %s", createdProgram.StatusCode(), createdProgram.GetBody())
+	if createdDescription.StatusCode() != http.StatusCreated || createdDescription.JSON201 == nil {
+		t.Fatalf("create pool description: status %d: %s", createdDescription.StatusCode(), createdDescription.GetBody())
 	}
 
 	createdType, err := s.api.CreatePoolTypeDefinitionWithResponse(
 		t.Context(),
-		createdProgram.JSON201.DescRef.DescId,
-		&api.CreatePoolTypeDefinitionParams{Rn: createdProgram.JSON201.DescRef.DescRn},
+		createdDescription.JSON201.DescRef.DescId,
+		&api.CreatePoolTypeDefinitionParams{Rn: createdDescription.JSON201.DescRef.DescRn},
 		api.CreatePoolTypeDefinitionJSONRequestBody{Spec: typeSpec},
 	)
 	if err != nil {
@@ -135,7 +135,7 @@ func (s *suite) waitClose(t *testing.T) {
 	poolAssetPH, poolLiabPH := "pool-asset-ph", "pool-liab-ph"
 	createdDeclaration, err := s.api.CreatePoolTermDeclarationWithResponse(
 		t.Context(),
-		createdProgram.JSON201.DescRef.DescId,
+		createdDescription.JSON201.DescRef.DescId,
 		&api.CreatePoolTermDeclarationParams{Rn: createdType.JSON201.DescRef.DescRn},
 		api.CreatePoolTermDeclarationJSONRequestBody{
 			TermName: poolTermName,

@@ -8,6 +8,7 @@ on:
       - synchronize
     paths:
       - "tsp/**"
+      - ".mise/tasks/sources.toml"
   workflow_dispatch:
 
 permissions: {}

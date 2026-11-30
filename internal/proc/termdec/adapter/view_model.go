@@ -1,7 +1,7 @@
 package adapter
 
 import (
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/seqnum"
 	termdec "orglang/go-engine/internal/proc/termdec/core"
 )

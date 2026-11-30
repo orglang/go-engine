@@ -5,7 +5,7 @@ import (
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/seqnum"
 
 	commact "orglang/go-engine/internal/proc/commact/core"

@@ -9,7 +9,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/ent"
 	termdef "orglang/go-engine/internal/pool/termdef/core"

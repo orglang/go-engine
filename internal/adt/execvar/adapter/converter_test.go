@@ -3,6 +3,9 @@ package adapter
 import (
 	"database/sql"
 	"testing"
+
+	execvar "orglang/go-engine/internal/adt/execvar/core"
+	"orglang/go-engine/internal/adt/symbol"
 )
 
 func TestDataToStructMapRejectsDuplicateChannelPlaceholders(t *testing.T) {

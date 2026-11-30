@@ -25,7 +25,7 @@ func newControllerEcho(a coreprog.API, l *slog.Logger) *controllerEcho {
 	return &controllerEcho{api: a, log: l.With(name)}
 }
 
-func (h *controllerEcho) CreateProgram(ctx *echo.Context) error {
+func (h *controllerEcho) CreateDescription(ctx *echo.Context) error {
 	text, readErr := io.ReadAll(ctx.Request().Body)
 	if readErr != nil {
 		h.log.Error("reading failed", slog.Any("err", readErr))
@@ -33,7 +33,7 @@ func (h *controllerEcho) CreateProgram(ctx *echo.Context) error {
 	}
 	ast, parseErr := parseProgram(string(text))
 	if parseErr != nil {
-		h.log.Error("parsing failed", slog.Any("parser", "program DSL"))
+		h.log.Error("parsing failed", slog.Any("parser", "description DSL"))
 		return parseErr
 	}
 	spec, convErr := programASTToCore(ast)

@@ -15,7 +15,7 @@ scalar Uniqsym extends string;
 /** API contract scalar for an xid identity. */
 @minLength(20)
 @maxLength(20)
-@pattern("^[0-9a-v]{20}$")
+@pattern("^[0-9a-v]+$")
 scalar Identity extends string;
 
 /** API contract scalar for a positive aggregate revision. */

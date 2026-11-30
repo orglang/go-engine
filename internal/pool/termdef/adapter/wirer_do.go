@@ -5,6 +5,7 @@ import (
 
 	"github.com/samber/do/v2"
 
+	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/ent"
 	termdec "orglang/go-engine/internal/pool/termdec/core"
@@ -24,6 +25,10 @@ var Package = do.Package(
 		return NewDaoEnt(client, logger), nil
 	}),
 	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
+		descRootRepo, err := do.InvokeNamed[descroot.Repo](i, "pool-descroot")
+		if err != nil {
+			return nil, err
+		}
 		termDecRepo, err := do.Invoke[termdec.Repo](i)
 		if err != nil {
 			return nil, err
@@ -36,7 +41,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return core.NewService(termDecRepo, repo, transactor), nil
+		return core.NewService(descRootRepo, termDecRepo, repo, transactor), nil
 	}),
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		api, err := do.Invoke[core.API](i)

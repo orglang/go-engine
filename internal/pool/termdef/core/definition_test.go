@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 	termdec "orglang/go-engine/internal/pool/termdec/core"

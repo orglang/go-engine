@@ -23,6 +23,6 @@ const (
 	AssetSide = execvar.AssetSide
 )
 
-func ConvertRecsToRecMap[T VarRec](recs []T) map[symbol.ADT]T {
+func ConvertRecsToRecMap[T VarRec](recs []T) (map[symbol.ADT]T, error) {
 	return execvar.ConvertRecsToRecMap(recs)
 }

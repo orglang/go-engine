@@ -16,10 +16,34 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  check-generation-marker:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      skip: ${{ steps.marker.outputs.skip }}
+    steps:
+      - name: Check commit message
+        id: marker
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          message="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${COMMIT_SHA}" --jq '.commit.message')"
+          if grep -Fq '[skip generation]' <<< "$message"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Generation skipped by commit message marker"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   generation:
+    needs: check-generation-marker
     if: >-
       (github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && github.ref != 'refs/heads/main') ||
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && needs.check-generation-marker.outputs.skip != 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

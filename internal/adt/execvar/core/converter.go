@@ -1,6 +1,8 @@
 package core
 
 import (
+	"fmt"
+
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/adt/symbol"
 )
@@ -20,10 +22,14 @@ func ConvertRecsToRefs(recs []LinearRec) []execroot.RootRef {
 	return refs
 }
 
-func ConvertRecsToRecMap[T VarRec](recs []T) map[symbol.ADT]T {
+func ConvertRecsToRecMap[T VarRec](recs []T) (map[symbol.ADT]T, error) {
 	recMap := make(map[symbol.ADT]T, len(recs))
 	for _, rec := range recs {
-		recMap[rec.GetChnlPH()] = rec
+		key := rec.GetChnlPH()
+		if _, exists := recMap[key]; exists {
+			return nil, fmt.Errorf("duplicate execution variable channel placeholder %q", symbol.ConvertToString(key))
+		}
+		recMap[key] = rec
 	}
-	return recMap
+	return recMap, nil
 }

@@ -72,3 +72,33 @@ func testTermDeclarationRequestValidation(t *testing.T, validate func(ProcCreate
 		})
 	}
 }
+
+func TestCreateTermDeclarationParamsValidate(t *testing.T) {
+	tests := []struct {
+		name string
+		rn   int64
+	}{
+		{name: "zero revision", rn: 0},
+		{name: "negative revision", rn: -1},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			procParams := CreateProcessTermDeclarationParams{Rn: test.rn}
+			if err := procParams.Validate(); err == nil {
+				t.Fatal("expected process declaration params validation error")
+			}
+			poolParams := CreatePoolTermDeclarationParams{Rn: test.rn}
+			if err := poolParams.Validate(); err == nil {
+				t.Fatal("expected pool declaration params validation error")
+			}
+		})
+	}
+	for _, validate := range []func() error{
+		func() error { return (CreateProcessTermDeclarationParams{Rn: 1}).Validate() },
+		func() error { return (CreatePoolTermDeclarationParams{Rn: 1}).Validate() },
+	} {
+		if err := validate(); err != nil {
+			t.Fatalf("valid declaration params rejected: %v", err)
+		}
+	}
+}

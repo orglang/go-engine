@@ -41,7 +41,7 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec descroot.RootRe
 
 func (dao *daoEnt) GetRec(ctx context.Context, conn tx.Conn, descID identity.ADT) (descroot.RootRec, error) {
 	entity, err := dao.client.DescRoot.Query().
-		Where(descriptionrootent.ID(descID.String())).
+		Where(descrootent.ID(descID.String())).
 		Only(entpgx.WithConn(ctx, conn.Pgx))
 	if err != nil {
 		if ent.IsNotFound(err) {

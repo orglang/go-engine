@@ -1,5 +1,5 @@
 import "../../any/identifiers.tsp";
-import "../../any/prog/root.tsp";
+import "../../any/desc/root.tsp";
 import "../../any/term/var.tsp";
 
 namespace OrgLang.Proc;
@@ -12,6 +12,6 @@ model DecSpec {
 
 model DecSnap {
   term_id: Any.Identity;
-  prog_ref: Any.Prog.RootRef;
+  desc_ref: Any.Desc.RootRef;
   spec: DecSpec;
 }

@@ -13,7 +13,7 @@ func validTermDeclarationRequest() ProcCreateTermDeclarationRequest {
 	return ProcCreateTermDeclarationRequest{
 		TermName:  "Term",
 		LiabVar:   validTermVar(),
-		AssetVars: []AnyTermVarSpec{},
+		AssetVars: []AnyTermVarSpec{validTermVar()},
 	}
 }
 
@@ -47,7 +47,6 @@ func testTermDeclarationRequestValidation(t *testing.T, validate func(ProcCreate
 		{name: "empty liability channel", request: func() ProcCreateTermDeclarationRequest { r := valid; r.LiabVar.CommPh = ""; return r }()},
 		{name: "empty liability type qn", request: func() ProcCreateTermDeclarationRequest { r := valid; r.LiabVar.TypeQn = ""; return r }()},
 		{name: "malformed liability type qn", request: func() ProcCreateTermDeclarationRequest { r := valid; r.LiabVar.TypeQn = "example..Type"; return r }()},
-		{name: "nil asset variables", request: func() ProcCreateTermDeclarationRequest { r := valid; r.AssetVars = nil; return r }()},
 		{name: "empty asset channel", request: func() ProcCreateTermDeclarationRequest {
 			r := valid
 			r.AssetVars = []AnyTermVarSpec{{CommPh: "", TypeQn: "example.Type"}}
@@ -70,6 +69,28 @@ func testTermDeclarationRequestValidation(t *testing.T, validate func(ProcCreate
 				t.Fatal("expected validation error")
 			}
 		})
+	}
+}
+
+func TestTermDeclarationAssetVarsCardinality(t *testing.T) {
+	proc := validTermDeclarationRequest()
+	proc.AssetVars = nil
+	if err := proc.Validate(); err != nil {
+		t.Fatalf("nil process asset_vars should be valid: %v", err)
+	}
+	proc.AssetVars = []AnyTermVarSpec{}
+	if err := proc.Validate(); err != nil {
+		t.Fatalf("empty process asset_vars should be valid: %v", err)
+	}
+
+	pool := PoolCreateTermDeclarationRequest(validTermDeclarationRequest())
+	pool.AssetVars = nil
+	if err := pool.Validate(); err == nil {
+		t.Fatal("nil pool asset_vars should be invalid")
+	}
+	pool.AssetVars = []AnyTermVarSpec{}
+	if err := pool.Validate(); err == nil {
+		t.Fatal("empty pool asset_vars should be invalid")
 	}
 }
 

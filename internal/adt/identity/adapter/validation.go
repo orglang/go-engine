@@ -1,6 +1,8 @@
 package adapter
 
 import (
+	"errors"
+
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 
 	"orglang/go-engine/internal/adt/identity"
@@ -11,7 +13,7 @@ var Required = []validation.Rule{
 	validation.By(func(value interface{}) error {
 		s, ok := value.(string)
 		if !ok {
-			return validation.ErrInvalid
+			return errors.New("must be a valid identity")
 		}
 		id, err := identity.ConvertFromString(s)
 		if err != nil {

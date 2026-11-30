@@ -6,7 +6,7 @@ import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/seqnum"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 
 	commact "orglang/go-engine/internal/proc/commact/core"
 	execeval "orglang/go-engine/internal/proc/execeval/adapter"

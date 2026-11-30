@@ -1,6 +1,6 @@
 package core
 
-import "orglang/go-engine/internal/adt/execroot"
+import execroot "orglang/go-engine/internal/adt/execroot/core"
 
 type ExprSpec interface {
 	IsPoolExpr()

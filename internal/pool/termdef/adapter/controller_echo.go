@@ -54,8 +54,8 @@ func (h *controllerEcho) GetPoolDefinition(c *echo.Context, id string, _ webapi.
 	return c.JSON(http.StatusOK, dto)
 }
 
-func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descId string, params webapi.CreatePoolTermDefinitionParams) error {
-	descID, err := identity.ConvertFromString(descId)
+func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descID string, params webapi.CreatePoolTermDefinitionParams) error {
+	descID, err := identity.ConvertFromString(descID)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}

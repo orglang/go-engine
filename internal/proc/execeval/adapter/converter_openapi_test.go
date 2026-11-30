@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/seqnum"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 )

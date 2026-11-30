@@ -15,13 +15,13 @@ import (
 func TestIntegrationCreateProcessDescription(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
-	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	client, err := harness.NewClientWithResponses(h.BaseURL, harness.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
 	createdDescription, err := client.CreateProcDescriptionWithResponse(
 		t.Context(),
-		api.CreateProcDescriptionJSONRequestBody{DescNs: descNS},
+		harness.CreateProcDescriptionJSONRequestBody{DescNs: descNS},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode())
@@ -34,22 +34,22 @@ func TestIntegrationCreateProcessDescription(t *testing.T) {
 func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
-	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	client, err := harness.NewClientWithResponses(h.BaseURL, harness.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
 	descID, descRN := createProcessDescription(t, client, descNS)
 
-	var expr api.ProcTypeExprSpec
-	require.NoError(t, expr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}))
-	typeDefinitionBody := api.CreateProcessTypeDefinitionJSONRequestBody{
-		Spec: api.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
+	var expr harness.ProcTypeExprSpec
+	require.NoError(t, expr.FromProcTypeOneSpec(harness.ProcTypeOneSpec{}))
+	typeDefinitionBody := harness.CreateProcessTypeDefinitionJSONRequestBody{
+		Spec: harness.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	}
 
 	createdTypeDefinition, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),
 		descID,
-		&api.CreateProcessTypeDefinitionParams{Rn: descRN},
+		&harness.CreateProcessTypeDefinitionParams{Rn: descRN},
 		typeDefinitionBody,
 	)
 	require.NoError(t, err)
@@ -85,19 +85,19 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	staleResponse, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),
 		descID,
-		&api.CreateProcessTypeDefinitionParams{Rn: descRN},
+		&harness.CreateProcessTypeDefinitionParams{Rn: descRN},
 		typeDefinitionBody,
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())
 }
 
-func createProcessDescription(t *testing.T, client *api.ClientWithResponses, descNS string) (string, int64) {
+func createProcessDescription(t *testing.T, client *harness.ClientWithResponses, descNS string) (string, int64) {
 	t.Helper()
 
 	createdDescription, err := client.CreateProcDescriptionWithResponse(
 		t.Context(),
-		api.CreateProcDescriptionJSONRequestBody{DescNs: descNS},
+		harness.CreateProcDescriptionJSONRequestBody{DescNs: descNS},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode())
@@ -109,35 +109,35 @@ func createProcessDescription(t *testing.T, client *api.ClientWithResponses, des
 func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
-	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	client, err := harness.NewClientWithResponses(h.BaseURL, harness.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
 	descID, descRN := createProcessDescription(t, client, descNS)
 
-	var expr api.ProcTypeExprSpec
-	require.NoError(t, expr.FromProcTypeOneSpec(api.ProcTypeOneSpec{}))
+	var expr harness.ProcTypeExprSpec
+	require.NoError(t, expr.FromProcTypeOneSpec(harness.ProcTypeOneSpec{}))
 	createdType, err := client.CreateProcessTypeDefinitionWithResponse(
 		t.Context(),
 		descID,
-		&api.CreateProcessTypeDefinitionParams{Rn: descRN},
-		api.CreateProcessTypeDefinitionJSONRequestBody{
-			Spec: api.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
+		&harness.CreateProcessTypeDefinitionParams{Rn: descRN},
+		harness.CreateProcessTypeDefinitionJSONRequestBody{
+			Spec: harness.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 		},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdType.StatusCode())
 
 	providerQN := descNS + ".Provider"
-	request := api.CreateProcessTermDeclarationJSONRequestBody{
+	request := harness.CreateProcessTermDeclarationJSONRequestBody{
 		TermName:  "implementation",
-		LiabVar:   api.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
-		AssetVars: []api.AnyTermVarSpec{},
+		LiabVar:   harness.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
+		AssetVars: []harness.AnyTermVarSpec{},
 	}
 	createdDeclaration, err := client.CreateProcessTermDeclarationWithResponse(
 		t.Context(),
 		descID,
-		&api.CreateProcessTermDeclarationParams{Rn: 2},
+		&harness.CreateProcessTermDeclarationParams{Rn: 2},
 		request,
 	)
 	require.NoError(t, err)
@@ -151,7 +151,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	duplicate, err := client.CreateProcessTermDeclarationWithResponse(
 		t.Context(),
 		descID,
-		&api.CreateProcessTermDeclarationParams{Rn: 3},
+		&harness.CreateProcessTermDeclarationParams{Rn: 3},
 		request,
 	)
 	require.NoError(t, err)
@@ -161,7 +161,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	next, err := client.CreateProcessTermDeclarationWithResponse(
 		t.Context(),
 		descID,
-		&api.CreateProcessTermDeclarationParams{Rn: 3},
+		&harness.CreateProcessTermDeclarationParams{Rn: 3},
 		request,
 	)
 	require.NoError(t, err)
@@ -172,7 +172,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	stale, err := client.CreateProcessTermDeclarationWithResponse(
 		t.Context(),
 		descID,
-		&api.CreateProcessTermDeclarationParams{Rn: 3},
+		&harness.CreateProcessTermDeclarationParams{Rn: 3},
 		request,
 	)
 	require.NoError(t, err)

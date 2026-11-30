@@ -14,13 +14,13 @@ import (
 func TestIntegrationCreatePoolDescription(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
-	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	client, err := harness.NewClientWithResponses(h.BaseURL, harness.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
 	createdDescription, err := client.CreatePoolDescriptionWithResponse(
 		t.Context(),
-		api.CreatePoolDescriptionJSONRequestBody{DescNs: descNS},
+		harness.CreatePoolDescriptionJSONRequestBody{DescNs: descNS},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode())
@@ -33,22 +33,22 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
-	client, err := api.NewClientWithResponses(h.BaseURL, api.WithHTTPClient(h.Client))
+	client, err := harness.NewClientWithResponses(h.BaseURL, harness.WithHTTPClient(h.Client))
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
 	descID, descRN := createPoolDescription(t, client, descNS)
 
-	var expr api.PoolTypeExprSpec
-	require.NoError(t, expr.FromPoolTypeOneSpec(api.PoolTypeOneSpec{}))
-	typeDefinitionBody := api.CreatePoolTypeDefinitionJSONRequestBody{
-		Spec: api.PoolTypeDefSpec{TypeName: "Provider", Expr: expr},
+	var expr harness.PoolTypeExprSpec
+	require.NoError(t, expr.FromPoolTypeOneSpec(harness.PoolTypeOneSpec{}))
+	typeDefinitionBody := harness.CreatePoolTypeDefinitionJSONRequestBody{
+		Spec: harness.PoolTypeDefSpec{TypeName: "Provider", Expr: expr},
 	}
 
 	createdTypeDefinition, err := client.CreatePoolTypeDefinitionWithResponse(
 		t.Context(),
 		descID,
-		&api.CreatePoolTypeDefinitionParams{Rn: descRN},
+		&harness.CreatePoolTypeDefinitionParams{Rn: descRN},
 		typeDefinitionBody,
 	)
 	require.NoError(t, err)
@@ -62,19 +62,19 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	staleResponse, err := client.CreatePoolTypeDefinitionWithResponse(
 		t.Context(),
 		descID,
-		&api.CreatePoolTypeDefinitionParams{Rn: descRN},
+		&harness.CreatePoolTypeDefinitionParams{Rn: descRN},
 		typeDefinitionBody,
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusConflict, staleResponse.StatusCode())
 }
 
-func createPoolDescription(t *testing.T, client *api.ClientWithResponses, descNS string) (string, int64) {
+func createPoolDescription(t *testing.T, client *harness.ClientWithResponses, descNS string) (string, int64) {
 	t.Helper()
 
 	createdDescription, err := client.CreatePoolDescriptionWithResponse(
 		t.Context(),
-		api.CreatePoolDescriptionJSONRequestBody{DescNs: descNS},
+		harness.CreatePoolDescriptionJSONRequestBody{DescNs: descNS},
 	)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode())

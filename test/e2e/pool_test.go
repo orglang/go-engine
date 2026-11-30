@@ -9,21 +9,18 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
-	api "orglang/go-engine/test"
+	poolfixture "orglang/go-engine/test/fixture/pool"
+	"orglang/go-engine/test/harness"
 )
 
 func TestPool(t *testing.T) {
 	s := suite{}
 	s.beforeAll(t)
 	t.Run("WaitClose", s.waitClose)
-	// t.Run("RecvSend", s.recvSend)
-	// t.Run("CaseLab", s.caseLab)
-	// t.Run("Call", s.call)
-	// t.Run("Fwd", s.fwd)
 }
 
 type suite struct {
-	api *api.ClientWithResponses
+	api *harness.Client
 	db  *sql.DB
 }
 
@@ -38,7 +35,7 @@ func (s *suite) beforeAll(t *testing.T) {
 		}
 	})
 	s.db = db
-	s.api, err = api.NewClientWithResponses("http://localhost:8080")
+	s.api, err = harness.NewAPIClient("http://localhost:8080", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -58,14 +55,14 @@ func (s *suite) beforeEach(t *testing.T) {
 	}
 }
 
-// The generated OpenAPI union types intentionally hide their discriminator
-// storage. Decode a contract-shaped value to construct them from JSON.
-func poolTypeExpr(kind string, value any) api.PoolTypeExprSpec {
-	return decodeUnion[api.PoolTypeExprSpec](kind, value)
+// Generated request unions keep their discriminator private. Build them from
+// the same JSON representation sent to the API.
+func poolTypeExpr(kind string, value any) harness.PoolTypeExprSpec {
+	return decodeUnion[harness.PoolTypeExprSpec](kind, value)
 }
 
-func poolTermExpr(kind string, value any) api.PoolTermExprSpec {
-	return decodeUnion[api.PoolTermExprSpec](kind, value)
+func poolTermExpr(kind string, value any) harness.PoolTermExprSpec {
+	return decodeUnion[harness.PoolTermExprSpec](kind, value)
 }
 
 func decodeUnion[T any](kind string, value any) T {
@@ -96,51 +93,61 @@ func (s *suite) waitClose(t *testing.T) {
 	typeName := "pool-type"
 	poolTypeQN := descNS + "." + typeName
 
-	typeSpec := api.PoolTypeDefSpec{
+	typeSpec := harness.PoolTypeDefSpec{
 		TypeName: typeName,
-		Expr: poolTypeExpr("up", api.PoolTypeUpSpec{
-			ContExpr: poolTypeExpr("with", api.PoolTypeWithSpec{
+		Expr: poolTypeExpr("up", harness.PoolTypeUpSpec{
+			ContExpr: poolTypeExpr("with", harness.PoolTypeWithSpec{
 				ProcQns: []string{closerProcQN, waiterProcQN},
-				ContExpr: poolTypeExpr("down", api.PoolTypeDownSpec{
-					ContExpr: poolTypeExpr("link", api.PoolTypeLinkSpec{
-						Link: api.AnyTypeLinkSpec{TypeQn: poolTypeQN},
+				ContExpr: poolTypeExpr("down", harness.PoolTypeDownSpec{
+					ContExpr: poolTypeExpr("link", harness.PoolTypeLinkSpec{
+						Link: harness.AnyTypeLinkSpec{TypeQn: poolTypeQN},
 					}),
 				}),
 			}),
 		}),
 	}
-	createdDescription, err := s.api.CreatePoolDescriptionWithResponse(t.Context(), api.CreatePoolDescriptionJSONRequestBody{DescNs: descNS})
+	createdDescription, err := s.api.CreatePoolDescription(t.Context(), harness.CreatePoolDescriptionJSONRequestBody{DescNs: descNS})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if createdDescription.StatusCode() != http.StatusCreated || createdDescription.JSON201 == nil {
-		t.Fatalf("create pool description: status %d: %s", createdDescription.StatusCode(), createdDescription.GetBody())
+	defer createdDescription.Body.Close()
+	if createdDescription.StatusCode != http.StatusCreated {
+		t.Fatalf("create pool description: status %d", createdDescription.StatusCode)
+	}
+	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription.Body)
+	if err != nil {
+		t.Fatal(err)
 	}
 
-	createdType, err := s.api.CreatePoolTypeDefinitionWithResponse(
+	createdType, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
-		createdDescription.JSON201.DescRef.DescId,
-		&api.CreatePoolTypeDefinitionParams{Rn: createdDescription.JSON201.DescRef.DescRn},
-		api.CreatePoolTypeDefinitionJSONRequestBody{Spec: typeSpec},
+		description.DescRef.DescID,
+		&harness.CreatePoolTypeDefinitionParams{Rn: description.DescRef.DescRN},
+		harness.CreatePoolTypeDefinitionJSONRequestBody{Spec: typeSpec},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if createdType.StatusCode() != http.StatusCreated || createdType.JSON201 == nil {
-		t.Fatalf("create pool type definition: status %d: %s", createdType.StatusCode(), createdType.GetBody())
+	defer createdType.Body.Close()
+	if createdType.StatusCode != http.StatusCreated {
+		t.Fatalf("create pool type definition: status %d", createdType.StatusCode)
+	}
+	typeDefinition, err := harness.DecodeJSON[poolfixture.TypeDefinitionResponse](createdType.Body)
+	if err != nil {
+		t.Fatal(err)
 	}
 
 	poolTermName, poolExecQN := "pool-term-qn", "pool-exec-qn"
 	poolTermQN := descNS + "." + poolTermName
 	poolAssetPH, poolLiabPH := "pool-asset-ph", "pool-liab-ph"
-	createdDeclaration, err := s.api.CreatePoolTermDeclarationWithResponse(
+	createdDeclaration, err := s.api.CreatePoolTermDeclaration(
 		t.Context(),
-		createdDescription.JSON201.DescRef.DescId,
-		&api.CreatePoolTermDeclarationParams{Rn: createdType.JSON201.DescRef.DescRn},
-		api.CreatePoolTermDeclarationJSONRequestBody{
+		description.DescRef.DescID,
+		&harness.CreatePoolTermDeclarationParams{Rn: typeDefinition.DescRef.DescRN},
+		harness.CreatePoolTermDeclarationJSONRequestBody{
 			TermName: poolTermName,
-			LiabVar:  api.AnyTermVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},
-			AssetVars: []api.AnyTermVarSpec{
+			LiabVar: harness.AnyTermVarSpec{CommPh: poolLiabPH, TypeQn: poolTypeQN},
+			AssetVars: []harness.AnyTermVarSpec{
 				{CommPh: poolAssetPH, TypeQn: poolTypeQN},
 			},
 		},
@@ -148,58 +155,68 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if createdDeclaration.StatusCode() != http.StatusCreated || createdDeclaration.JSON201 == nil {
-		t.Fatalf("create pool declaration: status %d: %s", createdDeclaration.StatusCode(), createdDeclaration.GetBody())
+	defer createdDeclaration.Body.Close()
+	if createdDeclaration.StatusCode != http.StatusCreated {
+		t.Fatalf("create pool declaration: status %d", createdDeclaration.StatusCode)
+	}
+	if _, err := harness.DecodeJSON[poolfixture.TermDeclarationResponse](createdDeclaration.Body); err != nil {
+		t.Fatal(err)
 	}
 
-	createdExecution, err := s.api.CreatePoolExecutionWithResponse(t.Context(), api.CreatePoolExecutionJSONRequestBody{
-		TermQn:  poolTermQN,
-		LiabVar: api.AnyEvalVarSpec{CommPh: poolLiabPH, TermQn: poolExecQN},
-		AssetVars: []api.AnyEvalVarSpec{
+	createdExecution, err := s.api.CreatePoolExecution(t.Context(), harness.CreatePoolExecutionJSONRequestBody{
+		TermQn: poolTermQN,
+		LiabVar: harness.AnyEvalVarSpec{CommPh: poolLiabPH, TermQn: poolExecQN},
+		AssetVars: []harness.AnyEvalVarSpec{
 			{CommPh: poolAssetPH, TermQn: poolExecQN},
 		},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if createdExecution.StatusCode() != http.StatusCreated || createdExecution.JSON201 == nil {
-		t.Fatalf("create pool execution: status %d: %s", createdExecution.StatusCode(), createdExecution.GetBody())
+	defer createdExecution.Body.Close()
+	if createdExecution.StatusCode != http.StatusCreated {
+		t.Fatalf("create pool execution: status %d", createdExecution.StatusCode)
 	}
-	poolExecRef := *createdExecution.JSON201
+	poolExecRef, err := harness.DecodeJSON[harness.AnyExecRootRef](createdExecution.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
 
-	stepped, err := s.api.StepPoolExecutionWithResponse(t.Context(), api.StepPoolExecutionJSONRequestBody{
+	stepped, err := s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
 		RootRef: poolExecRef,
-		PoolExpr: poolTermExpr("acquire", api.PoolTermAcquireSpec{
+		PoolExpr: poolTermExpr("acquire", harness.PoolTermAcquireSpec{
 			CommPh: poolAssetPH,
-			ContExpr: poolTermExpr("hire", api.PoolTermHireSpec{
-				CommPh:   poolAssetPH,
-				ProcQn:   closerProcQN,
-				ContExpr: poolTermExpr("release", api.PoolTermReleaseSpec{CommPh: poolAssetPH}),
+			ContExpr: poolTermExpr("hire", harness.PoolTermHireSpec{
+				CommPh: poolAssetPH,
+				ProcQn: closerProcQN,
+				ContExpr: poolTermExpr("release", harness.PoolTermReleaseSpec{CommPh: poolAssetPH}),
 			}),
 		}),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if stepped.StatusCode() >= http.StatusBadRequest {
-		t.Fatalf("step pool execution: status %d: %s", stepped.StatusCode(), stepped.GetBody())
+	defer stepped.Body.Close()
+	if stepped.StatusCode >= http.StatusBadRequest {
+		t.Fatalf("step pool execution: status %d", stepped.StatusCode)
 	}
 
-	stepped, err = s.api.StepPoolExecutionWithResponse(t.Context(), api.StepPoolExecutionJSONRequestBody{
+	stepped, err = s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
 		RootRef: poolExecRef,
-		PoolExpr: poolTermExpr("accept", api.PoolTermAcceptSpec{
+		PoolExpr: poolTermExpr("accept", harness.PoolTermAcceptSpec{
 			CommPh: poolLiabPH,
-			ContExpr: poolTermExpr("apply", api.PoolTermApplySpec{
-				CommPh:   poolLiabPH,
-				ProcQn:   closerProcQN,
-				ContExpr: poolTermExpr("detach", api.PoolTermDetachSpec{CommPh: poolLiabPH}),
+			ContExpr: poolTermExpr("apply", harness.PoolTermApplySpec{
+				CommPh: poolLiabPH,
+				ProcQn: closerProcQN,
+				ContExpr: poolTermExpr("detach", harness.PoolTermDetachSpec{CommPh: poolLiabPH}),
 			}),
 		}),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if stepped.StatusCode() >= http.StatusBadRequest {
-		t.Fatalf("step pool execution: status %d: %s", stepped.StatusCode(), stepped.GetBody())
+	defer stepped.Body.Close()
+	if stepped.StatusCode >= http.StatusBadRequest {
+		t.Fatalf("step pool execution: status %d", stepped.StatusCode)
 	}
 }

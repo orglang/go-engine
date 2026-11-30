@@ -7,7 +7,7 @@ import (
 	"github.com/labstack/echo/v5"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/seqnum"
 	webapi "orglang/go-engine/internal/app/web/api"
 	execeval "orglang/go-engine/internal/proc/execeval/core"

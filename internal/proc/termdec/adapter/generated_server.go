@@ -8,7 +8,7 @@ import (
 
 const (
 	processDeclarationRoute  = "/api/v1/processes/declarations"
-	procTermDeclarationRoute = "/api/v1/procs/programs/:progId/term-declarations"
+	procTermDeclarationRoute = "/api/v1/procs/descriptions/:descId/term-declarations"
 )
 
 type generatedRouteFilter struct {
@@ -54,15 +54,15 @@ type generatedServer struct {
 	controller *Controller
 }
 
-func (h generatedServer) CreateProcessTermDeclaration(c *echo.Context, progID string, params webapi.CreateProcessTermDeclarationParams) error {
-	return h.controller.CreateProcessTermDeclaration(c, progID, params)
+func (h generatedServer) CreateProcessTermDeclaration(c *echo.Context, descID string, params webapi.CreateProcessTermDeclarationParams) error {
+	return h.controller.CreateProcessTermDeclaration(c, descID, params)
 }
 
 func (h generatedServer) GetProcessDeclaration(c *echo.Context, id string, params webapi.GetProcessDeclarationParams) error {
 	return h.controller.GetProcessDeclaration(c, id, params)
 }
 
-// RegisterGeneratedRoutes mounts the generated Program-scoped declaration endpoint and declaration reads.
+// RegisterGeneratedRoutes mounts the generated Description-scoped declaration endpoint and declaration reads.
 func RegisterGeneratedRoutes(e *echo.Echo, h *Controller) error {
 	webapi.RegisterHandlers(generatedRouteFilter{EchoRouter: e}, generatedServer{controller: h})
 	return nil

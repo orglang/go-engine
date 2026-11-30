@@ -8,7 +8,7 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-// DefSpec describes a Type Definition to be created in a Program.
+// DefSpec describes a Type Definition to be created in a Description.
 type DefSpec struct {
 	TypeName symbol.ADT
 	TypeExpr ExprSpec

@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/labstack/echo/v5"
@@ -46,7 +47,8 @@ func TestRegisterGeneratedRoutesRegistersDefinitionGET(t *testing.T) {
 		t.Errorf("unexpected rn: got %v, want 4", stub.gotRN)
 	}
 
-	req = httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/api/v1/pools/descriptions/desc-1/term-definitions?rn=1", nil)
+	req = httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/api/v1/pools/descriptions/desc-1/term-definitions?rn=1", strings.NewReader(`{"term_id":"term-1","spec":{"kind":"release","comm_ph":"c"}}`))
+	req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationJSON)
 	rec = httptest.NewRecorder()
 	e.ServeHTTP(rec, req)
 	if rec.Code != http.StatusCreated {

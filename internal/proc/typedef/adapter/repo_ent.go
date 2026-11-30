@@ -13,7 +13,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 
 	"orglang/go-engine/internal/proc/ent"

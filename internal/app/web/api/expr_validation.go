@@ -33,10 +33,11 @@ func (dto PoolTermExprSpec) Validate() error {
 		if err != nil {
 			return err
 		}
-		if err := validation.ValidateStruct(&spec,
+		err = validation.ValidateStruct(&spec,
 			validation.Field(&spec.CommPh, symboladapter.Required...),
 			validation.Field(&spec.ProcQn, uniqsymadapter.Required...),
-		); err != nil {
+		)
+		if err != nil {
 			return err
 		}
 		return spec.ContExpr.Validate()
@@ -84,11 +85,12 @@ func (dto PoolTermExprSpec) Validate() error {
 		if err != nil {
 			return err
 		}
-		if err := validation.ValidateStruct(&spec,
+		err = validation.ValidateStruct(&spec,
 			validation.Field(&spec.ProcTermId, identityadapter.Required...),
 			validation.Field(&spec.ProcProgRef, validation.Required),
 			validation.Field(&spec.ProcExecRefs, validation.Length(1, 10), validation.Each(validation.Required)),
-		); err != nil {
+		)
+		if err != nil {
 			return err
 		}
 		if err := spec.ProcProgRef.Validate(); err != nil {
@@ -179,7 +181,7 @@ func (dto ProcTermExprSpec) Validate() error {
 		if err := validation.ValidateStruct(&spec, validation.Field(&spec.ProcQn, uniqsymadapter.Required...), validation.Field(&spec.X, symboladapter.Required...), validation.Field(&spec.Ys, validation.Length(0, 10))); err != nil {
 			return err
 		}
-		return validation.Validate(spec.Ys, validation.Each(validation.By(func(v interface{}) error { return validation.Validate(v, symboladapter.Required...) })))
+		return validation.Validate(spec.Ys, validation.Each(validation.By(func(v any) error { return validation.Validate(v, symboladapter.Required...) })))
 	case "fwd":
 		spec, err := dto.AsProcTermFwdSpec()
 		if err != nil {

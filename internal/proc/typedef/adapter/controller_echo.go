@@ -58,7 +58,7 @@ func (h *controllerEcho) CreateProcDescription(c *echo.Context) error {
 }
 
 func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context) error {
-	descID, err := identity.ConvertFromString(c.Param("descriptionId"))
+	descID, err := identity.ConvertFromString(c.Param("descId"))
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}

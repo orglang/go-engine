@@ -63,5 +63,5 @@ func (params CreateProcessTermDeclarationParams) Validate() error {
 }
 
 func (params CreatePoolTermDeclarationParams) Validate() error {
-	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Min(int64(1))))
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
 }

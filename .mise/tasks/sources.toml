@@ -6,9 +6,9 @@ run = [
   "oapi-codegen -config test/client.gen.yaml openapi/openapi.yaml",
   # Goverter loads ./... and needs the web API package to match the current OpenAPI spec.
   "oapi-codegen -config internal/app/web/api/cfg.yaml openapi/openapi.yaml",
+  "goverter gen -global 'skipCopySameType' ./...",
   "go tool ent generate --feature sql/upsert --target internal/pool/ent ./internal/pool/ent/schema",
   "go tool ent generate --feature sql/upsert --target internal/proc/ent ./internal/proc/ent/schema",
-  "goverter gen -global 'skipCopySameType' ./...",
 ]
 
 ["sources:lint"]

@@ -10,7 +10,7 @@ import (
 
 // Required validates a non-empty xid identity string.
 var Required = []validation.Rule{
-	validation.By(func(value interface{}) error {
+	validation.By(func(value any) error {
 		s, ok := value.(string)
 		if !ok {
 			return errors.New("must be a valid identity")

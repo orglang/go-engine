@@ -3,7 +3,7 @@ package core
 import (
 	"orglang/go-engine/internal/adt/execroot"
 	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/option"
+	option "orglang/go-engine/internal/adt/option/core"
 	"orglang/go-engine/internal/adt/seqnum"
 
 	commact "orglang/go-engine/internal/pool/commact/core"

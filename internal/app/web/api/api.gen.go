@@ -43,23 +43,18 @@ type AnySymbol = string
 
 // AnyTermVarSpec Communication variable specification used by Term declarations.
 type AnyTermVarSpec struct {
-	CommPh string `json:"comm_ph"`
+	// CommPh API contract scalar for a non-empty symbol.
+	CommPh AnySymbol `json:"comm_ph"`
 
-	// TypeQn A qualified Type name; shares the canonical Uniqsym API constraints.
-	TypeQn AnyTypeQN `json:"type_qn"`
+	// TypeQn API contract scalar for a non-empty, dot-separated unique symbol.
+	TypeQn AnyUniqsym `json:"type_qn"`
 }
-
-// AnyTermName A term name within its owning Program namespace.
-type AnyTermName = string
 
 // AnyTypeLinkSpec defines model for Any.Type.LinkSpec.
 type AnyTypeLinkSpec struct {
-	// TypeQn A qualified Type name; shares the canonical Uniqsym API constraints.
-	TypeQn AnyTypeQN `json:"type_qn"`
+	// TypeQn API contract scalar for a non-empty, dot-separated unique symbol.
+	TypeQn AnyUniqsym `json:"type_qn"`
 }
-
-// AnyTypeQN A qualified Type name; shares the canonical Uniqsym API constraints.
-type AnyTypeQN = string
 
 // AnyUniqsym API contract scalar for a non-empty, dot-separated unique symbol.
 type AnyUniqsym = string
@@ -83,8 +78,8 @@ type PoolCreateTermDeclarationRequest struct {
 	// LiabVar Communication variable specification used by Term declarations.
 	LiabVar AnyTermVarSpec `json:"liab_var"`
 
-	// TermName A term name within its owning Program namespace.
-	TermName AnyTermName `json:"term_name"`
+	// TermName API contract scalar for a non-empty symbol.
+	TermName AnySymbol `json:"term_name"`
 }
 
 // PoolCreateTermDeclarationResponse defines model for Pool.CreateTermDeclarationResponse.
@@ -121,8 +116,8 @@ type PoolDecSpec struct {
 	// LiabVar Communication variable specification used by Term declarations.
 	LiabVar AnyTermVarSpec `json:"liab_var"`
 
-	// TermName A term name within its owning Program namespace.
-	TermName AnyTermName `json:"term_name"`
+	// TermName API contract scalar for a non-empty symbol.
+	TermName AnySymbol `json:"term_name"`
 }
 
 // PoolStepSpec defines model for Pool.StepSpec.
@@ -347,8 +342,8 @@ type ProcCreateTermDeclarationRequest struct {
 	// LiabVar Communication variable specification used by Term declarations.
 	LiabVar AnyTermVarSpec `json:"liab_var"`
 
-	// TermName A term name within its owning Program namespace.
-	TermName AnyTermName `json:"term_name"`
+	// TermName API contract scalar for a non-empty symbol.
+	TermName AnySymbol `json:"term_name"`
 }
 
 // ProcCreateTermDeclarationResponse defines model for Proc.CreateTermDeclarationResponse.
@@ -385,8 +380,8 @@ type ProcDecSpec struct {
 	// LiabVar Communication variable specification used by Term declarations.
 	LiabVar AnyTermVarSpec `json:"liab_var"`
 
-	// TermName A term name within its owning Program namespace.
-	TermName AnyTermName `json:"term_name"`
+	// TermName API contract scalar for a non-empty symbol.
+	TermName AnySymbol `json:"term_name"`
 }
 
 // ProcExecSnap defines model for Proc.ExecSnap.

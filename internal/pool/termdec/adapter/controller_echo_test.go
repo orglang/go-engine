@@ -111,10 +111,10 @@ type termDeclarationProgRef struct {
 
 type poolDecAPIStub struct {
 	core.API
-	called       bool
-	spec         core.DecSpec
+	called  bool
+	spec    core.DecSpec
 	progRef progroot.RootRef
-	ctx          context.Context
+	ctx     context.Context
 }
 
 func (s *poolDecAPIStub) Create(ctx context.Context, progRef progroot.RootRef, spec core.DecSpec) (identity.ADT, progroot.RootRef, error) {

@@ -614,30 +614,17 @@ components:
         - type_qn
       properties:
         comm_ph:
-          type: string
-          minLength: 1
+          $ref: '#/components/schemas/Any.Symbol'
         type_qn:
-          $ref: '#/components/schemas/Any.TypeQN'
+          $ref: '#/components/schemas/Any.Uniqsym'
       description: Communication variable specification used by Term declarations.
-    Any.TermName:
-      type: string
-      minLength: 1
-      maxLength: 128
-      pattern: ^[0-9A-Za-z_-]+$
-      description: A term name within its owning Program namespace.
     Any.Type.LinkSpec:
       type: object
       required:
         - type_qn
       properties:
         type_qn:
-          $ref: '#/components/schemas/Any.TypeQN'
-    Any.TypeQN:
-      type: string
-      minLength: 1
-      maxLength: 512
-      pattern: ^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$
-      description: A qualified Type name; shares the canonical Uniqsym API constraints.
+          $ref: '#/components/schemas/Any.Uniqsym'
     Any.Uniqsym:
       type: string
       minLength: 1
@@ -666,7 +653,7 @@ components:
         - asset_vars
       properties:
         term_name:
-          $ref: '#/components/schemas/Any.TermName'
+          $ref: '#/components/schemas/Any.Symbol'
         liab_var:
           $ref: '#/components/schemas/Any.Term.VarSpec'
         asset_vars:
@@ -721,7 +708,7 @@ components:
         - asset_vars
       properties:
         term_name:
-          $ref: '#/components/schemas/Any.TermName'
+          $ref: '#/components/schemas/Any.Symbol'
         liab_var:
           $ref: '#/components/schemas/Any.Term.VarSpec'
         asset_vars:
@@ -1090,7 +1077,7 @@ components:
         - asset_vars
       properties:
         term_name:
-          $ref: '#/components/schemas/Any.TermName'
+          $ref: '#/components/schemas/Any.Symbol'
         liab_var:
           $ref: '#/components/schemas/Any.Term.VarSpec'
         asset_vars:
@@ -1145,7 +1132,7 @@ components:
         - asset_vars
       properties:
         term_name:
-          $ref: '#/components/schemas/Any.TermName'
+          $ref: '#/components/schemas/Any.Symbol'
         liab_var:
           $ref: '#/components/schemas/Any.Term.VarSpec'
         asset_vars:

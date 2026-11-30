@@ -127,7 +127,10 @@ func (c *controllerEcho) PostSpec3(ctx *echo.Context) error {
 	var dto api.PoolStepSpec
 	if err := ctx.Bind(&dto); err != nil {
 		c.log.Error("binding failed", slog.Any("dto", reflect.TypeFor[api.PoolStepSpec]()))
-		return err
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := dto.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	spec, err := poolStepSpecToCore(dto)
 	if err != nil {

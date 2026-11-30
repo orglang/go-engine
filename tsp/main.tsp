@@ -97,7 +97,10 @@ op getPoolTypeDefinition(
 /** Get a process declaration by identity and revision. */
 @get
 @route("/processes/declarations/{id}")
-op getProcessDeclaration(@path id: Any.Identity, @query rn?: Any.Seqnum): Ok<Proc.DecSnap>;
+op getProcessDeclaration(
+  @path id: Any.Identity,
+  @query rn?: Any.Seqnum,
+): Ok<Proc.DecSnap>;
 /** Get the declaration associated with a process. */
 @get
 @route("/processes/{id}/declaration")
@@ -112,11 +115,17 @@ op listProcessExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
 /** Get a process execution; omit rn to select the latest available revision. */
 @get
 @route("/processes/executions/{id}")
-op getProcessExecution(@path id: Any.Identity, @query rn?: Any.Seqnum): Ok<Proc.ExecSnap>;
+op getProcessExecution(
+  @path id: Any.Identity,
+  @query rn?: Any.Seqnum,
+): Ok<Proc.ExecSnap>;
 /** Apply one step to a process execution. */
 @post
 @route("/processes/executions/{id}/steps")
-op stepProcessExecution(@path id: Any.Identity, @body spec: Proc.StepSpec): OkNoBody;
+op stepProcessExecution(
+  @path id: Any.Identity,
+  @body spec: Proc.StepSpec,
+): OkNoBody;
 
 // Process Descriptions
 /** Create a Proc Description independently from its Type Definition. */

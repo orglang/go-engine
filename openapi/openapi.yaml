@@ -45,14 +45,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: true
           schema:
-            type: integer
-            format: int64
-            minimum: 1
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '201':
@@ -76,14 +74,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: true
           schema:
-            type: integer
-            format: int64
-            minimum: 1
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '201':
@@ -107,13 +103,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: true
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '201':
@@ -187,13 +182,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: false
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '200':
@@ -211,13 +205,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: false
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '200':
@@ -235,13 +228,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: false
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '200':
@@ -258,13 +250,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: true
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '200':
@@ -288,7 +279,7 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
       responses:
         '200':
           description: The request has succeeded.
@@ -307,13 +298,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: false
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '200':
@@ -331,13 +321,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: false
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '200':
@@ -355,7 +344,7 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
       responses:
         '200':
           description: The request has succeeded.
@@ -374,13 +363,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: false
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '200':
@@ -398,13 +386,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: false
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '200':
@@ -422,13 +409,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: false
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '200':
@@ -445,13 +431,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: true
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '200':
@@ -475,7 +460,7 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
       responses:
         '200':
           description: The request has succeeded.
@@ -512,14 +497,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: true
           schema:
-            type: integer
-            format: int64
-            minimum: 1
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '201':
@@ -543,14 +526,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: true
           schema:
-            type: integer
-            format: int64
-            minimum: 1
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '201':
@@ -574,13 +555,12 @@ paths:
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: true
           schema:
-            type: integer
-            format: int64
+            $ref: '#/components/schemas/Any.Seqnum'
           explode: false
       responses:
         '201':

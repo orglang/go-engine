@@ -813,82 +813,82 @@ type CreateDescriptionTextBody = string
 
 // CreatePoolTermDeclarationParams defines parameters for CreatePoolTermDeclaration.
 type CreatePoolTermDeclarationParams struct {
-	Rn int64 `form:"rn" json:"rn"`
+	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
 // CreatePoolTermDefinitionParams defines parameters for CreatePoolTermDefinition.
 type CreatePoolTermDefinitionParams struct {
-	Rn int64 `form:"rn" json:"rn"`
+	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
 // CreatePoolTypeDefinitionParams defines parameters for CreatePoolTypeDefinition.
 type CreatePoolTypeDefinitionParams struct {
-	Rn int64 `form:"rn" json:"rn"`
+	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
 // GetPoolTypeDefinitionParams defines parameters for GetPoolTypeDefinition.
 type GetPoolTypeDefinitionParams struct {
-	Rn *int64 `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // GetPoolAssociatedDeclarationParams defines parameters for GetPoolAssociatedDeclaration.
 type GetPoolAssociatedDeclarationParams struct {
-	Rn *int64 `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // GetPoolDefinitionParams defines parameters for GetPoolDefinition.
 type GetPoolDefinitionParams struct {
-	Rn *int64 `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // ExtendPoolDefinitionParams defines parameters for ExtendPoolDefinition.
 type ExtendPoolDefinitionParams struct {
-	Rn int64 `form:"rn" json:"rn"`
+	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
 // GetProcessDeclarationParams defines parameters for GetProcessDeclaration.
 type GetProcessDeclarationParams struct {
-	Rn *int64 `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // GetProcessExecutionParams defines parameters for GetProcessExecution.
 type GetProcessExecutionParams struct {
-	Rn *int64 `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // GetProcessTypeDefinitionParams defines parameters for GetProcessTypeDefinition.
 type GetProcessTypeDefinitionParams struct {
-	Rn *int64 `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // GetProcessAssociatedDeclarationParams defines parameters for GetProcessAssociatedDeclaration.
 type GetProcessAssociatedDeclarationParams struct {
-	Rn *int64 `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // GetProcessDefinitionParams defines parameters for GetProcessDefinition.
 type GetProcessDefinitionParams struct {
-	Rn *int64 `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // ExtendProcessDefinitionParams defines parameters for ExtendProcessDefinition.
 type ExtendProcessDefinitionParams struct {
-	Rn int64 `form:"rn" json:"rn"`
+	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
 // CreateProcessTermDeclarationParams defines parameters for CreateProcessTermDeclaration.
 type CreateProcessTermDeclarationParams struct {
-	Rn int64 `form:"rn" json:"rn"`
+	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
 // CreateProcessTermDefinitionParams defines parameters for CreateProcessTermDefinition.
 type CreateProcessTermDefinitionParams struct {
-	Rn int64 `form:"rn" json:"rn"`
+	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
 // CreateProcessTypeDefinitionParams defines parameters for CreateProcessTypeDefinition.
 type CreateProcessTypeDefinitionParams struct {
-	Rn int64 `form:"rn" json:"rn"`
+	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
 // CreateDescriptionTextRequestBody defines body for CreateDescription for text/plain ContentType.
@@ -3192,37 +3192,37 @@ type ClientInterface interface {
 	// with any type of body and a specified content type.
 	//
 	// Add a Term Declaration to an existing Pool Description using its expected revision.
-	CreatePoolTermDeclarationWithBody(ctx context.Context, descId string, params *CreatePoolTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreatePoolTermDeclarationWithBody(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePoolTermDeclaration performs a POST /api/v1/pools/descriptions/{descId}/term-declarations (the `CreatePoolTermDeclaration` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Add a Term Declaration to an existing Pool Description using its expected revision.
-	CreatePoolTermDeclaration(ctx context.Context, descId string, params *CreatePoolTermDeclarationParams, body CreatePoolTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreatePoolTermDeclaration(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDeclarationParams, body CreatePoolTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePoolTermDefinitionWithBody performs a POST /api/v1/pools/descriptions/{descId}/term-definitions (the `CreatePoolTermDefinition` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Create the initial Definition for a Term in an existing Pool Description.
-	CreatePoolTermDefinitionWithBody(ctx context.Context, descId string, params *CreatePoolTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreatePoolTermDefinitionWithBody(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePoolTermDefinition performs a POST /api/v1/pools/descriptions/{descId}/term-definitions (the `CreatePoolTermDefinition` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Create the initial Definition for a Term in an existing Pool Description.
-	CreatePoolTermDefinition(ctx context.Context, descId string, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreatePoolTermDefinition(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePoolTypeDefinitionWithBody performs a POST /api/v1/pools/descriptions/{descId}/type-definitions (the `CreatePoolTypeDefinition` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Add a Type Definition to an existing Pool Description using its expected revision.
-	CreatePoolTypeDefinitionWithBody(ctx context.Context, descId string, params *CreatePoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreatePoolTypeDefinitionWithBody(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePoolTypeDefinition performs a POST /api/v1/pools/descriptions/{descId}/type-definitions (the `CreatePoolTypeDefinition` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Add a Type Definition to an existing Pool Description using its expected revision.
-	CreatePoolTypeDefinition(ctx context.Context, descId string, params *CreatePoolTypeDefinitionParams, body CreatePoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreatePoolTypeDefinition(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDefinitionParams, body CreatePoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePoolExecutionWithBody performs a POST /api/v1/pools/executions (the `CreatePoolExecution` operationId) request,
 	// with any type of body and a specified content type.
@@ -3263,88 +3263,88 @@ type ClientInterface interface {
 	// GetPoolTypeDefinition performs a GET /api/v1/pools/types/{id} (the `GetPoolTypeDefinition` operationId) request.
 	//
 	// Get a pool type definition snapshot; omit rn to select the latest revision.
-	GetPoolTypeDefinition(ctx context.Context, id string, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetPoolTypeDefinition(ctx context.Context, id AnyIdentity, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPoolAssociatedDeclaration performs a GET /api/v1/pools/{id}/declaration (the `GetPoolAssociatedDeclaration` operationId) request.
 	//
 	// Get the declaration associated with a pool.
-	GetPoolAssociatedDeclaration(ctx context.Context, id string, params *GetPoolAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetPoolAssociatedDeclaration(ctx context.Context, id AnyIdentity, params *GetPoolAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPoolDefinition performs a GET /api/v1/pools/{id}/definition (the `GetPoolDefinition` operationId) request.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
-	GetPoolDefinition(ctx context.Context, id string, params *GetPoolDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetPoolDefinition(ctx context.Context, id AnyIdentity, params *GetPoolDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExtendPoolDefinitionWithBody performs a PATCH /api/v1/pools/{id}/definition (the `ExtendPoolDefinition` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Extend a pool term Definition using the expected Description revision.
-	ExtendPoolDefinitionWithBody(ctx context.Context, id string, params *ExtendPoolDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ExtendPoolDefinitionWithBody(ctx context.Context, id AnyIdentity, params *ExtendPoolDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExtendPoolDefinition performs a PATCH /api/v1/pools/{id}/definition (the `ExtendPoolDefinition` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Extend a pool term Definition using the expected Description revision.
-	ExtendPoolDefinition(ctx context.Context, id string, params *ExtendPoolDefinitionParams, body ExtendPoolDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ExtendPoolDefinition(ctx context.Context, id AnyIdentity, params *ExtendPoolDefinitionParams, body ExtendPoolDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListPoolExecutions performs a GET /api/v1/pools/{id}/executions (the `ListPoolExecutions` operationId) request.
 	//
 	// List execution identities associated with a pool.
-	ListPoolExecutions(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ListPoolExecutions(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProcessDeclaration performs a GET /api/v1/processes/declarations/{id} (the `GetProcessDeclaration` operationId) request.
 	//
 	// Get a process declaration by identity and revision.
-	GetProcessDeclaration(ctx context.Context, id string, params *GetProcessDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetProcessDeclaration(ctx context.Context, id AnyIdentity, params *GetProcessDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProcessExecution performs a GET /api/v1/processes/executions/{id} (the `GetProcessExecution` operationId) request.
 	//
 	// Get a process execution; omit rn to select the latest available revision.
-	GetProcessExecution(ctx context.Context, id string, params *GetProcessExecutionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetProcessExecution(ctx context.Context, id AnyIdentity, params *GetProcessExecutionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StepProcessExecutionWithBody performs a POST /api/v1/processes/executions/{id}/steps (the `StepProcessExecution` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Apply one step to a process execution.
-	StepProcessExecutionWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	StepProcessExecutionWithBody(ctx context.Context, id AnyIdentity, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StepProcessExecution performs a POST /api/v1/processes/executions/{id}/steps (the `StepProcessExecution` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Apply one step to a process execution.
-	StepProcessExecution(ctx context.Context, id string, body StepProcessExecutionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	StepProcessExecution(ctx context.Context, id AnyIdentity, body StepProcessExecutionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProcessTypeDefinition performs a GET /api/v1/processes/types/{id} (the `GetProcessTypeDefinition` operationId) request.
 	//
 	// Get a process type definition snapshot; omit rn to select the latest revision.
-	GetProcessTypeDefinition(ctx context.Context, id string, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetProcessTypeDefinition(ctx context.Context, id AnyIdentity, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProcessAssociatedDeclaration performs a GET /api/v1/processes/{id}/declaration (the `GetProcessAssociatedDeclaration` operationId) request.
 	//
 	// Get the declaration associated with a process.
-	GetProcessAssociatedDeclaration(ctx context.Context, id string, params *GetProcessAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetProcessAssociatedDeclaration(ctx context.Context, id AnyIdentity, params *GetProcessAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProcessDefinition performs a GET /api/v1/processes/{id}/definition (the `GetProcessDefinition` operationId) request.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
-	GetProcessDefinition(ctx context.Context, id string, params *GetProcessDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetProcessDefinition(ctx context.Context, id AnyIdentity, params *GetProcessDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExtendProcessDefinitionWithBody performs a PATCH /api/v1/processes/{id}/definition (the `ExtendProcessDefinition` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Extend a process term Definition using the expected Description revision.
-	ExtendProcessDefinitionWithBody(ctx context.Context, id string, params *ExtendProcessDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ExtendProcessDefinitionWithBody(ctx context.Context, id AnyIdentity, params *ExtendProcessDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExtendProcessDefinition performs a PATCH /api/v1/processes/{id}/definition (the `ExtendProcessDefinition` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Extend a process term Definition using the expected Description revision.
-	ExtendProcessDefinition(ctx context.Context, id string, params *ExtendProcessDefinitionParams, body ExtendProcessDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ExtendProcessDefinition(ctx context.Context, id AnyIdentity, params *ExtendProcessDefinitionParams, body ExtendProcessDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListProcessExecutions performs a GET /api/v1/processes/{id}/executions (the `ListProcessExecutions` operationId) request.
 	//
 	// List execution identities associated with a process.
-	ListProcessExecutions(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ListProcessExecutions(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProcDescriptionWithBody performs a POST /api/v1/procs/descriptions (the `CreateProcDescription` operationId) request,
 	// with any type of body and a specified content type.
@@ -3362,37 +3362,37 @@ type ClientInterface interface {
 	// with any type of body and a specified content type.
 	//
 	// Add a Term Declaration to an existing Proc Description using its expected revision.
-	CreateProcessTermDeclarationWithBody(ctx context.Context, descId string, params *CreateProcessTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateProcessTermDeclarationWithBody(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProcessTermDeclaration performs a POST /api/v1/procs/descriptions/{descId}/term-declarations (the `CreateProcessTermDeclaration` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Add a Term Declaration to an existing Proc Description using its expected revision.
-	CreateProcessTermDeclaration(ctx context.Context, descId string, params *CreateProcessTermDeclarationParams, body CreateProcessTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateProcessTermDeclaration(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDeclarationParams, body CreateProcessTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProcessTermDefinitionWithBody performs a POST /api/v1/procs/descriptions/{descId}/term-definitions (the `CreateProcessTermDefinition` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Create the initial Definition for a Term in an existing Proc Description.
-	CreateProcessTermDefinitionWithBody(ctx context.Context, descId string, params *CreateProcessTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateProcessTermDefinitionWithBody(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProcessTermDefinition performs a POST /api/v1/procs/descriptions/{descId}/term-definitions (the `CreateProcessTermDefinition` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Create the initial Definition for a Term in an existing Proc Description.
-	CreateProcessTermDefinition(ctx context.Context, descId string, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateProcessTermDefinition(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProcessTypeDefinitionWithBody performs a POST /api/v1/procs/descriptions/{descId}/type-definitions (the `CreateProcessTypeDefinition` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Add a Type Definition to an existing Proc Description using its expected revision.
-	CreateProcessTypeDefinitionWithBody(ctx context.Context, descId string, params *CreateProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateProcessTypeDefinitionWithBody(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProcessTypeDefinition performs a POST /api/v1/procs/descriptions/{descId}/type-definitions (the `CreateProcessTypeDefinition` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Add a Type Definition to an existing Proc Description using its expected revision.
-	CreateProcessTypeDefinition(ctx context.Context, descId string, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateProcessTypeDefinition(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // CreateDescriptionWithBody performs a POST /api/v1/descriptions (the `CreateDescription` operationId) request,
@@ -3463,7 +3463,7 @@ func (c *Client) CreatePoolDescription(ctx context.Context, body CreatePoolDescr
 // with any type of body and a specified content type.
 //
 // Add a Term Declaration to an existing Pool Description using its expected revision.
-func (c *Client) CreatePoolTermDeclarationWithBody(ctx context.Context, descId string, params *CreatePoolTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreatePoolTermDeclarationWithBody(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePoolTermDeclarationRequestWithBody(c.Server, descId, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -3479,7 +3479,7 @@ func (c *Client) CreatePoolTermDeclarationWithBody(ctx context.Context, descId s
 // Takes a body of the `application/json` content type.
 //
 // Add a Term Declaration to an existing Pool Description using its expected revision.
-func (c *Client) CreatePoolTermDeclaration(ctx context.Context, descId string, params *CreatePoolTermDeclarationParams, body CreatePoolTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreatePoolTermDeclaration(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDeclarationParams, body CreatePoolTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePoolTermDeclarationRequest(c.Server, descId, params, body)
 	if err != nil {
 		return nil, err
@@ -3495,7 +3495,7 @@ func (c *Client) CreatePoolTermDeclaration(ctx context.Context, descId string, p
 // with any type of body and a specified content type.
 //
 // Create the initial Definition for a Term in an existing Pool Description.
-func (c *Client) CreatePoolTermDefinitionWithBody(ctx context.Context, descId string, params *CreatePoolTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreatePoolTermDefinitionWithBody(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePoolTermDefinitionRequestWithBody(c.Server, descId, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -3511,7 +3511,7 @@ func (c *Client) CreatePoolTermDefinitionWithBody(ctx context.Context, descId st
 // Takes a body of the `application/json` content type.
 //
 // Create the initial Definition for a Term in an existing Pool Description.
-func (c *Client) CreatePoolTermDefinition(ctx context.Context, descId string, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreatePoolTermDefinition(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePoolTermDefinitionRequest(c.Server, descId, params, body)
 	if err != nil {
 		return nil, err
@@ -3527,7 +3527,7 @@ func (c *Client) CreatePoolTermDefinition(ctx context.Context, descId string, pa
 // with any type of body and a specified content type.
 //
 // Add a Type Definition to an existing Pool Description using its expected revision.
-func (c *Client) CreatePoolTypeDefinitionWithBody(ctx context.Context, descId string, params *CreatePoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreatePoolTypeDefinitionWithBody(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePoolTypeDefinitionRequestWithBody(c.Server, descId, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -3543,7 +3543,7 @@ func (c *Client) CreatePoolTypeDefinitionWithBody(ctx context.Context, descId st
 // Takes a body of the `application/json` content type.
 //
 // Add a Type Definition to an existing Pool Description using its expected revision.
-func (c *Client) CreatePoolTypeDefinition(ctx context.Context, descId string, params *CreatePoolTypeDefinitionParams, body CreatePoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreatePoolTypeDefinition(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDefinitionParams, body CreatePoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePoolTypeDefinitionRequest(c.Server, descId, params, body)
 	if err != nil {
 		return nil, err
@@ -3654,7 +3654,7 @@ func (c *Client) StepPoolExecution(ctx context.Context, body StepPoolExecutionJS
 // GetPoolTypeDefinition performs a GET /api/v1/pools/types/{id} (the `GetPoolTypeDefinition` operationId) request.
 //
 // Get a pool type definition snapshot; omit rn to select the latest revision.
-func (c *Client) GetPoolTypeDefinition(ctx context.Context, id string, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetPoolTypeDefinition(ctx context.Context, id AnyIdentity, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPoolTypeDefinitionRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -3669,7 +3669,7 @@ func (c *Client) GetPoolTypeDefinition(ctx context.Context, id string, params *G
 // GetPoolAssociatedDeclaration performs a GET /api/v1/pools/{id}/declaration (the `GetPoolAssociatedDeclaration` operationId) request.
 //
 // Get the declaration associated with a pool.
-func (c *Client) GetPoolAssociatedDeclaration(ctx context.Context, id string, params *GetPoolAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetPoolAssociatedDeclaration(ctx context.Context, id AnyIdentity, params *GetPoolAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPoolAssociatedDeclarationRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -3684,7 +3684,7 @@ func (c *Client) GetPoolAssociatedDeclaration(ctx context.Context, id string, pa
 // GetPoolDefinition performs a GET /api/v1/pools/{id}/definition (the `GetPoolDefinition` operationId) request.
 //
 // Get the current declarative term Definition; rn is reserved and currently ignored.
-func (c *Client) GetPoolDefinition(ctx context.Context, id string, params *GetPoolDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetPoolDefinition(ctx context.Context, id AnyIdentity, params *GetPoolDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPoolDefinitionRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -3700,7 +3700,7 @@ func (c *Client) GetPoolDefinition(ctx context.Context, id string, params *GetPo
 // with any type of body and a specified content type.
 //
 // Extend a pool term Definition using the expected Description revision.
-func (c *Client) ExtendPoolDefinitionWithBody(ctx context.Context, id string, params *ExtendPoolDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ExtendPoolDefinitionWithBody(ctx context.Context, id AnyIdentity, params *ExtendPoolDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExtendPoolDefinitionRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -3716,7 +3716,7 @@ func (c *Client) ExtendPoolDefinitionWithBody(ctx context.Context, id string, pa
 // Takes a body of the `application/json` content type.
 //
 // Extend a pool term Definition using the expected Description revision.
-func (c *Client) ExtendPoolDefinition(ctx context.Context, id string, params *ExtendPoolDefinitionParams, body ExtendPoolDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ExtendPoolDefinition(ctx context.Context, id AnyIdentity, params *ExtendPoolDefinitionParams, body ExtendPoolDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExtendPoolDefinitionRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -3731,7 +3731,7 @@ func (c *Client) ExtendPoolDefinition(ctx context.Context, id string, params *Ex
 // ListPoolExecutions performs a GET /api/v1/pools/{id}/executions (the `ListPoolExecutions` operationId) request.
 //
 // List execution identities associated with a pool.
-func (c *Client) ListPoolExecutions(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ListPoolExecutions(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListPoolExecutionsRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -3746,7 +3746,7 @@ func (c *Client) ListPoolExecutions(ctx context.Context, id string, reqEditors .
 // GetProcessDeclaration performs a GET /api/v1/processes/declarations/{id} (the `GetProcessDeclaration` operationId) request.
 //
 // Get a process declaration by identity and revision.
-func (c *Client) GetProcessDeclaration(ctx context.Context, id string, params *GetProcessDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetProcessDeclaration(ctx context.Context, id AnyIdentity, params *GetProcessDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetProcessDeclarationRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -3761,7 +3761,7 @@ func (c *Client) GetProcessDeclaration(ctx context.Context, id string, params *G
 // GetProcessExecution performs a GET /api/v1/processes/executions/{id} (the `GetProcessExecution` operationId) request.
 //
 // Get a process execution; omit rn to select the latest available revision.
-func (c *Client) GetProcessExecution(ctx context.Context, id string, params *GetProcessExecutionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetProcessExecution(ctx context.Context, id AnyIdentity, params *GetProcessExecutionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetProcessExecutionRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -3777,7 +3777,7 @@ func (c *Client) GetProcessExecution(ctx context.Context, id string, params *Get
 // with any type of body and a specified content type.
 //
 // Apply one step to a process execution.
-func (c *Client) StepProcessExecutionWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) StepProcessExecutionWithBody(ctx context.Context, id AnyIdentity, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStepProcessExecutionRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -3793,7 +3793,7 @@ func (c *Client) StepProcessExecutionWithBody(ctx context.Context, id string, co
 // Takes a body of the `application/json` content type.
 //
 // Apply one step to a process execution.
-func (c *Client) StepProcessExecution(ctx context.Context, id string, body StepProcessExecutionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) StepProcessExecution(ctx context.Context, id AnyIdentity, body StepProcessExecutionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStepProcessExecutionRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -3808,7 +3808,7 @@ func (c *Client) StepProcessExecution(ctx context.Context, id string, body StepP
 // GetProcessTypeDefinition performs a GET /api/v1/processes/types/{id} (the `GetProcessTypeDefinition` operationId) request.
 //
 // Get a process type definition snapshot; omit rn to select the latest revision.
-func (c *Client) GetProcessTypeDefinition(ctx context.Context, id string, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetProcessTypeDefinition(ctx context.Context, id AnyIdentity, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetProcessTypeDefinitionRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -3823,7 +3823,7 @@ func (c *Client) GetProcessTypeDefinition(ctx context.Context, id string, params
 // GetProcessAssociatedDeclaration performs a GET /api/v1/processes/{id}/declaration (the `GetProcessAssociatedDeclaration` operationId) request.
 //
 // Get the declaration associated with a process.
-func (c *Client) GetProcessAssociatedDeclaration(ctx context.Context, id string, params *GetProcessAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetProcessAssociatedDeclaration(ctx context.Context, id AnyIdentity, params *GetProcessAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetProcessAssociatedDeclarationRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -3838,7 +3838,7 @@ func (c *Client) GetProcessAssociatedDeclaration(ctx context.Context, id string,
 // GetProcessDefinition performs a GET /api/v1/processes/{id}/definition (the `GetProcessDefinition` operationId) request.
 //
 // Get the current declarative term Definition; rn is reserved and currently ignored.
-func (c *Client) GetProcessDefinition(ctx context.Context, id string, params *GetProcessDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetProcessDefinition(ctx context.Context, id AnyIdentity, params *GetProcessDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetProcessDefinitionRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -3854,7 +3854,7 @@ func (c *Client) GetProcessDefinition(ctx context.Context, id string, params *Ge
 // with any type of body and a specified content type.
 //
 // Extend a process term Definition using the expected Description revision.
-func (c *Client) ExtendProcessDefinitionWithBody(ctx context.Context, id string, params *ExtendProcessDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ExtendProcessDefinitionWithBody(ctx context.Context, id AnyIdentity, params *ExtendProcessDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExtendProcessDefinitionRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -3870,7 +3870,7 @@ func (c *Client) ExtendProcessDefinitionWithBody(ctx context.Context, id string,
 // Takes a body of the `application/json` content type.
 //
 // Extend a process term Definition using the expected Description revision.
-func (c *Client) ExtendProcessDefinition(ctx context.Context, id string, params *ExtendProcessDefinitionParams, body ExtendProcessDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ExtendProcessDefinition(ctx context.Context, id AnyIdentity, params *ExtendProcessDefinitionParams, body ExtendProcessDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExtendProcessDefinitionRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -3885,7 +3885,7 @@ func (c *Client) ExtendProcessDefinition(ctx context.Context, id string, params 
 // ListProcessExecutions performs a GET /api/v1/processes/{id}/executions (the `ListProcessExecutions` operationId) request.
 //
 // List execution identities associated with a process.
-func (c *Client) ListProcessExecutions(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ListProcessExecutions(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListProcessExecutionsRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -3933,7 +3933,7 @@ func (c *Client) CreateProcDescription(ctx context.Context, body CreateProcDescr
 // with any type of body and a specified content type.
 //
 // Add a Term Declaration to an existing Proc Description using its expected revision.
-func (c *Client) CreateProcessTermDeclarationWithBody(ctx context.Context, descId string, params *CreateProcessTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreateProcessTermDeclarationWithBody(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateProcessTermDeclarationRequestWithBody(c.Server, descId, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -3949,7 +3949,7 @@ func (c *Client) CreateProcessTermDeclarationWithBody(ctx context.Context, descI
 // Takes a body of the `application/json` content type.
 //
 // Add a Term Declaration to an existing Proc Description using its expected revision.
-func (c *Client) CreateProcessTermDeclaration(ctx context.Context, descId string, params *CreateProcessTermDeclarationParams, body CreateProcessTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreateProcessTermDeclaration(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDeclarationParams, body CreateProcessTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateProcessTermDeclarationRequest(c.Server, descId, params, body)
 	if err != nil {
 		return nil, err
@@ -3965,7 +3965,7 @@ func (c *Client) CreateProcessTermDeclaration(ctx context.Context, descId string
 // with any type of body and a specified content type.
 //
 // Create the initial Definition for a Term in an existing Proc Description.
-func (c *Client) CreateProcessTermDefinitionWithBody(ctx context.Context, descId string, params *CreateProcessTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreateProcessTermDefinitionWithBody(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateProcessTermDefinitionRequestWithBody(c.Server, descId, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -3981,7 +3981,7 @@ func (c *Client) CreateProcessTermDefinitionWithBody(ctx context.Context, descId
 // Takes a body of the `application/json` content type.
 //
 // Create the initial Definition for a Term in an existing Proc Description.
-func (c *Client) CreateProcessTermDefinition(ctx context.Context, descId string, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreateProcessTermDefinition(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateProcessTermDefinitionRequest(c.Server, descId, params, body)
 	if err != nil {
 		return nil, err
@@ -3997,7 +3997,7 @@ func (c *Client) CreateProcessTermDefinition(ctx context.Context, descId string,
 // with any type of body and a specified content type.
 //
 // Add a Type Definition to an existing Proc Description using its expected revision.
-func (c *Client) CreateProcessTypeDefinitionWithBody(ctx context.Context, descId string, params *CreateProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreateProcessTypeDefinitionWithBody(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateProcessTypeDefinitionRequestWithBody(c.Server, descId, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -4013,7 +4013,7 @@ func (c *Client) CreateProcessTypeDefinitionWithBody(ctx context.Context, descId
 // Takes a body of the `application/json` content type.
 //
 // Add a Type Definition to an existing Proc Description using its expected revision.
-func (c *Client) CreateProcessTypeDefinition(ctx context.Context, descId string, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) CreateProcessTypeDefinition(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateProcessTypeDefinitionRequest(c.Server, descId, params, body)
 	if err != nil {
 		return nil, err
@@ -4106,7 +4106,7 @@ func NewCreatePoolDescriptionRequestWithBody(server string, contentType string, 
 }
 
 // NewCreatePoolTermDeclarationRequest calls the generic CreatePoolTermDeclaration builder with application/json body
-func NewCreatePoolTermDeclarationRequest(server string, descId string, params *CreatePoolTermDeclarationParams, body CreatePoolTermDeclarationJSONRequestBody) (*http.Request, error) {
+func NewCreatePoolTermDeclarationRequest(server string, descId AnyIdentity, params *CreatePoolTermDeclarationParams, body CreatePoolTermDeclarationJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -4117,7 +4117,7 @@ func NewCreatePoolTermDeclarationRequest(server string, descId string, params *C
 }
 
 // NewCreatePoolTermDeclarationRequestWithBody constructs an http.Request for the CreatePoolTermDeclaration method, with any body, and a specified content type
-func NewCreatePoolTermDeclarationRequestWithBody(server string, descId string, params *CreatePoolTermDeclarationParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreatePoolTermDeclarationRequestWithBody(server string, descId AnyIdentity, params *CreatePoolTermDeclarationParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4176,7 +4176,7 @@ func NewCreatePoolTermDeclarationRequestWithBody(server string, descId string, p
 }
 
 // NewCreatePoolTermDefinitionRequest calls the generic CreatePoolTermDefinition builder with application/json body
-func NewCreatePoolTermDefinitionRequest(server string, descId string, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody) (*http.Request, error) {
+func NewCreatePoolTermDefinitionRequest(server string, descId AnyIdentity, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -4187,7 +4187,7 @@ func NewCreatePoolTermDefinitionRequest(server string, descId string, params *Cr
 }
 
 // NewCreatePoolTermDefinitionRequestWithBody constructs an http.Request for the CreatePoolTermDefinition method, with any body, and a specified content type
-func NewCreatePoolTermDefinitionRequestWithBody(server string, descId string, params *CreatePoolTermDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreatePoolTermDefinitionRequestWithBody(server string, descId AnyIdentity, params *CreatePoolTermDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4246,7 +4246,7 @@ func NewCreatePoolTermDefinitionRequestWithBody(server string, descId string, pa
 }
 
 // NewCreatePoolTypeDefinitionRequest calls the generic CreatePoolTypeDefinition builder with application/json body
-func NewCreatePoolTypeDefinitionRequest(server string, descId string, params *CreatePoolTypeDefinitionParams, body CreatePoolTypeDefinitionJSONRequestBody) (*http.Request, error) {
+func NewCreatePoolTypeDefinitionRequest(server string, descId AnyIdentity, params *CreatePoolTypeDefinitionParams, body CreatePoolTypeDefinitionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -4257,7 +4257,7 @@ func NewCreatePoolTypeDefinitionRequest(server string, descId string, params *Cr
 }
 
 // NewCreatePoolTypeDefinitionRequestWithBody constructs an http.Request for the CreatePoolTypeDefinition method, with any body, and a specified content type
-func NewCreatePoolTypeDefinitionRequestWithBody(server string, descId string, params *CreatePoolTypeDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreatePoolTypeDefinitionRequestWithBody(server string, descId AnyIdentity, params *CreatePoolTypeDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4436,7 +4436,7 @@ func NewStepPoolExecutionRequestWithBody(server string, contentType string, body
 }
 
 // NewGetPoolTypeDefinitionRequest constructs an http.Request for the GetPoolTypeDefinition method
-func NewGetPoolTypeDefinitionRequest(server string, id string, params *GetPoolTypeDefinitionParams) (*http.Request, error) {
+func NewGetPoolTypeDefinitionRequest(server string, id AnyIdentity, params *GetPoolTypeDefinitionParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4497,7 +4497,7 @@ func NewGetPoolTypeDefinitionRequest(server string, id string, params *GetPoolTy
 }
 
 // NewGetPoolAssociatedDeclarationRequest constructs an http.Request for the GetPoolAssociatedDeclaration method
-func NewGetPoolAssociatedDeclarationRequest(server string, id string, params *GetPoolAssociatedDeclarationParams) (*http.Request, error) {
+func NewGetPoolAssociatedDeclarationRequest(server string, id AnyIdentity, params *GetPoolAssociatedDeclarationParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4558,7 +4558,7 @@ func NewGetPoolAssociatedDeclarationRequest(server string, id string, params *Ge
 }
 
 // NewGetPoolDefinitionRequest constructs an http.Request for the GetPoolDefinition method
-func NewGetPoolDefinitionRequest(server string, id string, params *GetPoolDefinitionParams) (*http.Request, error) {
+func NewGetPoolDefinitionRequest(server string, id AnyIdentity, params *GetPoolDefinitionParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4619,7 +4619,7 @@ func NewGetPoolDefinitionRequest(server string, id string, params *GetPoolDefini
 }
 
 // NewExtendPoolDefinitionRequest calls the generic ExtendPoolDefinition builder with application/json body
-func NewExtendPoolDefinitionRequest(server string, id string, params *ExtendPoolDefinitionParams, body ExtendPoolDefinitionJSONRequestBody) (*http.Request, error) {
+func NewExtendPoolDefinitionRequest(server string, id AnyIdentity, params *ExtendPoolDefinitionParams, body ExtendPoolDefinitionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -4630,7 +4630,7 @@ func NewExtendPoolDefinitionRequest(server string, id string, params *ExtendPool
 }
 
 // NewExtendPoolDefinitionRequestWithBody constructs an http.Request for the ExtendPoolDefinition method, with any body, and a specified content type
-func NewExtendPoolDefinitionRequestWithBody(server string, id string, params *ExtendPoolDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewExtendPoolDefinitionRequestWithBody(server string, id AnyIdentity, params *ExtendPoolDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4689,7 +4689,7 @@ func NewExtendPoolDefinitionRequestWithBody(server string, id string, params *Ex
 }
 
 // NewListPoolExecutionsRequest constructs an http.Request for the ListPoolExecutions method
-func NewListPoolExecutionsRequest(server string, id string) (*http.Request, error) {
+func NewListPoolExecutionsRequest(server string, id AnyIdentity) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4723,7 +4723,7 @@ func NewListPoolExecutionsRequest(server string, id string) (*http.Request, erro
 }
 
 // NewGetProcessDeclarationRequest constructs an http.Request for the GetProcessDeclaration method
-func NewGetProcessDeclarationRequest(server string, id string, params *GetProcessDeclarationParams) (*http.Request, error) {
+func NewGetProcessDeclarationRequest(server string, id AnyIdentity, params *GetProcessDeclarationParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4784,7 +4784,7 @@ func NewGetProcessDeclarationRequest(server string, id string, params *GetProces
 }
 
 // NewGetProcessExecutionRequest constructs an http.Request for the GetProcessExecution method
-func NewGetProcessExecutionRequest(server string, id string, params *GetProcessExecutionParams) (*http.Request, error) {
+func NewGetProcessExecutionRequest(server string, id AnyIdentity, params *GetProcessExecutionParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4845,7 +4845,7 @@ func NewGetProcessExecutionRequest(server string, id string, params *GetProcessE
 }
 
 // NewStepProcessExecutionRequest calls the generic StepProcessExecution builder with application/json body
-func NewStepProcessExecutionRequest(server string, id string, body StepProcessExecutionJSONRequestBody) (*http.Request, error) {
+func NewStepProcessExecutionRequest(server string, id AnyIdentity, body StepProcessExecutionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -4856,7 +4856,7 @@ func NewStepProcessExecutionRequest(server string, id string, body StepProcessEx
 }
 
 // NewStepProcessExecutionRequestWithBody constructs an http.Request for the StepProcessExecution method, with any body, and a specified content type
-func NewStepProcessExecutionRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+func NewStepProcessExecutionRequestWithBody(server string, id AnyIdentity, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4892,7 +4892,7 @@ func NewStepProcessExecutionRequestWithBody(server string, id string, contentTyp
 }
 
 // NewGetProcessTypeDefinitionRequest constructs an http.Request for the GetProcessTypeDefinition method
-func NewGetProcessTypeDefinitionRequest(server string, id string, params *GetProcessTypeDefinitionParams) (*http.Request, error) {
+func NewGetProcessTypeDefinitionRequest(server string, id AnyIdentity, params *GetProcessTypeDefinitionParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4953,7 +4953,7 @@ func NewGetProcessTypeDefinitionRequest(server string, id string, params *GetPro
 }
 
 // NewGetProcessAssociatedDeclarationRequest constructs an http.Request for the GetProcessAssociatedDeclaration method
-func NewGetProcessAssociatedDeclarationRequest(server string, id string, params *GetProcessAssociatedDeclarationParams) (*http.Request, error) {
+func NewGetProcessAssociatedDeclarationRequest(server string, id AnyIdentity, params *GetProcessAssociatedDeclarationParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -5014,7 +5014,7 @@ func NewGetProcessAssociatedDeclarationRequest(server string, id string, params 
 }
 
 // NewGetProcessDefinitionRequest constructs an http.Request for the GetProcessDefinition method
-func NewGetProcessDefinitionRequest(server string, id string, params *GetProcessDefinitionParams) (*http.Request, error) {
+func NewGetProcessDefinitionRequest(server string, id AnyIdentity, params *GetProcessDefinitionParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -5075,7 +5075,7 @@ func NewGetProcessDefinitionRequest(server string, id string, params *GetProcess
 }
 
 // NewExtendProcessDefinitionRequest calls the generic ExtendProcessDefinition builder with application/json body
-func NewExtendProcessDefinitionRequest(server string, id string, params *ExtendProcessDefinitionParams, body ExtendProcessDefinitionJSONRequestBody) (*http.Request, error) {
+func NewExtendProcessDefinitionRequest(server string, id AnyIdentity, params *ExtendProcessDefinitionParams, body ExtendProcessDefinitionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -5086,7 +5086,7 @@ func NewExtendProcessDefinitionRequest(server string, id string, params *ExtendP
 }
 
 // NewExtendProcessDefinitionRequestWithBody constructs an http.Request for the ExtendProcessDefinition method, with any body, and a specified content type
-func NewExtendProcessDefinitionRequestWithBody(server string, id string, params *ExtendProcessDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewExtendProcessDefinitionRequestWithBody(server string, id AnyIdentity, params *ExtendProcessDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -5145,7 +5145,7 @@ func NewExtendProcessDefinitionRequestWithBody(server string, id string, params 
 }
 
 // NewListProcessExecutionsRequest constructs an http.Request for the ListProcessExecutions method
-func NewListProcessExecutionsRequest(server string, id string) (*http.Request, error) {
+func NewListProcessExecutionsRequest(server string, id AnyIdentity) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -5219,7 +5219,7 @@ func NewCreateProcDescriptionRequestWithBody(server string, contentType string, 
 }
 
 // NewCreateProcessTermDeclarationRequest calls the generic CreateProcessTermDeclaration builder with application/json body
-func NewCreateProcessTermDeclarationRequest(server string, descId string, params *CreateProcessTermDeclarationParams, body CreateProcessTermDeclarationJSONRequestBody) (*http.Request, error) {
+func NewCreateProcessTermDeclarationRequest(server string, descId AnyIdentity, params *CreateProcessTermDeclarationParams, body CreateProcessTermDeclarationJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -5230,7 +5230,7 @@ func NewCreateProcessTermDeclarationRequest(server string, descId string, params
 }
 
 // NewCreateProcessTermDeclarationRequestWithBody constructs an http.Request for the CreateProcessTermDeclaration method, with any body, and a specified content type
-func NewCreateProcessTermDeclarationRequestWithBody(server string, descId string, params *CreateProcessTermDeclarationParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateProcessTermDeclarationRequestWithBody(server string, descId AnyIdentity, params *CreateProcessTermDeclarationParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -5289,7 +5289,7 @@ func NewCreateProcessTermDeclarationRequestWithBody(server string, descId string
 }
 
 // NewCreateProcessTermDefinitionRequest calls the generic CreateProcessTermDefinition builder with application/json body
-func NewCreateProcessTermDefinitionRequest(server string, descId string, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody) (*http.Request, error) {
+func NewCreateProcessTermDefinitionRequest(server string, descId AnyIdentity, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -5300,7 +5300,7 @@ func NewCreateProcessTermDefinitionRequest(server string, descId string, params 
 }
 
 // NewCreateProcessTermDefinitionRequestWithBody constructs an http.Request for the CreateProcessTermDefinition method, with any body, and a specified content type
-func NewCreateProcessTermDefinitionRequestWithBody(server string, descId string, params *CreateProcessTermDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateProcessTermDefinitionRequestWithBody(server string, descId AnyIdentity, params *CreateProcessTermDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -5359,7 +5359,7 @@ func NewCreateProcessTermDefinitionRequestWithBody(server string, descId string,
 }
 
 // NewCreateProcessTypeDefinitionRequest calls the generic CreateProcessTypeDefinition builder with application/json body
-func NewCreateProcessTypeDefinitionRequest(server string, descId string, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody) (*http.Request, error) {
+func NewCreateProcessTypeDefinitionRequest(server string, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -5370,7 +5370,7 @@ func NewCreateProcessTypeDefinitionRequest(server string, descId string, params 
 }
 
 // NewCreateProcessTypeDefinitionRequestWithBody constructs an http.Request for the CreateProcessTypeDefinition method, with any body, and a specified content type
-func NewCreateProcessTypeDefinitionRequestWithBody(server string, descId string, params *CreateProcessTypeDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateProcessTypeDefinitionRequestWithBody(server string, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -5506,13 +5506,13 @@ type ClientWithResponsesInterface interface {
 	// Add a Term Declaration to an existing Pool Description using its expected revision.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	CreatePoolTermDeclarationWithBodyWithResponse(ctx context.Context, descId string, params *CreatePoolTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTermDeclarationResponse, error)
+	CreatePoolTermDeclarationWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTermDeclarationResponse, error)
 
 	// CreatePoolTermDeclarationWithResponse performs a POST /api/v1/pools/descriptions/{descId}/term-declarations (the `CreatePoolTermDeclaration` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Add a Term Declaration to an existing Pool Description using its expected revision.
-	CreatePoolTermDeclarationWithResponse(ctx context.Context, descId string, params *CreatePoolTermDeclarationParams, body CreatePoolTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTermDeclarationResponse, error)
+	CreatePoolTermDeclarationWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDeclarationParams, body CreatePoolTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTermDeclarationResponse, error)
 
 	// CreatePoolTermDefinitionWithBodyWithResponse performs a POST /api/v1/pools/descriptions/{descId}/term-definitions (the `CreatePoolTermDefinition` operationId) request,
 	// with any type of body and a specified content type.
@@ -5520,13 +5520,13 @@ type ClientWithResponsesInterface interface {
 	// Create the initial Definition for a Term in an existing Pool Description.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	CreatePoolTermDefinitionWithBodyWithResponse(ctx context.Context, descId string, params *CreatePoolTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTermDefinitionResponse, error)
+	CreatePoolTermDefinitionWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTermDefinitionResponse, error)
 
 	// CreatePoolTermDefinitionWithResponse performs a POST /api/v1/pools/descriptions/{descId}/term-definitions (the `CreatePoolTermDefinition` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Create the initial Definition for a Term in an existing Pool Description.
-	CreatePoolTermDefinitionWithResponse(ctx context.Context, descId string, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTermDefinitionResponse, error)
+	CreatePoolTermDefinitionWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTermDefinitionResponse, error)
 
 	// CreatePoolTypeDefinitionWithBodyWithResponse performs a POST /api/v1/pools/descriptions/{descId}/type-definitions (the `CreatePoolTypeDefinition` operationId) request,
 	// with any type of body and a specified content type.
@@ -5534,13 +5534,13 @@ type ClientWithResponsesInterface interface {
 	// Add a Type Definition to an existing Pool Description using its expected revision.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	CreatePoolTypeDefinitionWithBodyWithResponse(ctx context.Context, descId string, params *CreatePoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTypeDefinitionResponse, error)
+	CreatePoolTypeDefinitionWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTypeDefinitionResponse, error)
 
 	// CreatePoolTypeDefinitionWithResponse performs a POST /api/v1/pools/descriptions/{descId}/type-definitions (the `CreatePoolTypeDefinition` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Add a Type Definition to an existing Pool Description using its expected revision.
-	CreatePoolTypeDefinitionWithResponse(ctx context.Context, descId string, params *CreatePoolTypeDefinitionParams, body CreatePoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTypeDefinitionResponse, error)
+	CreatePoolTypeDefinitionWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDefinitionParams, body CreatePoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTypeDefinitionResponse, error)
 
 	// CreatePoolExecutionWithBodyWithResponse performs a POST /api/v1/pools/executions (the `CreatePoolExecution` operationId) request,
 	// with any type of body and a specified content type.
@@ -5589,21 +5589,21 @@ type ClientWithResponsesInterface interface {
 	// Get a pool type definition snapshot; omit rn to select the latest revision.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetPoolTypeDefinitionWithResponse(ctx context.Context, id string, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*GetPoolTypeDefinitionResponse, error)
+	GetPoolTypeDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*GetPoolTypeDefinitionResponse, error)
 
 	// GetPoolAssociatedDeclarationWithResponse performs a GET /api/v1/pools/{id}/declaration (the `GetPoolAssociatedDeclaration` operationId) request.
 	//
 	// Get the declaration associated with a pool.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetPoolAssociatedDeclarationWithResponse(ctx context.Context, id string, params *GetPoolAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*GetPoolAssociatedDeclarationResponse, error)
+	GetPoolAssociatedDeclarationWithResponse(ctx context.Context, id AnyIdentity, params *GetPoolAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*GetPoolAssociatedDeclarationResponse, error)
 
 	// GetPoolDefinitionWithResponse performs a GET /api/v1/pools/{id}/definition (the `GetPoolDefinition` operationId) request.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetPoolDefinitionWithResponse(ctx context.Context, id string, params *GetPoolDefinitionParams, reqEditors ...RequestEditorFn) (*GetPoolDefinitionResponse, error)
+	GetPoolDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *GetPoolDefinitionParams, reqEditors ...RequestEditorFn) (*GetPoolDefinitionResponse, error)
 
 	// ExtendPoolDefinitionWithBodyWithResponse performs a PATCH /api/v1/pools/{id}/definition (the `ExtendPoolDefinition` operationId) request,
 	// with any type of body and a specified content type.
@@ -5611,34 +5611,34 @@ type ClientWithResponsesInterface interface {
 	// Extend a pool term Definition using the expected Description revision.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ExtendPoolDefinitionWithBodyWithResponse(ctx context.Context, id string, params *ExtendPoolDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExtendPoolDefinitionResponse, error)
+	ExtendPoolDefinitionWithBodyWithResponse(ctx context.Context, id AnyIdentity, params *ExtendPoolDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExtendPoolDefinitionResponse, error)
 
 	// ExtendPoolDefinitionWithResponse performs a PATCH /api/v1/pools/{id}/definition (the `ExtendPoolDefinition` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Extend a pool term Definition using the expected Description revision.
-	ExtendPoolDefinitionWithResponse(ctx context.Context, id string, params *ExtendPoolDefinitionParams, body ExtendPoolDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendPoolDefinitionResponse, error)
+	ExtendPoolDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *ExtendPoolDefinitionParams, body ExtendPoolDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendPoolDefinitionResponse, error)
 
 	// ListPoolExecutionsWithResponse performs a GET /api/v1/pools/{id}/executions (the `ListPoolExecutions` operationId) request.
 	//
 	// List execution identities associated with a pool.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ListPoolExecutionsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ListPoolExecutionsResponse, error)
+	ListPoolExecutionsWithResponse(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*ListPoolExecutionsResponse, error)
 
 	// GetProcessDeclarationWithResponse performs a GET /api/v1/processes/declarations/{id} (the `GetProcessDeclaration` operationId) request.
 	//
 	// Get a process declaration by identity and revision.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetProcessDeclarationWithResponse(ctx context.Context, id string, params *GetProcessDeclarationParams, reqEditors ...RequestEditorFn) (*GetProcessDeclarationResponse, error)
+	GetProcessDeclarationWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessDeclarationParams, reqEditors ...RequestEditorFn) (*GetProcessDeclarationResponse, error)
 
 	// GetProcessExecutionWithResponse performs a GET /api/v1/processes/executions/{id} (the `GetProcessExecution` operationId) request.
 	//
 	// Get a process execution; omit rn to select the latest available revision.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetProcessExecutionWithResponse(ctx context.Context, id string, params *GetProcessExecutionParams, reqEditors ...RequestEditorFn) (*GetProcessExecutionResponse, error)
+	GetProcessExecutionWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessExecutionParams, reqEditors ...RequestEditorFn) (*GetProcessExecutionResponse, error)
 
 	// StepProcessExecutionWithBodyWithResponse performs a POST /api/v1/processes/executions/{id}/steps (the `StepProcessExecution` operationId) request,
 	// with any type of body and a specified content type.
@@ -5646,34 +5646,34 @@ type ClientWithResponsesInterface interface {
 	// Apply one step to a process execution.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	StepProcessExecutionWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StepProcessExecutionResponse, error)
+	StepProcessExecutionWithBodyWithResponse(ctx context.Context, id AnyIdentity, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StepProcessExecutionResponse, error)
 
 	// StepProcessExecutionWithResponse performs a POST /api/v1/processes/executions/{id}/steps (the `StepProcessExecution` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Apply one step to a process execution.
-	StepProcessExecutionWithResponse(ctx context.Context, id string, body StepProcessExecutionJSONRequestBody, reqEditors ...RequestEditorFn) (*StepProcessExecutionResponse, error)
+	StepProcessExecutionWithResponse(ctx context.Context, id AnyIdentity, body StepProcessExecutionJSONRequestBody, reqEditors ...RequestEditorFn) (*StepProcessExecutionResponse, error)
 
 	// GetProcessTypeDefinitionWithResponse performs a GET /api/v1/processes/types/{id} (the `GetProcessTypeDefinition` operationId) request.
 	//
 	// Get a process type definition snapshot; omit rn to select the latest revision.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetProcessTypeDefinitionWithResponse(ctx context.Context, id string, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*GetProcessTypeDefinitionResponse, error)
+	GetProcessTypeDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*GetProcessTypeDefinitionResponse, error)
 
 	// GetProcessAssociatedDeclarationWithResponse performs a GET /api/v1/processes/{id}/declaration (the `GetProcessAssociatedDeclaration` operationId) request.
 	//
 	// Get the declaration associated with a process.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetProcessAssociatedDeclarationWithResponse(ctx context.Context, id string, params *GetProcessAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*GetProcessAssociatedDeclarationResponse, error)
+	GetProcessAssociatedDeclarationWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*GetProcessAssociatedDeclarationResponse, error)
 
 	// GetProcessDefinitionWithResponse performs a GET /api/v1/processes/{id}/definition (the `GetProcessDefinition` operationId) request.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetProcessDefinitionWithResponse(ctx context.Context, id string, params *GetProcessDefinitionParams, reqEditors ...RequestEditorFn) (*GetProcessDefinitionResponse, error)
+	GetProcessDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessDefinitionParams, reqEditors ...RequestEditorFn) (*GetProcessDefinitionResponse, error)
 
 	// ExtendProcessDefinitionWithBodyWithResponse performs a PATCH /api/v1/processes/{id}/definition (the `ExtendProcessDefinition` operationId) request,
 	// with any type of body and a specified content type.
@@ -5681,20 +5681,20 @@ type ClientWithResponsesInterface interface {
 	// Extend a process term Definition using the expected Description revision.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ExtendProcessDefinitionWithBodyWithResponse(ctx context.Context, id string, params *ExtendProcessDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExtendProcessDefinitionResponse, error)
+	ExtendProcessDefinitionWithBodyWithResponse(ctx context.Context, id AnyIdentity, params *ExtendProcessDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExtendProcessDefinitionResponse, error)
 
 	// ExtendProcessDefinitionWithResponse performs a PATCH /api/v1/processes/{id}/definition (the `ExtendProcessDefinition` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Extend a process term Definition using the expected Description revision.
-	ExtendProcessDefinitionWithResponse(ctx context.Context, id string, params *ExtendProcessDefinitionParams, body ExtendProcessDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendProcessDefinitionResponse, error)
+	ExtendProcessDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *ExtendProcessDefinitionParams, body ExtendProcessDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendProcessDefinitionResponse, error)
 
 	// ListProcessExecutionsWithResponse performs a GET /api/v1/processes/{id}/executions (the `ListProcessExecutions` operationId) request.
 	//
 	// List execution identities associated with a process.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ListProcessExecutionsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ListProcessExecutionsResponse, error)
+	ListProcessExecutionsWithResponse(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*ListProcessExecutionsResponse, error)
 
 	// CreateProcDescriptionWithBodyWithResponse performs a POST /api/v1/procs/descriptions (the `CreateProcDescription` operationId) request,
 	// with any type of body and a specified content type.
@@ -5716,13 +5716,13 @@ type ClientWithResponsesInterface interface {
 	// Add a Term Declaration to an existing Proc Description using its expected revision.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	CreateProcessTermDeclarationWithBodyWithResponse(ctx context.Context, descId string, params *CreateProcessTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTermDeclarationResponse, error)
+	CreateProcessTermDeclarationWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTermDeclarationResponse, error)
 
 	// CreateProcessTermDeclarationWithResponse performs a POST /api/v1/procs/descriptions/{descId}/term-declarations (the `CreateProcessTermDeclaration` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Add a Term Declaration to an existing Proc Description using its expected revision.
-	CreateProcessTermDeclarationWithResponse(ctx context.Context, descId string, params *CreateProcessTermDeclarationParams, body CreateProcessTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTermDeclarationResponse, error)
+	CreateProcessTermDeclarationWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDeclarationParams, body CreateProcessTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTermDeclarationResponse, error)
 
 	// CreateProcessTermDefinitionWithBodyWithResponse performs a POST /api/v1/procs/descriptions/{descId}/term-definitions (the `CreateProcessTermDefinition` operationId) request,
 	// with any type of body and a specified content type.
@@ -5730,13 +5730,13 @@ type ClientWithResponsesInterface interface {
 	// Create the initial Definition for a Term in an existing Proc Description.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	CreateProcessTermDefinitionWithBodyWithResponse(ctx context.Context, descId string, params *CreateProcessTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTermDefinitionResponse, error)
+	CreateProcessTermDefinitionWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTermDefinitionResponse, error)
 
 	// CreateProcessTermDefinitionWithResponse performs a POST /api/v1/procs/descriptions/{descId}/term-definitions (the `CreateProcessTermDefinition` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Create the initial Definition for a Term in an existing Proc Description.
-	CreateProcessTermDefinitionWithResponse(ctx context.Context, descId string, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTermDefinitionResponse, error)
+	CreateProcessTermDefinitionWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTermDefinitionResponse, error)
 
 	// CreateProcessTypeDefinitionWithBodyWithResponse performs a POST /api/v1/procs/descriptions/{descId}/type-definitions (the `CreateProcessTypeDefinition` operationId) request,
 	// with any type of body and a specified content type.
@@ -5744,13 +5744,13 @@ type ClientWithResponsesInterface interface {
 	// Add a Type Definition to an existing Proc Description using its expected revision.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	CreateProcessTypeDefinitionWithBodyWithResponse(ctx context.Context, descId string, params *CreateProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTypeDefinitionResponse, error)
+	CreateProcessTypeDefinitionWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTypeDefinitionResponse, error)
 
 	// CreateProcessTypeDefinitionWithResponse performs a POST /api/v1/procs/descriptions/{descId}/type-definitions (the `CreateProcessTypeDefinition` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Add a Type Definition to an existing Proc Description using its expected revision.
-	CreateProcessTypeDefinitionWithResponse(ctx context.Context, descId string, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTypeDefinitionResponse, error)
+	CreateProcessTypeDefinitionWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTypeDefinitionResponse, error)
 }
 
 type CreateDescriptionResponse struct {
@@ -6815,7 +6815,7 @@ func (c *ClientWithResponses) CreatePoolDescriptionWithResponse(ctx context.Cont
 // Add a Term Declaration to an existing Pool Description using its expected revision.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) CreatePoolTermDeclarationWithBodyWithResponse(ctx context.Context, descId string, params *CreatePoolTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTermDeclarationResponse, error) {
+func (c *ClientWithResponses) CreatePoolTermDeclarationWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTermDeclarationResponse, error) {
 	rsp, err := c.CreatePoolTermDeclarationWithBody(ctx, descId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -6827,7 +6827,7 @@ func (c *ClientWithResponses) CreatePoolTermDeclarationWithBodyWithResponse(ctx 
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Add a Term Declaration to an existing Pool Description using its expected revision.
-func (c *ClientWithResponses) CreatePoolTermDeclarationWithResponse(ctx context.Context, descId string, params *CreatePoolTermDeclarationParams, body CreatePoolTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTermDeclarationResponse, error) {
+func (c *ClientWithResponses) CreatePoolTermDeclarationWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDeclarationParams, body CreatePoolTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTermDeclarationResponse, error) {
 	rsp, err := c.CreatePoolTermDeclaration(ctx, descId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -6841,7 +6841,7 @@ func (c *ClientWithResponses) CreatePoolTermDeclarationWithResponse(ctx context.
 // Create the initial Definition for a Term in an existing Pool Description.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) CreatePoolTermDefinitionWithBodyWithResponse(ctx context.Context, descId string, params *CreatePoolTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTermDefinitionResponse, error) {
+func (c *ClientWithResponses) CreatePoolTermDefinitionWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTermDefinitionResponse, error) {
 	rsp, err := c.CreatePoolTermDefinitionWithBody(ctx, descId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -6853,7 +6853,7 @@ func (c *ClientWithResponses) CreatePoolTermDefinitionWithBodyWithResponse(ctx c
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Create the initial Definition for a Term in an existing Pool Description.
-func (c *ClientWithResponses) CreatePoolTermDefinitionWithResponse(ctx context.Context, descId string, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTermDefinitionResponse, error) {
+func (c *ClientWithResponses) CreatePoolTermDefinitionWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTermDefinitionResponse, error) {
 	rsp, err := c.CreatePoolTermDefinition(ctx, descId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -6867,7 +6867,7 @@ func (c *ClientWithResponses) CreatePoolTermDefinitionWithResponse(ctx context.C
 // Add a Type Definition to an existing Pool Description using its expected revision.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) CreatePoolTypeDefinitionWithBodyWithResponse(ctx context.Context, descId string, params *CreatePoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTypeDefinitionResponse, error) {
+func (c *ClientWithResponses) CreatePoolTypeDefinitionWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTypeDefinitionResponse, error) {
 	rsp, err := c.CreatePoolTypeDefinitionWithBody(ctx, descId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -6879,7 +6879,7 @@ func (c *ClientWithResponses) CreatePoolTypeDefinitionWithBodyWithResponse(ctx c
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Add a Type Definition to an existing Pool Description using its expected revision.
-func (c *ClientWithResponses) CreatePoolTypeDefinitionWithResponse(ctx context.Context, descId string, params *CreatePoolTypeDefinitionParams, body CreatePoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTypeDefinitionResponse, error) {
+func (c *ClientWithResponses) CreatePoolTypeDefinitionWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDefinitionParams, body CreatePoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTypeDefinitionResponse, error) {
 	rsp, err := c.CreatePoolTypeDefinition(ctx, descId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -6970,7 +6970,7 @@ func (c *ClientWithResponses) StepPoolExecutionWithResponse(ctx context.Context,
 // Get a pool type definition snapshot; omit rn to select the latest revision.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetPoolTypeDefinitionWithResponse(ctx context.Context, id string, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*GetPoolTypeDefinitionResponse, error) {
+func (c *ClientWithResponses) GetPoolTypeDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*GetPoolTypeDefinitionResponse, error) {
 	rsp, err := c.GetPoolTypeDefinition(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -6983,7 +6983,7 @@ func (c *ClientWithResponses) GetPoolTypeDefinitionWithResponse(ctx context.Cont
 // Get the declaration associated with a pool.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetPoolAssociatedDeclarationWithResponse(ctx context.Context, id string, params *GetPoolAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*GetPoolAssociatedDeclarationResponse, error) {
+func (c *ClientWithResponses) GetPoolAssociatedDeclarationWithResponse(ctx context.Context, id AnyIdentity, params *GetPoolAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*GetPoolAssociatedDeclarationResponse, error) {
 	rsp, err := c.GetPoolAssociatedDeclaration(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -6996,7 +6996,7 @@ func (c *ClientWithResponses) GetPoolAssociatedDeclarationWithResponse(ctx conte
 // Get the current declarative term Definition; rn is reserved and currently ignored.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetPoolDefinitionWithResponse(ctx context.Context, id string, params *GetPoolDefinitionParams, reqEditors ...RequestEditorFn) (*GetPoolDefinitionResponse, error) {
+func (c *ClientWithResponses) GetPoolDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *GetPoolDefinitionParams, reqEditors ...RequestEditorFn) (*GetPoolDefinitionResponse, error) {
 	rsp, err := c.GetPoolDefinition(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7010,7 +7010,7 @@ func (c *ClientWithResponses) GetPoolDefinitionWithResponse(ctx context.Context,
 // Extend a pool term Definition using the expected Description revision.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ExtendPoolDefinitionWithBodyWithResponse(ctx context.Context, id string, params *ExtendPoolDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExtendPoolDefinitionResponse, error) {
+func (c *ClientWithResponses) ExtendPoolDefinitionWithBodyWithResponse(ctx context.Context, id AnyIdentity, params *ExtendPoolDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExtendPoolDefinitionResponse, error) {
 	rsp, err := c.ExtendPoolDefinitionWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7022,7 +7022,7 @@ func (c *ClientWithResponses) ExtendPoolDefinitionWithBodyWithResponse(ctx conte
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Extend a pool term Definition using the expected Description revision.
-func (c *ClientWithResponses) ExtendPoolDefinitionWithResponse(ctx context.Context, id string, params *ExtendPoolDefinitionParams, body ExtendPoolDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendPoolDefinitionResponse, error) {
+func (c *ClientWithResponses) ExtendPoolDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *ExtendPoolDefinitionParams, body ExtendPoolDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendPoolDefinitionResponse, error) {
 	rsp, err := c.ExtendPoolDefinition(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7035,7 +7035,7 @@ func (c *ClientWithResponses) ExtendPoolDefinitionWithResponse(ctx context.Conte
 // List execution identities associated with a pool.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ListPoolExecutionsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ListPoolExecutionsResponse, error) {
+func (c *ClientWithResponses) ListPoolExecutionsWithResponse(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*ListPoolExecutionsResponse, error) {
 	rsp, err := c.ListPoolExecutions(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7048,7 +7048,7 @@ func (c *ClientWithResponses) ListPoolExecutionsWithResponse(ctx context.Context
 // Get a process declaration by identity and revision.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetProcessDeclarationWithResponse(ctx context.Context, id string, params *GetProcessDeclarationParams, reqEditors ...RequestEditorFn) (*GetProcessDeclarationResponse, error) {
+func (c *ClientWithResponses) GetProcessDeclarationWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessDeclarationParams, reqEditors ...RequestEditorFn) (*GetProcessDeclarationResponse, error) {
 	rsp, err := c.GetProcessDeclaration(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7061,7 +7061,7 @@ func (c *ClientWithResponses) GetProcessDeclarationWithResponse(ctx context.Cont
 // Get a process execution; omit rn to select the latest available revision.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetProcessExecutionWithResponse(ctx context.Context, id string, params *GetProcessExecutionParams, reqEditors ...RequestEditorFn) (*GetProcessExecutionResponse, error) {
+func (c *ClientWithResponses) GetProcessExecutionWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessExecutionParams, reqEditors ...RequestEditorFn) (*GetProcessExecutionResponse, error) {
 	rsp, err := c.GetProcessExecution(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7075,7 +7075,7 @@ func (c *ClientWithResponses) GetProcessExecutionWithResponse(ctx context.Contex
 // Apply one step to a process execution.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) StepProcessExecutionWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StepProcessExecutionResponse, error) {
+func (c *ClientWithResponses) StepProcessExecutionWithBodyWithResponse(ctx context.Context, id AnyIdentity, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StepProcessExecutionResponse, error) {
 	rsp, err := c.StepProcessExecutionWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7087,7 +7087,7 @@ func (c *ClientWithResponses) StepProcessExecutionWithBodyWithResponse(ctx conte
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Apply one step to a process execution.
-func (c *ClientWithResponses) StepProcessExecutionWithResponse(ctx context.Context, id string, body StepProcessExecutionJSONRequestBody, reqEditors ...RequestEditorFn) (*StepProcessExecutionResponse, error) {
+func (c *ClientWithResponses) StepProcessExecutionWithResponse(ctx context.Context, id AnyIdentity, body StepProcessExecutionJSONRequestBody, reqEditors ...RequestEditorFn) (*StepProcessExecutionResponse, error) {
 	rsp, err := c.StepProcessExecution(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7100,7 +7100,7 @@ func (c *ClientWithResponses) StepProcessExecutionWithResponse(ctx context.Conte
 // Get a process type definition snapshot; omit rn to select the latest revision.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetProcessTypeDefinitionWithResponse(ctx context.Context, id string, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*GetProcessTypeDefinitionResponse, error) {
+func (c *ClientWithResponses) GetProcessTypeDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*GetProcessTypeDefinitionResponse, error) {
 	rsp, err := c.GetProcessTypeDefinition(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7113,7 +7113,7 @@ func (c *ClientWithResponses) GetProcessTypeDefinitionWithResponse(ctx context.C
 // Get the declaration associated with a process.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetProcessAssociatedDeclarationWithResponse(ctx context.Context, id string, params *GetProcessAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*GetProcessAssociatedDeclarationResponse, error) {
+func (c *ClientWithResponses) GetProcessAssociatedDeclarationWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessAssociatedDeclarationParams, reqEditors ...RequestEditorFn) (*GetProcessAssociatedDeclarationResponse, error) {
 	rsp, err := c.GetProcessAssociatedDeclaration(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7126,7 +7126,7 @@ func (c *ClientWithResponses) GetProcessAssociatedDeclarationWithResponse(ctx co
 // Get the current declarative term Definition; rn is reserved and currently ignored.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetProcessDefinitionWithResponse(ctx context.Context, id string, params *GetProcessDefinitionParams, reqEditors ...RequestEditorFn) (*GetProcessDefinitionResponse, error) {
+func (c *ClientWithResponses) GetProcessDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessDefinitionParams, reqEditors ...RequestEditorFn) (*GetProcessDefinitionResponse, error) {
 	rsp, err := c.GetProcessDefinition(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7140,7 +7140,7 @@ func (c *ClientWithResponses) GetProcessDefinitionWithResponse(ctx context.Conte
 // Extend a process term Definition using the expected Description revision.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ExtendProcessDefinitionWithBodyWithResponse(ctx context.Context, id string, params *ExtendProcessDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExtendProcessDefinitionResponse, error) {
+func (c *ClientWithResponses) ExtendProcessDefinitionWithBodyWithResponse(ctx context.Context, id AnyIdentity, params *ExtendProcessDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExtendProcessDefinitionResponse, error) {
 	rsp, err := c.ExtendProcessDefinitionWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7152,7 +7152,7 @@ func (c *ClientWithResponses) ExtendProcessDefinitionWithBodyWithResponse(ctx co
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Extend a process term Definition using the expected Description revision.
-func (c *ClientWithResponses) ExtendProcessDefinitionWithResponse(ctx context.Context, id string, params *ExtendProcessDefinitionParams, body ExtendProcessDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendProcessDefinitionResponse, error) {
+func (c *ClientWithResponses) ExtendProcessDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *ExtendProcessDefinitionParams, body ExtendProcessDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendProcessDefinitionResponse, error) {
 	rsp, err := c.ExtendProcessDefinition(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7165,7 +7165,7 @@ func (c *ClientWithResponses) ExtendProcessDefinitionWithResponse(ctx context.Co
 // List execution identities associated with a process.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ListProcessExecutionsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ListProcessExecutionsResponse, error) {
+func (c *ClientWithResponses) ListProcessExecutionsWithResponse(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*ListProcessExecutionsResponse, error) {
 	rsp, err := c.ListProcessExecutions(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7205,7 +7205,7 @@ func (c *ClientWithResponses) CreateProcDescriptionWithResponse(ctx context.Cont
 // Add a Term Declaration to an existing Proc Description using its expected revision.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) CreateProcessTermDeclarationWithBodyWithResponse(ctx context.Context, descId string, params *CreateProcessTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTermDeclarationResponse, error) {
+func (c *ClientWithResponses) CreateProcessTermDeclarationWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTermDeclarationResponse, error) {
 	rsp, err := c.CreateProcessTermDeclarationWithBody(ctx, descId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7217,7 +7217,7 @@ func (c *ClientWithResponses) CreateProcessTermDeclarationWithBodyWithResponse(c
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Add a Term Declaration to an existing Proc Description using its expected revision.
-func (c *ClientWithResponses) CreateProcessTermDeclarationWithResponse(ctx context.Context, descId string, params *CreateProcessTermDeclarationParams, body CreateProcessTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTermDeclarationResponse, error) {
+func (c *ClientWithResponses) CreateProcessTermDeclarationWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDeclarationParams, body CreateProcessTermDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTermDeclarationResponse, error) {
 	rsp, err := c.CreateProcessTermDeclaration(ctx, descId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7231,7 +7231,7 @@ func (c *ClientWithResponses) CreateProcessTermDeclarationWithResponse(ctx conte
 // Create the initial Definition for a Term in an existing Proc Description.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) CreateProcessTermDefinitionWithBodyWithResponse(ctx context.Context, descId string, params *CreateProcessTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTermDefinitionResponse, error) {
+func (c *ClientWithResponses) CreateProcessTermDefinitionWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTermDefinitionResponse, error) {
 	rsp, err := c.CreateProcessTermDefinitionWithBody(ctx, descId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7243,7 +7243,7 @@ func (c *ClientWithResponses) CreateProcessTermDefinitionWithBodyWithResponse(ct
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Create the initial Definition for a Term in an existing Proc Description.
-func (c *ClientWithResponses) CreateProcessTermDefinitionWithResponse(ctx context.Context, descId string, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTermDefinitionResponse, error) {
+func (c *ClientWithResponses) CreateProcessTermDefinitionWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTermDefinitionResponse, error) {
 	rsp, err := c.CreateProcessTermDefinition(ctx, descId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7257,7 +7257,7 @@ func (c *ClientWithResponses) CreateProcessTermDefinitionWithResponse(ctx contex
 // Add a Type Definition to an existing Proc Description using its expected revision.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) CreateProcessTypeDefinitionWithBodyWithResponse(ctx context.Context, descId string, params *CreateProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTypeDefinitionResponse, error) {
+func (c *ClientWithResponses) CreateProcessTypeDefinitionWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTypeDefinitionResponse, error) {
 	rsp, err := c.CreateProcessTypeDefinitionWithBody(ctx, descId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -7269,7 +7269,7 @@ func (c *ClientWithResponses) CreateProcessTypeDefinitionWithBodyWithResponse(ct
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Add a Type Definition to an existing Proc Description using its expected revision.
-func (c *ClientWithResponses) CreateProcessTypeDefinitionWithResponse(ctx context.Context, descId string, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTypeDefinitionResponse, error) {
+func (c *ClientWithResponses) CreateProcessTypeDefinitionWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTypeDefinitionResponse, error) {
 	rsp, err := c.CreateProcessTypeDefinition(ctx, descId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err

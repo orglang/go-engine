@@ -5,7 +5,6 @@ import (
 	"log/slog"
 	"net/http"
 	"reflect"
-	"strconv"
 
 	"github.com/labstack/echo/v5"
 
@@ -49,13 +48,13 @@ func (h *DefinitionController) GetProcessDefinition(c *echo.Context, id string, 
 	return c.JSON(http.StatusOK, dto)
 }
 
-func (h *DefinitionController) CreateProcessTermDefinition(c *echo.Context) error {
-	descID, err := identity.ConvertFromString(c.Param("descId"))
+func (h *DefinitionController) CreateProcessTermDefinition(c *echo.Context, descId string, params webapi.CreateProcessTermDefinitionParams) error {
+	descID, err := identity.ConvertFromString(descId)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	revision, err := strconv.ParseInt(c.QueryParam("rn"), 10, 64)
-	if err != nil || revision < 1 {
+	revision := params.Rn
+	if revision < 1 {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid description revision")
 	}
 	var dto webapi.ProcCreateTermDefinitionRequest

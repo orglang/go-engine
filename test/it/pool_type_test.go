@@ -21,10 +21,9 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
 	createdDescription, err := client.CreatePoolDescription(t.Context(), harness.PoolCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
-	defer createdDescription.Body.Close()
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)
 
-	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription.Body)
+	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription)
 	require.NoError(t, err)
 	require.NotEmpty(t, description.DescRef.DescID)
 	require.EqualValues(t, 1, description.DescRef.DescRN)
@@ -47,10 +46,9 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 
 	createdTypeDefinition, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefinitionBody)
 	require.NoError(t, err)
-	defer createdTypeDefinition.Body.Close()
 	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode)
 
-	typeDefinition, err := harness.DecodeJSON[poolfixture.TypeDefinitionResponse](createdTypeDefinition.Body)
+	typeDefinition, err := harness.DecodeJSON[poolfixture.TypeDefinitionResponse](createdTypeDefinition)
 	require.NoError(t, err)
 	require.NotEmpty(t, typeDefinition.TypeID)
 	require.Equal(t, descID, typeDefinition.DescRef.DescID)
@@ -67,10 +65,9 @@ func createPoolDescription(t *testing.T, client *harness.Client, descNS string) 
 
 	createdDescription, err := client.CreatePoolDescription(t.Context(), harness.PoolCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
-	defer createdDescription.Body.Close()
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)
 
-	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription.Body)
+	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription)
 	require.NoError(t, err)
 	return description.DescRef.DescID, description.DescRef.DescRN
 }

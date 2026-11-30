@@ -1,7 +1,6 @@
 package pool
 
-// TypeDefinitionSpecOption customizes a deterministic type-definition fixture.
-type TypeDefinitionSpecOption func(*TypeDefinitionSpec)
+type Option[T any] func(*T)
 
 // TypeDefinitionSpec is the request-side shape used when generated union
 // request models are inconvenient to construct in tests.
@@ -21,24 +20,32 @@ type TypeLink struct {
 	TypeQn string `json:"type_qn"`
 }
 
-func NewTypeDefinitionSpec(options ...TypeDefinitionSpecOption) TypeDefinitionSpec {
-	spec := TypeDefinitionSpec{
+func NewTypeDefinitionSpec() TypeDefinitionSpec {
+	return TypeDefinitionSpec{
 		TypeName: "test-type-1",
-		Expr:     TypeExpr{Kind: "one"},
+		Expr:     NewTypeExpr(),
 	}
+}
+
+func NewTypeDefinitionSpecWith(options ...Option[TypeDefinitionSpec]) TypeDefinitionSpec {
+	spec := NewTypeDefinitionSpec()
 	for _, option := range options {
 		option(&spec)
 	}
 	return spec
 }
 
-func WithTypeName(name string) TypeDefinitionSpecOption {
+func NewTypeExpr() TypeExpr {
+	return TypeExpr{Kind: "one"}
+}
+
+func WithTypeName(name string) Option[TypeDefinitionSpec] {
 	return func(spec *TypeDefinitionSpec) {
 		spec.TypeName = name
 	}
 }
 
-func WithTypeExpr(expr TypeExpr) TypeDefinitionSpecOption {
+func WithTypeExpr(expr TypeExpr) Option[TypeDefinitionSpec] {
 	return func(spec *TypeDefinitionSpec) {
 		spec.Expr = expr
 	}

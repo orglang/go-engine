@@ -18,3 +18,79 @@ type TermDeclarationResponse struct {
 	TermID  string        `json:"term_id"`
 	DescRef DescriptionRef `json:"desc_ref"`
 }
+
+func NewDescriptionRef() DescriptionRef {
+	return DescriptionRef{DescID: "test-description-1", DescRN: 1}
+}
+
+func NewDescriptionRefWith(options ...Option[DescriptionRef]) DescriptionRef {
+	ref := NewDescriptionRef()
+	for _, option := range options {
+		option(&ref)
+	}
+	return ref
+}
+
+func WithDescID(descID string) Option[DescriptionRef] {
+	return func(ref *DescriptionRef) { ref.DescID = descID }
+}
+
+func WithDescRN(descRN int64) Option[DescriptionRef] {
+	return func(ref *DescriptionRef) { ref.DescRN = descRN }
+}
+
+func NewDescriptionResponse() DescriptionResponse {
+	return DescriptionResponse{DescRef: NewDescriptionRef()}
+}
+
+func NewDescriptionResponseWith(options ...Option[DescriptionResponse]) DescriptionResponse {
+	response := NewDescriptionResponse()
+	for _, option := range options {
+		option(&response)
+	}
+	return response
+}
+
+func WithDescriptionResponseRef(ref DescriptionRef) Option[DescriptionResponse] {
+	return func(response *DescriptionResponse) { response.DescRef = ref }
+}
+
+func NewTypeDefinitionResponse() TypeDefinitionResponse {
+	return TypeDefinitionResponse{TypeID: "test-type-1", DescRef: NewDescriptionRef()}
+}
+
+func NewTypeDefinitionResponseWith(options ...Option[TypeDefinitionResponse]) TypeDefinitionResponse {
+	response := NewTypeDefinitionResponse()
+	for _, option := range options {
+		option(&response)
+	}
+	return response
+}
+
+func WithTypeDefinitionResponseID(typeID string) Option[TypeDefinitionResponse] {
+	return func(response *TypeDefinitionResponse) { response.TypeID = typeID }
+}
+
+func WithTypeDefinitionResponseRef(ref DescriptionRef) Option[TypeDefinitionResponse] {
+	return func(response *TypeDefinitionResponse) { response.DescRef = ref }
+}
+
+func NewTermDeclarationResponse() TermDeclarationResponse {
+	return TermDeclarationResponse{TermID: "test-term-1", DescRef: NewDescriptionRef()}
+}
+
+func NewTermDeclarationResponseWith(options ...Option[TermDeclarationResponse]) TermDeclarationResponse {
+	response := NewTermDeclarationResponse()
+	for _, option := range options {
+		option(&response)
+	}
+	return response
+}
+
+func WithTermDeclarationResponseID(termID string) Option[TermDeclarationResponse] {
+	return func(response *TermDeclarationResponse) { response.TermID = termID }
+}
+
+func WithTermDeclarationResponseRef(ref DescriptionRef) Option[TermDeclarationResponse] {
+	return func(response *TermDeclarationResponse) { response.DescRef = ref }
+}

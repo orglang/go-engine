@@ -87,7 +87,7 @@ func (s *suite) waitClose(t *testing.T) {
 	typeName := "pool-type"
 	poolTypeQN := descNS + "." + typeName
 
-	fixtureTypeSpec := poolfixture.NewTypeDefinitionSpec(
+	fixtureTypeSpec := poolfixture.NewTypeDefinitionSpecWith(
 		poolfixture.WithTypeName(typeName),
 		poolfixture.WithTypeExpr(poolfixture.TypeExpr{
 			Kind: "up",
@@ -116,11 +116,10 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer createdDescription.Body.Close()
 	if createdDescription.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool description: status %d", createdDescription.StatusCode)
 	}
-	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription.Body)
+	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -134,11 +133,10 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer createdType.Body.Close()
 	if createdType.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool type definition: status %d", createdType.StatusCode)
 	}
-	typeDefinition, err := harness.DecodeJSON[poolfixture.TypeDefinitionResponse](createdType.Body)
+	typeDefinition, err := harness.DecodeJSON[poolfixture.TypeDefinitionResponse](createdType)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -161,11 +159,10 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer createdDeclaration.Body.Close()
 	if createdDeclaration.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool declaration: status %d", createdDeclaration.StatusCode)
 	}
-	if _, err := harness.DecodeJSON[poolfixture.TermDeclarationResponse](createdDeclaration.Body); err != nil {
+	if _, err := harness.DecodeJSON[poolfixture.TermDeclarationResponse](createdDeclaration); err != nil {
 		t.Fatal(err)
 	}
 
@@ -179,11 +176,10 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer createdExecution.Body.Close()
 	if createdExecution.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool execution: status %d", createdExecution.StatusCode)
 	}
-	poolExecRef, err := harness.DecodeJSON[harness.AnyExecRootRef](createdExecution.Body)
+	poolExecRef, err := harness.DecodeJSON[harness.AnyExecRootRef](createdExecution)
 	if err != nil {
 		t.Fatal(err)
 	}

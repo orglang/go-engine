@@ -1,24 +1,30 @@
 package proc
 
-// TypeDefinitionSpecOption customizes a deterministic type-definition fixture.
-type TypeDefinitionSpecOption func(*TypeDefinitionSpec)
+type Option[T any] func(*T)
 
-// NewTypeDefinitionSpec returns a readable default type definition.
-func NewTypeDefinitionSpec(options ...TypeDefinitionSpecOption) TypeDefinitionSpec {
-	spec := TypeDefinitionSpec{
+func NewTypeDefinitionSpec() TypeDefinitionSpec {
+	return TypeDefinitionSpec{
 		TypeName: "test-type-1",
-		TypeExpr: TypeExpr{Kind: "one"},
+		TypeExpr: NewTypeExpr(),
 	}
+}
+
+func NewTypeDefinitionSpecWith(options ...Option[TypeDefinitionSpec]) TypeDefinitionSpec {
+	spec := NewTypeDefinitionSpec()
 	for _, option := range options {
 		option(&spec)
 	}
 	return spec
 }
 
-func WithTypeName(name string) TypeDefinitionSpecOption {
-	return func(spec *TypeDefinitionSpec) { spec.TypeName = name }
+func WithTypeName(name string) Option[TypeDefinitionSpec] {
+	return func(spec *TypeDefinitionSpec) {
+		spec.TypeName = name
+	}
 }
 
-func WithTypeExpr(expr TypeExpr) TypeDefinitionSpecOption {
-	return func(spec *TypeDefinitionSpec) { spec.TypeExpr = expr }
+func WithTypeExpr(expr TypeExpr) Option[TypeDefinitionSpec] {
+	return func(spec *TypeDefinitionSpec) {
+		spec.TypeExpr = expr
+	}
 }

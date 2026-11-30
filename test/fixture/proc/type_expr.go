@@ -14,3 +14,7 @@ type TypeExpr struct {
 type TypeLink struct {
 	TypeQn string `json:"type_qn"`
 }
+
+func NewTypeExpr() TypeExpr {
+	return TypeExpr{Kind: "one"}
+}

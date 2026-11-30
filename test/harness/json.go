@@ -2,11 +2,12 @@ package harness
 
 import (
 	"encoding/json"
-	"io"
+	"net/http"
 )
 
-func DecodeJSON[T any](body io.Reader) (T, error) {
+func DecodeJSON[T any](resp *http.Response) (T, error) {
 	var result T
-	err := json.NewDecoder(body).Decode(&result)
+	defer resp.Body.Close()
+	err := json.NewDecoder(resp.Body).Decode(&result)
 	return result, err
 }

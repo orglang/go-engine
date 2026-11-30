@@ -10,7 +10,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/tx"
 )
 

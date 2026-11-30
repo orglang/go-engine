@@ -1,3 +1,5 @@
+import "../../any/identifiers.tsp";
+
 namespace OrgLang.Proc.Term;
 
 /** Declarative process term Definition persisted independently from execution expressions. */
@@ -19,64 +21,17 @@ union DefinitionSpec {
   release: DefReleaseSpec,
 }
 
-model DefCloseSpec {
-  cont_ph: string;
-}
-model DefWaitSpec {
-  cont_ph: string;
-  cont_expr: DefinitionSpec;
-}
-model DefSendSpec {
-  comm_ph: string;
-  val_ph: string;
-}
-model DefRecvSpec {
-  comm_ph: string;
-  new_ph: string;
-  cont_expr: DefinitionSpec;
-}
-model DefLabSpec {
-  comm_ph: string;
-  val_lab_qn: string;
-  cont_expr: DefinitionSpec;
-}
-model DefCaseSpec {
-  comm_ph: string;
-  cont_exps: Record<DefinitionSpec>;
-}
-model DefLinkSpec {
-  proc_qn: string;
-  x: string;
-  ys: string[];
-}
-model DefFwdSpec {
-  comm_ph: string;
-  cont_ph: string;
-}
-model DefCallSpec {
-  comm_ph: string;
-  new_ph: string;
-  proc_qn: string;
-  val_phs: string[];
-  cont_expr: DefinitionSpec;
-}
-model DefSpawnSpec {
-  comm_ph: string;
-  proc_qn: string;
-  new_phs: string[];
-  cont_expr: DefinitionSpec;
-}
-model DefAcquireSpec {
-  comm_ph: string;
-  cont_expr: DefinitionSpec;
-}
-model DefAcceptSpec {
-  comm_ph: string;
-  cont_expr: DefinitionSpec;
-}
-model DefDetachSpec {
-  comm_ph: string;
-}
-model DefReleaseSpec {
-  comm_ph: string;
-}
+model DefCloseSpec { cont_ph: Any.Symbol; }
+model DefWaitSpec { cont_ph: Any.Symbol; cont_expr: DefinitionSpec; }
+model DefSendSpec { comm_ph: Any.Symbol; val_ph: Any.Symbol; }
+model DefRecvSpec { comm_ph: Any.Symbol; new_ph: Any.Symbol; cont_expr: DefinitionSpec; }
+model DefLabSpec { comm_ph: Any.Symbol; val_lab_qn: Any.Uniqsym; cont_expr: DefinitionSpec; }
+model DefCaseSpec { comm_ph: Any.Symbol; cont_exps: Record<DefinitionSpec>; }
+model DefLinkSpec { proc_qn: Any.Uniqsym; x: Any.Symbol; ys: Any.Symbol[]; }
+model DefFwdSpec { comm_ph: Any.Symbol; cont_ph: Any.Symbol; }
+model DefCallSpec { comm_ph: Any.Symbol; new_ph: Any.Symbol; proc_qn: Any.Uniqsym; val_phs: Any.Symbol[]; cont_expr: DefinitionSpec; }
+model DefSpawnSpec { comm_ph: Any.Symbol; proc_qn: Any.Uniqsym; new_phs: Any.Symbol[]; cont_expr: DefinitionSpec; }
+model DefAcquireSpec { comm_ph: Any.Symbol; cont_expr: DefinitionSpec; }
+model DefAcceptSpec { comm_ph: Any.Symbol; cont_expr: DefinitionSpec; }
+model DefDetachSpec { comm_ph: Any.Symbol; }
+model DefReleaseSpec { comm_ph: Any.Symbol; }

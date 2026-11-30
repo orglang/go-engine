@@ -3,8 +3,8 @@ package adapter
 import (
 	"database/sql"
 
-	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/option"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	option "orglang/go-engine/internal/adt/option/core"
 )
 
 func ConvertToNullString(id identity.ADT) sql.NullString {

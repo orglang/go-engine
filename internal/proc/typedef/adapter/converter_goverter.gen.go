@@ -4,10 +4,10 @@
 package adapter
 
 import (
-	contkey "orglang/go-engine/internal/adt/contkey"
-	identity "orglang/go-engine/internal/adt/identity"
+	core3 "orglang/go-engine/internal/adt/contkey/core"
+	core1 "orglang/go-engine/internal/adt/identity/core"
 	progroot "orglang/go-engine/internal/adt/progroot"
-	seqnum "orglang/go-engine/internal/adt/seqnum"
+	core2 "orglang/go-engine/internal/adt/seqnum/core"
 	uniqsym "orglang/go-engine/internal/adt/uniqsym"
 	core "orglang/go-engine/internal/proc/typedef/core"
 )
@@ -16,10 +16,10 @@ func init() {
 	DataFromDefRec = func(source core.DefRec) (DefRec, error) {
 		var adapterDefRec DefRec
 		adapterDefRec.TypeQN = uniqsym.ConvertToString(source.TypeQN)
-		adapterDefRec.TypeID = identity.ConvertToString(source.TypeID)
-		adapterDefRec.ProgID = identity.ConvertToString(source.ProgRef.ProgID)
-		adapterDefRec.ProgRN = seqnum.ConvertToInt(source.ProgRef.ProgRN)
-		adapterDefRec.ExprCK = contkey.ConvertToInt(source.ExprCK)
+		adapterDefRec.TypeID = core1.ConvertToString(source.TypeID)
+		adapterDefRec.ProgID = core1.ConvertToString(source.ProgRef.ProgID)
+		adapterDefRec.ProgRN = core2.ConvertToInt(source.ProgRef.ProgRN)
+		adapterDefRec.ExprCK = core3.ConvertToInt(source.ExprCK)
 		return adapterDefRec, nil
 	}
 	DataFromDefRecs = func(source []core.DefRec) ([]DefRec, error) {
@@ -43,21 +43,21 @@ func init() {
 			return coreDefRec, err
 		}
 		coreDefRec.TypeQN = uniqsymADT
-		identityADT, err := identity.ConvertFromString(source.TypeID)
+		coreADT, err := core1.ConvertFromString(source.TypeID)
 		if err != nil {
 			return coreDefRec, err
 		}
-		coreDefRec.TypeID = identityADT
+		coreDefRec.TypeID = coreADT
 		progrootRootRef, err := adapterDefRecToProgrootRootRef(source)
 		if err != nil {
 			return coreDefRec, err
 		}
 		coreDefRec.ProgRef = progrootRootRef
-		contkeyADT, err := contkey.ConvertFromInt(source.ExprCK)
+		coreADT2, err := core3.ConvertFromInt(source.ExprCK)
 		if err != nil {
 			return coreDefRec, err
 		}
-		coreDefRec.ExprCK = contkeyADT
+		coreDefRec.ExprCK = coreADT2
 		return coreDefRec, nil
 	}
 	DataToDefRecs = func(source []DefRec) ([]core.DefRec, error) {
@@ -77,11 +77,11 @@ func init() {
 }
 func adapterDefRecToProgrootRootRef(source DefRec) (progroot.RootRef, error) {
 	var progrootRootRef progroot.RootRef
-	identityADT, err := identity.ConvertFromString(source.ProgID)
+	coreADT, err := core1.ConvertFromString(source.ProgID)
 	if err != nil {
 		return progrootRootRef, err
 	}
-	progrootRootRef.ProgID = identityADT
-	progrootRootRef.ProgRN = seqnum.ConvertFromInt(source.ProgRN)
+	progrootRootRef.ProgID = coreADT
+	progrootRootRef.ProgRN = core2.ConvertFromInt(source.ProgRN)
 	return progrootRootRef, nil
 }

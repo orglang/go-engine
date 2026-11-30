@@ -10,7 +10,7 @@ import (
 
 	"github.com/labstack/echo/v5"
 
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/progroot"
 	termdec "orglang/go-engine/internal/proc/termdec/core"
 )

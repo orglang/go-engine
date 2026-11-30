@@ -1,10 +1,10 @@
 package core
 
 import (
-	"orglang/go-engine/internal/adt/execroot"
-	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/option"
-	"orglang/go-engine/internal/adt/seqnum"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	option "orglang/go-engine/internal/adt/option/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 
 	commact "orglang/go-engine/internal/pool/commact/core"
 )

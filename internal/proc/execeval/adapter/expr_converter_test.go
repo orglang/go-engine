@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	"orglang/go-engine/internal/adt/contkey"
-	"orglang/go-engine/internal/adt/identity"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 

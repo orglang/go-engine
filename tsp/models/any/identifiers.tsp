@@ -11,3 +11,16 @@ scalar Symbol extends string;
 @maxLength(512)
 @pattern("^[0-9A-Za-z_-]+(\\.[0-9A-Za-z_-]+)*$")
 scalar Uniqsym extends string;
+
+/** API contract scalar for an xid identity. */
+@minLength(20)
+@maxLength(20)
+@pattern("^[0-9a-v]+$")
+scalar Identity extends string;
+
+/** API contract scalar for a positive aggregate revision. */
+@minValue(1)
+scalar Seqnum extends int64;
+
+/** API contract scalar for a content key. */
+scalar Contkey extends int64;

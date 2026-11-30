@@ -6,11 +6,11 @@ import (
 
 	"orglang/go-engine/internal/lib/tx"
 
-	"orglang/go-engine/internal/adt/contkey"
-	"orglang/go-engine/internal/adt/execvar"
-	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/option"
-	"orglang/go-engine/internal/adt/polarity"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	option "orglang/go-engine/internal/adt/option/core"
+	polarity "orglang/go-engine/internal/adt/polarity/core"
 	commact "orglang/go-engine/internal/proc/commact/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"

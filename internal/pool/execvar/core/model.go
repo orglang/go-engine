@@ -1,7 +1,7 @@
 package core
 
 import (
-	"orglang/go-engine/internal/adt/execvar"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 	"orglang/go-engine/internal/adt/symbol"
 )
 

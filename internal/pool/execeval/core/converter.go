@@ -1,9 +1,9 @@
 package core
 
 import (
-	"orglang/go-engine/internal/adt/contkey"
-	"orglang/go-engine/internal/adt/execroot"
-	"orglang/go-engine/internal/adt/execvar"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 	"orglang/go-engine/internal/adt/symbol"
 )
 

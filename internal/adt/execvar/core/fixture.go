@@ -1,8 +1,8 @@
-package execvar
+package core
 
 import (
-	"orglang/go-engine/internal/adt/execroot"
-	"orglang/go-engine/internal/adt/identity"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
 func SampleVarRec() LinearRec {

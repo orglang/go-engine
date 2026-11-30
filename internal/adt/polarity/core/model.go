@@ -1,4 +1,4 @@
-package polarity
+package core
 
 type ADT int16
 

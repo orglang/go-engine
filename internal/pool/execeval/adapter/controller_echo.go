@@ -10,9 +10,9 @@ import (
 
 	"github.com/labstack/echo/v5"
 
-	"orglang/go-engine/internal/adt/execroot"
-	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/seqnum"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/app/web/api"
@@ -52,7 +52,10 @@ func (c *controllerEcho) PostSpec(ctx *echo.Context) error {
 	var dto api.AnyEvalSpec
 	if err := ctx.Bind(&dto); err != nil {
 		c.log.Error("binding failed", slog.Any("dto", reflect.TypeFor[api.AnyEvalSpec]()))
-		return err
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := dto.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	spec, err := poolExecSpecToCore(dto)
 	if err != nil {
@@ -104,7 +107,10 @@ func (c *controllerEcho) PostSpec2(ctx *echo.Context) error {
 	var dto api.PoolStepSpec
 	if err := ctx.Bind(&dto); err != nil {
 		c.log.Error("binding failed", slog.Any("dto", reflect.TypeFor[api.PoolStepSpec]()))
-		return err
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := dto.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	spec, err := poolStepSpecToCore(dto)
 	if err != nil {
@@ -121,7 +127,10 @@ func (c *controllerEcho) PostSpec3(ctx *echo.Context) error {
 	var dto api.PoolStepSpec
 	if err := ctx.Bind(&dto); err != nil {
 		c.log.Error("binding failed", slog.Any("dto", reflect.TypeFor[api.PoolStepSpec]()))
-		return err
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := dto.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	spec, err := poolStepSpecToCore(dto)
 	if err != nil {

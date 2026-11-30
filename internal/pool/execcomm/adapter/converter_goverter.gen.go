@@ -4,12 +4,12 @@
 package adapter
 
 import (
-	identity "orglang/go-engine/internal/adt/identity"
 	adapter1 "orglang/go-engine/internal/adt/identity/adapter"
-	seqnum "orglang/go-engine/internal/adt/seqnum"
+	core1 "orglang/go-engine/internal/adt/identity/core"
 	adapter "orglang/go-engine/internal/adt/seqnum/adapter"
+	core2 "orglang/go-engine/internal/adt/seqnum/core"
 	adapter2 "orglang/go-engine/internal/pool/commact/adapter"
-	core1 "orglang/go-engine/internal/pool/commact/core"
+	core3 "orglang/go-engine/internal/pool/commact/core"
 	core "orglang/go-engine/internal/pool/execcomm/core"
 )
 
@@ -18,8 +18,8 @@ func init() {
 		var adapterCommMod CommMod
 		adapterCommMod.CommID = identityToString(source.CommID)
 		adapterCommMod.OffsetNr = adapter.ConvertOptionToNullInt(source.OffsetNr)
-		adapterCommMod.ProviderExecID = identity.ConvertToString(source.ProviderExecID)
-		adapterCommMod.ProviderExecRN = seqnum.ConvertToInt(source.ProviderExecRN)
+		adapterCommMod.ProviderExecID = core1.ConvertToString(source.ProviderExecID)
+		adapterCommMod.ProviderExecRN = core2.ConvertToInt(source.ProviderExecRN)
 		return adapterCommMod
 	}
 	DataFromQry = func(source core.CommQry) CommQry {
@@ -30,20 +30,20 @@ func init() {
 	}
 	DataToSnap = func(source CommSnap) (core.CommSnap, error) {
 		var coreCommSnap core.CommSnap
-		identityADT, err := dataToCommID(source)
+		coreADT, err := dataToCommID(source)
 		if err != nil {
 			return coreCommSnap, err
 		}
-		coreCommSnap.CommID = identityADT
-		identityADT2, err := identity.ConvertFromString(source.ProviderExecID)
+		coreCommSnap.CommID = coreADT
+		coreADT2, err := core1.ConvertFromString(source.ProviderExecID)
 		if err != nil {
 			return coreCommSnap, err
 		}
-		coreCommSnap.ProviderExecID = identityADT2
-		coreCommSnap.ProviderExecRN = seqnum.ConvertFromInt(source.ProviderExecRN)
-		coreCommSnap.OffsetNr = seqnum.ConvertFromInt(source.OffsetNr)
+		coreCommSnap.ProviderExecID = coreADT2
+		coreCommSnap.ProviderExecRN = core2.ConvertFromInt(source.ProviderExecRN)
+		coreCommSnap.OffsetNr = core2.ConvertFromInt(source.OffsetNr)
 		if source.Acts != nil {
-			coreCommSnap.Acts = make([]core1.ActRec, len(source.Acts))
+			coreCommSnap.Acts = make([]core3.ActRec, len(source.Acts))
 			for i := 0; i < len(source.Acts); i++ {
 				coreActRec, err := adapter2.DataToStepRec(source.Acts[i])
 				if err != nil {

@@ -1,4 +1,4 @@
-package contkey
+package core
 
 func ConvertFromInt(key int64) (ADT, error) {
 	return ADT(key), nil

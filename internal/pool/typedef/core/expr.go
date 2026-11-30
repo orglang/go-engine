@@ -3,8 +3,8 @@ package core
 import (
 	"fmt"
 
-	"orglang/go-engine/internal/adt/contkey"
-	"orglang/go-engine/internal/adt/polarity"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
+	polarity "orglang/go-engine/internal/adt/polarity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 

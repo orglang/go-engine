@@ -4,8 +4,8 @@ import (
 	"database/sql"
 	"testing"
 
-	"orglang/go-engine/internal/adt/option"
-	"orglang/go-engine/internal/adt/seqnum"
+	option "orglang/go-engine/internal/adt/option/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
 func TestConvertOptionToNullInt(t *testing.T) {

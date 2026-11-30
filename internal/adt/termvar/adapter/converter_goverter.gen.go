@@ -4,8 +4,8 @@
 package adapter
 
 import (
-	contkey "orglang/go-engine/internal/adt/contkey"
-	identity "orglang/go-engine/internal/adt/identity"
+	core1 "orglang/go-engine/internal/adt/contkey/core"
+	core "orglang/go-engine/internal/adt/identity/core"
 	symbol "orglang/go-engine/internal/adt/symbol"
 	termvar "orglang/go-engine/internal/adt/termvar"
 )
@@ -13,24 +13,24 @@ import (
 func init() {
 	DataFromVarRec = func(source termvar.VarRec) (VarRec, error) {
 		var adapterVarRec VarRec
-		adapterVarRec.TypeID = identity.ConvertToString(source.TypeID)
+		adapterVarRec.TypeID = core.ConvertToString(source.TypeID)
 		adapterVarRec.ChnlPH = symbol.ConvertToString(source.ChnlPH)
 		adapterVarRec.ExprCK = int64(source.ExprCK)
 		return adapterVarRec, nil
 	}
 	DataToVarRec = func(source VarRec) (termvar.VarRec, error) {
 		var termvarVarRec termvar.VarRec
-		identityADT, err := identity.ConvertFromString(source.TypeID)
+		coreADT, err := core.ConvertFromString(source.TypeID)
 		if err != nil {
 			return termvarVarRec, err
 		}
-		termvarVarRec.TypeID = identityADT
+		termvarVarRec.TypeID = coreADT
 		symbolADT, err := symbol.ConvertFromString(source.ChnlPH)
 		if err != nil {
 			return termvarVarRec, err
 		}
 		termvarVarRec.ChnlPH = symbolADT
-		termvarVarRec.ExprCK = contkey.ADT(source.ExprCK)
+		termvarVarRec.ExprCK = core1.ADT(source.ExprCK)
 		return termvarVarRec, nil
 	}
 }

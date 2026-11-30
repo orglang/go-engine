@@ -1,15 +1,15 @@
 package adapter
 
 import (
-	"orglang/go-engine/internal/adt/execroot"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 
 	commact "orglang/go-engine/internal/pool/commact/core"
 )
 
 // goverter:variables
 // goverter:output:format assign-variable
-// goverter:extend orglang/go-engine/internal/adt/identity:Convert.*
-// goverter:extend orglang/go-engine/internal/adt/seqnum:Convert.*
+// goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
+// goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 // goverter:extend orglang/go-engine/internal/pool/execeval/adapter:Data.*
 var (
 	// goverter:map ExecID ExecID

@@ -3,7 +3,7 @@ package adapter
 import (
 	"database/sql"
 
-	"orglang/go-engine/internal/adt/contkey"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 )
 
 func ConvertToNullInt(a contkey.ADT) sql.NullInt64 {

@@ -1,4 +1,4 @@
-package identity
+package core
 
 // goverter:variables
 // goverter:output:format assign-variable

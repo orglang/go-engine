@@ -3,7 +3,7 @@ package core
 import (
 	"fmt"
 
-	"orglang/go-engine/internal/adt/contkey"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 )
 
 func ErrMissingInEnv(want contkey.ADT) error {

@@ -1,7 +1,7 @@
 package core
 
 import (
-	"orglang/go-engine/internal/adt/contkey"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 )
 
 func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {

@@ -4,6 +4,10 @@ import "testing"
 
 func TestPoolTypeDefSpecValidate(t *testing.T) {
 	testNameValidation(t, func(value string) error {
-		return (PoolTypeDefSpec{TypeName: value}).Validate()
+		var expr PoolTypeExprSpec
+		if err := expr.FromPoolTypeOneSpec(PoolTypeOneSpec{}); err != nil {
+			return err
+		}
+		return (PoolTypeDefSpec{TypeName: value, Expr: expr}).Validate()
 	})
 }

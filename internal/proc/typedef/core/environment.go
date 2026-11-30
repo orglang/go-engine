@@ -3,7 +3,7 @@ package core
 import (
 	"iter"
 
-	"orglang/go-engine/internal/adt/contkey"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 )
 
 func CollectEnv(recs iter.Seq[DefRec]) []contkey.ADT {

@@ -6,6 +6,6 @@ namespace OrgLang.Proc;
 model CreateProgramRequest { prog_ns: Any.Uniqsym; }
 model CreateProgramResponse { prog_ref: Any.Prog.RootRef; }
 model CreateTypeDefinitionRequest { spec: Type.DefSpec; }
-model CreateTypeDefinitionResponse { type_id: string; prog_ref: Any.Prog.RootRef; }
+model CreateTypeDefinitionResponse { type_id: Any.Identity; prog_ref: Any.Prog.RootRef; }
 model CreateTermDeclarationRequest { term_name: Any.Symbol; liab_var: Any.Term.VarSpec; asset_vars: Any.Term.VarSpec[]; }
-model CreateTermDeclarationResponse { term_id: string; prog_ref: Any.Prog.RootRef; }
+model CreateTermDeclarationResponse { term_id: Any.Identity; prog_ref: Any.Prog.RootRef; }

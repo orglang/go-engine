@@ -4,7 +4,7 @@ import (
 	"context"
 	"orglang/go-engine/internal/lib/tx"
 
-	"orglang/go-engine/internal/adt/execvar"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 )
 
 type Repo interface {

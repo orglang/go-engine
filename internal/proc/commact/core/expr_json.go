@@ -5,7 +5,7 @@ import (
 	jsonv2 "encoding/json/v2"
 	"fmt"
 
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 

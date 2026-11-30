@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"orglang/go-engine/internal/adt/contkey"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	termdef "orglang/go-engine/internal/pool/termdef/core"

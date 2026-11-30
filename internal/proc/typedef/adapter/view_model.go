@@ -1,8 +1,8 @@
 package adapter
 
 import (
-	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/seqnum"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )

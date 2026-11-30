@@ -1,4 +1,4 @@
-package contkey
+package core
 
 import (
 	"encoding/binary"

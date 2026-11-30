@@ -1,4 +1,4 @@
-package option
+package core
 
 type ADT[T any] interface {
 	IsEmpty() bool

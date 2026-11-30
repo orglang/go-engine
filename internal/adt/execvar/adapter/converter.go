@@ -4,8 +4,8 @@ import (
 	"database/sql"
 
 	contkeyadapter "orglang/go-engine/internal/adt/contkey/adapter"
-	"orglang/go-engine/internal/adt/execroot"
-	"orglang/go-engine/internal/adt/execvar"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identityadapter "orglang/go-engine/internal/adt/identity/adapter"
 	seqnumadapter "orglang/go-engine/internal/adt/seqnum/adapter"
 	"orglang/go-engine/internal/adt/symbol"

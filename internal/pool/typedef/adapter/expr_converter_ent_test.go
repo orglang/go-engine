@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"orglang/go-engine/internal/adt/contkey"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 )
 

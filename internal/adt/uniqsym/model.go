@@ -3,7 +3,7 @@ package uniqsym
 import (
 	"hash/fnv"
 
-	"orglang/go-engine/internal/adt/contkey"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/symbol"
 )
 

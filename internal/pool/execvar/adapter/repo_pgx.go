@@ -11,8 +11,8 @@ import (
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 
-	adtexecvar "orglang/go-engine/internal/adt/execvar"
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
+	adtexecvar "orglang/go-engine/internal/adt/execvar/core"
 
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 )

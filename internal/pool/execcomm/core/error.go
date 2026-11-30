@@ -3,8 +3,8 @@ package core
 import (
 	"fmt"
 
-	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/seqnum"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
 func ErrOffsetConflict(got seqnum.ADT) error {

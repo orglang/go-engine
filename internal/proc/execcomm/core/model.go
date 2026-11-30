@@ -1,9 +1,9 @@
 package core
 
 import (
-	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/option"
-	"orglang/go-engine/internal/adt/seqnum"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	option "orglang/go-engine/internal/adt/option/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 
 	commact "orglang/go-engine/internal/proc/commact/core"
 )

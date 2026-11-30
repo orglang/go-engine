@@ -1,4 +1,4 @@
-package seqnum
+package core
 
 const (
 	Zero ADT = iota

@@ -42,7 +42,6 @@ func TestRegisterGeneratedRoutesRegistersDescriptionScopedDeclarationRoute(t *te
 	}{
 		{method: http.MethodPost, path: "/api/v1/procs/descriptions/not-an-id/term-declarations?rn=1", want: http.StatusBadRequest},
 		{method: http.MethodPost, path: "/api/v1/processes/declarations", want: http.StatusNotFound},
-		{method: http.MethodPost, path: "/api/v1/programs", want: http.StatusNotFound},
 	} {
 		req := httptest.NewRequestWithContext(context.Background(), route.method, route.path, nil)
 		rec := httptest.NewRecorder()

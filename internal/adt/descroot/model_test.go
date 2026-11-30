@@ -20,19 +20,19 @@ func TestTypeQN(t *testing.T) {
 
 	tests := []struct {
 		name     string
-		progNS   string
+		descNS   string
 		typeName symbol.ADT
 		want     string
 	}{
-		{name: "namespace and local name", progNS: "org.example", typeName: "Address", want: "org.example.Address"},
-		{name: "root namespace", progNS: "", typeName: "Address", want: "Address"},
+		{name: "namespace and local name", descNS: "org.example", typeName: "Address", want: "org.example.Address"},
+		{name: "root namespace", descNS: "", typeName: "Address", want: "Address"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var ns uniqsym.ADT
 			var err error
-			if tt.progNS != "" {
-				ns, err = uniqsym.ConvertFromString(tt.progNS)
+			if tt.descNS != "" {
+				ns, err = uniqsym.ConvertFromString(tt.descNS)
 				if err != nil {
 					t.Fatalf("ConvertFromString() error = %v", err)
 				}

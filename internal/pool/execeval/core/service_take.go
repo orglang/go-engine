@@ -9,7 +9,7 @@ import (
 
 	"orglang/go-engine/internal/adt/execroot"
 	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/option"
+	option "orglang/go-engine/internal/adt/option/core"
 
 	commact "orglang/go-engine/internal/pool/commact/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"

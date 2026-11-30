@@ -8,7 +8,7 @@ import (
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/seqnum"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	webapi "orglang/go-engine/internal/app/web/api"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 )

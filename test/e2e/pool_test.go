@@ -179,13 +179,13 @@ func (s *suite) waitClose(t *testing.T) {
 	if createdExecution.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool execution: status %d", createdExecution.StatusCode)
 	}
-	poolExecRef, err := harness.DecodeJSON[harness.AnyExecRootRef](createdExecution)
+	poolExecRef, err := harness.DecodeJSON[poolfixture.ExecutionRootRef](createdExecution)
 	if err != nil {
 		t.Fatal(err)
 	}
 
 	stepped, err := s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
-		RootRef: poolExecRef,
+		RootRef: harness.AnyExecRootRef{ExecId: poolExecRef.ExecID, ExecRn: poolExecRef.ExecRN},
 		PoolExpr: poolTermExpr("acquire", harness.PoolTermAcquireSpec{
 			CommPh: poolAssetPH,
 			ContExpr: poolTermExpr("hire", harness.PoolTermHireSpec{
@@ -204,7 +204,7 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	stepped, err = s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
-		RootRef: poolExecRef,
+		RootRef: harness.AnyExecRootRef{ExecId: poolExecRef.ExecID, ExecRn: poolExecRef.ExecRN},
 		PoolExpr: poolTermExpr("accept", harness.PoolTermAcceptSpec{
 			CommPh: poolLiabPH,
 			ContExpr: poolTermExpr("apply", harness.PoolTermApplySpec{

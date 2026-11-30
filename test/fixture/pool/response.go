@@ -19,6 +19,11 @@ type TermDeclarationResponse struct {
 	DescRef DescriptionRef `json:"desc_ref"`
 }
 
+type ExecutionRootRef struct {
+	ExecID string `json:"exec_id"`
+	ExecRN int64  `json:"exec_rn"`
+}
+
 func NewDescriptionRef() DescriptionRef {
 	return DescriptionRef{DescID: "test-description-1", DescRN: 1}
 }
@@ -93,4 +98,24 @@ func WithTermDeclarationResponseID(termID string) Option[TermDeclarationResponse
 
 func WithTermDeclarationResponseRef(ref DescriptionRef) Option[TermDeclarationResponse] {
 	return func(response *TermDeclarationResponse) { response.DescRef = ref }
+}
+
+func NewExecutionRootRef() ExecutionRootRef {
+	return ExecutionRootRef{ExecID: "test-execution-1", ExecRN: 1}
+}
+
+func NewExecutionRootRefWith(options ...Option[ExecutionRootRef]) ExecutionRootRef {
+	ref := NewExecutionRootRef()
+	for _, option := range options {
+		option(&ref)
+	}
+	return ref
+}
+
+func WithExecutionID(execID string) Option[ExecutionRootRef] {
+	return func(ref *ExecutionRootRef) { ref.ExecID = execID }
+}
+
+func WithExecutionRN(execRN int64) Option[ExecutionRootRef] {
+	return func(ref *ExecutionRootRef) { ref.ExecRN = execRN }
 }

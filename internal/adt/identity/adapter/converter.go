@@ -3,7 +3,7 @@ package adapter
 import (
 	"database/sql"
 
-	"orglang/go-engine/internal/adt/identity"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 )
 

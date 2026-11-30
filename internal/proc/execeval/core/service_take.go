@@ -9,7 +9,7 @@ import (
 	"orglang/go-engine/internal/adt/contkey"
 	"orglang/go-engine/internal/adt/execvar"
 	"orglang/go-engine/internal/adt/identity"
-	"orglang/go-engine/internal/adt/option"
+	option "orglang/go-engine/internal/adt/option/core"
 	polarity "orglang/go-engine/internal/adt/polarity/core"
 	commact "orglang/go-engine/internal/proc/commact/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"

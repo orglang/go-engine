@@ -58,6 +58,6 @@ func (s generatedServer) GetPoolDefinition(c *echo.Context, id string, params we
 	return s.handler.GetPoolDefinition(c, id, params)
 }
 
-func (s generatedServer) CreatePoolTermDefinition(c *echo.Context) error {
-	return s.handler.CreatePoolTermDefinition(c)
+func (s generatedServer) CreatePoolTermDefinition(c *echo.Context, descId string, params webapi.CreatePoolTermDefinitionParams) error {
+	return s.handler.CreatePoolTermDefinition(c, descId, params)
 }

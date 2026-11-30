@@ -10,6 +10,7 @@ on:
       - "tsp/**"
       - ".mise/tasks/sources.toml"
       - "internal/app/web/api/**"
+      - "internal/pool/execeval/adapter/**"
   workflow_dispatch:
 
 permissions: {}

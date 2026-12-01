@@ -3,9 +3,9 @@ package harness
 import "net/http"
 
 func NewAPIClient(baseURL string, client *http.Client) (*Client, error) {
-	options := []ClientOption{}
+	opts := []ClientOption{}
 	if client != nil {
-		options = append(options, WithHTTPClient(client))
+		opts = append(opts, WithHTTPClient(client))
 	}
-	return NewClient(baseURL, options...)
+	return NewClient(baseURL, opts...)
 }

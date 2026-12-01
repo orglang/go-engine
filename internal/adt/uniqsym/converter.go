@@ -29,8 +29,8 @@ func ConvertFromString(str string) (ADT, error) {
 }
 
 func ConvertToString(adt ADT) string {
-	if adt == empty {
-		panic("invalid value")
+	if !adt.valid() {
+		return ""
 	}
 	sym := symbol.ConvertToString(adt.sym)
 	if adt.ns == nil {

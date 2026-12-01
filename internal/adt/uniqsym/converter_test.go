@@ -59,3 +59,15 @@ func TestConvertFromStringDoesNotValidateQualifiedSymbolSyntax(t *testing.T) {
 		})
 	}
 }
+
+func TestConvertToStringEmptyValueDoesNotPanic(t *testing.T) {
+	if got := ConvertToString(empty); got != "" {
+		t.Fatalf("got %q, want empty string", got)
+	}
+}
+
+func TestKeyRejectsEmptyValue(t *testing.T) {
+	if _, err := empty.Key(); err == nil {
+		t.Fatal("expected invalid empty qualified symbol error")
+	}
+}

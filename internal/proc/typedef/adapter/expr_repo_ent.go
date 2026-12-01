@@ -37,7 +37,7 @@ func (dao *exprDaoEnt) AddExprRec(ctx context.Context, conn tx.Conn, rec typedef
 			SetSpec(st.Spec))
 	}
 	txCtx := entpgx.WithConn(ctx, conn.Pgx)
-	err := dao.client.TypeExpr.CreateBulk(builders...).
+	err = dao.client.TypeExpr.CreateBulk(builders...).
 		OnConflictColumns(typeexprent.FieldID).
 		DoNothing().
 		Exec(txCtx)

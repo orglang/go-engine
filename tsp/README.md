@@ -37,7 +37,7 @@ the HTTP client and models.
 
 The `task sources:generate` task generates Goverter adapters, the Echo server
 boundary, and the shared test HTTP client from `openapi/openapi.yaml`. The
-client uses `test/client.gen.yaml` and generates `test/client.gen.go`. Its
+client uses `test/harness/client.gen.yaml` and generates `test/harness/client.gen.go`. Its
 models are shared by integration and E2E tests, while remaining isolated from
 the server package.
 

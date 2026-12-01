@@ -9,9 +9,13 @@ import (
 	commact "orglang/go-engine/internal/pool/commact/core"
 )
 
-func DataFromStepRec(r commact.ActRec) ActRec {
+func DataFromStepRec(r commact.ActRec) (ActRec, error) {
 	switch rec := r.(type) {
 	case commact.PubRec:
+		expr, err := execeval.DataFromExprRec(rec.ValExpr)
+		if err != nil {
+			return ActRec{}, err
+		}
 		rootRef := execrootadapter.DataFromRef(rec.RootRef)
 		return ActRec{
 			CommID: identity.ConvertToString(rec.CommID),
@@ -20,9 +24,13 @@ func DataFromStepRec(r commact.ActRec) ActRec {
 			ExecRN: rootRef.ExecRN,
 			ChnlID: identity.ConvertToString(rec.ChnlID),
 			K:      PubKind,
-			Expr:   execeval.DataFromExprRec(rec.ValExpr),
-		}
+			Expr:   expr,
+		}, nil
 	case commact.SubRec:
+		expr, err := execeval.DataFromExprRec(rec.ContExpr)
+		if err != nil {
+			return ActRec{}, err
+		}
 		rootRef := execrootadapter.DataFromRef(rec.RootRef)
 		return ActRec{
 			CommID: identity.ConvertToString(rec.CommID),
@@ -31,10 +39,10 @@ func DataFromStepRec(r commact.ActRec) ActRec {
 			ExecRN: rootRef.ExecRN,
 			ChnlID: identity.ConvertToString(rec.ChnlID),
 			K:      SubKind,
-			Expr:   execeval.DataFromExprRec(rec.ContExpr),
-		}
+			Expr:   expr,
+		}, nil
 	default:
-		panic(commact.ErrActRecTypeUnexpected(r))
+		return ActRec{}, commact.ErrActRecTypeUnexpected(r)
 	}
 }
 
@@ -45,6 +53,6 @@ func DataToStepRec(dto ActRec) (commact.ActRec, error) {
 	case SubKind:
 		return DataToSubRec(dto)
 	default:
-		panic(fmt.Errorf("act kind unexpected: %v", dto.K))
+		return nil, fmt.Errorf("act kind unexpected: %v", dto.K)
 	}
 }

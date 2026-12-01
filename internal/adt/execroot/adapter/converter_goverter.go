@@ -2,7 +2,7 @@ package adapter
 
 import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 // goverter:variables

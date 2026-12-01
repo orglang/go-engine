@@ -1,4 +1,4 @@
-package uniqsym
+package core
 
 import (
 	"strings"
@@ -57,5 +57,17 @@ func TestConvertFromStringDoesNotValidateQualifiedSymbolSyntax(t *testing.T) {
 				t.Fatalf("unexpected constructor validation: %v", err)
 			}
 		})
+	}
+}
+
+func TestConvertToStringEmptyValueDoesNotPanic(t *testing.T) {
+	if got := ConvertToString(empty); got != "" {
+		t.Fatalf("got %q, want empty string", got)
+	}
+}
+
+func TestKeyRejectsEmptyValue(t *testing.T) {
+	if _, err := empty.Key(); err == nil {
+		t.Fatal("expected invalid empty qualified symbol error")
 	}
 }

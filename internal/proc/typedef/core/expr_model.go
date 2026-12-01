@@ -3,7 +3,7 @@ package core
 import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	polarity "orglang/go-engine/internal/adt/polarity/core"
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 type ExprSpec interface {

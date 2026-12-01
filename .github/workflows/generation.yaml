@@ -10,6 +10,8 @@ on:
       - "tsp/**"
       - ".mise/tasks/sources.toml"
       - "internal/app/web/api/**"
+      - "internal/adt/symbol/**"
+      - "internal/adt/uniqsym/**"
       - ".github/workflows/generation.yaml"
   workflow_dispatch:
 

@@ -1,22 +1,18 @@
 package adapter
 
 import (
-	"errors"
 	"fmt"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 	termdef "orglang/go-engine/internal/pool/termdef/core"
 )
 
-func dataFromExprRec(rec termdef.ExprRec) (ExprData, error) {
-	if rec == nil {
-		return ExprData{}, errors.New("nil pool Definition record")
-	}
+func dataFromExprRec(rec termdef.ExprRec) ExprData {
 	dto := ExprData{ExprCK: contkey.ConvertToInt(rec.ContentKey())}
 	statesFromExprRec(0, rec, &dto)
-	return dto, nil
+	return dto
 }
 
 func statesFromExprRec(parent int64, rec termdef.ExprRec, dto *ExprData) int64 {

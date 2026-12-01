@@ -8,7 +8,7 @@ import (
 
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 func (s *service) CreateDescription(ctx context.Context, descNS uniqsym.ADT) (descroot.RootRef, error) {

@@ -4,8 +4,8 @@ import (
 	"fmt"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 // ExprSpec is one node in a Term Definition tree.

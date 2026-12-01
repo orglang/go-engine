@@ -2,9 +2,10 @@ package core
 
 import (
 	"fmt"
+	"slices"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 // ExprContentKey hashes only the declarative Definition model.
@@ -44,6 +45,7 @@ func exprContentValue(spec ExprSpec) (any, error) {
 		for i, q := range s.ProcExecQNs {
 			qns[i] = uniqsym.ConvertToString(q)
 		}
+		slices.Sort(qns)
 		return map[string]any{"kind": "spawn", "proc_term_qn": uniqsym.ConvertToString(s.ProcTermQN), "proc_exec_qns": qns}, nil
 	default:
 		return nil, fmt.Errorf("unexpected pool Definition spec %T", spec)

@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"testing"
 
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 func TestConvertFromNullString(t *testing.T) {
@@ -27,4 +27,11 @@ func mustUniqsym(t *testing.T, value string) uniqsym.ADT {
 		t.Fatal(err)
 	}
 	return got
+}
+
+func TestConvertToNullStringMapsEmptyValueToNull(t *testing.T) {
+	var empty uniqsym.ADT
+	if got := ConvertToNullString(empty); got.Valid {
+		t.Fatalf("ConvertToNullString(empty) = %+v, want NULL", got)
+	}
 }

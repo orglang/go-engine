@@ -1,10 +1,10 @@
-package uniqsym
+package core
 
 import (
 	"fmt"
 	"strings"
 
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 )
 
 const sep = "."
@@ -15,7 +15,7 @@ func ConvertFromString(str string) (ADT, error) {
 	}
 	idx := strings.LastIndex(str, sep)
 	if idx < 0 {
-		return ADT{symbol.New(str), nil}, nil
+		return New(symbol.New(str)), nil
 	}
 	sym, err := symbol.ConvertFromString(str[idx+1:])
 	if err != nil {
@@ -25,12 +25,13 @@ func ConvertFromString(str string) (ADT, error) {
 	if err != nil {
 		return empty, err
 	}
-	return ADT{sym, &ns}, nil
+	return ns.New(sym), nil
 }
 
 func ConvertToString(adt ADT) string {
-	if adt == empty {
-		panic("invalid value")
+	// The zero value represents an absent qualified symbol.
+	if adt.sym == symbol.Zero {
+		return ""
 	}
 	sym := symbol.ConvertToString(adt.sym)
 	if adt.ns == nil {

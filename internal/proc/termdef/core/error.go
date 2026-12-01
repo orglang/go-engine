@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 )
 
 func ErrRootMissingInEnv(rid identity.ADT) error {

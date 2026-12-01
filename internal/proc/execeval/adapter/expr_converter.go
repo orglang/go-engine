@@ -7,8 +7,8 @@ import (
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 
 	commact "orglang/go-engine/internal/proc/commact/core"
 )
@@ -70,7 +70,15 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 		}, nil
 	case commact.CaseRec:
 		brs := []BranchRec{}
-		for l, cont := range rec.ContExprs {
+		labels := make([]uniqsym.ADT, 0, len(rec.ContExprs))
+		for label := range rec.ContExprs {
+			labels = append(labels, label)
+		}
+		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
+			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
+		})
+		for _, l := range labels {
+			cont := rec.ContExprs[l]
 			dto, err := dataFromExprSpec(cont)
 			if err != nil {
 				return ExprRec{}, err
@@ -94,19 +102,25 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 			},
 		}, nil
 	default:
-		panic(commact.ErrExprTypeUnexpected(rec))
+		return ExprRec{}, commact.ErrExprTypeUnexpected(rec)
 	}
 }
 
 func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 	switch dto.K {
 	case CloseExpr:
+		if dto.Close == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "close")
+		}
 		a, err := symbol.ConvertFromString(dto.Close.X)
 		if err != nil {
 			return nil, err
 		}
 		return commact.CloseRec{ContChnlPH: a}, nil
 	case WaitExpr:
+		if dto.Wait == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "wait")
+		}
 		x, err := symbol.ConvertFromString(dto.Wait.X)
 		if err != nil {
 			return nil, err
@@ -117,6 +131,9 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 		}
 		return commact.WaitRec{ContChnlPH: x, ContExpr: cont}, nil
 	case SendExpr:
+		if dto.Send == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "send")
+		}
 		x, err := symbol.ConvertFromString(dto.Send.X)
 		if err != nil {
 			return nil, err
@@ -141,6 +158,9 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 			CommID:     commID,
 		}, nil
 	case RecvExpr:
+		if dto.Recv == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "recv")
+		}
 		x, err := symbol.ConvertFromString(dto.Recv.X)
 		if err != nil {
 			return nil, err
@@ -159,6 +179,9 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 		}
 		return commact.RecvRec{CommChnlPH: x, ContChnlID: a, NewChnlPH: y, ContExpr: cont}, nil
 	case LabExpr:
+		if dto.Lab == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "lab")
+		}
 		a, err := symbol.ConvertFromString(dto.Lab.X)
 		if err != nil {
 			return nil, err
@@ -173,6 +196,9 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 		}
 		return commact.LabRec{CommChnlPH: a, ContChnlID: contID, ValExprCK: contkey.ADT(dto.Lab.ValExprCK), ValLabQN: label}, nil
 	case CaseExpr:
+		if dto.Case == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "case")
+		}
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {
 			return nil, err
@@ -191,10 +217,16 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 			if err != nil {
 				return nil, err
 			}
+			if _, exists := conts[label]; exists {
+				return nil, fmt.Errorf("duplicate case branch label %q", uniqsym.ConvertToString(label))
+			}
 			conts[label] = cont
 		}
 		return commact.CaseRec{CommChnlPH: x, ContChnlID: contID, ContExprs: conts}, nil
 	case FwdExpr:
+		if dto.Fwd == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "fwd")
+		}
 		x, err := symbol.ConvertFromString(dto.Fwd.X)
 		if err != nil {
 			return nil, err
@@ -205,7 +237,7 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 		}
 		return commact.FwdRec{CommChnlPH: x, ContChnlID: b}, nil
 	default:
-		panic(errUnexpectedExprKind(dto.K))
+		return nil, errUnexpectedExprKind(dto.K)
 	}
 }
 
@@ -295,19 +327,25 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 			},
 		}, nil
 	default:
-		panic(commact.ErrExprTypeUnexpected(spec))
+		return ExprSpec{}, commact.ErrExprTypeUnexpected(spec)
 	}
 }
 
 func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 	switch dto.K {
 	case CloseExpr:
+		if dto.Close == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "close")
+		}
 		a, err := symbol.ConvertFromString(dto.Close.X)
 		if err != nil {
 			return nil, err
 		}
 		return commact.CloseSpec{ContChnlPH: a}, nil
 	case WaitExpr:
+		if dto.Wait == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "wait")
+		}
 		x, err := symbol.ConvertFromString(dto.Wait.X)
 		if err != nil {
 			return nil, err
@@ -318,6 +356,9 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		}
 		return commact.WaitSpec{ContChnlPH: x, ContExpr: cont}, nil
 	case SendExpr:
+		if dto.Send == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "send")
+		}
 		x, err := symbol.ConvertFromString(dto.Send.X)
 		if err != nil {
 			return nil, err
@@ -328,6 +369,9 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		}
 		return commact.SendSpec{CommChnlPH: x, ValChnlPH: y}, nil
 	case RecvExpr:
+		if dto.Recv == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "recv")
+		}
 		x, err := symbol.ConvertFromString(dto.Recv.X)
 		if err != nil {
 			return nil, err
@@ -342,6 +386,9 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		}
 		return commact.RecvSpec{CommChnlPH: x, NewChnlPH: y, ContExpr: cont}, nil
 	case LabExpr:
+		if dto.Lab == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "lab")
+		}
 		x, err := symbol.ConvertFromString(dto.Lab.X)
 		if err != nil {
 			return nil, err
@@ -356,6 +403,9 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		}
 		return commact.LabSpec{CommChnlPH: x, ValLabQN: label, ContExpr: cont}, nil
 	case CaseExpr:
+		if dto.Case == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "case")
+		}
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {
 			return nil, err
@@ -370,10 +420,16 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 			if err != nil {
 				return nil, err
 			}
+			if _, exists := conts[label]; exists {
+				return nil, fmt.Errorf("duplicate case branch label %q", uniqsym.ConvertToString(label))
+			}
 			conts[label] = cont
 		}
 		return commact.CaseSpec{CommChnlPH: x, ContExprs: conts}, nil
 	case FwdExpr:
+		if dto.Fwd == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "fwd")
+		}
 		x, err := symbol.ConvertFromString(dto.Fwd.X)
 		if err != nil {
 			return nil, err
@@ -384,7 +440,7 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		}
 		return commact.FwdSpec{CommChnlPH: x, ContChnlPH: y}, nil
 	default:
-		panic(errUnexpectedExprKind(dto.K))
+		return nil, errUnexpectedExprKind(dto.K)
 	}
 }
 

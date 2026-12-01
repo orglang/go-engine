@@ -2,9 +2,10 @@ package adapter
 
 import (
 	"fmt"
+	"slices"
 
-	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 	webapi "orglang/go-engine/internal/app/web/api"
 	termdef "orglang/go-engine/internal/pool/termdef/core"
 )
@@ -55,6 +56,7 @@ func exprToGenerated(spec termdef.ExprSpec) (webapi.PoolTermDefinitionSpec, erro
 		for i, qn := range s.ProcExecQNs {
 			qns[i] = uniqsym.ConvertToString(qn)
 		}
+		slices.Sort(qns)
 		return out, out.FromPoolTermDefSpawnSpec(webapi.PoolTermDefSpawnSpec{ProcQn: uniqsym.ConvertToString(s.ProcTermQN), ProcExecQns: qns})
 	default:
 		return out, fmt.Errorf("unsupported pool Definition spec %T", spec)

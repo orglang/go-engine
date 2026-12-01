@@ -45,3 +45,13 @@ func TestParseProgramRejectsUnknownExpression(t *testing.T) {
 		t.Fatal("expected parser error for unknown declaration")
 	}
 }
+
+func TestPoolTypeParserRejectsDuplicateProcessQualifiedNames(t *testing.T) {
+	ast, err := parseProgram("pool type PoolA { plus (ProcA ProcA) { one } }")
+	if err != nil {
+		t.Fatalf("parse program: %v", err)
+	}
+	if _, err := programASTToCore(ast); err == nil {
+		t.Fatal("expected duplicate process qualified name error")
+	}
+}

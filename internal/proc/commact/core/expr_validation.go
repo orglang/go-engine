@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 func validateExprSpec(spec ExprSpec) error {

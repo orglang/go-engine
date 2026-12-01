@@ -7,7 +7,7 @@ import (
 	"github.com/alecthomas/participle/v2"
 	"github.com/alecthomas/participle/v2/lexer"
 
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 	pooltypedef "orglang/go-engine/internal/pool/typedef/core"
 	proctypedef "orglang/go-engine/internal/proc/typedef/core"
 	coreprog "orglang/go-engine/internal/prog/core"
@@ -161,7 +161,12 @@ func poolExprToCore(ast poolExprAST) (pooltypedef.ExprSpec, error) {
 	case "plus", "with":
 		labor := ast.PlusOrWith()
 		qns := make([]uniqsym.ADT, len(labor.ProcQNs))
+		seen := make(map[string]int, len(labor.ProcQNs))
 		for i, value := range labor.ProcQNs {
+			if first, exists := seen[value]; exists {
+				return nil, fmt.Errorf("duplicate process qualified name %q at index %d (first at index %d)", value, i, first)
+			}
+			seen[value] = i
 			qn, err := uniqsym.ConvertFromString(value)
 			if err != nil {
 				return nil, err

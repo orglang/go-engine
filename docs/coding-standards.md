@@ -1,6 +1,6 @@
 # Coding Standards
 
-These standards apply to Go source code in this repository. They complement the architecture decisions documented in [ADRs](adr/).
+These standards apply to Go source code in this repository. They complement the architecture decisions documented in [ADRs](adr/), including [ADR-0006 — Conversion conventions](adr/0006-conversion-conventions.md).
 
 ## Naming
 

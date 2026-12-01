@@ -24,7 +24,10 @@ type exprDaoEnt struct {
 
 func (dao *exprDaoEnt) AddExprRec(ctx context.Context, conn tx.Conn, rec typedef.ExprRec) error {
 	ckAttr := slog.Any("exprCK", rec.Key())
-	dto := dataFromExprRec(rec)
+	dto, err := dataFromExprRec(rec)
+	if err != nil {
+		return err
+	}
 	builders := make([]*ent.TypeExprCreate, 0, len(dto.States))
 	for _, st := range dto.States {
 		builders = append(builders, dao.client.TypeExpr.Create().
@@ -34,7 +37,7 @@ func (dao *exprDaoEnt) AddExprRec(ctx context.Context, conn tx.Conn, rec typedef
 			SetSpec(st.Spec))
 	}
 	txCtx := entpgx.WithConn(ctx, conn.Pgx)
-	err := dao.client.TypeExpr.CreateBulk(builders...).
+	err = dao.client.TypeExpr.CreateBulk(builders...).
 		OnConflictColumns(typeexprent.FieldID).
 		DoNothing().
 		Exec(txCtx)
@@ -125,7 +128,7 @@ WITH RECURSIVE expr_tree AS (
     SELECT top.*
     FROM proc_type_exprs top
     WHERE top.expr_ck = $1
-    UNION ALL
+    UNION
     SELECT sub.*
     FROM proc_type_exprs sub, expr_tree sup
     WHERE sub.sup_expr_ck = sup.expr_ck

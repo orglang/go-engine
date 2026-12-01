@@ -1,4 +1,4 @@
-package symbol
+package core
 
 import "fmt"
 

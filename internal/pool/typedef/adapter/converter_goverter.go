@@ -2,7 +2,7 @@ package adapter
 
 import (
 	"orglang/go-engine/internal/adt/descroot"
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 	webapi "orglang/go-engine/internal/app/web/api"
 
 	typedef "orglang/go-engine/internal/pool/typedef/core"

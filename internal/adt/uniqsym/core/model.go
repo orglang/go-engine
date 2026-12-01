@@ -1,10 +1,11 @@
-package uniqsym
+package core
 
 import (
+	"errors"
 	"hash/fnv"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 )
 
 type ADT struct {
@@ -34,8 +35,9 @@ func (a ADT) NS() ADT {
 }
 
 func (a ADT) Key() (contkey.ADT, error) {
-	if a == empty {
-		panic("invalid value")
+	// The zero value is the optional empty qualified symbol, not a key.
+	if a.sym == symbol.Zero {
+		return contkey.Zero, errors.New("invalid empty qualified symbol")
 	}
 	h := fnv.New32a()
 	_, err := h.Write([]byte(ConvertToString(a)))

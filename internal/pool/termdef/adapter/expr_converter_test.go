@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 	termdef "orglang/go-engine/internal/pool/termdef/core"
 )
 
@@ -29,10 +29,7 @@ func TestExprDataRoundTripPreservesNestedDefinition(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	data, err := dataFromExprRec(wantRec)
-	if err != nil {
-		t.Fatal(err)
-	}
+	data := dataFromExprRec(wantRec)
 	if len(data.States) != 3 {
 		t.Fatalf("stored states = %d, want 3", len(data.States))
 	}

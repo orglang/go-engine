@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 	webapi "orglang/go-engine/internal/app/web/api"
 	commact "orglang/go-engine/internal/proc/commact/core"
 )

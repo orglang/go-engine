@@ -2,7 +2,7 @@ package core
 
 import (
 	execvar "orglang/go-engine/internal/adt/execvar/core"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 )
 
 type VarSpec = execvar.VarSpec
@@ -23,6 +23,6 @@ const (
 	AssetSide = execvar.AssetSide
 )
 
-func ConvertRecsToRecMap[T VarRec](recs []T) map[symbol.ADT]T {
+func ConvertRecsToRecMap[T VarRec](recs []T) (map[symbol.ADT]T, error) {
 	return execvar.ConvertRecsToRecMap(recs)
 }

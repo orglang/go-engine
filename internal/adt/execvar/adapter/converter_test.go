@@ -36,3 +36,9 @@ func TestDataFromStructMapUsesStableChannelPlaceholderOrder(t *testing.T) {
 		t.Fatalf("unexpected order: %q, %q", result[0].ChnlPH.String, result[1].ChnlPH.String)
 	}
 }
+
+func TestDataFromVarRecRejectsNilRecord(t *testing.T) {
+	if _, err := DataFromVarRec(nil); err == nil {
+		t.Fatal("DataFromVarRec() error = nil, want nil record error")
+	}
+}

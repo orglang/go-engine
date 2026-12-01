@@ -57,10 +57,17 @@ func dataToExprRef(dto ExprRef) (typedef.ExprRef, error) {
 
 func dataToExprRec(dto ExprRec) (typedef.ExprRec, error) {
 	states := make(map[int64]State, len(dto.States))
-	for _, dto := range dto.States {
-		states[dto.ExprCK] = dto
+	for _, state := range dto.States {
+		if _, exists := states[state.ExprCK]; exists {
+			return nil, fmt.Errorf("duplicate process type-expression state ID %d", state.ExprCK)
+		}
+		states[state.ExprCK] = state
 	}
-	return statesToExprRec(states, states[dto.ExprCK])
+	root, exists := states[dto.ExprCK]
+	if !exists {
+		return nil, fmt.Errorf("missing process type-expression root state %d", dto.ExprCK)
+	}
+	return statesToExprRec(states, root)
 }
 
 func dataFromExprRec(rec typedef.ExprRec) ExprRec {
@@ -76,6 +83,16 @@ func dataFromExprRec(rec typedef.ExprRec) ExprRec {
 }
 
 func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) {
+	return statesToExprRecVisited(states, st, make(map[int64]struct{}))
+}
+
+func statesToExprRecVisited(states map[int64]State, st State, visiting map[int64]struct{}) (typedef.ExprRec, error) {
+	if _, exists := visiting[st.ExprCK]; exists {
+		return nil, fmt.Errorf("cyclic process type-expression state reference %d", st.ExprCK)
+	}
+	visiting[st.ExprCK] = struct{}{}
+	defer delete(visiting, st.ExprCK)
+
 	exprCK, err := contkey.ConvertFromInt(st.ExprCK)
 	if err != nil {
 		return nil, err
@@ -90,21 +107,27 @@ func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) 
 		}
 		return typedef.LinkRec{ExprCK: exprCK, TypeQN: typeQN}, nil
 	case TensorKind:
-		b, err := statesToExprRec(states, states[st.Spec.Tensor.ValExprCK])
+		if st.Spec.Tensor == nil {
+			return nil, fmt.Errorf("process tensor state %d is missing its payload", st.ExprCK)
+		}
+		b, err := stateToExprRec(states, st.Spec.Tensor.ValExprCK, visiting)
 		if err != nil {
 			return nil, err
 		}
-		c, err := statesToExprRec(states, states[st.Spec.Tensor.ContExprCK])
+		c, err := stateToExprRec(states, st.Spec.Tensor.ContExprCK, visiting)
 		if err != nil {
 			return nil, err
 		}
 		return typedef.TensorRec{ExprCK: exprCK, Val: b, Cont: c}, nil
 	case LolliKind:
-		y, err := statesToExprRec(states, states[st.Spec.Lolli.ValExprCK])
+		if st.Spec.Lolli == nil {
+			return nil, fmt.Errorf("process lolli state %d is missing its payload", st.ExprCK)
+		}
+		y, err := stateToExprRec(states, st.Spec.Lolli.ValExprCK, visiting)
 		if err != nil {
 			return nil, err
 		}
-		z, err := statesToExprRec(states, states[st.Spec.Lolli.ContExprCK])
+		z, err := stateToExprRec(states, st.Spec.Lolli.ContExprCK, visiting)
 		if err != nil {
 			return nil, err
 		}
@@ -112,7 +135,7 @@ func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) 
 	case PlusKind:
 		choices := make(map[uniqsym.ADT]typedef.ExprRec, len(st.Spec.Plus))
 		for _, ch := range st.Spec.Plus {
-			choice, err := statesToExprRec(states, states[ch.ContExprCK])
+			choice, err := stateToExprRec(states, ch.ContExprCK, visiting)
 			if err != nil {
 				return nil, err
 			}
@@ -120,13 +143,19 @@ func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) 
 			if err != nil {
 				return nil, err
 			}
+			if _, exists := choices[label]; exists {
+				return nil, fmt.Errorf("duplicate process choice label %q", uniqsym.ConvertToString(label))
+			}
+			if _, exists := choices[label]; exists {
+				return nil, fmt.Errorf("duplicate process choice label %q", uniqsym.ConvertToString(label))
+			}
 			choices[label] = choice
 		}
 		return typedef.PlusRec{ExprCK: exprCK, Choices: choices}, nil
 	case WithKind:
 		choices := make(map[uniqsym.ADT]typedef.ExprRec, len(st.Spec.With))
 		for _, ch := range st.Spec.With {
-			choice, err := statesToExprRec(states, states[ch.ContExprCK])
+			choice, err := stateToExprRec(states, ch.ContExprCK, visiting)
 			if err != nil {
 				return nil, err
 			}
@@ -138,8 +167,16 @@ func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) 
 		}
 		return typedef.WithRec{ExprCK: exprCK, Choices: choices}, nil
 	default:
-		panic(errUnexpectedKind(st.K))
+		return nil, errUnexpectedKind(st.K)
 	}
+}
+
+func stateToExprRec(states map[int64]State, exprCK int64, visiting map[int64]struct{}) (typedef.ExprRec, error) {
+	state, exists := states[exprCK]
+	if !exists {
+		return nil, fmt.Errorf("missing process type-expression state %d", exprCK)
+	}
+	return statesToExprRecVisited(states, state, visiting)
 }
 
 func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {

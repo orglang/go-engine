@@ -1,7 +1,7 @@
 package uniqsym
 
 import (
-	"fmt"
+	"errors"
 	"hash/fnv"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
@@ -36,7 +36,7 @@ func (a ADT) NS() ADT {
 
 func (a ADT) Key() (contkey.ADT, error) {
 	if !a.valid() {
-		return contkey.Zero, fmt.Errorf("invalid empty qualified symbol")
+		return contkey.Zero, errors.New("invalid empty qualified symbol")
 	}
 	h := fnv.New32a()
 	_, err := h.Write([]byte(ConvertToString(a)))

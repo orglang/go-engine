@@ -1,6 +1,11 @@
 package proc
 
-import "orglang/go-engine/test/fixture"
+import (
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+
+	"orglang/go-engine/test/fixture"
+)
 
 type DescRef struct {
 	DescID string `json:"desc_id"`
@@ -21,10 +26,31 @@ type TermDeclResp struct {
 	DescRef DescRef `json:"desc_ref"`
 }
 
+// CmpOptions returns comparison options for server-generated fields.
+func (DescResp) CmpOptions() cmp.Options {
+	return cmp.Options{cmpopts.IgnoreFields(DescRef{}, "DescID")}
+}
+
 type TypeDefSnap struct {
 	TypeID  string      `json:"type_id"`
 	DescRef DescRef     `json:"desc_ref"`
 	Spec    TypeDefSpec `json:"spec"`
+}
+
+// CmpOptions returns comparison options for server-generated fields.
+func (TypeDefResp) CmpOptions() cmp.Options {
+	return cmp.Options{
+		cmpopts.IgnoreFields(TypeDefResp{}, "TypeID"),
+		cmpopts.IgnoreFields(DescRef{}, "DescID"),
+	}
+}
+
+// CmpOptions returns comparison options for server-generated fields.
+func (TermDeclResp) CmpOptions() cmp.Options {
+	return cmp.Options{
+		cmpopts.IgnoreFields(TermDeclResp{}, "TermID"),
+		cmpopts.IgnoreFields(DescRef{}, "DescID"),
+	}
 }
 
 func NewDescRef(opts ...fixture.Option[DescRef]) DescRef {

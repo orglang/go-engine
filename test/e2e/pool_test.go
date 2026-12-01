@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	_ "github.com/jackc/pgx/v5/stdlib"
 
 	"orglang/go-engine/test/fixture/pool"
@@ -108,16 +109,23 @@ func (s *suite) waitClose(t *testing.T) {
 	if createdDesc.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool description: status %d", createdDesc.StatusCode)
 	}
-	desc, err := harness.DecodeJSON[pool.DescResp](createdDesc)
+	gotDesc, err := harness.DecodeJSON[pool.DescResp](createdDesc)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if gotDesc.DescRef.DescID == "" {
+		t.Fatal("create pool description: empty desc_id")
+	}
+	wantDesc := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescRef(pool.WithDescRN(1))))
+	if diff := cmp.Diff(wantDesc, gotDesc, pool.DescRespCmpOptions...); diff != "" {
+		t.Fatalf("create pool description mismatch (-want +got):\n%s", diff)
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
-		desc.DescRef.DescID,
-		&harness.CreatePoolTypeDefinitionParams{Rn: desc.DescRef.DescRN},
+		gotDesc.DescRef.DescID,
+		&harness.CreatePoolTypeDefinitionParams{Rn: gotDesc.DescRef.DescRN},
 		harness.CreatePoolTypeDefinitionJSONRequestBody{Spec: genSpec},
 	)
 	if err != nil {
@@ -126,9 +134,16 @@ func (s *suite) waitClose(t *testing.T) {
 	if createdTypeDef.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool type definition: status %d", createdTypeDef.StatusCode)
 	}
-	typeDef, err := harness.DecodeJSON[pool.TypeDefResp](createdTypeDef)
+	gotTypeDef, err := harness.DecodeJSON[pool.TypeDefResp](createdTypeDef)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if gotTypeDef.TypeID == "" || gotTypeDef.DescRef.DescID == "" {
+		t.Fatal("create pool type definition: empty generated identifier")
+	}
+	wantTypeDef := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(2))))
+	if diff := cmp.Diff(wantTypeDef, gotTypeDef, pool.TypeDefRespCmpOptions...); diff != "" {
+		t.Fatalf("create pool type definition mismatch (-want +got):\n%s", diff)
 	}
 
 	termName, execQN := "pool-term-qn", "pool-exec-qn"
@@ -137,8 +152,8 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDecl, err := s.api.CreatePoolTermDeclaration(
 		t.Context(),
-		desc.DescRef.DescID,
-		&harness.CreatePoolTermDeclarationParams{Rn: typeDef.DescRef.DescRN},
+		gotDesc.DescRef.DescID,
+		&harness.CreatePoolTermDeclarationParams{Rn: gotTypeDef.DescRef.DescRN},
 		harness.CreatePoolTermDeclarationJSONRequestBody{
 			TermName: termName,
 			LiabVar:  harness.AnyTermVarSpec{CommPh: liabPH, TypeQn: typeQN},
@@ -153,8 +168,16 @@ func (s *suite) waitClose(t *testing.T) {
 	if createdDecl.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool declaration: status %d", createdDecl.StatusCode)
 	}
-	if _, err := harness.DecodeJSON[pool.TermDeclResp](createdDecl); err != nil {
+	gotDecl, err := harness.DecodeJSON[pool.TermDeclResp](createdDecl)
+	if err != nil {
 		t.Fatal(err)
+	}
+	if gotDecl.TermID == "" || gotDecl.DescRef.DescID == "" {
+		t.Fatal("create pool declaration: empty generated identifier")
+	}
+	wantDecl := pool.NewTermDeclResp(pool.WithTermDeclRespRef(pool.NewDescRef(pool.WithDescRN(3))))
+	if diff := cmp.Diff(wantDecl, gotDecl, pool.TermDeclRespCmpOptions...); diff != "" {
+		t.Fatalf("create pool declaration mismatch (-want +got):\n%s", diff)
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
@@ -171,13 +194,20 @@ func (s *suite) waitClose(t *testing.T) {
 	if createdExec.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool execution: status %d", createdExec.StatusCode)
 	}
-	execRef, err := harness.DecodeJSON[pool.ExecRootRef](createdExec)
+	gotExec, err := harness.DecodeJSON[pool.ExecRootRef](createdExec)
 	if err != nil {
 		t.Fatal(err)
 	}
+	if gotExec.ExecID == "" {
+		t.Fatal("create pool execution: empty exec_id")
+	}
+	wantExec := pool.NewExecRootRef()
+	if diff := cmp.Diff(wantExec, gotExec, pool.ExecRootRefCmpOptions...); diff != "" {
+		t.Fatalf("create pool execution mismatch (-want +got):\n%s", diff)
+	}
 
 	stepResp, err := s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
-		RootRef: harness.AnyExecRootRef{ExecId: execRef.ExecID, ExecRn: execRef.ExecRN},
+		RootRef: harness.AnyExecRootRef{ExecId: gotExec.ExecID, ExecRn: gotExec.ExecRN},
 		PoolExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
 			return expr.FromPoolTermAcquireSpec(harness.PoolTermAcquireSpec{
 				CommPh: assetPH,
@@ -206,7 +236,7 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	stepResp, err = s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
-		RootRef: harness.AnyExecRootRef{ExecId: execRef.ExecID, ExecRn: execRef.ExecRN},
+		RootRef: harness.AnyExecRootRef{ExecId: gotExec.ExecID, ExecRn: gotExec.ExecRN},
 		PoolExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
 			return expr.FromPoolTermAcceptSpec(harness.PoolTermAcceptSpec{
 				CommPh: liabPH,

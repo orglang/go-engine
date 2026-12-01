@@ -1,13 +1,13 @@
 package proc
 
-type Option[T any] func(*T)
+import "orglang/go-engine/test/fixture"
 
 type TypeDefSpec struct {
 	TypeName string   `json:"type_name"`
 	TypeExpr TypeExpr `json:"type_expr"`
 }
 
-func NewTypeDefSpec(options ...Option[TypeDefSpec]) TypeDefSpec {
+func NewTypeDefSpec(options ...fixture.Option[TypeDefSpec]) TypeDefSpec {
 	spec := TypeDefSpec{
 		TypeName: "test-type-1",
 		TypeExpr: NewTypeExpr(),
@@ -18,13 +18,13 @@ func NewTypeDefSpec(options ...Option[TypeDefSpec]) TypeDefSpec {
 	return spec
 }
 
-func WithTypeName(name string) Option[TypeDefSpec] {
+func WithTypeName(name string) fixture.Option[TypeDefSpec] {
 	return func(spec *TypeDefSpec) {
 		spec.TypeName = name
 	}
 }
 
-func WithTypeExpr(expr TypeExpr) Option[TypeDefSpec] {
+func WithTypeExpr(expr TypeExpr) fixture.Option[TypeDefSpec] {
 	return func(spec *TypeDefSpec) {
 		spec.TypeExpr = expr
 	}

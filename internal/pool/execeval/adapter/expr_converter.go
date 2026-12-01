@@ -114,6 +114,6 @@ func DataToExprRec(dto ExprRec) (compexpr.ExprRec, error) {
 		}
 		return DataToDetachRec(dto.Detach)
 	default:
-		panic(fmt.Errorf("expr kind unexpected: %v", dto.K))
+		return nil, fmt.Errorf("expr kind unexpected: %v", dto.K)
 	}
 }

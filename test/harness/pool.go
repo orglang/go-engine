@@ -9,63 +9,63 @@ import (
 // NewPoolTypeExprSpec converts an independent pool fixture expression into
 // the generated API client's union request model.
 func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
-	var result PoolTypeExprSpec
+	var res PoolTypeExprSpec
 
 	switch expr.Kind {
 	case "one":
-		if err := result.FromPoolTypeOneSpec(PoolTypeOneSpec{}); err != nil {
-			return result, err
+		if err := res.FromPoolTypeOneSpec(PoolTypeOneSpec{}); err != nil {
+			return res, err
 		}
 	case "link":
 		if expr.Link == nil {
-			return result, fmt.Errorf("pool type expression %q requires a link", expr.Kind)
+			return res, fmt.Errorf("pool type expression %q requires a link", expr.Kind)
 		}
-		if err := result.FromPoolTypeLinkSpec(PoolTypeLinkSpec{
+		if err := res.FromPoolTypeLinkSpec(PoolTypeLinkSpec{
 			Link: AnyTypeLinkSpec{TypeQn: expr.Link.TypeQn},
 		}); err != nil {
-			return result, err
+			return res, err
 		}
 	case "up", "down":
 		if expr.ContExpr == nil {
-			return result, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
+			return res, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
 		}
-		contExpr, err := NewPoolTypeExprSpec(*expr.ContExpr)
+		cont, err := NewPoolTypeExprSpec(*expr.ContExpr)
 		if err != nil {
-			return result, err
+			return res, err
 		}
 		if expr.Kind == "up" {
-			err = result.FromPoolTypeUpSpec(PoolTypeUpSpec{ContExpr: contExpr})
+			err = res.FromPoolTypeUpSpec(PoolTypeUpSpec{ContExpr: cont})
 		} else {
-			err = result.FromPoolTypeDownSpec(PoolTypeDownSpec{ContExpr: contExpr})
+			err = res.FromPoolTypeDownSpec(PoolTypeDownSpec{ContExpr: cont})
 		}
 		if err != nil {
-			return result, err
+			return res, err
 		}
 	case "with", "plus":
 		if expr.ContExpr == nil {
-			return result, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
+			return res, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
 		}
-		contExpr, err := NewPoolTypeExprSpec(*expr.ContExpr)
+		cont, err := NewPoolTypeExprSpec(*expr.ContExpr)
 		if err != nil {
-			return result, err
+			return res, err
 		}
 		if expr.Kind == "with" {
-			err = result.FromPoolTypeWithSpec(PoolTypeWithSpec{
+			err = res.FromPoolTypeWithSpec(PoolTypeWithSpec{
 				ProcQns:  expr.ProcQns,
-				ContExpr: contExpr,
+				ContExpr: cont,
 			})
 		} else {
-			err = result.FromPoolTypePlusSpec(PoolTypePlusSpec{
+			err = res.FromPoolTypePlusSpec(PoolTypePlusSpec{
 				ProcQns:  expr.ProcQns,
-				ContExpr: contExpr,
+				ContExpr: cont,
 			})
 		}
 		if err != nil {
-			return result, err
+			return res, err
 		}
 	default:
-		return result, fmt.Errorf("unknown pool type expression kind %q", expr.Kind)
+		return res, fmt.Errorf("unknown pool type expression kind %q", expr.Kind)
 	}
 
-	return result, nil
+	return res, nil
 }

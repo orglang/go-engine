@@ -24,8 +24,8 @@ func TestDataFromExprRecSortsUnorderedSpawnProcessNames(t *testing.T) {
 	}
 
 	dto, err := dataFromExprRec(termdef.ExprSpawnRec{
-		ExprCK: contkey.One,
-		ProcTermQN: proc,
+		ExprCK:      contkey.One,
+		ProcTermQN:  proc,
 		ProcExecQNs: []uniqsym.ADT{second, first},
 	})
 	if err != nil {

@@ -39,8 +39,8 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
 	descID, descRN := createPoolDescription(t, client, descNS)
 
-	var expr harness.PoolTypeExprSpec
-	require.NoError(t, expr.FromPoolTypeOneSpec(harness.PoolTypeOneSpec{}))
+	expr, err := harness.NewPoolTypeExprSpec(pool.NewTypeExpr())
+	require.NoError(t, err)
 	typeDefinitionBody := harness.CreatePoolTypeDefinitionJSONRequestBody{
 		Spec: harness.PoolTypeDefSpec{TypeName: "Provider", Expr: expr},
 	}

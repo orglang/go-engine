@@ -2,9 +2,9 @@ package pool
 
 type Option[T any] func(*T)
 
-// TypeDefinitionSpec is the request-side shape used when generated union
+// TypeDefSpec is the request-side shape used when generated union
 // request models are inconvenient to construct in tests.
-type TypeDefinitionSpec struct {
+type TypeDefSpec struct {
 	TypeName string   `json:"type_name"`
 	Expr     TypeExpr `json:"expr"`
 }
@@ -20,15 +20,11 @@ type TypeLink struct {
 	TypeQn string `json:"type_qn"`
 }
 
-func NewTypeDefinitionSpec() TypeDefinitionSpec {
-	return TypeDefinitionSpec{
+func NewTypeDefSpec(options ...Option[TypeDefSpec]) TypeDefSpec {
+	spec := TypeDefSpec{
 		TypeName: "test-type-1",
 		Expr:     NewTypeExpr(),
 	}
-}
-
-func NewTypeDefinitionSpecWith(options ...Option[TypeDefinitionSpec]) TypeDefinitionSpec {
-	spec := NewTypeDefinitionSpec()
 	for _, option := range options {
 		option(&spec)
 	}
@@ -39,14 +35,14 @@ func NewTypeExpr() TypeExpr {
 	return TypeExpr{Kind: "one"}
 }
 
-func WithTypeName(name string) Option[TypeDefinitionSpec] {
-	return func(spec *TypeDefinitionSpec) {
+func WithTypeName(name string) Option[TypeDefSpec] {
+	return func(spec *TypeDefSpec) {
 		spec.TypeName = name
 	}
 }
 
-func WithTypeExpr(expr TypeExpr) Option[TypeDefinitionSpec] {
-	return func(spec *TypeDefinitionSpec) {
+func WithTypeExpr(expr TypeExpr) Option[TypeDefSpec] {
+	return func(spec *TypeDefSpec) {
 		spec.Expr = expr
 	}
 }

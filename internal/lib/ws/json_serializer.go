@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"io"
 
-	jsonv2 "encoding/json/v2"
 	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 
 	"github.com/labstack/echo/v5"
 )

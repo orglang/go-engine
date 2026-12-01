@@ -19,7 +19,7 @@ func TestPoolTypeExprValidateRejectsDuplicateProcessQualifiedNames(t *testing.T)
 	}
 	var expr PoolTypeExprSpec
 	if err := expr.FromPoolTypePlusSpec(PoolTypePlusSpec{
-		ProcQns: []string{"ProcA", "ProcA"},
+		ProcQns:  []string{"ProcA", "ProcA"},
 		ContExpr: cont,
 	}); err != nil {
 		t.Fatal(err)

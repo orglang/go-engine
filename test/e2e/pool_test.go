@@ -2,7 +2,6 @@ package e2e
 
 import (
 	"database/sql"
-	"encoding/json"
 	"fmt"
 	"net/http"
 	"testing"
@@ -59,29 +58,14 @@ func (s *suite) beforeEach(t *testing.T) {
 	}
 }
 
-func poolTermExpr(kind string, value any) harness.PoolTermExprSpec {
-	return decodeUnion[harness.PoolTermExprSpec](kind, value)
-}
+func poolTermExpr(t *testing.T, setVariant func(*harness.PoolTermExprSpec) error) harness.PoolTermExprSpec {
+	t.Helper()
 
-func decodeUnion[T any](kind string, value any) T {
-	var result T
-	payload, err := json.Marshal(value)
-	if err != nil {
-		panic(err)
+	var expr harness.PoolTermExprSpec
+	if err := setVariant(&expr); err != nil {
+		t.Fatal(err)
 	}
-	var fields map[string]json.RawMessage
-	if err := json.Unmarshal(payload, &fields); err != nil {
-		panic(err)
-	}
-	fields["kind"], _ = json.Marshal(kind)
-	payload, err = json.Marshal(fields)
-	if err != nil {
-		panic(err)
-	}
-	if err := json.Unmarshal(payload, &result); err != nil {
-		panic(err)
-	}
-	return result
+	return expr
 }
 
 func (s *suite) waitClose(t *testing.T) {
@@ -194,13 +178,19 @@ func (s *suite) waitClose(t *testing.T) {
 
 	stepped, err := s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
 		RootRef: harness.AnyExecRootRef{ExecId: poolExecRef.ExecID, ExecRn: poolExecRef.ExecRN},
-		PoolExpr: poolTermExpr("acquire", harness.PoolTermAcquireSpec{
-			CommPh: poolAssetPH,
-			ContExpr: poolTermExpr("hire", harness.PoolTermHireSpec{
-				CommPh:   poolAssetPH,
-				ProcQn:   closerProcQN,
-				ContExpr: poolTermExpr("release", harness.PoolTermReleaseSpec{CommPh: poolAssetPH}),
-			}),
+		PoolExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
+			return expr.FromPoolTermAcquireSpec(harness.PoolTermAcquireSpec{
+				CommPh: poolAssetPH,
+				ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
+					return expr.FromPoolTermHireSpec(harness.PoolTermHireSpec{
+						CommPh:   poolAssetPH,
+						ProcQn:   closerProcQN,
+						ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
+							return expr.FromPoolTermReleaseSpec(harness.PoolTermReleaseSpec{CommPh: poolAssetPH})
+						}),
+					})
+				}),
+			})
 		}),
 	})
 	if err != nil {
@@ -217,13 +207,19 @@ func (s *suite) waitClose(t *testing.T) {
 
 	stepped, err = s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
 		RootRef: harness.AnyExecRootRef{ExecId: poolExecRef.ExecID, ExecRn: poolExecRef.ExecRN},
-		PoolExpr: poolTermExpr("accept", harness.PoolTermAcceptSpec{
-			CommPh: poolLiabPH,
-			ContExpr: poolTermExpr("apply", harness.PoolTermApplySpec{
-				CommPh:   poolLiabPH,
-				ProcQn:   closerProcQN,
-				ContExpr: poolTermExpr("detach", harness.PoolTermDetachSpec{CommPh: poolLiabPH}),
-			}),
+		PoolExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
+			return expr.FromPoolTermAcceptSpec(harness.PoolTermAcceptSpec{
+				CommPh: poolLiabPH,
+				ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
+					return expr.FromPoolTermApplySpec(harness.PoolTermApplySpec{
+						CommPh:   poolLiabPH,
+						ProcQn:   closerProcQN,
+						ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
+							return expr.FromPoolTermDetachSpec(harness.PoolTermDetachSpec{CommPh: poolLiabPH})
+						}),
+					})
+				}),
+			})
 		}),
 	})
 	if err != nil {

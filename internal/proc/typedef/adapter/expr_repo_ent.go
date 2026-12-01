@@ -24,7 +24,10 @@ type exprDaoEnt struct {
 
 func (dao *exprDaoEnt) AddExprRec(ctx context.Context, conn tx.Conn, rec typedef.ExprRec) error {
 	ckAttr := slog.Any("exprCK", rec.Key())
-	dto := dataFromExprRec(rec)
+	dto, err := dataFromExprRec(rec)
+	if err != nil {
+		return err
+	}
 	builders := make([]*ent.TypeExprCreate, 0, len(dto.States))
 	for _, st := range dto.States {
 		builders = append(builders, dao.client.TypeExpr.Create().

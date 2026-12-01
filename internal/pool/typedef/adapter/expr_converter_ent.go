@@ -11,50 +11,9 @@ import (
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 )
 
-func dataFromExprRef(ref typedef.ExprRef) ExprRef {
-	if ref == nil {
-		panic("can't be nil")
-	}
-	exprCK := contkey.ConvertToInt(ref.Key())
-	switch ref.(type) {
-	case typedef.OneRef, typedef.OneRec:
-		return ExprRef{K: OneKind, ExprCK: exprCK}
-	case typedef.LinkRef, typedef.LinkRec:
-		return ExprRef{K: LinkKind, ExprCK: exprCK}
-	case typedef.PlusRef, typedef.PlusRec:
-		return ExprRef{K: PlusKind, ExprCK: exprCK}
-	case typedef.WithRef, typedef.WithRec:
-		return ExprRef{K: WithKind, ExprCK: exprCK}
-	default:
-		panic(typedef.ErrRefTypeUnexpected(ref))
-	}
-}
-
-func dataToExprRef(dto ExprRef) (typedef.ExprRef, error) {
-	exprCK, err := contkey.ConvertFromInt(dto.ExprCK)
-	if err != nil {
-		return nil, err
-	}
-	switch dto.K {
-	case OneKind:
-		return typedef.OneRef{ExprCK: exprCK}, nil
-	case LinkKind:
-		return typedef.LinkRef{ExprCK: exprCK}, nil
-	case PlusKind:
-		return typedef.PlusRef{ExprCK: exprCK}, nil
-	case WithKind:
-		return typedef.WithRef{ExprCK: exprCK}, nil
-	default:
-		panic(errExprKindUnexpected(dto.K))
-	}
-}
-
 func dataToExprRec(dto ExprRec) (typedef.ExprRec, error) {
 	states := make(map[int64]State, len(dto.States))
 	for _, state := range dto.States {
-		if _, exists := states[state.ExprCK]; exists {
-			return nil, fmt.Errorf("duplicate pool type-expression state ID %d", state.ExprCK)
-		}
 		states[state.ExprCK] = state
 	}
 	root, exists := states[dto.ExprCK]

@@ -25,11 +25,6 @@ type TypeDefSnapshot struct {
 	Spec    TypeDefSpec `json:"spec"`
 }
 
-type TypeDefSpec struct {
-	TypeName string   `json:"type_name"`
-	TypeExpr TypeExpr `json:"type_expr"`
-}
-
 func NewDescRef(options ...Option[DescRef]) DescRef {
 	ref := DescRef{DescID: "test-desc-1", DescRN: 1}
 	for _, option := range options {

@@ -183,8 +183,8 @@ func (s *suite) waitClose(t *testing.T) {
 				CommPh: poolAssetPH,
 				ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
 					return expr.FromPoolTermHireSpec(harness.PoolTermHireSpec{
-						CommPh:   poolAssetPH,
-						ProcQn:   closerProcQN,
+						CommPh: poolAssetPH,
+						ProcQn: closerProcQN,
 						ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
 							return expr.FromPoolTermReleaseSpec(harness.PoolTermReleaseSpec{CommPh: poolAssetPH})
 						}),
@@ -212,8 +212,8 @@ func (s *suite) waitClose(t *testing.T) {
 				CommPh: poolLiabPH,
 				ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
 					return expr.FromPoolTermApplySpec(harness.PoolTermApplySpec{
-						CommPh:   poolLiabPH,
-						ProcQn:   closerProcQN,
+						CommPh: poolLiabPH,
+						ProcQn: closerProcQN,
 						ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
 							return expr.FromPoolTermDetachSpec(harness.PoolTermDetachSpec{CommPh: poolLiabPH})
 						}),

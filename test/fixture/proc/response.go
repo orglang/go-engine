@@ -22,8 +22,8 @@ type TermDeclResp struct {
 }
 
 type TypeDefSnap struct {
-	TypeID  string     `json:"type_id"`
-	DescRef DescRef    `json:"desc_ref"`
+	TypeID  string      `json:"type_id"`
+	DescRef DescRef     `json:"desc_ref"`
 	Spec    TypeDefSpec `json:"spec"`
 }
 

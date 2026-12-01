@@ -9,7 +9,7 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
-	poolfixture "orglang/go-engine/test/fixture/pool"
+	"orglang/go-engine/test/fixture/pool"
 	"orglang/go-engine/test/harness"
 )
 
@@ -91,18 +91,18 @@ func (s *suite) waitClose(t *testing.T) {
 	typeName := "pool-type"
 	poolTypeQN := descNS + "." + typeName
 
-	fixtureTypeSpec := poolfixture.NewTypeDefSpec(
-		poolfixture.WithTypeName(typeName),
-		poolfixture.WithTypeExpr(poolfixture.TypeExpr{
+	fixtureTypeSpec := pool.NewTypeDefSpec(
+		pool.WithTypeName(typeName),
+		pool.WithTypeExpr(pool.TypeExpr{
 			Kind: "up",
-			ContExpr: &poolfixture.TypeExpr{
+			ContExpr: &pool.TypeExpr{
 				Kind:    "with",
 				ProcQns: []string{closerProcQN, waiterProcQN},
-				ContExpr: &poolfixture.TypeExpr{
+				ContExpr: &pool.TypeExpr{
 					Kind: "down",
-					ContExpr: &poolfixture.TypeExpr{
+					ContExpr: &pool.TypeExpr{
 						Kind: "link",
-						Link: &poolfixture.TypeLink{TypeQn: poolTypeQN},
+						Link: &pool.TypeLink{TypeQn: poolTypeQN},
 					},
 				},
 			},
@@ -124,7 +124,7 @@ func (s *suite) waitClose(t *testing.T) {
 	if createdDescription.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool description: status %d", createdDescription.StatusCode)
 	}
-	description, err := harness.DecodeJSON[poolfixture.DescResp](createdDescription)
+	description, err := harness.DecodeJSON[pool.DescResp](createdDescription)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -142,7 +142,7 @@ func (s *suite) waitClose(t *testing.T) {
 	if createdType.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool type definition: status %d", createdType.StatusCode)
 	}
-	typeDefinition, err := harness.DecodeJSON[poolfixture.TypeDefResp](createdType)
+	typeDefinition, err := harness.DecodeJSON[pool.TypeDefResp](createdType)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -169,7 +169,7 @@ func (s *suite) waitClose(t *testing.T) {
 	if createdDeclaration.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool declaration: status %d", createdDeclaration.StatusCode)
 	}
-	if _, err := harness.DecodeJSON[poolfixture.TermDeclResp](createdDeclaration); err != nil {
+	if _, err := harness.DecodeJSON[pool.TermDeclResp](createdDeclaration); err != nil {
 		t.Fatal(err)
 	}
 
@@ -187,7 +187,7 @@ func (s *suite) waitClose(t *testing.T) {
 	if createdExecution.StatusCode != http.StatusCreated {
 		t.Fatalf("create pool execution: status %d", createdExecution.StatusCode)
 	}
-	poolExecRef, err := harness.DecodeJSON[poolfixture.ExecRootRef](createdExecution)
+	poolExecRef, err := harness.DecodeJSON[pool.ExecRootRef](createdExecution)
 	if err != nil {
 		t.Fatal(err)
 	}

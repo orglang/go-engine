@@ -1,7 +1,6 @@
 package adapter
 
 import (
-	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -13,17 +12,14 @@ import (
 	termdef "orglang/go-engine/internal/proc/termdef/core"
 )
 
-func dataFromExprRec(rec termdef.ExprRec) (dto ExprData, err error) {
-	if rec == nil {
-		return ExprData{}, errors.New("nil process Definition record")
-	}
+func dataFromExprRec(rec termdef.ExprRec) ExprData {
 	defer func() {
 		if recovered := recover(); recovered != nil {
 			dto = ExprData{}
 			err = fmt.Errorf("convert process Definition record: %v", recovered)
 		}
 	}()
-	dto = ExprData{ExprCK: contkey.ConvertToInt(rec.ContentKey())}
+	dto := ExprData{ExprCK: contkey.ConvertToInt(rec.ContentKey())}
 	statesFromExprRec(0, rec, &dto)
 	return dto, nil
 }

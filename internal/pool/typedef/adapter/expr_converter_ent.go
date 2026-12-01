@@ -1,6 +1,7 @@
 package adapter
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 
@@ -65,7 +66,7 @@ func dataToExprRec(dto ExprRec) (typedef.ExprRec, error) {
 
 func dataFromExprRec(rec typedef.ExprRec) (ExprRec, error) {
 	if rec == nil {
-		return ExprRec{}, fmt.Errorf("nil pool type-expression record")
+		return ExprRec{}, errors.New("nil pool type-expression record")
 	}
 	dto := &ExprRec{
 		ExprCK: contkey.ConvertToInt(rec.Key()),

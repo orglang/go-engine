@@ -28,3 +28,10 @@ func mustUniqsym(t *testing.T, value string) uniqsym.ADT {
 	}
 	return got
 }
+
+func TestConvertToNullStringMapsEmptyValueToNull(t *testing.T) {
+	var empty uniqsym.ADT
+	if got := ConvertToNullString(empty); got.Valid {
+		t.Fatalf("ConvertToNullString(empty) = %+v, want NULL", got)
+	}
+}

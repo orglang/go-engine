@@ -24,7 +24,7 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)
 
-	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription)
+	description, err := harness.DecodeJSON[poolfixture.DescResp](createdDescription)
 	require.NoError(t, err)
 	require.NotEmpty(t, description.DescRef.DescID)
 	require.EqualValues(t, 1, description.DescRef.DescRN)
@@ -50,7 +50,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode)
 
-	typeDefinition, err := harness.DecodeJSON[poolfixture.TypeDefinitionResponse](createdTypeDefinition)
+	typeDefinition, err := harness.DecodeJSON[poolfixture.TypeDefResp](createdTypeDefinition)
 	require.NoError(t, err)
 	require.NotEmpty(t, typeDefinition.TypeID)
 	require.Equal(t, descID, typeDefinition.DescRef.DescID)
@@ -74,7 +74,7 @@ func createPoolDescription(t *testing.T, client *harness.Client, descNS string) 
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)
 
-	description, err := harness.DecodeJSON[poolfixture.DescriptionResponse](createdDescription)
+	description, err := harness.DecodeJSON[poolfixture.DescResp](createdDescription)
 	require.NoError(t, err)
 	return description.DescRef.DescID, description.DescRef.DescRN
 }

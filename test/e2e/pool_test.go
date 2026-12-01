@@ -77,20 +77,20 @@ func (s *suite) waitClose(t *testing.T) {
 
 	typeSpec := pool.NewTypeDefSpec(
 		pool.WithTypeName(typeName),
-		pool.WithTypeExpr(pool.TypeExpr{
-			Kind: "up",
-			ContExpr: &pool.TypeExpr{
-				Kind:    "with",
-				ProcQns: []string{closerQN, waiterQN},
-				ContExpr: &pool.TypeExpr{
-					Kind: "down",
-					ContExpr: &pool.TypeExpr{
-						Kind: "link",
-						Link: &pool.TypeLink{TypeQn: typeQN},
-					},
-				},
-			},
-		}),
+		pool.WithTypeExpr(pool.NewTypeExpr(
+			pool.WithExprKind("up"),
+			pool.WithExprContExpr(pool.NewTypeExpr(
+				pool.WithExprKind("with"),
+				pool.WithExprProcQns(closerQN, waiterQN),
+				pool.WithExprContExpr(pool.NewTypeExpr(
+					pool.WithExprKind("down"),
+					pool.WithExprContExpr(pool.NewTypeExpr(
+						pool.WithExprKind("link"),
+						pool.WithExprLink(pool.NewTypeLink(pool.WithTypeLinkQn(typeQN))),
+					)),
+				)),
+			)),
+		)),
 	)
 	genExpr, err := harness.NewPoolTypeExprSpec(typeSpec.Expr)
 	if err != nil {

@@ -26,3 +26,12 @@ func TestConvertOptionToNullInt(t *testing.T) {
 		})
 	}
 }
+
+func TestConvertFromNullIntMapsNullToZero(t *testing.T) {
+	if got := ConvertFromNullInt(sql.NullInt64{}); got != seqnum.Zero {
+		t.Fatalf("ConvertFromNullInt(NULL) = %v, want Zero", got)
+	}
+	if got := ConvertFromNullInt(sql.NullInt64{Int64: 0, Valid: true}); got != seqnum.Zero {
+		t.Fatalf("ConvertFromNullInt(0) = %v, want Zero", got)
+	}
+}

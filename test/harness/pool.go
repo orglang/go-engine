@@ -19,7 +19,7 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 	case "link":
 		if expr.Link == nil {
 			return result, fmt.Errorf("pool type expression %q requires a link", expr.Kind)
-			}
+		}
 		if err := result.FromPoolTypeLinkSpec(PoolTypeLinkSpec{
 			Link: AnyTypeLinkSpec{TypeQn: expr.Link.TypeQn},
 		}); err != nil {

@@ -29,7 +29,7 @@ func TestIntegrationCreateProcessDescription(t *testing.T) {
 	require.NoError(t, err)
 	require.NotEmpty(t, got.DescRef.DescID)
 	want := procfixture.NewDescResp(procfixture.WithDescRespRef(procfixture.NewDescRef(procfixture.WithDescRN(1))))
-	require.Empty(t, cmp.Diff(want, got, procfixture.DescRespCmpOptions...))
+	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 }
 
 func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
@@ -57,7 +57,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	require.NotEmpty(t, gotTypeDef.TypeID)
 	require.NotEmpty(t, gotTypeDef.DescRef.DescID)
 	wantTypeDef := procfixture.NewTypeDefResp(procfixture.WithTypeDefRespRef(procfixture.NewDescRef(procfixture.WithDescRN(2))))
-	require.Empty(t, cmp.Diff(wantTypeDef, gotTypeDef, procfixture.TypeDefRespCmpOptions...))
+	require.Empty(t, cmp.Diff(wantTypeDef, gotTypeDef, gotTypeDef.CmpOptions()...))
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	gotTypeDefResp, err := client.GetProcessTypeDefinition(t.Context(), gotTypeDef.TypeID, nil)
@@ -139,7 +139,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	require.NotEmpty(t, gotDecl.TermID)
 	require.NotEmpty(t, gotDecl.DescRef.DescID)
 	wantDecl := procfixture.NewTermDeclResp(procfixture.WithTermDeclRespRef(procfixture.NewDescRef(procfixture.WithDescRN(3))))
-	require.Empty(t, cmp.Diff(wantDecl, gotDecl, procfixture.TermDeclRespCmpOptions...))
+	require.Empty(t, cmp.Diff(wantDecl, gotDecl, gotDecl.CmpOptions()...))
 
 	dupResp, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 3}, req)
 	require.NoError(t, err)
@@ -158,7 +158,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	gotNext, err := harness.DecodeJSON[procfixture.TermDeclResp](nextResp)
 	require.NoError(t, err)
 	wantNext := procfixture.NewTermDeclResp(procfixture.WithTermDeclRespRef(procfixture.NewDescRef(procfixture.WithDescRN(4))))
-	require.Empty(t, cmp.Diff(wantNext, gotNext, procfixture.TermDeclRespCmpOptions...))
+	require.Empty(t, cmp.Diff(wantNext, gotNext, gotNext.CmpOptions()...))
 
 	staleResp, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 3}, req)
 	require.NoError(t, err)

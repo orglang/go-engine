@@ -81,6 +81,6 @@ func createPoolDescription(t *testing.T, client *harness.Client, descNS string) 
 	require.NoError(t, err)
 	require.NotEmpty(t, got.DescRef.DescID)
 	want := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescRef(pool.WithDescRN(1))))
-	require.Empty(t, cmp.Diff(want, got, pool.DescRespCmpOptions...))
+	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 	return got.DescRef.DescID, got.DescRef.DescRN
 }

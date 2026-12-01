@@ -6,7 +6,7 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 )
 
 func ConvertRecToRef(rec EvalSnap2) execroot.RootRef {

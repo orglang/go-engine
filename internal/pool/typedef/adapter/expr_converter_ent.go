@@ -6,7 +6,7 @@ import (
 	"slices"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 )

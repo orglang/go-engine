@@ -9,7 +9,7 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/ent"

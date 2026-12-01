@@ -3,7 +3,7 @@ package core
 import (
 	"testing"
 
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 func TestConvertSpecToRecProducesStableChoiceContentKeys(t *testing.T) {

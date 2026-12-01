@@ -7,7 +7,7 @@ import (
 	"github.com/alecthomas/participle/v2"
 	"github.com/alecthomas/participle/v2/lexer"
 
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 	pooltypedef "orglang/go-engine/internal/pool/typedef/core"
 	proctypedef "orglang/go-engine/internal/proc/typedef/core"
 	coreprog "orglang/go-engine/internal/prog/core"

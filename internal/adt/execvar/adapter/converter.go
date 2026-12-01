@@ -11,7 +11,7 @@ import (
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identityadapter "orglang/go-engine/internal/adt/identity/adapter"
 	seqnumadapter "orglang/go-engine/internal/adt/seqnum/adapter"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 	symboladapter "orglang/go-engine/internal/adt/symbol/adapter"
 )
 

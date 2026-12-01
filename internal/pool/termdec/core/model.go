@@ -3,9 +3,9 @@ package core
 import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 type DecSpec struct {

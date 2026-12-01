@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"testing"
 
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 func TestConvertFromNullString(t *testing.T) {

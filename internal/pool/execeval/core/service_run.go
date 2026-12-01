@@ -10,7 +10,7 @@ import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"

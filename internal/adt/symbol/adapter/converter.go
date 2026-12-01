@@ -3,7 +3,7 @@ package adapter
 import (
 	"database/sql"
 
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 )
 
 func ConvertFromNullString(str sql.NullString) (symbol.ADT, error) {

@@ -7,7 +7,7 @@ import (
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/uniqsym"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 	"orglang/go-engine/internal/lib/tx"
 	termdec "orglang/go-engine/internal/pool/termdec/core"
 )

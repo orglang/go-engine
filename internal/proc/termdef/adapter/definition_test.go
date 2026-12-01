@@ -3,7 +3,7 @@ package adapter
 import (
 	"testing"
 
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 	termdef "orglang/go-engine/internal/proc/termdef/core"
 )
 

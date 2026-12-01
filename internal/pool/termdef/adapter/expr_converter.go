@@ -4,8 +4,8 @@ import (
 	"fmt"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 	termdef "orglang/go-engine/internal/pool/termdef/core"
 )
 

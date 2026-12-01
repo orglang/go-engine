@@ -6,7 +6,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 	typedef "orglang/go-engine/internal/pool/typedef/core"

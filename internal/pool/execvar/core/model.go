@@ -2,7 +2,7 @@ package core
 
 import (
 	execvar "orglang/go-engine/internal/adt/execvar/core"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 )
 
 type VarSpec = execvar.VarSpec

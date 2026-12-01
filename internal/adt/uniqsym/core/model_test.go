@@ -1,9 +1,9 @@
-package uniqsym
+package core
 
 import (
 	"testing"
 
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 )
 
 func TestNewAllowsZeroSymbol(t *testing.T) {

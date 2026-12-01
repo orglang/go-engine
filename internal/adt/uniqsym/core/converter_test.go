@@ -1,4 +1,4 @@
-package uniqsym
+package core
 
 import (
 	"strings"

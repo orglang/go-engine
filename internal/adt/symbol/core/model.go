@@ -1,4 +1,4 @@
-package symbol
+package core
 
 import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"

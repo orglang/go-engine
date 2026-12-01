@@ -1,11 +1,11 @@
-package uniqsym
+package core
 
 import (
 	"errors"
 	"hash/fnv"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 )
 
 type ADT struct {

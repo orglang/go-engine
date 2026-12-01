@@ -3,8 +3,8 @@ package descroot
 import (
 	"testing"
 
-	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 func TestNew(t *testing.T) {

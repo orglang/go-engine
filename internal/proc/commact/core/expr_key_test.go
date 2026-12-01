@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
+	uniqsym "orglang/go-engine/internal/adt/uniqsym/core"
 )
 
 func TestExprContentKeyIncludesLabContinuation(t *testing.T) {

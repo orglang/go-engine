@@ -1,10 +1,10 @@
-package uniqsym
+package core
 
 import (
 	"fmt"
 	"strings"
 
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol/core"
 )
 
 const sep = "."

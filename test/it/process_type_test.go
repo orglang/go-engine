@@ -47,11 +47,11 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdTypeDefDef, err := client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: descRN}, typeDefReq)
+	createdTypeDef, err := client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: descRN}, typeDefReq)
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdTypeDefDef.StatusCode)
+	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
 
-	typeDef, err := harness.DecodeJSON[procfixture.TypeDefResp](createdTypeDefDef)
+	typeDef, err := harness.DecodeJSON[procfixture.TypeDefResp](createdTypeDef)
 	require.NoError(t, err)
 	require.NotEmpty(t, typeDef.TypeID)
 	require.Equal(t, descID, typeDef.DescRef.DescID)

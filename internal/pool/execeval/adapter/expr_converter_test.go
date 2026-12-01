@@ -52,3 +52,9 @@ func TestDataToExprRejectsUnknownKind(t *testing.T) {
 		t.Fatal("DataToExprRec() error = nil, want unexpected kind error")
 	}
 }
+
+func TestDataFromExprRecRejectsNilRecord(t *testing.T) {
+	if _, err := DataFromExprRec(nil); err == nil {
+		t.Fatal("DataFromExprRec() error = nil, want nil record error")
+	}
+}

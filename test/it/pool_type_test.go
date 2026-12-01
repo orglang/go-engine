@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	poolfixture "orglang/go-engine/test/fixture/pool"
-	harness "orglang/go-engine/test/harness"
+	"orglang/go-engine/test/harness"
 )
 
 func TestIntegrationCreatePoolDescription(t *testing.T) {
@@ -19,6 +19,8 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDescription, err := client.CreatePoolDescription(t.Context(), harness.PoolCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)
@@ -44,6 +46,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 		Spec: harness.PoolTypeDefSpec{TypeName: "Provider", Expr: expr},
 	}
 
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDefinition, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefinitionBody)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode)
@@ -56,7 +59,11 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 
 	staleResponse, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefinitionBody)
 	require.NoError(t, err)
-	defer staleResponse.Body.Close()
+	defer func() {
+		if err := staleResponse.Body.Close(); err != nil {
+			t.Errorf("close stale response body: %v", err)
+		}
+	}()
 	require.Equal(t, http.StatusConflict, staleResponse.StatusCode)
 }
 

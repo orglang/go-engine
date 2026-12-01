@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	procfixture "orglang/go-engine/test/fixture/proc"
-	harness "orglang/go-engine/test/harness"
+	"orglang/go-engine/test/harness"
 )
 
 func TestIntegrationCreateProcessDescription(t *testing.T) {
@@ -20,6 +20,7 @@ func TestIntegrationCreateProcessDescription(t *testing.T) {
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDescription, err := client.CreateProcDescription(t.Context(), harness.ProcCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)
@@ -45,6 +46,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 		Spec: harness.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	}
 
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDefinition, err := client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: descRN}, typeDefinitionBody)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDefinition.StatusCode)
@@ -55,6 +57,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	require.Equal(t, descID, typeDefinition.DescRef.DescID)
 	require.EqualValues(t, 2, typeDefinition.DescRef.DescRN)
 
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	gotTypeDefinition, err := client.GetProcessTypeDefinition(t.Context(), typeDefinition.TypeID, nil)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, gotTypeDefinition.StatusCode)
@@ -70,7 +73,11 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	staleResponse, err := client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: descRN}, typeDefinitionBody)
 	require.NoError(t, err)
-	defer staleResponse.Body.Close()
+	defer func() {
+		if err := staleResponse.Body.Close(); err != nil {
+			t.Errorf("close response body: %v", err)
+		}
+	}()
 	require.Equal(t, http.StatusConflict, staleResponse.StatusCode)
 }
 
@@ -101,7 +108,11 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 		Spec: harness.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	})
 	require.NoError(t, err)
-	defer createdType.Body.Close()
+	defer func() {
+		if err := createdType.Body.Close(); err != nil {
+			t.Errorf("close response body: %v", err)
+		}
+	}()
 	require.Equal(t, http.StatusCreated, createdType.StatusCode)
 
 	providerQN := descNS + ".Provider"
@@ -110,6 +121,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 		LiabVar:   harness.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
 		AssetVars: []harness.AnyTermVarSpec{},
 	}
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDeclaration, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 2}, request)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDeclaration.StatusCode)
@@ -122,10 +134,15 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 
 	duplicate, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 3}, request)
 	require.NoError(t, err)
-	defer duplicate.Body.Close()
+	defer func() {
+		if err := duplicate.Body.Close(); err != nil {
+			t.Errorf("close response body: %v", err)
+		}
+	}()
 	require.Equal(t, http.StatusConflict, duplicate.StatusCode)
 
 	request.TermName = "implementationSecond"
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	next, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 3}, request)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, next.StatusCode)
@@ -135,6 +152,10 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 
 	stale, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 3}, request)
 	require.NoError(t, err)
-	defer stale.Body.Close()
+	defer func() {
+		if err := stale.Body.Close(); err != nil {
+			t.Errorf("close response body: %v", err)
+		}
+	}()
 	require.Equal(t, http.StatusConflict, stale.StatusCode)
 }

@@ -116,6 +116,7 @@ func (s *suite) waitClose(t *testing.T) {
 	if err := json.Unmarshal(payload, &typeSpec); err != nil {
 		t.Fatal(err)
 	}
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDescription, err := s.api.CreatePoolDescription(t.Context(), harness.CreatePoolDescriptionJSONRequestBody{DescNs: descNS})
 	if err != nil {
 		t.Fatal(err)
@@ -128,6 +129,7 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdType, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
 		description.DescRef.DescID,
@@ -148,6 +150,7 @@ func (s *suite) waitClose(t *testing.T) {
 	poolTermName, poolExecQN := "pool-term-qn", "pool-exec-qn"
 	poolTermQN := descNS + "." + poolTermName
 	poolAssetPH, poolLiabPH := "pool-asset-ph", "pool-liab-ph"
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDeclaration, err := s.api.CreatePoolTermDeclaration(
 		t.Context(),
 		description.DescRef.DescID,
@@ -170,6 +173,7 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdExecution, err := s.api.CreatePoolExecution(t.Context(), harness.CreatePoolExecutionJSONRequestBody{
 		TermQn:  poolTermQN,
 		LiabVar: harness.AnyEvalVarSpec{CommPh: poolLiabPH, TermQn: poolExecQN},
@@ -202,7 +206,11 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer stepped.Body.Close()
+	defer func() {
+		if err := stepped.Body.Close(); err != nil {
+			t.Errorf("close step response body: %v", err)
+		}
+	}()
 	if stepped.StatusCode >= http.StatusBadRequest {
 		t.Fatalf("step pool execution: status %d", stepped.StatusCode)
 	}
@@ -221,7 +229,11 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer stepped.Body.Close()
+	defer func() {
+		if err := stepped.Body.Close(); err != nil {
+			t.Errorf("close step response body: %v", err)
+		}
+	}()
 	if stepped.StatusCode >= http.StatusBadRequest {
 		t.Fatalf("step pool execution: status %d", stepped.StatusCode)
 	}

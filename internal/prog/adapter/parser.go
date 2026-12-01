@@ -161,7 +161,12 @@ func poolExprToCore(ast poolExprAST) (pooltypedef.ExprSpec, error) {
 	case "plus", "with":
 		labor := ast.PlusOrWith()
 		qns := make([]uniqsym.ADT, len(labor.ProcQNs))
+		seen := make(map[string]int, len(labor.ProcQNs))
 		for i, value := range labor.ProcQNs {
+			if first, exists := seen[value]; exists {
+				return nil, fmt.Errorf("duplicate process qualified name %q at index %d (first at index %d)", value, i, first)
+			}
+			seen[value] = i
 			qn, err := uniqsym.ConvertFromString(value)
 			if err != nil {
 				return nil, err

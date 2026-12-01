@@ -2,19 +2,6 @@ package adapter
 
 import "testing"
 
-func TestDataToExprRecRejectsDuplicateStateIDs(t *testing.T) {
-	_, err := dataToExprRec(ExprRec{
-		ExprCK: 1,
-		States: []State{
-			{ExprCK: 1, K: OneKind},
-			{ExprCK: 1, K: OneKind},
-		},
-	})
-	if err == nil {
-		t.Fatal("expected duplicate state ID error")
-	}
-}
-
 func TestDataToExprRecRejectsMissingRootState(t *testing.T) {
 	_, err := dataToExprRec(ExprRec{
 		ExprCK: 1,

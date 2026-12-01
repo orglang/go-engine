@@ -6,23 +6,21 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 )
 
-func TestNewRejectsEmptySymbol(t *testing.T) {
-	defer func() {
-		if recover() == nil {
-			t.Fatal("New(symbol.Zero) did not panic")
-		}
-	}()
-	New(symbol.Zero)
+func TestNewAllowsZeroSymbol(t *testing.T) {
+	got := New(symbol.Zero)
+	if got.Sym() != symbol.Zero {
+		t.Fatalf("New(symbol.Zero).Sym() = %q, want zero", got.Sym())
+	}
 }
 
-func TestNewRejectsEmptyNamespace(t *testing.T) {
-	var empty ADT
-	defer func() {
-		if recover() == nil {
-			t.Fatal("empty.New did not panic")
-		}
-	}()
-	empty.New(symbol.New("child"))
+func TestNewAllowsZeroNamespaceAndSymbol(t *testing.T) {
+	var zero ADT
+	if got := zero.New(symbol.New("child")); got.Sym() != symbol.New("child") {
+		t.Fatalf("zero.New(child).Sym() = %q, want child", got.Sym())
+	}
+	if got := New(symbol.New("parent")).New(symbol.Zero); got.Sym() != symbol.Zero {
+		t.Fatalf("parent.New(zero).Sym() = %q, want zero", got.Sym())
+	}
 }
 
 func TestKeyRejectsEmptyValue(t *testing.T) {

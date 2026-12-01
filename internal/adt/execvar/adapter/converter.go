@@ -15,14 +15,17 @@ import (
 	symboladapter "orglang/go-engine/internal/adt/symbol/adapter"
 )
 
-func DataFromVarRec(rec execvar.VarRec) VarRec {
+func DataFromVarRec(rec execvar.VarRec) (VarRec, error) {
+	if rec == nil {
+		return VarRec{}, fmt.Errorf("nil execution variable record")
+	}
 	switch value := rec.(type) {
 	case execvar.StructRec:
-		return DataFromStructRec(value)
+		return DataFromStructRec(value), nil
 	case execvar.LinearRec:
-		return DataFromLinearRec(value)
+		return DataFromLinearRec(value), nil
 	default:
-		panic(execvar.ErrUnexpectedRecType(rec))
+		return VarRec{}, execvar.ErrUnexpectedRecType(rec)
 	}
 }
 

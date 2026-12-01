@@ -2,6 +2,11 @@ package proc
 
 type Option[T any] func(*T)
 
+type TypeDefSpec struct {
+	TypeName string   `json:"type_name"`
+	TypeExpr TypeExpr `json:"type_expr"`
+}
+
 func NewTypeDefSpec(options ...Option[TypeDefSpec]) TypeDefSpec {
 	spec := TypeDefSpec{
 		TypeName: "test-type-1",

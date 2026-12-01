@@ -1,6 +1,6 @@
 package pool
 
-type Option[T any] func(*T)
+import "orglang/go-engine/test/fixture"
 
 // TypeDefSpec is the request-side shape used when generated union
 // request models are inconvenient to construct in tests.
@@ -20,7 +20,7 @@ type TypeLink struct {
 	TypeQn string `json:"type_qn"`
 }
 
-func NewTypeDefSpec(options ...Option[TypeDefSpec]) TypeDefSpec {
+func NewTypeDefSpec(options ...fixture.Option[TypeDefSpec]) TypeDefSpec {
 	spec := TypeDefSpec{
 		TypeName: "test-type-1",
 		Expr:     NewTypeExpr(),
@@ -35,13 +35,13 @@ func NewTypeExpr() TypeExpr {
 	return TypeExpr{Kind: "one"}
 }
 
-func WithTypeName(name string) Option[TypeDefSpec] {
+func WithTypeName(name string) fixture.Option[TypeDefSpec] {
 	return func(spec *TypeDefSpec) {
 		spec.TypeName = name
 	}
 }
 
-func WithTypeExpr(expr TypeExpr) Option[TypeDefSpec] {
+func WithTypeExpr(expr TypeExpr) fixture.Option[TypeDefSpec] {
 	return func(spec *TypeDefSpec) {
 		spec.Expr = expr
 	}

@@ -46,7 +46,10 @@ func (a ADT) Key() (contkey.ADT, error) {
 		return contkey.Zero, errors.New("invalid empty qualified symbol")
 	}
 	h := fnv.New32a()
-	_, _ = h.Write([]byte(ConvertToString(a)))
+	_, err := h.Write([]byte(ConvertToString(a)))
+	if err != nil {
+		return contkey.Zero, err
+	}
 	return contkey.ADT(h.Sum32()), nil
 }
 

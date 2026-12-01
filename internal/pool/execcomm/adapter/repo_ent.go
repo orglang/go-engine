@@ -89,7 +89,7 @@ func (dao *daoEnt) ModifyRec(ctx context.Context, conn tx.Conn, mod execcomm.Com
 			return err
 		}
 		dto.ActNr = int64(mod.ProviderExecRN) + 1
-		_, err := conn.Pgx.Exec(ctx, insertActRec,
+		_, err = conn.Pgx.Exec(ctx, insertActRec,
 			dto.CommID, dto.ActNr, dto.ExecID, dto.ExecRN, dto.ChnlID, dto.K, dto.Expr,
 		)
 		if err != nil {

@@ -14,10 +14,16 @@ type ADT struct {
 }
 
 func New(sym symbol.ADT) ADT {
+	if sym == symbol.Zero {
+		panic("invalid empty qualified symbol")
+	}
 	return ADT{sym, nil}
 }
 
 func (a ADT) New(sym symbol.ADT) ADT {
+	if a.sym == symbol.Zero || sym == symbol.Zero {
+		panic("invalid empty qualified symbol")
+	}
 	return ADT{sym, &a}
 }
 
@@ -35,19 +41,13 @@ func (a ADT) NS() ADT {
 }
 
 func (a ADT) Key() (contkey.ADT, error) {
-	if !a.valid() {
+	// The zero value is the optional empty qualified symbol, not a key.
+	if a.sym == symbol.Zero {
 		return contkey.Zero, errors.New("invalid empty qualified symbol")
 	}
 	h := fnv.New32a()
-	_, err := h.Write([]byte(ConvertToString(a)))
-	if err != nil {
-		return contkey.Zero, err
-	}
+	_, _ = h.Write([]byte(ConvertToString(a)))
 	return contkey.ADT(h.Sum32()), nil
-}
-
-func (a ADT) valid() bool {
-	return a.sym != symbol.Zero && (a.ns == nil || a.ns.valid())
 }
 
 func (a ADT) Equal(b ADT) bool {

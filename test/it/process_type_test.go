@@ -64,10 +64,10 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	snapshot, err := harness.DecodeJSON[procfixture.TypeDefSnapshot](gotTypeDefinition)
 	require.NoError(t, err)
-	expectedSnapshot := procfixture.NewTypeDefSnapshotWith(
-		procfixture.WithTypeDefSnapshotID(typeDefinition.TypeID),
-		procfixture.WithTypeDefSnapshotDescRef(procfixture.NewDescRef(procfixture.WithDescID(descID), procfixture.WithDescRN(2))),
-		procfixture.WithTypeDefSnapshotSpec(procfixture.NewTypeDefSpec(procfixture.WithTypeName("Provider"))),
+	expectedSnapshot := procfixture.NewTypeDefSnap(
+		procfixture.WithTypeDefSnapID(typeDefinition.TypeID),
+		procfixture.WithTypeDefSnapDescRef(procfixture.NewDescRef(procfixture.WithDescID(descID), procfixture.WithDescRN(2))),
+		procfixture.WithTypeDefSnapSpec(procfixture.NewTypeDefSpec(procfixture.WithTypeName("Provider"))),
 	)
 	require.Empty(t, cmp.Diff(expectedSnapshot, snapshot))
 

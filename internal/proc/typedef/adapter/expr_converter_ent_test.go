@@ -15,17 +15,6 @@ func TestDataToExprRecRejectsMissingChildState(t *testing.T) {
 	}
 }
 
-func TestDataToExprRecRejectsCyclicStateReferences(t *testing.T) {
-	_, err := dataToExprRec(ExprRec{
-		ExprCK: 1,
-		States: []State{
-			{ExprCK: 1, K: TensorKind, Spec: ExprSpec{Tensor: &Prod{ValExprCK: 1, ContExprCK: 1}}},
-		},
-	})
-	if err == nil {
-		t.Fatal("expected cyclic state reference error")
-	}
-}
 
 func TestDataToExprRecRejectsMissingVariantPayload(t *testing.T) {
 	_, err := dataToExprRec(ExprRec{

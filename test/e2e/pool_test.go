@@ -75,7 +75,7 @@ func (s *suite) waitClose(t *testing.T) {
 	typeName := "pool-type"
 	poolTypeQN := descNS + "." + typeName
 
-	fixtureTypeSpec := pool.NewTypeDefSpec(
+	testTypeSpec := pool.NewTypeDefSpec(
 		pool.WithTypeName(typeName),
 		pool.WithTypeExpr(pool.TypeExpr{
 			Kind: "up",
@@ -92,13 +92,13 @@ func (s *suite) waitClose(t *testing.T) {
 			},
 		}),
 	)
-	typeExpr, err := harness.NewPoolTypeExprSpec(fixtureTypeSpec.Expr)
+	genTypeExpr, err := harness.NewPoolTypeExprSpec(testTypeSpec.Expr)
 	if err != nil {
 		t.Fatal(err)
 	}
-	typeSpec := harness.PoolTypeDefSpec{
-		TypeName: fixtureTypeSpec.TypeName,
-		Expr:     typeExpr,
+	genTypeSpec := harness.PoolTypeDefSpec{
+		TypeName: testTypeSpec.TypeName,
+		Expr:     genTypeExpr,
 	}
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDescription, err := s.api.CreatePoolDescription(t.Context(), harness.CreatePoolDescriptionJSONRequestBody{DescNs: descNS})
@@ -118,7 +118,7 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Context(),
 		description.DescRef.DescID,
 		&harness.CreatePoolTypeDefinitionParams{Rn: description.DescRef.DescRN},
-		harness.CreatePoolTypeDefinitionJSONRequestBody{Spec: typeSpec},
+		harness.CreatePoolTypeDefinitionJSONRequestBody{Spec: genTypeSpec},
 	)
 	if err != nil {
 		t.Fatal(err)

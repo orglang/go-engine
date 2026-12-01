@@ -338,10 +338,15 @@ func validatePoolTypeChoices(qns []string, cont PoolTypeExprSpec) error {
 	if err := validation.Validate(qns, validation.Required, validation.Length(1, 10)); err != nil {
 		return err
 	}
+	seen := make(map[string]int, len(qns))
 	for i, qn := range qns {
 		if err := validation.Validate(qn, uniqsymadapter.Required...); err != nil {
 			return validation.Errors{fmt.Sprintf("proc_qns.%d", i): err}
 		}
+		if first, exists := seen[qn]; exists {
+			return validation.Errors{fmt.Sprintf("proc_qns.%d", i): fmt.Errorf("duplicate process qualified name %q (first at index %d)", qn, first)}
+		}
+		seen[qn] = i
 	}
 	return cont.Validate()
 }

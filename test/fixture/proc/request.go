@@ -2,29 +2,25 @@ package proc
 
 type Option[T any] func(*T)
 
-func NewTypeDefinitionSpec() TypeDefinitionSpec {
-	return TypeDefinitionSpec{
+func NewTypeDefSpec(options ...Option[TypeDefSpec]) TypeDefSpec {
+	spec := TypeDefSpec{
 		TypeName: "test-type-1",
 		TypeExpr: NewTypeExpr(),
 	}
-}
-
-func NewTypeDefinitionSpecWith(options ...Option[TypeDefinitionSpec]) TypeDefinitionSpec {
-	spec := NewTypeDefinitionSpec()
 	for _, option := range options {
 		option(&spec)
 	}
 	return spec
 }
 
-func WithTypeName(name string) Option[TypeDefinitionSpec] {
-	return func(spec *TypeDefinitionSpec) {
+func WithTypeName(name string) Option[TypeDefSpec] {
+	return func(spec *TypeDefSpec) {
 		spec.TypeName = name
 	}
 }
 
-func WithTypeExpr(expr TypeExpr) Option[TypeDefinitionSpec] {
-	return func(spec *TypeDefinitionSpec) {
+func WithTypeExpr(expr TypeExpr) Option[TypeDefSpec] {
+	return func(spec *TypeDefSpec) {
 		spec.TypeExpr = expr
 	}
 }

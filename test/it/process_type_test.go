@@ -62,7 +62,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, gotTypeDefinition.StatusCode)
 
-	snapshot, err := harness.DecodeJSON[procfixture.TypeDefSnapshot](gotTypeDefinition)
+	snapshot, err := harness.DecodeJSON[procfixture.TypeDefSnap](gotTypeDefinition)
 	require.NoError(t, err)
 	expectedSnapshot := procfixture.NewTypeDefSnap(
 		procfixture.WithTypeDefSnapID(typeDefinition.TypeID),

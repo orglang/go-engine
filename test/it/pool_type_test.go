@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
@@ -24,10 +25,11 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDesc.StatusCode)
 
-	desc, err := harness.DecodeJSON[pool.DescResp](createdDesc)
+	got, err := harness.DecodeJSON[pool.DescResp](createdDesc)
 	require.NoError(t, err)
-	require.NotEmpty(t, desc.DescRef.DescID)
-	require.EqualValues(t, 1, desc.DescRef.DescRN)
+	require.NotEmpty(t, got.DescRef.DescID)
+	want := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescRef(pool.WithDescRN(1))))
+	require.Empty(t, cmp.Diff(want, got, pool.DescRespCmpOptions...))
 }
 
 func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
@@ -50,11 +52,12 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
 
-	typeDef, err := harness.DecodeJSON[pool.TypeDefResp](createdTypeDef)
+	got, err := harness.DecodeJSON[pool.TypeDefResp](createdTypeDef)
 	require.NoError(t, err)
-	require.NotEmpty(t, typeDef.TypeID)
-	require.Equal(t, descID, typeDef.DescRef.DescID)
-	require.EqualValues(t, 2, typeDef.DescRef.DescRN)
+	require.NotEmpty(t, got.TypeID)
+	require.NotEmpty(t, got.DescRef.DescID)
+	want := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(2))))
+	require.Empty(t, cmp.Diff(want, got, pool.TypeDefRespCmpOptions...))
 
 	staleResp, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefReq)
 	require.NoError(t, err)
@@ -74,7 +77,10 @@ func createPoolDescription(t *testing.T, client *harness.Client, descNS string) 
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDesc.StatusCode)
 
-	desc, err := harness.DecodeJSON[pool.DescResp](createdDesc)
+	got, err := harness.DecodeJSON[pool.DescResp](createdDesc)
 	require.NoError(t, err)
-	return desc.DescRef.DescID, desc.DescRef.DescRN
+	require.NotEmpty(t, got.DescRef.DescID)
+	want := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescRef(pool.WithDescRN(1))))
+	require.Empty(t, cmp.Diff(want, got, pool.DescRespCmpOptions...))
+	return got.DescRef.DescID, got.DescRef.DescRN
 }

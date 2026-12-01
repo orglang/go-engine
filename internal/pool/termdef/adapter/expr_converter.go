@@ -1,7 +1,6 @@
 package adapter
 
 import (
-	"errors"
 	"fmt"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
@@ -10,19 +9,10 @@ import (
 	termdef "orglang/go-engine/internal/pool/termdef/core"
 )
 
-func dataFromExprRec(rec termdef.ExprRec) (dto ExprData, err error) {
-	if rec == nil {
-		return ExprData{}, errors.New("nil pool Definition record")
-	}
-	defer func() {
-		if recovered := recover(); recovered != nil {
-			dto = ExprData{}
-			err = fmt.Errorf("convert pool Definition record: %v", recovered)
-		}
-	}()
-	dto = ExprData{ExprCK: contkey.ConvertToInt(rec.ContentKey())}
+func dataFromExprRec(rec termdef.ExprRec) ExprData {
+	dto := ExprData{ExprCK: contkey.ConvertToInt(rec.ContentKey())}
 	statesFromExprRec(0, rec, &dto)
-	return dto, nil
+	return dto
 }
 
 func statesFromExprRec(parent int64, rec termdef.ExprRec, dto *ExprData) int64 {

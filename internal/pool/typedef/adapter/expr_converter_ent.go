@@ -49,10 +49,17 @@ func dataToExprRef(dto ExprRef) (typedef.ExprRef, error) {
 
 func dataToExprRec(dto ExprRec) (typedef.ExprRec, error) {
 	states := make(map[int64]State, len(dto.States))
-	for _, dto := range dto.States {
-		states[dto.ExprCK] = dto
+	for _, state := range dto.States {
+		if _, exists := states[state.ExprCK]; exists {
+			return nil, fmt.Errorf("duplicate pool type-expression state ID %d", state.ExprCK)
+		}
+		states[state.ExprCK] = state
 	}
-	return statesToExprRec(states, states[dto.ExprCK])
+	root, exists := states[dto.ExprCK]
+	if !exists {
+		return nil, fmt.Errorf("missing pool type-expression root state %d", dto.ExprCK)
+	}
+	return statesToExprRec(states, root)
 }
 
 func dataFromExprRec(rec typedef.ExprRec) ExprRec {
@@ -68,6 +75,16 @@ func dataFromExprRec(rec typedef.ExprRec) ExprRec {
 }
 
 func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) {
+	return statesToExprRecVisited(states, st, make(map[int64]struct{}))
+}
+
+func statesToExprRecVisited(states map[int64]State, st State, visiting map[int64]struct{}) (typedef.ExprRec, error) {
+	if _, exists := visiting[st.ExprCK]; exists {
+		return nil, fmt.Errorf("cyclic pool type-expression state reference %d", st.ExprCK)
+	}
+	visiting[st.ExprCK] = struct{}{}
+	defer delete(visiting, st.ExprCK)
+
 	exprCK, err := contkey.ConvertFromInt(st.ExprCK)
 	if err != nil {
 		return nil, err
@@ -82,40 +99,77 @@ func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) 
 		}
 		return typedef.LinkRec{ExprCK: exprCK, TypeQN: xactQN}, nil
 	case PlusKind:
+		if st.Spec.Plus == nil {
+			return nil, fmt.Errorf("pool plus state %d is missing its payload", st.ExprCK)
+		}
+		if err := validateUniqueProcessQNs(st.Spec.Plus.ProcQNs); err != nil {
+			return nil, fmt.Errorf("pool plus state %d: %w", st.ExprCK, err)
+		}
 		procQNs, err := uniqsym.ConvertFromStrings(st.Spec.Plus.ProcQNs)
 		if err != nil {
 			return nil, err
 		}
-		contExpr, err := statesToExprRec(states, states[st.Spec.Plus.ContExprCK])
+		contExpr, err := stateToExprRec(states, st.Spec.Plus.ContExprCK, visiting)
 		if err != nil {
 			return nil, err
 		}
 		return typedef.PlusRec{ExprCK: exprCK, ProcQNs: procQNs, ContExpr: contExpr}, nil
 	case WithKind:
+		if st.Spec.With == nil {
+			return nil, fmt.Errorf("pool with state %d is missing its payload", st.ExprCK)
+		}
+		if err := validateUniqueProcessQNs(st.Spec.With.ProcQNs); err != nil {
+			return nil, fmt.Errorf("pool with state %d: %w", st.ExprCK, err)
+		}
 		procQNs, err := uniqsym.ConvertFromStrings(st.Spec.With.ProcQNs)
 		if err != nil {
 			return nil, err
 		}
-		contExpr, err := statesToExprRec(states, states[st.Spec.With.ContExprCK])
+		contExpr, err := stateToExprRec(states, st.Spec.With.ContExprCK, visiting)
 		if err != nil {
 			return nil, err
 		}
 		return typedef.WithRec{ExprCK: exprCK, ProcQNs: procQNs, ContExpr: contExpr}, nil
 	case UpKind:
-		contExpr, err := statesToExprRec(states, states[st.Spec.Up.ContExprCK])
+		if st.Spec.Up == nil {
+			return nil, fmt.Errorf("pool up state %d is missing its payload", st.ExprCK)
+		}
+		contExpr, err := stateToExprRec(states, st.Spec.Up.ContExprCK, visiting)
 		if err != nil {
 			return nil, err
 		}
 		return typedef.UpRec{ExprCK: exprCK, ContExpr: contExpr}, nil
 	case DownKind:
-		contExpr, err := statesToExprRec(states, states[st.Spec.Down.ContExprCK])
+		if st.Spec.Down == nil {
+			return nil, fmt.Errorf("pool down state %d is missing its payload", st.ExprCK)
+		}
+		contExpr, err := stateToExprRec(states, st.Spec.Down.ContExprCK, visiting)
 		if err != nil {
 			return nil, err
 		}
 		return typedef.DownRec{ExprCK: exprCK, ContExpr: contExpr}, nil
 	default:
-		panic(errExprKindUnexpected(st.K))
+		return nil, errExprKindUnexpected(st.K)
 	}
+}
+
+func stateToExprRec(states map[int64]State, exprCK int64, visiting map[int64]struct{}) (typedef.ExprRec, error) {
+	state, exists := states[exprCK]
+	if !exists {
+		return nil, fmt.Errorf("missing pool type-expression state %d", exprCK)
+	}
+	return statesToExprRecVisited(states, state, visiting)
+}
+
+func validateUniqueProcessQNs(qns []string) error {
+	seen := make(map[string]int, len(qns))
+	for i, qn := range qns {
+		if first, exists := seen[qn]; exists {
+			return fmt.Errorf("duplicate process qualified name %q at index %d (first at index %d)", qn, i, first)
+		}
+		seen[qn] = i
+	}
+	return nil
 }
 
 func statesFromExprRec(supExprCK int64, r typedef.ExprRec, dto *ExprRec) int64 {

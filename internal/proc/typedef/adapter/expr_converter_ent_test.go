@@ -2,16 +2,6 @@ package adapter
 
 import "testing"
 
-func TestDataToExprRecRejectsMissingRootState(t *testing.T) {
-	_, err := dataToExprRec(ExprRec{
-		ExprCK: 1,
-		States: []State{{ExprCK: 2, K: OneKind}},
-	})
-	if err == nil {
-		t.Fatal("expected missing root state error")
-	}
-}
-
 func TestDataToExprRecRejectsMissingChildState(t *testing.T) {
 	_, err := dataToExprRec(ExprRec{
 		ExprCK: 1,

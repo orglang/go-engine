@@ -29,10 +29,7 @@ func TestExprDataRoundTripPreservesNestedDefinition(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	data, err := dataFromExprRec(wantRec)
-	if err != nil {
-		t.Fatal(err)
-	}
+	data := dataFromExprRec(wantRec)
 	if len(data.States) != 3 {
 		t.Fatalf("stored states = %d, want 3", len(data.States))
 	}

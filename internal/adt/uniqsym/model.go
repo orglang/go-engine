@@ -14,16 +14,10 @@ type ADT struct {
 }
 
 func New(sym symbol.ADT) ADT {
-	if sym == symbol.Zero {
-		panic("invalid empty qualified symbol")
-	}
 	return ADT{sym, nil}
 }
 
 func (a ADT) New(sym symbol.ADT) ADT {
-	if a.sym == symbol.Zero || sym == symbol.Zero {
-		panic("invalid empty qualified symbol")
-	}
 	return ADT{sym, &a}
 }
 

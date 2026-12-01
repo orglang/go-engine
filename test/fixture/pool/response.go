@@ -26,10 +26,10 @@ type ExecRootRef struct {
 	ExecRN int64  `json:"exec_rn"`
 }
 
-func NewDescRef(options ...fixture.Option[DescRef]) DescRef {
+func NewDescRef(opts ...fixture.Option[DescRef]) DescRef {
 	ref := DescRef{DescID: "test-desc-1", DescRN: 1}
-	for _, option := range options {
-		option(&ref)
+	for _, opt := range opts {
+		opt(&ref)
 	}
 	return ref
 }
@@ -42,54 +42,54 @@ func WithDescRN(descRN int64) fixture.Option[DescRef] {
 	return func(ref *DescRef) { ref.DescRN = descRN }
 }
 
-func NewDescResp(options ...fixture.Option[DescResp]) DescResp {
-	response := DescResp{DescRef: NewDescRef()}
-	for _, option := range options {
-		option(&response)
+func NewDescResp(opts ...fixture.Option[DescResp]) DescResp {
+	resp := DescResp{DescRef: NewDescRef()}
+	for _, opt := range opts {
+		opt(&resp)
 	}
-	return response
+	return resp
 }
 
 func WithDescRespRef(ref DescRef) fixture.Option[DescResp] {
-	return func(response *DescResp) { response.DescRef = ref }
+	return func(resp *DescResp) { resp.DescRef = ref }
 }
 
-func NewTypeDefResp(options ...fixture.Option[TypeDefResp]) TypeDefResp {
-	response := TypeDefResp{TypeID: "test-type-1", DescRef: NewDescRef()}
-	for _, option := range options {
-		option(&response)
+func NewTypeDefResp(opts ...fixture.Option[TypeDefResp]) TypeDefResp {
+	resp := TypeDefResp{TypeID: "test-type-1", DescRef: NewDescRef()}
+	for _, opt := range opts {
+		opt(&resp)
 	}
-	return response
+	return resp
 }
 
 func WithTypeDefRespID(typeID string) fixture.Option[TypeDefResp] {
-	return func(response *TypeDefResp) { response.TypeID = typeID }
+	return func(resp *TypeDefResp) { resp.TypeID = typeID }
 }
 
 func WithTypeDefRespRef(ref DescRef) fixture.Option[TypeDefResp] {
-	return func(response *TypeDefResp) { response.DescRef = ref }
+	return func(resp *TypeDefResp) { resp.DescRef = ref }
 }
 
-func NewTermDeclResp(options ...fixture.Option[TermDeclResp]) TermDeclResp {
-	response := TermDeclResp{TermID: "test-term-1", DescRef: NewDescRef()}
-	for _, option := range options {
-		option(&response)
+func NewTermDeclResp(opts ...fixture.Option[TermDeclResp]) TermDeclResp {
+	resp := TermDeclResp{TermID: "test-term-1", DescRef: NewDescRef()}
+	for _, opt := range opts {
+		opt(&resp)
 	}
-	return response
+	return resp
 }
 
 func WithTermDeclRespID(termID string) fixture.Option[TermDeclResp] {
-	return func(response *TermDeclResp) { response.TermID = termID }
+	return func(resp *TermDeclResp) { resp.TermID = termID }
 }
 
 func WithTermDeclRespRef(ref DescRef) fixture.Option[TermDeclResp] {
-	return func(response *TermDeclResp) { response.DescRef = ref }
+	return func(resp *TermDeclResp) { resp.DescRef = ref }
 }
 
-func NewExecRootRef(options ...fixture.Option[ExecRootRef]) ExecRootRef {
+func NewExecRootRef(opts ...fixture.Option[ExecRootRef]) ExecRootRef {
 	ref := ExecRootRef{ExecID: "test-exec-1", ExecRN: 1}
-	for _, option := range options {
-		option(&ref)
+	for _, opt := range opts {
+		opt(&ref)
 	}
 	return ref
 }

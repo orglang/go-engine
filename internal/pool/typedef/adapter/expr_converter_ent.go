@@ -34,16 +34,6 @@ func dataFromExprRec(rec typedef.ExprRec) (ExprRec, error) {
 }
 
 func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) {
-	return statesToExprRecVisited(states, st, make(map[int64]struct{}))
-}
-
-func statesToExprRecVisited(states map[int64]State, st State, visiting map[int64]struct{}) (typedef.ExprRec, error) {
-	if _, exists := visiting[st.ExprCK]; exists {
-		return nil, fmt.Errorf("cyclic pool type-expression state reference %d", st.ExprCK)
-	}
-	visiting[st.ExprCK] = struct{}{}
-	defer delete(visiting, st.ExprCK)
-
 	exprCK, err := contkey.ConvertFromInt(st.ExprCK)
 	if err != nil {
 		return nil, err
@@ -68,7 +58,7 @@ func statesToExprRecVisited(states map[int64]State, st State, visiting map[int64
 		if err != nil {
 			return nil, err
 		}
-		contExpr, err := stateToExprRec(states, st.Spec.Plus.ContExprCK, visiting)
+		contExpr, err := statesToExprRec(states, states[st.Spec.Plus.ContExprCK])
 		if err != nil {
 			return nil, err
 		}
@@ -84,7 +74,7 @@ func statesToExprRecVisited(states map[int64]State, st State, visiting map[int64
 		if err != nil {
 			return nil, err
 		}
-		contExpr, err := stateToExprRec(states, st.Spec.With.ContExprCK, visiting)
+		contExpr, err := statesToExprRec(states, states[st.Spec.With.ContExprCK])
 		if err != nil {
 			return nil, err
 		}
@@ -93,7 +83,7 @@ func statesToExprRecVisited(states map[int64]State, st State, visiting map[int64
 		if st.Spec.Up == nil {
 			return nil, fmt.Errorf("pool up state %d is missing its payload", st.ExprCK)
 		}
-		contExpr, err := stateToExprRec(states, st.Spec.Up.ContExprCK, visiting)
+		contExpr, err := statesToExprRec(states, states[st.Spec.Up.ContExprCK])
 		if err != nil {
 			return nil, err
 		}
@@ -102,7 +92,7 @@ func statesToExprRecVisited(states map[int64]State, st State, visiting map[int64
 		if st.Spec.Down == nil {
 			return nil, fmt.Errorf("pool down state %d is missing its payload", st.ExprCK)
 		}
-		contExpr, err := stateToExprRec(states, st.Spec.Down.ContExprCK, visiting)
+		contExpr, err := statesToExprRec(states, states[st.Spec.Down.ContExprCK])
 		if err != nil {
 			return nil, err
 		}
@@ -112,13 +102,6 @@ func statesToExprRecVisited(states map[int64]State, st State, visiting map[int64
 	}
 }
 
-func stateToExprRec(states map[int64]State, exprCK int64, visiting map[int64]struct{}) (typedef.ExprRec, error) {
-	state, exists := states[exprCK]
-	if !exists {
-		return nil, fmt.Errorf("missing pool type-expression state %d", exprCK)
-	}
-	return statesToExprRecVisited(states, state, visiting)
-}
 
 func validateUniqueProcessQNs(qns []string) error {
 	seen := make(map[string]int, len(qns))

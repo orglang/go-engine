@@ -29,7 +29,7 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 	require.NoError(t, err)
 	require.NotEmpty(t, got.DescRef.DescID)
 	want := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescRef(pool.WithDescRN(1))))
-	require.Empty(t, cmp.Diff(want, got, pool.DescRespCmpOptions...))
+	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 }
 
 func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
@@ -57,7 +57,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	require.NotEmpty(t, got.TypeID)
 	require.NotEmpty(t, got.DescRef.DescID)
 	want := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(2))))
-	require.Empty(t, cmp.Diff(want, got, pool.TypeDefRespCmpOptions...))
+	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 
 	staleResp, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefReq)
 	require.NoError(t, err)

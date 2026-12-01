@@ -47,11 +47,11 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdTypeDef, err := client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: descRN}, typeDefReq)
+	createdTypeDefDef, err := client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: descRN}, typeDefReq)
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
+	require.Equal(t, http.StatusCreated, createdTypeDefDef.StatusCode)
 
-	typeDef, err := harness.DecodeJSON[procfixture.TypeDefResp](createdTypeDef)
+	typeDef, err := harness.DecodeJSON[procfixture.TypeDefResp](createdTypeDefDef)
 	require.NoError(t, err)
 	require.NotEmpty(t, typeDef.TypeID)
 	require.Equal(t, descID, typeDef.DescRef.DescID)
@@ -105,16 +105,16 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 
 	var expr harness.ProcTypeExprSpec
 	require.NoError(t, expr.FromProcTypeOneSpec(harness.ProcTypeOneSpec{}))
-	createdType, err := client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: 1}, harness.CreateProcessTypeDefinitionJSONRequestBody{
+	createdTypeDef, err := client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: 1}, harness.CreateProcessTypeDefinitionJSONRequestBody{
 		Spec: harness.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	})
 	require.NoError(t, err)
 	defer func() {
-		if err := createdType.Body.Close(); err != nil {
+		if err := createdTypeDef.Body.Close(); err != nil {
 			t.Errorf("close response body: %v", err)
 		}
 	}()
-	require.Equal(t, http.StatusCreated, createdType.StatusCode)
+	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
 
 	providerQN := descNS + ".Provider"
 	req := harness.ProcCreateTermDeclarationRequest{

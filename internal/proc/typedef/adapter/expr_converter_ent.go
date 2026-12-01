@@ -2,6 +2,8 @@ package adapter
 
 import (
 	"fmt"
+	"slices"
+	"strings"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -146,9 +148,6 @@ func statesToExprRecVisited(states map[int64]State, st State, visiting map[int64
 			if _, exists := choices[label]; exists {
 				return nil, fmt.Errorf("duplicate process choice label %q", uniqsym.ConvertToString(label))
 			}
-			if _, exists := choices[label]; exists {
-				return nil, fmt.Errorf("duplicate process choice label %q", uniqsym.ConvertToString(label))
-			}
 			choices[label] = choice
 		}
 		return typedef.PlusRec{ExprCK: exprCK, Choices: choices}, nil
@@ -162,6 +161,9 @@ func statesToExprRecVisited(states map[int64]State, st State, visiting map[int64
 			label, err := uniqsym.ConvertFromString(ch.LabQN)
 			if err != nil {
 				return nil, err
+			}
+			if _, exists := choices[label]; exists {
+				return nil, fmt.Errorf("duplicate process choice label %q", uniqsym.ConvertToString(label))
 			}
 			choices[label] = choice
 		}
@@ -225,8 +227,15 @@ func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
 		return exprCK
 	case typedef.PlusRec:
 		var choices []Sum
-		for label, choice := range rec.Choices {
-			cont := statesFromExprRec(exprCK, choice, dto)
+		labels := make([]uniqsym.ADT, 0, len(rec.Choices))
+		for label := range rec.Choices {
+			labels = append(labels, label)
+		}
+		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
+			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
+		})
+		for _, label := range labels {
+			cont := statesFromExprRec(exprCK, rec.Choices[label], dto)
 			choices = append(choices, Sum{LabQN: uniqsym.ConvertToString(label), ContExprCK: cont})
 		}
 		st := State{
@@ -239,8 +248,15 @@ func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
 		return exprCK
 	case typedef.WithRec:
 		var choices []Sum
-		for label, choice := range rec.Choices {
-			cont := statesFromExprRec(exprCK, choice, dto)
+		labels := make([]uniqsym.ADT, 0, len(rec.Choices))
+		for label := range rec.Choices {
+			labels = append(labels, label)
+		}
+		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
+			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
+		})
+		for _, label := range labels {
+			cont := statesFromExprRec(exprCK, rec.Choices[label], dto)
 			choices = append(choices, Sum{LabQN: uniqsym.ConvertToString(label), ContExprCK: cont})
 		}
 		st := State{

@@ -23,10 +23,7 @@ func (dao *daoEnt) InsertSpec(ctx context.Context, conn tx.Conn, spec termdef.Ex
 	if err != nil {
 		return err
 	}
-	dto, err := dataFromExprRec(rec)
-	if err != nil {
-		return err
-	}
+	dto := dataFromExprRec(rec)
 
 	builders := make([]*ent.TermExprCreate, 0, len(dto.States))
 	for _, state := range dto.States {

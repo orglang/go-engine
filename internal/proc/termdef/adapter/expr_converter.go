@@ -13,12 +13,6 @@ import (
 )
 
 func dataFromExprRec(rec termdef.ExprRec) ExprData {
-	defer func() {
-		if recovered := recover(); recovered != nil {
-			dto = ExprData{}
-			err = fmt.Errorf("convert process Definition record: %v", recovered)
-		}
-	}()
 	dto := ExprData{ExprCK: contkey.ConvertToInt(rec.ContentKey())}
 	statesFromExprRec(0, rec, &dto)
 	return dto, nil

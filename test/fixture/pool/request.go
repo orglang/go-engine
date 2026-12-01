@@ -20,13 +20,13 @@ type TypeLink struct {
 	TypeQn string `json:"type_qn"`
 }
 
-func NewTypeDefSpec(options ...fixture.Option[TypeDefSpec]) TypeDefSpec {
+func NewTypeDefSpec(opts ...fixture.Option[TypeDefSpec]) TypeDefSpec {
 	spec := TypeDefSpec{
 		TypeName: "test-type-1",
 		Expr:     NewTypeExpr(),
 	}
-	for _, option := range options {
-		option(&spec)
+	for _, opt := range opts {
+		opt(&spec)
 	}
 	return spec
 }

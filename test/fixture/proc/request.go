@@ -7,13 +7,13 @@ type TypeDefSpec struct {
 	TypeExpr TypeExpr `json:"type_expr"`
 }
 
-func NewTypeDefSpec(options ...fixture.Option[TypeDefSpec]) TypeDefSpec {
+func NewTypeDefSpec(opts ...fixture.Option[TypeDefSpec]) TypeDefSpec {
 	spec := TypeDefSpec{
 		TypeName: "test-type-1",
 		TypeExpr: NewTypeExpr(),
 	}
-	for _, option := range options {
-		option(&spec)
+	for _, opt := range opts {
+		opt(&spec)
 	}
 	return spec
 }

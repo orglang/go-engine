@@ -62,22 +62,25 @@ func DataToExprSpec(dto ExprSpec) (compexpr.ExprSpec, error) {
 	}
 }
 
-func DataFromExprRec(r compexpr.ExprRec) ExprRec {
+func DataFromExprRec(r compexpr.ExprRec) (ExprRec, error) {
+	if r == nil {
+		return ExprRec{}, fmt.Errorf("nil pool execution expression record")
+	}
 	switch rec := r.(type) {
 	case compexpr.AcquireRec:
-		return ExprRec{K: AcquireKind, Acquire: DataFromAcquireRec(rec)}
+		return ExprRec{K: AcquireKind, Acquire: DataFromAcquireRec(rec)}, nil
 	case compexpr.AcceptRec:
-		return ExprRec{K: AcceptKind, Accept: DataFromAcceptRec(rec)}
+		return ExprRec{K: AcceptKind, Accept: DataFromAcceptRec(rec)}, nil
 	case compexpr.HireRec:
-		return ExprRec{K: HireKind, Hire: DataFromHireRec(rec)}
+		return ExprRec{K: HireKind, Hire: DataFromHireRec(rec)}, nil
 	case compexpr.ApplyRec:
-		return ExprRec{K: ApplyKind, Apply: DataFromApplyRec(rec)}
+		return ExprRec{K: ApplyKind, Apply: DataFromApplyRec(rec)}, nil
 	case compexpr.ReleaseRec:
-		return ExprRec{K: ReleaseKind, Release: DataFromReleaseRec(rec)}
+		return ExprRec{K: ReleaseKind, Release: DataFromReleaseRec(rec)}, nil
 	case compexpr.DetachRec:
-		return ExprRec{K: DetachKind, Detach: DataFromDetachRec(rec)}
+		return ExprRec{K: DetachKind, Detach: DataFromDetachRec(rec)}, nil
 	default:
-		panic(compexpr.ErrRecTypeUnexpected(r))
+		return ExprRec{}, compexpr.ErrRecTypeUnexpected(r)
 	}
 }
 

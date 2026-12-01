@@ -20,7 +20,6 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDescription, err := client.CreatePoolDescription(t.Context(), harness.PoolCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)
@@ -70,6 +69,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 func createPoolDescription(t *testing.T, client *harness.Client, descNS string) (string, int64) {
 	t.Helper()
 
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDescription, err := client.CreatePoolDescription(t.Context(), harness.PoolCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)

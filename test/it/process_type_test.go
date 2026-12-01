@@ -84,6 +84,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 func createProcessDescription(t *testing.T, client *harness.Client, descNS string) (string, int64) {
 	t.Helper()
 
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDescription, err := client.CreateProcDescription(t.Context(), harness.ProcCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDescription.StatusCode)

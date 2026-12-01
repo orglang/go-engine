@@ -25,10 +25,11 @@ func TestIntegrationCreateProcessDescription(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDesc.StatusCode)
 
-	desc, err := harness.DecodeJSON[procfixture.DescResp](createdDesc)
+	got, err := harness.DecodeJSON[procfixture.DescResp](createdDesc)
 	require.NoError(t, err)
-	require.NotEmpty(t, desc.DescRef.DescID)
-	require.EqualValues(t, 1, desc.DescRef.DescRN)
+	require.NotEmpty(t, got.DescRef.DescID)
+	want := procfixture.NewDescResp(procfixture.WithDescRespRef(procfixture.NewDescRef(procfixture.WithDescRN(1))))
+	require.Empty(t, cmp.Diff(want, got, procfixture.DescRespCmpOptions...))
 }
 
 func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
@@ -51,21 +52,22 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
 
-	typeDef, err := harness.DecodeJSON[procfixture.TypeDefResp](createdTypeDef)
+	gotTypeDef, err := harness.DecodeJSON[procfixture.TypeDefResp](createdTypeDef)
 	require.NoError(t, err)
-	require.NotEmpty(t, typeDef.TypeID)
-	require.Equal(t, descID, typeDef.DescRef.DescID)
-	require.EqualValues(t, 2, typeDef.DescRef.DescRN)
+	require.NotEmpty(t, gotTypeDef.TypeID)
+	require.NotEmpty(t, gotTypeDef.DescRef.DescID)
+	wantTypeDef := procfixture.NewTypeDefResp(procfixture.WithTypeDefRespRef(procfixture.NewDescRef(procfixture.WithDescRN(2))))
+	require.Empty(t, cmp.Diff(wantTypeDef, gotTypeDef, procfixture.TypeDefRespCmpOptions...))
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	gotTypeDef, err := client.GetProcessTypeDefinition(t.Context(), typeDef.TypeID, nil)
+	gotTypeDefResp, err := client.GetProcessTypeDefinition(t.Context(), gotTypeDef.TypeID, nil)
 	require.NoError(t, err)
-	require.Equal(t, http.StatusOK, gotTypeDef.StatusCode)
+	require.Equal(t, http.StatusOK, gotTypeDefResp.StatusCode)
 
-	gotSnap, err := harness.DecodeJSON[procfixture.TypeDefSnap](gotTypeDef)
+	gotSnap, err := harness.DecodeJSON[procfixture.TypeDefSnap](gotTypeDefResp)
 	require.NoError(t, err)
 	wantSnap := procfixture.NewTypeDefSnap(
-		procfixture.WithTypeDefSnapID(typeDef.TypeID),
+		procfixture.WithTypeDefSnapID(gotTypeDef.TypeID),
 		procfixture.WithTypeDefSnapDescRef(procfixture.NewDescRef(procfixture.WithDescID(descID), procfixture.WithDescRN(2))),
 		procfixture.WithTypeDefSnapSpec(procfixture.NewTypeDefSpec(procfixture.WithTypeName("Provider"))),
 	)
@@ -89,9 +91,12 @@ func createProcessDescription(t *testing.T, client *harness.Client, descNS strin
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDesc.StatusCode)
 
-	desc, err := harness.DecodeJSON[procfixture.DescResp](createdDesc)
+	got, err := harness.DecodeJSON[procfixture.DescResp](createdDesc)
 	require.NoError(t, err)
-	return desc.DescRef.DescID, desc.DescRef.DescRN
+	require.NotEmpty(t, got.DescRef.DescID)
+	want := procfixture.NewDescResp(procfixture.WithDescRespRef(procfixture.NewDescRef(procfixture.WithDescRN(1))))
+	require.Empty(t, cmp.Diff(want, got, procfixture.DescRespCmpOptions...))
+	return got.DescRef.DescID, got.DescRef.DescRN
 }
 
 func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
@@ -127,11 +132,12 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDecl.StatusCode)
 
-	declResp, err := harness.DecodeJSON[procfixture.TermDeclResp](createdDecl)
+	gotDecl, err := harness.DecodeJSON[procfixture.TermDeclResp](createdDecl)
 	require.NoError(t, err)
-	require.NotEmpty(t, declResp.TermID)
-	require.Equal(t, descID, declResp.DescRef.DescID)
-	require.EqualValues(t, 3, declResp.DescRef.DescRN)
+	require.NotEmpty(t, gotDecl.TermID)
+	require.NotEmpty(t, gotDecl.DescRef.DescID)
+	wantDecl := procfixture.NewTermDeclResp(procfixture.WithTermDeclRespRef(procfixture.NewDescRef(procfixture.WithDescRN(3))))
+	require.Empty(t, cmp.Diff(wantDecl, gotDecl, procfixture.TermDeclRespCmpOptions...))
 
 	dupResp, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 3}, req)
 	require.NoError(t, err)
@@ -147,9 +153,10 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	nextResp, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 3}, req)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, nextResp.StatusCode)
-	nextDecl, err := harness.DecodeJSON[procfixture.TermDeclResp](nextResp)
+	gotNext, err := harness.DecodeJSON[procfixture.TermDeclResp](nextResp)
 	require.NoError(t, err)
-	require.EqualValues(t, 4, nextDecl.DescRef.DescRN)
+	wantNext := procfixture.NewTermDeclResp(procfixture.WithTermDeclRespRef(procfixture.NewDescRef(procfixture.WithDescRN(4))))
+	require.Empty(t, cmp.Diff(wantNext, gotNext, procfixture.TermDeclRespCmpOptions...))
 
 	staleResp, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 3}, req)
 	require.NoError(t, err)

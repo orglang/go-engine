@@ -18,7 +18,10 @@ import (
 func (dao *daoEnt) addExprRec(ctx context.Context, conn tx.Conn, rec typedef.ExprRec) error {
 	ckAttr := slog.Any("ck", rec.Key())
 	dao.log.Log(ctx, lf.LevelTrace, "insertion started", ckAttr)
-	dto := dataFromExprRec(rec)
+	dto, err := dataFromExprRec(rec)
+	if err != nil {
+		return err
+	}
 	txCtx := entpgx.WithConn(ctx, conn.Pgx)
 	for _, st := range dto.States {
 		_, err := dao.client.TypeExpr.Create().

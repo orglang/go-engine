@@ -16,11 +16,7 @@ func dataToExprRec(dto ExprRec) (typedef.ExprRec, error) {
 	for _, state := range dto.States {
 		states[state.ExprCK] = state
 	}
-	root, exists := states[dto.ExprCK]
-	if !exists {
-		return nil, fmt.Errorf("missing pool type-expression root state %d", dto.ExprCK)
-	}
-	return statesToExprRec(states, root)
+	return statesToExprRec(states, states[dto.ExprCK])
 }
 
 func dataFromExprRec(rec typedef.ExprRec) (ExprRec, error) {

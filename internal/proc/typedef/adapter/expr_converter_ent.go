@@ -72,16 +72,18 @@ func dataToExprRec(dto ExprRec) (typedef.ExprRec, error) {
 	return statesToExprRec(states, root)
 }
 
-func dataFromExprRec(rec typedef.ExprRec) ExprRec {
+func dataFromExprRec(rec typedef.ExprRec) (ExprRec, error) {
 	if rec == nil {
-		panic("can't be nil")
+		return ExprRec{}, fmt.Errorf("nil process type-expression record")
 	}
 	dto := &ExprRec{
 		ExprCK: contkey.ConvertToInt(rec.Key()),
 		States: nil,
 	}
-	statesFromExprRec(0, rec, dto)
-	return *dto
+	if _, err := statesFromExprRec(0, rec, dto); err != nil {
+		return ExprRec{}, err
+	}
+	return *dto, nil
 }
 
 func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) {
@@ -181,52 +183,50 @@ func stateToExprRec(states map[int64]State, exprCK int64, visiting map[int64]str
 	return statesToExprRecVisited(states, state, visiting)
 }
 
-func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
+func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) (int64, error) {
+	if r == nil {
+		return 0, fmt.Errorf("nil process type-expression child under state %d", fromID)
+	}
 	exprCK := contkey.ConvertToInt(r.Key())
 	switch rec := r.(type) {
 	case typedef.OneRec:
-		st := State{ExprCK: exprCK, K: OneKind, SupExprCK: fromID}
-		dto.States = append(dto.States, st)
-		return exprCK
+		dto.States = append(dto.States, State{ExprCK: exprCK, K: OneKind, SupExprCK: fromID})
+		return exprCK, nil
 	case typedef.LinkRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         LinkKind,
-			SupExprCK: fromID,
-			Spec: ExprSpec{
-				Link: uniqsym.ConvertToString(rec.TypeQN),
-			},
-		}
-		dto.States = append(dto.States, st)
-		return exprCK
+		dto.States = append(dto.States, State{
+			ExprCK: exprCK, K: LinkKind, SupExprCK: fromID,
+			Spec: ExprSpec{Link: uniqsym.ConvertToString(rec.TypeQN)},
+		})
+		return exprCK, nil
 	case typedef.TensorRec:
-		val := statesFromExprRec(exprCK, rec.Val, dto)
-		cont := statesFromExprRec(exprCK, rec.Cont, dto)
-		st := State{
-			ExprCK:    exprCK,
-			K:         TensorKind,
-			SupExprCK: fromID,
-			Spec: ExprSpec{
-				Tensor: &Prod{ValExprCK: val, ContExprCK: cont},
-			},
+		val, err := statesFromExprRec(exprCK, rec.Val, dto)
+		if err != nil {
+			return 0, err
 		}
-		dto.States = append(dto.States, st)
-		return exprCK
+		cont, err := statesFromExprRec(exprCK, rec.Cont, dto)
+		if err != nil {
+			return 0, err
+		}
+		dto.States = append(dto.States, State{
+			ExprCK: exprCK, K: TensorKind, SupExprCK: fromID,
+			Spec: ExprSpec{Tensor: &Prod{ValExprCK: val, ContExprCK: cont}},
+		})
+		return exprCK, nil
 	case typedef.LolliRec:
-		val := statesFromExprRec(exprCK, rec.Val, dto)
-		cont := statesFromExprRec(exprCK, rec.Cont, dto)
-		st := State{
-			ExprCK:    exprCK,
-			K:         LolliKind,
-			SupExprCK: fromID,
-			Spec: ExprSpec{
-				Lolli: &Prod{ValExprCK: val, ContExprCK: cont},
-			},
+		val, err := statesFromExprRec(exprCK, rec.Val, dto)
+		if err != nil {
+			return 0, err
 		}
-		dto.States = append(dto.States, st)
-		return exprCK
+		cont, err := statesFromExprRec(exprCK, rec.Cont, dto)
+		if err != nil {
+			return 0, err
+		}
+		dto.States = append(dto.States, State{
+			ExprCK: exprCK, K: LolliKind, SupExprCK: fromID,
+			Spec: ExprSpec{Lolli: &Prod{ValExprCK: val, ContExprCK: cont}},
+		})
+		return exprCK, nil
 	case typedef.PlusRec:
-		var choices []Sum
 		labels := make([]uniqsym.ADT, 0, len(rec.Choices))
 		for label := range rec.Choices {
 			labels = append(labels, label)
@@ -234,20 +234,19 @@ func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
 		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
 			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
 		})
+		choices := make([]Sum, 0, len(labels))
 		for _, label := range labels {
-			cont := statesFromExprRec(exprCK, rec.Choices[label], dto)
+			cont, err := statesFromExprRec(exprCK, rec.Choices[label], dto)
+			if err != nil {
+				return 0, err
+			}
 			choices = append(choices, Sum{LabQN: uniqsym.ConvertToString(label), ContExprCK: cont})
 		}
-		st := State{
-			ExprCK:    exprCK,
-			K:         PlusKind,
-			SupExprCK: fromID,
-			Spec:      ExprSpec{Plus: choices},
-		}
-		dto.States = append(dto.States, st)
-		return exprCK
+		dto.States = append(dto.States, State{
+			ExprCK: exprCK, K: PlusKind, SupExprCK: fromID, Spec: ExprSpec{Plus: choices},
+		})
+		return exprCK, nil
 	case typedef.WithRec:
-		var choices []Sum
 		labels := make([]uniqsym.ADT, 0, len(rec.Choices))
 		for label := range rec.Choices {
 			labels = append(labels, label)
@@ -255,20 +254,20 @@ func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
 		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
 			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
 		})
+		choices := make([]Sum, 0, len(labels))
 		for _, label := range labels {
-			cont := statesFromExprRec(exprCK, rec.Choices[label], dto)
+			cont, err := statesFromExprRec(exprCK, rec.Choices[label], dto)
+			if err != nil {
+				return 0, err
+			}
 			choices = append(choices, Sum{LabQN: uniqsym.ConvertToString(label), ContExprCK: cont})
 		}
-		st := State{
-			ExprCK:    exprCK,
-			K:         WithKind,
-			SupExprCK: fromID,
-			Spec:      ExprSpec{With: choices},
-		}
-		dto.States = append(dto.States, st)
-		return exprCK
+		dto.States = append(dto.States, State{
+			ExprCK: exprCK, K: WithKind, SupExprCK: fromID, Spec: ExprSpec{With: choices},
+		})
+		return exprCK, nil
 	default:
-		panic(typedef.ErrRecTypeUnexpected(r))
+		return 0, typedef.ErrRecTypeUnexpected(r)
 	}
 }
 

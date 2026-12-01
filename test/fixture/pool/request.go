@@ -31,8 +31,40 @@ func NewTypeDefSpec(opts ...fixture.Option[TypeDefSpec]) TypeDefSpec {
 	return spec
 }
 
-func NewTypeExpr() TypeExpr {
-	return TypeExpr{Kind: "one"}
+func NewTypeExpr(opts ...fixture.Option[TypeExpr]) TypeExpr {
+	expr := TypeExpr{Kind: "one"}
+	for _, opt := range opts {
+		opt(&expr)
+	}
+	return expr
+}
+
+func WithExprKind(kind string) fixture.Option[TypeExpr] {
+	return func(expr *TypeExpr) { expr.Kind = kind }
+}
+
+func WithExprLink(link TypeLink) fixture.Option[TypeExpr] {
+	return func(expr *TypeExpr) { expr.Link = &link }
+}
+
+func WithExprProcQns(procQns ...string) fixture.Option[TypeExpr] {
+	return func(expr *TypeExpr) { expr.ProcQns = procQns }
+}
+
+func WithExprContExpr(contExpr TypeExpr) fixture.Option[TypeExpr] {
+	return func(expr *TypeExpr) { expr.ContExpr = &contExpr }
+}
+
+func NewTypeLink(opts ...fixture.Option[TypeLink]) TypeLink {
+	var link TypeLink
+	for _, opt := range opts {
+		opt(&link)
+	}
+	return link
+}
+
+func WithTypeLinkQn(typeQn string) fixture.Option[TypeLink] {
+	return func(link *TypeLink) { link.TypeQn = typeQn }
 }
 
 func WithTypeName(name string) fixture.Option[TypeDefSpec] {

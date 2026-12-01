@@ -19,7 +19,6 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
-	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDesc, err := client.CreatePoolDescription(t.Context(), harness.PoolCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDesc.StatusCode)

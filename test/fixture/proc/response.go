@@ -1,5 +1,7 @@
 package proc
 
+import "orglang/go-engine/test/fixture"
+
 type DescRef struct {
 	DescID string `json:"desc_id"`
 	DescRN int64  `json:"desc_rn"`
@@ -25,7 +27,7 @@ type TypeDefSnap struct {
 	Spec    TypeDefSpec `json:"spec"`
 }
 
-func NewDescRef(options ...Option[DescRef]) DescRef {
+func NewDescRef(options ...fixture.Option[DescRef]) DescRef {
 	ref := DescRef{DescID: "test-desc-1", DescRN: 1}
 	for _, option := range options {
 		option(&ref)
@@ -33,15 +35,15 @@ func NewDescRef(options ...Option[DescRef]) DescRef {
 	return ref
 }
 
-func WithDescID(descID string) Option[DescRef] {
+func WithDescID(descID string) fixture.Option[DescRef] {
 	return func(ref *DescRef) { ref.DescID = descID }
 }
 
-func WithDescRN(descRN int64) Option[DescRef] {
+func WithDescRN(descRN int64) fixture.Option[DescRef] {
 	return func(ref *DescRef) { ref.DescRN = descRN }
 }
 
-func NewDescResp(options ...Option[DescResp]) DescResp {
+func NewDescResp(options ...fixture.Option[DescResp]) DescResp {
 	response := DescResp{DescRef: NewDescRef()}
 	for _, option := range options {
 		option(&response)
@@ -49,11 +51,11 @@ func NewDescResp(options ...Option[DescResp]) DescResp {
 	return response
 }
 
-func WithDescRespRef(ref DescRef) Option[DescResp] {
+func WithDescRespRef(ref DescRef) fixture.Option[DescResp] {
 	return func(response *DescResp) { response.DescRef = ref }
 }
 
-func NewTypeDefResp(options ...Option[TypeDefResp]) TypeDefResp {
+func NewTypeDefResp(options ...fixture.Option[TypeDefResp]) TypeDefResp {
 	response := TypeDefResp{TypeID: "test-type-1", DescRef: NewDescRef()}
 	for _, option := range options {
 		option(&response)
@@ -61,15 +63,15 @@ func NewTypeDefResp(options ...Option[TypeDefResp]) TypeDefResp {
 	return response
 }
 
-func WithTypeDefRespID(typeID string) Option[TypeDefResp] {
+func WithTypeDefRespID(typeID string) fixture.Option[TypeDefResp] {
 	return func(response *TypeDefResp) { response.TypeID = typeID }
 }
 
-func WithTypeDefRespRef(ref DescRef) Option[TypeDefResp] {
+func WithTypeDefRespRef(ref DescRef) fixture.Option[TypeDefResp] {
 	return func(response *TypeDefResp) { response.DescRef = ref }
 }
 
-func NewTermDeclResp(options ...Option[TermDeclResp]) TermDeclResp {
+func NewTermDeclResp(options ...fixture.Option[TermDeclResp]) TermDeclResp {
 	response := TermDeclResp{TermID: "test-term-1", DescRef: NewDescRef()}
 	for _, option := range options {
 		option(&response)
@@ -77,15 +79,15 @@ func NewTermDeclResp(options ...Option[TermDeclResp]) TermDeclResp {
 	return response
 }
 
-func WithTermDeclRespID(termID string) Option[TermDeclResp] {
+func WithTermDeclRespID(termID string) fixture.Option[TermDeclResp] {
 	return func(response *TermDeclResp) { response.TermID = termID }
 }
 
-func WithTermDeclRespRef(ref DescRef) Option[TermDeclResp] {
+func WithTermDeclRespRef(ref DescRef) fixture.Option[TermDeclResp] {
 	return func(response *TermDeclResp) { response.DescRef = ref }
 }
 
-func NewTypeDefSnap(options ...Option[TypeDefSnap]) TypeDefSnap {
+func NewTypeDefSnap(options ...fixture.Option[TypeDefSnap]) TypeDefSnap {
 	snapshot := TypeDefSnap{
 		TypeID:  "test-type-1",
 		DescRef: NewDescRef(),
@@ -97,14 +99,14 @@ func NewTypeDefSnap(options ...Option[TypeDefSnap]) TypeDefSnap {
 	return snapshot
 }
 
-func WithTypeDefSnapID(typeID string) Option[TypeDefSnap] {
+func WithTypeDefSnapID(typeID string) fixture.Option[TypeDefSnap] {
 	return func(snapshot *TypeDefSnap) { snapshot.TypeID = typeID }
 }
 
-func WithTypeDefSnapDescRef(ref DescRef) Option[TypeDefSnap] {
+func WithTypeDefSnapDescRef(ref DescRef) fixture.Option[TypeDefSnap] {
 	return func(snapshot *TypeDefSnap) { snapshot.DescRef = ref }
 }
 
-func WithTypeDefSnapSpec(spec TypeDefSpec) Option[TypeDefSnap] {
+func WithTypeDefSnapSpec(spec TypeDefSpec) fixture.Option[TypeDefSnap] {
 	return func(snapshot *TypeDefSnap) { snapshot.Spec = spec }
 }

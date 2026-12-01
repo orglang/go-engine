@@ -1,6 +1,11 @@
 package pool
 
-import "orglang/go-engine/test/fixture"
+import (
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+
+	"orglang/go-engine/test/fixture"
+)
 
 type DescRef struct {
 	DescID string `json:"desc_id"`
@@ -24,6 +29,32 @@ type TermDeclResp struct {
 type ExecRootRef struct {
 	ExecID string `json:"exec_id"`
 	ExecRN int64  `json:"exec_rn"`
+}
+
+// CmpOptions returns comparison options for server-generated fields.
+func (DescResp) CmpOptions() cmp.Options {
+	return cmp.Options{cmpopts.IgnoreFields(DescRef{}, "DescID")}
+}
+
+// CmpOptions returns comparison options for server-generated fields.
+func (TypeDefResp) CmpOptions() cmp.Options {
+	return cmp.Options{
+		cmpopts.IgnoreFields(TypeDefResp{}, "TypeID"),
+		cmpopts.IgnoreFields(DescRef{}, "DescID"),
+	}
+}
+
+// CmpOptions returns comparison options for server-generated fields.
+func (TermDeclResp) CmpOptions() cmp.Options {
+	return cmp.Options{
+		cmpopts.IgnoreFields(TermDeclResp{}, "TermID"),
+		cmpopts.IgnoreFields(DescRef{}, "DescID"),
+	}
+}
+
+// CmpOptions returns comparison options for server-generated fields.
+func (ExecRootRef) CmpOptions() cmp.Options {
+	return cmp.Options{cmpopts.IgnoreFields(ExecRootRef{}, "ExecID")}
 }
 
 func NewDescRef(opts ...fixture.Option[DescRef]) DescRef {

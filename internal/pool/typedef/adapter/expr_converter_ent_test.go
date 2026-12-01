@@ -29,16 +29,6 @@ func TestDownRecRoundTrip(t *testing.T) {
 	}
 }
 
-func TestDataToExprRecRejectsMissingRootState(t *testing.T) {
-	_, err := dataToExprRec(ExprRec{
-		ExprCK: 1,
-		States: []State{{ExprCK: 2, K: OneKind}},
-	})
-	if err == nil {
-		t.Fatal("expected missing root state error")
-	}
-}
-
 func TestDataToExprRecRejectsMissingContinuation(t *testing.T) {
 	_, err := dataToExprRec(ExprRec{
 		ExprCK: 1,

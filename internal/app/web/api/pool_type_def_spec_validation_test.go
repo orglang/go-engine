@@ -11,3 +11,20 @@ func TestPoolTypeDefSpecValidate(t *testing.T) {
 		return (PoolTypeDefSpec{TypeName: value, Expr: expr}).Validate()
 	})
 }
+
+func TestPoolTypeExprValidateRejectsDuplicateProcessQualifiedNames(t *testing.T) {
+	var cont PoolTypeExprSpec
+	if err := cont.FromPoolTypeOneSpec(PoolTypeOneSpec{}); err != nil {
+		t.Fatal(err)
+	}
+	var expr PoolTypeExprSpec
+	if err := expr.FromPoolTypePlusSpec(PoolTypePlusSpec{
+		ProcQns: []string{"ProcA", "ProcA"},
+		ContExpr: cont,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := expr.Validate(); err == nil {
+		t.Fatal("expected duplicate process qualified name error")
+	}
+}

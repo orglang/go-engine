@@ -41,7 +41,6 @@ func TestDataToExprRecRejectsMissingContinuation(t *testing.T) {
 	}
 }
 
-
 func TestDataToExprRecRejectsMissingVariantPayload(t *testing.T) {
 	_, err := dataToExprRec(ExprRec{
 		ExprCK: 1,

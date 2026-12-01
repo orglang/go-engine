@@ -102,7 +102,6 @@ func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) 
 	}
 }
 
-
 func validateUniqueProcessQNs(qns []string) error {
 	seen := make(map[string]int, len(qns))
 	for i, qn := range qns {

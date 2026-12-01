@@ -106,7 +106,7 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal(err)
 	}
 	if createdDesc.StatusCode != http.StatusCreated {
-		t.Fatalf("create pool desc: status %d", createdDesc.StatusCode)
+		t.Fatalf("create pool description: status %d", createdDesc.StatusCode)
 	}
 	desc, err := harness.DecodeJSON[pool.DescResp](createdDesc)
 	if err != nil {

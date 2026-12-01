@@ -13,9 +13,14 @@ func TestConvertFromNullStringMapsNullToZero(t *testing.T) {
 	}
 }
 
-func TestConvertToNullStringKeepsZeroAsValidEmptyString(t *testing.T) {
-	got := ConvertToNullString(symbol.Zero)
-	if !got.Valid || got.String != "" {
-		t.Fatalf("ConvertToNullString(Zero) = %+v, want valid empty string", got)
+func TestConvertToNullStringMapsZeroToNull(t *testing.T) {
+	if got := ConvertToNullString(symbol.Zero); got.Valid {
+		t.Fatalf("ConvertToNullString(Zero) = %+v, want NULL", got)
+	}
+}
+
+func TestConvertFromNullStringRejectsValidEmptyString(t *testing.T) {
+	if _, err := ConvertFromNullString(sql.NullString{String: "", Valid: true}); err == nil {
+		t.Fatal("ConvertFromNullString(valid empty string) error = nil, want error")
 	}
 }

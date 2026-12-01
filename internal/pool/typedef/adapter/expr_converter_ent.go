@@ -2,6 +2,8 @@ package adapter
 
 import (
 	"fmt"
+	"slices"
+	"strings"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -62,16 +64,18 @@ func dataToExprRec(dto ExprRec) (typedef.ExprRec, error) {
 	return statesToExprRec(states, root)
 }
 
-func dataFromExprRec(rec typedef.ExprRec) ExprRec {
+func dataFromExprRec(rec typedef.ExprRec) (ExprRec, error) {
 	if rec == nil {
-		panic("can't be nil")
+		return ExprRec{}, fmt.Errorf("nil pool type-expression record")
 	}
 	dto := &ExprRec{
 		ExprCK: contkey.ConvertToInt(rec.Key()),
 		States: nil,
 	}
-	statesFromExprRec(0, rec, dto)
-	return *dto
+	if _, err := statesFromExprRec(0, rec, dto); err != nil {
+		return ExprRec{}, err
+	}
+	return *dto, nil
 }
 
 func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) {
@@ -172,72 +176,67 @@ func validateUniqueProcessQNs(qns []string) error {
 	return nil
 }
 
-func statesFromExprRec(supExprCK int64, r typedef.ExprRec, dto *ExprRec) int64 {
+func statesFromExprRec(supExprCK int64, r typedef.ExprRec, dto *ExprRec) (int64, error) {
+	if r == nil {
+		return 0, fmt.Errorf("nil pool type-expression child under state %d", supExprCK)
+	}
 	exprCK := contkey.ConvertToInt(r.Key())
 	switch rec := r.(type) {
 	case typedef.OneRec:
-		st := State{ExprCK: exprCK, K: OneKind, SupExprCK: supExprCK}
-		dto.States = append(dto.States, st)
-		return exprCK
+		dto.States = append(dto.States, State{ExprCK: exprCK, K: OneKind, SupExprCK: supExprCK})
+		return exprCK, nil
 	case typedef.LinkRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         LinkKind,
-			SupExprCK: supExprCK,
-			Spec: ExprSpec{
-				Link: uniqsym.ConvertToString(rec.TypeQN),
-			},
-		}
-		dto.States = append(dto.States, st)
-		return exprCK
+		dto.States = append(dto.States, State{
+			ExprCK: exprCK, K: LinkKind, SupExprCK: supExprCK,
+			Spec: ExprSpec{Link: uniqsym.ConvertToString(rec.TypeQN)},
+		})
+		return exprCK, nil
 	case typedef.PlusRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         PlusKind,
-			SupExprCK: supExprCK,
-			Spec: ExprSpec{Plus: &Sum{
-				ProcQNs:    uniqsym.ConvertToStrings(rec.ProcQNs),
-				ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto),
-			}},
+		procQNs := uniqsym.ConvertToStrings(rec.ProcQNs)
+		slices.Sort(procQNs)
+		contExprCK, err := statesFromExprRec(exprCK, rec.ContExpr, dto)
+		if err != nil {
+			return 0, err
 		}
-		dto.States = append(dto.States, st)
-		return exprCK
+		dto.States = append(dto.States, State{
+			ExprCK: exprCK, K: PlusKind, SupExprCK: supExprCK,
+			Spec: ExprSpec{Plus: &Sum{ProcQNs: procQNs, ContExprCK: contExprCK}},
+		})
+		return exprCK, nil
 	case typedef.WithRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         WithKind,
-			SupExprCK: supExprCK,
-			Spec: ExprSpec{With: &Sum{
-				ProcQNs:    uniqsym.ConvertToStrings(rec.ProcQNs),
-				ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto),
-			}},
+		procQNs := uniqsym.ConvertToStrings(rec.ProcQNs)
+		slices.Sort(procQNs)
+		contExprCK, err := statesFromExprRec(exprCK, rec.ContExpr, dto)
+		if err != nil {
+			return 0, err
 		}
-		dto.States = append(dto.States, st)
-		return exprCK
+		dto.States = append(dto.States, State{
+			ExprCK: exprCK, K: WithKind, SupExprCK: supExprCK,
+			Spec: ExprSpec{With: &Sum{ProcQNs: procQNs, ContExprCK: contExprCK}},
+		})
+		return exprCK, nil
 	case typedef.UpRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         UpKind,
-			SupExprCK: supExprCK,
-			Spec: ExprSpec{Up: &Shift{
-				ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto),
-			}},
+		contExprCK, err := statesFromExprRec(exprCK, rec.ContExpr, dto)
+		if err != nil {
+			return 0, err
 		}
-		dto.States = append(dto.States, st)
-		return exprCK
+		dto.States = append(dto.States, State{
+			ExprCK: exprCK, K: UpKind, SupExprCK: supExprCK,
+			Spec: ExprSpec{Up: &Shift{ContExprCK: contExprCK}},
+		})
+		return exprCK, nil
 	case typedef.DownRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         DownKind,
-			SupExprCK: supExprCK,
-			Spec: ExprSpec{Down: &Shift{
-				ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto),
-			}},
+		contExprCK, err := statesFromExprRec(exprCK, rec.ContExpr, dto)
+		if err != nil {
+			return 0, err
 		}
-		dto.States = append(dto.States, st)
-		return exprCK
+		dto.States = append(dto.States, State{
+			ExprCK: exprCK, K: DownKind, SupExprCK: supExprCK,
+			Spec: ExprSpec{Down: &Shift{ContExprCK: contExprCK}},
+		})
+		return exprCK, nil
 	default:
-		panic(typedef.ErrRecTypeUnexpected(r))
+		return 0, typedef.ErrRecTypeUnexpected(r)
 	}
 }
 

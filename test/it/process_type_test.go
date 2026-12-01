@@ -95,7 +95,7 @@ func createProcessDescription(t *testing.T, client *harness.Client, descNS strin
 	require.NoError(t, err)
 	require.NotEmpty(t, got.DescRef.DescID)
 	want := procfixture.NewDescResp(procfixture.WithDescRespRef(procfixture.NewDescRef(procfixture.WithDescRN(1))))
-	require.Empty(t, cmp.Diff(want, got, procfixture.DescRespCmpOptions...))
+	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 	return got.DescRef.DescID, got.DescRef.DescRN
 }
 
@@ -121,7 +121,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	require.NotEmpty(t, gotTypeDef.TypeID)
 	require.NotEmpty(t, gotTypeDef.DescRef.DescID)
 	wantTypeDef := procfixture.NewTypeDefResp(procfixture.WithTypeDefRespRef(procfixture.NewDescRef(procfixture.WithDescRN(2))))
-	require.Empty(t, cmp.Diff(wantTypeDef, gotTypeDef, procfixture.TypeDefRespCmpOptions...))
+	require.Empty(t, cmp.Diff(wantTypeDef, gotTypeDef, gotTypeDef.CmpOptions()...))
 
 	providerQN := descNS + ".Provider"
 	req := harness.ProcCreateTermDeclarationRequest{

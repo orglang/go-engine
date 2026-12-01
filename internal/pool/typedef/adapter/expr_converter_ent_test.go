@@ -16,7 +16,10 @@ func TestDownRecRoundTrip(t *testing.T) {
 		ContExpr: typedef.OneRec{ExprCK: contkey.One},
 	}
 
-	dto := dataFromExprRec(want)
+	dto, err := dataFromExprRec(want)
+	if err != nil {
+		t.Fatalf("dataFromExprRec() error = %v", err)
+	}
 	got, err := dataToExprRec(dto)
 	if err != nil {
 		t.Fatalf("dataToExprRec() error = %v", err)

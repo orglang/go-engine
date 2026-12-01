@@ -28,19 +28,37 @@ func DataFromExprSpec(s compexpr.ExprSpec) ExprSpec {
 func DataToExprSpec(dto ExprSpec) (compexpr.ExprSpec, error) {
 	switch dto.K {
 	case AcquireKind:
+		if dto.Acquire == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "acquire")
+		}
 		return DataToAcquireSpec(dto.Acquire)
 	case AcceptKind:
+		if dto.Accept == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "accept")
+		}
 		return DataToAcceptSpec(dto.Accept)
 	case HireKind:
+		if dto.Hire == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "hire")
+		}
 		return DataToHireSpec(dto.Hire)
 	case ApplyKind:
+		if dto.Apply == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "apply")
+		}
 		return DataToApplySpec(dto.Apply)
 	case ReleaseKind:
+		if dto.Release == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "release")
+		}
 		return DataToReleaseSpec(dto.Release)
 	case DetachKind:
+		if dto.Detach == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "detach")
+		}
 		return DataToDetachSpec(dto.Detach)
 	default:
-		panic(fmt.Errorf("expr kind unexpected: %v", dto.K))
+		return nil, fmt.Errorf("expr kind unexpected: %v", dto.K)
 	}
 }
 
@@ -66,16 +84,34 @@ func DataFromExprRec(r compexpr.ExprRec) ExprRec {
 func DataToExprRec(dto ExprRec) (compexpr.ExprRec, error) {
 	switch dto.K {
 	case AcquireKind:
+		if dto.Acquire == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "acquire")
+		}
 		return DataToAcquireRec(dto.Acquire)
 	case AcceptKind:
+		if dto.Accept == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "accept")
+		}
 		return DataToAcceptRec(dto.Accept)
 	case HireKind:
+		if dto.Hire == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "hire")
+		}
 		return DataToHireRec(dto.Hire)
 	case ApplyKind:
+		if dto.Apply == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "apply")
+		}
 		return DataToApplyRec(dto.Apply)
 	case ReleaseKind:
+		if dto.Release == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "release")
+		}
 		return DataToReleaseRec(dto.Release)
 	case DetachKind:
+		if dto.Detach == nil {
+			return nil, fmt.Errorf("%s expression is missing its payload", "detach")
+		}
 		return DataToDetachRec(dto.Detach)
 	default:
 		panic(fmt.Errorf("expr kind unexpected: %v", dto.K))

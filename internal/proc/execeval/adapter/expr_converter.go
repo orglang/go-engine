@@ -220,9 +220,6 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 			if _, exists := conts[label]; exists {
 				return nil, fmt.Errorf("duplicate case branch label %q", uniqsym.ConvertToString(label))
 			}
-			if _, exists := conts[label]; exists {
-				return nil, fmt.Errorf("duplicate case branch label %q", uniqsym.ConvertToString(label))
-			}
 			conts[label] = cont
 		}
 		return commact.CaseRec{CommChnlPH: x, ContChnlID: contID, ContExprs: conts}, nil

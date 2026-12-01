@@ -91,7 +91,7 @@ func (s *suite) waitClose(t *testing.T) {
 	typeName := "pool-type"
 	poolTypeQN := descNS + "." + typeName
 
-	fixtureTypeSpec := poolfixture.NewTypeDefinitionSpecWith(
+	fixtureTypeSpec := poolfixture.NewTypeDefSpec(
 		poolfixture.WithTypeName(typeName),
 		poolfixture.WithTypeExpr(poolfixture.TypeExpr{
 			Kind: "up",

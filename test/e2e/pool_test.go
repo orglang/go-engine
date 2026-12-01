@@ -117,7 +117,7 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal("create pool description: empty desc_id")
 	}
 	wantDesc := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescRef(pool.WithDescRN(1))))
-	if diff := cmp.Diff(wantDesc, gotDesc, pool.DescRespCmpOptions...); diff != "" {
+	if diff := cmp.Diff(wantDesc, gotDesc, gotDesc.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool description mismatch (-want +got):\n%s", diff)
 	}
 
@@ -142,7 +142,7 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal("create pool type definition: empty generated identifier")
 	}
 	wantTypeDef := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(2))))
-	if diff := cmp.Diff(wantTypeDef, gotTypeDef, pool.TypeDefRespCmpOptions...); diff != "" {
+	if diff := cmp.Diff(wantTypeDef, gotTypeDef, gotTypeDef.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool type definition mismatch (-want +got):\n%s", diff)
 	}
 
@@ -176,7 +176,7 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal("create pool declaration: empty generated identifier")
 	}
 	wantDecl := pool.NewTermDeclResp(pool.WithTermDeclRespRef(pool.NewDescRef(pool.WithDescRN(3))))
-	if diff := cmp.Diff(wantDecl, gotDecl, pool.TermDeclRespCmpOptions...); diff != "" {
+	if diff := cmp.Diff(wantDecl, gotDecl, gotDecl.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool declaration mismatch (-want +got):\n%s", diff)
 	}
 
@@ -202,7 +202,7 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal("create pool execution: empty exec_id")
 	}
 	wantExec := pool.NewExecRootRef()
-	if diff := cmp.Diff(wantExec, gotExec, pool.ExecRootRefCmpOptions...); diff != "" {
+	if diff := cmp.Diff(wantExec, gotExec, gotExec.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool execution mismatch (-want +got):\n%s", diff)
 	}
 

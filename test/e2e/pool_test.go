@@ -68,68 +68,6 @@ func poolTermExpr(t *testing.T, setVariant func(*harness.PoolTermExprSpec) error
 	return expr
 }
 
-func poolTypeExprSpec(expr pool.TypeExpr) (harness.PoolTypeExprSpec, error) {
-	var result harness.PoolTypeExprSpec
-
-	switch expr.Kind {
-	case "one":
-		if err := result.FromPoolTypeOneSpec(harness.PoolTypeOneSpec{}); err != nil {
-			return result, err
-		}
-	case "link":
-		if expr.Link == nil {
-			return result, fmt.Errorf("pool type expression %q requires a link", expr.Kind)
-		}
-		if err := result.FromPoolTypeLinkSpec(harness.PoolTypeLinkSpec{
-			Link: harness.AnyTypeLinkSpec{TypeQn: expr.Link.TypeQn},
-		}); err != nil {
-			return result, err
-		}
-	case "up", "down":
-		if expr.ContExpr == nil {
-			return result, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
-		}
-		contExpr, err := poolTypeExprSpec(*expr.ContExpr)
-		if err != nil {
-			return result, err
-		}
-		if expr.Kind == "up" {
-			err = result.FromPoolTypeUpSpec(harness.PoolTypeUpSpec{ContExpr: contExpr})
-		} else {
-			err = result.FromPoolTypeDownSpec(harness.PoolTypeDownSpec{ContExpr: contExpr})
-		}
-		if err != nil {
-			return result, err
-		}
-	case "with", "plus":
-		if expr.ContExpr == nil {
-			return result, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
-		}
-		contExpr, err := poolTypeExprSpec(*expr.ContExpr)
-		if err != nil {
-			return result, err
-		}
-		if expr.Kind == "with" {
-			err = result.FromPoolTypeWithSpec(harness.PoolTypeWithSpec{
-				ProcQns:  expr.ProcQns,
-				ContExpr: contExpr,
-			})
-		} else {
-			err = result.FromPoolTypePlusSpec(harness.PoolTypePlusSpec{
-				ProcQns:  expr.ProcQns,
-				ContExpr: contExpr,
-			})
-		}
-		if err != nil {
-			return result, err
-		}
-	default:
-		return result, fmt.Errorf("unknown pool type expression kind %q", expr.Kind)
-	}
-
-	return result, nil
-}
-
 func (s *suite) waitClose(t *testing.T) {
 	s.beforeEach(t)
 	closerProcQN, waiterProcQN := "closer-proc-qn", "waiter-proc-qn"
@@ -154,7 +92,7 @@ func (s *suite) waitClose(t *testing.T) {
 			},
 		}),
 	)
-	typeExpr, err := poolTypeExprSpec(fixtureTypeSpec.Expr)
+	typeExpr, err := harness.NewPoolTypeExprSpec(fixtureTypeSpec.Expr)
 	if err != nil {
 		t.Fatal(err)
 	}

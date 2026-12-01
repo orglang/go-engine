@@ -19,7 +19,7 @@ type TermDeclResp struct {
 	DescRef DescRef `json:"desc_ref"`
 }
 
-type TypeDefSnapshot struct {
+type TypeDefSnap struct {
 	TypeID  string     `json:"type_id"`
 	DescRef DescRef    `json:"desc_ref"`
 	Spec    TypeDefSpec `json:"spec"`
@@ -85,8 +85,8 @@ func WithTermDeclRespRef(ref DescRef) Option[TermDeclResp] {
 	return func(response *TermDeclResp) { response.DescRef = ref }
 }
 
-func NewTypeDefSnapshot(options ...Option[TypeDefSnapshot]) TypeDefSnapshot {
-	snapshot := TypeDefSnapshot{
+func NewTypeDefSnap(options ...Option[TypeDefSnap]) TypeDefSnap {
+	snapshot := TypeDefSnap{
 		TypeID:  "test-type-1",
 		DescRef: NewDescRef(),
 		Spec:    NewTypeDefSpec(),
@@ -97,14 +97,14 @@ func NewTypeDefSnapshot(options ...Option[TypeDefSnapshot]) TypeDefSnapshot {
 	return snapshot
 }
 
-func WithTypeDefSnapshotID(typeID string) Option[TypeDefSnapshot] {
-	return func(snapshot *TypeDefSnapshot) { snapshot.TypeID = typeID }
+func WithTypeDefSnapID(typeID string) Option[TypeDefSnap] {
+	return func(snapshot *TypeDefSnap) { snapshot.TypeID = typeID }
 }
 
-func WithTypeDefSnapshotDescRef(ref DescRef) Option[TypeDefSnapshot] {
-	return func(snapshot *TypeDefSnapshot) { snapshot.DescRef = ref }
+func WithTypeDefSnapDescRef(ref DescRef) Option[TypeDefSnap] {
+	return func(snapshot *TypeDefSnap) { snapshot.DescRef = ref }
 }
 
-func WithTypeDefSnapshotSpec(spec TypeDefSpec) Option[TypeDefSnapshot] {
-	return func(snapshot *TypeDefSnapshot) { snapshot.Spec = spec }
+func WithTypeDefSnapSpec(spec TypeDefSpec) Option[TypeDefSnap] {
+	return func(snapshot *TypeDefSnap) { snapshot.Spec = spec }
 }

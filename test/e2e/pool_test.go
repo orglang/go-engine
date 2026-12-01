@@ -17,6 +17,10 @@ func TestPool(t *testing.T) {
 	s := suite{}
 	s.beforeAll(t)
 	t.Run("WaitClose", s.waitClose)
+	// t.Run("RecvSend", s.recvSend)
+	// t.Run("CaseLab", s.caseLab)
+	// t.Run("Call", s.call)
+	// t.Run("Fwd", s.fwd)
 }
 
 type suite struct {

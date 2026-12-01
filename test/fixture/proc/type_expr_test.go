@@ -88,7 +88,8 @@ func TestTypeExprJSONDecoding(t *testing.T) {
 			json: `{"kind":"up","cont_expr":{"kind":"down","cont_expr":{"kind":"one"}}}`,
 			kind: "up",
 			check: func(t *testing.T, got TypeExpr) {
-				if got.ContExpr == nil || got.ContExpr.Kind != "down" ||
+				if got.Link != nil || got.ValExpr != nil || len(got.Choices) != 0 ||
+					got.ContExpr == nil || got.ContExpr.Kind != "down" ||
 					got.ContExpr.ContExpr == nil || got.ContExpr.ContExpr.Kind != "one" {
 					t.Fatalf("unexpected nested expression: %#v", got.ContExpr)
 				}
@@ -99,7 +100,8 @@ func TestTypeExprJSONDecoding(t *testing.T) {
 			json: `{"kind":"down","cont_expr":{"kind":"one"}}`,
 			kind: "down",
 			check: func(t *testing.T, got TypeExpr) {
-				if got.ContExpr == nil || got.ContExpr.Kind != "one" {
+				if got.Link != nil || got.ValExpr != nil || len(got.Choices) != 0 ||
+					got.ContExpr == nil || got.ContExpr.Kind != "one" {
 					t.Fatalf("unexpected continuation: %#v", got.ContExpr)
 				}
 			},
@@ -108,6 +110,12 @@ func TestTypeExprJSONDecoding(t *testing.T) {
 			name: "unknown",
 			json: `{"kind":"future","cont_expr":{"kind":"one"}}`,
 			kind: "future",
+			check: func(t *testing.T, got TypeExpr) {
+				if got.Link != nil || got.ValExpr != nil || len(got.Choices) != 0 ||
+					got.ContExpr == nil || got.ContExpr.Kind != "one" {
+					t.Fatalf("unexpected unknown expression payload: %#v", got)
+				}
+			},
 		},
 	}
 

@@ -9,10 +9,10 @@ import (
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	termdec "orglang/go-engine/internal/pool/termdec/core"
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
@@ -36,7 +36,8 @@ type service struct {
 	commRepo       execcomm.Repo
 	typeDefRepo    typedef.Repo
 	procEvalRepo   procexeceval.Repo
-	termDecRepo    termdec.Repo
+	decRepo        descterm.DecRepo
+	sigRepo        descterm.SigRepo
 	execRootRepo   execroot.Repo
 	transactor     tx.Transactor
 	log            *slog.Logger
@@ -54,7 +55,8 @@ type ServiceDeps struct {
 	ExecCommRepo   execcomm.Repo
 	TypeDefRepo    typedef.Repo
 	ProcEvalRepo   procexeceval.Repo
-	TermDecRepo    termdec.Repo
+	DecRepo        descterm.DecRepo
+	SigRepo        descterm.SigRepo
 	ExecRootRepo   execroot.Repo
 	Transactor     tx.Transactor
 	Logger         *slog.Logger
@@ -64,7 +66,7 @@ func NewService(deps ServiceDeps) API {
 	name := slog.String("name", reflect.TypeFor[service]().Name())
 	return &service{
 		deps.ExecEvalRepo, deps.ExecEvalBroker, deps.ExecVarRepo,
-		deps.ExecCommRepo, deps.TypeDefRepo, deps.ProcEvalRepo, deps.TermDecRepo,
+		deps.ExecCommRepo, deps.TypeDefRepo, deps.ProcEvalRepo, deps.DecRepo, deps.SigRepo,
 		deps.ExecRootRepo,
 		deps.Transactor, deps.Logger.With(name),
 	}

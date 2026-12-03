@@ -6,10 +6,10 @@ import (
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/lib/tx"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	"orglang/go-engine/internal/proc/ent"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	"orglang/go-engine/internal/proc/execeval/core"
-	termdec "orglang/go-engine/internal/proc/termdec/core"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
@@ -35,7 +35,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		termDecRepo, err := do.Invoke[termdec.Repo](i)
+		decRepo, err := do.Invoke[descterm.DecRepo](i)
 		if err != nil {
 			return nil, err
 		}
@@ -51,7 +51,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return core.NewService(evalRepo, commRepo, termDecRepo, typeDefRepo, transactor, logger), nil
+		return core.NewService(evalRepo, commRepo, decRepo, typeDefRepo, transactor, logger), nil
 	}),
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		api, err := do.Invoke[core.API](i)

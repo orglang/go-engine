@@ -8,14 +8,12 @@ import (
 
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
+	desctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execevaladapter "orglang/go-engine/internal/pool/execeval/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	termdecadapter "orglang/go-engine/internal/pool/termdec/adapter"
-	termdec "orglang/go-engine/internal/pool/termdec/core"
-	termdefadapter "orglang/go-engine/internal/pool/termdef/adapter"
-	termdef "orglang/go-engine/internal/pool/termdef/core"
 	typedefadapter "orglang/go-engine/internal/pool/typedef/adapter"
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 	"orglang/go-engine/internal/proc"
@@ -26,63 +24,29 @@ type testTransactor struct{}
 func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
 	return nil
 }
-
 func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
 	return nil
 }
 
-func TestPackageProvidesPersistencePortsAndDefinitionServices(t *testing.T) {
+func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 	injector := newTestInjector()
-
 	providers := []struct {
 		name string
 		call func() error
 	}{
-		{"pool communication repository", func() error {
-			_, err := do.Invoke[execcomm.Repo](injector)
-			return err
-		}},
-		{"pool component-variable repository", func() error {
-			_, err := do.Invoke[execvar.Repo](injector)
-			return err
-		}},
-		{"pool execution-evaluation repository", func() error {
-			_, err := do.Invoke[execeval.Repo](injector)
-			return err
-		}},
-		{"pool type-definition repository", func() error {
-			_, err := do.Invoke[typedef.Repo](injector)
-			return err
-		}},
-		{"pool term-declaration repository", func() error {
-			_, err := do.Invoke[termdec.Repo](injector)
-			return err
-		}},
-		{"pool term-definition repository", func() error {
-			_, err := do.Invoke[termdef.Repo](injector)
-			return err
-		}},
-		{"pool type-definition service", func() error {
-			_, err := do.Invoke[typedef.API](injector)
-			return err
-		}},
-		{"pool term-declaration service", func() error {
-			_, err := do.Invoke[termdec.API](injector)
-			return err
-		}},
-		{"pool term-definition service", func() error {
-			_, err := do.Invoke[termdef.API](injector)
-			return err
-		}},
-		{"pool execution-evaluation service", func() error {
-			_, err := do.Invoke[execeval.API](injector)
-			return err
-		}},
-		{"pool execution-evaluation broker subscription", func() error {
-			return execevaladapter.SubscribeBroker(injector)
-		}},
+		{"pool communication repository", func() error { _, err := do.Invoke[execcomm.Repo](injector); return err }},
+		{"pool component-variable repository", func() error { _, err := do.Invoke[execvar.Repo](injector); return err }},
+		{"pool execution-evaluation repository", func() error { _, err := do.Invoke[execeval.Repo](injector); return err }},
+		{"pool type-definition repository", func() error { _, err := do.Invoke[typedef.Repo](injector); return err }},
+		{"pool descriptor-term declaration repository", func() error { _, err := do.Invoke[descterm.DecRepo](injector); return err }},
+		{"pool descriptor-term signature repository", func() error { _, err := do.Invoke[descterm.SigRepo](injector); return err }},
+		{"pool descriptor-term definition repository", func() error { _, err := do.Invoke[descterm.DefRepo](injector); return err }},
+		{"pool descriptor-term expression repository", func() error { _, err := do.Invoke[descterm.ExprRepo](injector); return err }},
+		{"pool descriptor-term service", func() error { _, err := do.Invoke[descterm.API](injector); return err }},
+		{"pool type-definition service", func() error { _, err := do.Invoke[typedef.API](injector); return err }},
+		{"pool execution-evaluation service", func() error { _, err := do.Invoke[execeval.API](injector); return err }},
+		{"pool execution-evaluation broker subscription", func() error { return execevaladapter.SubscribeBroker(injector) }},
 	}
-
 	for _, provider := range providers {
 		t.Run(provider.name, func(t *testing.T) {
 			if err := provider.call(); err != nil {
@@ -92,46 +56,23 @@ func TestPackageProvidesPersistencePortsAndDefinitionServices(t *testing.T) {
 	}
 }
 
-func TestPackageProvidesHTTPControllers(t *testing.T) {
+func TestPackageProvidesUnifiedDescriptorTermController(t *testing.T) {
 	injector := newTestInjector()
-
-	providers := []struct {
-		name string
-		call func() error
-	}{
-		{"execution-evaluation controller", func() error {
-			_, err := do.Invoke[execevaladapter.Controller](injector)
-			return err
-		}},
-		{"generated type-definition controller", func() error {
-			_, err := do.Invoke[typedefadapter.GeneratedController](injector)
-			return err
-		}},
-		{"generated term-declaration controller", func() error {
-			_, err := do.Invoke[termdecadapter.GeneratedController](injector)
-			return err
-		}},
-		{"generated term-definition controller", func() error {
-			_, err := do.Invoke[termdefadapter.GeneratedController](injector)
-			return err
-		}},
+	if _, err := do.Invoke[desctermadapter.GeneratedController](injector); err != nil {
+		t.Fatalf("resolve descriptor-term controller: %v", err)
 	}
-
-	for _, provider := range providers {
-		t.Run(provider.name, func(t *testing.T) {
-			if err := provider.call(); err != nil {
-				t.Fatalf("resolve controller: %v", err)
-			}
-		})
+	if _, err := do.Invoke[typedefadapter.GeneratedController](injector); err != nil {
+		t.Fatalf("resolve type-definition controller: %v", err)
+	}
+	if _, err := do.Invoke[execevaladapter.Controller](injector); err != nil {
+		t.Fatalf("resolve execution-evaluation controller: %v", err)
 	}
 }
 
 func newTestInjector() do.Injector {
 	return do.New(
 		lf.Package,
-		do.Package(func(i do.Injector) {
-			do.ProvideValue[tx.Transactor](i, testTransactor{})
-		}),
+		do.Package(func(i do.Injector) { do.ProvideValue[tx.Transactor](i, testTransactor{}) }),
 		proc.Package,
 		Package,
 	)

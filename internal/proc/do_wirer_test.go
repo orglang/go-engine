@@ -8,13 +8,11 @@ import (
 
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
+	desctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execevaladapter "orglang/go-engine/internal/proc/execeval/adapter"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
-	termdecadapter "orglang/go-engine/internal/proc/termdec/adapter"
-	termdec "orglang/go-engine/internal/proc/termdec/core"
-	termdefadapter "orglang/go-engine/internal/proc/termdef/adapter"
-	termdef "orglang/go-engine/internal/proc/termdef/core"
 	typedefadapter "orglang/go-engine/internal/proc/typedef/adapter"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
@@ -24,39 +22,27 @@ type testTransactor struct{}
 func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
 	return nil
 }
-
 func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
 	return nil
 }
 
-func TestPackageProvidesPersistencePorts(t *testing.T) {
+func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 	injector := newTestInjector()
 	providers := []struct {
 		name string
 		call func() error
 	}{
-		{"communication repository", func() error {
-			_, err := do.Invoke[execcomm.Repo](injector)
-			return err
-		}},
-		{"execution-evaluation repository", func() error {
-			_, err := do.Invoke[execeval.Repo](injector)
-			return err
-		}},
-		{"term-declaration repository", func() error {
-			_, err := do.Invoke[termdec.Repo](injector)
-			return err
-		}},
-		{"term-definition repository", func() error {
-			_, err := do.Invoke[termdef.Repo](injector)
-			return err
-		}},
-		{"type-definition repository", func() error {
-			_, err := do.Invoke[typedef.Repo](injector)
-			return err
-		}},
+		{"communication repository", func() error { _, err := do.Invoke[execcomm.Repo](injector); return err }},
+		{"execution-evaluation repository", func() error { _, err := do.Invoke[execeval.Repo](injector); return err }},
+		{"descriptor-term declaration repository", func() error { _, err := do.Invoke[descterm.DecRepo](injector); return err }},
+		{"descriptor-term signature repository", func() error { _, err := do.Invoke[descterm.SigRepo](injector); return err }},
+		{"descriptor-term definition repository", func() error { _, err := do.Invoke[descterm.DefRepo](injector); return err }},
+		{"descriptor-term expression repository", func() error { _, err := do.Invoke[descterm.ExprRepo](injector); return err }},
+		{"type-definition repository", func() error { _, err := do.Invoke[typedef.Repo](injector); return err }},
+		{"descriptor-term service", func() error { _, err := do.Invoke[descterm.API](injector); return err }},
+		{"execution-evaluation service", func() error { _, err := do.Invoke[execeval.API](injector); return err }},
+		{"type-definition service", func() error { _, err := do.Invoke[typedef.API](injector); return err }},
 	}
-
 	for _, provider := range providers {
 		t.Run(provider.name, func(t *testing.T) {
 			if err := provider.call(); err != nil {
@@ -66,88 +52,29 @@ func TestPackageProvidesPersistencePorts(t *testing.T) {
 	}
 }
 
-func TestPackageProvidesApplicationServices(t *testing.T) {
+func TestPackageProvidesUnifiedDescriptorTermHTTPAdapters(t *testing.T) {
 	injector := newTestInjector()
-
-	providers := []struct {
-		name string
-		call func() error
-	}{
-		{"execution-evaluation service", func() error {
-			_, err := do.Invoke[execeval.API](injector)
-			return err
-		}},
-		{"term-declaration service port", func() error {
-			_, err := do.Invoke[termdec.API](injector)
-			return err
-		}},
-		{"term-definition service", func() error {
-			_, err := do.Invoke[termdef.API](injector)
-			return err
-		}},
-		{"type-definition service", func() error {
-			_, err := do.Invoke[typedef.API](injector)
-			return err
-		}},
+	if _, err := do.Invoke[desctermadapter.GeneratedController](injector); err != nil {
+		t.Fatalf("resolve descriptor-term controller: %v", err)
 	}
-
-	for _, provider := range providers {
-		t.Run(provider.name, func(t *testing.T) {
-			if err := provider.call(); err != nil {
-				t.Fatalf("resolve provider: %v", err)
-			}
-		})
+	if _, err := do.Invoke[desctermadapter.Presenter](injector); err != nil {
+		t.Fatalf("resolve descriptor-term presenter: %v", err)
 	}
-}
-
-func TestPackageProvidesHTTPAdapters(t *testing.T) {
-	injector := newTestInjector()
-
-	providers := []struct {
-		name string
-		call func() error
-	}{
-		{"generated process execution controller", func() error {
-			_, err := do.Invoke[execevaladapter.GeneratedController](injector)
-			return err
-		}},
-		{"term-definition controller", func() error {
-			_, err := do.Invoke[*termdefadapter.DefinitionController](injector)
-			return err
-		}},
-		{"term-declaration controller", func() error {
-			_, err := do.Invoke[*termdecadapter.Controller](injector)
-			return err
-		}},
-		{"term-declaration presenter", func() error {
-			_, err := do.Invoke[termdecadapter.Presenter](injector)
-			return err
-		}},
-		{"generated type-definition controller", func() error {
-			_, err := do.Invoke[typedefadapter.GeneratedController](injector)
-			return err
-		}},
-		{"type-definition presenter", func() error {
-			_, err := do.Invoke[typedefadapter.Presenter](injector)
-			return err
-		}},
+	if _, err := do.Invoke[typedefadapter.GeneratedController](injector); err != nil {
+		t.Fatalf("resolve type-definition controller: %v", err)
 	}
-
-	for _, provider := range providers {
-		t.Run(provider.name, func(t *testing.T) {
-			if err := provider.call(); err != nil {
-				t.Fatalf("resolve provider: %v", err)
-			}
-		})
+	if _, err := do.Invoke[typedefadapter.Presenter](injector); err != nil {
+		t.Fatalf("resolve type-definition presenter: %v", err)
+	}
+	if _, err := do.Invoke[execevaladapter.GeneratedController](injector); err != nil {
+		t.Fatalf("resolve execution-evaluation controller: %v", err)
 	}
 }
 
 func newTestInjector() do.Injector {
 	return do.New(
 		lf.Package,
-		do.Package(func(i do.Injector) {
-			do.ProvideValue[tx.Transactor](i, testTransactor{})
-		}),
+		do.Package(func(i do.Injector) { do.ProvideValue[tx.Transactor](i, testTransactor{}) }),
 		Package,
 	)
 }

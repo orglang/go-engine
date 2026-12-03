@@ -1,0 +1,37 @@
+package core
+
+import (
+	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"orglang/go-engine/internal/adt/descroot"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
+	"orglang/go-engine/internal/adt/uniqsym"
+)
+
+type TermRef struct {
+	descroot.RootRef
+	TermID identity.ADT
+}
+
+type DecRec struct {
+	TermRef
+	TermQN uniqsym.ADT
+	SigCK  contkey.ADT
+}
+
+type DecSpec struct {
+	TermRef
+	TermQN uniqsym.ADT
+	Sig    termsig.SigRec
+}
+
+type DefRec struct {
+	TermID identity.ADT
+	DescID identity.ADT
+	ExprCK contkey.ADT
+}
+
+type DefSpec struct {
+	TermQN uniqsym.ADT
+	Expr   ExprSpec
+}

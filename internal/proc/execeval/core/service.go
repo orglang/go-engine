@@ -18,9 +18,9 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	commact "orglang/go-engine/internal/proc/commact/core"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"
-	termdec "orglang/go-engine/internal/proc/termdec/core"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
@@ -32,7 +32,7 @@ type API interface {
 type service struct {
 	execEvalRepo Repo
 	commRepo     execcomm.Repo
-	termDecRepo  termdec.Repo
+	decRepo      descterm.DecRepo
 	typeDefRepo  typedef.Repo
 	transactor   tx.Transactor
 	log          *slog.Logger
@@ -46,7 +46,7 @@ func newAPI() API {
 func NewService(
 	execEvalRepo Repo,
 	commRepo execcomm.Repo,
-	termDecRepo termdec.Repo,
+	decRepo descterm.DecRepo,
 	typeDefRepo typedef.Repo,
 	transactor tx.Transactor,
 	log *slog.Logger,
@@ -54,7 +54,7 @@ func NewService(
 	name := slog.String("name", reflect.TypeFor[service]().Name())
 	return &service{
 		execEvalRepo, commRepo,
-		termDecRepo, typeDefRepo,
+		decRepo, typeDefRepo,
 		transactor, log.With(name),
 	}
 }
@@ -85,14 +85,18 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			panic("zero channel binds")
 		}
 		decIDs := commact.CollectEnv(exprSpec)
-		procDecs, getErr2 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (map[identity.ADT]termdec.DecRec, error) {
-			return s.termDecRepo.SelectEnv(txCtx, conn, decIDs)
+		procDecList, getErr2 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) ([]descterm.DecRec, error) {
+			return s.decRepo.GetDecsByIDs(txCtx, conn, decIDs)
 		})
+		procDecs := make(map[identity.ADT]descterm.DecRec, len(procDecList))
+		for _, dec := range procDecList {
+			procDecs[dec.TermID] = dec
+		}
 		if getErr2 != nil {
 			s.log.Error("step taking failed", execAttr, slog.Any("decs", decIDs))
 			return getErr2
 		}
-		typeQNs := termdec.CollectEnv(maps.Values(procDecs))
+		typeQNs := descterm.CollectEnv(maps.Values(procDecs))
 		typeDefs, getErr3 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (map[uniqsym.ADT]typedef.DefRec, error) {
 			return s.typeDefRepo.SelectEnv(txCtx, conn, typeQNs)
 		})

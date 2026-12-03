@@ -6,7 +6,7 @@ import (
 
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	commact "orglang/go-engine/internal/proc/commact/core"
-	termdef "orglang/go-engine/internal/proc/termdef/core"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
@@ -76,7 +76,7 @@ func (s *service) checkProvider(
 		// check value
 		gotVal, ok := procCtx.Assets[exprSpec.ValChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCtx(exprSpec.ValChnlPH)
+			err := descterm.ErrMissingInCtx(exprSpec.ValChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -106,7 +106,7 @@ func (s *service) checkProvider(
 		// check value
 		gotVal, ok := procCtx.Assets[exprSpec.NewChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCtx(exprSpec.NewChnlPH)
+			err := descterm.ErrMissingInCtx(exprSpec.NewChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -192,7 +192,7 @@ func (s *service) checkProvider(
 		}
 		fwdSt, ok := procCtx.Assets[exprSpec.ContChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCtx(exprSpec.ContChnlPH)
+			err := descterm.ErrMissingInCtx(exprSpec.ContChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -229,7 +229,7 @@ func (s *service) checkClient(
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.ContChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCtx(exprSpec.ContChnlPH)
+			err := descterm.ErrMissingInCtx(exprSpec.ContChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -246,7 +246,7 @@ func (s *service) checkClient(
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			err := descterm.ErrMissingInCtx(exprSpec.CommChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -259,7 +259,7 @@ func (s *service) checkClient(
 		// check value
 		gotVal, ok := procCtx.Assets[exprSpec.ValChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCtx(exprSpec.ValChnlPH)
+			err := descterm.ErrMissingInCtx(exprSpec.ValChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -275,7 +275,7 @@ func (s *service) checkClient(
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			err := descterm.ErrMissingInCtx(exprSpec.CommChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -288,7 +288,7 @@ func (s *service) checkClient(
 		// check value
 		gotVal, ok := procCtx.Assets[exprSpec.NewChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCtx(exprSpec.NewChnlPH)
+			err := descterm.ErrMissingInCtx(exprSpec.NewChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -305,7 +305,7 @@ func (s *service) checkClient(
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			err := descterm.ErrMissingInCtx(exprSpec.CommChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -328,7 +328,7 @@ func (s *service) checkClient(
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			err := descterm.ErrMissingInCtx(exprSpec.CommChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}

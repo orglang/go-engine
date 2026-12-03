@@ -19,5 +19,5 @@ func (TermDec) Fields() []ent.Field {
 }
 
 func (TermDec) Annotations() []schema.Annotation {
-	return []schema.Annotation{entsql.Annotation{Table: "proc_term_decs"}}
+	return []schema.Annotation{entsql.Annotation{Table: "proc_desc_terms"}}
 }

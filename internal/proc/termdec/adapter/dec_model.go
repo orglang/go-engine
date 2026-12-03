@@ -1,5 +1,7 @@
 package adapter
 
+import termvaradapter "orglang/go-engine/internal/adt/termvar/adapter"
+
 type DecRec struct {
 	TermID string `db:"term_id"`
 	DescID string `db:"desc_id"`

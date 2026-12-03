@@ -245,6 +245,3 @@ func decodeSignatureJSON(raw []byte, target any) error {
 	}
 	return nil
 }
-
-var _ termdec.Repo = (*daoEnt)(nil)
-

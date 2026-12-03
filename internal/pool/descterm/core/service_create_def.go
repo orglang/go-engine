@@ -9,8 +9,8 @@ import (
 )
 
 func (s *service) CreateDef(ctx context.Context, termRef TermRef, spec ExprSpec) (TermRef, error) {
-\texpectedRoot := termRef.RootRef
-\ttermID := termRef.TermID
+	expectedRoot := termRef.RootRef
+	termID := termRef.TermID
 	rec, err := ConvertSpecToRec(spec)
 	if err != nil {
 		return TermRef{}, err

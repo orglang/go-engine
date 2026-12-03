@@ -27,7 +27,9 @@ func TestContentKeyIgnoresValueOrder(t *testing.T) {
 		t.Fatal(err)
 	}
 	firstKey, _, err := ContentKey(first.TermName, first.ValExprs, first.ContExpr)
-	if err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
 	secondKey, _, err := ContentKey(second.TermName, second.ValExprs, second.ContExpr)
 	if err != nil { t.Fatal(err) }
 	if firstKey != secondKey {

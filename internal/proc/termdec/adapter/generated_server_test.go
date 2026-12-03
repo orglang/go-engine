@@ -12,12 +12,13 @@ import (
 
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	termdec "orglang/go-engine/internal/proc/termdec/core"
 )
 
 type generatedDeclarationAPIStub struct{}
 
-func (generatedDeclarationAPIStub) Create(context.Context, descroot.RootRef, termdec.DecSpec) (identity.ADT, descroot.RootRef, error) {
+func (generatedDeclarationAPIStub) Create(context.Context, descroot.RootRef, termsig.SigSpec) (identity.ADT, descroot.RootRef, error) {
 	return identity.New(), descroot.RootRef{}, nil
 }
 func (generatedDeclarationAPIStub) RetrieveSnap(context.Context, identity.ADT) (termdec.DecSnap, error) {

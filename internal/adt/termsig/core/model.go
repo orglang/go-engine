@@ -75,3 +75,6 @@ func NewRec(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (Rec,
 	copied := append([]termvar.VarRec(nil), values...)
 	return Rec{SigCK:key, TermName:name, ValExprs:copied, ContExpr:cont}, nil
 }
+
+// SigRec is the persisted, content-addressed signature record.
+type SigRec = Rec

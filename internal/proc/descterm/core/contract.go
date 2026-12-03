@@ -12,11 +12,11 @@ import (
 )
 
 type API interface {
-	CreateDec(context.Context, descroot.RootRef, termsig.SigSpec) (identity.ADT, descroot.RootRef, error)
+	CreateDec(context.Context, descroot.RootRef, termsig.SigSpec) (TermRef, error)
 	RetrieveDecByID(context.Context, identity.ADT) (DecSpec, error)
 	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecSpec, error)
 	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecSpec, error)
-	CreateDef(context.Context, descroot.RootRef, identity.ADT, ExprSpec) (descroot.RootRef, error)
+	CreateDef(context.Context, TermRef, ExprSpec) (TermRef, error)
 	RetrieveDefByID(context.Context, identity.ADT) (DefSpec, error)
 }
 

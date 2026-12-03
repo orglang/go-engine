@@ -4,8 +4,6 @@ import (
 	"context"
 	"fmt"
 
-	"entgo.io/ent"
-
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
@@ -29,7 +27,7 @@ func (r *repoEnt) AddDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec)
 		SetSigCk(int64(rec.SigCK)).
 		Save(ctx)
 	if err != nil {
-		if ent.IsConstraintError(err) {
+		if procent.IsConstraintError(err) {
 			return fmt.Errorf("%w: %v", descterm.ErrAlreadyExists, err)
 		}
 		return err
@@ -65,8 +63,8 @@ func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) 
 		Where(descbind.ID(uniqsym.ConvertToString(qn)), descbind.KindEQ(termBindKind)).
 		Only(ctx)
 	if err != nil {
-		if ent.IsNotFound(err) {
-			return descterm.DecRec{}, fmt.Errorf("declaration %s: %w", qn, ent.ErrNotFound)
+		if procent.IsNotFound(err) {
+			return descterm.DecRec{}, fmt.Errorf("declaration %s: %w", qn, procent.ErrNotFound)
 		}
 		return descterm.DecRec{}, err
 	}

@@ -14,10 +14,9 @@ type TermRef struct {
 }
 
 type DecRec struct {
-	TermID  identity.ADT
-	TermQN  uniqsym.ADT
-	DescRef descroot.RootRef
-	SigCK   contkey.ADT
+	TermRef
+	TermQN uniqsym.ADT
+	SigCK  contkey.ADT
 }
 
 type DecSpec struct {

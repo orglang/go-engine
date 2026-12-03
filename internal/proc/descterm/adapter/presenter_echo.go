@@ -18,7 +18,6 @@ import (
 )
 
 type Presenter interface {
-	GetRefs(*echo.Context) error
 	GetSnap(*echo.Context) error
 }
 type presenter struct {
@@ -44,21 +43,8 @@ func newPresenter(api core.API, log *slog.Logger) (*presenter, error) {
 	return &presenter{api: api, renderer: te.NewRendererStdlib(t, log), log: log.With(name)}, nil
 }
 func RegisterPresenterRoutes(e *echo.Echo, p Presenter) error {
-	e.GET("/ssr/decs", p.GetRefs)
 	e.GET("/ssr/decs/:id", p.GetSnap)
 	return nil
-}
-func (p *presenter) GetRefs(c *echo.Context) error {
-	ids, err := p.api.GetDecIDs(c.Request().Context())
-	if err != nil {
-		return err
-	}
-	html, err := p.renderer.Render("view-many", ids)
-	if err != nil {
-		p.log.Error("rendering failed", slog.Any("ids", ids))
-		return err
-	}
-	return c.HTMLBlob(http.StatusOK, html)
 }
 func (p *presenter) GetSnap(c *echo.Context) error {
 	id, err := identity.ConvertFromString(c.Param("id"))
@@ -67,7 +53,7 @@ func (p *presenter) GetSnap(c *echo.Context) error {
 	}
 	ctx := c.Request().Context()
 	p.log.Log(ctx, lf.LevelTrace, "getting started", slog.Any("termID", id))
-	dec, err := p.api.GetDecByID(ctx, id)
+	dec, err := p.api.RetrieveDecByID(ctx, id)
 	if err != nil {
 		return err
 	}

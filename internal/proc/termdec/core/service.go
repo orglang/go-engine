@@ -27,7 +27,7 @@ func NewService(termDecRepo Repo, descRootRepo descroot.Repo, typeDefRepo typede
 	return &service{termDecRepo: termDecRepo, descRootRepo: descRootRepo, typeDefRepo: typeDefRepo, transactor: transactor, log: log}
 }
 
-func (s *service) Create(ctx context.Context, descRef descroot.RootRef, spec DecSpec) (_ identity.ADT, _ descroot.RootRef, err error) {
+func (s *service) Create(ctx context.Context, descRef descroot.RootRef, spec termsig.SigSpec) (_ identity.ADT, _ descroot.RootRef, err error) {
 	qnAttr := slog.Any("termName", spec.TermName)
 	s.log.Debug("creation started", qnAttr, slog.Any("descRef", descRef), slog.Any("spec", spec))
 	termID := identity.New()
@@ -66,7 +66,7 @@ func (s *service) Create(ctx context.Context, descRef descroot.RootRef, spec Dec
 			values = append(values, termvar.VarRec{TypeID: td.TypeID, ChnlPH: v.ChnlPH, ExprCK: td.ExprCK})
 		}
 		cont := termvar.VarRec{TypeID: liab.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liab.ExprCK}
-		sig, e := termsig.NewRec(spec.TermName, values, cont)
+		sig, e := termsig.NewSigRec(spec.TermName, values, cont)
 		if e != nil {
 			return e
 		}

@@ -219,7 +219,7 @@ func insertSignature(ctx context.Context, conn tx.Conn, key contkey.ADT, rec ter
 		if _, e = conn.Pgx.Exec(ctx, insert, int64(k), leafKind, raw); e != nil {
 			return 0, e
 		}
-		kind, stored, e := selectSignatureRow(ctx, conn.Pgx, selectSignatureQuery, int64(k))
+		kind, stored, e := selectSignatureRow(ctx, conn.Pgx, int64(k))
 		if e != nil {
 			return 0, e
 		}
@@ -248,7 +248,7 @@ func insertSignature(ctx context.Context, conn tx.Conn, key contkey.ADT, rec ter
 	if _, err = conn.Pgx.Exec(ctx, insert, int64(key), rootKind, raw); err != nil {
 		return err
 	}
-	kind, stored, err := selectSignatureRow(ctx, conn.Pgx, selectSignatureQuery, int64(key))
+	kind, stored, err := selectSignatureRow(ctx, conn.Pgx, int64(key))
 	if err != nil {
 		return err
 	}
@@ -260,7 +260,7 @@ func insertSignature(ctx context.Context, conn tx.Conn, key contkey.ADT, rec ter
 }
 
 func selectSignature(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
-	kind, raw, err := selectSignatureRow(ctx, conn.Pgx, selectSignatureQuery, int64(key))
+	kind, raw, err := selectSignatureRow(ctx, conn.Pgx, int64(key))
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
@@ -275,7 +275,7 @@ func selectSignature(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsi
 		return termsig.SigRec{}, fmt.Errorf("malformed signature root %d", key)
 	}
 	readLeaf := func(k int64) (termvar.VarRec, error) {
-		leafKindDB, data, e := selectSignatureRow(ctx, conn.Pgx, selectSignatureQuery, k)
+		leafKindDB, data, e := selectSignatureRow(ctx, conn.Pgx, k)
 		if e != nil {
 			return termvar.VarRec{}, e
 		}
@@ -350,8 +350,8 @@ func equalSignatureKeys(a, b []int64) bool {
 	return true
 }
 
-func selectSignatureRow(ctx context.Context, conn signatureDBTX, query string, key int64) (int16, []byte, error) {
-	rows, err := conn.Query(ctx, query, key)
+func selectSignatureRow(ctx context.Context, conn signatureDBTX, key int64) (int16, []byte, error) {
+	rows, err := conn.Query(ctx, selectSignatureQuery, key)
 	if err != nil {
 		return 0, nil, err
 	}

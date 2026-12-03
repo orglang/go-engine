@@ -19,6 +19,8 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
+const signatureTable = "pool_term_sigs"
+
 const (
 	rootKind int16 = 1
 	leafKind int16 = 2
@@ -41,10 +43,7 @@ type signatureRootSpec struct {
 	ContExprCK int64   `json:"cont_expr_ck"`
 }
 
-func insertTermSig(ctx context.Context, conn tx.Conn, table string, rec termsig.SigRec) error {
-	if table != "pool_term_sigs" && table != "pool_term_sigs" {
-		return fmt.Errorf("invalid signature table %q", table)
-	}
+func insertTermSig(ctx context.Context, conn tx.Conn, rec termsig.SigRec) error {
 	key, _, err := termsig.ContentKey(rec.TermName, rec.ValExprs, rec.ContExpr)
 	if err != nil {
 		return err
@@ -66,7 +65,7 @@ func insertTermSig(ctx context.Context, conn tx.Conn, table string, rec termsig.
 		if _, e = conn.Pgx.Exec(ctx, insert, int64(k), leafKind, raw); e != nil {
 			return 0, e
 		}
-		kind, stored, e := selectSignatureRow(ctx, conn.Pgx, table, int64(k))
+		kind, stored, e := selectSignatureRow(ctx, conn.Pgx, signatureTable, int64(k))
 		if e != nil {
 			return 0, e
 		}
@@ -95,7 +94,7 @@ func insertTermSig(ctx context.Context, conn tx.Conn, table string, rec termsig.
 	if _, err = conn.Pgx.Exec(ctx, insert, int64(rec.SigCK), rootKind, raw); err != nil {
 		return err
 	}
-	kind, stored, err := selectSignatureRow(ctx, conn.Pgx, table, int64(rec.SigCK))
+	kind, stored, err := selectSignatureRow(ctx, conn.Pgx, signatureTable, int64(rec.SigCK))
 	if err != nil {
 		return err
 	}
@@ -106,11 +105,8 @@ func insertTermSig(ctx context.Context, conn tx.Conn, table string, rec termsig.
 	return nil
 }
 
-func selectTermSig(ctx context.Context, conn tx.Conn, table string, key contkey.ADT) (termsig.SigRec, error) {
-	if table != "pool_term_sigs" && table != "pool_term_sigs" {
-		return termsig.SigRec{}, fmt.Errorf("invalid signature table %q", table)
-	}
-	kind, raw, err := selectSignatureRow(ctx, conn.Pgx, table, int64(key))
+func selectTermSig(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
+	kind, raw, err := selectSignatureRow(ctx, conn.Pgx, signatureTable, int64(key))
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
@@ -125,7 +121,7 @@ func selectTermSig(ctx context.Context, conn tx.Conn, table string, key contkey.
 		return termsig.SigRec{}, fmt.Errorf("malformed signature root %d", key)
 	}
 	readLeaf := func(k int64) (termvar.VarRec, error) {
-		leafKindDB, data, e := selectSignatureRow(ctx, conn.Pgx, table, k)
+		leafKindDB, data, e := selectSignatureRow(ctx, conn.Pgx, signatureTable, k)
 		if e != nil {
 			return termvar.VarRec{}, e
 		}

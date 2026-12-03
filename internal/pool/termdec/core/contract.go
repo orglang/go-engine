@@ -12,12 +12,12 @@ import (
 )
 
 type API interface {
-	Create(context.Context, descroot.RootRef, DecSpec) (identity.ADT, descroot.RootRef, error)
+	Create(context.Context, descroot.RootRef, termsig.SigSpec) (identity.ADT, descroot.RootRef, error)
 }
 
 type Repo interface {
-	AddRec(context.Context, tx.Conn, DecRec, termsig.Rec) error
-	GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.Rec, error)
+	AddRec(context.Context, tx.Conn, DecRec, termsig.SigRec) error
+	GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.SigRec, error)
 	GetRecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec, error)
 	GetQNByID(context.Context, tx.Conn, identity.ADT) (uniqsym.ADT, error)
 }

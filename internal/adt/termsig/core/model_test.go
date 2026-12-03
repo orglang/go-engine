@@ -69,8 +69,14 @@ func TestContentKeyChangesWhenLeafContentChanges(t *testing.T) {
 	changed := variable("asset", id, 102)
 
 	first, err := NewRec(symbol.New("Worker"), []termvar.VarRec{original}, cont)
-	if err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
 	second, err := NewRec(symbol.New("Worker"), []termvar.VarRec{changed}, cont)
-	if err != nil { t.Fatal(err) }
-	if first.SigCK == second.SigCK { t.Fatal("changing leaf content did not change signature key") }
+	if err != nil {
+		t.Fatal(err)
+	}
+	if first.SigCK == second.SigCK {
+		t.Fatal("changing leaf content did not change signature key")
+	}
 }

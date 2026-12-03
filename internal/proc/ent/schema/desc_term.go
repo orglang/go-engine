@@ -7,9 +7,9 @@ import (
 	"entgo.io/ent/schema/field"
 )
 
-type TermDec struct{ ent.Schema }
+type DescTerm struct{ ent.Schema }
 
-func (TermDec) Fields() []ent.Field {
+func (DescTerm) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("id").StorageKey("term_id").Immutable(),
 		field.String("desc_id"),
@@ -18,6 +18,6 @@ func (TermDec) Fields() []ent.Field {
 	}
 }
 
-func (TermDec) Annotations() []schema.Annotation {
-	return []schema.Annotation{entsql.Annotation{Table: "pool_desc_terms"}}
+func (DescTerm) Annotations() []schema.Annotation {
+	return []schema.Annotation{entsql.Annotation{Table: "proc_desc_terms"}}
 }

@@ -43,7 +43,7 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec,
 	if err := insertSignature(ctx, conn, rec.SigCK, sig); err != nil {
 		return err
 	}
-	_, err = dao.client.TermDec.Create().
+	_, err = dao.client.DescTerm.Create().
 		SetID(rec.TermID.String()).
 		SetDescID(rec.DescRef.DescID.String()).
 		SetSigCk(int64(rec.SigCK)).

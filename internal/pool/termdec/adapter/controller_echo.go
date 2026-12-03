@@ -11,6 +11,7 @@ import (
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/termvar"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 	"orglang/go-engine/internal/pool/termdec/core"
@@ -65,7 +66,7 @@ func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, descIDValue 
 	}
 
 	descRef := descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(revision)}
-	termID, descRef, err := h.api.Create(c.Request().Context(), descRef, core.DecSpec{
+	termID, descRef, err := h.api.Create(c.Request().Context(), descRef, termsig.SigSpec{
 		TermName: termName, LiabVar: liabVar, AssetVars: assetVars,
 	})
 	switch {

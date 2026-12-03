@@ -21,7 +21,10 @@ import (
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
-	"orglang/go-engine/internal/lib/entpgx\n\t"orglang/go-engine/internal/lib/lf\n\t"orglang/go-engine/internal/lib/tx\n\t"orglang/go-engine/internal/pool/ent"
+	"orglang/go-engine/internal/lib/entpgx"
+	"orglang/go-engine/internal/lib/lf"
+	"orglang/go-engine/internal/lib/tx"
+	"orglang/go-engine/internal/pool/ent"
 	termdec "orglang/go-engine/internal/pool/termdec/core"
 )
 type daoEnt struct {

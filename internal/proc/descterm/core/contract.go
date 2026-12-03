@@ -16,7 +16,6 @@ type API interface {
 	GetDecByID(context.Context, identity.ADT) (DecSpec, error)
 	GetDecByQN(context.Context, uniqsym.ADT) (DecSpec, error)
 	GetDecsByIDs(context.Context, []identity.ADT) ([]DecSpec, error)
-	GetDecIDs(context.Context) ([]identity.ADT, error)
 	CreateDef(context.Context, descroot.RootRef, identity.ADT, ExprSpec) (descroot.RootRef, error)
 	GetDefByID(context.Context, identity.ADT) (DefSpec, error)
 }
@@ -26,7 +25,6 @@ type DecRepo interface {
 	GetDecByID(context.Context, tx.Conn, identity.ADT) (DecRec, error)
 	GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec, error)
 	GetDecsByIDs(context.Context, tx.Conn, []identity.ADT) ([]DecRec, error)
-	GetDecIDs(context.Context, tx.Conn) ([]identity.ADT, error)
 	GetTermQNByID(context.Context, tx.Conn, identity.ADT) (uniqsym.ADT, error)
 }
 

@@ -51,7 +51,7 @@ func insertTermSig(ctx context.Context, conn tx.Conn, rec termsig.SigRec) error 
 	if key != rec.SigCK {
 		return fmt.Errorf("signature key mismatch: got %d, want %d", rec.SigCK, key)
 	}
-	insert := "INSERT INTO " + signatureTable + " (sig_ck, kind, spec) VALUES ($1,$2,$3) ON CONFLICT (sig_ck) DO NOTHING"
+	insert := `INSERT INTO ` + signatureTable + ` (sig_ck, kind, spec) VALUES ($1,$2,$3) ON CONFLICT (sig_ck) DO NOTHING`"
 	insertLeaf := func(v termvar.VarRec) (int64, error) {
 		k, _, e := termsig.LeafContentKey(v)
 		if e != nil {
@@ -193,7 +193,7 @@ func equalSignatureKeys(a, b []int64) bool {
 }
 
 func selectSignatureRow(ctx context.Context, conn signatureDBTX, table string, key int64) (int16, []byte, error) {
-	rows, err := conn.Query(ctx, "SELECT kind,spec FROM "+table+" WHERE sig_ck=$1", key)
+	rows, err := conn.Query(ctx, `SELECT kind,spec FROM `+table+` WHERE sig_ck=$1`, key)
 	if err != nil {
 		return 0, nil, err
 	}

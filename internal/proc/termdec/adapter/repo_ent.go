@@ -2,11 +2,11 @@ package adapter
 
 import (
 	"bytes"
-	"encoding/json"
-	"io"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 
 	"github.com/jackc/pgx/v5"
@@ -16,16 +16,13 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
-	termsig "orglang/go-engine/internal/adt/termsig/core"
-	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/adt/symbol"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/lib/lf"
-	"orglang/go-engine/internal/lib/tx"
-	"orglang/go-engine/internal/proc/ent"
+	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/lib/lf\n\t"orglang/go-engine/internal/lib/tx\n\t"orglang/go-engine/internal/proc/ent"
 	termdec "orglang/go-engine/internal/proc/termdec/core"
 )
-
 type daoEnt struct {
 	client *ent.Client
 	log    *slog.Logger

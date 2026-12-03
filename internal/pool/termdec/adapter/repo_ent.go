@@ -25,6 +25,7 @@ func NewDaoEnt(client *ent.Client,log *slog.Logger)termdec.Repo{
 	name:=slog.String("name",reflect.TypeFor[daoEnt]().Name());return &daoEnt{client:client,log:log.With(name)}
 }
 func (dao *daoEnt) AddRec(ctx context.Context,conn tx.Conn,rec termdec.DecRec)error{
+	if rec.SigCK != rec.SigRec.SigCK { return fmt.Errorf("declaration signature key mismatch") }
 	if err:=insertTermSig(ctx,conn,rec.SigRec);err!=nil{return err}
 	_,err:=conn.Pgx.Exec(ctx,`INSERT INTO pool_term_decs (term_id,desc_id,sig_ck) VALUES ($1,$2,$3)`,rec.TermID.String(),rec.DescRef.DescID.String(),int64(rec.SigCK))
 	if err!=nil{if ok,e:=classifyPGError(err,termdec.ErrAlreadyExists);ok{return e};return err}

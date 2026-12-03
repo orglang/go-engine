@@ -32,7 +32,7 @@ func NewDaoEnt(client *ent.Client, log *slog.Logger) termdec.Repo {
 
 func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec, sig termsig.Rec) error {
 	if rec.SigCK != sig.SigCK {
-		return fmt.Errorf("declaration signature key mismatch")
+		return errors.New("declaration signature key mismatch")
 	}
 	if err := insertTermSig(ctx, conn, sig); err != nil {
 		return err

@@ -1,6 +1,7 @@
 package core
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 
@@ -39,7 +40,7 @@ func LeafContentKey(v termvar.VarRec) (contkey.ADT, []byte, error) {
 // preserving the distinct continuation role.
 func ContentKey(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (contkey.ADT, []byte, error) {
 	if name == symbol.Zero {
-		return contkey.Zero, nil, fmt.Errorf("empty term name")
+		return contkey.Zero, nil, errors.New("empty term name")
 	}
 	keys := make([]int64, len(values))
 	seen := make(map[string]struct{}, len(values)+1)
@@ -58,7 +59,7 @@ func ContentKey(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (
 		keys[i] = int64(k)
 	}
 	if cont.ChnlPH == symbol.Zero || cont.TypeID.IsEmpty() || cont.ExprCK == 0 {
-		return contkey.Zero, nil, fmt.Errorf("invalid continuation variable")
+		return contkey.Zero, nil, errors.New("invalid continuation variable")
 	}
 	if _, ok := seen[string(cont.ChnlPH)]; ok {
 		return contkey.Zero, nil, fmt.Errorf("duplicate channel placeholder %q", cont.ChnlPH)

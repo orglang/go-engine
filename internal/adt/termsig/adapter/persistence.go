@@ -41,7 +41,7 @@ type rootSpec struct {
 
 // Insert stores deduplicated leaf rows and their signature root. table must be
 // the fixed, caller-owned proc_term_sigs or pool_term_sigs identifier.
-func Insert(ctx context.Context, tx dbtx, table string, rec termsig.Rec) error {
+func Insert(ctx context.Context, tx dbtx, table string, rec termsig.SigRec) error {
 	if table != "proc_term_sigs" && table != "pool_term_sigs" {
 		return fmt.Errorf("invalid signature table %q", table)
 	}
@@ -111,25 +111,25 @@ func Insert(ctx context.Context, tx dbtx, table string, rec termsig.Rec) error {
 }
 
 // Select reconstructs and verifies one flat signature by its root key.
-func Select(ctx context.Context, tx dbtx, table string, key contkey.ADT) (termsig.Rec, error) {
+func Select(ctx context.Context, tx dbtx, table string, key contkey.ADT) (termsig.SigRec, error) {
 	if table != "proc_term_sigs" && table != "pool_term_sigs" {
-		return termsig.Rec{}, fmt.Errorf("invalid signature table %q", table)
+		return termsig.SigRec{}, fmt.Errorf("invalid signature table %q", table)
 	}
 	var kind int16
 	var raw []byte
 	kind, raw, err := selectRow(ctx, tx, "SELECT kind,spec FROM "+table+" WHERE sig_ck=$1", int64(key))
 	if err != nil {
-		return termsig.Rec{}, err
+		return termsig.SigRec{}, err
 	}
 	if kind != rootKind {
-		return termsig.Rec{}, fmt.Errorf("signature %d is not a root node", key)
+		return termsig.SigRec{}, fmt.Errorf("signature %d is not a root node", key)
 	}
 	var root rootSpec
 	if err = decodeStrict(raw, &root); err != nil {
-		return termsig.Rec{}, err
+		return termsig.SigRec{}, err
 	}
 	if root.TermName == "" || root.ValExprCKs == nil || root.ContExprCK == 0 {
-		return termsig.Rec{}, fmt.Errorf("malformed signature root %d", key)
+		return termsig.SigRec{}, fmt.Errorf("malformed signature root %d", key)
 	}
 	readLeaf := func(k int64) (termvar.VarRec, error) {
 		leafKindDB, data, e := selectRow(ctx, tx, "SELECT kind,spec FROM "+table+" WHERE sig_ck=$1", k)
@@ -159,27 +159,27 @@ func Select(ctx context.Context, tx dbtx, table string, key contkey.ADT) (termsi
 	}
 	for i := 1; i < len(root.ValExprCKs); i++ {
 		if root.ValExprCKs[i-1] >= root.ValExprCKs[i] {
-			return termsig.Rec{}, errors.New("signature value leaf keys are not canonical")
+			return termsig.SigRec{}, errors.New("signature value leaf keys are not canonical")
 		}
 	}
 	values := make([]termvar.VarRec, len(root.ValExprCKs))
 	for i, k := range root.ValExprCKs {
 		values[i], err = readLeaf(k)
 		if err != nil {
-			return termsig.Rec{}, err
+			return termsig.SigRec{}, err
 		}
 	}
 	cont, err := readLeaf(root.ContExprCK)
 	if err != nil {
-		return termsig.Rec{}, err
+		return termsig.SigRec{}, err
 	}
 	name := symbol.ADT(root.TermName)
-	actual, err := termsig.NewRec(name, values, cont)
+	actual, err := termsig.NewSigRec(name, values, cont)
 	if err != nil {
-		return termsig.Rec{}, err
+		return termsig.SigRec{}, err
 	}
 	if actual.SigCK != key {
-		return termsig.Rec{}, fmt.Errorf("signature root key mismatch: got %d, want %d", actual.SigCK, key)
+		return termsig.SigRec{}, fmt.Errorf("signature root key mismatch: got %d, want %d", actual.SigCK, key)
 	}
 	return actual, nil
 }

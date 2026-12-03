@@ -14,8 +14,7 @@ func (r generatedRouteFilter) DELETE(string, echo.HandlerFunc, ...echo.Middlewar
 	return echo.RouteInfo{}
 }
 func (r generatedRouteFilter) GET(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo {
-	switch path {
-	case "/api/v1/pools/:id/definition":
+	if path == "/api/v1/pools/:id/definition" {
 		return r.EchoRouter.GET(path, h, m...)
 	}
 	return echo.RouteInfo{}

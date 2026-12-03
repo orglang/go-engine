@@ -23,7 +23,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return NewRepoEnt(client, log), nil
+		return newRepoEnt(client, log), nil
 	}),
 	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*repoEnt](i) }),
 	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*repoEnt](i) }),

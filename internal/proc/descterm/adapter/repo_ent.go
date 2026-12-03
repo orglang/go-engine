@@ -12,7 +12,7 @@ type repoEnt struct {
 	log    *slog.Logger
 }
 
-func NewRepoEnt(client *ent.Client, log *slog.Logger) *repoEnt {
+func newRepoEnt(client *ent.Client, log *slog.Logger) *repoEnt {
 	name := slog.String("name", reflect.TypeFor[repoEnt]().Name())
 	return &repoEnt{client: client, log: log.With(name)}
 }

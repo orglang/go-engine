@@ -9,8 +9,8 @@ import (
 )
 
 type TermRef struct {
-\tdescroot.RootRef
-\tTermID identity.ADT
+	descroot.RootRef
+	TermID identity.ADT
 }
 
 type DecRec struct {

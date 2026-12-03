@@ -41,7 +41,7 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec,
 	if err := insertTermSig(ctx, conn, rec.SigCK, sig); err != nil {
 		return err
 	}
-	_, err = conn.Pgx.Exec(ctx, `INSERT INTO proc_term_decs (term_id,desc_id,sig_ck) VALUES ($1,$2,$3)`, rec.TermID.String(), rec.DescRef.DescID.String(), int64(rec.SigCK))
+	_, err = conn.Pgx.Exec(ctx, `INSERT INTO proc_desc_terms (term_id,desc_id,sig_ck) VALUES ($1,$2,$3)`, rec.TermID.String(), rec.DescRef.DescID.String(), int64(rec.SigCK))
 	if err != nil {
 		if ok, e := classifyPGError(err, termdec.ErrAlreadyExists); ok {
 			return e
@@ -136,7 +136,7 @@ func (dao *daoEnt) GetQNByID(ctx context.Context, conn tx.Conn, id identity.ADT)
 	return uniqsym.ConvertFromString(qn)
 }
 func (dao *daoEnt) GetIDs(ctx context.Context, conn tx.Conn) ([]identity.ADT, error) {
-	rows, err := conn.Pgx.Query(ctx, `SELECT term_id FROM proc_term_decs`)
+	rows, err := conn.Pgx.Query(ctx, `SELECT term_id FROM proc_desc_terms`)
 	if err != nil {
 		return nil, err
 	}
@@ -155,7 +155,7 @@ func (dao *daoEnt) GetIDs(ctx context.Context, conn tx.Conn) ([]identity.ADT, er
 	return ids, nil
 }
 
-const selectByID = `SELECT d.term_id,d.desc_id,r.desc_rn,d.sig_ck FROM proc_term_decs d JOIN proc_desc_roots r ON r.desc_id=d.desc_id WHERE d.term_id=$1`
+const selectByID = `SELECT d.term_id,d.desc_id,r.desc_rn,d.sig_ck FROM proc_desc_terms d JOIN proc_desc_roots r ON r.desc_id=d.desc_id WHERE d.term_id=$1`
 
 func classifyPGError(err error, alreadyExists error) (bool, error) {
 	var pgErr *pgconn.PgError

@@ -8,9 +8,9 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func insertTermSig(ctx context.Context, conn tx.Conn, sig termsig.Rec) error {
+func insertTermSig(ctx context.Context, conn tx.Conn, sig termsig.SigRec) error {
 	return termsigadapter.Insert(ctx, conn.Pgx, "proc_term_sigs", sig)
 }
-func selectTermSig(ctx context.Context, conn tx.Conn, key int64) (termsig.Rec, error) {
+func selectTermSig(ctx context.Context, conn tx.Conn, key int64) (termsig.SigRec, error) {
 	return termsigadapter.Select(ctx, conn.Pgx, "proc_term_sigs", contkey.ADT(key))
 }

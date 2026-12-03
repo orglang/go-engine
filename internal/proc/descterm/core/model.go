@@ -21,8 +21,8 @@ type DecRec struct {
 
 type DecSpec struct {
 	TermRef
-	TermQN  uniqsym.ADT
-	Sig     termsig.SigRec
+	TermQN uniqsym.ADT
+	Sig    termsig.SigRec
 }
 
 type DefRec struct {

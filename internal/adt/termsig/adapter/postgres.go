@@ -24,6 +24,35 @@ const (
 	leafKind int16 = 2
 )
 
+type Table uint8
+
+const (
+	ProcTable Table = iota + 1
+	PoolTable
+)
+
+func insertSignatureQuery(table Table) (string, error) {
+	switch table {
+	case ProcTable:
+		return `INSERT INTO proc_term_sigs (sig_ck, kind, spec) VALUES ($1,$2,$3) ON CONFLICT (sig_ck) DO NOTHING`, nil
+	case PoolTable:
+		return `INSERT INTO pool_term_sigs (sig_ck, kind, spec) VALUES ($1,$2,$3) ON CONFLICT (sig_ck) DO NOTHING`, nil
+	default:
+		return "", fmt.Errorf("unknown signature table %d", table)
+	}
+}
+
+func selectSignatureQuery(table Table) (string, error) {
+	switch table {
+	case ProcTable:
+		return `SELECT kind,spec FROM proc_term_sigs WHERE sig_ck=$1`, nil
+	case PoolTable:
+		return `SELECT kind,spec FROM pool_term_sigs WHERE sig_ck=$1`, nil
+	default:
+		return "", fmt.Errorf("unknown signature table %d", table)
+	}
+}
+
 type signatureDBTX interface {
 	Exec(context.Context, string, ...any) (pgconn.CommandTag, error)
 	Query(context.Context, string, ...any) (pgx.Rows, error)
@@ -41,7 +70,7 @@ type signatureRootSpec struct {
 	ContExprCK int64   `json:"cont_expr_ck"`
 }
 
-func Insert(ctx context.Context, conn tx.Conn, table string, key contkey.ADT, rec termsig.SigRec) error {
+func Insert(ctx context.Context, conn tx.Conn, table Table, key contkey.ADT, rec termsig.SigRec) error {
 	actualKey, _, err := termsig.ContentKey(rec.TermName, rec.ValExprs, rec.ContExpr)
 	if err != nil {
 		return err
@@ -49,7 +78,10 @@ func Insert(ctx context.Context, conn tx.Conn, table string, key contkey.ADT, re
 	if actualKey != key {
 		return fmt.Errorf("signature key mismatch: got %d, want %d", key, actualKey)
 	}
-	insert := `INSERT INTO ` + table + ` (sig_ck, kind, spec) VALUES ($1,$2,$3) ON CONFLICT (sig_ck) DO NOTHING`
+	insert, err := insertSignatureQuery(table)
+	if err != nil {
+		return err
+	}
 	insertLeaf := func(v termvar.VarRec) (int64, error) {
 		k, _, e := termsig.LeafContentKey(v)
 		if e != nil {
@@ -194,8 +226,12 @@ func equalSignatureKeys(a, b []int64) bool {
 	return true
 }
 
-func selectSignatureRow(ctx context.Context, conn signatureDBTX, table string, key int64) (int16, []byte, error) {
-	rows, err := conn.Query(ctx, `SELECT kind,spec FROM `+table+` WHERE sig_ck=$1`, key)
+func selectSignatureRow(ctx context.Context, conn signatureDBTX, table Table, key int64) (int16, []byte, error) {
+	query, err := selectSignatureQuery(table)
+	if err != nil {
+		return 0, nil, err
+	}
+	rows, err := conn.Query(ctx, query, key)
 	if err != nil {
 		return 0, nil, err
 	}

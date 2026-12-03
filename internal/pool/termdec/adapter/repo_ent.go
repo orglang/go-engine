@@ -14,7 +14,6 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
-	termsigadapter "orglang/go-engine/internal/adt/termsig/adapter"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/entpgx"
@@ -41,7 +40,7 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec,
 	if rec.SigCK != key {
 		return errors.New("declaration signature key mismatch")
 	}
-	if err := termsigadapter.Insert(ctx, conn, termsigadapter.PoolTable, rec.SigCK, sig); err != nil {
+	if err := insertSignature(ctx, conn, rec.SigCK, sig); err != nil {
 		return err
 	}
 	_, err = dao.client.TermDec.Create().
@@ -107,7 +106,7 @@ WHERE b.desc_qn = $1
 }
 
 func (dao *daoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
-	return termsigadapter.Select(ctx, conn, termsigadapter.PoolTable, key)
+	return selectSignature(ctx, conn, key)
 }
 func (dao *daoEnt) GetQNByID(ctx context.Context, conn tx.Conn, id identity.ADT) (uniqsym.ADT, error) {
 	const query = `

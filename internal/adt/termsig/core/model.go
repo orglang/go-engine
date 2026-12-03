@@ -13,8 +13,8 @@ import (
 // representable until the language's MultiArr model supports them.
 type Spec struct {
 	TermName symbol.ADT
-	ValExprs []termvar.VarSpec
-	ContExpr termvar.VarSpec
+	LiabVar termvar.VarSpec
+	AssetVars []termvar.VarSpec
 }
 
 // Rec is the resolved, immutable signature value.

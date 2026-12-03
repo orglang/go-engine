@@ -54,5 +54,5 @@ func (s *service) CreateDef(ctx context.Context, termRef TermRef, spec ExprSpec)
 	if err != nil {
 		return TermRef{}, err
 	}
-	return TermRef{RootRef: updatedRoot, TermID: termID}, nil
+	return TermRef{DescID: updatedRoot.DescID, DescRN: updatedRoot.DescRN, TermID: termID}, nil
 }

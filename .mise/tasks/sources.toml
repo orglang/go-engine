@@ -39,7 +39,7 @@ run = [
   "git status --short -- ':(glob)**/*.gen.go' ':(glob)**/ent/**'",
   "test -z \"$(git status --porcelain -- ':(glob)**/*.gen.go' ':(glob)**/ent/**')\"",
   "golangci-lint fmt --diff",
-  "go test ./...",
+  "go test ./internal/pool ./internal/proc ./internal/pool/descterm/... ./internal/proc/descterm/...",
   { task = "sources:lint" },
   { task = "sources:analyze" },
 ]

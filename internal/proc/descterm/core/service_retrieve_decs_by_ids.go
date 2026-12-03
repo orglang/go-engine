@@ -19,7 +19,7 @@ func (s *service) RetrieveDecsByIDs(ctx context.Context, ids []identity.ADT) ([]
 			if err != nil {
 				return nil, err
 			}
-			out = append(out, DecSpec{TermID: rec.TermID, TermQN: rec.TermQN, DescRef: rec.DescRef, Sig: sig})
+			out = append(out, DecSpec{TermRef: TermRef{RootRef: rec.DescRef, TermID: rec.TermID}, TermQN: rec.TermQN, DescRef: rec.DescRef, Sig: sig})
 		}
 		return out, nil
 	})

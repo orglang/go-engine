@@ -10,9 +10,9 @@ import (
 	"orglang/go-engine/internal/lib/entpgx"
 	descrootadapter "orglang/go-engine/internal/proc/descroot/adapter"
 	"orglang/go-engine/internal/proc/ent"
+	descterm "orglang/go-engine/internal/proc/descterm/adapter"
 	execcomm "orglang/go-engine/internal/proc/execcomm/adapter"
 	execeval "orglang/go-engine/internal/proc/execeval/adapter"
-	descterm "orglang/go-engine/internal/proc/descterm/adapter"
 	typedef "orglang/go-engine/internal/proc/typedef/adapter"
 )
 

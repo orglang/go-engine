@@ -23,7 +23,6 @@ const (
 type dbtx interface {
 	Exec(context.Context, string, ...any) (pgconn.CommandTag, error)
 	Query(context.Context, string, ...any) (pgx.Rows, error)
-	QueryRow(context.Context, string, ...any) pgx.Row
 }
 
 type leafSpec struct {
@@ -51,7 +50,7 @@ func Insert(ctx context.Context, tx dbtx, table string, rec termsig.Rec) error {
 		raw,e := json.Marshal(spec); if e != nil { return 0,e }
 		if _,e = tx.Exec(ctx,insert,int64(k),leafKind,raw); e != nil { return 0,e }
 		var kind int16; var stored []byte
-		if e=tx.QueryRow(ctx,"SELECT kind,spec FROM "+table+" WHERE sig_ck=$1",int64(k)).Scan(&kind,&stored); e != nil { return 0,e }
+		if kind, stored, e = selectRow(ctx, tx, "SELECT kind,spec FROM "+table+" WHERE sig_ck=$1", int64(k)); e != nil { return 0,e }
 		var actual leafSpec
 		if kind != leafKind || json.Unmarshal(stored,&actual)!=nil || actual != spec { return 0,fmt.Errorf("signature leaf content conflict at key %d",k) }
 		return int64(k),nil
@@ -65,7 +64,7 @@ func Insert(ctx context.Context, tx dbtx, table string, rec termsig.Rec) error {
 	raw,err := json.Marshal(rootSpec{TermName:string(rec.TermName),ValExprCKs:values,ContExprCK:contKey}); if err!=nil{return err}
 	if _,err=tx.Exec(ctx,insert,int64(rec.SigCK),rootKind,raw); err!=nil{return err}
 	var kind int16; var stored []byte
-	if err=tx.QueryRow(ctx,"SELECT kind,spec FROM "+table+" WHERE sig_ck=$1",int64(rec.SigCK)).Scan(&kind,&stored); err!=nil{return err}
+	if kind, stored, err = selectRow(ctx, tx, "SELECT kind,spec FROM "+table+" WHERE sig_ck=$1", int64(rec.SigCK)); err!=nil{return err}
 	var actual rootSpec
 	if kind!=rootKind || json.Unmarshal(stored,&actual)!=nil || actual.TermName!=string(rec.TermName) || actual.ContExprCK!=contKey || !equalInt64(actual.ValExprCKs,values) {
 		return fmt.Errorf("signature root content conflict at key %d",rec.SigCK)
@@ -77,15 +76,15 @@ func Insert(ctx context.Context, tx dbtx, table string, rec termsig.Rec) error {
 func Select(ctx context.Context, tx dbtx, table string, key contkey.ADT) (termsig.Rec,error) {
 	if table!="proc_term_sigs" && table!="pool_term_sigs" { return termsig.Rec{},fmt.Errorf("invalid signature table %q",table) }
 	var kind int16; var raw []byte
-	err:=tx.QueryRow(ctx,"SELECT kind,spec FROM "+table+" WHERE sig_ck=$1",int64(key)).Scan(&kind,&raw)
+	kind, raw, err := selectRow(ctx, tx, "SELECT kind,spec FROM "+table+" WHERE sig_ck=$1", int64(key))
 	if err!=nil{return termsig.Rec{},err}
 	if kind!=rootKind{return termsig.Rec{},fmt.Errorf("signature %d is not a root node",key)}
 	var root rootSpec
 	if err=json.Unmarshal(raw,&root);err!=nil{return termsig.Rec{},err}
 	if root.TermName=="" || root.ContExprCK==0{return termsig.Rec{},fmt.Errorf("malformed signature root %d",key)}
 	readLeaf:=func(k int64)(termvar.VarRec,error){
-		var leafKindDB int16; var data []byte
-		if e:=tx.QueryRow(ctx,"SELECT kind,spec FROM "+table+" WHERE sig_ck=$1",k).Scan(&leafKindDB,&data);e!=nil{return termvar.VarRec{},e}
+		leafKindDB, data, e := selectRow(ctx, tx, "SELECT kind,spec FROM "+table+" WHERE sig_ck=$1", k)
+		if e!=nil{return termvar.VarRec{},e}
 		if leafKindDB!=leafKind{return termvar.VarRec{},fmt.Errorf("signature child %d is not a leaf",k)}
 		var v leafSpec
 		if e:=json.Unmarshal(data,&v);e!=nil{return termvar.VarRec{},e}
@@ -106,3 +105,19 @@ func Select(ctx context.Context, tx dbtx, table string, key contkey.ADT) (termsi
 
 func sortInt64(v []int64) { for i:=1;i<len(v);i++ { for j:=i;j>0 && v[j]<v[j-1];j-- { v[j],v[j-1]=v[j-1],v[j] } } }
 func equalInt64(a,b []int64) bool { if len(a)!=len(b){return false}; for i:=range a {if a[i]!=b[i]{return false}}; return true }
+
+func selectRow(ctx context.Context, tx dbtx, query string, args ...any) (int16, []byte, error) {
+	rows, err := tx.Query(ctx, query, args...)
+	if err != nil { return 0, nil, err }
+	defer rows.Close()
+	if !rows.Next() {
+		if err := rows.Err(); err != nil { return 0, nil, err }
+		return 0, nil, pgx.ErrNoRows
+	}
+	var kind int16
+	var spec []byte
+	if err := rows.Scan(&kind, &spec); err != nil { return 0, nil, err }
+	if rows.Next() { return 0, nil, fmt.Errorf("signature query returned multiple rows") }
+	if err := rows.Err(); err != nil { return 0, nil, err }
+	return kind, spec, nil
+}

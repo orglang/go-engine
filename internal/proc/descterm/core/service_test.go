@@ -90,7 +90,7 @@ func TestUnifiedReadAPI(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got.TermID != id || got.TermQN != qn || got.DescRef.DescRN != 7 {
+	if got.TermID != id || got.TermQN != qn || got.DescRN != 7 {
 		t.Fatalf("unexpected Dec: %#v", got)
 	}
 	gotMany, err := api.RetrieveDecsByIDs(context.Background(), []identity.ADT{id})

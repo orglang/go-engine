@@ -91,14 +91,17 @@ func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 		SetID(int64(key)).
 		SetKind(rootKind).
 		SetSpec(jsontext.Value(rootRaw)))
-	if err := r.client.TermSig.CreateBulk(builders...).
+	err = r.client.TermSig.CreateBulk(builders...).
 		OnConflictColumns(enttermsig.FieldID).
 		DoNothing().
-		Exec(ctx); err != nil {
+		Exec(ctx)
+	if err != nil {
 		return err
 	}
 
-	allKeys := append(leafKeys, int64(key))
+	allKeys := make([]int64, len(leafKeys)+1)
+	copy(allKeys, leafKeys)
+	allKeys[len(leafKeys)] = int64(key)
 	stored, err := r.client.TermSig.Query().Where(enttermsig.IDIn(allKeys...)).All(ctx)
 	if err != nil {
 		return err

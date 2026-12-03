@@ -3,7 +3,7 @@ package adapter
 import (
 	"testing"
 
-	termdef "orglang/go-engine/internal/proc/termdef/core"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
 func TestDataToExprRecRejectsMalformedTree(t *testing.T) {
@@ -85,7 +85,7 @@ func TestDataToExprRecAllowsSharedCaseContinuation(t *testing.T) {
 	if err != nil {
 		t.Fatalf("dataToExprRec() error = %v", err)
 	}
-	caseRec, ok := rec.(termdef.ExprCaseRec)
+	caseRec, ok := rec.(descterm.ExprCaseRec)
 	if !ok {
 		t.Fatalf("dataToExprRec() = %T, want ExprCaseRec", rec)
 	}

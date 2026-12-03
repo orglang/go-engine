@@ -4,13 +4,13 @@ import (
 	"testing"
 
 	"orglang/go-engine/internal/adt/symbol"
-	termdef "orglang/go-engine/internal/pool/termdef/core"
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
 func TestDefinitionToGeneratedPreservesNestedContinuation(t *testing.T) {
-	dto, err := DefinitionToGenerated(termdef.DefSpec{Expr: termdef.ExprAcquireSpec{
+	dto, err := DefinitionToGenerated(descterm.DefSpec{Expr: descterm.ExprAcquireSpec{
 		CommChnlPH: symbol.ADT("request"),
-		ContExpr:   termdef.ExprReleaseSpec{CommChnlPH: symbol.ADT("release")},
+		ContExpr:   descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("release")},
 	}})
 	if err != nil {
 		t.Fatal(err)

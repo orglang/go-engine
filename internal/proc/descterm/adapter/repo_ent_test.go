@@ -26,9 +26,9 @@ func (p queryErrorPgx) SendBatch(context.Context, *pgx.Batch) pgx.BatchResults {
 
 func TestGetRecsReturnsQueryError(t *testing.T) {
 	queryErr := errors.New("query failed")
-	dao := &daoEnt{}
+	repo := &repoEnt{}
 	conn := tx.Conn{Pgx: queryErrorPgx{queryErr: queryErr}}
-	_, err := dao.GetRecs(context.Background(), conn, []identity.ADT{identity.New()})
+	_, err := repo.GetDecsByIDs(context.Background(), conn, []identity.ADT{identity.New()})
 	if !errors.Is(err, queryErr) {
 		t.Fatalf("GetRecs() error = %v, want %v", err, queryErr)
 	}

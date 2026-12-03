@@ -6,7 +6,7 @@ import (
 
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
-	termdef "orglang/go-engine/internal/pool/termdef/core"
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
 func TestExprDataRoundTripPreservesNestedDefinition(t *testing.T) {
@@ -14,18 +14,18 @@ func TestExprDataRoundTripPreservesNestedDefinition(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	spec := termdef.ExprAcquireSpec{
+	spec := descterm.ExprAcquireSpec{
 		CommChnlPH: symbol.ADT("request"),
-		ContExpr: termdef.ExprHireSpec{
+		ContExpr: descterm.ExprHireSpec{
 			CommChnlPH: symbol.ADT("worker"),
 			ProcTermQN: workerQN,
-			ContExpr: termdef.ExprSpawnSpec{
+			ContExpr: descterm.ExprSpawnSpec{
 				ProcTermQN: workerQN,
 			},
 		},
 	}
 
-	wantRec, err := termdef.ConvertSpecToRec(spec)
+	wantRec, err := descterm.ConvertSpecToRec(spec)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -57,7 +57,7 @@ func TestExprDataRoundTripPreservesNestedDefinition(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got, want := termdef.ConvertRecToSpec(gotRec), termdef.ConvertRecToSpec(wantRec); !reflect.DeepEqual(got, want) {
+	if got, want := descterm.ConvertRecToSpec(gotRec), descterm.ConvertRecToSpec(wantRec); !reflect.DeepEqual(got, want) {
 		t.Fatalf("round-trip Definition = %#v, want %#v", got, want)
 	}
 }

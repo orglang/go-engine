@@ -18,7 +18,7 @@ const (
 	// FieldExprCk holds the string denoting the expr_ck field in the database.
 	FieldExprCk = "expr_ck"
 	// Table holds the table name of the termdec in the database.
-	Table = "proc_term_decs"
+	Table = "proc_desc_terms"
 )
 
 // Columns holds all SQL columns for termdec fields.

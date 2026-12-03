@@ -9,6 +9,18 @@ import (
 )
 
 var (
+	// ProcDescBindsColumns holds the columns for the "proc_desc_binds" table.
+	ProcDescBindsColumns = []*schema.Column{
+		{Name: "desc_qn", Type: field.TypeString, SchemaType: map[string]string{"postgres": "ltree"}},
+		{Name: "desc_id", Type: field.TypeString, Nullable: true},
+		{Name: "kind", Type: field.TypeInt16, Nullable: true},
+	}
+	// ProcDescBindsTable holds the schema information for the "proc_desc_binds" table.
+	ProcDescBindsTable = &schema.Table{
+		Name:       "proc_desc_binds",
+		Columns:    ProcDescBindsColumns,
+		PrimaryKey: []*schema.Column{ProcDescBindsColumns[0]},
+	}
 	// ProcDescRootsColumns holds the columns for the "proc_desc_roots" table.
 	ProcDescRootsColumns = []*schema.Column{
 		{Name: "desc_id", Type: field.TypeString, Unique: true},
@@ -49,18 +61,18 @@ var (
 		Columns:    ProcExecEvalsColumns,
 		PrimaryKey: []*schema.Column{ProcExecEvalsColumns[0]},
 	}
-	// ProcTermDecsColumns holds the columns for the "proc_desc_terms" table.
-	ProcTermDecsColumns = []*schema.Column{
+	// ProcDescTermsColumns holds the columns for the "proc_desc_terms" table.
+	ProcDescTermsColumns = []*schema.Column{
 		{Name: "term_id", Type: field.TypeString},
 		{Name: "desc_id", Type: field.TypeString},
 		{Name: "sig_ck", Type: field.TypeInt64},
 		{Name: "expr_ck", Type: field.TypeInt64, Nullable: true},
 	}
-	// ProcTermDecsTable holds the schema information for the "proc_desc_terms" table.
-	ProcTermDecsTable = &schema.Table{
+	// ProcDescTermsTable holds the schema information for the "proc_desc_terms" table.
+	ProcDescTermsTable = &schema.Table{
 		Name:       "proc_desc_terms",
-		Columns:    ProcTermDecsColumns,
-		PrimaryKey: []*schema.Column{ProcTermDecsColumns[0]},
+		Columns:    ProcDescTermsColumns,
+		PrimaryKey: []*schema.Column{ProcDescTermsColumns[0]},
 	}
 	// ProcTermExprsColumns holds the columns for the "proc_term_exprs" table.
 	ProcTermExprsColumns = []*schema.Column{
@@ -114,10 +126,11 @@ var (
 	}
 	// Tables holds all the tables in the schema.
 	Tables = []*schema.Table{
+		ProcDescBindsTable,
 		ProcDescRootsTable,
 		ProcExecCommsTable,
 		ProcExecEvalsTable,
-		ProcTermDecsTable,
+		ProcDescTermsTable,
 		ProcTermExprsTable,
 		ProcTermSigsTable,
 		ProcTypeDefsTable,
@@ -126,6 +139,9 @@ var (
 )
 
 func init() {
+	ProcDescBindsTable.Annotation = &entsql.Annotation{
+		Table: "proc_desc_binds",
+	}
 	ProcDescRootsTable.Annotation = &entsql.Annotation{
 		Table: "proc_desc_roots",
 	}
@@ -135,7 +151,7 @@ func init() {
 	ProcExecEvalsTable.Annotation = &entsql.Annotation{
 		Table: "proc_exec_evals",
 	}
-	ProcTermDecsTable.Annotation = &entsql.Annotation{
+	ProcDescTermsTable.Annotation = &entsql.Annotation{
 		Table: "proc_desc_terms",
 	}
 	ProcTermExprsTable.Annotation = &entsql.Annotation{

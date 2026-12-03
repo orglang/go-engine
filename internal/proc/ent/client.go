@@ -11,6 +11,7 @@ import (
 
 	"orglang/go-engine/internal/proc/ent/migrate"
 
+	"orglang/go-engine/internal/proc/ent/descbind"
 	"orglang/go-engine/internal/proc/ent/descroot"
 	"orglang/go-engine/internal/proc/ent/execcomm"
 	"orglang/go-engine/internal/proc/ent/execeval"
@@ -30,6 +31,8 @@ type Client struct {
 	config
 	// Schema is the client for creating, migrating and dropping schema.
 	Schema *migrate.Schema
+	// DescBind is the client for interacting with the DescBind builders.
+	DescBind *DescBindClient
 	// DescRoot is the client for interacting with the DescRoot builders.
 	DescRoot *DescRootClient
 	// ExecComm is the client for interacting with the ExecComm builders.
@@ -57,6 +60,7 @@ func NewClient(opts ...Option) *Client {
 
 func (c *Client) init() {
 	c.Schema = migrate.NewSchema(c.driver)
+	c.DescBind = NewDescBindClient(c.config)
 	c.DescRoot = NewDescRootClient(c.config)
 	c.ExecComm = NewExecCommClient(c.config)
 	c.ExecEval = NewExecEvalClient(c.config)
@@ -157,6 +161,7 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 	return &Tx{
 		ctx:      ctx,
 		config:   cfg,
+		DescBind: NewDescBindClient(cfg),
 		DescRoot: NewDescRootClient(cfg),
 		ExecComm: NewExecCommClient(cfg),
 		ExecEval: NewExecEvalClient(cfg),
@@ -184,6 +189,7 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 	return &Tx{
 		ctx:      ctx,
 		config:   cfg,
+		DescBind: NewDescBindClient(cfg),
 		DescRoot: NewDescRootClient(cfg),
 		ExecComm: NewExecCommClient(cfg),
 		ExecEval: NewExecEvalClient(cfg),
@@ -198,7 +204,7 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 // Debug returns a new debug-client. It's used to get verbose logging on specific operations.
 //
 //	client.Debug().
-//		DescRoot.
+//		DescBind.
 //		Query().
 //		Count(ctx)
 func (c *Client) Debug() *Client {
@@ -221,8 +227,8 @@ func (c *Client) Close() error {
 // In order to add hooks to a specific client, call: `client.Node.Use(...)`.
 func (c *Client) Use(hooks ...Hook) {
 	for _, n := range []interface{ Use(...Hook) }{
-		c.DescRoot, c.ExecComm, c.ExecEval, c.TermDec, c.TermExpr, c.TermSig, c.TypeDef,
-		c.TypeExpr,
+		c.DescBind, c.DescRoot, c.ExecComm, c.ExecEval, c.TermDec, c.TermExpr,
+		c.TermSig, c.TypeDef, c.TypeExpr,
 	} {
 		n.Use(hooks...)
 	}
@@ -232,8 +238,8 @@ func (c *Client) Use(hooks ...Hook) {
 // In order to add interceptors to a specific client, call: `client.Node.Intercept(...)`.
 func (c *Client) Intercept(interceptors ...Interceptor) {
 	for _, n := range []interface{ Intercept(...Interceptor) }{
-		c.DescRoot, c.ExecComm, c.ExecEval, c.TermDec, c.TermExpr, c.TermSig, c.TypeDef,
-		c.TypeExpr,
+		c.DescBind, c.DescRoot, c.ExecComm, c.ExecEval, c.TermDec, c.TermExpr,
+		c.TermSig, c.TypeDef, c.TypeExpr,
 	} {
 		n.Intercept(interceptors...)
 	}
@@ -242,6 +248,8 @@ func (c *Client) Intercept(interceptors ...Interceptor) {
 // Mutate implements the ent.Mutator interface.
 func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 	switch m := m.(type) {
+	case *DescBindMutation:
+		return c.DescBind.mutate(ctx, m)
 	case *DescRootMutation:
 		return c.DescRoot.mutate(ctx, m)
 	case *ExecCommMutation:
@@ -260,6 +268,139 @@ func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 		return c.TypeExpr.mutate(ctx, m)
 	default:
 		return nil, fmt.Errorf("ent: unknown mutation type %T", m)
+	}
+}
+
+// DescBindClient is a client for the DescBind schema.
+type DescBindClient struct {
+	config
+}
+
+// NewDescBindClient returns a client for the DescBind from the given config.
+func NewDescBindClient(c config) *DescBindClient {
+	return &DescBindClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `descbind.Hooks(f(g(h())))`.
+func (c *DescBindClient) Use(hooks ...Hook) {
+	c.hooks.DescBind = append(c.hooks.DescBind, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `descbind.Intercept(f(g(h())))`.
+func (c *DescBindClient) Intercept(interceptors ...Interceptor) {
+	c.inters.DescBind = append(c.inters.DescBind, interceptors...)
+}
+
+// Create returns a builder for creating a DescBind entity.
+func (c *DescBindClient) Create() *DescBindCreate {
+	mutation := newDescBindMutation(c.config, OpCreate)
+	return &DescBindCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of DescBind entities.
+func (c *DescBindClient) CreateBulk(builders ...*DescBindCreate) *DescBindCreateBulk {
+	return &DescBindCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *DescBindClient) MapCreateBulk(slice any, setFunc func(*DescBindCreate, int)) *DescBindCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &DescBindCreateBulk{err: fmt.Errorf("calling to DescBindClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*DescBindCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &DescBindCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for DescBind.
+func (c *DescBindClient) Update() *DescBindUpdate {
+	mutation := newDescBindMutation(c.config, OpUpdate)
+	return &DescBindUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *DescBindClient) UpdateOne(_m *DescBind) *DescBindUpdateOne {
+	mutation := newDescBindMutation(c.config, OpUpdateOne, withDescBind(_m))
+	return &DescBindUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *DescBindClient) UpdateOneID(id string) *DescBindUpdateOne {
+	mutation := newDescBindMutation(c.config, OpUpdateOne, withDescBindID(id))
+	return &DescBindUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for DescBind.
+func (c *DescBindClient) Delete() *DescBindDelete {
+	mutation := newDescBindMutation(c.config, OpDelete)
+	return &DescBindDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *DescBindClient) DeleteOne(_m *DescBind) *DescBindDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *DescBindClient) DeleteOneID(id string) *DescBindDeleteOne {
+	builder := c.Delete().Where(descbind.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &DescBindDeleteOne{builder}
+}
+
+// Query returns a query builder for DescBind.
+func (c *DescBindClient) Query() *DescBindQuery {
+	return &DescBindQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeDescBind},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a DescBind entity by its id.
+func (c *DescBindClient) Get(ctx context.Context, id string) (*DescBind, error) {
+	return c.Query().Where(descbind.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *DescBindClient) GetX(ctx context.Context, id string) *DescBind {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// Hooks returns the client hooks.
+func (c *DescBindClient) Hooks() []Hook {
+	return c.hooks.DescBind
+}
+
+// Interceptors returns the client interceptors.
+func (c *DescBindClient) Interceptors() []Interceptor {
+	return c.inters.DescBind
+}
+
+func (c *DescBindClient) mutate(ctx context.Context, m *DescBindMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&DescBindCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&DescBindUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&DescBindUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&DescBindDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown DescBind mutation op: %q", m.Op())
 	}
 }
 
@@ -1330,11 +1471,11 @@ func (c *TypeExprClient) mutate(ctx context.Context, m *TypeExprMutation) (Value
 // hooks and interceptors per client, for fast access.
 type (
 	hooks struct {
-		DescRoot, ExecComm, ExecEval, TermDec, TermExpr, TermSig, TypeDef,
+		DescBind, DescRoot, ExecComm, ExecEval, TermDec, TermExpr, TermSig, TypeDef,
 		TypeExpr []ent.Hook
 	}
 	inters struct {
-		DescRoot, ExecComm, ExecEval, TermDec, TermExpr, TermSig, TypeDef,
+		DescBind, DescRoot, ExecComm, ExecEval, TermDec, TermExpr, TermSig, TypeDef,
 		TypeExpr []ent.Interceptor
 	}
 )

@@ -6,6 +6,9 @@ import (
 	"entgo.io/ent/dialect/sql"
 )
 
+// DescBind is the predicate function for descbind builders.
+type DescBind func(*sql.Selector)
+
 // DescRoot is the predicate function for descroot builders.
 type DescRoot func(*sql.Selector)
 

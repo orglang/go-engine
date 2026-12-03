@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"orglang/go-engine/internal/proc/ent/descbind"
 	"orglang/go-engine/internal/proc/ent/descroot"
 	"orglang/go-engine/internal/proc/ent/execcomm"
 	"orglang/go-engine/internal/proc/ent/execeval"
@@ -80,6 +81,7 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
+			descbind.Table: descbind.ValidColumn,
 			descroot.Table: descroot.ValidColumn,
 			execcomm.Table: execcomm.ValidColumn,
 			execeval.Table: execeval.ValidColumn,

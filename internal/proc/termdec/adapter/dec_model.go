@@ -11,4 +11,6 @@ type DecSnap struct {
 	DescID string `db:"desc_id"`
 	DescRN int64 `db:"desc_rn"`
 	SigCK int64 `db:"sig_ck"`
+	LiabVar termvaradapter.VarRec `db:"liab_var"`
+	AssetVars []termvaradapter.VarRec `db:"asset_vars"`
 }

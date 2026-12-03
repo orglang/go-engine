@@ -2,6 +2,7 @@ package core
 
 import (
 	"orglang/go-engine/internal/adt/descroot"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/termvar"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
@@ -14,7 +15,8 @@ type DecRec struct {
 	TermID identity.ADT
 	DescRef descroot.RootRef
 	TermQN uniqsym.ADT
-	Sig termsig.Rec
+	SigCK contkey.ADT
+	SigRec termsig.Rec
 }
 
 // DecSnap is the expanded read model retained for the existing API shape.

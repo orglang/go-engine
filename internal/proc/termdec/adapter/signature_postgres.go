@@ -121,7 +121,7 @@ func selectSignature(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsi
 		return termsig.SigRec{}, fmt.Errorf("malformed signature root %d", key)
 	}
 	readLeaf := func(k int64) (termvar.VarRec, error) {
-		leafKindDB, data, e := selectSignatureRow(ctx, conn.Pgx, table, k)
+		leafKindDB, data, e := selectSignatureRow(ctx, conn.Pgx, selectSignatureQuery, k)
 		if e != nil {
 			return termvar.VarRec{}, e
 		}

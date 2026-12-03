@@ -64,7 +64,7 @@ func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) 
 		Only(ctx)
 	if err != nil {
 		if procent.IsNotFound(err) {
-			return descterm.DecRec{}, fmt.Errorf("declaration %s: %w", qn, fmt.Errorf("not found"))
+			return descterm.DecRec{}, fmt.Errorf("declaration %s not found", qn)
 		}
 		return descterm.DecRec{}, err
 	}
@@ -152,11 +152,11 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 		}
 		root := rootByID[term.DescID]
 		if root == nil {
-			return nil, fmt.Errorf("description root %s: %w", term.DescID, fmt.Errorf("not found"))
+			return nil, fmt.Errorf("description root %s not found", term.DescID)
 		}
 		qn, ok := qnByTermID[term.ID]
 		if !ok {
-			return nil, fmt.Errorf("declaration binding for %s: %w", id, fmt.Errorf("not found"))
+			return nil, fmt.Errorf("declaration binding for %s not found", id)
 		}
 		descID, err := identity.ConvertFromString(term.DescID)
 		if err != nil {

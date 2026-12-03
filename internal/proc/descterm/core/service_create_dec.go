@@ -63,7 +63,7 @@ func (s *service) CreateDec(ctx context.Context, descRef descroot.RootRef, spec 
 		if err := s.sigRepo.AddSig(txCtx, conn, sigCK, sig); err != nil {
 			return err
 		}
-		rec := DecRec{TermID: termID, DescRef: newRoot, TermQN: descRec.DescNS.New(spec.TermName), SigCK: sigCK}
+		rec := DecRec{DescID: newRoot.DescID, DescRN: newRoot.DescRN, TermID: termID, TermQN: descRec.DescNS.New(spec.TermName), SigCK: sigCK}
 		if err := s.decRepo.AddDec(txCtx, conn, rec); err != nil {
 			return err
 		}
@@ -72,5 +72,5 @@ func (s *service) CreateDec(ctx context.Context, descRef descroot.RootRef, spec 
 	if err != nil {
 		return TermRef{}, err
 	}
-	return TermRef{RootRef: newRoot, TermID: termID}, nil
+	return TermRef{DescID: newRoot.DescID, DescRN: newRoot.DescRN, TermID: termID}, nil
 }

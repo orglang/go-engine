@@ -24,7 +24,6 @@ func (testTransactor) ImplicitTx(ctx context.Context, fn func(context.Context, t
 
 type testDecRepo struct {
 	rec DecRec
-	ids []identity.ADT
 	qn  uniqsym.ADT
 	err error
 }
@@ -38,9 +37,6 @@ func (r *testDecRepo) GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec,
 }
 func (r *testDecRepo) GetDecsByIDs(context.Context, tx.Conn, []identity.ADT) ([]DecRec, error) {
 	return []DecRec{r.rec}, r.err
-}
-func (r *testDecRepo) GetDecIDs(context.Context, tx.Conn) ([]identity.ADT, error) {
-	return r.ids, r.err
 }
 func (r *testDecRepo) GetTermQNByID(context.Context, tx.Conn, identity.ADT) (uniqsym.ADT, error) {
 	return r.qn, r.err
@@ -86,7 +82,7 @@ func TestUnifiedReadAPI(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	decRepo := &testDecRepo{rec: DecRec{TermID: id, DescRef: descroot.RootRef{DescID: descID, DescRN: 7}, SigCK: contkey.ADT(11)}, qn: qn, ids: []identity.ADT{id}}
+	decRepo := &testDecRepo{rec: DecRec{TermID: id, DescRef: descroot.RootRef{DescID: descID, DescRN: 7}, SigCK: contkey.ADT(11)}, qn: qn}
 	sig := termsig.SigRec{}
 	expr := ExprCloseSpec{}
 	api := NewService(decRepo, &testSigRepo{sig: sig}, &testDefRepo{rec: DefRec{TermID: id, DescID: descID, ExprCK: contkey.ADT(42)}}, &testExprRepo{spec: expr}, nil, nil, testTransactor{})
@@ -101,10 +97,6 @@ func TestUnifiedReadAPI(t *testing.T) {
 	gotMany, err := api.RetrieveDecsByIDs(context.Background(), []identity.ADT{id})
 	if err != nil || len(gotMany) != 1 {
 		t.Fatalf("RetrieveDecsByIDs() = %v, %v", gotMany, err)
-	}
-	ids, err := api.GetDecIDs(context.Background())
-	if err != nil || len(ids) != 1 || ids[0] != id {
-		t.Fatalf("GetDecIDs() = %v, %v", ids, err)
 	}
 	def, err := api.RetrieveDefByID(context.Background(), id)
 	if err != nil {

@@ -70,7 +70,9 @@ func (s *service) Create(ctx context.Context, descRef descroot.RootRef, spec ter
 		if e != nil {
 			return e
 		}
-		return s.termDecRepo.AddRec(txCtx, conn, DecRec{TermID: termID, DescRef: newRoot, TermQN: descRec.DescNS.New(spec.TermName), SigCK: sig.SigCK}, sig)
+		sigCK, _, e := termsig.ContentKey(sig.TermName, sig.ValExprs, sig.ContExpr)
+		if e != nil { return e }
+		return s.termDecRepo.AddRec(txCtx, conn, DecRec{TermID: termID, DescRef: newRoot, TermQN: descRec.DescNS.New(spec.TermName), SigCK: sigCK}, sig)
 	})
 	if err != nil {
 		s.log.Error("creation failed", qnAttr, slog.Any("descRef", descRef), slog.Any("error", err))

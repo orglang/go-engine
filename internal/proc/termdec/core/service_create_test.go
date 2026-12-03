@@ -8,8 +8,8 @@ import (
 	"testing"
 
 	"orglang/go-engine/internal/adt/descroot"
-	termsig "orglang/go-engine/internal/adt/termsig/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/lib/tx"
 )
 

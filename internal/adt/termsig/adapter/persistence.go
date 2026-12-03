@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -128,6 +129,10 @@ func decodeStrict(raw []byte, target any) error {
 	decoder := json.NewDecoder(bytes.NewReader(raw))
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(target); err != nil { return err }
-	if decoder.More() { return fmt.Errorf("trailing JSON data") }
+	var extra any
+	if err := decoder.Decode(&extra); err != io.EOF {
+		if err == nil { return fmt.Errorf("trailing JSON data") }
+		return err
+	}
 	return nil
 }

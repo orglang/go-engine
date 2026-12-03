@@ -6,11 +6,14 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/lib/tx"
 )
 
 type Repo interface {
-	AddRec(context.Context, tx.Conn, DecRec) error
+	AddRec(context.Context, tx.Conn, DecRec, termsig.Rec) error
+	GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.Rec, error)
 	GetIDs(context.Context, tx.Conn) ([]identity.ADT, error)
 	GetQNByID(context.Context, tx.Conn, identity.ADT) (uniqsym.ADT, error)
 	GetSnap(context.Context, tx.Conn, identity.ADT) (DecSnap, error)

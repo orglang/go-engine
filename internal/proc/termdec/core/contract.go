@@ -12,8 +12,8 @@ import (
 )
 
 type Repo interface {
-	AddRec(context.Context, tx.Conn, DecRec, termsig.Rec) error
-	GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.Rec, error)
+	AddRec(context.Context, tx.Conn, DecRec, termsig.SigRec) error
+	GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.SigRec, error)
 	GetIDs(context.Context, tx.Conn) ([]identity.ADT, error)
 	GetQNByID(context.Context, tx.Conn, identity.ADT) (uniqsym.ADT, error)
 	GetSnap(context.Context, tx.Conn, identity.ADT) (DecSnap, error)
@@ -22,7 +22,7 @@ type Repo interface {
 }
 
 type API interface {
-	Create(context.Context, descroot.RootRef, DecSpec) (identity.ADT, descroot.RootRef, error)
+	Create(context.Context, descroot.RootRef, termsig.SigSpec) (identity.ADT, descroot.RootRef, error)
 	RetrieveSnap(context.Context, identity.ADT) (DecSnap, error)
 	RetreiveRefs(context.Context) ([]identity.ADT, error)
 }

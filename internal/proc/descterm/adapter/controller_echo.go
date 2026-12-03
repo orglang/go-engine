@@ -90,7 +90,7 @@ func (h *controllerEcho) GetProcessDeclaration(c *echo.Context, id string, _ web
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusOK, webapi.AnyDescRootRef{DescId: identity.ConvertToString(dec.DescRef.DescID), DescRn: seqnum.ConvertToInt(dec.DescRef.DescRN)})
+	return c.JSON(http.StatusOK, webapi.AnyDescRootRef{DescId: identity.ConvertToString(dec.DescID), DescRn: seqnum.ConvertToInt(dec.DescRef.DescRN)})
 }
 
 func (h *controllerEcho) GetProcessDefinition(c *echo.Context, id string, _ webapi.GetProcessDefinitionParams) error {

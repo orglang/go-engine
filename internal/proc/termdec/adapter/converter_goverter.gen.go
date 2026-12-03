@@ -9,211 +9,84 @@ import (
 	core2 "orglang/go-engine/internal/adt/seqnum/core"
 	symbol "orglang/go-engine/internal/adt/symbol"
 	termvar "orglang/go-engine/internal/adt/termvar"
-	adapter "orglang/go-engine/internal/adt/termvar/adapter"
 	uniqsym "orglang/go-engine/internal/adt/uniqsym"
 	api "orglang/go-engine/internal/app/web/api"
 	core "orglang/go-engine/internal/proc/termdec/core"
+	termvaradapter "orglang/go-engine/internal/adt/termvar/adapter"
 )
 
 func init() {
-	DataFromTermDecRec = func(source core.DecRec) (DecRec, error) {
-		var adapterDecRec DecRec
-		adapterDecRec.TermID = core1.ConvertToString(source.TermID)
-		adapterDecRec.DescID = core1.ConvertToString(source.DescRef.DescID)
-		adapterDecRec.DescRN = core2.ConvertToInt(source.DescRef.DescRN)
-		adapterVarRec, err := adapter.DataFromVarRec(source.LiabVar)
-		if err != nil {
-			return adapterDecRec, err
-		}
-		adapterDecRec.LiabVar = adapterVarRec
-		if source.AssetVars != nil {
-			adapterDecRec.AssetVars = make([]adapter.VarRec, len(source.AssetVars))
-			for i := 0; i < len(source.AssetVars); i++ {
-				adapterVarRec2, err := adapter.DataFromVarRec(source.AssetVars[i])
-				if err != nil {
-					return adapterDecRec, err
-				}
-				adapterDecRec.AssetVars[i] = adapterVarRec2
-			}
-		}
-		return adapterDecRec, nil
-	}
-	DataFromTermDecRecs = func(source []core.DecRec) ([]DecRec, error) {
-		var adapterDecRecList []DecRec
-		if source != nil {
-			adapterDecRecList = make([]DecRec, len(source))
-			for i := 0; i < len(source); i++ {
-				adapterDecRec, err := DataFromTermDecRec(source[i])
-				if err != nil {
-					return nil, err
-				}
-				adapterDecRecList[i] = adapterDecRec
-			}
-		}
-		return adapterDecRecList, nil
-	}
 	DataFromTermDecSnap = func(source core.DecSnap) (DecSnap, error) {
-		var adapterDecSnap DecSnap
-		adapterDecSnap.TermID = core1.ConvertToString(source.TermID)
-		adapterDecSnap.DescID = core1.ConvertToString(source.DescRef.DescID)
-		adapterDecSnap.DescRN = core2.ConvertToInt(source.DescRef.DescRN)
-		adapterVarRec, err := adapter.DataFromVarRec(source.LiabVar)
-		if err != nil {
-			return adapterDecSnap, err
-		}
-		adapterDecSnap.LiabVar = adapterVarRec
+		var out DecSnap
+		out.TermID = core1.ConvertToString(source.TermID)
+		out.DescID = core1.ConvertToString(source.DescRef.DescID)
+		out.DescRN = core2.ConvertToInt(source.DescRef.DescRN)
+		liab, err := termvaradapter.DataFromVarRec(source.LiabVar)
+		if err != nil { return out, err }
+		out.LiabVar = liab
 		if source.AssetVars != nil {
-			adapterDecSnap.AssetVars = make([]adapter.VarRec, len(source.AssetVars))
-			for i := 0; i < len(source.AssetVars); i++ {
-				adapterVarRec2, err := adapter.DataFromVarRec(source.AssetVars[i])
-				if err != nil {
-					return adapterDecSnap, err
-				}
-				adapterDecSnap.AssetVars[i] = adapterVarRec2
+			out.AssetVars = make([]termvaradapter.VarRec, len(source.AssetVars))
+			for i, v := range source.AssetVars {
+				converted, err := termvaradapter.DataFromVarRec(v)
+				if err != nil { return out, err }
+				out.AssetVars[i] = converted
 			}
 		}
-		return adapterDecSnap, nil
+		return out, nil
 	}
 	DataFromTermDecSnaps = func(source []core.DecSnap) ([]DecSnap, error) {
-		var adapterDecSnapList []DecSnap
-		if source != nil {
-			adapterDecSnapList = make([]DecSnap, len(source))
-			for i := 0; i < len(source); i++ {
-				adapterDecSnap, err := DataFromTermDecSnap(source[i])
-				if err != nil {
-					return nil, err
-				}
-				adapterDecSnapList[i] = adapterDecSnap
-			}
+		if source == nil { return nil, nil }
+		out := make([]DecSnap, len(source))
+		for i, v := range source {
+			converted, err := DataFromTermDecSnap(v)
+			if err != nil { return nil, err }
+			out[i] = converted
 		}
-		return adapterDecSnapList, nil
-	}
-	DataToTermDecRec = func(source DecRec) (core.DecRec, error) {
-		var coreDecRec core.DecRec
-		coreADT, err := core1.ConvertFromString(source.TermID)
-		if err != nil {
-			return coreDecRec, err
-		}
-		coreDecRec.TermID = coreADT
-		descrootRootRef, err := adapterDecRecToDescrootRootRef(source)
-		if err != nil {
-			return coreDecRec, err
-		}
-		coreDecRec.DescRef = descrootRootRef
-		termvarVarRec, err := adapter.DataToVarRec(source.LiabVar)
-		if err != nil {
-			return coreDecRec, err
-		}
-		coreDecRec.LiabVar = termvarVarRec
-		if source.AssetVars != nil {
-			coreDecRec.AssetVars = make([]termvar.VarRec, len(source.AssetVars))
-			for i := 0; i < len(source.AssetVars); i++ {
-				termvarVarRec2, err := adapter.DataToVarRec(source.AssetVars[i])
-				if err != nil {
-					return coreDecRec, err
-				}
-				coreDecRec.AssetVars[i] = termvarVarRec2
-			}
-		}
-		return coreDecRec, nil
-	}
-	DataToTermDecRecs = func(source []DecRec) ([]core.DecRec, error) {
-		var coreDecRecList []core.DecRec
-		if source != nil {
-			coreDecRecList = make([]core.DecRec, len(source))
-			for i := 0; i < len(source); i++ {
-				coreDecRec, err := DataToTermDecRec(source[i])
-				if err != nil {
-					return nil, err
-				}
-				coreDecRecList[i] = coreDecRec
-			}
-		}
-		return coreDecRecList, nil
+		return out, nil
 	}
 	DataToTermDecSnap = func(source DecSnap) (core.DecSnap, error) {
-		var coreDecSnap core.DecSnap
-		coreADT, err := core1.ConvertFromString(source.TermID)
-		if err != nil {
-			return coreDecSnap, err
-		}
-		coreDecSnap.TermID = coreADT
-		descrootRootRef, err := adapterDecSnapToDescrootRootRef(source)
-		if err != nil {
-			return coreDecSnap, err
-		}
-		coreDecSnap.DescRef = descrootRootRef
-		termvarVarRec, err := adapter.DataToVarRec(source.LiabVar)
-		if err != nil {
-			return coreDecSnap, err
-		}
-		coreDecSnap.LiabVar = termvarVarRec
+		var out core.DecSnap
+		id, err := core1.ConvertFromString(source.TermID)
+		if err != nil { return out, err }
+		descID, err := core1.ConvertFromString(source.DescID)
+		if err != nil { return out, err }
+		out.TermID = id
+		out.DescRef = descroot.RootRef{DescID:descID, DescRN:core2.ConvertFromInt(source.DescRN)}
+		liab, err := termvaradapter.DataToVarRec(source.LiabVar)
+		if err != nil { return out, err }
+		out.LiabVar = liab
 		if source.AssetVars != nil {
-			coreDecSnap.AssetVars = make([]termvar.VarRec, len(source.AssetVars))
-			for i := 0; i < len(source.AssetVars); i++ {
-				termvarVarRec2, err := adapter.DataToVarRec(source.AssetVars[i])
-				if err != nil {
-					return coreDecSnap, err
-				}
-				coreDecSnap.AssetVars[i] = termvarVarRec2
+			out.AssetVars = make([]termvar.VarRec, len(source.AssetVars))
+			for i, v := range source.AssetVars {
+				converted, err := termvaradapter.DataToVarRec(v)
+				if err != nil { return out, err }
+				out.AssetVars[i] = converted
 			}
 		}
-		return coreDecSnap, nil
+		return out, nil
 	}
 	DataToTermDecSnaps = func(source []DecSnap) ([]core.DecSnap, error) {
-		var coreDecSnapList []core.DecSnap
-		if source != nil {
-			coreDecSnapList = make([]core.DecSnap, len(source))
-			for i := 0; i < len(source); i++ {
-				coreDecSnap, err := DataToTermDecSnap(source[i])
-				if err != nil {
-					return nil, err
-				}
-				coreDecSnapList[i] = coreDecSnap
-			}
+		if source == nil { return nil, nil }
+		out := make([]core.DecSnap, len(source))
+		for i, v := range source {
+			converted, err := DataToTermDecSnap(v)
+			if err != nil { return nil, err }
+			out[i] = converted
 		}
-		return coreDecSnapList, nil
+		return out, nil
 	}
-}
-func adapterDecRecToDescrootRootRef(source DecRec) (descroot.RootRef, error) {
-	var descrootRootRef descroot.RootRef
-	coreADT, err := core1.ConvertFromString(source.DescID)
-	if err != nil {
-		return descrootRootRef, err
-	}
-	descrootRootRef.DescID = coreADT
-	descrootRootRef.DescRN = core2.ConvertFromInt(source.DescRN)
-	return descrootRootRef, nil
-}
-func adapterDecSnapToDescrootRootRef(source DecSnap) (descroot.RootRef, error) {
-	var descrootRootRef descroot.RootRef
-	coreADT, err := core1.ConvertFromString(source.DescID)
-	if err != nil {
-		return descrootRootRef, err
-	}
-	descrootRootRef.DescID = coreADT
-	descrootRootRef.DescRN = core2.ConvertFromInt(source.DescRN)
-	return descrootRootRef, nil
 }
 func init() {
 	DecSnapToGenerated = func(source core.DecSnap) api.AnyDescRootRef {
-		var apiAnyDescRootRef api.AnyDescRootRef
-		apiAnyDescRootRef.DescId = core1.ConvertToString(source.DescRef.DescID)
-		apiAnyDescRootRef.DescRn = int64(source.DescRef.DescRN)
-		return apiAnyDescRootRef
+		return api.AnyDescRootRef{DescId:core1.ConvertToString(source.DescRef.DescID), DescRn:int64(source.DescRef.DescRN)}
 	}
 	TermVarFromGenerated = func(source api.AnyTermVarSpec) (termvar.VarSpec, error) {
-		var termvarVarSpec termvar.VarSpec
-		symbolADT, err := symbol.ConvertFromString(source.CommPh)
-		if err != nil {
-			return termvarVarSpec, err
-		}
-		termvarVarSpec.ChnlPH = symbolADT
-		uniqsymADT, err := uniqsym.ConvertFromString(source.TypeQn)
-		if err != nil {
-			return termvarVarSpec, err
-		}
-		termvarVarSpec.TypeQN = uniqsymADT
-		return termvarVarSpec, nil
+		var out termvar.VarSpec
+		ph, err := symbol.ConvertFromString(source.CommPh)
+		if err != nil { return out, err }
+		qn, err := uniqsym.ConvertFromString(source.TypeQn)
+		if err != nil { return out, err }
+		out.ChnlPH, out.TypeQN = ph, qn
+		return out, nil
 	}
 }

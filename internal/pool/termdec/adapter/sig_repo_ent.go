@@ -167,7 +167,9 @@ func selectTermSig(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.
 		return termsig.SigRec{}, err
 	}
 	actualKey, _, err := termsig.ContentKey(actual.TermName, actual.ValExprs, actual.ContExpr)
-	if err != nil { return termsig.SigRec{}, err }
+	if err != nil {
+		return termsig.SigRec{}, err
+	}
 	if actualKey != key {
 		return termsig.SigRec{}, fmt.Errorf("signature root key mismatch: got %d, want %d", actualKey, key)
 	}

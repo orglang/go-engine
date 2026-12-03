@@ -2,70 +2,47 @@ package adapter
 
 import (
 	"context"
-	"errors"
+	"fmt"
 
-	"github.com/jackc/pgx/v5"
+	"entgo.io/ent"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	"orglang/go-engine/internal/proc/ent"
+	entdescterm "orglang/go-engine/internal/proc/ent/descterm"
 )
 
-type defDTO struct {
-	TermID string `db:"term_id"`
-	DescID string `db:"desc_id"`
-	ExprCK int64  `db:"expr_ck"`
-}
-
-// AddDef initializes the Definition slot. The current schema stores that slot as
-// the nullable expr_ck column on the declaration row, which DecRepo.AddDec creates.
 func (r *repoEnt) AddDef(ctx context.Context, conn tx.Conn, termID, descID identity.ADT) error {
-	const query = `
-SELECT EXISTS (
-    SELECT 1
-    FROM proc_desc_terms
-    WHERE term_id = $1
-      AND desc_id = $2
-      AND expr_ck IS NULL
-)
-`
-	rows, err := conn.Pgx.Query(ctx, query, termID.String(), descID.String())
-	if err != nil {
-		return err
-	}
-	defer rows.Close()
-	exists, err := pgx.CollectExactlyOneRow(rows, pgx.RowTo[bool])
-	if err != nil {
-		return err
-	}
-	if !exists {
+	ctx = entpgx.WithConn(ctx, conn.Pgx)
+	_, err := r.client.DescTerm.Query().
+		Where(entdescterm.ID(termID.String()), entdescterm.DescID(descID.String()), entdescterm.ExprCkIsNil()).
+		Only(ctx)
+	if ent.IsNotFound(err) {
 		return descterm.ErrTermMissing(termID)
 	}
-	return nil
+	return err
 }
 
 func (r *repoEnt) GetDefByID(ctx context.Context, conn tx.Conn, termID identity.ADT) (descterm.DefRec, error) {
 	if termID.IsEmpty() {
 		return descterm.DefRec{}, identity.ErrEmpty
 	}
-	rows, err := conn.Pgx.Query(ctx, `SELECT term_id, desc_id, COALESCE(expr_ck, 0) AS expr_ck FROM proc_desc_terms WHERE term_id = $1`, termID.String())
+	ctx = entpgx.WithConn(ctx, conn.Pgx)
+	term, err := r.client.DescTerm.Query().Where(entdescterm.ID(termID.String())).Only(ctx)
 	if err != nil {
-		return descterm.DefRec{}, err
-	}
-	defer rows.Close()
-	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[defDTO])
-	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if ent.IsNotFound(err) {
 			return descterm.DefRec{}, descterm.ErrTermMissing(termID)
 		}
 		return descterm.DefRec{}, err
 	}
-	descID, err := identity.ConvertFromString(dto.DescID)
+	descID, err := identity.ConvertFromString(term.DescID)
 	if err != nil {
 		return descterm.DefRec{}, err
 	}
-	key, err := contkey.ConvertFromInt(dto.ExprCK)
+	key, err := contkey.ConvertFromInt(term.ExprCk)
 	if err != nil {
 		return descterm.DefRec{}, err
 	}
@@ -73,12 +50,16 @@ func (r *repoEnt) GetDefByID(ctx context.Context, conn tx.Conn, termID identity.
 }
 
 func (r *repoEnt) SetDefExprCK(ctx context.Context, conn tx.Conn, termID identity.ADT, key contkey.ADT) error {
-	result, err := conn.Pgx.Exec(ctx, `UPDATE proc_desc_terms SET expr_ck=$1 WHERE term_id=$2 AND expr_ck IS NULL`, int64(key), termID.String())
+	ctx = entpgx.WithConn(ctx, conn.Pgx)
+	updated, err := r.client.DescTerm.Update().
+		Where(entdescterm.ID(termID.String()), entdescterm.ExprCkIsNil()).
+		SetExprCk(int64(key)).
+		Save(ctx)
 	if err != nil {
 		return err
 	}
-	if result.RowsAffected() == 0 {
-		return descterm.ErrDefinitionAlreadyExists
+	if updated == 0 {
+		return fmt.Errorf("%w: %s", descterm.ErrDefinitionAlreadyExists, termID)
 	}
 	return nil
 }

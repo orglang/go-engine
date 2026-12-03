@@ -51,7 +51,7 @@ func insertTermSig(ctx context.Context, conn tx.Conn, rec termsig.SigRec) error 
 	if key != rec.SigCK {
 		return fmt.Errorf("signature key mismatch: got %d, want %d", rec.SigCK, key)
 	}
-	insert := "INSERT INTO " + table + " (sig_ck, kind, spec) VALUES ($1,$2,$3) ON CONFLICT (sig_ck) DO NOTHING"
+	insert := "INSERT INTO " + signatureTable + " (sig_ck, kind, spec) VALUES ($1,$2,$3) ON CONFLICT (sig_ck) DO NOTHING"
 	insertLeaf := func(v termvar.VarRec) (int64, error) {
 		k, _, e := termsig.LeafContentKey(v)
 		if e != nil {

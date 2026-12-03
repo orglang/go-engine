@@ -119,7 +119,7 @@ func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descID string
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	termRef, err := h.api.CreateDef(c.Request().Context(), core.TermRef{RootRef: descroot.RootRef{DescID: descIdentity, DescRN: seqnum.ADT(params.Rn)}, TermID: termID}, spec)
+	termRef, err := h.api.CreateDef(c.Request().Context(), core.TermRef{DescID: descIdentity, DescRN: seqnum.ADT(params.Rn), TermID: termID}, spec)
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())

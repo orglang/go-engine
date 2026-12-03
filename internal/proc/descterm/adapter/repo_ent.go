@@ -9,7 +9,7 @@ import (
 
 type repoEnt struct {
 	client *ent.Client
-	log *slog.Logger
+	log    *slog.Logger
 }
 
 func NewRepoEnt(client *ent.Client, log *slog.Logger) *repoEnt {

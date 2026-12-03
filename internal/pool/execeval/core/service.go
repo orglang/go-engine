@@ -9,10 +9,10 @@ import (
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	descterm "orglang/go-engine/internal/pool/descterm/core"
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"

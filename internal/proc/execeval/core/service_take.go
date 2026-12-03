@@ -12,9 +12,9 @@ import (
 	option "orglang/go-engine/internal/adt/option/core"
 	polarity "orglang/go-engine/internal/adt/polarity/core"
 	commact "orglang/go-engine/internal/proc/commact/core"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"
-	descterm "orglang/go-engine/internal/proc/descterm/core"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 

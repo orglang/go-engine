@@ -12,9 +12,9 @@ import (
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
 func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, err error) {

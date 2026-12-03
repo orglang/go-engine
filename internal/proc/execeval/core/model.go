@@ -7,9 +7,9 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"
-	descterm "orglang/go-engine/internal/proc/descterm/core"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 

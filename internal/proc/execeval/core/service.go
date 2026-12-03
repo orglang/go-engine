@@ -18,9 +18,9 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	commact "orglang/go-engine/internal/proc/commact/core"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"
-	descterm "orglang/go-engine/internal/proc/descterm/core"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
@@ -32,7 +32,7 @@ type API interface {
 type service struct {
 	execEvalRepo Repo
 	commRepo     execcomm.Repo
-	decRepo       descterm.DecRepo
+	decRepo      descterm.DecRepo
 	typeDefRepo  typedef.Repo
 	transactor   tx.Transactor
 	log          *slog.Logger
@@ -89,7 +89,9 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			return s.decRepo.GetDecsByIDs(txCtx, conn, decIDs)
 		})
 		procDecs := make(map[identity.ADT]descterm.DecRec, len(procDecList))
-		for _, dec := range procDecList { procDecs[dec.TermID] = dec }
+		for _, dec := range procDecList {
+			procDecs[dec.TermID] = dec
+		}
 		if getErr2 != nil {
 			s.log.Error("step taking failed", execAttr, slog.Any("decs", decIDs))
 			return getErr2

@@ -14,19 +14,25 @@ import (
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
-	"orglang/go-engine/internal/proc/ent"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	"orglang/go-engine/internal/proc/ent"
 )
 
 func (r *repoEnt) AddExpr(ctx context.Context, conn tx.Conn, spec descterm.ExprSpec) error {
 	rec, err := descterm.ConvertSpecToRec(spec)
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	dto, err := dataFromExprRec(rec)
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	builders := make([]*ent.TermExprCreate, 0, len(dto.States))
 	for _, state := range dto.States {
 		raw, err := json.Marshal(state.Spec)
-		if err != nil { return err }
+		if err != nil {
+			return err
+		}
 		builders = append(builders, r.client.TermExpr.Create().SetID(state.ExprCK).SetSupExprCk(state.SupExprCK).SetKind(state.K).SetSpec(jsontext.Value(raw)))
 	}
 	err = r.client.TermExpr.CreateBulk(builders...).OnConflictColumns(termexprent.FieldID).DoNothing().Exec(entpgx.WithConn(ctx, conn.Pgx))
@@ -40,13 +46,21 @@ func (r *repoEnt) AddExpr(ctx context.Context, conn tx.Conn, spec descterm.ExprS
 
 func (r *repoEnt) GetExprByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (descterm.ExprSpec, error) {
 	rows, err := conn.Pgx.Query(ctx, selectTermExprTree, int64(key))
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	defer rows.Close()
 	states, err := pgx.CollectRows(rows, pgx.RowToStructByName[ExprState])
-	if err != nil { return nil, err }
-	if len(states) == 0 { return nil, fmt.Errorf("proc term Definition %d does not exist", key) }
-	rec, err := dataToExprRec(ExprData{ExprCK:int64(key), States:states})
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
+	if len(states) == 0 {
+		return nil, fmt.Errorf("proc term Definition %d does not exist", key)
+	}
+	rec, err := dataToExprRec(ExprData{ExprCK: int64(key), States: states})
+	if err != nil {
+		return nil, err
+	}
 	return descterm.ConvertRecToSpec(rec), nil
 }
 

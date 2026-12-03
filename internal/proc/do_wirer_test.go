@@ -8,22 +8,30 @@ import (
 
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
+	desctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execevaladapter "orglang/go-engine/internal/proc/execeval/adapter"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
-	desctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
-	descterm "orglang/go-engine/internal/proc/descterm/core"
 	typedefadapter "orglang/go-engine/internal/proc/typedef/adapter"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
 type testTransactor struct{}
-func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error { return nil }
-func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error { return nil }
+
+func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
+	return nil
+}
+func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
+	return nil
+}
 
 func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 	injector := newTestInjector()
-	providers := []struct { name string; call func() error }{
+	providers := []struct {
+		name string
+		call func() error
+	}{
 		{"communication repository", func() error { _, err := do.Invoke[execcomm.Repo](injector); return err }},
 		{"execution-evaluation repository", func() error { _, err := do.Invoke[execeval.Repo](injector); return err }},
 		{"descriptor-term declaration repository", func() error { _, err := do.Invoke[descterm.DecRepo](injector); return err }},
@@ -36,7 +44,11 @@ func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 		{"type-definition service", func() error { _, err := do.Invoke[typedef.API](injector); return err }},
 	}
 	for _, provider := range providers {
-		t.Run(provider.name, func(t *testing.T) { if err := provider.call(); err != nil { t.Fatalf("resolve provider: %v", err) } })
+		t.Run(provider.name, func(t *testing.T) {
+			if err := provider.call(); err != nil {
+				t.Fatalf("resolve provider: %v", err)
+			}
+		})
 	}
 }
 

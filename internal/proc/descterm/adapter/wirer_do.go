@@ -15,8 +15,14 @@ import (
 
 var Package = do.Package(
 	do.Lazy[*repoEnt](func(i do.Injector) (*repoEnt, error) {
-		client, err := do.Invoke[*ent.Client](i); if err != nil { return nil, err }
-		log, err := do.Invoke[*slog.Logger](i); if err != nil { return nil, err }
+		client, err := do.Invoke[*ent.Client](i)
+		if err != nil {
+			return nil, err
+		}
+		log, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
 		return NewRepoEnt(client, log), nil
 	}),
 	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*repoEnt](i) }),
@@ -24,30 +30,71 @@ var Package = do.Package(
 	do.Lazy[core.DefRepo](func(i do.Injector) (core.DefRepo, error) { return do.Invoke[*repoEnt](i) }),
 	do.Lazy[core.ExprRepo](func(i do.Injector) (core.ExprRepo, error) { return do.Invoke[*repoEnt](i) }),
 	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
-		dec, err := do.Invoke[core.DecRepo](i); if err != nil { return nil, err }
-		sig, err := do.Invoke[core.SigRepo](i); if err != nil { return nil, err }
-		def, err := do.Invoke[core.DefRepo](i); if err != nil { return nil, err }
-		expr, err := do.Invoke[core.ExprRepo](i); if err != nil { return nil, err }
-		root, err := do.InvokeNamed[descroot.Repo](i, "proc-descroot"); if err != nil { return nil, err }
-		types, err := do.Invoke[typedef.Repo](i); if err != nil { return nil, err }
-		txr, err := do.Invoke[tx.Transactor](i); if err != nil { return nil, err }
-		return core.NewService(dec,sig,def,expr,root,types,txr), nil
+		dec, err := do.Invoke[core.DecRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		sig, err := do.Invoke[core.SigRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		def, err := do.Invoke[core.DefRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		expr, err := do.Invoke[core.ExprRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		root, err := do.InvokeNamed[descroot.Repo](i, "proc-descroot")
+		if err != nil {
+			return nil, err
+		}
+		types, err := do.Invoke[typedef.Repo](i)
+		if err != nil {
+			return nil, err
+		}
+		txr, err := do.Invoke[tx.Transactor](i)
+		if err != nil {
+			return nil, err
+		}
+		return core.NewService(dec, sig, def, expr, root, types, txr), nil
 	}),
 	do.Lazy[*controllerEcho](func(i do.Injector) (*controllerEcho, error) {
-		api, err := do.Invoke[core.API](i); if err != nil { return nil, err }
-		log, err := do.Invoke[*slog.Logger](i); if err != nil { return nil, err }
-		return newControllerEcho(api,log), nil
+		api, err := do.Invoke[core.API](i)
+		if err != nil {
+			return nil, err
+		}
+		log, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
+		return newControllerEcho(api, log), nil
 	}),
 	do.Lazy[Presenter](func(i do.Injector) (Presenter, error) {
-		api, err := do.Invoke[core.API](i); if err != nil { return nil, err }
-		log, err := do.Invoke[*slog.Logger](i); if err != nil { return nil, err }
-		return newPresenter(api,log)
+		api, err := do.Invoke[core.API](i)
+		if err != nil {
+			return nil, err
+		}
+		log, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
+		return newPresenter(api, log)
 	}),
 )
 
 func RegisterRoutes(server *echo.Echo, i do.Injector) error {
-	controller, err := do.Invoke[*controllerEcho](i); if err != nil { return err }
-	if err := RegisterGeneratedRoutes(server,controller); err != nil { return err }
-	presenter, err := do.Invoke[Presenter](i); if err != nil { return err }
-	return RegisterPresenterRoutes(server,presenter)
+	controller, err := do.Invoke[*controllerEcho](i)
+	if err != nil {
+		return err
+	}
+	if err := RegisterGeneratedRoutes(server, controller); err != nil {
+		return err
+	}
+	presenter, err := do.Invoke[Presenter](i)
+	if err != nil {
+		return err
+	}
+	return RegisterPresenterRoutes(server, presenter)
 }

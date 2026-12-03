@@ -15,7 +15,7 @@ import (
 type defDTO struct {
 	TermID string `db:"term_id"`
 	DescID string `db:"desc_id"`
-	ExprCK int64 `db:"expr_ck"`
+	ExprCK int64  `db:"expr_ck"`
 }
 
 // AddDef initializes the Definition slot. The current schema stores that slot as
@@ -31,35 +31,55 @@ SELECT EXISTS (
 )
 `
 	rows, err := conn.Pgx.Query(ctx, query, termID.String(), descID.String())
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	defer rows.Close()
 	exists, err := pgx.CollectExactlyOneRow(rows, pgx.RowTo[bool])
-	if err != nil { return err }
-	if !exists { return descterm.ErrTermMissing(termID) }
+	if err != nil {
+		return err
+	}
+	if !exists {
+		return descterm.ErrTermMissing(termID)
+	}
 	return nil
 }
 
 func (r *repoEnt) GetDefByID(ctx context.Context, conn tx.Conn, termID identity.ADT) (descterm.DefRec, error) {
-	if termID.IsEmpty() { return descterm.DefRec{}, identity.ErrEmpty }
+	if termID.IsEmpty() {
+		return descterm.DefRec{}, identity.ErrEmpty
+	}
 	rows, err := conn.Pgx.Query(ctx, `SELECT term_id, desc_id, COALESCE(expr_ck, 0) AS expr_ck FROM pool_desc_terms WHERE term_id = $1`, termID.String())
-	if err != nil { return descterm.DefRec{}, err }
+	if err != nil {
+		return descterm.DefRec{}, err
+	}
 	defer rows.Close()
 	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[defDTO])
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) { return descterm.DefRec{}, descterm.ErrTermMissing(termID) }
+		if errors.Is(err, pgx.ErrNoRows) {
+			return descterm.DefRec{}, descterm.ErrTermMissing(termID)
+		}
 		return descterm.DefRec{}, err
 	}
 	descID, err := identity.ConvertFromString(dto.DescID)
-	if err != nil { return descterm.DefRec{}, err }
+	if err != nil {
+		return descterm.DefRec{}, err
+	}
 	key, err := contkey.ConvertFromInt(dto.ExprCK)
-	if err != nil { return descterm.DefRec{}, err }
-	return descterm.DefRec{TermID:termID, DescID:descID, ExprCK:key}, nil
+	if err != nil {
+		return descterm.DefRec{}, err
+	}
+	return descterm.DefRec{TermID: termID, DescID: descID, ExprCK: key}, nil
 }
 
 func (r *repoEnt) SetDefExprCK(ctx context.Context, conn tx.Conn, termID identity.ADT, key contkey.ADT) error {
 	result, err := conn.Pgx.Exec(ctx, `UPDATE pool_desc_terms SET expr_ck=$1 WHERE term_id=$2 AND expr_ck IS NULL`, int64(key), termID.String())
-	if err != nil { return err }
-	if result.RowsAffected() == 0 { return descterm.ErrDefinitionAlreadyExists }
+	if err != nil {
+		return err
+	}
+	if result.RowsAffected() == 0 {
+		return descterm.ErrDefinitionAlreadyExists
+	}
 	return nil
 }
 

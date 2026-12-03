@@ -9,17 +9,17 @@ import (
 )
 
 type DecRec struct {
-	TermID identity.ADT
-	TermQN uniqsym.ADT
+	TermID  identity.ADT
+	TermQN  uniqsym.ADT
 	DescRef descroot.RootRef
-	SigCK contkey.ADT
+	SigCK   contkey.ADT
 }
 
 type DecSpec struct {
-	TermID identity.ADT
-	TermQN uniqsym.ADT
+	TermID  identity.ADT
+	TermQN  uniqsym.ADT
 	DescRef descroot.RootRef
-	Sig termsig.SigRec
+	Sig     termsig.SigRec
 }
 
 type DefRec struct {
@@ -30,5 +30,5 @@ type DefRec struct {
 
 type DefSpec struct {
 	TermQN uniqsym.ADT
-	Expr ExprSpec
+	Expr   ExprSpec
 }

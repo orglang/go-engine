@@ -8,24 +8,32 @@ import (
 
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
+	desctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execevaladapter "orglang/go-engine/internal/pool/execeval/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	desctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
-	descterm "orglang/go-engine/internal/pool/descterm/core"
 	typedefadapter "orglang/go-engine/internal/pool/typedef/adapter"
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 	"orglang/go-engine/internal/proc"
 )
 
 type testTransactor struct{}
-func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error { return nil }
-func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error { return nil }
+
+func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
+	return nil
+}
+func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
+	return nil
+}
 
 func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 	injector := newTestInjector()
-	providers := []struct { name string; call func() error }{
+	providers := []struct {
+		name string
+		call func() error
+	}{
 		{"pool communication repository", func() error { _, err := do.Invoke[execcomm.Repo](injector); return err }},
 		{"pool component-variable repository", func() error { _, err := do.Invoke[execvar.Repo](injector); return err }},
 		{"pool execution-evaluation repository", func() error { _, err := do.Invoke[execeval.Repo](injector); return err }},
@@ -40,7 +48,11 @@ func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 		{"pool execution-evaluation broker subscription", func() error { return execevaladapter.SubscribeBroker(injector) }},
 	}
 	for _, provider := range providers {
-		t.Run(provider.name, func(t *testing.T) { if err := provider.call(); err != nil { t.Fatalf("resolve provider: %v", err) } })
+		t.Run(provider.name, func(t *testing.T) {
+			if err := provider.call(); err != nil {
+				t.Fatalf("resolve provider: %v", err)
+			}
+		})
 	}
 }
 

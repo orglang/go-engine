@@ -9,11 +9,11 @@ import (
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/lib/tx"
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 	"orglang/go-engine/internal/pool/ent"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	descterm "orglang/go-engine/internal/pool/descterm/core"
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
@@ -78,7 +78,9 @@ var Package = do.Package(
 			return nil, err
 		}
 		sigRepo, err := do.Invoke[descterm.SigRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		execRootRepo, err := do.Invoke[execroot.Repo](i)
 		if err != nil {
 			return nil, err

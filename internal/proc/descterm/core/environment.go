@@ -8,6 +8,8 @@ import (
 
 func CollectEnv(recs iter.Seq[DecRec]) []uniqsym.ADT {
 	values := make([]uniqsym.ADT, 0)
-	for rec := range recs { values = append(values, rec.TermQN) }
+	for rec := range recs {
+		values = append(values, rec.TermQN)
+	}
 	return values
 }

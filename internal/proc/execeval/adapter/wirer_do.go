@@ -6,10 +6,10 @@ import (
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/lib/tx"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	"orglang/go-engine/internal/proc/ent"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	"orglang/go-engine/internal/proc/execeval/core"
-	descterm "orglang/go-engine/internal/proc/descterm/core"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 

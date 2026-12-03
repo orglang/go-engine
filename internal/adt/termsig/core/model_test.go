@@ -61,3 +61,16 @@ func TestNewRecRejectsDuplicatePlaceholders(t *testing.T) {
 		t.Fatal("expected duplicate placeholder error")
 	}
 }
+
+func TestContentKeyChangesWhenLeafContentChanges(t *testing.T) {
+	id := identity.New()
+	cont := variable("cont", identity.New(), 303)
+	original := variable("asset", id, 101)
+	changed := variable("asset", id, 102)
+
+	first, err := NewRec(symbol.New("Worker"), []termvar.VarRec{original}, cont)
+	if err != nil { t.Fatal(err) }
+	second, err := NewRec(symbol.New("Worker"), []termvar.VarRec{changed}, cont)
+	if err != nil { t.Fatal(err) }
+	if first.SigCK == second.SigCK { t.Fatal("changing leaf content did not change signature key") }
+}

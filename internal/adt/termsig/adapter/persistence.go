@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 
@@ -158,7 +159,7 @@ func Select(ctx context.Context, tx dbtx, table string, key contkey.ADT) (termsi
 	}
 	for i := 1; i < len(root.ValExprCKs); i++ {
 		if root.ValExprCKs[i-1] >= root.ValExprCKs[i] {
-			return termsig.Rec{}, fmt.Errorf("signature value leaf keys are not canonical")
+			return termsig.Rec{}, errors.New("signature value leaf keys are not canonical")
 		}
 	}
 	values := make([]termvar.VarRec, len(root.ValExprCKs))
@@ -220,7 +221,7 @@ func selectRow(ctx context.Context, tx dbtx, query string, args ...any) (int16, 
 		return 0, nil, err
 	}
 	if rows.Next() {
-		return 0, nil, fmt.Errorf("signature query returned multiple rows")
+		return 0, nil, errors.New("signature query returned multiple rows")
 	}
 	if err := rows.Err(); err != nil {
 		return 0, nil, err
@@ -237,7 +238,7 @@ func decodeStrict(raw []byte, target any) error {
 	var extra any
 	if err := decoder.Decode(&extra); err != io.EOF {
 		if err == nil {
-			return fmt.Errorf("trailing JSON data")
+			return errors.New("trailing JSON data")
 		}
 		return err
 	}

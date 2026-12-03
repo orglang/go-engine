@@ -5,11 +5,12 @@ import (
 	"fmt"
 
 	"orglang/go-engine/internal/adt/descroot"
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDef(ctx context.Context, termRef TermRef, spec ExprSpec) (TermRef, error) {\n\texpectedRoot := termRef.RootRef\n\ttermID := termRef.TermID
+func (s *service) CreateDef(ctx context.Context, termRef TermRef, spec ExprSpec) (TermRef, error) {
+\texpectedRoot := termRef.RootRef
+\ttermID := termRef.TermID
 	rec, err := ConvertSpecToRec(spec)
 	if err != nil {
 		return TermRef{}, err
@@ -51,7 +52,7 @@ func (s *service) CreateDef(ctx context.Context, termRef TermRef, spec ExprSpec)
 		return nil
 	})
 	if err != nil {
-		return descroot.RootRef{}, err
+		return TermRef{}, err
 	}
 	return TermRef{RootRef: updatedRoot, TermID: termID}, nil
 }

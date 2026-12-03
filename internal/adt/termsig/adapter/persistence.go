@@ -1,6 +1,7 @@
 package adapter
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -52,7 +53,7 @@ func Insert(ctx context.Context, tx dbtx, table string, rec termsig.Rec) error {
 		var kind int16; var stored []byte
 		if kind, stored, e = selectRow(ctx, tx, "SELECT kind,spec FROM "+table+" WHERE sig_ck=$1", int64(k)); e != nil { return 0,e }
 		var actual leafSpec
-		if kind != leafKind || json.Unmarshal(stored,&actual)!=nil || actual != spec { return 0,fmt.Errorf("signature leaf content conflict at key %d",k) }
+		if kind != leafKind || decodeStrict(stored,&actual)!=nil || actual != spec { return 0,fmt.Errorf("signature leaf content conflict at key %d",k) }
 		return int64(k),nil
 	}
 	values := make([]int64,len(rec.ValExprs))
@@ -80,20 +81,21 @@ func Select(ctx context.Context, tx dbtx, table string, key contkey.ADT) (termsi
 	if err!=nil{return termsig.Rec{},err}
 	if kind!=rootKind{return termsig.Rec{},fmt.Errorf("signature %d is not a root node",key)}
 	var root rootSpec
-	if err=json.Unmarshal(raw,&root);err!=nil{return termsig.Rec{},err}
-	if root.TermName=="" || root.ContExprCK==0{return termsig.Rec{},fmt.Errorf("malformed signature root %d",key)}
+	if err=decodeStrict(raw,&root);err!=nil{return termsig.Rec{},err}
+	if root.TermName=="" || root.ValExprCKs==nil || root.ContExprCK==0{return termsig.Rec{},fmt.Errorf("malformed signature root %d",key)}
 	readLeaf:=func(k int64)(termvar.VarRec,error){
 		leafKindDB, data, e := selectRow(ctx, tx, "SELECT kind,spec FROM "+table+" WHERE sig_ck=$1", k)
 		if e!=nil{return termvar.VarRec{},e}
 		if leafKindDB!=leafKind{return termvar.VarRec{},fmt.Errorf("signature child %d is not a leaf",k)}
 		var v leafSpec
-		if e:=json.Unmarshal(data,&v);e!=nil{return termvar.VarRec{},e}
+		if e:=decodeStrict(data,&v);e!=nil{return termvar.VarRec{},e}
 		id,e:=identity.ConvertFromString(v.TypeID);if e!=nil{return termvar.VarRec{},e}
 		rec:=termvar.VarRec{TypeID:id,ExprCK:contkey.ADT(v.ExprCK),ChnlPH:symbol.ADT(v.ChnlPH)}
 		actual,e:=termsig.LeafContentKey(rec);if e!=nil{return termvar.VarRec{},e}
 		if int64(actual)!=k{return termvar.VarRec{},fmt.Errorf("signature leaf key mismatch at %d",k)}
 		return rec,nil
 	}
+	for i:=1;i<len(root.ValExprCKs);i++ { if root.ValExprCKs[i-1] >= root.ValExprCKs[i] { return termsig.Rec{},fmt.Errorf("signature value leaf keys are not canonical") } }
 	values:=make([]termvar.VarRec,len(root.ValExprCKs))
 	for i,k:=range root.ValExprCKs { values[i],err=readLeaf(k);if err!=nil{return termsig.Rec{},err} }
 	cont,err:=readLeaf(root.ContExprCK);if err!=nil{return termsig.Rec{},err}
@@ -120,4 +122,12 @@ func selectRow(ctx context.Context, tx dbtx, query string, args ...any) (int16, 
 	if rows.Next() { return 0, nil, fmt.Errorf("signature query returned multiple rows") }
 	if err := rows.Err(); err != nil { return 0, nil, err }
 	return kind, spec, nil
+}
+
+func decodeStrict(raw []byte, target any) error {
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(target); err != nil { return err }
+	if decoder.More() { return fmt.Errorf("trailing JSON data") }
+	return nil
 }

@@ -8,7 +8,6 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-
 type DecRec struct {
 	TermID  identity.ADT
 	DescRef descroot.RootRef

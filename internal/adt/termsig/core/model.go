@@ -83,4 +83,3 @@ func NewSigRec(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (S
 	copied := append([]termvar.VarRec(nil), values...)
 	return SigRec{TermName: name, ValExprs: copied, ContExpr: cont}, nil
 }
-

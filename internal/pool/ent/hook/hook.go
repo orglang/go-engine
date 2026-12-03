@@ -8,6 +8,18 @@ import (
 	"orglang/go-engine/internal/pool/ent"
 )
 
+// The DescBindFunc type is an adapter to allow the use of ordinary
+// function as DescBind mutator.
+type DescBindFunc func(context.Context, *ent.DescBindMutation) (ent.Value, error)
+
+// Mutate calls f(ctx, m).
+func (f DescBindFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
+	if mv, ok := m.(*ent.DescBindMutation); ok {
+		return f(ctx, mv)
+	}
+	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.DescBindMutation", m)
+}
+
 // The DescRootFunc type is an adapter to allow the use of ordinary
 // function as DescRoot mutator.
 type DescRootFunc func(context.Context, *ent.DescRootMutation) (ent.Value, error)

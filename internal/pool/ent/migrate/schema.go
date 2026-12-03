@@ -9,6 +9,18 @@ import (
 )
 
 var (
+	// PoolDescBindsColumns holds the columns for the "pool_desc_binds" table.
+	PoolDescBindsColumns = []*schema.Column{
+		{Name: "desc_qn", Type: field.TypeString, SchemaType: map[string]string{"postgres": "ltree"}},
+		{Name: "desc_id", Type: field.TypeString, Nullable: true},
+		{Name: "kind", Type: field.TypeInt16, Nullable: true},
+	}
+	// PoolDescBindsTable holds the schema information for the "pool_desc_binds" table.
+	PoolDescBindsTable = &schema.Table{
+		Name:       "pool_desc_binds",
+		Columns:    PoolDescBindsColumns,
+		PrimaryKey: []*schema.Column{PoolDescBindsColumns[0]},
+	}
 	// PoolDescRootsColumns holds the columns for the "pool_desc_roots" table.
 	PoolDescRootsColumns = []*schema.Column{
 		{Name: "desc_id", Type: field.TypeString, Unique: true},
@@ -114,6 +126,7 @@ var (
 	}
 	// Tables holds all the tables in the schema.
 	Tables = []*schema.Table{
+		PoolDescBindsTable,
 		PoolDescRootsTable,
 		PoolExecCommsTable,
 		PoolExecEvalsTable,
@@ -126,6 +139,9 @@ var (
 )
 
 func init() {
+	PoolDescBindsTable.Annotation = &entsql.Annotation{
+		Table: "pool_desc_binds",
+	}
 	PoolDescRootsTable.Annotation = &entsql.Annotation{
 		Table: "pool_desc_roots",
 	}

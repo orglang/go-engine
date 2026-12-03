@@ -10,6 +10,10 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
+	"orglang/go-engine/internal/lib/entpgx"
+	descrootent "orglang/go-engine/internal/pool/ent/descroot"
+	termdecent "orglang/go-engine/internal/pool/ent/termdec"
+
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
@@ -42,7 +46,11 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec,
 	if err := insertTermSig(ctx, conn, rec.SigCK, sig); err != nil {
 		return err
 	}
-	_, err := conn.Pgx.Exec(ctx, `INSERT INTO pool_term_decs (term_id,desc_id,sig_ck) VALUES ($1,$2,$3)`, rec.TermID.String(), rec.DescRef.DescID.String(), int64(rec.SigCK))
+	_, err = dao.client.TermDec.Create().
+		SetID(rec.TermID.String()).
+		SetDescID(rec.DescRef.DescID.String()).
+		SetSigCk(int64(rec.SigCK)).
+		Save(entpgx.WithConn(ctx, conn.Pgx))
 	if err != nil {
 		if ok, e := classifyPGError(err, termdec.ErrAlreadyExists); ok {
 			return e
@@ -60,26 +68,38 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec,
 	return nil
 }
 func (dao *daoEnt) GetRecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (termdec.DecRec, error) {
-	const query = `SELECT d.term_id,d.desc_id,r.desc_rn,d.sig_ck FROM pool_term_decs d JOIN pool_desc_roots r ON r.desc_id=d.desc_id JOIN pool_desc_binds b ON b.desc_id=d.term_id WHERE b.desc_qn=$1`
-	rows, err := conn.Pgx.Query(ctx, query, uniqsym.ConvertToString(qn))
+	var termID string
+	err := conn.Pgx.QueryRow(ctx, `SELECT desc_id FROM pool_desc_binds WHERE desc_qn = $1`, uniqsym.ConvertToString(qn)).Scan(&termID)
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
-	defer rows.Close()
-	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[DecRec])
+
+	txCtx := entpgx.WithConn(ctx, conn.Pgx)
+	declaration, err := dao.client.TermDec.Query().Where(termdecent.ID(termID)).Only(txCtx)
+	if err != nil {
+		if ent.IsNotFound(err) {
+			return termdec.DecRec{}, pgx.ErrNoRows
+		}
+		return termdec.DecRec{}, err
+	}
+	root, err := dao.client.DescRoot.Query().Where(descrootent.ID(declaration.DescID)).Only(txCtx)
+	if err != nil {
+		if ent.IsNotFound(err) {
+			return termdec.DecRec{}, pgx.ErrNoRows
+		}
+		return termdec.DecRec{}, err
+	}
+	id, err := identity.ConvertFromString(declaration.ID)
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
-	termID, err := identity.ConvertFromString(dto.TermID)
+	descID, err := identity.ConvertFromString(declaration.DescID)
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
-	descID, err := identity.ConvertFromString(dto.DescID)
-	if err != nil {
-		return termdec.DecRec{}, err
-	}
-	return termdec.DecRec{TermQN: qn, TermID: termID, DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(dto.DescRN)}, SigCK: contkey.ADT(dto.SigCK)}, nil
+	return termdec.DecRec{TermQN: qn, TermID: id, DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(root.DescRn)}, SigCK: contkey.ADT(declaration.SigCk)}, nil
 }
+
 func (dao *daoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
 	return selectTermSig(ctx, conn, int64(key))
 }

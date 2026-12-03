@@ -21,6 +21,6 @@ func (s *service) RetrieveDecByID(ctx context.Context, id identity.ADT) (DecSpec
 		if err != nil {
 			return DecSpec{}, err
 		}
-		return DecSpec{TermRef: TermRef{RootRef: rec.DescRef, TermID: rec.TermID}, TermQN: qn, DescRef: rec.DescRef, Sig: sig}, nil
+		return DecSpec{TermRef: TermRef{RootRef: rec.DescRef, TermID: rec.TermID}, TermQN: qn, Sig: sig}, nil
 	})
 }

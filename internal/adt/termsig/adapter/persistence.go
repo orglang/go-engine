@@ -92,7 +92,7 @@ func Select(ctx context.Context, tx dbtx, table string, key contkey.ADT) (termsi
 		if e:=decodeStrict(data,&v);e!=nil{return termvar.VarRec{},e}
 		id,e:=identity.ConvertFromString(v.TypeID);if e!=nil{return termvar.VarRec{},e}
 		rec:=termvar.VarRec{TypeID:id,ExprCK:contkey.ADT(v.ExprCK),ChnlPH:symbol.ADT(v.ChnlPH)}
-		actual,e:=termsig.LeafContentKey(rec);if e!=nil{return termvar.VarRec{},e}
+		actual,_,e:=termsig.LeafContentKey(rec);if e!=nil{return termvar.VarRec{},e}
 		if int64(actual)!=k{return termvar.VarRec{},fmt.Errorf("signature leaf key mismatch at %d",k)}
 		return rec,nil
 	}

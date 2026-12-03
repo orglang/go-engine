@@ -55,7 +55,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 		ChnlID:  identity.New(),
 		ChnlPH:  spec.LiabVar.ChnlPH,
 		ChnlBS:  execvar.LiabSide,
-		ExprCK:  termDec.LiabVar.ExprCK,
+		ExprCK:  termDec.SigRec.ContExpr.ExprCK,
 	}
 	newAssetVars := make([]execvar.VarRec, 0, len(spec.AssetVars)+1)
 	// Materialize a Communication row for each attached asset endpoint.

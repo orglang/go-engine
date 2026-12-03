@@ -71,7 +71,9 @@ func (s *service) Create(ctx context.Context, descRef descroot.RootRef, spec ter
 			return e
 		}
 		sigCK, _, e := termsig.ContentKey(sig.TermName, sig.ValExprs, sig.ContExpr)
-		if e != nil { return e }
+		if e != nil {
+			return e
+		}
 		return s.termDecRepo.AddRec(txCtx, conn, DecRec{TermID: termID, DescRef: newRoot, TermQN: descRec.DescNS.New(spec.TermName), SigCK: sigCK}, sig)
 	})
 	if err != nil {

@@ -9,10 +9,10 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDef(ctx context.Context, expectedRoot descroot.RootRef, termID identity.ADT, spec ExprSpec) (descroot.RootRef, error) {
+func (s *service) CreateDef(ctx context.Context, termRef TermRef, spec ExprSpec) (TermRef, error) {\n\texpectedRoot := termRef.RootRef\n\ttermID := termRef.TermID
 	rec, err := ConvertSpecToRec(spec)
 	if err != nil {
-		return descroot.RootRef{}, err
+		return TermRef{}, err
 	}
 	exprCK := rec.ContentKey()
 	var updatedRoot descroot.RootRef
@@ -53,5 +53,5 @@ func (s *service) CreateDef(ctx context.Context, expectedRoot descroot.RootRef, 
 	if err != nil {
 		return descroot.RootRef{}, err
 	}
-	return updatedRoot, nil
+	return TermRef{RootRef: updatedRoot, TermID: termID}, nil
 }

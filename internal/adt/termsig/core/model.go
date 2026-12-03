@@ -38,6 +38,7 @@ func LeafContentKey(v termvar.VarRec) (contkey.ADT, []byte, error) {
 // ContentKey canonicalizes value leaves as an unordered collection while
 // preserving the distinct continuation role.
 func ContentKey(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (contkey.ADT, []byte, error) {
+	if name == symbol.Zero { return contkey.Zero, nil, fmt.Errorf("empty term name") }
 	keys := make([]int64, len(values))
 	seen := make(map[string]struct{}, len(values)+1)
 	for i, v := range values {

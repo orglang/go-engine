@@ -81,7 +81,7 @@ func TestUnifiedReadAPI(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	decRepo := &testDecRepo{rec: DecRec{TermID: id, DescRef: descroot.RootRef{DescID: descID, DescRN: 7}, SigCK: contkey.ADT(11)}, qn: qn}
+	decRepo := &testDecRepo{rec: DecRec{DescID: descID, DescRN: 7, TermID: id, SigCK: contkey.ADT(11)}, qn: qn}
 	sig := termsig.SigRec{}
 	expr := ExprReleaseSpec{}
 	api := NewService(decRepo, &testSigRepo{sig: sig}, &testDefRepo{rec: DefRec{TermID: id, DescID: descID, ExprCK: contkey.ADT(42)}}, &testExprRepo{spec: expr}, nil, nil, testTransactor{})

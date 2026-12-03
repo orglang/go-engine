@@ -13,6 +13,7 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/pool/termdec/core"
 )
@@ -112,12 +113,12 @@ type termDeclarationDescRef struct {
 type poolDecAPIStub struct {
 	core.API
 	called  bool
-	spec    core.DecSpec
+	spec    termsig.SigSpec
 	descRef descroot.RootRef
 	ctx     context.Context
 }
 
-func (s *poolDecAPIStub) Create(ctx context.Context, descRef descroot.RootRef, spec core.DecSpec) (identity.ADT, descroot.RootRef, error) {
+func (s *poolDecAPIStub) Create(ctx context.Context, descRef descroot.RootRef, spec termsig.SigSpec) (identity.ADT, descroot.RootRef, error) {
 	s.called, s.spec, s.descRef, s.ctx = true, spec, descRef, ctx
 	return identity.New(), descroot.RootRef{DescID: descRef.DescID, DescRN: descRef.DescRN + 1}, nil
 }

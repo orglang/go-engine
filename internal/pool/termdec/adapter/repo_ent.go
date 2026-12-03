@@ -25,12 +25,12 @@ func NewDaoEnt(client *ent.Client,log *slog.Logger)termdec.Repo{
 	name:=slog.String("name",reflect.TypeFor[daoEnt]().Name());return &daoEnt{client:client,log:log.With(name)}
 }
 func (dao *daoEnt) AddRec(ctx context.Context,conn tx.Conn,rec termdec.DecRec)error{
-	if err:=insertTermSig(ctx,conn,rec.Sig);err!=nil{return err}
-	_,err:=conn.Pgx.Exec(ctx,`INSERT INTO pool_term_decs (term_id,desc_id,sig_ck) VALUES ($1,$2,$3)`,rec.TermID.String(),rec.DescRef.DescID.String(),int64(rec.Sig.SigCK))
+	if err:=insertTermSig(ctx,conn,rec.SigRec);err!=nil{return err}
+	_,err:=conn.Pgx.Exec(ctx,`INSERT INTO pool_term_decs (term_id,desc_id,sig_ck) VALUES ($1,$2,$3)`,rec.TermID.String(),rec.DescRef.DescID.String(),int64(rec.SigCK))
 	if err!=nil{if ok,e:=classifyPGError(err,termdec.ErrAlreadyExists);ok{return e};return err}
 	_,err=conn.Pgx.Exec(ctx,`INSERT INTO pool_desc_binds (desc_qn,desc_id,kind) VALUES ($1,$2,2)`,uniqsym.ConvertToString(rec.TermQN),rec.TermID.String())
 	if err!=nil{if ok,e:=classifyPGError(err,termdec.ErrAlreadyExists);ok{return e};return err}
-	dao.log.Log(ctx,lf.LevelTrace,"declaration insertion succeeded",slog.Any("termID",rec.TermID),slog.Any("sigCK",rec.Sig.SigCK));return nil
+	dao.log.Log(ctx,lf.LevelTrace,"declaration insertion succeeded",slog.Any("termID",rec.TermID),slog.Any("sigCK",rec.SigCK));return nil
 }
 func (dao *daoEnt) GetRecByQN(ctx context.Context,conn tx.Conn,qn uniqsym.ADT)(termdec.DecRec,error){
 	const query=`SELECT d.term_id,d.desc_id,r.desc_rn,d.sig_ck FROM pool_term_decs d JOIN pool_desc_roots r ON r.desc_id=d.desc_id JOIN pool_desc_binds b ON b.desc_id=d.term_id WHERE b.desc_qn=$1`
@@ -38,7 +38,7 @@ func (dao *daoEnt) GetRecByQN(ctx context.Context,conn tx.Conn,qn uniqsym.ADT)(t
 	dto,err:=pgx.CollectExactlyOneRow(rows,pgx.RowToStructByName[DecRec]);if err!=nil{return termdec.DecRec{},err}
 	sig,err:=selectTermSig(ctx,conn,dto.SigCK);if err!=nil{return termdec.DecRec{},err}
 	termID,err:=identity.ConvertFromString(dto.TermID);if err!=nil{return termdec.DecRec{},err};descID,err:=identity.ConvertFromString(dto.DescID);if err!=nil{return termdec.DecRec{},err}
-	return termdec.DecRec{TermQN:qn,TermID:termID,DescRef:descroot.RootRef{DescID:descID,DescRN:seqnum.ConvertFromInt(dto.DescRN)},Sig:sig},nil
+	return termdec.DecRec{TermQN:qn,TermID:termID,DescRef:descroot.RootRef{DescID:descID,DescRN:seqnum.ConvertFromInt(dto.DescRN)},SigCK:sig.SigCK,SigRec:sig},nil
 }
 func (dao *daoEnt) GetQNByID(ctx context.Context,conn tx.Conn,id identity.ADT)(uniqsym.ADT,error){
 	rows,err:=conn.Pgx.Query(ctx,`SELECT desc_qn FROM pool_desc_binds WHERE desc_id=$1`,id.String());if err!=nil{return uniqsym.ADT{},err};defer rows.Close()

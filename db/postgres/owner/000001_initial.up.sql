@@ -27,17 +27,12 @@ CREATE TABLE pool_type_exprs (
     spec jsonb
 );
 
-CREATE TABLE pool_term_sigs (
-    sig_ck bigint UNIQUE NOT NULL,
-    kind smallint NOT NULL,
-    spec jsonb NOT NULL
-);
-
-CREATE TABLE pool_term_decs (
-    term_id varchar UNIQUE NOT NULL,
+CREATE TABLE pool_desc_terms (
+    term_id varchar UNIQUE,
     desc_id varchar NOT NULL,
-    sig_ck bigint NOT NULL,
-    expr_ck bigint
+    expr_ck bigint,
+    liab_var jsonb,
+    asset_vars jsonb
 );
 
 CREATE TABLE pool_term_exprs (
@@ -124,17 +119,12 @@ CREATE TABLE proc_type_exprs (
     spec jsonb
 );
 
-CREATE TABLE proc_term_sigs (
-    sig_ck bigint UNIQUE NOT NULL,
-    kind smallint NOT NULL,
-    spec jsonb NOT NULL
-);
-
-CREATE TABLE proc_term_decs (
-    term_id varchar UNIQUE NOT NULL,
+CREATE TABLE proc_desc_terms (
+    term_id varchar UNIQUE,
     desc_id varchar NOT NULL,
-    sig_ck bigint NOT NULL,
-    expr_ck bigint
+    expr_ck bigint,
+    liab_var jsonb,
+    asset_vars jsonb
 );
 
 CREATE TABLE proc_term_exprs (

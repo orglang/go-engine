@@ -33,7 +33,7 @@ CREATE TABLE pool_term_sigs (
     spec jsonb NOT NULL
 );
 
-CREATE TABLE pool_term_decs (
+CREATE TABLE pool_desc_terms (
     term_id varchar UNIQUE NOT NULL,
     desc_id varchar NOT NULL,
     sig_ck bigint NOT NULL,
@@ -130,7 +130,7 @@ CREATE TABLE proc_term_sigs (
     spec jsonb NOT NULL
 );
 
-CREATE TABLE proc_term_decs (
+CREATE TABLE proc_desc_terms (
     term_id varchar UNIQUE NOT NULL,
     desc_id varchar NOT NULL,
     sig_ck bigint NOT NULL,

@@ -13,6 +13,7 @@ import (
 	termexprent "orglang/go-engine/internal/pool/ent/termexpr"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
+	termexpradapter "orglang/go-engine/internal/adt/termexpr/adapter"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/lf"
@@ -132,18 +133,20 @@ func (dao *daoEnt) InsertSpec(ctx context.Context, conn tx.Conn, spec termdef.Ex
 }
 
 func (dao *daoEnt) selectSpecByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termdef.ExprSpec, error) {
-	rows, err := conn.Pgx.Query(ctx, selectTermExprTree, int64(key))
+	rows, err := termexpradapter.SelectTree(ctx, conn, termexpradapter.PoolTable, int64(key))
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-
-	states, err := pgx.CollectRows(rows, pgx.RowToStructByName[ExprState])
-	if err != nil {
-		return nil, err
-	}
-	if len(states) == 0 {
+	if len(rows) == 0 {
 		return nil, fmt.Errorf("pool term Definition %d does not exist", key)
+	}
+	states := make([]ExprState, len(rows))
+	for i, row := range rows {
+		var spec ExprStateSpec
+		if err := json.Unmarshal(row.Spec, &spec); err != nil {
+			return nil, err
+		}
+		states[i] = ExprState{ExprCK: row.ExprCK, SupExprCK: row.SupExprCK, K: row.Kind, Spec: spec}
 	}
 	rec, err := dataToExprRec(ExprData{ExprCK: int64(key), States: states})
 	if err != nil {
@@ -152,16 +155,3 @@ func (dao *daoEnt) selectSpecByCK(ctx context.Context, conn tx.Conn, key contkey
 	return termdef.ConvertRecToSpec(rec), nil
 }
 
-const selectTermExprTree = `
-WITH RECURSIVE expr_tree AS (
-    SELECT top.*
-    FROM pool_term_exprs AS top
-    WHERE top.expr_ck = $1
-    UNION
-    SELECT sub.*
-    FROM pool_term_exprs AS sub
-    JOIN expr_tree AS sup ON sub.sup_expr_ck = sup.expr_ck
-)
-SELECT expr_ck, sup_expr_ck, kind, spec
-FROM expr_tree
-`

@@ -10,16 +10,16 @@ import (
 	"orglang/go-engine/internal/adt/termvar"
 )
 
-// Spec is the symbolic, flat signature input. Nested signatures are not
+// SigSpec is the symbolic, flat signature input. Nested signatures are not
 // representable until the language's MultiArr model supports them.
-type Spec struct {
+type SigSpec struct {
 	TermName  symbol.ADT
 	LiabVar   termvar.VarSpec
 	AssetVars []termvar.VarSpec
 }
 
-// Rec is the resolved, immutable signature value.
-type Rec struct {
+// SigRec is the resolved, immutable signature value.
+type SigRec struct {
 	SigCK    contkey.ADT
 	TermName symbol.ADT
 	ValExprs []termvar.VarRec
@@ -76,15 +76,13 @@ func ContentKey(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (
 	}{string(name), keys, int64(contKey)})
 }
 
-// NewRec validates and assigns the root content key.
-func NewRec(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (Rec, error) {
+// NewSigRec validates and assigns the root content key.
+func NewSigRec(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (SigRec, error) {
 	key, _, err := ContentKey(name, values, cont)
 	if err != nil {
-		return Rec{}, err
+		return SigRec{}, err
 	}
 	copied := append([]termvar.VarRec(nil), values...)
-	return Rec{SigCK: key, TermName: name, ValExprs: copied, ContExpr: cont}, nil
+	return SigRec{SigCK: key, TermName: name, ValExprs: copied, ContExpr: cont}, nil
 }
 
-// SigRec is the persisted, content-addressed signature record.
-type SigRec = Rec

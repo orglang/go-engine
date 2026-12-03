@@ -7,7 +7,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) GetDefByID(ctx context.Context, termID identity.ADT) (DefSpec, error) {
+func (s *service) RetrieveDefByID(ctx context.Context, termID identity.ADT) (DefSpec, error) {
 	return implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (DefSpec, error) {
 		rec, err := s.defRepo.GetDefByID(txCtx, conn, termID)
 		if err != nil {

@@ -27,7 +27,7 @@ func (r *repoEnt) AddDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec)
 		SetSigCk(int64(rec.SigCK)).
 		Save(ctx)
 	if err != nil {
-		if poolent.IsConstraintError(err) {
+		if poolpoolent.IsConstraintError(err) {
 			return fmt.Errorf("%w: %v", descterm.ErrAlreadyExists, err)
 		}
 		return err
@@ -37,7 +37,7 @@ func (r *repoEnt) AddDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec)
 		SetDescID(rec.TermID.String()).
 		SetKind(termBindKind).
 		Save(ctx)
-	if err != nil && ent.IsConstraintError(err) {
+	if err != nil && poolent.IsConstraintError(err) {
 		return fmt.Errorf("%w: %v", descterm.ErrAlreadyExists, err)
 	}
 	return err
@@ -63,8 +63,8 @@ func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) 
 		Where(descbind.ID(uniqsym.ConvertToString(qn)), descbind.KindEQ(termBindKind)).
 		Only(ctx)
 	if err != nil {
-		if poolent.IsNotFound(err) {
-			return descterm.DecRec{}, fmt.Errorf("declaration %s: %w", qn, poolent.ErrNotFound)
+		if poolpoolent.IsNotFound(err) {
+			return descterm.DecRec{}, fmt.Errorf("declaration %s: %w", qn, poolpoolent.ErrNotFound)
 		}
 		return descterm.DecRec{}, err
 	}
@@ -152,11 +152,11 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 		}
 		root := rootByID[term.DescID]
 		if root == nil {
-			return nil, fmt.Errorf("description root %s: %w", term.DescID, ent.ErrNotFound)
+			return nil, fmt.Errorf("description root %s: %w", term.DescID, poolent.ErrNotFound)
 		}
 		qn, ok := qnByTermID[term.ID]
 		if !ok {
-			return nil, fmt.Errorf("declaration binding for %s: %w", id, ent.ErrNotFound)
+			return nil, fmt.Errorf("declaration binding for %s: %w", id, poolent.ErrNotFound)
 		}
 		descID, err := identity.ConvertFromString(term.DescID)
 		if err != nil {

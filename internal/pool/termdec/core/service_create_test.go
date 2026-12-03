@@ -9,6 +9,7 @@ import (
 
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/lib/tx"
 )
 
@@ -41,7 +42,7 @@ func TestCreateRejectsUnknownDescriptionBeforeAdvancingRevision(t *testing.T) {
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	api := NewService(nil, descRepo, nil, immediateTransactor{}, logger)
 
-	_, _, err := api.Create(context.Background(), descroot.RootRef{DescID: identity.New(), DescRN: 1}, DecSpec{})
+	_, _, err := api.Create(context.Background(), descroot.RootRef{DescID: identity.New(), DescRN: 1}, termsig.SigSpec{})
 	if !errors.Is(err, descroot.ErrDoesNotExist) {
 		t.Fatalf("Create() error = %v, want %v", err, descroot.ErrDoesNotExist)
 	}

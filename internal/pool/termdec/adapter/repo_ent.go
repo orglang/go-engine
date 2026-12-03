@@ -27,6 +27,7 @@ import (
 	"orglang/go-engine/internal/pool/ent"
 	termdec "orglang/go-engine/internal/pool/termdec/core"
 )
+
 type daoEnt struct {
 	client *ent.Client
 	log    *slog.Logger

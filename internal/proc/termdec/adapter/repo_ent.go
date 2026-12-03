@@ -122,7 +122,7 @@ func (dao *daoEnt) GetRecs(ctx context.Context, conn tx.Conn, ids []identity.ADT
 	return recs, nil
 }
 func (dao *daoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
-	return termsigadapter.Select(ctx, conn, "REPLACEME_term_sigs", key)
+	return termsigadapter.Select(ctx, conn, "proc_term_sigs", key)
 }
 func (dao *daoEnt) GetQNByID(ctx context.Context, conn tx.Conn, id identity.ADT) (uniqsym.ADT, error) {
 	rows, err := conn.Pgx.Query(ctx, `SELECT desc_qn FROM proc_desc_binds WHERE desc_id=$1`, id.String())

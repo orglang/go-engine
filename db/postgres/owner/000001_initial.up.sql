@@ -30,7 +30,7 @@ CREATE TABLE pool_type_exprs (
 CREATE TABLE pool_term_sigs (
     sig_ck bigint UNIQUE NOT NULL,
     kind smallint NOT NULL,
-    spec jsonb
+    spec jsonb NOT NULL
 );
 
 CREATE TABLE pool_term_decs (
@@ -127,7 +127,7 @@ CREATE TABLE proc_type_exprs (
 CREATE TABLE proc_term_sigs (
     sig_ck bigint UNIQUE NOT NULL,
     kind smallint NOT NULL,
-    spec jsonb
+    spec jsonb NOT NULL
 );
 
 CREATE TABLE proc_term_decs (

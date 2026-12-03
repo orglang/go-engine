@@ -11,7 +11,7 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/seqnum/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
@@ -42,7 +42,7 @@ WHERE d.term_id = $1`
 	if err != nil { return descterm.DecRec{}, err }
 	defer rows.Close()
 	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[decDTO])
-	if err != nil { return descterm.DecRec{}, err }
+	if err != nil { if errors.Is(err, pgx.ErrNoRows) { return descterm.DecRec{}, descterm.ErrTermMissing(id) }; return descterm.DecRec{}, err }
 	return decFromDTO(dto)
 }
 

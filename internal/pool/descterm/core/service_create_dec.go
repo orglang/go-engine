@@ -10,6 +10,7 @@ import (
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/lib/tx"
 )
 
 func (s *service) CreateDec(ctx context.Context, descRef descroot.RootRef, spec termsig.SigSpec) (identity.ADT, descroot.RootRef, error) {

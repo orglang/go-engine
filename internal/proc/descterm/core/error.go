@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/symbol"
 )
 
 var (

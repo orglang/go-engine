@@ -17,6 +17,6 @@ func (s *service) RetrieveDecByQN(ctx context.Context, qn uniqsym.ADT) (DecSpec,
 		if err != nil {
 			return DecSpec{}, err
 		}
-		return DecSpec{TermRef: TermRef{RootRef: rec.DescRef, TermID: rec.TermID}, TermQN: rec.TermQN, Sig: sig}, nil
+		return DecSpec{DescID: rec.DescID, DescRN: rec.DescRN, TermID: rec.TermID, TermQN: rec.TermQN, Sig: sig}, nil
 	})
 }

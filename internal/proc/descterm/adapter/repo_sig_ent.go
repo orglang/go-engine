@@ -1,6 +1,8 @@
 package adapter
 
 import (
+	entbase "entgo.io/ent"
+
 	"bytes"
 	"context"
 	"encoding/json"
@@ -159,7 +161,7 @@ func (r *repoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 	readLeaf := func(leafKey int64) (termvar.VarRec, error) {
 		node := nodesByKey[leafKey]
 		if node == nil {
-			return termvar.VarRec{}, fmt.Errorf("sig child %d: %w", leafKey, ent.ErrNotFound)
+			return termvar.VarRec{}, fmt.Errorf("sig child %d: %w", leafKey, entbase.ErrNotFound)
 		}
 		if node.Kind != leafKind {
 			return termvar.VarRec{}, fmt.Errorf("sig child %d is not a leaf", leafKey)

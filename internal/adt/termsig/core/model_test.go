@@ -18,11 +18,11 @@ func TestContentKeyIgnoresValueOrder(t *testing.T) {
 	a := variable("a", id1, 101)
 	b := variable("b", id2, 202)
 	c := variable("cont", identity.New(), 303)
-	first, err := NewRec(symbol.New("Worker"), []termvar.VarRec{a, b}, c)
+	first, err := NewSigRec(symbol.New("Worker"), []termvar.VarRec{a, b}, c)
 	if err != nil {
 		t.Fatal(err)
 	}
-	second, err := NewRec(symbol.New("Worker"), []termvar.VarRec{b, a}, c)
+	second, err := NewSigRec(symbol.New("Worker"), []termvar.VarRec{b, a}, c)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -34,15 +34,15 @@ func TestContentKeyIgnoresValueOrder(t *testing.T) {
 func TestContentKeyIncludesTermNameAndContinuationRole(t *testing.T) {
 	value := variable("x", identity.New(), 11)
 	cont := variable("y", identity.New(), 12)
-	a, err := NewRec(symbol.New("Worker"), []termvar.VarRec{value}, cont)
+	a, err := NewSigRec(symbol.New("Worker"), []termvar.VarRec{value}, cont)
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, err := NewRec(symbol.New("Worker2"), []termvar.VarRec{value}, cont)
+	b, err := NewSigRec(symbol.New("Worker2"), []termvar.VarRec{value}, cont)
 	if err != nil {
 		t.Fatal(err)
 	}
-	c, err := NewRec(symbol.New("Worker"), []termvar.VarRec{cont}, value)
+	c, err := NewSigRec(symbol.New("Worker"), []termvar.VarRec{cont}, value)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -57,7 +57,7 @@ func TestContentKeyIncludesTermNameAndContinuationRole(t *testing.T) {
 func TestNewRecRejectsDuplicatePlaceholders(t *testing.T) {
 	one := variable("same", identity.New(), 1)
 	two := variable("same", identity.New(), 2)
-	if _, err := NewRec(symbol.New("Worker"), []termvar.VarRec{one}, two); err == nil {
+	if _, err := NewSigRec(symbol.New("Worker"), []termvar.VarRec{one}, two); err == nil {
 		t.Fatal("expected duplicate placeholder error")
 	}
 }
@@ -68,11 +68,11 @@ func TestContentKeyChangesWhenLeafContentChanges(t *testing.T) {
 	original := variable("asset", id, 101)
 	changed := variable("asset", id, 102)
 
-	first, err := NewRec(symbol.New("Worker"), []termvar.VarRec{original}, cont)
+	first, err := NewSigRec(symbol.New("Worker"), []termvar.VarRec{original}, cont)
 	if err != nil {
 		t.Fatal(err)
 	}
-	second, err := NewRec(symbol.New("Worker"), []termvar.VarRec{changed}, cont)
+	second, err := NewSigRec(symbol.New("Worker"), []termvar.VarRec{changed}, cont)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -2,7 +2,6 @@ package adapter
 
 import (
 	"context"
-	"errors"
 	"fmt"
 
 	"entgo.io/ent"
@@ -10,15 +9,15 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/seqnum/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	procent "orglang/go-engine/internal/proc/ent"
 	"orglang/go-engine/internal/proc/ent/descbind"
-	"orglang/go-engine/internal/proc/ent/descroot"
-	"orglang/go-engine/internal/proc/ent/descterm"
+	descrootent "orglang/go-engine/internal/proc/ent/descroot"
+	entdescterm "orglang/go-engine/internal/proc/ent/descterm"
 )
 
 const termBindKind int16 = 2
@@ -97,7 +96,7 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	}
 
 	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	terms, err := r.client.DescTerm.Query().Where(descterm.IDIn(idStrings...)).All(ctx)
+	terms, err := r.client.DescTerm.Query().Where(entdescterm.IDIn(idStrings...)).All(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -122,7 +121,7 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 			descIDs = append(descIDs, term.DescID)
 		}
 	}
-	roots, err := r.client.DescRoot.Query().Where(descroot.IDIn(descIDs...)).All(ctx)
+	roots, err := r.client.DescRoot.Query().Where(descrootent.IDIn(descIDs...)).All(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -156,7 +155,7 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 		}
 		root := rootByID[term.DescID]
 		if root == nil {
-			return nil, fmt.Errorf("description root %s: %w", term.DescID, errors.New("not found"))
+			return nil, fmt.Errorf("description root %s: %w", term.DescID, ent.ErrNotFound)
 		}
 		qn, ok := qnByTermID[term.ID]
 		if !ok {

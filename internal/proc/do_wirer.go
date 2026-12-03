@@ -12,8 +12,7 @@ import (
 	"orglang/go-engine/internal/proc/ent"
 	execcomm "orglang/go-engine/internal/proc/execcomm/adapter"
 	execeval "orglang/go-engine/internal/proc/execeval/adapter"
-	termdec "orglang/go-engine/internal/proc/termdec/adapter"
-	termdef "orglang/go-engine/internal/proc/termdef/adapter"
+	descterm "orglang/go-engine/internal/proc/descterm/adapter"
 	typedef "orglang/go-engine/internal/proc/typedef/adapter"
 )
 
@@ -36,8 +35,7 @@ var Package = do.Package(
 		return descrootadapter.NewDaoEnt(client, logger), nil
 	}),
 	execeval.Package,
-	termdec.Package,
-	termdef.Package,
+	descterm.Package,
 	typedef.Package,
 )
 
@@ -49,16 +47,7 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err != nil {
 		return err
 	}
-	termDefController, err := do.Invoke[*termdef.DefinitionController](i)
-	if err != nil {
-		return err
-	}
-	termDecPresenter, err := do.Invoke[termdec.Presenter](i)
-	if err != nil {
-		return err
-	}
-	termDecController, err := do.Invoke[*termdec.Controller](i)
-	if err != nil {
+	if err := descterm.RegisterRoutes(server, i); err != nil {
 		return err
 	}
 	typeDefController, err := do.Invoke[typedef.GeneratedController](i)
@@ -69,17 +58,7 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err != nil {
 		return err
 	}
-
 	if err := execeval.RegisterGeneratedRoutes(server, evalController); err != nil {
-		return err
-	}
-	if err := termdec.RegisterGeneratedRoutes(server, termDecController); err != nil {
-		return err
-	}
-	if err := termdef.RegisterGeneratedRoutes(server, termDefController); err != nil {
-		return err
-	}
-	if err := termdec.RegisterPresenterRoutes(server, termDecPresenter); err != nil {
 		return err
 	}
 	if err := typedef.RegisterGeneratedRoutes(server, typeDefController); err != nil {

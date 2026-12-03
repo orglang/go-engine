@@ -21,9 +21,8 @@ type DecRec struct {
 }
 
 type DecSpec struct {
-	TermID  identity.ADT
+	TermRef
 	TermQN  uniqsym.ADT
-	DescRef descroot.RootRef
 	Sig     termsig.SigRec
 }
 

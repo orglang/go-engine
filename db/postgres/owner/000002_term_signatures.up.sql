@@ -1,8 +1,5 @@
 -- Term declarations now reference immutable, content-addressed signature roots.
 -- Definition expressions remain attached to declarations through expr_ck.
-DROP TABLE IF EXISTS pool_desc_terms;
-DROP TABLE IF EXISTS proc_desc_terms;
-
 CREATE TABLE pool_term_sigs (
     sig_ck bigint UNIQUE NOT NULL,
     kind smallint NOT NULL,

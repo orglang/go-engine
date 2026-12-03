@@ -36,7 +36,8 @@ CREATE TABLE pool_term_sigs (
 CREATE TABLE pool_term_decs (
     term_id varchar UNIQUE NOT NULL,
     desc_id varchar NOT NULL,
-    sig_ck bigint NOT NULL
+    sig_ck bigint NOT NULL,
+    expr_ck bigint
 );
 
 CREATE TABLE pool_term_exprs (

@@ -13,8 +13,8 @@ import (
 	termexprent "orglang/go-engine/internal/proc/ent/termexpr"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	termexpradapter "orglang/go-engine/internal/adt/termexpr/adapter"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	termexpradapter "orglang/go-engine/internal/adt/termexpr/adapter"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
@@ -147,4 +147,3 @@ func (dao *daoEnt) SelectSpecByCK(ctx context.Context, conn tx.Conn, key contkey
 	}
 	return termdef.ConvertRecToSpec(rec), nil
 }
-

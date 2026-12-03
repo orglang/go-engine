@@ -14,7 +14,7 @@ import (
 	commact "orglang/go-engine/internal/proc/commact/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"
-	termdef "orglang/go-engine/internal/proc/termdef/core"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
@@ -35,7 +35,7 @@ func (s *service) takeWith(
 		commChnl, ok := evalSnap.LinearVars[termExpr.ContChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.ContChnlPH)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, descterm.ErrMissingInCfg(termExpr.ContChnlPH)
 		}
 		commAttr := slog.Any("commRef", commChnl.CommID)
 		// получаем снепшот коммуникации
@@ -111,7 +111,7 @@ func (s *service) takeWith(
 		commChnl, ok := evalSnap.LinearVars[termExpr.ContChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.ContChnlPH)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, descterm.ErrMissingInCfg(termExpr.ContChnlPH)
 		}
 		// получаем снепшот соединения
 		var commSnap execcomm.CommSnap
@@ -200,7 +200,7 @@ func (s *service) takeWith(
 	case commact.SendSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			err := descterm.ErrMissingInCfg(termExpr.CommChnlPH)
 			s.log.Error("step taking failed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, err
 		}
@@ -213,7 +213,7 @@ func (s *service) takeWith(
 		valChnl, ok := evalSnap.LinearVars[termExpr.ValChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.ValChnlPH)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, descterm.ErrMissingInCfg(termExpr.ValChnlPH)
 		}
 		// получаем снепшот соединения
 		var commSnap execcomm.CommSnap
@@ -308,7 +308,7 @@ func (s *service) takeWith(
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, descterm.ErrMissingInCfg(termExpr.CommChnlPH)
 		}
 		typeExpr, ok := procEnv.TypeExprs[commChnl.ExprCK]
 		if !ok {
@@ -400,7 +400,7 @@ func (s *service) takeWith(
 	case commact.LabSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			err := descterm.ErrMissingInCfg(termExpr.CommChnlPH)
 			s.log.Error("step taking failed")
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, err
 		}
@@ -489,7 +489,7 @@ func (s *service) takeWith(
 	case commact.CaseSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
-			err := termdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			err := descterm.ErrMissingInCfg(termExpr.CommChnlPH)
 			s.log.Error("step taking failed")
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, err
 		}
@@ -559,12 +559,12 @@ func (s *service) takeWith(
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed")
-			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, descterm.ErrMissingInCfg(termExpr.CommChnlPH)
 		}
 		contChnl, ok := evalSnap.LinearVars[termExpr.ContChnlPH]
 		if !ok {
 			s.log.Error("step taking failed")
-			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, termdef.ErrMissingInCfg(termExpr.ContChnlPH)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, descterm.ErrMissingInCfg(termExpr.ContChnlPH)
 		}
 		typeExpr, ok := procEnv.TypeExprs[commChnl.ExprCK]
 		if !ok {

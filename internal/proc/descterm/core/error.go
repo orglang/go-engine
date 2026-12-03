@@ -16,3 +16,9 @@ var (
 
 func ErrTermMissing(id identity.ADT) error { return fmt.Errorf("%w: %v", ErrTermDoesNotExist, id) }
 func DefinitionMissing(id identity.ADT) error { return fmt.Errorf("%w: %v", ErrDefinitionMissing, id) }
+
+func ErrRootMissingInEnv(rid identity.ADT) error { return fmt.Errorf("root missing in env: %v", rid) }
+func ErrDoesNotExist(want identity.ADT) error { return fmt.Errorf("rec doesn't exist: %v", want) }
+func ErrMissingInCfg(want symbol.ADT) error { return fmt.Errorf("channel missing in cfg: %v", want) }
+func ErrMissingInCfg2(want identity.ADT) error { return fmt.Errorf("channel missing in cfg: %v", want) }
+func ErrMissingInCtx(want symbol.ADT) error { return fmt.Errorf("channel missing in ctx: %v", want) }

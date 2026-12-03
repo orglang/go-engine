@@ -13,7 +13,7 @@ import (
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	termdec "orglang/go-engine/internal/pool/termdec/core"
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 	typedef "orglang/go-engine/internal/pool/typedef/core"
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
@@ -73,10 +73,12 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		termDecRepo, err := do.Invoke[termdec.Repo](i)
+		decRepo, err := do.Invoke[descterm.DecRepo](i)
 		if err != nil {
 			return nil, err
 		}
+		sigRepo, err := do.Invoke[descterm.SigRepo](i)
+		if err != nil { return nil, err }
 		execRootRepo, err := do.Invoke[execroot.Repo](i)
 		if err != nil {
 			return nil, err
@@ -96,7 +98,8 @@ var Package = do.Package(
 			ExecCommRepo:   commRepo,
 			TypeDefRepo:    typeRepo,
 			ProcEvalRepo:   procRepo,
-			TermDecRepo:    termDecRepo,
+			DecRepo:        decRepo,
+			SigRepo:        sigRepo,
 			ExecRootRepo:   execRootRepo,
 			Transactor:     transactor,
 			Logger:         logger,

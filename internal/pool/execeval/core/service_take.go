@@ -16,7 +16,7 @@ import (
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 	typedef "orglang/go-engine/internal/pool/typedef/core"
-	proctermdef "orglang/go-engine/internal/proc/termdef/core"
+	procterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
 func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) {
@@ -108,13 +108,13 @@ func (s *service) takeStep(
 		commChnl, ok := evalSnap.StructVars[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCfg(termExpr.CommChnlPH)
 		}
 		// вычисляем следующее состояние
 		typeExpr, ok := evalSnap.StructExprs[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCtx(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
 		nextExprCK := typeExpr.(typedef.ProdRec).Next()
 		// получаем снепшот соединения
@@ -201,13 +201,13 @@ func (s *service) takeStep(
 		commChnl, ok := evalSnap.StructVars[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCfg(termExpr.CommChnlPH)
 		}
 		// вычисляем следующее состояние
 		typeExpr, ok := evalSnap.StructExprs[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCtx(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
 		nextExprCK := typeExpr.(typedef.ProdRec).Next()
 		// получаем снепшот коммуникации
@@ -294,13 +294,13 @@ func (s *service) takeStep(
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCfg(termExpr.CommChnlPH)
 		}
 		// вычисляем следующее состояние
 		typeExpr, ok := evalSnap.LinearExprs[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCtx(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
 		nextExprCK := typeExpr.(typedef.ProdRec).Next()
 		// получаем снепшот коммуникации
@@ -387,13 +387,13 @@ func (s *service) takeStep(
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCfg(termExpr.CommChnlPH)
 		}
 		// вычисляем следующее состояние
 		typeExpr, ok := evalSnap.LinearExprs[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCtx(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
 		nextExprCK := typeExpr.(typedef.ProdRec).Next()
 		// получаем снепшот коммуникации
@@ -480,13 +480,13 @@ func (s *service) takeStep(
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCfg(termExpr.CommChnlPH)
 		}
 		// вычисляем следующее состояние
 		typeExpr, ok := evalSnap.LinearExprs[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCtx(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
 		nextExprCK := typeExpr.(typedef.ProdRec).Next()
 		// получаем снепшот коммуникации
@@ -557,13 +557,13 @@ func (s *service) takeStep(
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCfg(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCfg(termExpr.CommChnlPH)
 		}
 		// вычисляем следующее состояние
 		typeExpr, ok := evalSnap.LinearExprs[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return evalMod, evalEff, commMod, proctermdef.ErrMissingInCtx(termExpr.CommChnlPH)
+			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
 		nextExprCK := typeExpr.(typedef.ProdRec).Next()
 		// получаем снепшот коммуникации

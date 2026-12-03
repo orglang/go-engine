@@ -14,20 +14,20 @@ import (
 
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	termdec "orglang/go-engine/internal/pool/termdec/core"
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
 func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, err error) {
 	specAttr := slog.Any("spec", spec)
 	s.log.Debug("creation started", specAttr)
-	var termDec termdec.DecRec
+	var termDec descterm.DecRec
 	var liabExprCK contkey.ADT
 	getErr1 := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		termDec, err = s.termDecRepo.GetRecByQN(txCtx, conn, spec.TermQN)
+		termDec, err = s.decRepo.GetDecByQN(txCtx, conn, spec.TermQN)
 		if err != nil {
 			return err
 		}
-		sig, sigErr := s.termDecRepo.GetSigByCK(txCtx, conn, termDec.SigCK)
+		sig, sigErr := s.sigRepo.GetSigByCK(txCtx, conn, termDec.SigCK)
 		if sigErr != nil {
 			return sigErr
 		}

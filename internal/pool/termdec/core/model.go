@@ -8,7 +8,6 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-type DecSpec = termsig.Spec
 
 type DecRec struct {
 	TermQN  uniqsym.ADT

@@ -13,7 +13,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, descRef descroot.RootRef, spec termsig.SigSpec) (identity.ADT, descroot.RootRef, error) {
+func (s *service) CreateDec(ctx context.Context, descRef descroot.RootRef, spec termsig.SigSpec) (TermRef, error) {
 	termID := identity.New()
 	newRoot := descroot.RootRef{DescID: descRef.DescID, DescRN: seqnum.Next(descRef.DescRN)}
 	typeQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
@@ -70,7 +70,7 @@ func (s *service) CreateDec(ctx context.Context, descRef descroot.RootRef, spec 
 		return s.defRepo.AddDef(txCtx, conn, termID, descRef.DescID)
 	})
 	if err != nil {
-		return identity.ADT{}, descroot.RootRef{}, err
+		return TermRef{}, err
 	}
-	return termID, newRoot, nil
+	return TermRef{RootRef: newRoot, TermID: termID}, nil
 }

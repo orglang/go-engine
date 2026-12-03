@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"io"
 
-	"entgo.io/ent/dialect/sql/jsontext"
+	"encoding/json/jsontext"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
@@ -50,6 +50,7 @@ func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 	ctx = entpgx.WithConn(ctx, conn.Pgx)
 	builders := make([]*ent.TermSigCreate, 0, len(rec.ValExprs)+2)
 	leafKeys := make([]int64, 0, len(rec.ValExprs)+1)
+	expectedLeaves := make([]signatureLeafSpec, 0, len(rec.ValExprs)+1)
 	addLeaf := func(v termvar.VarRec) (int64, error) {
 		leafKey, _, err := termsig.LeafContentKey(v)
 		if err != nil {
@@ -65,6 +66,7 @@ func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 			SetKind(leafKind).
 			SetSpec(jsontext.Value(raw)))
 		leafKeys = append(leafKeys, int64(leafKey))
+		expectedLeaves = append(expectedLeaves, spec)
 		return int64(leafKey), nil
 	}
 	values := make([]int64, len(rec.ValExprs))
@@ -110,12 +112,8 @@ func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 		if node == nil || node.Kind != leafKind {
 			return fmt.Errorf("signature leaf content conflict at key %d", leafKey)
 		}
-		var expected signatureLeafSpec
-		if err := json.Unmarshal([]byte(builders[i].Mutation().Spec()), &expected); err != nil {
-			return err
-		}
 		var actual signatureLeafSpec
-		if err := decodeSignatureJSON([]byte(node.Spec), &actual); err != nil || actual != expected {
+		if err := decodeSignatureJSON([]byte(node.Spec), &actual); err != nil || actual != expectedLeaves[i] {
 			return fmt.Errorf("signature leaf content conflict at key %d", leafKey)
 		}
 	}
@@ -204,7 +202,7 @@ func (r *repoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
-	actualKey, err := termsig.ContentKey(actual.TermName, actual.ValExprs, actual.ContExpr)
+	actualKey, _, err := termsig.ContentKey(actual.TermName, actual.ValExprs, actual.ContExpr)
 	if err != nil {
 		return termsig.SigRec{}, err
 	}

@@ -34,7 +34,7 @@ func (dao *daoEnt) AddRec(ctx context.Context,conn tx.Conn,rec termdec.DecRec)er
 }
 func (dao *daoEnt) GetSnap(ctx context.Context,conn tx.Conn,id identity.ADT)(termdec.DecSnap,error){
 	rows,err:=conn.Pgx.Query(ctx,selectByID,id.String());if err!=nil{return termdec.DecSnap{},err};defer rows.Close()
-	dto,err:=pgx.CollectExactlyOneRow(rows,pgx.RowToStructByName[DecSnap]);if err!=nil{return termdec.DecSnap{},err}
+	dto,err:=pgx.CollectExactlyOneRow(rows,pgx.RowToStructByName[DecRec]);if err!=nil{return termdec.DecSnap{},err}
 	sig,err:=selectTermSig(ctx,conn,dto.SigCK);if err!=nil{return termdec.DecSnap{},err}
 	descID,err:=identity.ConvertFromString(dto.DescID);if err!=nil{return termdec.DecSnap{},err}
 	termID,err:=identity.ConvertFromString(dto.TermID);if err!=nil{return termdec.DecSnap{},err}

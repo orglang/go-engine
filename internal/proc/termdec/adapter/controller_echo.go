@@ -12,6 +12,7 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
 	webapi "orglang/go-engine/internal/app/web/api"
 	termdec "orglang/go-engine/internal/proc/termdec/core"
@@ -80,7 +81,7 @@ func (h *Controller) CreateProcessTermDeclaration(c *echo.Context, descIDValue s
 	}
 
 	descRef := descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(revision)}
-	termID, descRef, err := h.api.Create(c.Request().Context(), descRef, termdec.DecSpec{
+	termID, descRef, err := h.api.Create(c.Request().Context(), descRef, termsig.SigSpec{
 		TermName: termName, LiabVar: liabVar, AssetVars: assetVars,
 	})
 	switch {

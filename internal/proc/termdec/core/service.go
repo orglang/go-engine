@@ -8,6 +8,7 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
@@ -26,60 +27,65 @@ func NewService(termDecRepo Repo, descRootRepo descroot.Repo, typeDefRepo typede
 	return &service{termDecRepo: termDecRepo, descRootRepo: descRootRepo, typeDefRepo: typeDefRepo, transactor: transactor, log: log}
 }
 
-func (s *service) Create(ctx context.Context, descRef descroot.RootRef, spec DecSpec) (_ identity.ADT, _ descroot.RootRef, err error) {
+func (s *service) Create(ctx context.Context, descRef descroot.RootRef, spec termsig.SigSpec) (_ identity.ADT, _ descroot.RootRef, err error) {
 	qnAttr := slog.Any("termName", spec.TermName)
 	s.log.Debug("creation started", qnAttr, slog.Any("descRef", descRef), slog.Any("spec", spec))
-
 	termID := identity.New()
 	newRoot := descroot.RootRef{DescID: descRef.DescID, DescRN: seqnum.Next(descRef.DescRN)}
-	assetQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
-	for _, assetVar := range spec.AssetVars {
-		assetQNs = append(assetQNs, assetVar.TypeQN)
+	typeQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
+	for _, v := range spec.AssetVars {
+		typeQNs = append(typeQNs, v.TypeQN)
 	}
-	assetQNs = append(assetQNs, spec.LiabVar.TypeQN)
+	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
 
-	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		descRec, err := s.descRootRepo.GetRec(txCtx, conn, descRef.DescID)
-		if err != nil {
-			return err
+	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		descRec, e := s.descRootRepo.GetRec(txCtx, conn, descRef.DescID)
+		if e != nil {
+			return e
 		}
-		if err := s.descRootRepo.TouchRef(txCtx, conn, descRef); err != nil {
-			return err
+		if e = s.descRootRepo.TouchRef(txCtx, conn, descRef); e != nil {
+			return e
 		}
-		typeDefs, err := s.typeDefRepo.SelectEnv(txCtx, conn, assetQNs)
-		if err != nil {
-			return err
+		typeDefs, e := s.typeDefRepo.SelectEnv(txCtx, conn, typeQNs)
+		if e != nil {
+			return e
 		}
-		liabTypeDef, ok := typeDefs[spec.LiabVar.TypeQN]
+		liab, ok := typeDefs[spec.LiabVar.TypeQN]
 		if !ok {
 			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
 		}
-		if liabTypeDef.DescRef.DescID != descRef.DescID {
+		if liab.DescRef.DescID != descRef.DescID {
 			return fmt.Errorf("provider type definition does not belong to description %v", descRef.DescID)
 		}
-
-		newLiabVar := termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK}
-		newAssetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
-		for _, assetVar := range spec.AssetVars {
-			typeDef, ok := typeDefs[assetVar.TypeQN]
-			if !ok {
-				return fmt.Errorf("asset type definition does not exist: %v", assetVar.TypeQN)
+		values := make([]termvar.VarRec, 0, len(spec.AssetVars))
+		for _, v := range spec.AssetVars {
+			td, exists := typeDefs[v.TypeQN]
+			if !exists {
+				return fmt.Errorf("asset type definition does not exist: %v", v.TypeQN)
 			}
-			newAssetVars = append(newAssetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
+			values = append(values, termvar.VarRec{TypeID: td.TypeID, ChnlPH: v.ChnlPH, ExprCK: td.ExprCK})
 		}
-		newDec := DecRec{TermID: termID, DescRef: newRoot, TermQN: descRec.DescNS.New(spec.TermName), LiabVar: newLiabVar, AssetVars: newAssetVars}
-		return s.termDecRepo.AddRec(txCtx, conn, newDec)
+		cont := termvar.VarRec{TypeID: liab.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liab.ExprCK}
+		sig, e := termsig.NewSigRec(spec.TermName, values, cont)
+		if e != nil {
+			return e
+		}
+		sigCK, _, e := termsig.ContentKey(sig.TermName, sig.ValExprs, sig.ContExpr)
+		if e != nil {
+			return e
+		}
+		return s.termDecRepo.AddRec(txCtx, conn, DecRec{TermID: termID, DescRef: newRoot, TermQN: descRec.DescNS.New(spec.TermName), SigCK: sigCK}, sig)
 	})
-	if transactErr != nil {
-		s.log.Error("creation failed", qnAttr, slog.Any("descRef", descRef), slog.Any("error", transactErr))
-		return identity.ADT{}, descroot.RootRef{}, transactErr
+	if err != nil {
+		s.log.Error("creation failed", qnAttr, slog.Any("descRef", descRef), slog.Any("error", err))
+		return identity.ADT{}, descroot.RootRef{}, err
 	}
 	s.log.Debug("creation succeeded", qnAttr, slog.Any("termID", termID), slog.Any("descRef", newRoot))
 	return termID, newRoot, nil
 }
 
-func (s *service) RetrieveSnap(ctx context.Context, id identity.ADT) (snap DecSnap, err error) {
-	snap, err = tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (DecSnap, error) {
+func (s *service) RetrieveSnap(ctx context.Context, id identity.ADT) (DecSnap, error) {
+	snap, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (DecSnap, error) {
 		return s.termDecRepo.GetSnap(txCtx, conn, id)
 	})
 	if err != nil {
@@ -89,8 +95,8 @@ func (s *service) RetrieveSnap(ctx context.Context, id identity.ADT) (snap DecSn
 	return snap, nil
 }
 
-func (s *service) RetreiveRefs(ctx context.Context) (refs []identity.ADT, err error) {
-	refs, err = tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) ([]identity.ADT, error) {
+func (s *service) RetreiveRefs(ctx context.Context) ([]identity.ADT, error) {
+	refs, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) ([]identity.ADT, error) {
 		return s.termDecRepo.GetIDs(txCtx, conn)
 	})
 	if err != nil {

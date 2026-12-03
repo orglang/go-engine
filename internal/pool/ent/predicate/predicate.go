@@ -6,8 +6,14 @@ import (
 	"entgo.io/ent/dialect/sql"
 )
 
+// DescBind is the predicate function for descbind builders.
+type DescBind func(*sql.Selector)
+
 // DescRoot is the predicate function for descroot builders.
 type DescRoot func(*sql.Selector)
+
+// DescTerm is the predicate function for descterm builders.
+type DescTerm func(*sql.Selector)
 
 // ExecComm is the predicate function for execcomm builders.
 type ExecComm func(*sql.Selector)
@@ -15,11 +21,11 @@ type ExecComm func(*sql.Selector)
 // ExecEval is the predicate function for execeval builders.
 type ExecEval func(*sql.Selector)
 
-// TermDec is the predicate function for termdec builders.
-type TermDec func(*sql.Selector)
-
 // TermExpr is the predicate function for termexpr builders.
 type TermExpr func(*sql.Selector)
+
+// TermSig is the predicate function for termsig builders.
+type TermSig func(*sql.Selector)
 
 // TypeDef is the predicate function for typedef builders.
 type TypeDef func(*sql.Selector)

@@ -11,11 +11,13 @@ import (
 
 	"orglang/go-engine/internal/proc/ent/migrate"
 
+	"orglang/go-engine/internal/proc/ent/descbind"
 	"orglang/go-engine/internal/proc/ent/descroot"
+	"orglang/go-engine/internal/proc/ent/descterm"
 	"orglang/go-engine/internal/proc/ent/execcomm"
 	"orglang/go-engine/internal/proc/ent/execeval"
-	"orglang/go-engine/internal/proc/ent/termdec"
 	"orglang/go-engine/internal/proc/ent/termexpr"
+	"orglang/go-engine/internal/proc/ent/termsig"
 	"orglang/go-engine/internal/proc/ent/typedef"
 	"orglang/go-engine/internal/proc/ent/typeexpr"
 
@@ -29,16 +31,20 @@ type Client struct {
 	config
 	// Schema is the client for creating, migrating and dropping schema.
 	Schema *migrate.Schema
+	// DescBind is the client for interacting with the DescBind builders.
+	DescBind *DescBindClient
 	// DescRoot is the client for interacting with the DescRoot builders.
 	DescRoot *DescRootClient
+	// DescTerm is the client for interacting with the DescTerm builders.
+	DescTerm *DescTermClient
 	// ExecComm is the client for interacting with the ExecComm builders.
 	ExecComm *ExecCommClient
 	// ExecEval is the client for interacting with the ExecEval builders.
 	ExecEval *ExecEvalClient
-	// TermDec is the client for interacting with the TermDec builders.
-	TermDec *TermDecClient
 	// TermExpr is the client for interacting with the TermExpr builders.
 	TermExpr *TermExprClient
+	// TermSig is the client for interacting with the TermSig builders.
+	TermSig *TermSigClient
 	// TypeDef is the client for interacting with the TypeDef builders.
 	TypeDef *TypeDefClient
 	// TypeExpr is the client for interacting with the TypeExpr builders.
@@ -54,11 +60,13 @@ func NewClient(opts ...Option) *Client {
 
 func (c *Client) init() {
 	c.Schema = migrate.NewSchema(c.driver)
+	c.DescBind = NewDescBindClient(c.config)
 	c.DescRoot = NewDescRootClient(c.config)
+	c.DescTerm = NewDescTermClient(c.config)
 	c.ExecComm = NewExecCommClient(c.config)
 	c.ExecEval = NewExecEvalClient(c.config)
-	c.TermDec = NewTermDecClient(c.config)
 	c.TermExpr = NewTermExprClient(c.config)
+	c.TermSig = NewTermSigClient(c.config)
 	c.TypeDef = NewTypeDefClient(c.config)
 	c.TypeExpr = NewTypeExprClient(c.config)
 }
@@ -153,11 +161,13 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 	return &Tx{
 		ctx:      ctx,
 		config:   cfg,
+		DescBind: NewDescBindClient(cfg),
 		DescRoot: NewDescRootClient(cfg),
+		DescTerm: NewDescTermClient(cfg),
 		ExecComm: NewExecCommClient(cfg),
 		ExecEval: NewExecEvalClient(cfg),
-		TermDec:  NewTermDecClient(cfg),
 		TermExpr: NewTermExprClient(cfg),
+		TermSig:  NewTermSigClient(cfg),
 		TypeDef:  NewTypeDefClient(cfg),
 		TypeExpr: NewTypeExprClient(cfg),
 	}, nil
@@ -179,11 +189,13 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 	return &Tx{
 		ctx:      ctx,
 		config:   cfg,
+		DescBind: NewDescBindClient(cfg),
 		DescRoot: NewDescRootClient(cfg),
+		DescTerm: NewDescTermClient(cfg),
 		ExecComm: NewExecCommClient(cfg),
 		ExecEval: NewExecEvalClient(cfg),
-		TermDec:  NewTermDecClient(cfg),
 		TermExpr: NewTermExprClient(cfg),
+		TermSig:  NewTermSigClient(cfg),
 		TypeDef:  NewTypeDefClient(cfg),
 		TypeExpr: NewTypeExprClient(cfg),
 	}, nil
@@ -192,7 +204,7 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 // Debug returns a new debug-client. It's used to get verbose logging on specific operations.
 //
 //	client.Debug().
-//		DescRoot.
+//		DescBind.
 //		Query().
 //		Count(ctx)
 func (c *Client) Debug() *Client {
@@ -215,8 +227,8 @@ func (c *Client) Close() error {
 // In order to add hooks to a specific client, call: `client.Node.Use(...)`.
 func (c *Client) Use(hooks ...Hook) {
 	for _, n := range []interface{ Use(...Hook) }{
-		c.DescRoot, c.ExecComm, c.ExecEval, c.TermDec, c.TermExpr, c.TypeDef,
-		c.TypeExpr,
+		c.DescBind, c.DescRoot, c.DescTerm, c.ExecComm, c.ExecEval, c.TermExpr,
+		c.TermSig, c.TypeDef, c.TypeExpr,
 	} {
 		n.Use(hooks...)
 	}
@@ -226,8 +238,8 @@ func (c *Client) Use(hooks ...Hook) {
 // In order to add interceptors to a specific client, call: `client.Node.Intercept(...)`.
 func (c *Client) Intercept(interceptors ...Interceptor) {
 	for _, n := range []interface{ Intercept(...Interceptor) }{
-		c.DescRoot, c.ExecComm, c.ExecEval, c.TermDec, c.TermExpr, c.TypeDef,
-		c.TypeExpr,
+		c.DescBind, c.DescRoot, c.DescTerm, c.ExecComm, c.ExecEval, c.TermExpr,
+		c.TermSig, c.TypeDef, c.TypeExpr,
 	} {
 		n.Intercept(interceptors...)
 	}
@@ -236,22 +248,159 @@ func (c *Client) Intercept(interceptors ...Interceptor) {
 // Mutate implements the ent.Mutator interface.
 func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 	switch m := m.(type) {
+	case *DescBindMutation:
+		return c.DescBind.mutate(ctx, m)
 	case *DescRootMutation:
 		return c.DescRoot.mutate(ctx, m)
+	case *DescTermMutation:
+		return c.DescTerm.mutate(ctx, m)
 	case *ExecCommMutation:
 		return c.ExecComm.mutate(ctx, m)
 	case *ExecEvalMutation:
 		return c.ExecEval.mutate(ctx, m)
-	case *TermDecMutation:
-		return c.TermDec.mutate(ctx, m)
 	case *TermExprMutation:
 		return c.TermExpr.mutate(ctx, m)
+	case *TermSigMutation:
+		return c.TermSig.mutate(ctx, m)
 	case *TypeDefMutation:
 		return c.TypeDef.mutate(ctx, m)
 	case *TypeExprMutation:
 		return c.TypeExpr.mutate(ctx, m)
 	default:
 		return nil, fmt.Errorf("ent: unknown mutation type %T", m)
+	}
+}
+
+// DescBindClient is a client for the DescBind schema.
+type DescBindClient struct {
+	config
+}
+
+// NewDescBindClient returns a client for the DescBind from the given config.
+func NewDescBindClient(c config) *DescBindClient {
+	return &DescBindClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `descbind.Hooks(f(g(h())))`.
+func (c *DescBindClient) Use(hooks ...Hook) {
+	c.hooks.DescBind = append(c.hooks.DescBind, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `descbind.Intercept(f(g(h())))`.
+func (c *DescBindClient) Intercept(interceptors ...Interceptor) {
+	c.inters.DescBind = append(c.inters.DescBind, interceptors...)
+}
+
+// Create returns a builder for creating a DescBind entity.
+func (c *DescBindClient) Create() *DescBindCreate {
+	mutation := newDescBindMutation(c.config, OpCreate)
+	return &DescBindCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of DescBind entities.
+func (c *DescBindClient) CreateBulk(builders ...*DescBindCreate) *DescBindCreateBulk {
+	return &DescBindCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *DescBindClient) MapCreateBulk(slice any, setFunc func(*DescBindCreate, int)) *DescBindCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &DescBindCreateBulk{err: fmt.Errorf("calling to DescBindClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*DescBindCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &DescBindCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for DescBind.
+func (c *DescBindClient) Update() *DescBindUpdate {
+	mutation := newDescBindMutation(c.config, OpUpdate)
+	return &DescBindUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *DescBindClient) UpdateOne(_m *DescBind) *DescBindUpdateOne {
+	mutation := newDescBindMutation(c.config, OpUpdateOne, withDescBind(_m))
+	return &DescBindUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *DescBindClient) UpdateOneID(id string) *DescBindUpdateOne {
+	mutation := newDescBindMutation(c.config, OpUpdateOne, withDescBindID(id))
+	return &DescBindUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for DescBind.
+func (c *DescBindClient) Delete() *DescBindDelete {
+	mutation := newDescBindMutation(c.config, OpDelete)
+	return &DescBindDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *DescBindClient) DeleteOne(_m *DescBind) *DescBindDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *DescBindClient) DeleteOneID(id string) *DescBindDeleteOne {
+	builder := c.Delete().Where(descbind.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &DescBindDeleteOne{builder}
+}
+
+// Query returns a query builder for DescBind.
+func (c *DescBindClient) Query() *DescBindQuery {
+	return &DescBindQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeDescBind},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a DescBind entity by its id.
+func (c *DescBindClient) Get(ctx context.Context, id string) (*DescBind, error) {
+	return c.Query().Where(descbind.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *DescBindClient) GetX(ctx context.Context, id string) *DescBind {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// Hooks returns the client hooks.
+func (c *DescBindClient) Hooks() []Hook {
+	return c.hooks.DescBind
+}
+
+// Interceptors returns the client interceptors.
+func (c *DescBindClient) Interceptors() []Interceptor {
+	return c.inters.DescBind
+}
+
+func (c *DescBindClient) mutate(ctx context.Context, m *DescBindMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&DescBindCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&DescBindUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&DescBindUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&DescBindDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown DescBind mutation op: %q", m.Op())
 	}
 }
 
@@ -385,6 +534,139 @@ func (c *DescRootClient) mutate(ctx context.Context, m *DescRootMutation) (Value
 		return (&DescRootDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
 	default:
 		return nil, fmt.Errorf("ent: unknown DescRoot mutation op: %q", m.Op())
+	}
+}
+
+// DescTermClient is a client for the DescTerm schema.
+type DescTermClient struct {
+	config
+}
+
+// NewDescTermClient returns a client for the DescTerm from the given config.
+func NewDescTermClient(c config) *DescTermClient {
+	return &DescTermClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `descterm.Hooks(f(g(h())))`.
+func (c *DescTermClient) Use(hooks ...Hook) {
+	c.hooks.DescTerm = append(c.hooks.DescTerm, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `descterm.Intercept(f(g(h())))`.
+func (c *DescTermClient) Intercept(interceptors ...Interceptor) {
+	c.inters.DescTerm = append(c.inters.DescTerm, interceptors...)
+}
+
+// Create returns a builder for creating a DescTerm entity.
+func (c *DescTermClient) Create() *DescTermCreate {
+	mutation := newDescTermMutation(c.config, OpCreate)
+	return &DescTermCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of DescTerm entities.
+func (c *DescTermClient) CreateBulk(builders ...*DescTermCreate) *DescTermCreateBulk {
+	return &DescTermCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *DescTermClient) MapCreateBulk(slice any, setFunc func(*DescTermCreate, int)) *DescTermCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &DescTermCreateBulk{err: fmt.Errorf("calling to DescTermClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*DescTermCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &DescTermCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for DescTerm.
+func (c *DescTermClient) Update() *DescTermUpdate {
+	mutation := newDescTermMutation(c.config, OpUpdate)
+	return &DescTermUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *DescTermClient) UpdateOne(_m *DescTerm) *DescTermUpdateOne {
+	mutation := newDescTermMutation(c.config, OpUpdateOne, withDescTerm(_m))
+	return &DescTermUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *DescTermClient) UpdateOneID(id string) *DescTermUpdateOne {
+	mutation := newDescTermMutation(c.config, OpUpdateOne, withDescTermID(id))
+	return &DescTermUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for DescTerm.
+func (c *DescTermClient) Delete() *DescTermDelete {
+	mutation := newDescTermMutation(c.config, OpDelete)
+	return &DescTermDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *DescTermClient) DeleteOne(_m *DescTerm) *DescTermDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *DescTermClient) DeleteOneID(id string) *DescTermDeleteOne {
+	builder := c.Delete().Where(descterm.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &DescTermDeleteOne{builder}
+}
+
+// Query returns a query builder for DescTerm.
+func (c *DescTermClient) Query() *DescTermQuery {
+	return &DescTermQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeDescTerm},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a DescTerm entity by its id.
+func (c *DescTermClient) Get(ctx context.Context, id string) (*DescTerm, error) {
+	return c.Query().Where(descterm.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *DescTermClient) GetX(ctx context.Context, id string) *DescTerm {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// Hooks returns the client hooks.
+func (c *DescTermClient) Hooks() []Hook {
+	return c.hooks.DescTerm
+}
+
+// Interceptors returns the client interceptors.
+func (c *DescTermClient) Interceptors() []Interceptor {
+	return c.inters.DescTerm
+}
+
+func (c *DescTermClient) mutate(ctx context.Context, m *DescTermMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&DescTermCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&DescTermUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&DescTermUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&DescTermDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown DescTerm mutation op: %q", m.Op())
 	}
 }
 
@@ -654,139 +936,6 @@ func (c *ExecEvalClient) mutate(ctx context.Context, m *ExecEvalMutation) (Value
 	}
 }
 
-// TermDecClient is a client for the TermDec schema.
-type TermDecClient struct {
-	config
-}
-
-// NewTermDecClient returns a client for the TermDec from the given config.
-func NewTermDecClient(c config) *TermDecClient {
-	return &TermDecClient{config: c}
-}
-
-// Use adds a list of mutation hooks to the hooks stack.
-// A call to `Use(f, g, h)` equals to `termdec.Hooks(f(g(h())))`.
-func (c *TermDecClient) Use(hooks ...Hook) {
-	c.hooks.TermDec = append(c.hooks.TermDec, hooks...)
-}
-
-// Intercept adds a list of query interceptors to the interceptors stack.
-// A call to `Intercept(f, g, h)` equals to `termdec.Intercept(f(g(h())))`.
-func (c *TermDecClient) Intercept(interceptors ...Interceptor) {
-	c.inters.TermDec = append(c.inters.TermDec, interceptors...)
-}
-
-// Create returns a builder for creating a TermDec entity.
-func (c *TermDecClient) Create() *TermDecCreate {
-	mutation := newTermDecMutation(c.config, OpCreate)
-	return &TermDecCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// CreateBulk returns a builder for creating a bulk of TermDec entities.
-func (c *TermDecClient) CreateBulk(builders ...*TermDecCreate) *TermDecCreateBulk {
-	return &TermDecCreateBulk{config: c.config, builders: builders}
-}
-
-// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
-// a builder and applies setFunc on it.
-func (c *TermDecClient) MapCreateBulk(slice any, setFunc func(*TermDecCreate, int)) *TermDecCreateBulk {
-	rv := reflect.ValueOf(slice)
-	if rv.Kind() != reflect.Slice {
-		return &TermDecCreateBulk{err: fmt.Errorf("calling to TermDecClient.MapCreateBulk with wrong type %T, need slice", slice)}
-	}
-	builders := make([]*TermDecCreate, rv.Len())
-	for i := 0; i < rv.Len(); i++ {
-		builders[i] = c.Create()
-		setFunc(builders[i], i)
-	}
-	return &TermDecCreateBulk{config: c.config, builders: builders}
-}
-
-// Update returns an update builder for TermDec.
-func (c *TermDecClient) Update() *TermDecUpdate {
-	mutation := newTermDecMutation(c.config, OpUpdate)
-	return &TermDecUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// UpdateOne returns an update builder for the given entity.
-func (c *TermDecClient) UpdateOne(_m *TermDec) *TermDecUpdateOne {
-	mutation := newTermDecMutation(c.config, OpUpdateOne, withTermDec(_m))
-	return &TermDecUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// UpdateOneID returns an update builder for the given id.
-func (c *TermDecClient) UpdateOneID(id string) *TermDecUpdateOne {
-	mutation := newTermDecMutation(c.config, OpUpdateOne, withTermDecID(id))
-	return &TermDecUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// Delete returns a delete builder for TermDec.
-func (c *TermDecClient) Delete() *TermDecDelete {
-	mutation := newTermDecMutation(c.config, OpDelete)
-	return &TermDecDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// DeleteOne returns a builder for deleting the given entity.
-func (c *TermDecClient) DeleteOne(_m *TermDec) *TermDecDeleteOne {
-	return c.DeleteOneID(_m.ID)
-}
-
-// DeleteOneID returns a builder for deleting the given entity by its id.
-func (c *TermDecClient) DeleteOneID(id string) *TermDecDeleteOne {
-	builder := c.Delete().Where(termdec.ID(id))
-	builder.mutation.id = &id
-	builder.mutation.op = OpDeleteOne
-	return &TermDecDeleteOne{builder}
-}
-
-// Query returns a query builder for TermDec.
-func (c *TermDecClient) Query() *TermDecQuery {
-	return &TermDecQuery{
-		config: c.config,
-		ctx:    &QueryContext{Type: TypeTermDec},
-		inters: c.Interceptors(),
-	}
-}
-
-// Get returns a TermDec entity by its id.
-func (c *TermDecClient) Get(ctx context.Context, id string) (*TermDec, error) {
-	return c.Query().Where(termdec.ID(id)).Only(ctx)
-}
-
-// GetX is like Get, but panics if an error occurs.
-func (c *TermDecClient) GetX(ctx context.Context, id string) *TermDec {
-	obj, err := c.Get(ctx, id)
-	if err != nil {
-		panic(err)
-	}
-	return obj
-}
-
-// Hooks returns the client hooks.
-func (c *TermDecClient) Hooks() []Hook {
-	return c.hooks.TermDec
-}
-
-// Interceptors returns the client interceptors.
-func (c *TermDecClient) Interceptors() []Interceptor {
-	return c.inters.TermDec
-}
-
-func (c *TermDecClient) mutate(ctx context.Context, m *TermDecMutation) (Value, error) {
-	switch m.Op() {
-	case OpCreate:
-		return (&TermDecCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
-	case OpUpdate:
-		return (&TermDecUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
-	case OpUpdateOne:
-		return (&TermDecUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
-	case OpDelete, OpDeleteOne:
-		return (&TermDecDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
-	default:
-		return nil, fmt.Errorf("ent: unknown TermDec mutation op: %q", m.Op())
-	}
-}
-
 // TermExprClient is a client for the TermExpr schema.
 type TermExprClient struct {
 	config
@@ -917,6 +1066,139 @@ func (c *TermExprClient) mutate(ctx context.Context, m *TermExprMutation) (Value
 		return (&TermExprDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
 	default:
 		return nil, fmt.Errorf("ent: unknown TermExpr mutation op: %q", m.Op())
+	}
+}
+
+// TermSigClient is a client for the TermSig schema.
+type TermSigClient struct {
+	config
+}
+
+// NewTermSigClient returns a client for the TermSig from the given config.
+func NewTermSigClient(c config) *TermSigClient {
+	return &TermSigClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `termsig.Hooks(f(g(h())))`.
+func (c *TermSigClient) Use(hooks ...Hook) {
+	c.hooks.TermSig = append(c.hooks.TermSig, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `termsig.Intercept(f(g(h())))`.
+func (c *TermSigClient) Intercept(interceptors ...Interceptor) {
+	c.inters.TermSig = append(c.inters.TermSig, interceptors...)
+}
+
+// Create returns a builder for creating a TermSig entity.
+func (c *TermSigClient) Create() *TermSigCreate {
+	mutation := newTermSigMutation(c.config, OpCreate)
+	return &TermSigCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of TermSig entities.
+func (c *TermSigClient) CreateBulk(builders ...*TermSigCreate) *TermSigCreateBulk {
+	return &TermSigCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *TermSigClient) MapCreateBulk(slice any, setFunc func(*TermSigCreate, int)) *TermSigCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &TermSigCreateBulk{err: fmt.Errorf("calling to TermSigClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*TermSigCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &TermSigCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for TermSig.
+func (c *TermSigClient) Update() *TermSigUpdate {
+	mutation := newTermSigMutation(c.config, OpUpdate)
+	return &TermSigUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *TermSigClient) UpdateOne(_m *TermSig) *TermSigUpdateOne {
+	mutation := newTermSigMutation(c.config, OpUpdateOne, withTermSig(_m))
+	return &TermSigUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *TermSigClient) UpdateOneID(id int64) *TermSigUpdateOne {
+	mutation := newTermSigMutation(c.config, OpUpdateOne, withTermSigID(id))
+	return &TermSigUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for TermSig.
+func (c *TermSigClient) Delete() *TermSigDelete {
+	mutation := newTermSigMutation(c.config, OpDelete)
+	return &TermSigDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *TermSigClient) DeleteOne(_m *TermSig) *TermSigDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *TermSigClient) DeleteOneID(id int64) *TermSigDeleteOne {
+	builder := c.Delete().Where(termsig.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &TermSigDeleteOne{builder}
+}
+
+// Query returns a query builder for TermSig.
+func (c *TermSigClient) Query() *TermSigQuery {
+	return &TermSigQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeTermSig},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a TermSig entity by its id.
+func (c *TermSigClient) Get(ctx context.Context, id int64) (*TermSig, error) {
+	return c.Query().Where(termsig.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *TermSigClient) GetX(ctx context.Context, id int64) *TermSig {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// Hooks returns the client hooks.
+func (c *TermSigClient) Hooks() []Hook {
+	return c.hooks.TermSig
+}
+
+// Interceptors returns the client interceptors.
+func (c *TermSigClient) Interceptors() []Interceptor {
+	return c.inters.TermSig
+}
+
+func (c *TermSigClient) mutate(ctx context.Context, m *TermSigMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&TermSigCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&TermSigUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&TermSigUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&TermSigDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown TermSig mutation op: %q", m.Op())
 	}
 }
 
@@ -1189,10 +1471,11 @@ func (c *TypeExprClient) mutate(ctx context.Context, m *TypeExprMutation) (Value
 // hooks and interceptors per client, for fast access.
 type (
 	hooks struct {
-		DescRoot, ExecComm, ExecEval, TermDec, TermExpr, TypeDef, TypeExpr []ent.Hook
+		DescBind, DescRoot, DescTerm, ExecComm, ExecEval, TermExpr, TermSig, TypeDef,
+		TypeExpr []ent.Hook
 	}
 	inters struct {
-		DescRoot, ExecComm, ExecEval, TermDec, TermExpr, TypeDef,
+		DescBind, DescRoot, DescTerm, ExecComm, ExecEval, TermExpr, TermSig, TypeDef,
 		TypeExpr []ent.Interceptor
 	}
 )

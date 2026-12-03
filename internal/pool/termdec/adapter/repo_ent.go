@@ -1,20 +1,25 @@
 package adapter
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"reflect"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/symbol"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
-	termvaradapter "orglang/go-engine/internal/adt/termvar/adapter"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/lf"
@@ -32,55 +37,50 @@ func NewDaoEnt(client *ent.Client, log *slog.Logger) termdec.Repo {
 	name := slog.String("name", reflect.TypeFor[daoEnt]().Name())
 	return &daoEnt{client: client, log: log.With(name)}
 }
-
-func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec) error {
-	refAttr := slog.Any("termID", rec.TermID)
-	liabVar, err := termvaradapter.DataFromVarRec(rec.LiabVar)
+func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec, sig termsig.SigRec) error {
+	key, _, err := termsig.ContentKey(sig.TermName, sig.ValExprs, sig.ContExpr)
 	if err != nil {
 		return err
 	}
-	assetVars := make([]termvaradapter.VarRec, len(rec.AssetVars))
-	for i, variable := range rec.AssetVars {
-		assetVars[i], err = termvaradapter.DataFromVarRec(variable)
-		if err != nil {
-			return err
-		}
+	if rec.SigCK != key {
+		return errors.New("declaration signature key mismatch")
 	}
-	_, err = dao.client.TermDec.Create().
+	if err := insertSignature(ctx, conn, rec.SigCK, sig); err != nil {
+		return err
+	}
+	_, err = dao.client.DescTerm.Create().
 		SetID(rec.TermID.String()).
 		SetDescID(rec.DescRef.DescID.String()).
-		SetLiabVar(liabVar).
-		SetAssetVars(assetVars).
+		SetSigCk(int64(rec.SigCK)).
 		Save(entpgx.WithConn(ctx, conn.Pgx))
 	if err != nil {
-		if ok, classified := classifyPGError(err, termdec.ErrAlreadyExists); ok {
-			return classified
+		if ok, e := classifyPGError(err, termdec.ErrAlreadyExists); ok {
+			return e
 		}
-		dao.log.Error("query execution failed", refAttr)
 		return err
 	}
-	const bindQuery = `
+	const insertBind = `
 INSERT INTO pool_desc_binds (desc_qn, desc_id, kind)
 VALUES ($1, $2, 2)
 `
-	if _, err := conn.Pgx.Exec(ctx, bindQuery, uniqsym.ConvertToString(rec.TermQN), rec.TermID.String()); err != nil {
-		if ok, classified := classifyPGError(err, termdec.ErrAlreadyExists); ok {
-			return classified
+	_, err = conn.Pgx.Exec(ctx, insertBind, uniqsym.ConvertToString(rec.TermQN), rec.TermID.String())
+	if err != nil {
+		if ok, e := classifyPGError(err, termdec.ErrAlreadyExists); ok {
+			return e
 		}
-		dao.log.Error("description binding insertion failed", refAttr, slog.Any("error", err))
 		return err
 	}
-	dao.log.Log(ctx, lf.LevelTrace, "declaration addition succeeded", refAttr)
+	dao.log.Log(ctx, lf.LevelTrace, "declaration insertion succeeded", slog.Any("termID", rec.TermID), slog.Any("sigCK", rec.SigCK))
 	return nil
 }
-
 func (dao *daoEnt) GetRecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (termdec.DecRec, error) {
 	const query = `
-SELECT def.term_id, def.desc_id, root.desc_rn, def.liab_var, def.asset_vars
-FROM pool_desc_terms AS def
-JOIN pool_desc_roots AS root ON root.desc_id = def.desc_id
-JOIN pool_desc_binds AS bind ON bind.desc_id = def.term_id
-WHERE bind.desc_qn = $1
+SELECT d.term_id, d.desc_id, r.desc_rn, d.sig_ck
+FROM pool_desc_binds AS b
+JOIN pool_desc_terms AS d ON d.term_id = b.desc_id
+JOIN pool_desc_roots AS r ON r.desc_id = d.desc_id
+WHERE b.desc_qn = $1
+  AND b.kind = 2
 `
 	rows, err := conn.Pgx.Query(ctx, query, uniqsym.ConvertToString(qn))
 	if err != nil {
@@ -91,7 +91,7 @@ WHERE bind.desc_qn = $1
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
-	termID, err := identity.ConvertFromString(dto.TermID)
+	id, err := identity.ConvertFromString(dto.TermID)
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
@@ -99,33 +99,27 @@ WHERE bind.desc_qn = $1
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
-	liabVar, err := termvaradapter.DataToVarRec(dto.LiabVar)
-	if err != nil {
-		return termdec.DecRec{}, err
-	}
-	assetVars := make([]termvar.VarRec, len(dto.AssetVars))
-	for i, variable := range dto.AssetVars {
-		assetVars[i], err = termvaradapter.DataToVarRec(variable)
-		if err != nil {
-			return termdec.DecRec{}, err
-		}
-	}
 	return termdec.DecRec{
-		TermQN:    qn,
-		TermID:    termID,
-		DescRef:   descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(dto.DescRN)},
-		LiabVar:   liabVar,
-		AssetVars: assetVars,
+		TermQN: qn,
+		TermID: id,
+		DescRef: descroot.RootRef{
+			DescID: descID,
+			DescRN: seqnum.ConvertFromInt(dto.DescRN),
+		},
+		SigCK: contkey.ADT(dto.SigCK),
 	}, nil
 }
 
-func (dao *daoEnt) GetQNByID(ctx context.Context, conn tx.Conn, termID identity.ADT) (uniqsym.ADT, error) {
+func (dao *daoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
+	return selectSignature(ctx, conn, key)
+}
+func (dao *daoEnt) GetQNByID(ctx context.Context, conn tx.Conn, id identity.ADT) (uniqsym.ADT, error) {
 	const query = `
 SELECT desc_qn
 FROM pool_desc_binds
 WHERE desc_id = $1
 `
-	rows, err := conn.Pgx.Query(ctx, query, termID.String())
+	rows, err := conn.Pgx.Query(ctx, query, id.String())
 	if err != nil {
 		return uniqsym.ADT{}, err
 	}
@@ -137,6 +131,225 @@ WHERE desc_id = $1
 	return uniqsym.ConvertFromString(qn)
 }
 
+const (
+	rootKind int16 = 1
+	leafKind int16 = 2
+)
+
+const selectSignatureQuery = `SELECT kind,spec FROM pool_term_sigs WHERE sig_ck=$1`
+
+type signatureDBTX interface {
+	Exec(context.Context, string, ...any) (pgconn.CommandTag, error)
+	Query(context.Context, string, ...any) (pgx.Rows, error)
+}
+
+type signatureLeafSpec struct {
+	TypeID string `json:"type_id"`
+	ExprCK int64  `json:"expr_ck"`
+	ChnlPH string `json:"chnl_ph"`
+}
+
+type signatureRootSpec struct {
+	TermName   string  `json:"term_name"`
+	ValExprCKs []int64 `json:"val_expr_cks"`
+	ContExprCK int64   `json:"cont_expr_ck"`
+}
+
+func insertSignature(ctx context.Context, conn tx.Conn, key contkey.ADT, rec termsig.SigRec) error {
+	actualKey, _, err := termsig.ContentKey(rec.TermName, rec.ValExprs, rec.ContExpr)
+	if err != nil {
+		return err
+	}
+	if actualKey != key {
+		return fmt.Errorf("signature key mismatch: got %d, want %d", key, actualKey)
+	}
+	const insert = `INSERT INTO pool_term_sigs (sig_ck, kind, spec) VALUES ($1,$2,$3) ON CONFLICT (sig_ck) DO NOTHING`
+	insertLeaf := func(v termvar.VarRec) (int64, error) {
+		k, _, e := termsig.LeafContentKey(v)
+		if e != nil {
+			return 0, e
+		}
+		spec := signatureLeafSpec{TypeID: v.TypeID.String(), ExprCK: int64(v.ExprCK), ChnlPH: string(v.ChnlPH)}
+		raw, e := json.Marshal(spec)
+		if e != nil {
+			return 0, e
+		}
+		if _, e = conn.Pgx.Exec(ctx, insert, int64(k), leafKind, raw); e != nil {
+			return 0, e
+		}
+		kind, stored, e := selectSignatureRow(ctx, conn.Pgx, int64(k))
+		if e != nil {
+			return 0, e
+		}
+		var actual signatureLeafSpec
+		if kind != leafKind || decodeSignatureJSON(stored, &actual) != nil || actual != spec {
+			return 0, fmt.Errorf("signature leaf content conflict at key %d", k)
+		}
+		return int64(k), nil
+	}
+	values := make([]int64, len(rec.ValExprs))
+	for i, v := range rec.ValExprs {
+		values[i], err = insertLeaf(v)
+		if err != nil {
+			return err
+		}
+	}
+	contKey, err := insertLeaf(rec.ContExpr)
+	if err != nil {
+		return err
+	}
+	sortSignatureKeys(values)
+	raw, err := json.Marshal(signatureRootSpec{TermName: string(rec.TermName), ValExprCKs: values, ContExprCK: contKey})
+	if err != nil {
+		return err
+	}
+	if _, err = conn.Pgx.Exec(ctx, insert, int64(key), rootKind, raw); err != nil {
+		return err
+	}
+	kind, stored, err := selectSignatureRow(ctx, conn.Pgx, int64(key))
+	if err != nil {
+		return err
+	}
+	var actual signatureRootSpec
+	if kind != rootKind || decodeSignatureJSON(stored, &actual) != nil || actual.TermName != string(rec.TermName) || actual.ContExprCK != contKey || !equalSignatureKeys(actual.ValExprCKs, values) {
+		return fmt.Errorf("signature root content conflict at key %d", key)
+	}
+	return nil
+}
+
+func selectSignature(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
+	kind, raw, err := selectSignatureRow(ctx, conn.Pgx, int64(key))
+	if err != nil {
+		return termsig.SigRec{}, err
+	}
+	if kind != rootKind {
+		return termsig.SigRec{}, fmt.Errorf("signature %d is not a root node", key)
+	}
+	var root signatureRootSpec
+	if err = decodeSignatureJSON(raw, &root); err != nil {
+		return termsig.SigRec{}, err
+	}
+	if root.TermName == "" || root.ValExprCKs == nil || root.ContExprCK == 0 {
+		return termsig.SigRec{}, fmt.Errorf("malformed signature root %d", key)
+	}
+	readLeaf := func(k int64) (termvar.VarRec, error) {
+		leafKindDB, data, e := selectSignatureRow(ctx, conn.Pgx, k)
+		if e != nil {
+			return termvar.VarRec{}, e
+		}
+		if leafKindDB != leafKind {
+			return termvar.VarRec{}, fmt.Errorf("signature child %d is not a leaf", k)
+		}
+		var v signatureLeafSpec
+		if e := decodeSignatureJSON(data, &v); e != nil {
+			return termvar.VarRec{}, e
+		}
+		id, e := identity.ConvertFromString(v.TypeID)
+		if e != nil {
+			return termvar.VarRec{}, e
+		}
+		rec := termvar.VarRec{TypeID: id, ExprCK: contkey.ADT(v.ExprCK), ChnlPH: symbol.ADT(v.ChnlPH)}
+		actual, _, e := termsig.LeafContentKey(rec)
+		if e != nil {
+			return termvar.VarRec{}, e
+		}
+		if int64(actual) != k {
+			return termvar.VarRec{}, fmt.Errorf("signature leaf key mismatch at %d", k)
+		}
+		return rec, nil
+	}
+	for i := 1; i < len(root.ValExprCKs); i++ {
+		if root.ValExprCKs[i-1] >= root.ValExprCKs[i] {
+			return termsig.SigRec{}, errors.New("signature value leaf keys are not canonical")
+		}
+	}
+	values := make([]termvar.VarRec, len(root.ValExprCKs))
+	for i, k := range root.ValExprCKs {
+		values[i], err = readLeaf(k)
+		if err != nil {
+			return termsig.SigRec{}, err
+		}
+	}
+	cont, err := readLeaf(root.ContExprCK)
+	if err != nil {
+		return termsig.SigRec{}, err
+	}
+	actual, err := termsig.NewSigRec(symbol.ADT(root.TermName), values, cont)
+	if err != nil {
+		return termsig.SigRec{}, err
+	}
+	actualKey, _, err := termsig.ContentKey(actual.TermName, actual.ValExprs, actual.ContExpr)
+	if err != nil {
+		return termsig.SigRec{}, err
+	}
+	if actualKey != key {
+		return termsig.SigRec{}, fmt.Errorf("signature root key mismatch: got %d, want %d", actualKey, key)
+	}
+	return actual, nil
+}
+
+func sortSignatureKeys(values []int64) {
+	for i := 1; i < len(values); i++ {
+		for j := i; j > 0 && values[j] < values[j-1]; j-- {
+			values[j], values[j-1] = values[j-1], values[j]
+		}
+	}
+}
+
+func equalSignatureKeys(a, b []int64) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
+}
+
+func selectSignatureRow(ctx context.Context, conn signatureDBTX, key int64) (int16, []byte, error) {
+	rows, err := conn.Query(ctx, selectSignatureQuery, key)
+	if err != nil {
+		return 0, nil, err
+	}
+	defer rows.Close()
+	if !rows.Next() {
+		if err := rows.Err(); err != nil {
+			return 0, nil, err
+		}
+		return 0, nil, pgx.ErrNoRows
+	}
+	var kind int16
+	var spec []byte
+	if err := rows.Scan(&kind, &spec); err != nil {
+		return 0, nil, err
+	}
+	if rows.Next() {
+		return 0, nil, errors.New("signature query returned multiple rows")
+	}
+	if err := rows.Err(); err != nil {
+		return 0, nil, err
+	}
+	return kind, spec, nil
+}
+
+func decodeSignatureJSON(raw []byte, target any) error {
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(target); err != nil {
+		return err
+	}
+	var extra any
+	if err := decoder.Decode(&extra); err != io.EOF {
+		if err == nil {
+			return errors.New("trailing JSON data")
+		}
+		return err
+	}
+	return nil
+}
+
 var _ termdec.Repo = (*daoEnt)(nil)
 
 func classifyPGError(err error, alreadyExists error) (bool, error) {
@@ -144,10 +357,8 @@ func classifyPGError(err error, alreadyExists error) (bool, error) {
 	if !errors.As(err, &pgErr) {
 		return false, err
 	}
-	switch pgErr.Code {
-	case "23505":
+	if pgErr.Code == "23505" {
 		return true, fmt.Errorf("%w: %s", alreadyExists, pgErr.ConstraintName)
-	default:
-		return false, err
 	}
+	return false, err
 }

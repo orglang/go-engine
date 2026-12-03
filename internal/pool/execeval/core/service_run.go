@@ -21,9 +21,18 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 	specAttr := slog.Any("spec", spec)
 	s.log.Debug("creation started", specAttr)
 	var termDec termdec.DecRec
+	var liabExprCK contkey.ADT
 	getErr1 := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		termDec, err = s.termDecRepo.GetRecByQN(txCtx, conn, spec.TermQN)
-		return err
+		if err != nil {
+			return err
+		}
+		sig, sigErr := s.termDecRepo.GetSigByCK(txCtx, conn, termDec.SigCK)
+		if sigErr != nil {
+			return sigErr
+		}
+		liabExprCK = sig.ContExpr.ExprCK
+		return nil
 	})
 	if getErr1 != nil {
 		s.log.Error("creation failed", specAttr)
@@ -55,7 +64,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 		ChnlID:  identity.New(),
 		ChnlPH:  spec.LiabVar.ChnlPH,
 		ChnlBS:  execvar.LiabSide,
-		ExprCK:  termDec.LiabVar.ExprCK,
+		ExprCK:  liabExprCK,
 	}
 	newAssetVars := make([]execvar.VarRec, 0, len(spec.AssetVars)+1)
 	// Materialize a Communication row for each attached asset endpoint.

@@ -10,12 +10,11 @@ import (
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/wp"
 	descrootadapter "orglang/go-engine/internal/pool/descroot/adapter"
+	descterm "orglang/go-engine/internal/pool/descterm/adapter"
 	"orglang/go-engine/internal/pool/ent"
 	execcomm "orglang/go-engine/internal/pool/execcomm/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/adapter"
 	execvar "orglang/go-engine/internal/pool/execvar/adapter"
-	termdec "orglang/go-engine/internal/pool/termdec/adapter"
-	termdef "orglang/go-engine/internal/pool/termdef/adapter"
 	typedef "orglang/go-engine/internal/pool/typedef/adapter"
 )
 
@@ -28,8 +27,7 @@ var Package = do.Package(
 	execvar.Package,
 	execeval.Package,
 	typedef.Package,
-	termdec.Package,
-	termdef.Package,
+	descterm.Package,
 	do.LazyNamed[descroot.Repo]("pool-descroot", func(i do.Injector) (descroot.Repo, error) {
 		client, err := do.Invoke[*ent.Client](i)
 		if err != nil {
@@ -60,17 +58,5 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 		return err
 	}
 
-	termDecController, err := do.Invoke[termdec.GeneratedController](i)
-	if err != nil {
-		return err
-	}
-	if err := termdec.RegisterGeneratedRoutes(server, termDecController); err != nil {
-		return err
-	}
-
-	termDefController, err := do.Invoke[termdef.GeneratedController](i)
-	if err != nil {
-		return err
-	}
-	return termdef.RegisterGeneratedRoutes(server, termDefController)
+	return descterm.RegisterRoutes(server, i)
 }

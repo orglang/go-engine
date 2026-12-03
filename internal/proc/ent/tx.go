@@ -12,16 +12,20 @@ import (
 // Tx is a transactional client that is created by calling Client.Tx().
 type Tx struct {
 	config
+	// DescBind is the client for interacting with the DescBind builders.
+	DescBind *DescBindClient
 	// DescRoot is the client for interacting with the DescRoot builders.
 	DescRoot *DescRootClient
+	// DescTerm is the client for interacting with the DescTerm builders.
+	DescTerm *DescTermClient
 	// ExecComm is the client for interacting with the ExecComm builders.
 	ExecComm *ExecCommClient
 	// ExecEval is the client for interacting with the ExecEval builders.
 	ExecEval *ExecEvalClient
-	// TermDec is the client for interacting with the TermDec builders.
-	TermDec *TermDecClient
 	// TermExpr is the client for interacting with the TermExpr builders.
 	TermExpr *TermExprClient
+	// TermSig is the client for interacting with the TermSig builders.
+	TermSig *TermSigClient
 	// TypeDef is the client for interacting with the TypeDef builders.
 	TypeDef *TypeDefClient
 	// TypeExpr is the client for interacting with the TypeExpr builders.
@@ -157,11 +161,13 @@ func (tx *Tx) Client() *Client {
 }
 
 func (tx *Tx) init() {
+	tx.DescBind = NewDescBindClient(tx.config)
 	tx.DescRoot = NewDescRootClient(tx.config)
+	tx.DescTerm = NewDescTermClient(tx.config)
 	tx.ExecComm = NewExecCommClient(tx.config)
 	tx.ExecEval = NewExecEvalClient(tx.config)
-	tx.TermDec = NewTermDecClient(tx.config)
 	tx.TermExpr = NewTermExprClient(tx.config)
+	tx.TermSig = NewTermSigClient(tx.config)
 	tx.TypeDef = NewTypeDefClient(tx.config)
 	tx.TypeExpr = NewTypeExprClient(tx.config)
 }
@@ -173,7 +179,7 @@ func (tx *Tx) init() {
 // of them in order to commit or rollback the transaction.
 //
 // If a closed transaction is embedded in one of the generated entities, and the entity
-// applies a query, for example: DescRoot.QueryXXX(), the query will be executed
+// applies a query, for example: DescBind.QueryXXX(), the query will be executed
 // through the driver which created this transaction.
 //
 // Note that txDriver is not goroutine safe.

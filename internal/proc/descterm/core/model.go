@@ -8,7 +8,12 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-type TermRef struct {\n\tdescroot.RootRef\n\tTermID identity.ADT\n}\n\ntype DecRec struct {
+type TermRef struct {
+\tdescroot.RootRef
+\tTermID identity.ADT
+}
+
+type DecRec struct {
 	TermID  identity.ADT
 	TermQN  uniqsym.ADT
 	DescRef descroot.RootRef

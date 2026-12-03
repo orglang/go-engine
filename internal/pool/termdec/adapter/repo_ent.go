@@ -31,7 +31,7 @@ func NewDaoEnt(client *ent.Client, log *slog.Logger) termdec.Repo {
 	name := slog.String("name", reflect.TypeFor[daoEnt]().Name())
 	return &daoEnt{client: client, log: log.With(name)}
 }
-func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec, sig termsig.Rec) error {
+func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec, sig termsig.SigRec) error {
 	if rec.SigCK != sig.SigCK {
 		return errors.New("declaration signature key mismatch")
 	}
@@ -76,7 +76,7 @@ func (dao *daoEnt) GetRecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT)
 	}
 	return termdec.DecRec{TermQN: qn, TermID: termID, DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(dto.DescRN)}, SigCK: contkey.ADT(dto.SigCK)}, nil
 }
-func (dao *daoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.Rec, error) {
+func (dao *daoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
 	return selectTermSig(ctx, conn, int64(key))
 }
 func (dao *daoEnt) GetQNByID(ctx context.Context, conn tx.Conn, id identity.ADT) (uniqsym.ADT, error) {

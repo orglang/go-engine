@@ -6,8 +6,6 @@ import (
 
 	termdec "orglang/go-engine/internal/proc/termdec/adapter"
 	termdef "orglang/go-engine/internal/proc/termdef/adapter"
-	termdecCore "orglang/go-engine/internal/proc/termdec/core"
-	termdefCore "orglang/go-engine/internal/proc/termdef/core"
 )
 
 // Package composes declaration and definition adapters as one domain capability.
@@ -35,7 +33,5 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err := termdec.RegisterPresenterRoutes(server, decPresenter); err != nil {
 		return err
 	}
-	_ = termdecCore.API(nil)
-	_ = termdefCore.API(nil)
 	return nil
 }

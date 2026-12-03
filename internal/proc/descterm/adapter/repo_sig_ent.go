@@ -8,37 +8,24 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgconn"
+	"entgo.io/ent/dialect/sql/jsontext"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
+	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	"orglang/go-engine/internal/proc/ent"
+	enttermsig "orglang/go-engine/internal/proc/ent/termsig"
 )
-
-func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, sig termsig.SigRec) error {
-	return insertSignature(ctx, conn, key, sig)
-}
-
-func (r *repoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
-	return selectSignature(ctx, conn, key)
-}
 
 const (
 	rootKind int16 = 1
 	leafKind int16 = 2
 )
-
-const selectSignatureQuery = `SELECT kind,spec FROM proc_term_sigs WHERE sig_ck=$1`
-
-type signatureDBTX interface {
-	Exec(context.Context, string, ...any) (pgconn.CommandTag, error)
-	Query(context.Context, string, ...any) (pgx.Rows, error)
-}
 
 type signatureLeafSpec struct {
 	TypeID string `json:"type_id"`
@@ -52,7 +39,7 @@ type signatureRootSpec struct {
 	ContExprCK int64   `json:"cont_expr_ck"`
 }
 
-func insertSignature(ctx context.Context, conn tx.Conn, key contkey.ADT, rec termsig.SigRec) error {
+func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec termsig.SigRec) error {
 	actualKey, _, err := termsig.ContentKey(rec.TermName, rec.ValExprs, rec.ContExpr)
 	if err != nil {
 		return err
@@ -60,98 +47,140 @@ func insertSignature(ctx context.Context, conn tx.Conn, key contkey.ADT, rec ter
 	if actualKey != key {
 		return fmt.Errorf("signature key mismatch: got %d, want %d", key, actualKey)
 	}
-	const insert = `INSERT INTO proc_term_sigs (sig_ck, kind, spec) VALUES ($1,$2,$3) ON CONFLICT (sig_ck) DO NOTHING`
-	insertLeaf := func(v termvar.VarRec) (int64, error) {
-		k, _, e := termsig.LeafContentKey(v)
-		if e != nil {
-			return 0, e
+	ctx = entpgx.WithConn(ctx, conn.Pgx)
+	builders := make([]*ent.TermSigCreate, 0, len(rec.ValExprs)+2)
+	leafKeys := make([]int64, 0, len(rec.ValExprs)+1)
+	addLeaf := func(v termvar.VarRec) (int64, error) {
+		leafKey, _, err := termsig.LeafContentKey(v)
+		if err != nil {
+			return 0, err
 		}
 		spec := signatureLeafSpec{TypeID: v.TypeID.String(), ExprCK: int64(v.ExprCK), ChnlPH: string(v.ChnlPH)}
-		raw, e := json.Marshal(spec)
-		if e != nil {
-			return 0, e
+		raw, err := json.Marshal(spec)
+		if err != nil {
+			return 0, err
 		}
-		if _, e = conn.Pgx.Exec(ctx, insert, int64(k), leafKind, raw); e != nil {
-			return 0, e
-		}
-		kind, stored, e := selectSignatureRow(ctx, conn.Pgx, int64(k))
-		if e != nil {
-			return 0, e
-		}
-		var actual signatureLeafSpec
-		if kind != leafKind || decodeSignatureJSON(stored, &actual) != nil || actual != spec {
-			return 0, fmt.Errorf("signature leaf content conflict at key %d", k)
-		}
-		return int64(k), nil
+		builders = append(builders, r.client.TermSig.Create().
+			SetID(int64(leafKey)).
+			SetKind(leafKind).
+			SetSpec(jsontext.Value(raw)))
+		leafKeys = append(leafKeys, int64(leafKey))
+		return int64(leafKey), nil
 	}
 	values := make([]int64, len(rec.ValExprs))
-	for i, v := range rec.ValExprs {
-		values[i], err = insertLeaf(v)
+	for i, value := range rec.ValExprs {
+		values[i], err = addLeaf(value)
 		if err != nil {
 			return err
 		}
 	}
-	contKey, err := insertLeaf(rec.ContExpr)
+	contKey, err := addLeaf(rec.ContExpr)
 	if err != nil {
 		return err
 	}
 	sortSignatureKeys(values)
-	raw, err := json.Marshal(signatureRootSpec{TermName: string(rec.TermName), ValExprCKs: values, ContExprCK: contKey})
+	rootRaw, err := json.Marshal(signatureRootSpec{
+		TermName: string(rec.TermName), ValExprCKs: values, ContExprCK: contKey,
+	})
 	if err != nil {
 		return err
 	}
-	if _, err = conn.Pgx.Exec(ctx, insert, int64(key), rootKind, raw); err != nil {
+	builders = append(builders, r.client.TermSig.Create().
+		SetID(int64(key)).
+		SetKind(rootKind).
+		SetSpec(jsontext.Value(rootRaw)))
+	if err := r.client.TermSig.CreateBulk(builders...).
+		OnConflictColumns(enttermsig.FieldID).
+		DoNothing().
+		Exec(ctx); err != nil {
 		return err
 	}
-	kind, stored, err := selectSignatureRow(ctx, conn.Pgx, int64(key))
+
+	allKeys := append(leafKeys, int64(key))
+	stored, err := r.client.TermSig.Query().Where(enttermsig.IDIn(allKeys...)).All(ctx)
 	if err != nil {
 		return err
 	}
-	var actual signatureRootSpec
-	if kind != rootKind || decodeSignatureJSON(stored, &actual) != nil || actual.TermName != string(rec.TermName) || actual.ContExprCK != contKey || !equalSignatureKeys(actual.ValExprCKs, values) {
+	storedByKey := make(map[int64]*ent.TermSig, len(stored))
+	for _, node := range stored {
+		storedByKey[node.ID] = node
+	}
+	for i, leafKey := range leafKeys {
+		node := storedByKey[leafKey]
+		if node == nil || node.Kind != leafKind {
+			return fmt.Errorf("signature leaf content conflict at key %d", leafKey)
+		}
+		var expected signatureLeafSpec
+		if err := json.Unmarshal([]byte(builders[i].Mutation().Spec()), &expected); err != nil {
+			return err
+		}
+		var actual signatureLeafSpec
+		if err := decodeSignatureJSON([]byte(node.Spec), &actual); err != nil || actual != expected {
+			return fmt.Errorf("signature leaf content conflict at key %d", leafKey)
+		}
+	}
+	root := storedByKey[int64(key)]
+	if root == nil || root.Kind != rootKind {
+		return fmt.Errorf("signature root content conflict at key %d", key)
+	}
+	var actualRoot signatureRootSpec
+	if err := decodeSignatureJSON([]byte(root.Spec), &actualRoot); err != nil ||
+		actualRoot.TermName != string(rec.TermName) ||
+		actualRoot.ContExprCK != contKey ||
+		!equalSignatureKeys(actualRoot.ValExprCKs, values) {
 		return fmt.Errorf("signature root content conflict at key %d", key)
 	}
 	return nil
 }
 
-func selectSignature(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
-	kind, raw, err := selectSignatureRow(ctx, conn.Pgx, int64(key))
+func (r *repoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
+	ctx = entpgx.WithConn(ctx, conn.Pgx)
+	rootNode, err := r.client.TermSig.Query().Where(enttermsig.ID(int64(key))).Only(ctx)
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
-	if kind != rootKind {
+	if rootNode.Kind != rootKind {
 		return termsig.SigRec{}, fmt.Errorf("signature %d is not a root node", key)
 	}
 	var root signatureRootSpec
-	if err = decodeSignatureJSON(raw, &root); err != nil {
+	if err := decodeSignatureJSON([]byte(rootNode.Spec), &root); err != nil {
 		return termsig.SigRec{}, err
 	}
 	if root.TermName == "" || root.ValExprCKs == nil || root.ContExprCK == 0 {
 		return termsig.SigRec{}, fmt.Errorf("malformed signature root %d", key)
 	}
-	readLeaf := func(k int64) (termvar.VarRec, error) {
-		leafKindDB, data, e := selectSignatureRow(ctx, conn.Pgx, k)
-		if e != nil {
-			return termvar.VarRec{}, e
+	childKeys := append(append([]int64(nil), root.ValExprCKs...), root.ContExprCK)
+	nodes, err := r.client.TermSig.Query().Where(enttermsig.IDIn(childKeys...)).All(ctx)
+	if err != nil {
+		return termsig.SigRec{}, err
+	}
+	nodesByKey := make(map[int64]*ent.TermSig, len(nodes))
+	for _, node := range nodes {
+		nodesByKey[node.ID] = node
+	}
+	readLeaf := func(leafKey int64) (termvar.VarRec, error) {
+		node := nodesByKey[leafKey]
+		if node == nil {
+			return termvar.VarRec{}, fmt.Errorf("signature child %d: %w", leafKey, ent.ErrNotFound)
 		}
-		if leafKindDB != leafKind {
-			return termvar.VarRec{}, fmt.Errorf("signature child %d is not a leaf", k)
+		if node.Kind != leafKind {
+			return termvar.VarRec{}, fmt.Errorf("signature child %d is not a leaf", leafKey)
 		}
-		var v signatureLeafSpec
-		if e := decodeSignatureJSON(data, &v); e != nil {
-			return termvar.VarRec{}, e
+		var spec signatureLeafSpec
+		if err := decodeSignatureJSON([]byte(node.Spec), &spec); err != nil {
+			return termvar.VarRec{}, err
 		}
-		id, e := identity.ConvertFromString(v.TypeID)
-		if e != nil {
-			return termvar.VarRec{}, e
+		id, err := identity.ConvertFromString(spec.TypeID)
+		if err != nil {
+			return termvar.VarRec{}, err
 		}
-		rec := termvar.VarRec{TypeID: id, ExprCK: contkey.ADT(v.ExprCK), ChnlPH: symbol.ADT(v.ChnlPH)}
-		actual, _, e := termsig.LeafContentKey(rec)
-		if e != nil {
-			return termvar.VarRec{}, e
+		rec := termvar.VarRec{TypeID: id, ExprCK: contkey.ADT(spec.ExprCK), ChnlPH: symbol.ADT(spec.ChnlPH)}
+		actual, _, err := termsig.LeafContentKey(rec)
+		if err != nil {
+			return termvar.VarRec{}, err
 		}
-		if int64(actual) != k {
-			return termvar.VarRec{}, fmt.Errorf("signature leaf key mismatch at %d", k)
+		if int64(actual) != leafKey {
+			return termvar.VarRec{}, fmt.Errorf("signature leaf key mismatch at %d", leafKey)
 		}
 		return rec, nil
 	}
@@ -161,8 +190,8 @@ func selectSignature(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsi
 		}
 	}
 	values := make([]termvar.VarRec, len(root.ValExprCKs))
-	for i, k := range root.ValExprCKs {
-		values[i], err = readLeaf(k)
+	for i, leafKey := range root.ValExprCKs {
+		values[i], err = readLeaf(leafKey)
 		if err != nil {
 			return termsig.SigRec{}, err
 		}
@@ -175,7 +204,7 @@ func selectSignature(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsi
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
-	actualKey, _, err := termsig.ContentKey(actual.TermName, actual.ValExprs, actual.ContExpr)
+	actualKey, err := termsig.ContentKey(actual.TermName, actual.ValExprs, actual.ContExpr)
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
@@ -203,32 +232,6 @@ func equalSignatureKeys(a, b []int64) bool {
 		}
 	}
 	return true
-}
-
-func selectSignatureRow(ctx context.Context, conn signatureDBTX, key int64) (int16, []byte, error) {
-	rows, err := conn.Query(ctx, selectSignatureQuery, key)
-	if err != nil {
-		return 0, nil, err
-	}
-	defer rows.Close()
-	if !rows.Next() {
-		if err := rows.Err(); err != nil {
-			return 0, nil, err
-		}
-		return 0, nil, pgx.ErrNoRows
-	}
-	var kind int16
-	var spec []byte
-	if err := rows.Scan(&kind, &spec); err != nil {
-		return 0, nil, err
-	}
-	if rows.Next() {
-		return 0, nil, errors.New("signature query returned multiple rows")
-	}
-	if err := rows.Err(); err != nil {
-		return 0, nil, err
-	}
-	return kind, spec, nil
 }
 
 func decodeSignatureJSON(raw []byte, target any) error {

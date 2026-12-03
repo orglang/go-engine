@@ -71,13 +71,17 @@ VALUES ($1, $2, 2)
 	return nil
 }
 func (dao *daoEnt) GetRecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (termdec.DecRec, error) {
-	var termID string
 	const selectTermID = `
 SELECT desc_id
 FROM pool_desc_binds
 WHERE desc_qn = $1
 `
-	err := conn.Pgx.QueryRow(ctx, selectTermID, uniqsym.ConvertToString(qn)).Scan(&termID)
+	rows, err := conn.Pgx.Query(ctx, selectTermID, uniqsym.ConvertToString(qn))
+	if err != nil {
+		return termdec.DecRec{}, err
+	}
+	defer rows.Close()
+	termID, err := pgx.CollectExactlyOneRow(rows, pgx.RowTo[string])
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
@@ -109,7 +113,7 @@ WHERE desc_qn = $1
 }
 
 func (dao *daoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
-	return selectTermSig(ctx, conn, int64(key))
+	return selectTermSig(ctx, conn, key)
 }
 func (dao *daoEnt) GetQNByID(ctx context.Context, conn tx.Conn, id identity.ADT) (uniqsym.ADT, error) {
 	const query = `

@@ -43,13 +43,13 @@ type signatureRootSpec struct {
 	ContExprCK int64   `json:"cont_expr_ck"`
 }
 
-func insertTermSig(ctx context.Context, conn tx.Conn, rec termsig.SigRec) error {
-	key, _, err := termsig.ContentKey(rec.TermName, rec.ValExprs, rec.ContExpr)
+func insertTermSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec termsig.SigRec) error {
+	actualKey, _, err := termsig.ContentKey(rec.TermName, rec.ValExprs, rec.ContExpr)
 	if err != nil {
 		return err
 	}
-	if key != rec.SigCK {
-		return fmt.Errorf("signature key mismatch: got %d, want %d", rec.SigCK, key)
+	if actualKey != key {
+		return fmt.Errorf("signature key mismatch: got %d, want %d", key, actualKey)
 	}
 	insert := `INSERT INTO ` + signatureTable + ` (sig_ck, kind, spec) VALUES ($1,$2,$3) ON CONFLICT (sig_ck) DO NOTHING`
 	insertLeaf := func(v termvar.VarRec) (int64, error) {
@@ -91,16 +91,16 @@ func insertTermSig(ctx context.Context, conn tx.Conn, rec termsig.SigRec) error 
 	if err != nil {
 		return err
 	}
-	if _, err = conn.Pgx.Exec(ctx, insert, int64(rec.SigCK), rootKind, raw); err != nil {
+	if _, err = conn.Pgx.Exec(ctx, insert, int64(key), rootKind, raw); err != nil {
 		return err
 	}
-	kind, stored, err := selectSignatureRow(ctx, conn.Pgx, signatureTable, int64(rec.SigCK))
+	kind, stored, err := selectSignatureRow(ctx, conn.Pgx, signatureTable, int64(key))
 	if err != nil {
 		return err
 	}
 	var actual signatureRootSpec
 	if kind != rootKind || decodeSignatureJSON(stored, &actual) != nil || actual.TermName != string(rec.TermName) || actual.ContExprCK != contKey || !equalSignatureKeys(actual.ValExprCKs, values) {
-		return fmt.Errorf("signature root content conflict at key %d", rec.SigCK)
+		return fmt.Errorf("signature root content conflict at key %d", key)
 	}
 	return nil
 }
@@ -166,8 +166,10 @@ func selectTermSig(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
-	if actual.SigCK != key {
-		return termsig.SigRec{}, fmt.Errorf("signature root key mismatch: got %d, want %d", actual.SigCK, key)
+	actualKey, _, err := termsig.ContentKey(actual.TermName, actual.ValExprs, actual.ContExpr)
+	if err != nil { return termsig.SigRec{}, err }
+	if actualKey != key {
+		return termsig.SigRec{}, fmt.Errorf("signature root key mismatch: got %d, want %d", actualKey, key)
 	}
 	return actual, nil
 }

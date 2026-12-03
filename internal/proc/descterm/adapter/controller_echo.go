@@ -86,7 +86,7 @@ func (h *controllerEcho) GetProcessDeclaration(c *echo.Context, id string, _ web
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	dec, err := h.api.GetDecByID(c.Request().Context(), termID)
+	dec, err := h.api.RetrieveDecByID(c.Request().Context(), termID)
 	if err != nil {
 		return err
 	}
@@ -98,7 +98,7 @@ func (h *controllerEcho) GetProcessDefinition(c *echo.Context, id string, _ weba
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	spec, err := h.api.GetDefByID(c.Request().Context(), termID)
+	spec, err := h.api.RetrieveDefByID(c.Request().Context(), termID)
 	if err != nil {
 		if errors.Is(err, core.ErrDefinitionMissing) || errors.Is(err, core.ErrTermDoesNotExist) {
 			return echo.NewHTTPError(http.StatusNotFound, err.Error())

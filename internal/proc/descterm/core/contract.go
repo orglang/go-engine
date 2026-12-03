@@ -36,6 +36,7 @@ type SigRepo interface {
 }
 
 type DefRepo interface {
+	AddDef(context.Context, tx.Conn, identity.ADT, identity.ADT) error
 	GetDefByID(context.Context, tx.Conn, identity.ADT) (DefRec, error)
 	SetDefExprCK(context.Context, tx.Conn, identity.ADT, contkey.ADT) error
 }

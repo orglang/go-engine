@@ -18,6 +18,16 @@ type defDTO struct {
 	ExprCK int64 `db:"expr_ck"`
 }
 
+// AddDef initializes the Definition slot. The current schema stores that slot as
+// the nullable expr_ck column on the declaration row, which DecRepo.AddDec creates.
+func (r *repoEnt) AddDef(ctx context.Context, conn tx.Conn, termID, descID identity.ADT) error {
+	var exists bool
+	err := conn.Pgx.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM pool_desc_terms WHERE term_id=$1 AND desc_id=$2 AND expr_ck IS NULL)`, termID.String(), descID.String()).Scan(&exists)
+	if err != nil { return err }
+	if !exists { return descterm.ErrTermMissing(termID) }
+	return nil
+}
+
 func (r *repoEnt) GetDefByID(ctx context.Context, conn tx.Conn, termID identity.ADT) (descterm.DefRec, error) {
 	if termID.IsEmpty() { return descterm.DefRec{}, identity.ErrEmpty }
 	rows, err := conn.Pgx.Query(ctx, `SELECT term_id, desc_id, COALESCE(expr_ck, 0) AS expr_ck FROM pool_desc_terms WHERE term_id = $1`, termID.String())

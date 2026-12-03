@@ -17,6 +17,7 @@ import (
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/lib/tx"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
 func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, sig termsig.SigRec) error {
@@ -245,3 +246,5 @@ func decodeSignatureJSON(raw []byte, target any) error {
 	}
 	return nil
 }
+
+var _ descterm.SigRepo = (*repoEnt)(nil)

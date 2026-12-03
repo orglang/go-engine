@@ -4,13 +4,12 @@ import (
 	"context"
 	"fmt"
 
-	entbase "entgo.io/ent"
-
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	procent "orglang/go-engine/internal/proc/ent"
 	entdescterm "orglang/go-engine/internal/proc/ent/descterm"
 )
 
@@ -19,7 +18,7 @@ func (r *repoEnt) AddDef(ctx context.Context, conn tx.Conn, termID, descID ident
 	_, err := r.client.DescTerm.Query().
 		Where(entdescterm.ID(termID.String()), entdescterm.DescID(descID.String()), entdescterm.ExprCkIsNil()).
 		Only(ctx)
-	if entbase.IsNotFound(err) {
+	if procent.IsNotFound(err) {
 		return descterm.ErrTermMissing(termID)
 	}
 	return err
@@ -32,7 +31,7 @@ func (r *repoEnt) GetDefByID(ctx context.Context, conn tx.Conn, termID identity.
 	ctx = entpgx.WithConn(ctx, conn.Pgx)
 	term, err := r.client.DescTerm.Query().Where(entdescterm.ID(termID.String())).Only(ctx)
 	if err != nil {
-		if entbase.IsNotFound(err) {
+		if procent.IsNotFound(err) {
 			return descterm.DefRec{}, descterm.ErrTermMissing(termID)
 		}
 		return descterm.DefRec{}, err

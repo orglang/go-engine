@@ -60,6 +60,7 @@ var Package = do.Package(
 		}
 		return core.NewService(dec, sig, def, expr, root, types, txr), nil
 	}),
+	// Register the generated HTTP contract separately from the concrete Echo handler.
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		controller, err := do.Invoke[*controllerEcho](i)
 		if err != nil {

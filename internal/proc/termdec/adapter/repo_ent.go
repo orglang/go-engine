@@ -41,7 +41,7 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec,
 	if err := insertTermSig(ctx, conn, rec.SigCK, sig); err != nil {
 		return err
 	}
-	_, err := conn.Pgx.Exec(ctx, `INSERT INTO proc_term_decs (term_id,desc_id,sig_ck) VALUES ($1,$2,$3)`, rec.TermID.String(), rec.DescRef.DescID.String(), int64(rec.SigCK))
+	_, err = conn.Pgx.Exec(ctx, `INSERT INTO proc_term_decs (term_id,desc_id,sig_ck) VALUES ($1,$2,$3)`, rec.TermID.String(), rec.DescRef.DescID.String(), int64(rec.SigCK))
 	if err != nil {
 		if ok, e := classifyPGError(err, termdec.ErrAlreadyExists); ok {
 			return e

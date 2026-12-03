@@ -13,11 +13,11 @@ import (
 
 type API interface {
 	CreateDec(context.Context, descroot.RootRef, termsig.SigSpec) (identity.ADT, descroot.RootRef, error)
-	GetDecByID(context.Context, identity.ADT) (DecSpec, error)
-	GetDecByQN(context.Context, uniqsym.ADT) (DecSpec, error)
-	GetDecsByIDs(context.Context, []identity.ADT) ([]DecSpec, error)
+	RetrieveDecByID(context.Context, identity.ADT) (DecSpec, error)
+	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecSpec, error)
+	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecSpec, error)
 	CreateDef(context.Context, descroot.RootRef, identity.ADT, ExprSpec) (descroot.RootRef, error)
-	GetDefByID(context.Context, identity.ADT) (DefSpec, error)
+	RetrieveDefByID(context.Context, identity.ADT) (DefSpec, error)
 }
 
 type DecRepo interface {

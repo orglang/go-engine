@@ -35,7 +35,7 @@ run = [
 description = "Verify generated sources, formatting, lint, and analysis"
 depends = ["specs:gate"]
 run = [
-  # Keep runtime tests in the test workflow rather than the source-generation gate.
+  # Runtime tests are intentionally out of scope for the source-generation gate.
   { task = "sources:prepare" },
   "git status --short -- ':(glob)**/*.gen.go' ':(glob)**/ent/**'",
   "test -z \"$(git status --porcelain -- ':(glob)**/*.gen.go' ':(glob)**/ent/**')\"",

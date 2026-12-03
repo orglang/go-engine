@@ -133,7 +133,8 @@ CREATE TABLE proc_term_sigs (
 CREATE TABLE proc_term_decs (
     term_id varchar UNIQUE NOT NULL,
     desc_id varchar NOT NULL,
-    sig_ck bigint NOT NULL
+    sig_ck bigint NOT NULL,
+    expr_ck bigint
 );
 
 CREATE TABLE proc_term_exprs (

@@ -27,13 +27,13 @@ const (
 	leafKind int16 = 2
 )
 
-type signatureLeafSpec struct {
+type sigLeafSpec struct {
 	TypeID string `json:"type_id"`
 	ExprCK int64  `json:"expr_ck"`
 	ChnlPH string `json:"chnl_ph"`
 }
 
-type signatureRootSpec struct {
+type sigRootSpec struct {
 	TermName   string  `json:"term_name"`
 	ValExprCKs []int64 `json:"val_expr_cks"`
 	ContExprCK int64   `json:"cont_expr_ck"`
@@ -45,18 +45,18 @@ func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 		return err
 	}
 	if actualKey != key {
-		return fmt.Errorf("signature key mismatch: got %d, want %d", key, actualKey)
+		return fmt.Errorf("sig key mismatch: got %d, want %d", key, actualKey)
 	}
 	ctx = entpgx.WithConn(ctx, conn.Pgx)
 	builders := make([]*ent.TermSigCreate, 0, len(rec.ValExprs)+2)
 	leafKeys := make([]int64, 0, len(rec.ValExprs)+1)
-	expectedLeaves := make([]signatureLeafSpec, 0, len(rec.ValExprs)+1)
+	expectedLeaves := make([]sigLeafSpec, 0, len(rec.ValExprs)+1)
 	addLeaf := func(v termvar.VarRec) (int64, error) {
 		leafKey, _, err := termsig.LeafContentKey(v)
 		if err != nil {
 			return 0, err
 		}
-		spec := signatureLeafSpec{TypeID: v.TypeID.String(), ExprCK: int64(v.ExprCK), ChnlPH: string(v.ChnlPH)}
+		spec := sigLeafSpec{TypeID: v.TypeID.String(), ExprCK: int64(v.ExprCK), ChnlPH: string(v.ChnlPH)}
 		raw, err := json.Marshal(spec)
 		if err != nil {
 			return 0, err
@@ -80,8 +80,8 @@ func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 	if err != nil {
 		return err
 	}
-	sortSignatureKeys(values)
-	rootRaw, err := json.Marshal(signatureRootSpec{
+	sortSigKeys(values)
+	rootRaw, err := json.Marshal(sigRootSpec{
 		TermName: string(rec.TermName), ValExprCKs: values, ContExprCK: contKey,
 	})
 	if err != nil {
@@ -110,23 +110,23 @@ func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 	for i, leafKey := range leafKeys {
 		node := storedByKey[leafKey]
 		if node == nil || node.Kind != leafKind {
-			return fmt.Errorf("signature leaf content conflict at key %d", leafKey)
+			return fmt.Errorf("sig leaf content conflict at key %d", leafKey)
 		}
-		var actual signatureLeafSpec
-		if err := decodeSignatureJSON([]byte(node.Spec), &actual); err != nil || actual != expectedLeaves[i] {
-			return fmt.Errorf("signature leaf content conflict at key %d", leafKey)
+		var actual sigLeafSpec
+		if err := decodeSigJSON([]byte(node.Spec), &actual); err != nil || actual != expectedLeaves[i] {
+			return fmt.Errorf("sig leaf content conflict at key %d", leafKey)
 		}
 	}
 	root := storedByKey[int64(key)]
 	if root == nil || root.Kind != rootKind {
-		return fmt.Errorf("signature root content conflict at key %d", key)
+		return fmt.Errorf("sig root content conflict at key %d", key)
 	}
-	var actualRoot signatureRootSpec
-	if err := decodeSignatureJSON([]byte(root.Spec), &actualRoot); err != nil ||
+	var actualRoot sigRootSpec
+	if err := decodeSigJSON([]byte(root.Spec), &actualRoot); err != nil ||
 		actualRoot.TermName != string(rec.TermName) ||
 		actualRoot.ContExprCK != contKey ||
-		!equalSignatureKeys(actualRoot.ValExprCKs, values) {
-		return fmt.Errorf("signature root content conflict at key %d", key)
+		!equalSigKeys(actualRoot.ValExprCKs, values) {
+		return fmt.Errorf("sig root content conflict at key %d", key)
 	}
 	return nil
 }
@@ -138,14 +138,14 @@ func (r *repoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 		return termsig.SigRec{}, err
 	}
 	if rootNode.Kind != rootKind {
-		return termsig.SigRec{}, fmt.Errorf("signature %d is not a root node", key)
+		return termsig.SigRec{}, fmt.Errorf("sig %d is not a root node", key)
 	}
-	var root signatureRootSpec
-	if err := decodeSignatureJSON([]byte(rootNode.Spec), &root); err != nil {
+	var root sigRootSpec
+	if err := decodeSigJSON([]byte(rootNode.Spec), &root); err != nil {
 		return termsig.SigRec{}, err
 	}
 	if root.TermName == "" || root.ValExprCKs == nil || root.ContExprCK == 0 {
-		return termsig.SigRec{}, fmt.Errorf("malformed signature root %d", key)
+		return termsig.SigRec{}, fmt.Errorf("malformed sig root %d", key)
 	}
 	childKeys := append(append([]int64(nil), root.ValExprCKs...), root.ContExprCK)
 	nodes, err := r.client.TermSig.Query().Where(enttermsig.IDIn(childKeys...)).All(ctx)
@@ -159,13 +159,13 @@ func (r *repoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 	readLeaf := func(leafKey int64) (termvar.VarRec, error) {
 		node := nodesByKey[leafKey]
 		if node == nil {
-			return termvar.VarRec{}, fmt.Errorf("signature child %d: %w", leafKey, ent.ErrNotFound)
+			return termvar.VarRec{}, fmt.Errorf("sig child %d: %w", leafKey, ent.ErrNotFound)
 		}
 		if node.Kind != leafKind {
-			return termvar.VarRec{}, fmt.Errorf("signature child %d is not a leaf", leafKey)
+			return termvar.VarRec{}, fmt.Errorf("sig child %d is not a leaf", leafKey)
 		}
-		var spec signatureLeafSpec
-		if err := decodeSignatureJSON([]byte(node.Spec), &spec); err != nil {
+		var spec sigLeafSpec
+		if err := decodeSigJSON([]byte(node.Spec), &spec); err != nil {
 			return termvar.VarRec{}, err
 		}
 		id, err := identity.ConvertFromString(spec.TypeID)
@@ -178,13 +178,13 @@ func (r *repoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 			return termvar.VarRec{}, err
 		}
 		if int64(actual) != leafKey {
-			return termvar.VarRec{}, fmt.Errorf("signature leaf key mismatch at %d", leafKey)
+			return termvar.VarRec{}, fmt.Errorf("sig leaf key mismatch at %d", leafKey)
 		}
 		return rec, nil
 	}
 	for i := 1; i < len(root.ValExprCKs); i++ {
 		if root.ValExprCKs[i-1] >= root.ValExprCKs[i] {
-			return termsig.SigRec{}, errors.New("signature value leaf keys are not canonical")
+			return termsig.SigRec{}, errors.New("sig value leaf keys are not canonical")
 		}
 	}
 	values := make([]termvar.VarRec, len(root.ValExprCKs))
@@ -207,12 +207,12 @@ func (r *repoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 		return termsig.SigRec{}, err
 	}
 	if actualKey != key {
-		return termsig.SigRec{}, fmt.Errorf("signature root key mismatch: got %d, want %d", actualKey, key)
+		return termsig.SigRec{}, fmt.Errorf("sig root key mismatch: got %d, want %d", actualKey, key)
 	}
 	return actual, nil
 }
 
-func sortSignatureKeys(values []int64) {
+func sortSigKeys(values []int64) {
 	for i := 1; i < len(values); i++ {
 		for j := i; j > 0 && values[j] < values[j-1]; j-- {
 			values[j], values[j-1] = values[j-1], values[j]
@@ -220,7 +220,7 @@ func sortSignatureKeys(values []int64) {
 	}
 }
 
-func equalSignatureKeys(a, b []int64) bool {
+func equalSigKeys(a, b []int64) bool {
 	if len(a) != len(b) {
 		return false
 	}
@@ -232,7 +232,7 @@ func equalSignatureKeys(a, b []int64) bool {
 	return true
 }
 
-func decodeSignatureJSON(raw []byte, target any) error {
+func decodeSigJSON(raw []byte, target any) error {
 	decoder := json.NewDecoder(bytes.NewReader(raw))
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(target); err != nil {

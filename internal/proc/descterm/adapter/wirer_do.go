@@ -30,8 +30,5 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err := termdef.RegisterGeneratedRoutes(server, defController); err != nil {
 		return err
 	}
-	if err := termdec.RegisterPresenterRoutes(server, decPresenter); err != nil {
-		return err
-	}
-	return nil
+	return termdec.RegisterPresenterRoutes(server, decPresenter)
 }

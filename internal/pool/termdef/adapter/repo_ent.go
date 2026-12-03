@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"encoding/json/jsontext"
-	"fmt"
 	"errors"
+	"fmt"
 	"log/slog"
 	"reflect"
 
@@ -165,4 +165,3 @@ WITH RECURSIVE expr_tree AS (
 SELECT expr_ck, sup_expr_ck, kind, spec
 FROM expr_tree
 `
-

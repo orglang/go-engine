@@ -26,7 +26,7 @@ func (r *repoEnt) AddDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec)
 	ctx = entpgx.WithConn(ctx, conn.Pgx)
 	_, err := r.client.DescTerm.Create().
 		SetID(rec.TermID.String()).
-		SetDescID(rec.DescRef.DescID.String()).
+		SetDescID(rec.DescID.String()).
 		SetSigCk(int64(rec.SigCK)).
 		Save(ctx)
 	if err != nil {
@@ -170,10 +170,11 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 			return nil, err
 		}
 		out = append(out, descterm.DecRec{
+			DescID: descID,
+			DescRN: seqnum.ConvertFromInt(root.DescRn),
 			TermID: id,
 			TermQN: qn,
-			DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(root.DescRn)},
-			SigCK: sigCK,
+			SigCK:  sigCK,
 		})
 	}
 	return out, nil

@@ -16,10 +16,8 @@ type DecRec struct {
 	DescRef descroot.RootRef
 	TermQN uniqsym.ADT
 	SigCK contkey.ADT
-	SigRec termsig.Rec
 }
 
-// DecSnap is the expanded read model retained for the existing API shape.
 type DecSnap struct {
 	TermID identity.ADT
 	DescRef descroot.RootRef

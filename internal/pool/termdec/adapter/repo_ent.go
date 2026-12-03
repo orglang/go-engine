@@ -20,8 +20,6 @@ import (
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/ent"
-	descrootent "orglang/go-engine/internal/pool/ent/descroot"
-	termdecent "orglang/go-engine/internal/pool/ent/termdec"
 	termdec "orglang/go-engine/internal/pool/termdec/core"
 )
 
@@ -71,45 +69,40 @@ VALUES ($1, $2, 2)
 	return nil
 }
 func (dao *daoEnt) GetRecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (termdec.DecRec, error) {
-	const selectTermID = `
-SELECT desc_id
-FROM pool_desc_binds
-WHERE desc_qn = $1
+	const query = `
+SELECT d.term_id, d.desc_id, r.desc_rn, d.sig_ck
+FROM pool_desc_binds AS b
+JOIN pool_term_decs AS d ON d.term_id = b.desc_id
+JOIN pool_desc_roots AS r ON r.desc_id = d.desc_id
+WHERE b.desc_qn = $1
+  AND b.kind = 2
 `
-	rows, err := conn.Pgx.Query(ctx, selectTermID, uniqsym.ConvertToString(qn))
+	rows, err := conn.Pgx.Query(ctx, query, uniqsym.ConvertToString(qn))
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
 	defer rows.Close()
-	termID, err := pgx.CollectExactlyOneRow(rows, pgx.RowTo[string])
+	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[DecRec])
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
-
-	txCtx := entpgx.WithConn(ctx, conn.Pgx)
-	declaration, err := dao.client.TermDec.Query().Where(termdecent.ID(termID)).Only(txCtx)
-	if err != nil {
-		if ent.IsNotFound(err) {
-			return termdec.DecRec{}, pgx.ErrNoRows
-		}
-		return termdec.DecRec{}, err
-	}
-	root, err := dao.client.DescRoot.Query().Where(descrootent.ID(declaration.DescID)).Only(txCtx)
-	if err != nil {
-		if ent.IsNotFound(err) {
-			return termdec.DecRec{}, pgx.ErrNoRows
-		}
-		return termdec.DecRec{}, err
-	}
-	id, err := identity.ConvertFromString(declaration.ID)
+	id, err := identity.ConvertFromString(dto.TermID)
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
-	descID, err := identity.ConvertFromString(declaration.DescID)
+	descID, err := identity.ConvertFromString(dto.DescID)
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
-	return termdec.DecRec{TermQN: qn, TermID: id, DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(root.DescRn)}, SigCK: contkey.ADT(declaration.SigCk)}, nil
+	return termdec.DecRec{
+		TermQN: qn,
+		TermID: id,
+		DescRef: descroot.RootRef{
+			DescID: descID,
+			DescRN: seqnum.ConvertFromInt(dto.DescRN),
+		},
+		SigCK: contkey.ADT(dto.SigCK),
+	}, nil
 }
 
 func (dao *daoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {

@@ -16,7 +16,7 @@ func (TermSig) Fields() []ent.Field {
 	return []ent.Field{
 		field.Int64("id").StorageKey("sig_ck").Unique().Immutable(),
 		field.Int16("kind"),
-		field.JSON("spec", json.RawMessage{}).Optional(),
+		field.JSON("spec", json.RawMessage{}),
 	}
 }
 

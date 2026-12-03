@@ -62,7 +62,9 @@ var Package = do.Package(
 	}),
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		controller, err := do.Invoke[*controllerEcho](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		return controller, nil
 	}),
 	do.Lazy[*controllerEcho](func(i do.Injector) (*controllerEcho, error) {

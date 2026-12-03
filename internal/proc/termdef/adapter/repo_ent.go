@@ -35,7 +35,7 @@ var _ termdef.Repo = (*daoEnt)(nil)
 
 func (dao *daoEnt) SetExprCK(ctx context.Context, conn tx.Conn, termID identity.ADT, exprCK contkey.ADT) error {
 	const query = `
-UPDATE proc_desc_terms
+UPDATE proc_term_decs
 SET expr_ck = $1
 WHERE term_id = $2
   AND expr_ck IS NULL
@@ -56,7 +56,7 @@ func (dao *daoEnt) GetRecByID(ctx context.Context, conn tx.Conn, termID identity
 	}
 	const query = `
 SELECT pd.term_id, pd.desc_id, COALESCE(pd.expr_ck, 0) AS expr_ck
-FROM proc_desc_terms AS pd
+FROM proc_term_decs AS pd
 WHERE pd.term_id = $1
 `
 	rows, err := conn.Pgx.Query(ctx, query, termID.String())

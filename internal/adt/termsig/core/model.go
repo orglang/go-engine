@@ -20,7 +20,6 @@ type SigSpec struct {
 
 // SigRec is the resolved, immutable signature value.
 type SigRec struct {
-	SigCK    contkey.ADT
 	TermName symbol.ADT
 	ValExprs []termvar.VarRec
 	ContExpr termvar.VarRec
@@ -76,13 +75,12 @@ func ContentKey(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (
 	}{string(name), keys, int64(contKey)})
 }
 
-// NewSigRec validates and assigns the root content key.
+// NewSigRec validates and copies the resolved signature record.
 func NewSigRec(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (SigRec, error) {
-	key, _, err := ContentKey(name, values, cont)
-	if err != nil {
+	if _, _, err := ContentKey(name, values, cont); err != nil {
 		return SigRec{}, err
 	}
 	copied := append([]termvar.VarRec(nil), values...)
-	return SigRec{SigCK: key, TermName: name, ValExprs: copied, ContExpr: cont}, nil
+	return SigRec{TermName: name, ValExprs: copied, ContExpr: cont}, nil
 }
 

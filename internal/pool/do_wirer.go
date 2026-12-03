@@ -11,10 +11,10 @@ import (
 	"orglang/go-engine/internal/lib/wp"
 	descrootadapter "orglang/go-engine/internal/pool/descroot/adapter"
 	"orglang/go-engine/internal/pool/ent"
+	descterm "orglang/go-engine/internal/pool/descterm/adapter"
 	execcomm "orglang/go-engine/internal/pool/execcomm/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/adapter"
 	execvar "orglang/go-engine/internal/pool/execvar/adapter"
-	descterm "orglang/go-engine/internal/pool/descterm/adapter"
 	typedef "orglang/go-engine/internal/pool/typedef/adapter"
 )
 

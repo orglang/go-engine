@@ -80,12 +80,6 @@ func (s *service) GetDecsByIDs(ctx context.Context, ids []identity.ADT) ([]DecSp
 	})
 }
 
-func (s *service) GetDecIDs(ctx context.Context) ([]identity.ADT, error) {
-	return implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) ([]identity.ADT, error) {
-		return s.decRepo.GetDecIDs(txCtx, conn)
-	})
-}
-
 func implicit[T any](ctx context.Context, transactor tx.Transactor, fn func(context.Context, tx.Conn) (T, error)) (T, error) {
 	var value T
 	err := transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {

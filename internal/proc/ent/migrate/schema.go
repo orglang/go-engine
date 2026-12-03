@@ -33,6 +33,19 @@ var (
 		Columns:    ProcDescRootsColumns,
 		PrimaryKey: []*schema.Column{ProcDescRootsColumns[0]},
 	}
+	// ProcDescTermsColumns holds the columns for the "proc_desc_terms" table.
+	ProcDescTermsColumns = []*schema.Column{
+		{Name: "term_id", Type: field.TypeString},
+		{Name: "desc_id", Type: field.TypeString},
+		{Name: "sig_ck", Type: field.TypeInt64},
+		{Name: "expr_ck", Type: field.TypeInt64, Nullable: true},
+	}
+	// ProcDescTermsTable holds the schema information for the "proc_desc_terms" table.
+	ProcDescTermsTable = &schema.Table{
+		Name:       "proc_desc_terms",
+		Columns:    ProcDescTermsColumns,
+		PrimaryKey: []*schema.Column{ProcDescTermsColumns[0]},
+	}
 	// ProcExecCommsColumns holds the columns for the "proc_exec_comms" table.
 	ProcExecCommsColumns = []*schema.Column{
 		{Name: "comm_id", Type: field.TypeString, Unique: true},
@@ -60,19 +73,6 @@ var (
 		Name:       "proc_exec_evals",
 		Columns:    ProcExecEvalsColumns,
 		PrimaryKey: []*schema.Column{ProcExecEvalsColumns[0]},
-	}
-	// ProcDescTermsColumns holds the columns for the "proc_desc_terms" table.
-	ProcDescTermsColumns = []*schema.Column{
-		{Name: "term_id", Type: field.TypeString},
-		{Name: "desc_id", Type: field.TypeString},
-		{Name: "sig_ck", Type: field.TypeInt64},
-		{Name: "expr_ck", Type: field.TypeInt64, Nullable: true},
-	}
-	// ProcDescTermsTable holds the schema information for the "proc_desc_terms" table.
-	ProcDescTermsTable = &schema.Table{
-		Name:       "proc_desc_terms",
-		Columns:    ProcDescTermsColumns,
-		PrimaryKey: []*schema.Column{ProcDescTermsColumns[0]},
 	}
 	// ProcTermExprsColumns holds the columns for the "proc_term_exprs" table.
 	ProcTermExprsColumns = []*schema.Column{
@@ -128,9 +128,9 @@ var (
 	Tables = []*schema.Table{
 		ProcDescBindsTable,
 		ProcDescRootsTable,
+		ProcDescTermsTable,
 		ProcExecCommsTable,
 		ProcExecEvalsTable,
-		ProcDescTermsTable,
 		ProcTermExprsTable,
 		ProcTermSigsTable,
 		ProcTypeDefsTable,
@@ -145,14 +145,14 @@ func init() {
 	ProcDescRootsTable.Annotation = &entsql.Annotation{
 		Table: "proc_desc_roots",
 	}
+	ProcDescTermsTable.Annotation = &entsql.Annotation{
+		Table: "proc_desc_terms",
+	}
 	ProcExecCommsTable.Annotation = &entsql.Annotation{
 		Table: "proc_exec_comms",
 	}
 	ProcExecEvalsTable.Annotation = &entsql.Annotation{
 		Table: "proc_exec_evals",
-	}
-	ProcDescTermsTable.Annotation = &entsql.Annotation{
-		Table: "proc_desc_terms",
 	}
 	ProcTermExprsTable.Annotation = &entsql.Annotation{
 		Table: "proc_term_exprs",

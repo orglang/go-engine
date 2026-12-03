@@ -4,15 +4,15 @@ package ent
 
 import (
 	"fmt"
-	"orglang/go-engine/internal/pool/ent/termdec"
+	"orglang/go-engine/internal/pool/ent/descterm"
 	"strings"
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 )
 
-// TermDec is the model entity for the TermDec schema.
-type TermDec struct {
+// DescTerm is the model entity for the DescTerm schema.
+type DescTerm struct {
 	config `json:"-"`
 	// ID of the ent.
 	ID string `json:"id,omitempty"`
@@ -26,13 +26,13 @@ type TermDec struct {
 }
 
 // scanValues returns the types for scanning values from sql.Rows.
-func (*TermDec) scanValues(columns []string) ([]any, error) {
+func (*DescTerm) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case termdec.FieldSigCk, termdec.FieldExprCk:
+		case descterm.FieldSigCk, descterm.FieldExprCk:
 			values[i] = new(sql.NullInt64)
-		case termdec.FieldID, termdec.FieldDescID:
+		case descterm.FieldID, descterm.FieldDescID:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -42,32 +42,32 @@ func (*TermDec) scanValues(columns []string) ([]any, error) {
 }
 
 // assignValues assigns the values that were returned from sql.Rows (after scanning)
-// to the TermDec fields.
-func (_m *TermDec) assignValues(columns []string, values []any) error {
+// to the DescTerm fields.
+func (_m *DescTerm) assignValues(columns []string, values []any) error {
 	if m, n := len(values), len(columns); m < n {
 		return fmt.Errorf("mismatch number of scan values: %d != %d", m, n)
 	}
 	for i := range columns {
 		switch columns[i] {
-		case termdec.FieldID:
+		case descterm.FieldID:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value.Valid {
 				_m.ID = value.String
 			}
-		case termdec.FieldDescID:
+		case descterm.FieldDescID:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field desc_id", values[i])
 			} else if value.Valid {
 				_m.DescID = value.String
 			}
-		case termdec.FieldSigCk:
+		case descterm.FieldSigCk:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field sig_ck", values[i])
 			} else if value.Valid {
 				_m.SigCk = value.Int64
 			}
-		case termdec.FieldExprCk:
+		case descterm.FieldExprCk:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field expr_ck", values[i])
 			} else if value.Valid {
@@ -80,34 +80,34 @@ func (_m *TermDec) assignValues(columns []string, values []any) error {
 	return nil
 }
 
-// Value returns the ent.Value that was dynamically selected and assigned to the TermDec.
+// Value returns the ent.Value that was dynamically selected and assigned to the DescTerm.
 // This includes values selected through modifiers, order, etc.
-func (_m *TermDec) Value(name string) (ent.Value, error) {
+func (_m *DescTerm) Value(name string) (ent.Value, error) {
 	return _m.selectValues.Get(name)
 }
 
-// Update returns a builder for updating this TermDec.
-// Note that you need to call TermDec.Unwrap() before calling this method if this TermDec
+// Update returns a builder for updating this DescTerm.
+// Note that you need to call DescTerm.Unwrap() before calling this method if this DescTerm
 // was returned from a transaction, and the transaction was committed or rolled back.
-func (_m *TermDec) Update() *TermDecUpdateOne {
-	return NewTermDecClient(_m.config).UpdateOne(_m)
+func (_m *DescTerm) Update() *DescTermUpdateOne {
+	return NewDescTermClient(_m.config).UpdateOne(_m)
 }
 
-// Unwrap unwraps the TermDec entity that was returned from a transaction after it was closed,
+// Unwrap unwraps the DescTerm entity that was returned from a transaction after it was closed,
 // so that all future queries will be executed through the driver which created the transaction.
-func (_m *TermDec) Unwrap() *TermDec {
+func (_m *DescTerm) Unwrap() *DescTerm {
 	_tx, ok := _m.config.driver.(*txDriver)
 	if !ok {
-		panic("ent: TermDec is not a transactional entity")
+		panic("ent: DescTerm is not a transactional entity")
 	}
 	_m.config.driver = _tx.drv
 	return _m
 }
 
 // String implements the fmt.Stringer.
-func (_m *TermDec) String() string {
+func (_m *DescTerm) String() string {
 	var builder strings.Builder
-	builder.WriteString("TermDec(")
+	builder.WriteString("DescTerm(")
 	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("desc_id=")
 	builder.WriteString(_m.DescID)
@@ -121,5 +121,5 @@ func (_m *TermDec) String() string {
 	return builder.String()
 }
 
-// TermDecs is a parsable slice of TermDec.
-type TermDecs []*TermDec
+// DescTerms is a parsable slice of DescTerm.
+type DescTerms []*DescTerm

@@ -6,35 +6,35 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"orglang/go-engine/internal/pool/ent/predicate"
-	"orglang/go-engine/internal/pool/ent/termdec"
+	"orglang/go-engine/internal/proc/ent/descterm"
+	"orglang/go-engine/internal/proc/ent/predicate"
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 )
 
-// TermDecUpdate is the builder for updating TermDec entities.
-type TermDecUpdate struct {
+// DescTermUpdate is the builder for updating DescTerm entities.
+type DescTermUpdate struct {
 	config
 	hooks    []Hook
-	mutation *TermDecMutation
+	mutation *DescTermMutation
 }
 
-// Where appends a list predicates to the TermDecUpdate builder.
-func (_u *TermDecUpdate) Where(ps ...predicate.TermDec) *TermDecUpdate {
+// Where appends a list predicates to the DescTermUpdate builder.
+func (_u *DescTermUpdate) Where(ps ...predicate.DescTerm) *DescTermUpdate {
 	_u.mutation.Where(ps...)
 	return _u
 }
 
 // SetDescID sets the "desc_id" field.
-func (_u *TermDecUpdate) SetDescID(v string) *TermDecUpdate {
+func (_u *DescTermUpdate) SetDescID(v string) *DescTermUpdate {
 	_u.mutation.SetDescID(v)
 	return _u
 }
 
 // SetNillableDescID sets the "desc_id" field if the given value is not nil.
-func (_u *TermDecUpdate) SetNillableDescID(v *string) *TermDecUpdate {
+func (_u *DescTermUpdate) SetNillableDescID(v *string) *DescTermUpdate {
 	if v != nil {
 		_u.SetDescID(*v)
 	}
@@ -42,14 +42,14 @@ func (_u *TermDecUpdate) SetNillableDescID(v *string) *TermDecUpdate {
 }
 
 // SetExprCk sets the "expr_ck" field.
-func (_u *TermDecUpdate) SetExprCk(v int64) *TermDecUpdate {
+func (_u *DescTermUpdate) SetExprCk(v int64) *DescTermUpdate {
 	_u.mutation.ResetExprCk()
 	_u.mutation.SetExprCk(v)
 	return _u
 }
 
 // SetNillableExprCk sets the "expr_ck" field if the given value is not nil.
-func (_u *TermDecUpdate) SetNillableExprCk(v *int64) *TermDecUpdate {
+func (_u *DescTermUpdate) SetNillableExprCk(v *int64) *DescTermUpdate {
 	if v != nil {
 		_u.SetExprCk(*v)
 	}
@@ -57,29 +57,29 @@ func (_u *TermDecUpdate) SetNillableExprCk(v *int64) *TermDecUpdate {
 }
 
 // AddExprCk adds value to the "expr_ck" field.
-func (_u *TermDecUpdate) AddExprCk(v int64) *TermDecUpdate {
+func (_u *DescTermUpdate) AddExprCk(v int64) *DescTermUpdate {
 	_u.mutation.AddExprCk(v)
 	return _u
 }
 
 // ClearExprCk clears the value of the "expr_ck" field.
-func (_u *TermDecUpdate) ClearExprCk() *TermDecUpdate {
+func (_u *DescTermUpdate) ClearExprCk() *DescTermUpdate {
 	_u.mutation.ClearExprCk()
 	return _u
 }
 
-// Mutation returns the TermDecMutation object of the builder.
-func (_u *TermDecUpdate) Mutation() *TermDecMutation {
+// Mutation returns the DescTermMutation object of the builder.
+func (_u *DescTermUpdate) Mutation() *DescTermMutation {
 	return _u.mutation
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
-func (_u *TermDecUpdate) Save(ctx context.Context) (int, error) {
+func (_u *DescTermUpdate) Save(ctx context.Context) (int, error) {
 	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (_u *TermDecUpdate) SaveX(ctx context.Context) int {
+func (_u *DescTermUpdate) SaveX(ctx context.Context) int {
 	affected, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
@@ -88,20 +88,20 @@ func (_u *TermDecUpdate) SaveX(ctx context.Context) int {
 }
 
 // Exec executes the query.
-func (_u *TermDecUpdate) Exec(ctx context.Context) error {
+func (_u *DescTermUpdate) Exec(ctx context.Context) error {
 	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (_u *TermDecUpdate) ExecX(ctx context.Context) {
+func (_u *DescTermUpdate) ExecX(ctx context.Context) {
 	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
-func (_u *TermDecUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(termdec.Table, termdec.Columns, sqlgraph.NewFieldSpec(termdec.FieldID, field.TypeString))
+func (_u *DescTermUpdate) sqlSave(ctx context.Context) (_node int, err error) {
+	_spec := sqlgraph.NewUpdateSpec(descterm.Table, descterm.Columns, sqlgraph.NewFieldSpec(descterm.FieldID, field.TypeString))
 	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -110,20 +110,20 @@ func (_u *TermDecUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.DescID(); ok {
-		_spec.SetField(termdec.FieldDescID, field.TypeString, value)
+		_spec.SetField(descterm.FieldDescID, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.ExprCk(); ok {
-		_spec.SetField(termdec.FieldExprCk, field.TypeInt64, value)
+		_spec.SetField(descterm.FieldExprCk, field.TypeInt64, value)
 	}
 	if value, ok := _u.mutation.AddedExprCk(); ok {
-		_spec.AddField(termdec.FieldExprCk, field.TypeInt64, value)
+		_spec.AddField(descterm.FieldExprCk, field.TypeInt64, value)
 	}
 	if _u.mutation.ExprCkCleared() {
-		_spec.ClearField(termdec.FieldExprCk, field.TypeInt64)
+		_spec.ClearField(descterm.FieldExprCk, field.TypeInt64)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{termdec.Label}
+			err = &NotFoundError{descterm.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -133,22 +133,22 @@ func (_u *TermDecUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	return _node, nil
 }
 
-// TermDecUpdateOne is the builder for updating a single TermDec entity.
-type TermDecUpdateOne struct {
+// DescTermUpdateOne is the builder for updating a single DescTerm entity.
+type DescTermUpdateOne struct {
 	config
 	fields   []string
 	hooks    []Hook
-	mutation *TermDecMutation
+	mutation *DescTermMutation
 }
 
 // SetDescID sets the "desc_id" field.
-func (_u *TermDecUpdateOne) SetDescID(v string) *TermDecUpdateOne {
+func (_u *DescTermUpdateOne) SetDescID(v string) *DescTermUpdateOne {
 	_u.mutation.SetDescID(v)
 	return _u
 }
 
 // SetNillableDescID sets the "desc_id" field if the given value is not nil.
-func (_u *TermDecUpdateOne) SetNillableDescID(v *string) *TermDecUpdateOne {
+func (_u *DescTermUpdateOne) SetNillableDescID(v *string) *DescTermUpdateOne {
 	if v != nil {
 		_u.SetDescID(*v)
 	}
@@ -156,14 +156,14 @@ func (_u *TermDecUpdateOne) SetNillableDescID(v *string) *TermDecUpdateOne {
 }
 
 // SetExprCk sets the "expr_ck" field.
-func (_u *TermDecUpdateOne) SetExprCk(v int64) *TermDecUpdateOne {
+func (_u *DescTermUpdateOne) SetExprCk(v int64) *DescTermUpdateOne {
 	_u.mutation.ResetExprCk()
 	_u.mutation.SetExprCk(v)
 	return _u
 }
 
 // SetNillableExprCk sets the "expr_ck" field if the given value is not nil.
-func (_u *TermDecUpdateOne) SetNillableExprCk(v *int64) *TermDecUpdateOne {
+func (_u *DescTermUpdateOne) SetNillableExprCk(v *int64) *DescTermUpdateOne {
 	if v != nil {
 		_u.SetExprCk(*v)
 	}
@@ -171,42 +171,42 @@ func (_u *TermDecUpdateOne) SetNillableExprCk(v *int64) *TermDecUpdateOne {
 }
 
 // AddExprCk adds value to the "expr_ck" field.
-func (_u *TermDecUpdateOne) AddExprCk(v int64) *TermDecUpdateOne {
+func (_u *DescTermUpdateOne) AddExprCk(v int64) *DescTermUpdateOne {
 	_u.mutation.AddExprCk(v)
 	return _u
 }
 
 // ClearExprCk clears the value of the "expr_ck" field.
-func (_u *TermDecUpdateOne) ClearExprCk() *TermDecUpdateOne {
+func (_u *DescTermUpdateOne) ClearExprCk() *DescTermUpdateOne {
 	_u.mutation.ClearExprCk()
 	return _u
 }
 
-// Mutation returns the TermDecMutation object of the builder.
-func (_u *TermDecUpdateOne) Mutation() *TermDecMutation {
+// Mutation returns the DescTermMutation object of the builder.
+func (_u *DescTermUpdateOne) Mutation() *DescTermMutation {
 	return _u.mutation
 }
 
-// Where appends a list predicates to the TermDecUpdate builder.
-func (_u *TermDecUpdateOne) Where(ps ...predicate.TermDec) *TermDecUpdateOne {
+// Where appends a list predicates to the DescTermUpdate builder.
+func (_u *DescTermUpdateOne) Where(ps ...predicate.DescTerm) *DescTermUpdateOne {
 	_u.mutation.Where(ps...)
 	return _u
 }
 
 // Select allows selecting one or more fields (columns) of the returned entity.
 // The default is selecting all fields defined in the entity schema.
-func (_u *TermDecUpdateOne) Select(field string, fields ...string) *TermDecUpdateOne {
+func (_u *DescTermUpdateOne) Select(field string, fields ...string) *DescTermUpdateOne {
 	_u.fields = append([]string{field}, fields...)
 	return _u
 }
 
-// Save executes the query and returns the updated TermDec entity.
-func (_u *TermDecUpdateOne) Save(ctx context.Context) (*TermDec, error) {
+// Save executes the query and returns the updated DescTerm entity.
+func (_u *DescTermUpdateOne) Save(ctx context.Context) (*DescTerm, error) {
 	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (_u *TermDecUpdateOne) SaveX(ctx context.Context) *TermDec {
+func (_u *DescTermUpdateOne) SaveX(ctx context.Context) *DescTerm {
 	node, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
@@ -215,33 +215,33 @@ func (_u *TermDecUpdateOne) SaveX(ctx context.Context) *TermDec {
 }
 
 // Exec executes the query on the entity.
-func (_u *TermDecUpdateOne) Exec(ctx context.Context) error {
+func (_u *DescTermUpdateOne) Exec(ctx context.Context) error {
 	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (_u *TermDecUpdateOne) ExecX(ctx context.Context) {
+func (_u *DescTermUpdateOne) ExecX(ctx context.Context) {
 	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
-func (_u *TermDecUpdateOne) sqlSave(ctx context.Context) (_node *TermDec, err error) {
-	_spec := sqlgraph.NewUpdateSpec(termdec.Table, termdec.Columns, sqlgraph.NewFieldSpec(termdec.FieldID, field.TypeString))
+func (_u *DescTermUpdateOne) sqlSave(ctx context.Context) (_node *DescTerm, err error) {
+	_spec := sqlgraph.NewUpdateSpec(descterm.Table, descterm.Columns, sqlgraph.NewFieldSpec(descterm.FieldID, field.TypeString))
 	id, ok := _u.mutation.ID()
 	if !ok {
-		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "TermDec.id" for update`)}
+		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "DescTerm.id" for update`)}
 	}
 	_spec.Node.ID.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, termdec.FieldID)
+		_spec.Node.Columns = append(_spec.Node.Columns, descterm.FieldID)
 		for _, f := range fields {
-			if !termdec.ValidColumn(f) {
+			if !descterm.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != termdec.FieldID {
+			if f != descterm.FieldID {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -254,23 +254,23 @@ func (_u *TermDecUpdateOne) sqlSave(ctx context.Context) (_node *TermDec, err er
 		}
 	}
 	if value, ok := _u.mutation.DescID(); ok {
-		_spec.SetField(termdec.FieldDescID, field.TypeString, value)
+		_spec.SetField(descterm.FieldDescID, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.ExprCk(); ok {
-		_spec.SetField(termdec.FieldExprCk, field.TypeInt64, value)
+		_spec.SetField(descterm.FieldExprCk, field.TypeInt64, value)
 	}
 	if value, ok := _u.mutation.AddedExprCk(); ok {
-		_spec.AddField(termdec.FieldExprCk, field.TypeInt64, value)
+		_spec.AddField(descterm.FieldExprCk, field.TypeInt64, value)
 	}
 	if _u.mutation.ExprCkCleared() {
-		_spec.ClearField(termdec.FieldExprCk, field.TypeInt64)
+		_spec.ClearField(descterm.FieldExprCk, field.TypeInt64)
 	}
-	_node = &TermDec{config: _u.config}
+	_node = &DescTerm{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{termdec.Label}
+			err = &NotFoundError{descterm.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

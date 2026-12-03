@@ -9,11 +9,11 @@ import (
 	"fmt"
 	"orglang/go-engine/internal/pool/ent/descbind"
 	"orglang/go-engine/internal/pool/ent/descroot"
+	"orglang/go-engine/internal/pool/ent/descterm"
 	"orglang/go-engine/internal/pool/ent/execcomm"
 	"orglang/go-engine/internal/pool/ent/execeval"
 	"orglang/go-engine/internal/pool/ent/predicate"
 	"orglang/go-engine/internal/pool/ent/schema"
-	"orglang/go-engine/internal/pool/ent/termdec"
 	"orglang/go-engine/internal/pool/ent/termexpr"
 	"orglang/go-engine/internal/pool/ent/termsig"
 	"orglang/go-engine/internal/pool/ent/typedef"
@@ -35,9 +35,9 @@ const (
 	// Node types.
 	TypeDescBind = "DescBind"
 	TypeDescRoot = "DescRoot"
+	TypeDescTerm = "DescTerm"
 	TypeExecComm = "ExecComm"
 	TypeExecEval = "ExecEval"
-	TypeTermDec  = "TermDec"
 	TypeTermExpr = "TermExpr"
 	TypeTermSig  = "TermSig"
 	TypeTypeDef  = "TypeDef"
@@ -928,6 +928,538 @@ func (m *DescRootMutation) ClearEdge(name string) error {
 // It returns an error if the edge is not defined in the schema.
 func (m *DescRootMutation) ResetEdge(name string) error {
 	return fmt.Errorf("unknown DescRoot edge %s", name)
+}
+
+// DescTermMutation represents an operation that mutates the DescTerm nodes in the graph.
+type DescTermMutation struct {
+	config
+	op            Op
+	typ           string
+	id            *string
+	desc_id       *string
+	sig_ck        *int64
+	addsig_ck     *int64
+	expr_ck       *int64
+	addexpr_ck    *int64
+	clearedFields map[string]struct{}
+	done          bool
+	oldValue      func(context.Context) (*DescTerm, error)
+	predicates    []predicate.DescTerm
+}
+
+var _ ent.Mutation = (*DescTermMutation)(nil)
+
+// desctermOption allows management of the mutation configuration using functional options.
+type desctermOption func(*DescTermMutation)
+
+// newDescTermMutation creates new mutation for the DescTerm entity.
+func newDescTermMutation(c config, op Op, opts ...desctermOption) *DescTermMutation {
+	m := &DescTermMutation{
+		config:        c,
+		op:            op,
+		typ:           TypeDescTerm,
+		clearedFields: make(map[string]struct{}),
+	}
+	for _, opt := range opts {
+		opt(m)
+	}
+	return m
+}
+
+// withDescTermID sets the ID field of the mutation.
+func withDescTermID(id string) desctermOption {
+	return func(m *DescTermMutation) {
+		var (
+			err   error
+			once  sync.Once
+			value *DescTerm
+		)
+		m.oldValue = func(ctx context.Context) (*DescTerm, error) {
+			once.Do(func() {
+				if m.done {
+					err = errors.New("querying old values post mutation is not allowed")
+				} else {
+					value, err = m.Client().DescTerm.Get(ctx, id)
+				}
+			})
+			return value, err
+		}
+		m.id = &id
+	}
+}
+
+// withDescTerm sets the old DescTerm of the mutation.
+func withDescTerm(node *DescTerm) desctermOption {
+	return func(m *DescTermMutation) {
+		m.oldValue = func(context.Context) (*DescTerm, error) {
+			return node, nil
+		}
+		m.id = &node.ID
+	}
+}
+
+// Client returns a new `ent.Client` from the mutation. If the mutation was
+// executed in a transaction (ent.Tx), a transactional client is returned.
+func (m DescTermMutation) Client() *Client {
+	client := &Client{config: m.config}
+	client.init()
+	return client
+}
+
+// Tx returns an `ent.Tx` for mutations that were executed in transactions;
+// it returns an error otherwise.
+func (m DescTermMutation) Tx() (*Tx, error) {
+	if _, ok := m.driver.(*txDriver); !ok {
+		return nil, errors.New("ent: mutation is not running in a transaction")
+	}
+	tx := &Tx{config: m.config}
+	tx.init()
+	return tx, nil
+}
+
+// SetID sets the value of the id field. Note that this
+// operation is only accepted on creation of DescTerm entities.
+func (m *DescTermMutation) SetID(id string) {
+	m.id = &id
+}
+
+// ID returns the ID value in the mutation. Note that the ID is only available
+// if it was provided to the builder or after it was returned from the database.
+func (m *DescTermMutation) ID() (id string, exists bool) {
+	if m.id == nil {
+		return
+	}
+	return *m.id, true
+}
+
+// IDs queries the database and returns the entity ids that match the mutation's predicate.
+// That means, if the mutation is applied within a transaction with an isolation level such
+// as sql.LevelSerializable, the returned ids match the ids of the rows that will be updated
+// or updated by the mutation.
+func (m *DescTermMutation) IDs(ctx context.Context) ([]string, error) {
+	switch {
+	case m.op.Is(OpUpdateOne | OpDeleteOne):
+		id, exists := m.ID()
+		if exists {
+			return []string{id}, nil
+		}
+		fallthrough
+	case m.op.Is(OpUpdate | OpDelete):
+		return m.Client().DescTerm.Query().Where(m.predicates...).IDs(ctx)
+	default:
+		return nil, fmt.Errorf("IDs is not allowed on %s operations", m.op)
+	}
+}
+
+// SetDescID sets the "desc_id" field.
+func (m *DescTermMutation) SetDescID(s string) {
+	m.desc_id = &s
+}
+
+// DescID returns the value of the "desc_id" field in the mutation.
+func (m *DescTermMutation) DescID() (r string, exists bool) {
+	v := m.desc_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDescID returns the old "desc_id" field's value of the DescTerm entity.
+// If the DescTerm object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *DescTermMutation) OldDescID(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDescID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDescID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDescID: %w", err)
+	}
+	return oldValue.DescID, nil
+}
+
+// ResetDescID resets all changes to the "desc_id" field.
+func (m *DescTermMutation) ResetDescID() {
+	m.desc_id = nil
+}
+
+// SetSigCk sets the "sig_ck" field.
+func (m *DescTermMutation) SetSigCk(i int64) {
+	m.sig_ck = &i
+	m.addsig_ck = nil
+}
+
+// SigCk returns the value of the "sig_ck" field in the mutation.
+func (m *DescTermMutation) SigCk() (r int64, exists bool) {
+	v := m.sig_ck
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldSigCk returns the old "sig_ck" field's value of the DescTerm entity.
+// If the DescTerm object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *DescTermMutation) OldSigCk(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldSigCk is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldSigCk requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldSigCk: %w", err)
+	}
+	return oldValue.SigCk, nil
+}
+
+// AddSigCk adds i to the "sig_ck" field.
+func (m *DescTermMutation) AddSigCk(i int64) {
+	if m.addsig_ck != nil {
+		*m.addsig_ck += i
+	} else {
+		m.addsig_ck = &i
+	}
+}
+
+// AddedSigCk returns the value that was added to the "sig_ck" field in this mutation.
+func (m *DescTermMutation) AddedSigCk() (r int64, exists bool) {
+	v := m.addsig_ck
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetSigCk resets all changes to the "sig_ck" field.
+func (m *DescTermMutation) ResetSigCk() {
+	m.sig_ck = nil
+	m.addsig_ck = nil
+}
+
+// SetExprCk sets the "expr_ck" field.
+func (m *DescTermMutation) SetExprCk(i int64) {
+	m.expr_ck = &i
+	m.addexpr_ck = nil
+}
+
+// ExprCk returns the value of the "expr_ck" field in the mutation.
+func (m *DescTermMutation) ExprCk() (r int64, exists bool) {
+	v := m.expr_ck
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldExprCk returns the old "expr_ck" field's value of the DescTerm entity.
+// If the DescTerm object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *DescTermMutation) OldExprCk(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldExprCk is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldExprCk requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldExprCk: %w", err)
+	}
+	return oldValue.ExprCk, nil
+}
+
+// AddExprCk adds i to the "expr_ck" field.
+func (m *DescTermMutation) AddExprCk(i int64) {
+	if m.addexpr_ck != nil {
+		*m.addexpr_ck += i
+	} else {
+		m.addexpr_ck = &i
+	}
+}
+
+// AddedExprCk returns the value that was added to the "expr_ck" field in this mutation.
+func (m *DescTermMutation) AddedExprCk() (r int64, exists bool) {
+	v := m.addexpr_ck
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ClearExprCk clears the value of the "expr_ck" field.
+func (m *DescTermMutation) ClearExprCk() {
+	m.expr_ck = nil
+	m.addexpr_ck = nil
+	m.clearedFields[descterm.FieldExprCk] = struct{}{}
+}
+
+// ExprCkCleared returns if the "expr_ck" field was cleared in this mutation.
+func (m *DescTermMutation) ExprCkCleared() bool {
+	_, ok := m.clearedFields[descterm.FieldExprCk]
+	return ok
+}
+
+// ResetExprCk resets all changes to the "expr_ck" field.
+func (m *DescTermMutation) ResetExprCk() {
+	m.expr_ck = nil
+	m.addexpr_ck = nil
+	delete(m.clearedFields, descterm.FieldExprCk)
+}
+
+// Where appends a list predicates to the DescTermMutation builder.
+func (m *DescTermMutation) Where(ps ...predicate.DescTerm) {
+	m.predicates = append(m.predicates, ps...)
+}
+
+// WhereP appends storage-level predicates to the DescTermMutation builder. Using this method,
+// users can use type-assertion to append predicates that do not depend on any generated package.
+func (m *DescTermMutation) WhereP(ps ...func(*sql.Selector)) {
+	p := make([]predicate.DescTerm, len(ps))
+	for i := range ps {
+		p[i] = ps[i]
+	}
+	m.Where(p...)
+}
+
+// Op returns the operation name.
+func (m *DescTermMutation) Op() Op {
+	return m.op
+}
+
+// SetOp allows setting the mutation operation.
+func (m *DescTermMutation) SetOp(op Op) {
+	m.op = op
+}
+
+// Type returns the node type of this mutation (DescTerm).
+func (m *DescTermMutation) Type() string {
+	return m.typ
+}
+
+// Fields returns all fields that were changed during this mutation. Note that in
+// order to get all numeric fields that were incremented/decremented, call
+// AddedFields().
+func (m *DescTermMutation) Fields() []string {
+	fields := make([]string, 0, 3)
+	if m.desc_id != nil {
+		fields = append(fields, descterm.FieldDescID)
+	}
+	if m.sig_ck != nil {
+		fields = append(fields, descterm.FieldSigCk)
+	}
+	if m.expr_ck != nil {
+		fields = append(fields, descterm.FieldExprCk)
+	}
+	return fields
+}
+
+// Field returns the value of a field with the given name. The second boolean
+// return value indicates that this field was not set, or was not defined in the
+// schema.
+func (m *DescTermMutation) Field(name string) (ent.Value, bool) {
+	switch name {
+	case descterm.FieldDescID:
+		return m.DescID()
+	case descterm.FieldSigCk:
+		return m.SigCk()
+	case descterm.FieldExprCk:
+		return m.ExprCk()
+	}
+	return nil, false
+}
+
+// OldField returns the old value of the field from the database. An error is
+// returned if the mutation operation is not UpdateOne, or the query to the
+// database failed.
+func (m *DescTermMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
+	switch name {
+	case descterm.FieldDescID:
+		return m.OldDescID(ctx)
+	case descterm.FieldSigCk:
+		return m.OldSigCk(ctx)
+	case descterm.FieldExprCk:
+		return m.OldExprCk(ctx)
+	}
+	return nil, fmt.Errorf("unknown DescTerm field %s", name)
+}
+
+// SetField sets the value of a field with the given name. It returns an error if
+// the field is not defined in the schema, or if the type mismatched the field
+// type.
+func (m *DescTermMutation) SetField(name string, value ent.Value) error {
+	switch name {
+	case descterm.FieldDescID:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDescID(v)
+		return nil
+	case descterm.FieldSigCk:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetSigCk(v)
+		return nil
+	case descterm.FieldExprCk:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetExprCk(v)
+		return nil
+	}
+	return fmt.Errorf("unknown DescTerm field %s", name)
+}
+
+// AddedFields returns all numeric fields that were incremented/decremented during
+// this mutation.
+func (m *DescTermMutation) AddedFields() []string {
+	var fields []string
+	if m.addsig_ck != nil {
+		fields = append(fields, descterm.FieldSigCk)
+	}
+	if m.addexpr_ck != nil {
+		fields = append(fields, descterm.FieldExprCk)
+	}
+	return fields
+}
+
+// AddedField returns the numeric value that was incremented/decremented on a field
+// with the given name. The second boolean return value indicates that this field
+// was not set, or was not defined in the schema.
+func (m *DescTermMutation) AddedField(name string) (ent.Value, bool) {
+	switch name {
+	case descterm.FieldSigCk:
+		return m.AddedSigCk()
+	case descterm.FieldExprCk:
+		return m.AddedExprCk()
+	}
+	return nil, false
+}
+
+// AddField adds the value to the field with the given name. It returns an error if
+// the field is not defined in the schema, or if the type mismatched the field
+// type.
+func (m *DescTermMutation) AddField(name string, value ent.Value) error {
+	switch name {
+	case descterm.FieldSigCk:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddSigCk(v)
+		return nil
+	case descterm.FieldExprCk:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddExprCk(v)
+		return nil
+	}
+	return fmt.Errorf("unknown DescTerm numeric field %s", name)
+}
+
+// ClearedFields returns all nullable fields that were cleared during this
+// mutation.
+func (m *DescTermMutation) ClearedFields() []string {
+	var fields []string
+	if m.FieldCleared(descterm.FieldExprCk) {
+		fields = append(fields, descterm.FieldExprCk)
+	}
+	return fields
+}
+
+// FieldCleared returns a boolean indicating if a field with the given name was
+// cleared in this mutation.
+func (m *DescTermMutation) FieldCleared(name string) bool {
+	_, ok := m.clearedFields[name]
+	return ok
+}
+
+// ClearField clears the value of the field with the given name. It returns an
+// error if the field is not defined in the schema.
+func (m *DescTermMutation) ClearField(name string) error {
+	switch name {
+	case descterm.FieldExprCk:
+		m.ClearExprCk()
+		return nil
+	}
+	return fmt.Errorf("unknown DescTerm nullable field %s", name)
+}
+
+// ResetField resets all changes in the mutation for the field with the given name.
+// It returns an error if the field is not defined in the schema.
+func (m *DescTermMutation) ResetField(name string) error {
+	switch name {
+	case descterm.FieldDescID:
+		m.ResetDescID()
+		return nil
+	case descterm.FieldSigCk:
+		m.ResetSigCk()
+		return nil
+	case descterm.FieldExprCk:
+		m.ResetExprCk()
+		return nil
+	}
+	return fmt.Errorf("unknown DescTerm field %s", name)
+}
+
+// AddedEdges returns all edge names that were set/added in this mutation.
+func (m *DescTermMutation) AddedEdges() []string {
+	edges := make([]string, 0, 0)
+	return edges
+}
+
+// AddedIDs returns all IDs (to other nodes) that were added for the given edge
+// name in this mutation.
+func (m *DescTermMutation) AddedIDs(name string) []ent.Value {
+	return nil
+}
+
+// RemovedEdges returns all edge names that were removed in this mutation.
+func (m *DescTermMutation) RemovedEdges() []string {
+	edges := make([]string, 0, 0)
+	return edges
+}
+
+// RemovedIDs returns all IDs (to other nodes) that were removed for the edge with
+// the given name in this mutation.
+func (m *DescTermMutation) RemovedIDs(name string) []ent.Value {
+	return nil
+}
+
+// ClearedEdges returns all edge names that were cleared in this mutation.
+func (m *DescTermMutation) ClearedEdges() []string {
+	edges := make([]string, 0, 0)
+	return edges
+}
+
+// EdgeCleared returns a boolean which indicates if the edge with the given name
+// was cleared in this mutation.
+func (m *DescTermMutation) EdgeCleared(name string) bool {
+	return false
+}
+
+// ClearEdge clears the value of the edge with the given name. It returns an error
+// if that edge is not defined in the schema.
+func (m *DescTermMutation) ClearEdge(name string) error {
+	return fmt.Errorf("unknown DescTerm unique edge %s", name)
+}
+
+// ResetEdge resets all changes to the edge with the given name in this mutation.
+// It returns an error if the edge is not defined in the schema.
+func (m *DescTermMutation) ResetEdge(name string) error {
+	return fmt.Errorf("unknown DescTerm edge %s", name)
 }
 
 // ExecCommMutation represents an operation that mutates the ExecComm nodes in the graph.
@@ -2163,538 +2695,6 @@ func (m *ExecEvalMutation) ClearEdge(name string) error {
 // It returns an error if the edge is not defined in the schema.
 func (m *ExecEvalMutation) ResetEdge(name string) error {
 	return fmt.Errorf("unknown ExecEval edge %s", name)
-}
-
-// TermDecMutation represents an operation that mutates the TermDec nodes in the graph.
-type TermDecMutation struct {
-	config
-	op            Op
-	typ           string
-	id            *string
-	desc_id       *string
-	sig_ck        *int64
-	addsig_ck     *int64
-	expr_ck       *int64
-	addexpr_ck    *int64
-	clearedFields map[string]struct{}
-	done          bool
-	oldValue      func(context.Context) (*TermDec, error)
-	predicates    []predicate.TermDec
-}
-
-var _ ent.Mutation = (*TermDecMutation)(nil)
-
-// termdecOption allows management of the mutation configuration using functional options.
-type termdecOption func(*TermDecMutation)
-
-// newTermDecMutation creates new mutation for the TermDec entity.
-func newTermDecMutation(c config, op Op, opts ...termdecOption) *TermDecMutation {
-	m := &TermDecMutation{
-		config:        c,
-		op:            op,
-		typ:           TypeTermDec,
-		clearedFields: make(map[string]struct{}),
-	}
-	for _, opt := range opts {
-		opt(m)
-	}
-	return m
-}
-
-// withTermDecID sets the ID field of the mutation.
-func withTermDecID(id string) termdecOption {
-	return func(m *TermDecMutation) {
-		var (
-			err   error
-			once  sync.Once
-			value *TermDec
-		)
-		m.oldValue = func(ctx context.Context) (*TermDec, error) {
-			once.Do(func() {
-				if m.done {
-					err = errors.New("querying old values post mutation is not allowed")
-				} else {
-					value, err = m.Client().TermDec.Get(ctx, id)
-				}
-			})
-			return value, err
-		}
-		m.id = &id
-	}
-}
-
-// withTermDec sets the old TermDec of the mutation.
-func withTermDec(node *TermDec) termdecOption {
-	return func(m *TermDecMutation) {
-		m.oldValue = func(context.Context) (*TermDec, error) {
-			return node, nil
-		}
-		m.id = &node.ID
-	}
-}
-
-// Client returns a new `ent.Client` from the mutation. If the mutation was
-// executed in a transaction (ent.Tx), a transactional client is returned.
-func (m TermDecMutation) Client() *Client {
-	client := &Client{config: m.config}
-	client.init()
-	return client
-}
-
-// Tx returns an `ent.Tx` for mutations that were executed in transactions;
-// it returns an error otherwise.
-func (m TermDecMutation) Tx() (*Tx, error) {
-	if _, ok := m.driver.(*txDriver); !ok {
-		return nil, errors.New("ent: mutation is not running in a transaction")
-	}
-	tx := &Tx{config: m.config}
-	tx.init()
-	return tx, nil
-}
-
-// SetID sets the value of the id field. Note that this
-// operation is only accepted on creation of TermDec entities.
-func (m *TermDecMutation) SetID(id string) {
-	m.id = &id
-}
-
-// ID returns the ID value in the mutation. Note that the ID is only available
-// if it was provided to the builder or after it was returned from the database.
-func (m *TermDecMutation) ID() (id string, exists bool) {
-	if m.id == nil {
-		return
-	}
-	return *m.id, true
-}
-
-// IDs queries the database and returns the entity ids that match the mutation's predicate.
-// That means, if the mutation is applied within a transaction with an isolation level such
-// as sql.LevelSerializable, the returned ids match the ids of the rows that will be updated
-// or updated by the mutation.
-func (m *TermDecMutation) IDs(ctx context.Context) ([]string, error) {
-	switch {
-	case m.op.Is(OpUpdateOne | OpDeleteOne):
-		id, exists := m.ID()
-		if exists {
-			return []string{id}, nil
-		}
-		fallthrough
-	case m.op.Is(OpUpdate | OpDelete):
-		return m.Client().TermDec.Query().Where(m.predicates...).IDs(ctx)
-	default:
-		return nil, fmt.Errorf("IDs is not allowed on %s operations", m.op)
-	}
-}
-
-// SetDescID sets the "desc_id" field.
-func (m *TermDecMutation) SetDescID(s string) {
-	m.desc_id = &s
-}
-
-// DescID returns the value of the "desc_id" field in the mutation.
-func (m *TermDecMutation) DescID() (r string, exists bool) {
-	v := m.desc_id
-	if v == nil {
-		return
-	}
-	return *v, true
-}
-
-// OldDescID returns the old "desc_id" field's value of the TermDec entity.
-// If the TermDec object wasn't provided to the builder, the object is fetched from the database.
-// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *TermDecMutation) OldDescID(ctx context.Context) (v string, err error) {
-	if !m.op.Is(OpUpdateOne) {
-		return v, errors.New("OldDescID is only allowed on UpdateOne operations")
-	}
-	if m.id == nil || m.oldValue == nil {
-		return v, errors.New("OldDescID requires an ID field in the mutation")
-	}
-	oldValue, err := m.oldValue(ctx)
-	if err != nil {
-		return v, fmt.Errorf("querying old value for OldDescID: %w", err)
-	}
-	return oldValue.DescID, nil
-}
-
-// ResetDescID resets all changes to the "desc_id" field.
-func (m *TermDecMutation) ResetDescID() {
-	m.desc_id = nil
-}
-
-// SetSigCk sets the "sig_ck" field.
-func (m *TermDecMutation) SetSigCk(i int64) {
-	m.sig_ck = &i
-	m.addsig_ck = nil
-}
-
-// SigCk returns the value of the "sig_ck" field in the mutation.
-func (m *TermDecMutation) SigCk() (r int64, exists bool) {
-	v := m.sig_ck
-	if v == nil {
-		return
-	}
-	return *v, true
-}
-
-// OldSigCk returns the old "sig_ck" field's value of the TermDec entity.
-// If the TermDec object wasn't provided to the builder, the object is fetched from the database.
-// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *TermDecMutation) OldSigCk(ctx context.Context) (v int64, err error) {
-	if !m.op.Is(OpUpdateOne) {
-		return v, errors.New("OldSigCk is only allowed on UpdateOne operations")
-	}
-	if m.id == nil || m.oldValue == nil {
-		return v, errors.New("OldSigCk requires an ID field in the mutation")
-	}
-	oldValue, err := m.oldValue(ctx)
-	if err != nil {
-		return v, fmt.Errorf("querying old value for OldSigCk: %w", err)
-	}
-	return oldValue.SigCk, nil
-}
-
-// AddSigCk adds i to the "sig_ck" field.
-func (m *TermDecMutation) AddSigCk(i int64) {
-	if m.addsig_ck != nil {
-		*m.addsig_ck += i
-	} else {
-		m.addsig_ck = &i
-	}
-}
-
-// AddedSigCk returns the value that was added to the "sig_ck" field in this mutation.
-func (m *TermDecMutation) AddedSigCk() (r int64, exists bool) {
-	v := m.addsig_ck
-	if v == nil {
-		return
-	}
-	return *v, true
-}
-
-// ResetSigCk resets all changes to the "sig_ck" field.
-func (m *TermDecMutation) ResetSigCk() {
-	m.sig_ck = nil
-	m.addsig_ck = nil
-}
-
-// SetExprCk sets the "expr_ck" field.
-func (m *TermDecMutation) SetExprCk(i int64) {
-	m.expr_ck = &i
-	m.addexpr_ck = nil
-}
-
-// ExprCk returns the value of the "expr_ck" field in the mutation.
-func (m *TermDecMutation) ExprCk() (r int64, exists bool) {
-	v := m.expr_ck
-	if v == nil {
-		return
-	}
-	return *v, true
-}
-
-// OldExprCk returns the old "expr_ck" field's value of the TermDec entity.
-// If the TermDec object wasn't provided to the builder, the object is fetched from the database.
-// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *TermDecMutation) OldExprCk(ctx context.Context) (v int64, err error) {
-	if !m.op.Is(OpUpdateOne) {
-		return v, errors.New("OldExprCk is only allowed on UpdateOne operations")
-	}
-	if m.id == nil || m.oldValue == nil {
-		return v, errors.New("OldExprCk requires an ID field in the mutation")
-	}
-	oldValue, err := m.oldValue(ctx)
-	if err != nil {
-		return v, fmt.Errorf("querying old value for OldExprCk: %w", err)
-	}
-	return oldValue.ExprCk, nil
-}
-
-// AddExprCk adds i to the "expr_ck" field.
-func (m *TermDecMutation) AddExprCk(i int64) {
-	if m.addexpr_ck != nil {
-		*m.addexpr_ck += i
-	} else {
-		m.addexpr_ck = &i
-	}
-}
-
-// AddedExprCk returns the value that was added to the "expr_ck" field in this mutation.
-func (m *TermDecMutation) AddedExprCk() (r int64, exists bool) {
-	v := m.addexpr_ck
-	if v == nil {
-		return
-	}
-	return *v, true
-}
-
-// ClearExprCk clears the value of the "expr_ck" field.
-func (m *TermDecMutation) ClearExprCk() {
-	m.expr_ck = nil
-	m.addexpr_ck = nil
-	m.clearedFields[termdec.FieldExprCk] = struct{}{}
-}
-
-// ExprCkCleared returns if the "expr_ck" field was cleared in this mutation.
-func (m *TermDecMutation) ExprCkCleared() bool {
-	_, ok := m.clearedFields[termdec.FieldExprCk]
-	return ok
-}
-
-// ResetExprCk resets all changes to the "expr_ck" field.
-func (m *TermDecMutation) ResetExprCk() {
-	m.expr_ck = nil
-	m.addexpr_ck = nil
-	delete(m.clearedFields, termdec.FieldExprCk)
-}
-
-// Where appends a list predicates to the TermDecMutation builder.
-func (m *TermDecMutation) Where(ps ...predicate.TermDec) {
-	m.predicates = append(m.predicates, ps...)
-}
-
-// WhereP appends storage-level predicates to the TermDecMutation builder. Using this method,
-// users can use type-assertion to append predicates that do not depend on any generated package.
-func (m *TermDecMutation) WhereP(ps ...func(*sql.Selector)) {
-	p := make([]predicate.TermDec, len(ps))
-	for i := range ps {
-		p[i] = ps[i]
-	}
-	m.Where(p...)
-}
-
-// Op returns the operation name.
-func (m *TermDecMutation) Op() Op {
-	return m.op
-}
-
-// SetOp allows setting the mutation operation.
-func (m *TermDecMutation) SetOp(op Op) {
-	m.op = op
-}
-
-// Type returns the node type of this mutation (TermDec).
-func (m *TermDecMutation) Type() string {
-	return m.typ
-}
-
-// Fields returns all fields that were changed during this mutation. Note that in
-// order to get all numeric fields that were incremented/decremented, call
-// AddedFields().
-func (m *TermDecMutation) Fields() []string {
-	fields := make([]string, 0, 3)
-	if m.desc_id != nil {
-		fields = append(fields, termdec.FieldDescID)
-	}
-	if m.sig_ck != nil {
-		fields = append(fields, termdec.FieldSigCk)
-	}
-	if m.expr_ck != nil {
-		fields = append(fields, termdec.FieldExprCk)
-	}
-	return fields
-}
-
-// Field returns the value of a field with the given name. The second boolean
-// return value indicates that this field was not set, or was not defined in the
-// schema.
-func (m *TermDecMutation) Field(name string) (ent.Value, bool) {
-	switch name {
-	case termdec.FieldDescID:
-		return m.DescID()
-	case termdec.FieldSigCk:
-		return m.SigCk()
-	case termdec.FieldExprCk:
-		return m.ExprCk()
-	}
-	return nil, false
-}
-
-// OldField returns the old value of the field from the database. An error is
-// returned if the mutation operation is not UpdateOne, or the query to the
-// database failed.
-func (m *TermDecMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
-	switch name {
-	case termdec.FieldDescID:
-		return m.OldDescID(ctx)
-	case termdec.FieldSigCk:
-		return m.OldSigCk(ctx)
-	case termdec.FieldExprCk:
-		return m.OldExprCk(ctx)
-	}
-	return nil, fmt.Errorf("unknown TermDec field %s", name)
-}
-
-// SetField sets the value of a field with the given name. It returns an error if
-// the field is not defined in the schema, or if the type mismatched the field
-// type.
-func (m *TermDecMutation) SetField(name string, value ent.Value) error {
-	switch name {
-	case termdec.FieldDescID:
-		v, ok := value.(string)
-		if !ok {
-			return fmt.Errorf("unexpected type %T for field %s", value, name)
-		}
-		m.SetDescID(v)
-		return nil
-	case termdec.FieldSigCk:
-		v, ok := value.(int64)
-		if !ok {
-			return fmt.Errorf("unexpected type %T for field %s", value, name)
-		}
-		m.SetSigCk(v)
-		return nil
-	case termdec.FieldExprCk:
-		v, ok := value.(int64)
-		if !ok {
-			return fmt.Errorf("unexpected type %T for field %s", value, name)
-		}
-		m.SetExprCk(v)
-		return nil
-	}
-	return fmt.Errorf("unknown TermDec field %s", name)
-}
-
-// AddedFields returns all numeric fields that were incremented/decremented during
-// this mutation.
-func (m *TermDecMutation) AddedFields() []string {
-	var fields []string
-	if m.addsig_ck != nil {
-		fields = append(fields, termdec.FieldSigCk)
-	}
-	if m.addexpr_ck != nil {
-		fields = append(fields, termdec.FieldExprCk)
-	}
-	return fields
-}
-
-// AddedField returns the numeric value that was incremented/decremented on a field
-// with the given name. The second boolean return value indicates that this field
-// was not set, or was not defined in the schema.
-func (m *TermDecMutation) AddedField(name string) (ent.Value, bool) {
-	switch name {
-	case termdec.FieldSigCk:
-		return m.AddedSigCk()
-	case termdec.FieldExprCk:
-		return m.AddedExprCk()
-	}
-	return nil, false
-}
-
-// AddField adds the value to the field with the given name. It returns an error if
-// the field is not defined in the schema, or if the type mismatched the field
-// type.
-func (m *TermDecMutation) AddField(name string, value ent.Value) error {
-	switch name {
-	case termdec.FieldSigCk:
-		v, ok := value.(int64)
-		if !ok {
-			return fmt.Errorf("unexpected type %T for field %s", value, name)
-		}
-		m.AddSigCk(v)
-		return nil
-	case termdec.FieldExprCk:
-		v, ok := value.(int64)
-		if !ok {
-			return fmt.Errorf("unexpected type %T for field %s", value, name)
-		}
-		m.AddExprCk(v)
-		return nil
-	}
-	return fmt.Errorf("unknown TermDec numeric field %s", name)
-}
-
-// ClearedFields returns all nullable fields that were cleared during this
-// mutation.
-func (m *TermDecMutation) ClearedFields() []string {
-	var fields []string
-	if m.FieldCleared(termdec.FieldExprCk) {
-		fields = append(fields, termdec.FieldExprCk)
-	}
-	return fields
-}
-
-// FieldCleared returns a boolean indicating if a field with the given name was
-// cleared in this mutation.
-func (m *TermDecMutation) FieldCleared(name string) bool {
-	_, ok := m.clearedFields[name]
-	return ok
-}
-
-// ClearField clears the value of the field with the given name. It returns an
-// error if the field is not defined in the schema.
-func (m *TermDecMutation) ClearField(name string) error {
-	switch name {
-	case termdec.FieldExprCk:
-		m.ClearExprCk()
-		return nil
-	}
-	return fmt.Errorf("unknown TermDec nullable field %s", name)
-}
-
-// ResetField resets all changes in the mutation for the field with the given name.
-// It returns an error if the field is not defined in the schema.
-func (m *TermDecMutation) ResetField(name string) error {
-	switch name {
-	case termdec.FieldDescID:
-		m.ResetDescID()
-		return nil
-	case termdec.FieldSigCk:
-		m.ResetSigCk()
-		return nil
-	case termdec.FieldExprCk:
-		m.ResetExprCk()
-		return nil
-	}
-	return fmt.Errorf("unknown TermDec field %s", name)
-}
-
-// AddedEdges returns all edge names that were set/added in this mutation.
-func (m *TermDecMutation) AddedEdges() []string {
-	edges := make([]string, 0, 0)
-	return edges
-}
-
-// AddedIDs returns all IDs (to other nodes) that were added for the given edge
-// name in this mutation.
-func (m *TermDecMutation) AddedIDs(name string) []ent.Value {
-	return nil
-}
-
-// RemovedEdges returns all edge names that were removed in this mutation.
-func (m *TermDecMutation) RemovedEdges() []string {
-	edges := make([]string, 0, 0)
-	return edges
-}
-
-// RemovedIDs returns all IDs (to other nodes) that were removed for the edge with
-// the given name in this mutation.
-func (m *TermDecMutation) RemovedIDs(name string) []ent.Value {
-	return nil
-}
-
-// ClearedEdges returns all edge names that were cleared in this mutation.
-func (m *TermDecMutation) ClearedEdges() []string {
-	edges := make([]string, 0, 0)
-	return edges
-}
-
-// EdgeCleared returns a boolean which indicates if the edge with the given name
-// was cleared in this mutation.
-func (m *TermDecMutation) EdgeCleared(name string) bool {
-	return false
-}
-
-// ClearEdge clears the value of the edge with the given name. It returns an error
-// if that edge is not defined in the schema.
-func (m *TermDecMutation) ClearEdge(name string) error {
-	return fmt.Errorf("unknown TermDec unique edge %s", name)
-}
-
-// ResetEdge resets all changes to the edge with the given name in this mutation.
-// It returns an error if the edge is not defined in the schema.
-func (m *TermDecMutation) ResetEdge(name string) error {
-	return fmt.Errorf("unknown TermDec edge %s", name)
 }
 
 // TermExprMutation represents an operation that mutates the TermExpr nodes in the graph.

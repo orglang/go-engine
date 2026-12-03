@@ -32,6 +32,18 @@ func (f DescRootFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, er
 	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.DescRootMutation", m)
 }
 
+// The DescTermFunc type is an adapter to allow the use of ordinary
+// function as DescTerm mutator.
+type DescTermFunc func(context.Context, *ent.DescTermMutation) (ent.Value, error)
+
+// Mutate calls f(ctx, m).
+func (f DescTermFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
+	if mv, ok := m.(*ent.DescTermMutation); ok {
+		return f(ctx, mv)
+	}
+	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.DescTermMutation", m)
+}
+
 // The ExecCommFunc type is an adapter to allow the use of ordinary
 // function as ExecComm mutator.
 type ExecCommFunc func(context.Context, *ent.ExecCommMutation) (ent.Value, error)
@@ -54,18 +66,6 @@ func (f ExecEvalFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, er
 		return f(ctx, mv)
 	}
 	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.ExecEvalMutation", m)
-}
-
-// The TermDecFunc type is an adapter to allow the use of ordinary
-// function as TermDec mutator.
-type TermDecFunc func(context.Context, *ent.TermDecMutation) (ent.Value, error)
-
-// Mutate calls f(ctx, m).
-func (f TermDecFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-	if mv, ok := m.(*ent.TermDecMutation); ok {
-		return f(ctx, mv)
-	}
-	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.TermDecMutation", m)
 }
 
 // The TermExprFunc type is an adapter to allow the use of ordinary

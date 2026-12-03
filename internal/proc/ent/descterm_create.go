@@ -6,7 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"orglang/go-engine/internal/pool/ent/termdec"
+	"orglang/go-engine/internal/proc/ent/descterm"
 
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
@@ -14,34 +14,34 @@ import (
 	"entgo.io/ent/schema/field"
 )
 
-// TermDecCreate is the builder for creating a TermDec entity.
-type TermDecCreate struct {
+// DescTermCreate is the builder for creating a DescTerm entity.
+type DescTermCreate struct {
 	config
-	mutation *TermDecMutation
+	mutation *DescTermMutation
 	hooks    []Hook
 	conflict []sql.ConflictOption
 }
 
 // SetDescID sets the "desc_id" field.
-func (_c *TermDecCreate) SetDescID(v string) *TermDecCreate {
+func (_c *DescTermCreate) SetDescID(v string) *DescTermCreate {
 	_c.mutation.SetDescID(v)
 	return _c
 }
 
 // SetSigCk sets the "sig_ck" field.
-func (_c *TermDecCreate) SetSigCk(v int64) *TermDecCreate {
+func (_c *DescTermCreate) SetSigCk(v int64) *DescTermCreate {
 	_c.mutation.SetSigCk(v)
 	return _c
 }
 
 // SetExprCk sets the "expr_ck" field.
-func (_c *TermDecCreate) SetExprCk(v int64) *TermDecCreate {
+func (_c *DescTermCreate) SetExprCk(v int64) *DescTermCreate {
 	_c.mutation.SetExprCk(v)
 	return _c
 }
 
 // SetNillableExprCk sets the "expr_ck" field if the given value is not nil.
-func (_c *TermDecCreate) SetNillableExprCk(v *int64) *TermDecCreate {
+func (_c *DescTermCreate) SetNillableExprCk(v *int64) *DescTermCreate {
 	if v != nil {
 		_c.SetExprCk(*v)
 	}
@@ -49,23 +49,23 @@ func (_c *TermDecCreate) SetNillableExprCk(v *int64) *TermDecCreate {
 }
 
 // SetID sets the "id" field.
-func (_c *TermDecCreate) SetID(v string) *TermDecCreate {
+func (_c *DescTermCreate) SetID(v string) *DescTermCreate {
 	_c.mutation.SetID(v)
 	return _c
 }
 
-// Mutation returns the TermDecMutation object of the builder.
-func (_c *TermDecCreate) Mutation() *TermDecMutation {
+// Mutation returns the DescTermMutation object of the builder.
+func (_c *DescTermCreate) Mutation() *DescTermMutation {
 	return _c.mutation
 }
 
-// Save creates the TermDec in the database.
-func (_c *TermDecCreate) Save(ctx context.Context) (*TermDec, error) {
+// Save creates the DescTerm in the database.
+func (_c *DescTermCreate) Save(ctx context.Context) (*DescTerm, error) {
 	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
 // SaveX calls Save and panics if Save returns an error.
-func (_c *TermDecCreate) SaveX(ctx context.Context) *TermDec {
+func (_c *DescTermCreate) SaveX(ctx context.Context) *DescTerm {
 	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
@@ -74,30 +74,30 @@ func (_c *TermDecCreate) SaveX(ctx context.Context) *TermDec {
 }
 
 // Exec executes the query.
-func (_c *TermDecCreate) Exec(ctx context.Context) error {
+func (_c *DescTermCreate) Exec(ctx context.Context) error {
 	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (_c *TermDecCreate) ExecX(ctx context.Context) {
+func (_c *DescTermCreate) ExecX(ctx context.Context) {
 	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (_c *TermDecCreate) check() error {
+func (_c *DescTermCreate) check() error {
 	if _, ok := _c.mutation.DescID(); !ok {
-		return &ValidationError{Name: "desc_id", err: errors.New(`ent: missing required field "TermDec.desc_id"`)}
+		return &ValidationError{Name: "desc_id", err: errors.New(`ent: missing required field "DescTerm.desc_id"`)}
 	}
 	if _, ok := _c.mutation.SigCk(); !ok {
-		return &ValidationError{Name: "sig_ck", err: errors.New(`ent: missing required field "TermDec.sig_ck"`)}
+		return &ValidationError{Name: "sig_ck", err: errors.New(`ent: missing required field "DescTerm.sig_ck"`)}
 	}
 	return nil
 }
 
-func (_c *TermDecCreate) sqlSave(ctx context.Context) (*TermDec, error) {
+func (_c *DescTermCreate) sqlSave(ctx context.Context) (*DescTerm, error) {
 	if err := _c.check(); err != nil {
 		return nil, err
 	}
@@ -112,7 +112,7 @@ func (_c *TermDecCreate) sqlSave(ctx context.Context) (*TermDec, error) {
 		if id, ok := _spec.ID.Value.(string); ok {
 			_node.ID = id
 		} else {
-			return nil, fmt.Errorf("unexpected TermDec.ID type: %T", _spec.ID.Value)
+			return nil, fmt.Errorf("unexpected DescTerm.ID type: %T", _spec.ID.Value)
 		}
 	}
 	_c.mutation.id = &_node.ID
@@ -120,10 +120,10 @@ func (_c *TermDecCreate) sqlSave(ctx context.Context) (*TermDec, error) {
 	return _node, nil
 }
 
-func (_c *TermDecCreate) createSpec() (*TermDec, *sqlgraph.CreateSpec) {
+func (_c *DescTermCreate) createSpec() (*DescTerm, *sqlgraph.CreateSpec) {
 	var (
-		_node = &TermDec{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(termdec.Table, sqlgraph.NewFieldSpec(termdec.FieldID, field.TypeString))
+		_node = &DescTerm{config: _c.config}
+		_spec = sqlgraph.NewCreateSpec(descterm.Table, sqlgraph.NewFieldSpec(descterm.FieldID, field.TypeString))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.ID(); ok {
@@ -131,15 +131,15 @@ func (_c *TermDecCreate) createSpec() (*TermDec, *sqlgraph.CreateSpec) {
 		_spec.ID.Value = id
 	}
 	if value, ok := _c.mutation.DescID(); ok {
-		_spec.SetField(termdec.FieldDescID, field.TypeString, value)
+		_spec.SetField(descterm.FieldDescID, field.TypeString, value)
 		_node.DescID = value
 	}
 	if value, ok := _c.mutation.SigCk(); ok {
-		_spec.SetField(termdec.FieldSigCk, field.TypeInt64, value)
+		_spec.SetField(descterm.FieldSigCk, field.TypeInt64, value)
 		_node.SigCk = value
 	}
 	if value, ok := _c.mutation.ExprCk(); ok {
-		_spec.SetField(termdec.FieldExprCk, field.TypeInt64, value)
+		_spec.SetField(descterm.FieldExprCk, field.TypeInt64, value)
 		_node.ExprCk = value
 	}
 	return _node, _spec
@@ -148,7 +148,7 @@ func (_c *TermDecCreate) createSpec() (*TermDec, *sqlgraph.CreateSpec) {
 // OnConflict allows configuring the `ON CONFLICT` / `ON DUPLICATE KEY` clause
 // of the `INSERT` statement. For example:
 //
-//	client.TermDec.Create().
+//	client.DescTerm.Create().
 //		SetDescID(v).
 //		OnConflict(
 //			// Update the row with the new values
@@ -157,13 +157,13 @@ func (_c *TermDecCreate) createSpec() (*TermDec, *sqlgraph.CreateSpec) {
 //		).
 //		// Override some of the fields with custom
 //		// update values.
-//		Update(func(u *ent.TermDecUpsert) {
+//		Update(func(u *ent.DescTermUpsert) {
 //			SetDescID(v+v).
 //		}).
 //		Exec(ctx)
-func (_c *TermDecCreate) OnConflict(opts ...sql.ConflictOption) *TermDecUpsertOne {
+func (_c *DescTermCreate) OnConflict(opts ...sql.ConflictOption) *DescTermUpsertOne {
 	_c.conflict = opts
-	return &TermDecUpsertOne{
+	return &DescTermUpsertOne{
 		create: _c,
 	}
 }
@@ -171,84 +171,84 @@ func (_c *TermDecCreate) OnConflict(opts ...sql.ConflictOption) *TermDecUpsertOn
 // OnConflictColumns calls `OnConflict` and configures the columns
 // as conflict target. Using this option is equivalent to using:
 //
-//	client.TermDec.Create().
+//	client.DescTerm.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (_c *TermDecCreate) OnConflictColumns(columns ...string) *TermDecUpsertOne {
+func (_c *DescTermCreate) OnConflictColumns(columns ...string) *DescTermUpsertOne {
 	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
-	return &TermDecUpsertOne{
+	return &DescTermUpsertOne{
 		create: _c,
 	}
 }
 
 type (
-	// TermDecUpsertOne is the builder for "upsert"-ing
-	//  one TermDec node.
-	TermDecUpsertOne struct {
-		create *TermDecCreate
+	// DescTermUpsertOne is the builder for "upsert"-ing
+	//  one DescTerm node.
+	DescTermUpsertOne struct {
+		create *DescTermCreate
 	}
 
-	// TermDecUpsert is the "OnConflict" setter.
-	TermDecUpsert struct {
+	// DescTermUpsert is the "OnConflict" setter.
+	DescTermUpsert struct {
 		*sql.UpdateSet
 	}
 )
 
 // SetDescID sets the "desc_id" field.
-func (u *TermDecUpsert) SetDescID(v string) *TermDecUpsert {
-	u.Set(termdec.FieldDescID, v)
+func (u *DescTermUpsert) SetDescID(v string) *DescTermUpsert {
+	u.Set(descterm.FieldDescID, v)
 	return u
 }
 
 // UpdateDescID sets the "desc_id" field to the value that was provided on create.
-func (u *TermDecUpsert) UpdateDescID() *TermDecUpsert {
-	u.SetExcluded(termdec.FieldDescID)
+func (u *DescTermUpsert) UpdateDescID() *DescTermUpsert {
+	u.SetExcluded(descterm.FieldDescID)
 	return u
 }
 
 // SetExprCk sets the "expr_ck" field.
-func (u *TermDecUpsert) SetExprCk(v int64) *TermDecUpsert {
-	u.Set(termdec.FieldExprCk, v)
+func (u *DescTermUpsert) SetExprCk(v int64) *DescTermUpsert {
+	u.Set(descterm.FieldExprCk, v)
 	return u
 }
 
 // UpdateExprCk sets the "expr_ck" field to the value that was provided on create.
-func (u *TermDecUpsert) UpdateExprCk() *TermDecUpsert {
-	u.SetExcluded(termdec.FieldExprCk)
+func (u *DescTermUpsert) UpdateExprCk() *DescTermUpsert {
+	u.SetExcluded(descterm.FieldExprCk)
 	return u
 }
 
 // AddExprCk adds v to the "expr_ck" field.
-func (u *TermDecUpsert) AddExprCk(v int64) *TermDecUpsert {
-	u.Add(termdec.FieldExprCk, v)
+func (u *DescTermUpsert) AddExprCk(v int64) *DescTermUpsert {
+	u.Add(descterm.FieldExprCk, v)
 	return u
 }
 
 // ClearExprCk clears the value of the "expr_ck" field.
-func (u *TermDecUpsert) ClearExprCk() *TermDecUpsert {
-	u.SetNull(termdec.FieldExprCk)
+func (u *DescTermUpsert) ClearExprCk() *DescTermUpsert {
+	u.SetNull(descterm.FieldExprCk)
 	return u
 }
 
 // UpdateNewValues updates the mutable fields using the new values that were set on create except the ID field.
 // Using this option is equivalent to using:
 //
-//	client.TermDec.Create().
+//	client.DescTerm.Create().
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(termdec.FieldID)
+//				u.SetIgnore(descterm.FieldID)
 //			}),
 //		).
 //		Exec(ctx)
-func (u *TermDecUpsertOne) UpdateNewValues() *TermDecUpsertOne {
+func (u *DescTermUpsertOne) UpdateNewValues() *DescTermUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.ID(); exists {
-			s.SetIgnore(termdec.FieldID)
+			s.SetIgnore(descterm.FieldID)
 		}
 		if _, exists := u.create.mutation.SigCk(); exists {
-			s.SetIgnore(termdec.FieldSigCk)
+			s.SetIgnore(descterm.FieldSigCk)
 		}
 	}))
 	return u
@@ -257,93 +257,93 @@ func (u *TermDecUpsertOne) UpdateNewValues() *TermDecUpsertOne {
 // Ignore sets each column to itself in case of conflict.
 // Using this option is equivalent to using:
 //
-//	client.TermDec.Create().
+//	client.DescTerm.Create().
 //	    OnConflict(sql.ResolveWithIgnore()).
 //	    Exec(ctx)
-func (u *TermDecUpsertOne) Ignore() *TermDecUpsertOne {
+func (u *DescTermUpsertOne) Ignore() *DescTermUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithIgnore())
 	return u
 }
 
 // DoNothing configures the conflict_action to `DO NOTHING`.
 // Supported only by SQLite and PostgreSQL.
-func (u *TermDecUpsertOne) DoNothing() *TermDecUpsertOne {
+func (u *DescTermUpsertOne) DoNothing() *DescTermUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.DoNothing())
 	return u
 }
 
-// Update allows overriding fields `UPDATE` values. See the TermDecCreate.OnConflict
+// Update allows overriding fields `UPDATE` values. See the DescTermCreate.OnConflict
 // documentation for more info.
-func (u *TermDecUpsertOne) Update(set func(*TermDecUpsert)) *TermDecUpsertOne {
+func (u *DescTermUpsertOne) Update(set func(*DescTermUpsert)) *DescTermUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(update *sql.UpdateSet) {
-		set(&TermDecUpsert{UpdateSet: update})
+		set(&DescTermUpsert{UpdateSet: update})
 	}))
 	return u
 }
 
 // SetDescID sets the "desc_id" field.
-func (u *TermDecUpsertOne) SetDescID(v string) *TermDecUpsertOne {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertOne) SetDescID(v string) *DescTermUpsertOne {
+	return u.Update(func(s *DescTermUpsert) {
 		s.SetDescID(v)
 	})
 }
 
 // UpdateDescID sets the "desc_id" field to the value that was provided on create.
-func (u *TermDecUpsertOne) UpdateDescID() *TermDecUpsertOne {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertOne) UpdateDescID() *DescTermUpsertOne {
+	return u.Update(func(s *DescTermUpsert) {
 		s.UpdateDescID()
 	})
 }
 
 // SetExprCk sets the "expr_ck" field.
-func (u *TermDecUpsertOne) SetExprCk(v int64) *TermDecUpsertOne {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertOne) SetExprCk(v int64) *DescTermUpsertOne {
+	return u.Update(func(s *DescTermUpsert) {
 		s.SetExprCk(v)
 	})
 }
 
 // AddExprCk adds v to the "expr_ck" field.
-func (u *TermDecUpsertOne) AddExprCk(v int64) *TermDecUpsertOne {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertOne) AddExprCk(v int64) *DescTermUpsertOne {
+	return u.Update(func(s *DescTermUpsert) {
 		s.AddExprCk(v)
 	})
 }
 
 // UpdateExprCk sets the "expr_ck" field to the value that was provided on create.
-func (u *TermDecUpsertOne) UpdateExprCk() *TermDecUpsertOne {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertOne) UpdateExprCk() *DescTermUpsertOne {
+	return u.Update(func(s *DescTermUpsert) {
 		s.UpdateExprCk()
 	})
 }
 
 // ClearExprCk clears the value of the "expr_ck" field.
-func (u *TermDecUpsertOne) ClearExprCk() *TermDecUpsertOne {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertOne) ClearExprCk() *DescTermUpsertOne {
+	return u.Update(func(s *DescTermUpsert) {
 		s.ClearExprCk()
 	})
 }
 
 // Exec executes the query.
-func (u *TermDecUpsertOne) Exec(ctx context.Context) error {
+func (u *DescTermUpsertOne) Exec(ctx context.Context) error {
 	if len(u.create.conflict) == 0 {
-		return errors.New("ent: missing options for TermDecCreate.OnConflict")
+		return errors.New("ent: missing options for DescTermCreate.OnConflict")
 	}
 	return u.create.Exec(ctx)
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (u *TermDecUpsertOne) ExecX(ctx context.Context) {
+func (u *DescTermUpsertOne) ExecX(ctx context.Context) {
 	if err := u.create.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // Exec executes the UPSERT query and returns the inserted/updated ID.
-func (u *TermDecUpsertOne) ID(ctx context.Context) (id string, err error) {
+func (u *DescTermUpsertOne) ID(ctx context.Context) (id string, err error) {
 	if u.create.driver.Dialect() == dialect.MySQL {
 		// In case of "ON CONFLICT", there is no way to get back non-numeric ID
 		// fields from the database since MySQL does not support the RETURNING clause.
-		return id, errors.New("ent: TermDecUpsertOne.ID is not supported by MySQL driver. Use TermDecUpsertOne.Exec instead")
+		return id, errors.New("ent: DescTermUpsertOne.ID is not supported by MySQL driver. Use DescTermUpsertOne.Exec instead")
 	}
 	node, err := u.create.Save(ctx)
 	if err != nil {
@@ -353,7 +353,7 @@ func (u *TermDecUpsertOne) ID(ctx context.Context) (id string, err error) {
 }
 
 // IDX is like ID, but panics if an error occurs.
-func (u *TermDecUpsertOne) IDX(ctx context.Context) string {
+func (u *DescTermUpsertOne) IDX(ctx context.Context) string {
 	id, err := u.ID(ctx)
 	if err != nil {
 		panic(err)
@@ -361,27 +361,27 @@ func (u *TermDecUpsertOne) IDX(ctx context.Context) string {
 	return id
 }
 
-// TermDecCreateBulk is the builder for creating many TermDec entities in bulk.
-type TermDecCreateBulk struct {
+// DescTermCreateBulk is the builder for creating many DescTerm entities in bulk.
+type DescTermCreateBulk struct {
 	config
 	err      error
-	builders []*TermDecCreate
+	builders []*DescTermCreate
 	conflict []sql.ConflictOption
 }
 
-// Save creates the TermDec entities in the database.
-func (_c *TermDecCreateBulk) Save(ctx context.Context) ([]*TermDec, error) {
+// Save creates the DescTerm entities in the database.
+func (_c *DescTermCreateBulk) Save(ctx context.Context) ([]*DescTerm, error) {
 	if _c.err != nil {
 		return nil, _c.err
 	}
 	specs := make([]*sqlgraph.CreateSpec, len(_c.builders))
-	nodes := make([]*TermDec, len(_c.builders))
+	nodes := make([]*DescTerm, len(_c.builders))
 	mutators := make([]Mutator, len(_c.builders))
 	for i := range _c.builders {
 		func(i int, root context.Context) {
 			builder := _c.builders[i]
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
-				mutation, ok := m.(*TermDecMutation)
+				mutation, ok := m.(*DescTermMutation)
 				if !ok {
 					return nil, fmt.Errorf("unexpected mutation type %T", m)
 				}
@@ -425,7 +425,7 @@ func (_c *TermDecCreateBulk) Save(ctx context.Context) ([]*TermDec, error) {
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (_c *TermDecCreateBulk) SaveX(ctx context.Context) []*TermDec {
+func (_c *DescTermCreateBulk) SaveX(ctx context.Context) []*DescTerm {
 	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
@@ -434,13 +434,13 @@ func (_c *TermDecCreateBulk) SaveX(ctx context.Context) []*TermDec {
 }
 
 // Exec executes the query.
-func (_c *TermDecCreateBulk) Exec(ctx context.Context) error {
+func (_c *DescTermCreateBulk) Exec(ctx context.Context) error {
 	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (_c *TermDecCreateBulk) ExecX(ctx context.Context) {
+func (_c *DescTermCreateBulk) ExecX(ctx context.Context) {
 	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
@@ -449,7 +449,7 @@ func (_c *TermDecCreateBulk) ExecX(ctx context.Context) {
 // OnConflict allows configuring the `ON CONFLICT` / `ON DUPLICATE KEY` clause
 // of the `INSERT` statement. For example:
 //
-//	client.TermDec.CreateBulk(builders...).
+//	client.DescTerm.CreateBulk(builders...).
 //		OnConflict(
 //			// Update the row with the new values
 //			// the was proposed for insertion.
@@ -457,13 +457,13 @@ func (_c *TermDecCreateBulk) ExecX(ctx context.Context) {
 //		).
 //		// Override some of the fields with custom
 //		// update values.
-//		Update(func(u *ent.TermDecUpsert) {
+//		Update(func(u *ent.DescTermUpsert) {
 //			SetDescID(v+v).
 //		}).
 //		Exec(ctx)
-func (_c *TermDecCreateBulk) OnConflict(opts ...sql.ConflictOption) *TermDecUpsertBulk {
+func (_c *DescTermCreateBulk) OnConflict(opts ...sql.ConflictOption) *DescTermUpsertBulk {
 	_c.conflict = opts
-	return &TermDecUpsertBulk{
+	return &DescTermUpsertBulk{
 		create: _c,
 	}
 }
@@ -471,42 +471,42 @@ func (_c *TermDecCreateBulk) OnConflict(opts ...sql.ConflictOption) *TermDecUpse
 // OnConflictColumns calls `OnConflict` and configures the columns
 // as conflict target. Using this option is equivalent to using:
 //
-//	client.TermDec.Create().
+//	client.DescTerm.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (_c *TermDecCreateBulk) OnConflictColumns(columns ...string) *TermDecUpsertBulk {
+func (_c *DescTermCreateBulk) OnConflictColumns(columns ...string) *DescTermUpsertBulk {
 	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
-	return &TermDecUpsertBulk{
+	return &DescTermUpsertBulk{
 		create: _c,
 	}
 }
 
-// TermDecUpsertBulk is the builder for "upsert"-ing
-// a bulk of TermDec nodes.
-type TermDecUpsertBulk struct {
-	create *TermDecCreateBulk
+// DescTermUpsertBulk is the builder for "upsert"-ing
+// a bulk of DescTerm nodes.
+type DescTermUpsertBulk struct {
+	create *DescTermCreateBulk
 }
 
 // UpdateNewValues updates the mutable fields using the new values that
 // were set on create. Using this option is equivalent to using:
 //
-//	client.TermDec.Create().
+//	client.DescTerm.Create().
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(termdec.FieldID)
+//				u.SetIgnore(descterm.FieldID)
 //			}),
 //		).
 //		Exec(ctx)
-func (u *TermDecUpsertBulk) UpdateNewValues() *TermDecUpsertBulk {
+func (u *DescTermUpsertBulk) UpdateNewValues() *DescTermUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.ID(); exists {
-				s.SetIgnore(termdec.FieldID)
+				s.SetIgnore(descterm.FieldID)
 			}
 			if _, exists := b.mutation.SigCk(); exists {
-				s.SetIgnore(termdec.FieldSigCk)
+				s.SetIgnore(descterm.FieldSigCk)
 			}
 		}
 	}))
@@ -516,90 +516,90 @@ func (u *TermDecUpsertBulk) UpdateNewValues() *TermDecUpsertBulk {
 // Ignore sets each column to itself in case of conflict.
 // Using this option is equivalent to using:
 //
-//	client.TermDec.Create().
+//	client.DescTerm.Create().
 //		OnConflict(sql.ResolveWithIgnore()).
 //		Exec(ctx)
-func (u *TermDecUpsertBulk) Ignore() *TermDecUpsertBulk {
+func (u *DescTermUpsertBulk) Ignore() *DescTermUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithIgnore())
 	return u
 }
 
 // DoNothing configures the conflict_action to `DO NOTHING`.
 // Supported only by SQLite and PostgreSQL.
-func (u *TermDecUpsertBulk) DoNothing() *TermDecUpsertBulk {
+func (u *DescTermUpsertBulk) DoNothing() *DescTermUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.DoNothing())
 	return u
 }
 
-// Update allows overriding fields `UPDATE` values. See the TermDecCreateBulk.OnConflict
+// Update allows overriding fields `UPDATE` values. See the DescTermCreateBulk.OnConflict
 // documentation for more info.
-func (u *TermDecUpsertBulk) Update(set func(*TermDecUpsert)) *TermDecUpsertBulk {
+func (u *DescTermUpsertBulk) Update(set func(*DescTermUpsert)) *DescTermUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(update *sql.UpdateSet) {
-		set(&TermDecUpsert{UpdateSet: update})
+		set(&DescTermUpsert{UpdateSet: update})
 	}))
 	return u
 }
 
 // SetDescID sets the "desc_id" field.
-func (u *TermDecUpsertBulk) SetDescID(v string) *TermDecUpsertBulk {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertBulk) SetDescID(v string) *DescTermUpsertBulk {
+	return u.Update(func(s *DescTermUpsert) {
 		s.SetDescID(v)
 	})
 }
 
 // UpdateDescID sets the "desc_id" field to the value that was provided on create.
-func (u *TermDecUpsertBulk) UpdateDescID() *TermDecUpsertBulk {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertBulk) UpdateDescID() *DescTermUpsertBulk {
+	return u.Update(func(s *DescTermUpsert) {
 		s.UpdateDescID()
 	})
 }
 
 // SetExprCk sets the "expr_ck" field.
-func (u *TermDecUpsertBulk) SetExprCk(v int64) *TermDecUpsertBulk {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertBulk) SetExprCk(v int64) *DescTermUpsertBulk {
+	return u.Update(func(s *DescTermUpsert) {
 		s.SetExprCk(v)
 	})
 }
 
 // AddExprCk adds v to the "expr_ck" field.
-func (u *TermDecUpsertBulk) AddExprCk(v int64) *TermDecUpsertBulk {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertBulk) AddExprCk(v int64) *DescTermUpsertBulk {
+	return u.Update(func(s *DescTermUpsert) {
 		s.AddExprCk(v)
 	})
 }
 
 // UpdateExprCk sets the "expr_ck" field to the value that was provided on create.
-func (u *TermDecUpsertBulk) UpdateExprCk() *TermDecUpsertBulk {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertBulk) UpdateExprCk() *DescTermUpsertBulk {
+	return u.Update(func(s *DescTermUpsert) {
 		s.UpdateExprCk()
 	})
 }
 
 // ClearExprCk clears the value of the "expr_ck" field.
-func (u *TermDecUpsertBulk) ClearExprCk() *TermDecUpsertBulk {
-	return u.Update(func(s *TermDecUpsert) {
+func (u *DescTermUpsertBulk) ClearExprCk() *DescTermUpsertBulk {
+	return u.Update(func(s *DescTermUpsert) {
 		s.ClearExprCk()
 	})
 }
 
 // Exec executes the query.
-func (u *TermDecUpsertBulk) Exec(ctx context.Context) error {
+func (u *DescTermUpsertBulk) Exec(ctx context.Context) error {
 	if u.create.err != nil {
 		return u.create.err
 	}
 	for i, b := range u.create.builders {
 		if len(b.conflict) != 0 {
-			return fmt.Errorf("ent: OnConflict was set for builder %d. Set it on the TermDecCreateBulk instead", i)
+			return fmt.Errorf("ent: OnConflict was set for builder %d. Set it on the DescTermCreateBulk instead", i)
 		}
 	}
 	if len(u.create.conflict) == 0 {
-		return errors.New("ent: missing options for TermDecCreateBulk.OnConflict")
+		return errors.New("ent: missing options for DescTermCreateBulk.OnConflict")
 	}
 	return u.create.Exec(ctx)
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (u *TermDecUpsertBulk) ExecX(ctx context.Context) {
+func (u *DescTermUpsertBulk) ExecX(ctx context.Context) {
 	if err := u.create.Exec(ctx); err != nil {
 		panic(err)
 	}

@@ -6,8 +6,8 @@ import (
 	"context"
 	"fmt"
 	"math"
-	"orglang/go-engine/internal/proc/ent/predicate"
-	"orglang/go-engine/internal/proc/ent/termdec"
+	"orglang/go-engine/internal/pool/ent/descterm"
+	"orglang/go-engine/internal/pool/ent/predicate"
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
@@ -15,64 +15,64 @@ import (
 	"entgo.io/ent/schema/field"
 )
 
-// TermDecQuery is the builder for querying TermDec entities.
-type TermDecQuery struct {
+// DescTermQuery is the builder for querying DescTerm entities.
+type DescTermQuery struct {
 	config
 	ctx        *QueryContext
-	order      []termdec.OrderOption
+	order      []descterm.OrderOption
 	inters     []Interceptor
-	predicates []predicate.TermDec
+	predicates []predicate.DescTerm
 	// intermediate query (i.e. traversal path).
 	sql  *sql.Selector
 	path func(context.Context) (*sql.Selector, error)
 }
 
-// Where adds a new predicate for the TermDecQuery builder.
-func (_q *TermDecQuery) Where(ps ...predicate.TermDec) *TermDecQuery {
+// Where adds a new predicate for the DescTermQuery builder.
+func (_q *DescTermQuery) Where(ps ...predicate.DescTerm) *DescTermQuery {
 	_q.predicates = append(_q.predicates, ps...)
 	return _q
 }
 
 // Limit the number of records to be returned by this query.
-func (_q *TermDecQuery) Limit(limit int) *TermDecQuery {
+func (_q *DescTermQuery) Limit(limit int) *DescTermQuery {
 	_q.ctx.Limit = &limit
 	return _q
 }
 
 // Offset to start from.
-func (_q *TermDecQuery) Offset(offset int) *TermDecQuery {
+func (_q *DescTermQuery) Offset(offset int) *DescTermQuery {
 	_q.ctx.Offset = &offset
 	return _q
 }
 
 // Unique configures the query builder to filter duplicate records on query.
 // By default, unique is set to true, and can be disabled using this method.
-func (_q *TermDecQuery) Unique(unique bool) *TermDecQuery {
+func (_q *DescTermQuery) Unique(unique bool) *DescTermQuery {
 	_q.ctx.Unique = &unique
 	return _q
 }
 
 // Order specifies how the records should be ordered.
-func (_q *TermDecQuery) Order(o ...termdec.OrderOption) *TermDecQuery {
+func (_q *DescTermQuery) Order(o ...descterm.OrderOption) *DescTermQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
 
-// First returns the first TermDec entity from the query.
-// Returns a *NotFoundError when no TermDec was found.
-func (_q *TermDecQuery) First(ctx context.Context) (*TermDec, error) {
+// First returns the first DescTerm entity from the query.
+// Returns a *NotFoundError when no DescTerm was found.
+func (_q *DescTermQuery) First(ctx context.Context) (*DescTerm, error) {
 	nodes, err := _q.Limit(1).All(setContextOp(ctx, _q.ctx, ent.OpQueryFirst))
 	if err != nil {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{termdec.Label}
+		return nil, &NotFoundError{descterm.Label}
 	}
 	return nodes[0], nil
 }
 
 // FirstX is like First, but panics if an error occurs.
-func (_q *TermDecQuery) FirstX(ctx context.Context) *TermDec {
+func (_q *DescTermQuery) FirstX(ctx context.Context) *DescTerm {
 	node, err := _q.First(ctx)
 	if err != nil && !IsNotFound(err) {
 		panic(err)
@@ -80,22 +80,22 @@ func (_q *TermDecQuery) FirstX(ctx context.Context) *TermDec {
 	return node
 }
 
-// FirstID returns the first TermDec ID from the query.
-// Returns a *NotFoundError when no TermDec ID was found.
-func (_q *TermDecQuery) FirstID(ctx context.Context) (id string, err error) {
+// FirstID returns the first DescTerm ID from the query.
+// Returns a *NotFoundError when no DescTerm ID was found.
+func (_q *DescTermQuery) FirstID(ctx context.Context) (id string, err error) {
 	var ids []string
 	if ids, err = _q.Limit(1).IDs(setContextOp(ctx, _q.ctx, ent.OpQueryFirstID)); err != nil {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{termdec.Label}
+		err = &NotFoundError{descterm.Label}
 		return
 	}
 	return ids[0], nil
 }
 
 // FirstIDX is like FirstID, but panics if an error occurs.
-func (_q *TermDecQuery) FirstIDX(ctx context.Context) string {
+func (_q *DescTermQuery) FirstIDX(ctx context.Context) string {
 	id, err := _q.FirstID(ctx)
 	if err != nil && !IsNotFound(err) {
 		panic(err)
@@ -103,10 +103,10 @@ func (_q *TermDecQuery) FirstIDX(ctx context.Context) string {
 	return id
 }
 
-// Only returns a single TermDec entity found by the query, ensuring it only returns one.
-// Returns a *NotSingularError when more than one TermDec entity is found.
-// Returns a *NotFoundError when no TermDec entities are found.
-func (_q *TermDecQuery) Only(ctx context.Context) (*TermDec, error) {
+// Only returns a single DescTerm entity found by the query, ensuring it only returns one.
+// Returns a *NotSingularError when more than one DescTerm entity is found.
+// Returns a *NotFoundError when no DescTerm entities are found.
+func (_q *DescTermQuery) Only(ctx context.Context) (*DescTerm, error) {
 	nodes, err := _q.Limit(2).All(setContextOp(ctx, _q.ctx, ent.OpQueryOnly))
 	if err != nil {
 		return nil, err
@@ -115,14 +115,14 @@ func (_q *TermDecQuery) Only(ctx context.Context) (*TermDec, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{termdec.Label}
+		return nil, &NotFoundError{descterm.Label}
 	default:
-		return nil, &NotSingularError{termdec.Label}
+		return nil, &NotSingularError{descterm.Label}
 	}
 }
 
 // OnlyX is like Only, but panics if an error occurs.
-func (_q *TermDecQuery) OnlyX(ctx context.Context) *TermDec {
+func (_q *DescTermQuery) OnlyX(ctx context.Context) *DescTerm {
 	node, err := _q.Only(ctx)
 	if err != nil {
 		panic(err)
@@ -130,10 +130,10 @@ func (_q *TermDecQuery) OnlyX(ctx context.Context) *TermDec {
 	return node
 }
 
-// OnlyID is like Only, but returns the only TermDec ID in the query.
-// Returns a *NotSingularError when more than one TermDec ID is found.
+// OnlyID is like Only, but returns the only DescTerm ID in the query.
+// Returns a *NotSingularError when more than one DescTerm ID is found.
 // Returns a *NotFoundError when no entities are found.
-func (_q *TermDecQuery) OnlyID(ctx context.Context) (id string, err error) {
+func (_q *DescTermQuery) OnlyID(ctx context.Context) (id string, err error) {
 	var ids []string
 	if ids, err = _q.Limit(2).IDs(setContextOp(ctx, _q.ctx, ent.OpQueryOnlyID)); err != nil {
 		return
@@ -142,15 +142,15 @@ func (_q *TermDecQuery) OnlyID(ctx context.Context) (id string, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{termdec.Label}
+		err = &NotFoundError{descterm.Label}
 	default:
-		err = &NotSingularError{termdec.Label}
+		err = &NotSingularError{descterm.Label}
 	}
 	return
 }
 
 // OnlyIDX is like OnlyID, but panics if an error occurs.
-func (_q *TermDecQuery) OnlyIDX(ctx context.Context) string {
+func (_q *DescTermQuery) OnlyIDX(ctx context.Context) string {
 	id, err := _q.OnlyID(ctx)
 	if err != nil {
 		panic(err)
@@ -158,18 +158,18 @@ func (_q *TermDecQuery) OnlyIDX(ctx context.Context) string {
 	return id
 }
 
-// All executes the query and returns a list of TermDecs.
-func (_q *TermDecQuery) All(ctx context.Context) ([]*TermDec, error) {
+// All executes the query and returns a list of DescTerms.
+func (_q *DescTermQuery) All(ctx context.Context) ([]*DescTerm, error) {
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryAll)
 	if err := _q.prepareQuery(ctx); err != nil {
 		return nil, err
 	}
-	qr := querierAll[[]*TermDec, *TermDecQuery]()
-	return withInterceptors[[]*TermDec](ctx, _q, qr, _q.inters)
+	qr := querierAll[[]*DescTerm, *DescTermQuery]()
+	return withInterceptors[[]*DescTerm](ctx, _q, qr, _q.inters)
 }
 
 // AllX is like All, but panics if an error occurs.
-func (_q *TermDecQuery) AllX(ctx context.Context) []*TermDec {
+func (_q *DescTermQuery) AllX(ctx context.Context) []*DescTerm {
 	nodes, err := _q.All(ctx)
 	if err != nil {
 		panic(err)
@@ -177,20 +177,20 @@ func (_q *TermDecQuery) AllX(ctx context.Context) []*TermDec {
 	return nodes
 }
 
-// IDs executes the query and returns a list of TermDec IDs.
-func (_q *TermDecQuery) IDs(ctx context.Context) (ids []string, err error) {
+// IDs executes the query and returns a list of DescTerm IDs.
+func (_q *DescTermQuery) IDs(ctx context.Context) (ids []string, err error) {
 	if _q.ctx.Unique == nil && _q.path != nil {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIDs)
-	if err = _q.Select(termdec.FieldID).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(descterm.FieldID).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
 }
 
 // IDsX is like IDs, but panics if an error occurs.
-func (_q *TermDecQuery) IDsX(ctx context.Context) []string {
+func (_q *DescTermQuery) IDsX(ctx context.Context) []string {
 	ids, err := _q.IDs(ctx)
 	if err != nil {
 		panic(err)
@@ -199,16 +199,16 @@ func (_q *TermDecQuery) IDsX(ctx context.Context) []string {
 }
 
 // Count returns the count of the given query.
-func (_q *TermDecQuery) Count(ctx context.Context) (int, error) {
+func (_q *DescTermQuery) Count(ctx context.Context) (int, error) {
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryCount)
 	if err := _q.prepareQuery(ctx); err != nil {
 		return 0, err
 	}
-	return withInterceptors[int](ctx, _q, querierCount[*TermDecQuery](), _q.inters)
+	return withInterceptors[int](ctx, _q, querierCount[*DescTermQuery](), _q.inters)
 }
 
 // CountX is like Count, but panics if an error occurs.
-func (_q *TermDecQuery) CountX(ctx context.Context) int {
+func (_q *DescTermQuery) CountX(ctx context.Context) int {
 	count, err := _q.Count(ctx)
 	if err != nil {
 		panic(err)
@@ -217,7 +217,7 @@ func (_q *TermDecQuery) CountX(ctx context.Context) int {
 }
 
 // Exist returns true if the query has elements in the graph.
-func (_q *TermDecQuery) Exist(ctx context.Context) (bool, error) {
+func (_q *DescTermQuery) Exist(ctx context.Context) (bool, error) {
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryExist)
 	switch _, err := _q.FirstID(ctx); {
 	case IsNotFound(err):
@@ -230,7 +230,7 @@ func (_q *TermDecQuery) Exist(ctx context.Context) (bool, error) {
 }
 
 // ExistX is like Exist, but panics if an error occurs.
-func (_q *TermDecQuery) ExistX(ctx context.Context) bool {
+func (_q *DescTermQuery) ExistX(ctx context.Context) bool {
 	exist, err := _q.Exist(ctx)
 	if err != nil {
 		panic(err)
@@ -238,18 +238,18 @@ func (_q *TermDecQuery) ExistX(ctx context.Context) bool {
 	return exist
 }
 
-// Clone returns a duplicate of the TermDecQuery builder, including all associated steps. It can be
+// Clone returns a duplicate of the DescTermQuery builder, including all associated steps. It can be
 // used to prepare common query builders and use them differently after the clone is made.
-func (_q *TermDecQuery) Clone() *TermDecQuery {
+func (_q *DescTermQuery) Clone() *DescTermQuery {
 	if _q == nil {
 		return nil
 	}
-	return &TermDecQuery{
+	return &DescTermQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]termdec.OrderOption{}, _q.order...),
+		order:      append([]descterm.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
-		predicates: append([]predicate.TermDec{}, _q.predicates...),
+		predicates: append([]predicate.DescTerm{}, _q.predicates...),
 		// clone intermediate query.
 		sql:  _q.sql.Clone(),
 		path: _q.path,
@@ -266,15 +266,15 @@ func (_q *TermDecQuery) Clone() *TermDecQuery {
 //		Count int `json:"count,omitempty"`
 //	}
 //
-//	client.TermDec.Query().
-//		GroupBy(termdec.FieldDescID).
+//	client.DescTerm.Query().
+//		GroupBy(descterm.FieldDescID).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
-func (_q *TermDecQuery) GroupBy(field string, fields ...string) *TermDecGroupBy {
+func (_q *DescTermQuery) GroupBy(field string, fields ...string) *DescTermGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
-	grbuild := &TermDecGroupBy{build: _q}
+	grbuild := &DescTermGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = termdec.Label
+	grbuild.label = descterm.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -288,23 +288,23 @@ func (_q *TermDecQuery) GroupBy(field string, fields ...string) *TermDecGroupBy 
 //		DescID string `json:"desc_id,omitempty"`
 //	}
 //
-//	client.TermDec.Query().
-//		Select(termdec.FieldDescID).
+//	client.DescTerm.Query().
+//		Select(descterm.FieldDescID).
 //		Scan(ctx, &v)
-func (_q *TermDecQuery) Select(fields ...string) *TermDecSelect {
+func (_q *DescTermQuery) Select(fields ...string) *DescTermSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
-	sbuild := &TermDecSelect{TermDecQuery: _q}
-	sbuild.label = termdec.Label
+	sbuild := &DescTermSelect{DescTermQuery: _q}
+	sbuild.label = descterm.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
 
-// Aggregate returns a TermDecSelect configured with the given aggregations.
-func (_q *TermDecQuery) Aggregate(fns ...AggregateFunc) *TermDecSelect {
+// Aggregate returns a DescTermSelect configured with the given aggregations.
+func (_q *DescTermQuery) Aggregate(fns ...AggregateFunc) *DescTermSelect {
 	return _q.Select().Aggregate(fns...)
 }
 
-func (_q *TermDecQuery) prepareQuery(ctx context.Context) error {
+func (_q *DescTermQuery) prepareQuery(ctx context.Context) error {
 	for _, inter := range _q.inters {
 		if inter == nil {
 			return fmt.Errorf("ent: uninitialized interceptor (forgotten import ent/runtime?)")
@@ -316,7 +316,7 @@ func (_q *TermDecQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !termdec.ValidColumn(f) {
+		if !descterm.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -330,16 +330,16 @@ func (_q *TermDecQuery) prepareQuery(ctx context.Context) error {
 	return nil
 }
 
-func (_q *TermDecQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*TermDec, error) {
+func (_q *DescTermQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*DescTerm, error) {
 	var (
-		nodes = []*TermDec{}
+		nodes = []*DescTerm{}
 		_spec = _q.querySpec()
 	)
 	_spec.ScanValues = func(columns []string) ([]any, error) {
-		return (*TermDec).scanValues(nil, columns)
+		return (*DescTerm).scanValues(nil, columns)
 	}
 	_spec.Assign = func(columns []string, values []any) error {
-		node := &TermDec{config: _q.config}
+		node := &DescTerm{config: _q.config}
 		nodes = append(nodes, node)
 		return node.assignValues(columns, values)
 	}
@@ -355,7 +355,7 @@ func (_q *TermDecQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Term
 	return nodes, nil
 }
 
-func (_q *TermDecQuery) sqlCount(ctx context.Context) (int, error) {
+func (_q *DescTermQuery) sqlCount(ctx context.Context) (int, error) {
 	_spec := _q.querySpec()
 	_spec.Node.Columns = _q.ctx.Fields
 	if len(_q.ctx.Fields) > 0 {
@@ -364,8 +364,8 @@ func (_q *TermDecQuery) sqlCount(ctx context.Context) (int, error) {
 	return sqlgraph.CountNodes(ctx, _q.driver, _spec)
 }
 
-func (_q *TermDecQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(termdec.Table, termdec.Columns, sqlgraph.NewFieldSpec(termdec.FieldID, field.TypeString))
+func (_q *DescTermQuery) querySpec() *sqlgraph.QuerySpec {
+	_spec := sqlgraph.NewQuerySpec(descterm.Table, descterm.Columns, sqlgraph.NewFieldSpec(descterm.FieldID, field.TypeString))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -374,9 +374,9 @@ func (_q *TermDecQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, termdec.FieldID)
+		_spec.Node.Columns = append(_spec.Node.Columns, descterm.FieldID)
 		for i := range fields {
-			if fields[i] != termdec.FieldID {
+			if fields[i] != descterm.FieldID {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -404,12 +404,12 @@ func (_q *TermDecQuery) querySpec() *sqlgraph.QuerySpec {
 	return _spec
 }
 
-func (_q *TermDecQuery) sqlQuery(ctx context.Context) *sql.Selector {
+func (_q *DescTermQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(termdec.Table)
+	t1 := builder.Table(descterm.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = termdec.Columns
+		columns = descterm.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {
@@ -436,28 +436,28 @@ func (_q *TermDecQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	return selector
 }
 
-// TermDecGroupBy is the group-by builder for TermDec entities.
-type TermDecGroupBy struct {
+// DescTermGroupBy is the group-by builder for DescTerm entities.
+type DescTermGroupBy struct {
 	selector
-	build *TermDecQuery
+	build *DescTermQuery
 }
 
 // Aggregate adds the given aggregation functions to the group-by query.
-func (_g *TermDecGroupBy) Aggregate(fns ...AggregateFunc) *TermDecGroupBy {
+func (_g *DescTermGroupBy) Aggregate(fns ...AggregateFunc) *DescTermGroupBy {
 	_g.fns = append(_g.fns, fns...)
 	return _g
 }
 
 // Scan applies the selector query and scans the result into the given value.
-func (_g *TermDecGroupBy) Scan(ctx context.Context, v any) error {
+func (_g *DescTermGroupBy) Scan(ctx context.Context, v any) error {
 	ctx = setContextOp(ctx, _g.build.ctx, ent.OpQueryGroupBy)
 	if err := _g.build.prepareQuery(ctx); err != nil {
 		return err
 	}
-	return scanWithInterceptors[*TermDecQuery, *TermDecGroupBy](ctx, _g.build, _g, _g.build.inters, v)
+	return scanWithInterceptors[*DescTermQuery, *DescTermGroupBy](ctx, _g.build, _g, _g.build.inters, v)
 }
 
-func (_g *TermDecGroupBy) sqlScan(ctx context.Context, root *TermDecQuery, v any) error {
+func (_g *DescTermGroupBy) sqlScan(ctx context.Context, root *DescTermQuery, v any) error {
 	selector := root.sqlQuery(ctx).Select()
 	aggregation := make([]string, 0, len(_g.fns))
 	for _, fn := range _g.fns {
@@ -484,28 +484,28 @@ func (_g *TermDecGroupBy) sqlScan(ctx context.Context, root *TermDecQuery, v any
 	return sql.ScanSlice(rows, v)
 }
 
-// TermDecSelect is the builder for selecting fields of TermDec entities.
-type TermDecSelect struct {
-	*TermDecQuery
+// DescTermSelect is the builder for selecting fields of DescTerm entities.
+type DescTermSelect struct {
+	*DescTermQuery
 	selector
 }
 
 // Aggregate adds the given aggregation functions to the selector query.
-func (_s *TermDecSelect) Aggregate(fns ...AggregateFunc) *TermDecSelect {
+func (_s *DescTermSelect) Aggregate(fns ...AggregateFunc) *DescTermSelect {
 	_s.fns = append(_s.fns, fns...)
 	return _s
 }
 
 // Scan applies the selector query and scans the result into the given value.
-func (_s *TermDecSelect) Scan(ctx context.Context, v any) error {
+func (_s *DescTermSelect) Scan(ctx context.Context, v any) error {
 	ctx = setContextOp(ctx, _s.ctx, ent.OpQuerySelect)
 	if err := _s.prepareQuery(ctx); err != nil {
 		return err
 	}
-	return scanWithInterceptors[*TermDecQuery, *TermDecSelect](ctx, _s.TermDecQuery, _s, _s.inters, v)
+	return scanWithInterceptors[*DescTermQuery, *DescTermSelect](ctx, _s.DescTermQuery, _s, _s.inters, v)
 }
 
-func (_s *TermDecSelect) sqlScan(ctx context.Context, root *TermDecQuery, v any) error {
+func (_s *DescTermSelect) sqlScan(ctx context.Context, root *DescTermQuery, v any) error {
 	selector := root.sqlQuery(ctx)
 	aggregation := make([]string, 0, len(_s.fns))
 	for _, fn := range _s.fns {

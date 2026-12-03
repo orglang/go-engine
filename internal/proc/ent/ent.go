@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"orglang/go-engine/internal/proc/ent/descbind"
 	"orglang/go-engine/internal/proc/ent/descroot"
+	"orglang/go-engine/internal/proc/ent/descterm"
 	"orglang/go-engine/internal/proc/ent/execcomm"
 	"orglang/go-engine/internal/proc/ent/execeval"
-	"orglang/go-engine/internal/proc/ent/termdec"
 	"orglang/go-engine/internal/proc/ent/termexpr"
 	"orglang/go-engine/internal/proc/ent/termsig"
 	"orglang/go-engine/internal/proc/ent/typedef"
@@ -83,9 +83,9 @@ func checkColumn(t, c string) error {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
 			descbind.Table: descbind.ValidColumn,
 			descroot.Table: descroot.ValidColumn,
+			descterm.Table: descterm.ValidColumn,
 			execcomm.Table: execcomm.ValidColumn,
 			execeval.Table: execeval.ValidColumn,
-			termdec.Table:  termdec.ValidColumn,
 			termexpr.Table: termexpr.ValidColumn,
 			termsig.Table:  termsig.ValidColumn,
 			typedef.Table:  typedef.ValidColumn,

@@ -4,34 +4,34 @@ package ent
 
 import (
 	"context"
-	"orglang/go-engine/internal/pool/ent/predicate"
-	"orglang/go-engine/internal/pool/ent/termdec"
+	"orglang/go-engine/internal/proc/ent/descterm"
+	"orglang/go-engine/internal/proc/ent/predicate"
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 )
 
-// TermDecDelete is the builder for deleting a TermDec entity.
-type TermDecDelete struct {
+// DescTermDelete is the builder for deleting a DescTerm entity.
+type DescTermDelete struct {
 	config
 	hooks    []Hook
-	mutation *TermDecMutation
+	mutation *DescTermMutation
 }
 
-// Where appends a list predicates to the TermDecDelete builder.
-func (_d *TermDecDelete) Where(ps ...predicate.TermDec) *TermDecDelete {
+// Where appends a list predicates to the DescTermDelete builder.
+func (_d *DescTermDelete) Where(ps ...predicate.DescTerm) *DescTermDelete {
 	_d.mutation.Where(ps...)
 	return _d
 }
 
 // Exec executes the deletion query and returns how many vertices were deleted.
-func (_d *TermDecDelete) Exec(ctx context.Context) (int, error) {
+func (_d *DescTermDelete) Exec(ctx context.Context) (int, error) {
 	return withHooks(ctx, _d.sqlExec, _d.mutation, _d.hooks)
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (_d *TermDecDelete) ExecX(ctx context.Context) int {
+func (_d *DescTermDelete) ExecX(ctx context.Context) int {
 	n, err := _d.Exec(ctx)
 	if err != nil {
 		panic(err)
@@ -39,8 +39,8 @@ func (_d *TermDecDelete) ExecX(ctx context.Context) int {
 	return n
 }
 
-func (_d *TermDecDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(termdec.Table, sqlgraph.NewFieldSpec(termdec.FieldID, field.TypeString))
+func (_d *DescTermDelete) sqlExec(ctx context.Context) (int, error) {
+	_spec := sqlgraph.NewDeleteSpec(descterm.Table, sqlgraph.NewFieldSpec(descterm.FieldID, field.TypeString))
 	if ps := _d.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -56,32 +56,32 @@ func (_d *TermDecDelete) sqlExec(ctx context.Context) (int, error) {
 	return affected, err
 }
 
-// TermDecDeleteOne is the builder for deleting a single TermDec entity.
-type TermDecDeleteOne struct {
-	_d *TermDecDelete
+// DescTermDeleteOne is the builder for deleting a single DescTerm entity.
+type DescTermDeleteOne struct {
+	_d *DescTermDelete
 }
 
-// Where appends a list predicates to the TermDecDelete builder.
-func (_d *TermDecDeleteOne) Where(ps ...predicate.TermDec) *TermDecDeleteOne {
+// Where appends a list predicates to the DescTermDelete builder.
+func (_d *DescTermDeleteOne) Where(ps ...predicate.DescTerm) *DescTermDeleteOne {
 	_d._d.mutation.Where(ps...)
 	return _d
 }
 
 // Exec executes the deletion query.
-func (_d *TermDecDeleteOne) Exec(ctx context.Context) error {
+func (_d *DescTermDeleteOne) Exec(ctx context.Context) error {
 	n, err := _d._d.Exec(ctx)
 	switch {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{termdec.Label}
+		return &NotFoundError{descterm.Label}
 	default:
 		return nil
 	}
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (_d *TermDecDeleteOne) ExecX(ctx context.Context) {
+func (_d *DescTermDeleteOne) ExecX(ctx context.Context) {
 	if err := _d.Exec(ctx); err != nil {
 		panic(err)
 	}

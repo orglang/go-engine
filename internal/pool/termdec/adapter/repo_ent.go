@@ -32,10 +32,12 @@ func NewDaoEnt(client *ent.Client, log *slog.Logger) termdec.Repo {
 	return &daoEnt{client: client, log: log.With(name)}
 }
 func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec, sig termsig.SigRec) error {
-	if rec.SigCK != sig.SigCK {
+	key, _, err := termsig.ContentKey(sig.TermName, sig.ValExprs, sig.ContExpr)
+	if err != nil { return err }
+	if rec.SigCK != key {
 		return errors.New("declaration signature key mismatch")
 	}
-	if err := insertTermSig(ctx, conn, sig); err != nil {
+	if err := insertTermSig(ctx, conn, rec.SigCK, sig); err != nil {
 		return err
 	}
 	_, err := conn.Pgx.Exec(ctx, `INSERT INTO pool_term_decs (term_id,desc_id,sig_ck) VALUES ($1,$2,$3)`, rec.TermID.String(), rec.DescRef.DescID.String(), int64(rec.SigCK))

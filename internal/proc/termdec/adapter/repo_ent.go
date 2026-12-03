@@ -10,8 +10,10 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 
 	"orglang/go-engine/internal/adt/descroot"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
@@ -22,9 +24,9 @@ import (
 type daoEnt struct { client *ent.Client; log *slog.Logger }
 func NewDaoEnt(client *ent.Client, log *slog.Logger) termdec.Repo { return &daoEnt{client:client,log:log} }
 
-func (dao *daoEnt) AddRec(ctx context.Context,conn tx.Conn,rec termdec.DecRec)error{
-	if rec.SigCK != rec.SigRec.SigCK { return fmt.Errorf("declaration signature key mismatch") }
-	if err:=insertTermSig(ctx,conn,rec.SigRec);err!=nil{return err}
+func (dao *daoEnt) AddRec(ctx context.Context,conn tx.Conn,rec termdec.DecRec,sig termsig.Rec)error{
+	if rec.SigCK != sig.SigCK { return fmt.Errorf("declaration signature key mismatch") }
+	if err:=insertTermSig(ctx,conn,sig);err!=nil{return err}
 	_,err:=conn.Pgx.Exec(ctx,`INSERT INTO proc_term_decs (term_id,desc_id,sig_ck) VALUES ($1,$2,$3)`,rec.TermID.String(),rec.DescRef.DescID.String(),int64(rec.SigCK))
 	if err!=nil{if ok,e:=classifyPGError(err,termdec.ErrAlreadyExists);ok{return e};return err}
 	_,err=conn.Pgx.Exec(ctx,`INSERT INTO proc_desc_binds (desc_qn,desc_id,kind) VALUES ($1,$2,2)`,uniqsym.ConvertToString(rec.TermQN),rec.TermID.String())
@@ -35,7 +37,7 @@ func (dao *daoEnt) AddRec(ctx context.Context,conn tx.Conn,rec termdec.DecRec)er
 func (dao *daoEnt) GetSnap(ctx context.Context,conn tx.Conn,id identity.ADT)(termdec.DecSnap,error){
 	rows,err:=conn.Pgx.Query(ctx,selectByID,id.String());if err!=nil{return termdec.DecSnap{},err};defer rows.Close()
 	dto,err:=pgx.CollectExactlyOneRow(rows,pgx.RowToStructByName[DecRec]);if err!=nil{return termdec.DecSnap{},err}
-	sig,err:=selectTermSig(ctx,conn,dto.SigCK);if err!=nil{return termdec.DecSnap{},err}
+	sig,err:=dao.GetSigByCK(ctx,conn,contkey.ADT(dto.SigCK));if err!=nil{return termdec.DecSnap{},err}
 	descID,err:=identity.ConvertFromString(dto.DescID);if err!=nil{return termdec.DecSnap{},err}
 	termID,err:=identity.ConvertFromString(dto.TermID);if err!=nil{return termdec.DecSnap{},err}
 	return termdec.DecSnap{TermID:termID,DescRef:descroot.RootRef{DescID:descID,DescRN:seqnum.ConvertFromInt(dto.DescRN)},LiabVar:sig.ContExpr,AssetVars:sig.ValExprs},nil
@@ -49,11 +51,13 @@ func (dao *daoEnt) GetRecs(ctx context.Context,conn tx.Conn,ids []identity.ADT)(
 		if id.IsEmpty(){return nil,identity.ErrEmpty}
 		rows,err:=conn.Pgx.Query(ctx,selectByID,id.String());if err!=nil{return nil,err}
 		dto,err:=pgx.CollectExactlyOneRow(rows,pgx.RowToStructByName[DecRec]);rows.Close();if err!=nil{return nil,err}
-		sig,err:=selectTermSig(ctx,conn,dto.SigCK);if err!=nil{return nil,err}
 		termID,err:=identity.ConvertFromString(dto.TermID);if err!=nil{return nil,err};descID,err:=identity.ConvertFromString(dto.DescID);if err!=nil{return nil,err}
-		recs=append(recs,termdec.DecRec{TermID:termID,DescRef:descroot.RootRef{DescID:descID,DescRN:seqnum.ConvertFromInt(dto.DescRN)},SigCK:sig.SigCK,SigRec:sig})
+		recs=append(recs,termdec.DecRec{TermID:termID,DescRef:descroot.RootRef{DescID:descID,DescRN:seqnum.ConvertFromInt(dto.DescRN)},SigCK:contkey.ADT(dto.SigCK)})
 	}
 	return recs,nil
+}
+func (dao *daoEnt) GetSigByCK(ctx context.Context,conn tx.Conn,key contkey.ADT)(termsig.Rec,error){
+	return selectTermSig(ctx,conn,int64(key))
 }
 func (dao *daoEnt) GetQNByID(ctx context.Context,conn tx.Conn,id identity.ADT)(uniqsym.ADT,error){
 	rows,err:=conn.Pgx.Query(ctx,`SELECT desc_qn FROM proc_desc_binds WHERE desc_id=$1`,id.String());if err!=nil{return uniqsym.ADT{},err};defer rows.Close()

@@ -28,7 +28,7 @@ func (r *repoEnt) AddDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec)
 		Save(ctx)
 	if err != nil {
 		if procent.IsConstraintError(err) {
-			return fmt.Errorf("%w: %v", descterm.ErrAlreadyExists, err)
+			return fmt.Errorf("%w: %w", descterm.ErrAlreadyExists, err)
 		}
 		return err
 	}
@@ -38,7 +38,7 @@ func (r *repoEnt) AddDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec)
 		SetKind(termBindKind).
 		Save(ctx)
 	if err != nil && procent.IsConstraintError(err) {
-		return fmt.Errorf("%w: %v", descterm.ErrAlreadyExists, err)
+		return fmt.Errorf("%w: %w", descterm.ErrAlreadyExists, err)
 	}
 	return err
 }

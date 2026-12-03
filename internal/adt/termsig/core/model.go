@@ -41,7 +41,7 @@ func ContentKey(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (
 	keys := make([]int64, len(values))
 	seen := make(map[string]struct{}, len(values)+1)
 	for i, v := range values {
-		if v.ChnlPH.IsEmpty() || v.TypeID.IsEmpty() || v.ExprCK == 0 {
+		if v.ChnlPH == symbol.Zero || v.TypeID.IsEmpty() || v.ExprCK == 0 {
 			return contkey.Zero, nil, fmt.Errorf("invalid value variable at index %d", i)
 		}
 		if _, ok := seen[string(v.ChnlPH)]; ok {
@@ -52,7 +52,7 @@ func ContentKey(name symbol.ADT, values []termvar.VarRec, cont termvar.VarRec) (
 		if err != nil { return contkey.Zero, nil, err }
 		keys[i] = int64(k)
 	}
-	if cont.ChnlPH.IsEmpty() || cont.TypeID.IsEmpty() || cont.ExprCK == 0 {
+	if cont.ChnlPH == symbol.Zero || cont.TypeID.IsEmpty() || cont.ExprCK == 0 {
 		return contkey.Zero, nil, fmt.Errorf("invalid continuation variable")
 	}
 	if _, ok := seen[string(cont.ChnlPH)]; ok {

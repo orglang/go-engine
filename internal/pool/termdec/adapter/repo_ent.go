@@ -107,7 +107,7 @@ WHERE b.desc_qn = $1
 }
 
 func (dao *daoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
-	return termsigadapter.Select(ctx, conn, "REPLACEME_term_sigs", key)
+	return termsigadapter.Select(ctx, conn, "pool_term_sigs", key)
 }
 func (dao *daoEnt) GetQNByID(ctx context.Context, conn tx.Conn, id identity.ADT) (uniqsym.ADT, error) {
 	const query = `

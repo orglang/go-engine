@@ -54,7 +54,7 @@ func (s *service) Create(ctx context.Context, descRef descroot.RootRef, spec Dec
 		cont := termvar.VarRec{TypeID:liab.TypeID, ChnlPH:spec.LiabVar.ChnlPH, ExprCK:liab.ExprCK}
 		sig, e := termsig.NewRec(spec.TermName, values, cont)
 		if e != nil { return e }
-		return s.termDecRepo.AddRec(txCtx, conn, DecRec{TermID:termID, DescRef:newRoot, TermQN:descRec.DescNS.New(spec.TermName), Sig:sig})
+		return s.termDecRepo.AddRec(txCtx, conn, DecRec{TermID:termID, DescRef:newRoot, TermQN:descRec.DescNS.New(spec.TermName), SigCK:sig.SigCK, SigRec:sig})
 	})
 	if err != nil {
 		s.log.Error("creation failed", qnAttr, slog.Any("descRef", descRef), slog.Any("error", err))

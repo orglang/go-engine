@@ -10,19 +10,18 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"orglang/go-engine/internal/lib/entpgx"
-	descrootent "orglang/go-engine/internal/pool/ent/descroot"
-	termdecent "orglang/go-engine/internal/pool/ent/termdec"
-
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/ent"
+	descrootent "orglang/go-engine/internal/pool/ent/descroot"
+	termdecent "orglang/go-engine/internal/pool/ent/termdec"
 	termdec "orglang/go-engine/internal/pool/termdec/core"
 )
 
@@ -57,7 +56,11 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec,
 		}
 		return err
 	}
-	_, err = conn.Pgx.Exec(ctx, `INSERT INTO pool_desc_binds (desc_qn,desc_id,kind) VALUES ($1,$2,2)`, uniqsym.ConvertToString(rec.TermQN), rec.TermID.String())
+	const insertBind = `
+INSERT INTO pool_desc_binds (desc_qn, desc_id, kind)
+VALUES ($1, $2, 2)
+`
+	_, err = conn.Pgx.Exec(ctx, insertBind, uniqsym.ConvertToString(rec.TermQN), rec.TermID.String())
 	if err != nil {
 		if ok, e := classifyPGError(err, termdec.ErrAlreadyExists); ok {
 			return e
@@ -69,7 +72,12 @@ func (dao *daoEnt) AddRec(ctx context.Context, conn tx.Conn, rec termdec.DecRec,
 }
 func (dao *daoEnt) GetRecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (termdec.DecRec, error) {
 	var termID string
-	err := conn.Pgx.QueryRow(ctx, `SELECT desc_id FROM pool_desc_binds WHERE desc_qn = $1`, uniqsym.ConvertToString(qn)).Scan(&termID)
+	const selectTermID = `
+SELECT desc_id
+FROM pool_desc_binds
+WHERE desc_qn = $1
+`
+	err := conn.Pgx.QueryRow(ctx, selectTermID, uniqsym.ConvertToString(qn)).Scan(&termID)
 	if err != nil {
 		return termdec.DecRec{}, err
 	}
@@ -104,7 +112,12 @@ func (dao *daoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT
 	return selectTermSig(ctx, conn, int64(key))
 }
 func (dao *daoEnt) GetQNByID(ctx context.Context, conn tx.Conn, id identity.ADT) (uniqsym.ADT, error) {
-	rows, err := conn.Pgx.Query(ctx, `SELECT desc_qn FROM pool_desc_binds WHERE desc_id=$1`, id.String())
+	const query = `
+SELECT desc_qn
+FROM pool_desc_binds
+WHERE desc_id = $1
+`
+	rows, err := conn.Pgx.Query(ctx, query, id.String())
 	if err != nil {
 		return uniqsym.ADT{}, err
 	}

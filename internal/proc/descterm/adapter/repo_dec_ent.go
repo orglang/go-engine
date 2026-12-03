@@ -90,26 +90,6 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	return recs, nil
 }
 
-func (r *repoEnt) GetDecIDs(ctx context.Context, conn tx.Conn) ([]identity.ADT, error) {
-	rows, err := conn.Pgx.Query(ctx, `SELECT term_id FROM proc_desc_terms ORDER BY term_id`)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	values, err := pgx.CollectRows(rows, pgx.RowTo[string])
-	if err != nil {
-		return nil, err
-	}
-	ids := make([]identity.ADT, len(values))
-	for i, value := range values {
-		ids[i], err = identity.ConvertFromString(value)
-		if err != nil {
-			return nil, err
-		}
-	}
-	return ids, nil
-}
-
 func (r *repoEnt) GetTermQNByID(ctx context.Context, conn tx.Conn, id identity.ADT) (uniqsym.ADT, error) {
 	rows, err := conn.Pgx.Query(ctx, `SELECT desc_qn FROM proc_desc_binds WHERE desc_id=$1 AND kind=2`, id.String())
 	if err != nil {

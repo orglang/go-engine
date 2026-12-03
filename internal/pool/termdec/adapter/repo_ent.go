@@ -72,7 +72,7 @@ func (dao *daoEnt) GetRecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT)
 	const query = `
 SELECT d.term_id, d.desc_id, r.desc_rn, d.sig_ck
 FROM pool_desc_binds AS b
-JOIN pool_term_decs AS d ON d.term_id = b.desc_id
+JOIN pool_desc_terms AS d ON d.term_id = b.desc_id
 JOIN pool_desc_roots AS r ON r.desc_id = d.desc_id
 WHERE b.desc_qn = $1
   AND b.kind = 2

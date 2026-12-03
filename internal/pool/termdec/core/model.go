@@ -15,5 +15,4 @@ type DecRec struct {
 	TermID identity.ADT
 	DescRef descroot.RootRef
 	SigCK contkey.ADT
-	SigRec termsig.Rec
 }

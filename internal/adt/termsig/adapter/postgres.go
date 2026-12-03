@@ -135,7 +135,7 @@ func Insert(ctx context.Context, conn tx.Conn, table Table, key contkey.ADT, rec
 	return nil
 }
 
-func Select(ctx context.Context, conn tx.Conn, table string, key contkey.ADT) (termsig.SigRec, error) {
+func Select(ctx context.Context, conn tx.Conn, table Table, key contkey.ADT) (termsig.SigRec, error) {
 	kind, raw, err := selectSignatureRow(ctx, conn.Pgx, table, int64(key))
 	if err != nil {
 		return termsig.SigRec{}, err

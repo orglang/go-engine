@@ -91,22 +91,22 @@ func TestUnifiedReadAPI(t *testing.T) {
 	expr := ExprCloseSpec{}
 	api := NewService(decRepo, &testSigRepo{sig: sig}, &testDefRepo{rec: DefRec{TermID: id, DescID: descID, ExprCK: contkey.ADT(42)}}, &testExprRepo{spec: expr}, nil, nil, testTransactor{})
 
-	got, err := api.GetDecByID(context.Background(), id)
+	got, err := api.RetrieveDecByID(context.Background(), id)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if got.TermID != id || got.TermQN != qn || got.DescRef.DescRN != 7 {
 		t.Fatalf("unexpected Dec: %#v", got)
 	}
-	gotMany, err := api.GetDecsByIDs(context.Background(), []identity.ADT{id})
+	gotMany, err := api.RetrieveDecsByIDs(context.Background(), []identity.ADT{id})
 	if err != nil || len(gotMany) != 1 {
-		t.Fatalf("GetDecsByIDs() = %v, %v", gotMany, err)
+		t.Fatalf("RetrieveDecsByIDs() = %v, %v", gotMany, err)
 	}
 	ids, err := api.GetDecIDs(context.Background())
 	if err != nil || len(ids) != 1 || ids[0] != id {
 		t.Fatalf("GetDecIDs() = %v, %v", ids, err)
 	}
-	def, err := api.GetDefByID(context.Background(), id)
+	def, err := api.RetrieveDefByID(context.Background(), id)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,8 +122,8 @@ func TestGetDefByIDReturnsMissingDefinition(t *testing.T) {
 	id := identity.New()
 	qn, _ := uniqsym.ConvertFromString("example.term")
 	api := NewService(&testDecRepo{qn: qn}, &testSigRepo{}, &testDefRepo{rec: DefRec{TermID: id}}, &testExprRepo{}, nil, nil, testTransactor{})
-	_, err := api.GetDefByID(context.Background(), id)
+	_, err := api.RetrieveDefByID(context.Background(), id)
 	if !errors.Is(err, ErrDefinitionMissing) {
-		t.Fatalf("GetDefByID() error = %v, want ErrDefinitionMissing", err)
+		t.Fatalf("RetrieveDefByID() error = %v, want ErrDefinitionMissing", err)
 	}
 }

@@ -68,7 +68,7 @@ func Insert(ctx context.Context, tx dbtx, table string, rec termsig.Rec) error {
 	var kind int16; var stored []byte
 	if kind, stored, err = selectRow(ctx, tx, "SELECT kind,spec FROM "+table+" WHERE sig_ck=$1", int64(rec.SigCK)); err!=nil{return err}
 	var actual rootSpec
-	if kind!=rootKind || json.Unmarshal(stored,&actual)!=nil || actual.TermName!=string(rec.TermName) || actual.ContExprCK!=contKey || !equalInt64(actual.ValExprCKs,values) {
+	if kind!=rootKind || decodeStrict(stored,&actual)!=nil || actual.TermName!=string(rec.TermName) || actual.ContExprCK!=contKey || !equalInt64(actual.ValExprCKs,values) {
 		return fmt.Errorf("signature root content conflict at key %d",rec.SigCK)
 	}
 	return nil

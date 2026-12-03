@@ -8,7 +8,7 @@ import (
 )
 
 func (s *service) GetDefByID(ctx context.Context, termID identity.ADT) (DefSpec, error) {
-	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (DefSpec, error) {
+	return implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (DefSpec, error) {
 		rec, err := s.defRepo.GetDefByID(txCtx, conn, termID)
 		if err != nil { return DefSpec{}, err }
 		if rec.ExprCK == 0 { return DefSpec{}, DefinitionMissing(termID) }

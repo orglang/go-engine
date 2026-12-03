@@ -71,7 +71,7 @@ func (p *presenter) GetSnap(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
-	view := DecSnapView{TermRef: TermRefView{TermID: dec.TermID, DescID: dec.DescRef.DescID, DescRN: dec.DescRef.DescRN}}
+	view := DecSnapView{TermRef: TermRefView{TermID: dec.TermID, DescID: dec.DescID, DescRN: dec.DescRN}}
 	html, err := p.renderer.Render("view-one", view)
 	if err != nil {
 		p.log.Error("rendering failed", slog.Any("declaration", dec))

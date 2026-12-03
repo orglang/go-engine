@@ -26,8 +26,12 @@ func TestContentKeyIgnoresValueOrder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if first.SigCK != second.SigCK {
-		t.Fatalf("order changed key: %d != %d", first.SigCK, second.SigCK)
+	firstKey, _, err := ContentKey(first.TermName, first.ValExprs, first.ContExpr)
+	if err != nil { t.Fatal(err) }
+	secondKey, _, err := ContentKey(second.TermName, second.ValExprs, second.ContExpr)
+	if err != nil { t.Fatal(err) }
+	if firstKey != secondKey {
+		t.Fatalf("order changed key: %d != %d", firstKey, secondKey)
 	}
 }
 
@@ -46,10 +50,13 @@ func TestContentKeyIncludesTermNameAndContinuationRole(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if a.SigCK == b.SigCK {
+	aKey, _, _ := ContentKey(a.TermName, a.ValExprs, a.ContExpr)
+	bKey, _, _ := ContentKey(b.TermName, b.ValExprs, b.ContExpr)
+	cKey, _, _ := ContentKey(c.TermName, c.ValExprs, c.ContExpr)
+	if aKey == bKey {
 		t.Fatal("term name did not affect key")
 	}
-	if a.SigCK == c.SigCK {
+	if aKey == cKey {
 		t.Fatal("continuation role did not affect key")
 	}
 }
@@ -76,7 +83,9 @@ func TestContentKeyChangesWhenLeafContentChanges(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if first.SigCK == second.SigCK {
+	firstKey, _, _ := ContentKey(first.TermName, first.ValExprs, first.ContExpr)
+	secondKey, _, _ := ContentKey(second.TermName, second.ValExprs, second.ContExpr)
+	if firstKey == secondKey {
 		t.Fatal("changing leaf content did not change signature key")
 	}
 }

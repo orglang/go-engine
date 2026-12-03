@@ -43,11 +43,11 @@ func (r *definitionTestRepo) SelectSpecByCK(_ context.Context, _ tx.Conn, key co
 
 type definitionTestDecRepo struct{ qn uniqsym.ADT }
 
-func (*definitionTestDecRepo) AddRec(context.Context, tx.Conn, termdec.DecRec, termsig.Rec) error {
+func (*definitionTestDecRepo) AddRec(context.Context, tx.Conn, termdec.DecRec, termsig.SigRec) error {
 	return nil
 }
-func (*definitionTestDecRepo) GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.Rec, error) {
-	return termsig.Rec{}, nil
+func (*definitionTestDecRepo) GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.SigRec, error) {
+	return termsig.SigRec{}, nil
 }
 func (*definitionTestDecRepo) GetIDs(context.Context, tx.Conn) ([]identity.ADT, error) {
 	return nil, nil

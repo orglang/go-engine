@@ -66,7 +66,7 @@ func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, descIDValue 
 		}
 	}
 	ref := descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
-	id, updated, err := h.api.CreateDec(c.Request().Context(), ref, termsig.SigSpec{TermName: termName, LiabVar: liab, AssetVars: assets})
+	termRef, err := h.api.CreateDec(c.Request().Context(), ref, termsig.SigSpec{TermName: termName, LiabVar: liab, AssetVars: assets})
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
@@ -77,7 +77,7 @@ func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, descIDValue 
 	case err != nil:
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.PoolCreateTermDeclarationResponse{TermId: identity.ConvertToString(id), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(updated.DescID), DescRn: seqnum.ConvertToInt(updated.DescRN)}})
+	return c.JSON(http.StatusCreated, webapi.PoolCreateTermDeclarationResponse{TermId: identity.ConvertToString(termRef.TermID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termRef.DescID), DescRn: seqnum.ConvertToInt(termRef.DescRN)}})
 }
 
 func (h *controllerEcho) GetPoolDefinition(c *echo.Context, id string, _ webapi.GetPoolDefinitionParams) error {
@@ -119,7 +119,7 @@ func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descID string
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateDef(c.Request().Context(), descroot.RootRef{DescID: descIdentity, DescRN: seqnum.ADT(params.Rn)}, termID, spec)
+	termRef, err := h.api.CreateDef(c.Request().Context(), core.TermRef{RootRef: descroot.RootRef{DescID: descIdentity, DescRN: seqnum.ADT(params.Rn)}, TermID: termID}, spec)
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
@@ -130,7 +130,7 @@ func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descID string
 	case err != nil:
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.PoolCreateTermDefinitionResponse{TermId: identity.ConvertToString(termID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(ref.DescID), DescRn: seqnum.ConvertToInt(ref.DescRN)}})
+	return c.JSON(http.StatusCreated, webapi.PoolCreateTermDefinitionResponse{TermId: identity.ConvertToString(termID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termRef.DescID), DescRn: seqnum.ConvertToInt(termRef.DescRN)}})
 }
 
 func termVarFromGenerated(dto webapi.AnyTermVarSpec) (termvar.VarSpec, error) {

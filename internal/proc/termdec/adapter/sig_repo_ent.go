@@ -65,7 +65,7 @@ func insertTermSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec terms
 		if _, e = conn.Pgx.Exec(ctx, insert, int64(k), leafKind, raw); e != nil {
 			return 0, e
 		}
-		kind, stored, e := selectSignatureRow(ctx, conn.Pgx, signatureTable, int64(k))
+		kind, stored, e := selectSignatureRow(ctx, conn.Pgx, int64(k))
 		if e != nil {
 			return 0, e
 		}
@@ -94,7 +94,7 @@ func insertTermSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec terms
 	if _, err = conn.Pgx.Exec(ctx, insert, int64(key), rootKind, raw); err != nil {
 		return err
 	}
-	kind, stored, err := selectSignatureRow(ctx, conn.Pgx, signatureTable, int64(key))
+	kind, stored, err := selectSignatureRow(ctx, conn.Pgx, int64(key))
 	if err != nil {
 		return err
 	}
@@ -106,7 +106,7 @@ func insertTermSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec terms
 }
 
 func selectTermSig(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
-	kind, raw, err := selectSignatureRow(ctx, conn.Pgx, signatureTable, int64(key))
+	kind, raw, err := selectSignatureRow(ctx, conn.Pgx, int64(key))
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
@@ -121,7 +121,7 @@ func selectTermSig(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.
 		return termsig.SigRec{}, fmt.Errorf("malformed signature root %d", key)
 	}
 	readLeaf := func(k int64) (termvar.VarRec, error) {
-		leafKindDB, data, e := selectSignatureRow(ctx, conn.Pgx, signatureTable, k)
+		leafKindDB, data, e := selectSignatureRow(ctx, conn.Pgx, k)
 		if e != nil {
 			return termvar.VarRec{}, e
 		}
@@ -196,8 +196,8 @@ func equalSignatureKeys(a, b []int64) bool {
 	return true
 }
 
-func selectSignatureRow(ctx context.Context, conn signatureDBTX, table string, key int64) (int16, []byte, error) {
-	rows, err := conn.Query(ctx, `SELECT kind,spec FROM `+table+` WHERE sig_ck=$1`, key)
+func selectSignatureRow(ctx context.Context, conn signatureDBTX, key int64) (int16, []byte, error) {
+	rows, err := conn.Query(ctx, `SELECT kind,spec FROM `+signatureTable+` WHERE sig_ck=$1`, key)
 	if err != nil {
 		return 0, nil, err
 	}

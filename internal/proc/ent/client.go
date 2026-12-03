@@ -16,6 +16,7 @@ import (
 	"orglang/go-engine/internal/proc/ent/execeval"
 	"orglang/go-engine/internal/proc/ent/termdec"
 	"orglang/go-engine/internal/proc/ent/termexpr"
+	"orglang/go-engine/internal/proc/ent/termsig"
 	"orglang/go-engine/internal/proc/ent/typedef"
 	"orglang/go-engine/internal/proc/ent/typeexpr"
 
@@ -39,6 +40,8 @@ type Client struct {
 	TermDec *TermDecClient
 	// TermExpr is the client for interacting with the TermExpr builders.
 	TermExpr *TermExprClient
+	// TermSig is the client for interacting with the TermSig builders.
+	TermSig *TermSigClient
 	// TypeDef is the client for interacting with the TypeDef builders.
 	TypeDef *TypeDefClient
 	// TypeExpr is the client for interacting with the TypeExpr builders.
@@ -59,6 +62,7 @@ func (c *Client) init() {
 	c.ExecEval = NewExecEvalClient(c.config)
 	c.TermDec = NewTermDecClient(c.config)
 	c.TermExpr = NewTermExprClient(c.config)
+	c.TermSig = NewTermSigClient(c.config)
 	c.TypeDef = NewTypeDefClient(c.config)
 	c.TypeExpr = NewTypeExprClient(c.config)
 }
@@ -158,6 +162,7 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 		ExecEval: NewExecEvalClient(cfg),
 		TermDec:  NewTermDecClient(cfg),
 		TermExpr: NewTermExprClient(cfg),
+		TermSig:  NewTermSigClient(cfg),
 		TypeDef:  NewTypeDefClient(cfg),
 		TypeExpr: NewTypeExprClient(cfg),
 	}, nil
@@ -184,6 +189,7 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 		ExecEval: NewExecEvalClient(cfg),
 		TermDec:  NewTermDecClient(cfg),
 		TermExpr: NewTermExprClient(cfg),
+		TermSig:  NewTermSigClient(cfg),
 		TypeDef:  NewTypeDefClient(cfg),
 		TypeExpr: NewTypeExprClient(cfg),
 	}, nil
@@ -215,7 +221,7 @@ func (c *Client) Close() error {
 // In order to add hooks to a specific client, call: `client.Node.Use(...)`.
 func (c *Client) Use(hooks ...Hook) {
 	for _, n := range []interface{ Use(...Hook) }{
-		c.DescRoot, c.ExecComm, c.ExecEval, c.TermDec, c.TermExpr, c.TypeDef,
+		c.DescRoot, c.ExecComm, c.ExecEval, c.TermDec, c.TermExpr, c.TermSig, c.TypeDef,
 		c.TypeExpr,
 	} {
 		n.Use(hooks...)
@@ -226,7 +232,7 @@ func (c *Client) Use(hooks ...Hook) {
 // In order to add interceptors to a specific client, call: `client.Node.Intercept(...)`.
 func (c *Client) Intercept(interceptors ...Interceptor) {
 	for _, n := range []interface{ Intercept(...Interceptor) }{
-		c.DescRoot, c.ExecComm, c.ExecEval, c.TermDec, c.TermExpr, c.TypeDef,
+		c.DescRoot, c.ExecComm, c.ExecEval, c.TermDec, c.TermExpr, c.TermSig, c.TypeDef,
 		c.TypeExpr,
 	} {
 		n.Intercept(interceptors...)
@@ -246,6 +252,8 @@ func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 		return c.TermDec.mutate(ctx, m)
 	case *TermExprMutation:
 		return c.TermExpr.mutate(ctx, m)
+	case *TermSigMutation:
+		return c.TermSig.mutate(ctx, m)
 	case *TypeDefMutation:
 		return c.TypeDef.mutate(ctx, m)
 	case *TypeExprMutation:
@@ -920,6 +928,139 @@ func (c *TermExprClient) mutate(ctx context.Context, m *TermExprMutation) (Value
 	}
 }
 
+// TermSigClient is a client for the TermSig schema.
+type TermSigClient struct {
+	config
+}
+
+// NewTermSigClient returns a client for the TermSig from the given config.
+func NewTermSigClient(c config) *TermSigClient {
+	return &TermSigClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `termsig.Hooks(f(g(h())))`.
+func (c *TermSigClient) Use(hooks ...Hook) {
+	c.hooks.TermSig = append(c.hooks.TermSig, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `termsig.Intercept(f(g(h())))`.
+func (c *TermSigClient) Intercept(interceptors ...Interceptor) {
+	c.inters.TermSig = append(c.inters.TermSig, interceptors...)
+}
+
+// Create returns a builder for creating a TermSig entity.
+func (c *TermSigClient) Create() *TermSigCreate {
+	mutation := newTermSigMutation(c.config, OpCreate)
+	return &TermSigCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of TermSig entities.
+func (c *TermSigClient) CreateBulk(builders ...*TermSigCreate) *TermSigCreateBulk {
+	return &TermSigCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *TermSigClient) MapCreateBulk(slice any, setFunc func(*TermSigCreate, int)) *TermSigCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &TermSigCreateBulk{err: fmt.Errorf("calling to TermSigClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*TermSigCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &TermSigCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for TermSig.
+func (c *TermSigClient) Update() *TermSigUpdate {
+	mutation := newTermSigMutation(c.config, OpUpdate)
+	return &TermSigUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *TermSigClient) UpdateOne(_m *TermSig) *TermSigUpdateOne {
+	mutation := newTermSigMutation(c.config, OpUpdateOne, withTermSig(_m))
+	return &TermSigUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *TermSigClient) UpdateOneID(id int64) *TermSigUpdateOne {
+	mutation := newTermSigMutation(c.config, OpUpdateOne, withTermSigID(id))
+	return &TermSigUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for TermSig.
+func (c *TermSigClient) Delete() *TermSigDelete {
+	mutation := newTermSigMutation(c.config, OpDelete)
+	return &TermSigDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *TermSigClient) DeleteOne(_m *TermSig) *TermSigDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *TermSigClient) DeleteOneID(id int64) *TermSigDeleteOne {
+	builder := c.Delete().Where(termsig.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &TermSigDeleteOne{builder}
+}
+
+// Query returns a query builder for TermSig.
+func (c *TermSigClient) Query() *TermSigQuery {
+	return &TermSigQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeTermSig},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a TermSig entity by its id.
+func (c *TermSigClient) Get(ctx context.Context, id int64) (*TermSig, error) {
+	return c.Query().Where(termsig.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *TermSigClient) GetX(ctx context.Context, id int64) *TermSig {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// Hooks returns the client hooks.
+func (c *TermSigClient) Hooks() []Hook {
+	return c.hooks.TermSig
+}
+
+// Interceptors returns the client interceptors.
+func (c *TermSigClient) Interceptors() []Interceptor {
+	return c.inters.TermSig
+}
+
+func (c *TermSigClient) mutate(ctx context.Context, m *TermSigMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&TermSigCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&TermSigUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&TermSigUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&TermSigDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown TermSig mutation op: %q", m.Op())
+	}
+}
+
 // TypeDefClient is a client for the TypeDef schema.
 type TypeDefClient struct {
 	config
@@ -1189,10 +1330,11 @@ func (c *TypeExprClient) mutate(ctx context.Context, m *TypeExprMutation) (Value
 // hooks and interceptors per client, for fast access.
 type (
 	hooks struct {
-		DescRoot, ExecComm, ExecEval, TermDec, TermExpr, TypeDef, TypeExpr []ent.Hook
+		DescRoot, ExecComm, ExecEval, TermDec, TermExpr, TermSig, TypeDef,
+		TypeExpr []ent.Hook
 	}
 	inters struct {
-		DescRoot, ExecComm, ExecEval, TermDec, TermExpr, TypeDef,
+		DescRoot, ExecComm, ExecEval, TermDec, TermExpr, TermSig, TypeDef,
 		TypeExpr []ent.Interceptor
 	}
 )

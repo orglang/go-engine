@@ -6,13 +6,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"orglang/go-engine/internal/adt/termvar/adapter"
 	"orglang/go-engine/internal/proc/ent/predicate"
 	"orglang/go-engine/internal/proc/ent/termdec"
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
-	"entgo.io/ent/dialect/sql/sqljson"
 	"entgo.io/ent/schema/field"
 )
 
@@ -70,32 +68,6 @@ func (_u *TermDecUpdate) ClearExprCk() *TermDecUpdate {
 	return _u
 }
 
-// SetLiabVar sets the "liab_var" field.
-func (_u *TermDecUpdate) SetLiabVar(v adapter.VarRec) *TermDecUpdate {
-	_u.mutation.SetLiabVar(v)
-	return _u
-}
-
-// SetNillableLiabVar sets the "liab_var" field if the given value is not nil.
-func (_u *TermDecUpdate) SetNillableLiabVar(v *adapter.VarRec) *TermDecUpdate {
-	if v != nil {
-		_u.SetLiabVar(*v)
-	}
-	return _u
-}
-
-// SetAssetVars sets the "asset_vars" field.
-func (_u *TermDecUpdate) SetAssetVars(v []adapter.VarRec) *TermDecUpdate {
-	_u.mutation.SetAssetVars(v)
-	return _u
-}
-
-// AppendAssetVars appends value to the "asset_vars" field.
-func (_u *TermDecUpdate) AppendAssetVars(v []adapter.VarRec) *TermDecUpdate {
-	_u.mutation.AppendAssetVars(v)
-	return _u
-}
-
 // Mutation returns the TermDecMutation object of the builder.
 func (_u *TermDecUpdate) Mutation() *TermDecMutation {
 	return _u.mutation
@@ -148,17 +120,6 @@ func (_u *TermDecUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _u.mutation.ExprCkCleared() {
 		_spec.ClearField(termdec.FieldExprCk, field.TypeInt64)
-	}
-	if value, ok := _u.mutation.LiabVar(); ok {
-		_spec.SetField(termdec.FieldLiabVar, field.TypeJSON, value)
-	}
-	if value, ok := _u.mutation.AssetVars(); ok {
-		_spec.SetField(termdec.FieldAssetVars, field.TypeJSON, value)
-	}
-	if value, ok := _u.mutation.AppendedAssetVars(); ok {
-		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, termdec.FieldAssetVars, value)
-		})
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
@@ -218,32 +179,6 @@ func (_u *TermDecUpdateOne) AddExprCk(v int64) *TermDecUpdateOne {
 // ClearExprCk clears the value of the "expr_ck" field.
 func (_u *TermDecUpdateOne) ClearExprCk() *TermDecUpdateOne {
 	_u.mutation.ClearExprCk()
-	return _u
-}
-
-// SetLiabVar sets the "liab_var" field.
-func (_u *TermDecUpdateOne) SetLiabVar(v adapter.VarRec) *TermDecUpdateOne {
-	_u.mutation.SetLiabVar(v)
-	return _u
-}
-
-// SetNillableLiabVar sets the "liab_var" field if the given value is not nil.
-func (_u *TermDecUpdateOne) SetNillableLiabVar(v *adapter.VarRec) *TermDecUpdateOne {
-	if v != nil {
-		_u.SetLiabVar(*v)
-	}
-	return _u
-}
-
-// SetAssetVars sets the "asset_vars" field.
-func (_u *TermDecUpdateOne) SetAssetVars(v []adapter.VarRec) *TermDecUpdateOne {
-	_u.mutation.SetAssetVars(v)
-	return _u
-}
-
-// AppendAssetVars appends value to the "asset_vars" field.
-func (_u *TermDecUpdateOne) AppendAssetVars(v []adapter.VarRec) *TermDecUpdateOne {
-	_u.mutation.AppendAssetVars(v)
 	return _u
 }
 
@@ -329,17 +264,6 @@ func (_u *TermDecUpdateOne) sqlSave(ctx context.Context) (_node *TermDec, err er
 	}
 	if _u.mutation.ExprCkCleared() {
 		_spec.ClearField(termdec.FieldExprCk, field.TypeInt64)
-	}
-	if value, ok := _u.mutation.LiabVar(); ok {
-		_spec.SetField(termdec.FieldLiabVar, field.TypeJSON, value)
-	}
-	if value, ok := _u.mutation.AssetVars(); ok {
-		_spec.SetField(termdec.FieldAssetVars, field.TypeJSON, value)
-	}
-	if value, ok := _u.mutation.AppendedAssetVars(); ok {
-		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, termdec.FieldAssetVars, value)
-		})
 	}
 	_node = &TermDec{config: _u.config}
 	_spec.Assign = _node.assignValues

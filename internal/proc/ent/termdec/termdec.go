@@ -13,23 +13,20 @@ const (
 	FieldID = "term_id"
 	// FieldDescID holds the string denoting the desc_id field in the database.
 	FieldDescID = "desc_id"
+	// FieldSigCk holds the string denoting the sig_ck field in the database.
+	FieldSigCk = "sig_ck"
 	// FieldExprCk holds the string denoting the expr_ck field in the database.
 	FieldExprCk = "expr_ck"
-	// FieldLiabVar holds the string denoting the liab_var field in the database.
-	FieldLiabVar = "liab_var"
-	// FieldAssetVars holds the string denoting the asset_vars field in the database.
-	FieldAssetVars = "asset_vars"
 	// Table holds the table name of the termdec in the database.
-	Table = "proc_desc_terms"
+	Table = "proc_term_decs"
 )
 
 // Columns holds all SQL columns for termdec fields.
 var Columns = []string{
 	FieldID,
 	FieldDescID,
+	FieldSigCk,
 	FieldExprCk,
-	FieldLiabVar,
-	FieldAssetVars,
 }
 
 // ValidColumn reports if the column name is valid (part of the table columns).
@@ -53,6 +50,11 @@ func ByID(opts ...sql.OrderTermOption) OrderOption {
 // ByDescID orders the results by the desc_id field.
 func ByDescID(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldDescID, opts...).ToFunc()
+}
+
+// BySigCk orders the results by the sig_ck field.
+func BySigCk(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldSigCk, opts...).ToFunc()
 }
 
 // ByExprCk orders the results by the expr_ck field.

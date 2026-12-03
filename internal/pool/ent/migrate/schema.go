@@ -49,19 +49,18 @@ var (
 		Columns:    PoolExecEvalsColumns,
 		PrimaryKey: []*schema.Column{PoolExecEvalsColumns[0]},
 	}
-	// PoolDescTermsColumns holds the columns for the "pool_desc_terms" table.
-	PoolDescTermsColumns = []*schema.Column{
+	// PoolTermDecsColumns holds the columns for the "pool_term_decs" table.
+	PoolTermDecsColumns = []*schema.Column{
 		{Name: "term_id", Type: field.TypeString},
 		{Name: "desc_id", Type: field.TypeString},
+		{Name: "sig_ck", Type: field.TypeInt64},
 		{Name: "expr_ck", Type: field.TypeInt64, Nullable: true},
-		{Name: "liab_var", Type: field.TypeJSON},
-		{Name: "asset_vars", Type: field.TypeJSON},
 	}
-	// PoolDescTermsTable holds the schema information for the "pool_desc_terms" table.
-	PoolDescTermsTable = &schema.Table{
-		Name:       "pool_desc_terms",
-		Columns:    PoolDescTermsColumns,
-		PrimaryKey: []*schema.Column{PoolDescTermsColumns[0]},
+	// PoolTermDecsTable holds the schema information for the "pool_term_decs" table.
+	PoolTermDecsTable = &schema.Table{
+		Name:       "pool_term_decs",
+		Columns:    PoolTermDecsColumns,
+		PrimaryKey: []*schema.Column{PoolTermDecsColumns[0]},
 	}
 	// PoolTermExprsColumns holds the columns for the "pool_term_exprs" table.
 	PoolTermExprsColumns = []*schema.Column{
@@ -75,6 +74,18 @@ var (
 		Name:       "pool_term_exprs",
 		Columns:    PoolTermExprsColumns,
 		PrimaryKey: []*schema.Column{PoolTermExprsColumns[0]},
+	}
+	// PoolTermSigsColumns holds the columns for the "pool_term_sigs" table.
+	PoolTermSigsColumns = []*schema.Column{
+		{Name: "sig_ck", Type: field.TypeInt64, Increment: true},
+		{Name: "kind", Type: field.TypeInt16},
+		{Name: "spec", Type: field.TypeJSON},
+	}
+	// PoolTermSigsTable holds the schema information for the "pool_term_sigs" table.
+	PoolTermSigsTable = &schema.Table{
+		Name:       "pool_term_sigs",
+		Columns:    PoolTermSigsColumns,
+		PrimaryKey: []*schema.Column{PoolTermSigsColumns[0]},
 	}
 	// PoolTypeDefsColumns holds the columns for the "pool_type_defs" table.
 	PoolTypeDefsColumns = []*schema.Column{
@@ -106,8 +117,9 @@ var (
 		PoolDescRootsTable,
 		PoolExecCommsTable,
 		PoolExecEvalsTable,
-		PoolDescTermsTable,
+		PoolTermDecsTable,
 		PoolTermExprsTable,
+		PoolTermSigsTable,
 		PoolTypeDefsTable,
 		PoolTypeExprsTable,
 	}
@@ -123,11 +135,14 @@ func init() {
 	PoolExecEvalsTable.Annotation = &entsql.Annotation{
 		Table: "pool_exec_evals",
 	}
-	PoolDescTermsTable.Annotation = &entsql.Annotation{
-		Table: "pool_desc_terms",
+	PoolTermDecsTable.Annotation = &entsql.Annotation{
+		Table: "pool_term_decs",
 	}
 	PoolTermExprsTable.Annotation = &entsql.Annotation{
 		Table: "pool_term_exprs",
+	}
+	PoolTermSigsTable.Annotation = &entsql.Annotation{
+		Table: "pool_term_sigs",
 	}
 	PoolTypeDefsTable.Annotation = &entsql.Annotation{
 		Table: "pool_type_defs",

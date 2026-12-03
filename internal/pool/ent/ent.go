@@ -11,6 +11,7 @@ import (
 	"orglang/go-engine/internal/pool/ent/execeval"
 	"orglang/go-engine/internal/pool/ent/termdec"
 	"orglang/go-engine/internal/pool/ent/termexpr"
+	"orglang/go-engine/internal/pool/ent/termsig"
 	"orglang/go-engine/internal/pool/ent/typedef"
 	"orglang/go-engine/internal/pool/ent/typeexpr"
 	"reflect"
@@ -84,6 +85,7 @@ func checkColumn(t, c string) error {
 			execeval.Table: execeval.ValidColumn,
 			termdec.Table:  termdec.ValidColumn,
 			termexpr.Table: termexpr.ValidColumn,
+			termsig.Table:  termsig.ValidColumn,
 			typedef.Table:  typedef.ValidColumn,
 			typeexpr.Table: typeexpr.ValidColumn,
 		})

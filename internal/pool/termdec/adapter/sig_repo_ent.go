@@ -11,6 +11,6 @@ import (
 func insertTermSig(ctx context.Context, conn tx.Conn, sig termsig.Rec) error {
 	return termsigadapter.Insert(ctx, conn.Pgx, "pool_term_sigs", sig)
 }
-func selectTermSig(ctx context.Context, conn tx.Conn, key int64) (termsig.Rec,error) {
+func selectTermSig(ctx context.Context, conn tx.Conn, key int64) (termsig.Rec, error) {
 	return termsigadapter.Select(ctx, conn.Pgx, "pool_term_sigs", contkey.ADT(key))
 }

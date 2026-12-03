@@ -24,9 +24,13 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 	var liabExprCK contkey.ADT
 	getErr1 := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		termDec, err = s.termDecRepo.GetRecByQN(txCtx, conn, spec.TermQN)
-		if err != nil { return err }
+		if err != nil {
+			return err
+		}
 		sig, sigErr := s.termDecRepo.GetSigByCK(txCtx, conn, termDec.SigCK)
-		if sigErr != nil { return sigErr }
+		if sigErr != nil {
+			return sigErr
+		}
 		liabExprCK = sig.ContExpr.ExprCK
 		return nil
 	})

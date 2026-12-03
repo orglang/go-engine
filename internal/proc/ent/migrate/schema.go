@@ -49,19 +49,18 @@ var (
 		Columns:    ProcExecEvalsColumns,
 		PrimaryKey: []*schema.Column{ProcExecEvalsColumns[0]},
 	}
-	// ProcDescTermsColumns holds the columns for the "proc_desc_terms" table.
-	ProcDescTermsColumns = []*schema.Column{
+	// ProcTermDecsColumns holds the columns for the "proc_term_decs" table.
+	ProcTermDecsColumns = []*schema.Column{
 		{Name: "term_id", Type: field.TypeString},
 		{Name: "desc_id", Type: field.TypeString},
+		{Name: "sig_ck", Type: field.TypeInt64},
 		{Name: "expr_ck", Type: field.TypeInt64, Nullable: true},
-		{Name: "liab_var", Type: field.TypeJSON},
-		{Name: "asset_vars", Type: field.TypeJSON},
 	}
-	// ProcDescTermsTable holds the schema information for the "proc_desc_terms" table.
-	ProcDescTermsTable = &schema.Table{
-		Name:       "proc_desc_terms",
-		Columns:    ProcDescTermsColumns,
-		PrimaryKey: []*schema.Column{ProcDescTermsColumns[0]},
+	// ProcTermDecsTable holds the schema information for the "proc_term_decs" table.
+	ProcTermDecsTable = &schema.Table{
+		Name:       "proc_term_decs",
+		Columns:    ProcTermDecsColumns,
+		PrimaryKey: []*schema.Column{ProcTermDecsColumns[0]},
 	}
 	// ProcTermExprsColumns holds the columns for the "proc_term_exprs" table.
 	ProcTermExprsColumns = []*schema.Column{
@@ -75,6 +74,18 @@ var (
 		Name:       "proc_term_exprs",
 		Columns:    ProcTermExprsColumns,
 		PrimaryKey: []*schema.Column{ProcTermExprsColumns[0]},
+	}
+	// ProcTermSigsColumns holds the columns for the "proc_term_sigs" table.
+	ProcTermSigsColumns = []*schema.Column{
+		{Name: "sig_ck", Type: field.TypeInt64, Increment: true},
+		{Name: "kind", Type: field.TypeInt16},
+		{Name: "spec", Type: field.TypeJSON},
+	}
+	// ProcTermSigsTable holds the schema information for the "proc_term_sigs" table.
+	ProcTermSigsTable = &schema.Table{
+		Name:       "proc_term_sigs",
+		Columns:    ProcTermSigsColumns,
+		PrimaryKey: []*schema.Column{ProcTermSigsColumns[0]},
 	}
 	// ProcTypeDefsColumns holds the columns for the "proc_type_defs" table.
 	ProcTypeDefsColumns = []*schema.Column{
@@ -106,8 +117,9 @@ var (
 		ProcDescRootsTable,
 		ProcExecCommsTable,
 		ProcExecEvalsTable,
-		ProcDescTermsTable,
+		ProcTermDecsTable,
 		ProcTermExprsTable,
+		ProcTermSigsTable,
 		ProcTypeDefsTable,
 		ProcTypeExprsTable,
 	}
@@ -123,11 +135,14 @@ func init() {
 	ProcExecEvalsTable.Annotation = &entsql.Annotation{
 		Table: "proc_exec_evals",
 	}
-	ProcDescTermsTable.Annotation = &entsql.Annotation{
-		Table: "proc_desc_terms",
+	ProcTermDecsTable.Annotation = &entsql.Annotation{
+		Table: "proc_term_decs",
 	}
 	ProcTermExprsTable.Annotation = &entsql.Annotation{
 		Table: "proc_term_exprs",
+	}
+	ProcTermSigsTable.Annotation = &entsql.Annotation{
+		Table: "proc_term_sigs",
 	}
 	ProcTypeDefsTable.Annotation = &entsql.Annotation{
 		Table: "proc_type_defs",

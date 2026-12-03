@@ -6,7 +6,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"orglang/go-engine/internal/adt/termvar/adapter"
 	"orglang/go-engine/internal/proc/ent/termdec"
 
 	"entgo.io/ent/dialect"
@@ -29,6 +28,12 @@ func (_c *TermDecCreate) SetDescID(v string) *TermDecCreate {
 	return _c
 }
 
+// SetSigCk sets the "sig_ck" field.
+func (_c *TermDecCreate) SetSigCk(v int64) *TermDecCreate {
+	_c.mutation.SetSigCk(v)
+	return _c
+}
+
 // SetExprCk sets the "expr_ck" field.
 func (_c *TermDecCreate) SetExprCk(v int64) *TermDecCreate {
 	_c.mutation.SetExprCk(v)
@@ -40,18 +45,6 @@ func (_c *TermDecCreate) SetNillableExprCk(v *int64) *TermDecCreate {
 	if v != nil {
 		_c.SetExprCk(*v)
 	}
-	return _c
-}
-
-// SetLiabVar sets the "liab_var" field.
-func (_c *TermDecCreate) SetLiabVar(v adapter.VarRec) *TermDecCreate {
-	_c.mutation.SetLiabVar(v)
-	return _c
-}
-
-// SetAssetVars sets the "asset_vars" field.
-func (_c *TermDecCreate) SetAssetVars(v []adapter.VarRec) *TermDecCreate {
-	_c.mutation.SetAssetVars(v)
 	return _c
 }
 
@@ -98,11 +91,8 @@ func (_c *TermDecCreate) check() error {
 	if _, ok := _c.mutation.DescID(); !ok {
 		return &ValidationError{Name: "desc_id", err: errors.New(`ent: missing required field "TermDec.desc_id"`)}
 	}
-	if _, ok := _c.mutation.LiabVar(); !ok {
-		return &ValidationError{Name: "liab_var", err: errors.New(`ent: missing required field "TermDec.liab_var"`)}
-	}
-	if _, ok := _c.mutation.AssetVars(); !ok {
-		return &ValidationError{Name: "asset_vars", err: errors.New(`ent: missing required field "TermDec.asset_vars"`)}
+	if _, ok := _c.mutation.SigCk(); !ok {
+		return &ValidationError{Name: "sig_ck", err: errors.New(`ent: missing required field "TermDec.sig_ck"`)}
 	}
 	return nil
 }
@@ -144,17 +134,13 @@ func (_c *TermDecCreate) createSpec() (*TermDec, *sqlgraph.CreateSpec) {
 		_spec.SetField(termdec.FieldDescID, field.TypeString, value)
 		_node.DescID = value
 	}
+	if value, ok := _c.mutation.SigCk(); ok {
+		_spec.SetField(termdec.FieldSigCk, field.TypeInt64, value)
+		_node.SigCk = value
+	}
 	if value, ok := _c.mutation.ExprCk(); ok {
 		_spec.SetField(termdec.FieldExprCk, field.TypeInt64, value)
 		_node.ExprCk = value
-	}
-	if value, ok := _c.mutation.LiabVar(); ok {
-		_spec.SetField(termdec.FieldLiabVar, field.TypeJSON, value)
-		_node.LiabVar = value
-	}
-	if value, ok := _c.mutation.AssetVars(); ok {
-		_spec.SetField(termdec.FieldAssetVars, field.TypeJSON, value)
-		_node.AssetVars = value
 	}
 	return _node, _spec
 }
@@ -244,30 +230,6 @@ func (u *TermDecUpsert) ClearExprCk() *TermDecUpsert {
 	return u
 }
 
-// SetLiabVar sets the "liab_var" field.
-func (u *TermDecUpsert) SetLiabVar(v adapter.VarRec) *TermDecUpsert {
-	u.Set(termdec.FieldLiabVar, v)
-	return u
-}
-
-// UpdateLiabVar sets the "liab_var" field to the value that was provided on create.
-func (u *TermDecUpsert) UpdateLiabVar() *TermDecUpsert {
-	u.SetExcluded(termdec.FieldLiabVar)
-	return u
-}
-
-// SetAssetVars sets the "asset_vars" field.
-func (u *TermDecUpsert) SetAssetVars(v []adapter.VarRec) *TermDecUpsert {
-	u.Set(termdec.FieldAssetVars, v)
-	return u
-}
-
-// UpdateAssetVars sets the "asset_vars" field to the value that was provided on create.
-func (u *TermDecUpsert) UpdateAssetVars() *TermDecUpsert {
-	u.SetExcluded(termdec.FieldAssetVars)
-	return u
-}
-
 // UpdateNewValues updates the mutable fields using the new values that were set on create except the ID field.
 // Using this option is equivalent to using:
 //
@@ -284,6 +246,9 @@ func (u *TermDecUpsertOne) UpdateNewValues() *TermDecUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.ID(); exists {
 			s.SetIgnore(termdec.FieldID)
+		}
+		if _, exists := u.create.mutation.SigCk(); exists {
+			s.SetIgnore(termdec.FieldSigCk)
 		}
 	}))
 	return u
@@ -355,34 +320,6 @@ func (u *TermDecUpsertOne) UpdateExprCk() *TermDecUpsertOne {
 func (u *TermDecUpsertOne) ClearExprCk() *TermDecUpsertOne {
 	return u.Update(func(s *TermDecUpsert) {
 		s.ClearExprCk()
-	})
-}
-
-// SetLiabVar sets the "liab_var" field.
-func (u *TermDecUpsertOne) SetLiabVar(v adapter.VarRec) *TermDecUpsertOne {
-	return u.Update(func(s *TermDecUpsert) {
-		s.SetLiabVar(v)
-	})
-}
-
-// UpdateLiabVar sets the "liab_var" field to the value that was provided on create.
-func (u *TermDecUpsertOne) UpdateLiabVar() *TermDecUpsertOne {
-	return u.Update(func(s *TermDecUpsert) {
-		s.UpdateLiabVar()
-	})
-}
-
-// SetAssetVars sets the "asset_vars" field.
-func (u *TermDecUpsertOne) SetAssetVars(v []adapter.VarRec) *TermDecUpsertOne {
-	return u.Update(func(s *TermDecUpsert) {
-		s.SetAssetVars(v)
-	})
-}
-
-// UpdateAssetVars sets the "asset_vars" field to the value that was provided on create.
-func (u *TermDecUpsertOne) UpdateAssetVars() *TermDecUpsertOne {
-	return u.Update(func(s *TermDecUpsert) {
-		s.UpdateAssetVars()
 	})
 }
 
@@ -568,6 +505,9 @@ func (u *TermDecUpsertBulk) UpdateNewValues() *TermDecUpsertBulk {
 			if _, exists := b.mutation.ID(); exists {
 				s.SetIgnore(termdec.FieldID)
 			}
+			if _, exists := b.mutation.SigCk(); exists {
+				s.SetIgnore(termdec.FieldSigCk)
+			}
 		}
 	}))
 	return u
@@ -639,34 +579,6 @@ func (u *TermDecUpsertBulk) UpdateExprCk() *TermDecUpsertBulk {
 func (u *TermDecUpsertBulk) ClearExprCk() *TermDecUpsertBulk {
 	return u.Update(func(s *TermDecUpsert) {
 		s.ClearExprCk()
-	})
-}
-
-// SetLiabVar sets the "liab_var" field.
-func (u *TermDecUpsertBulk) SetLiabVar(v adapter.VarRec) *TermDecUpsertBulk {
-	return u.Update(func(s *TermDecUpsert) {
-		s.SetLiabVar(v)
-	})
-}
-
-// UpdateLiabVar sets the "liab_var" field to the value that was provided on create.
-func (u *TermDecUpsertBulk) UpdateLiabVar() *TermDecUpsertBulk {
-	return u.Update(func(s *TermDecUpsert) {
-		s.UpdateLiabVar()
-	})
-}
-
-// SetAssetVars sets the "asset_vars" field.
-func (u *TermDecUpsertBulk) SetAssetVars(v []adapter.VarRec) *TermDecUpsertBulk {
-	return u.Update(func(s *TermDecUpsert) {
-		s.SetAssetVars(v)
-	})
-}
-
-// UpdateAssetVars sets the "asset_vars" field to the value that was provided on create.
-func (u *TermDecUpsertBulk) UpdateAssetVars() *TermDecUpsertBulk {
-	return u.Update(func(s *TermDecUpsert) {
-		s.UpdateAssetVars()
 	})
 }
 

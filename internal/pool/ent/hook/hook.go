@@ -68,6 +68,18 @@ func (f TermExprFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, er
 	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.TermExprMutation", m)
 }
 
+// The TermSigFunc type is an adapter to allow the use of ordinary
+// function as TermSig mutator.
+type TermSigFunc func(context.Context, *ent.TermSigMutation) (ent.Value, error)
+
+// Mutate calls f(ctx, m).
+func (f TermSigFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
+	if mv, ok := m.(*ent.TermSigMutation); ok {
+		return f(ctx, mv)
+	}
+	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.TermSigMutation", m)
+}
+
 // The TypeDefFunc type is an adapter to allow the use of ordinary
 // function as TypeDef mutator.
 type TypeDefFunc func(context.Context, *ent.TypeDefMutation) (ent.Value, error)

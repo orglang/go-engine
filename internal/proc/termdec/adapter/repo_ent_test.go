@@ -12,15 +12,24 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-type queryErrorPgx struct { queryErr error }
-func (p queryErrorPgx) Exec(context.Context,string,...any)(pgconn.CommandTag,error){panic("unexpected Exec")}
-func (p queryErrorPgx) Query(context.Context,string,...any)(pgx.Rows,error){return nil,p.queryErr}
-func (p queryErrorPgx) SendBatch(context.Context,*pgx.Batch)pgx.BatchResults{panic("unexpected SendBatch")}
+type queryErrorPgx struct{ queryErr error }
+
+func (p queryErrorPgx) Exec(context.Context, string, ...any) (pgconn.CommandTag, error) {
+	panic("unexpected Exec")
+}
+func (p queryErrorPgx) Query(context.Context, string, ...any) (pgx.Rows, error) {
+	return nil, p.queryErr
+}
+func (p queryErrorPgx) SendBatch(context.Context, *pgx.Batch) pgx.BatchResults {
+	panic("unexpected SendBatch")
+}
 
 func TestGetRecsReturnsQueryError(t *testing.T) {
-	queryErr:=errors.New("query failed")
-	dao:=&daoEnt{}
-	conn:=tx.Conn{Pgx:queryErrorPgx{queryErr:queryErr}}
-	_,err:=dao.GetRecs(context.Background(),conn,[]identity.ADT{identity.New()})
-	if !errors.Is(err,queryErr){t.Fatalf("GetRecs() error = %v, want %v",err,queryErr)}
+	queryErr := errors.New("query failed")
+	dao := &daoEnt{}
+	conn := tx.Conn{Pgx: queryErrorPgx{queryErr: queryErr}}
+	_, err := dao.GetRecs(context.Background(), conn, []identity.ADT{identity.New()})
+	if !errors.Is(err, queryErr) {
+		t.Fatalf("GetRecs() error = %v, want %v", err, queryErr)
+	}
 }

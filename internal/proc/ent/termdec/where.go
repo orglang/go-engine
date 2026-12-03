@@ -68,6 +68,11 @@ func DescID(v string) predicate.TermDec {
 	return predicate.TermDec(sql.FieldEQ(FieldDescID, v))
 }
 
+// SigCk applies equality check predicate on the "sig_ck" field. It's identical to SigCkEQ.
+func SigCk(v int64) predicate.TermDec {
+	return predicate.TermDec(sql.FieldEQ(FieldSigCk, v))
+}
+
 // ExprCk applies equality check predicate on the "expr_ck" field. It's identical to ExprCkEQ.
 func ExprCk(v int64) predicate.TermDec {
 	return predicate.TermDec(sql.FieldEQ(FieldExprCk, v))
@@ -136,6 +141,46 @@ func DescIDEqualFold(v string) predicate.TermDec {
 // DescIDContainsFold applies the ContainsFold predicate on the "desc_id" field.
 func DescIDContainsFold(v string) predicate.TermDec {
 	return predicate.TermDec(sql.FieldContainsFold(FieldDescID, v))
+}
+
+// SigCkEQ applies the EQ predicate on the "sig_ck" field.
+func SigCkEQ(v int64) predicate.TermDec {
+	return predicate.TermDec(sql.FieldEQ(FieldSigCk, v))
+}
+
+// SigCkNEQ applies the NEQ predicate on the "sig_ck" field.
+func SigCkNEQ(v int64) predicate.TermDec {
+	return predicate.TermDec(sql.FieldNEQ(FieldSigCk, v))
+}
+
+// SigCkIn applies the In predicate on the "sig_ck" field.
+func SigCkIn(vs ...int64) predicate.TermDec {
+	return predicate.TermDec(sql.FieldIn(FieldSigCk, vs...))
+}
+
+// SigCkNotIn applies the NotIn predicate on the "sig_ck" field.
+func SigCkNotIn(vs ...int64) predicate.TermDec {
+	return predicate.TermDec(sql.FieldNotIn(FieldSigCk, vs...))
+}
+
+// SigCkGT applies the GT predicate on the "sig_ck" field.
+func SigCkGT(v int64) predicate.TermDec {
+	return predicate.TermDec(sql.FieldGT(FieldSigCk, v))
+}
+
+// SigCkGTE applies the GTE predicate on the "sig_ck" field.
+func SigCkGTE(v int64) predicate.TermDec {
+	return predicate.TermDec(sql.FieldGTE(FieldSigCk, v))
+}
+
+// SigCkLT applies the LT predicate on the "sig_ck" field.
+func SigCkLT(v int64) predicate.TermDec {
+	return predicate.TermDec(sql.FieldLT(FieldSigCk, v))
+}
+
+// SigCkLTE applies the LTE predicate on the "sig_ck" field.
+func SigCkLTE(v int64) predicate.TermDec {
+	return predicate.TermDec(sql.FieldLTE(FieldSigCk, v))
 }
 
 // ExprCkEQ applies the EQ predicate on the "expr_ck" field.

@@ -3,9 +3,7 @@
 package ent
 
 import (
-	"encoding/json"
 	"fmt"
-	"orglang/go-engine/internal/adt/termvar/adapter"
 	"orglang/go-engine/internal/proc/ent/termdec"
 	"strings"
 
@@ -20,12 +18,10 @@ type TermDec struct {
 	ID string `json:"id,omitempty"`
 	// DescID holds the value of the "desc_id" field.
 	DescID string `json:"desc_id,omitempty"`
+	// SigCk holds the value of the "sig_ck" field.
+	SigCk int64 `json:"sig_ck,omitempty"`
 	// ExprCk holds the value of the "expr_ck" field.
-	ExprCk int64 `json:"expr_ck,omitempty"`
-	// LiabVar holds the value of the "liab_var" field.
-	LiabVar adapter.VarRec `json:"liab_var,omitempty"`
-	// AssetVars holds the value of the "asset_vars" field.
-	AssetVars    []adapter.VarRec `json:"asset_vars,omitempty"`
+	ExprCk       int64 `json:"expr_ck,omitempty"`
 	selectValues sql.SelectValues
 }
 
@@ -34,9 +30,7 @@ func (*TermDec) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case termdec.FieldLiabVar, termdec.FieldAssetVars:
-			values[i] = new([]byte)
-		case termdec.FieldExprCk:
+		case termdec.FieldSigCk, termdec.FieldExprCk:
 			values[i] = new(sql.NullInt64)
 		case termdec.FieldID, termdec.FieldDescID:
 			values[i] = new(sql.NullString)
@@ -67,27 +61,17 @@ func (_m *TermDec) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				_m.DescID = value.String
 			}
+		case termdec.FieldSigCk:
+			if value, ok := values[i].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field sig_ck", values[i])
+			} else if value.Valid {
+				_m.SigCk = value.Int64
+			}
 		case termdec.FieldExprCk:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field expr_ck", values[i])
 			} else if value.Valid {
 				_m.ExprCk = value.Int64
-			}
-		case termdec.FieldLiabVar:
-			if value, ok := values[i].(*[]byte); !ok {
-				return fmt.Errorf("unexpected type %T for field liab_var", values[i])
-			} else if value != nil && len(*value) > 0 {
-				if err := json.Unmarshal(*value, &_m.LiabVar); err != nil {
-					return fmt.Errorf("unmarshal field liab_var: %w", err)
-				}
-			}
-		case termdec.FieldAssetVars:
-			if value, ok := values[i].(*[]byte); !ok {
-				return fmt.Errorf("unexpected type %T for field asset_vars", values[i])
-			} else if value != nil && len(*value) > 0 {
-				if err := json.Unmarshal(*value, &_m.AssetVars); err != nil {
-					return fmt.Errorf("unmarshal field asset_vars: %w", err)
-				}
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
@@ -128,14 +112,11 @@ func (_m *TermDec) String() string {
 	builder.WriteString("desc_id=")
 	builder.WriteString(_m.DescID)
 	builder.WriteString(", ")
+	builder.WriteString("sig_ck=")
+	builder.WriteString(fmt.Sprintf("%v", _m.SigCk))
+	builder.WriteString(", ")
 	builder.WriteString("expr_ck=")
 	builder.WriteString(fmt.Sprintf("%v", _m.ExprCk))
-	builder.WriteString(", ")
-	builder.WriteString("liab_var=")
-	builder.WriteString(fmt.Sprintf("%v", _m.LiabVar))
-	builder.WriteString(", ")
-	builder.WriteString("asset_vars=")
-	builder.WriteString(fmt.Sprintf("%v", _m.AssetVars))
 	builder.WriteByte(')')
 	return builder.String()
 }

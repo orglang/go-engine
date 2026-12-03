@@ -7,8 +7,8 @@ import (
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/uniqsym"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
+	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 	termdec "orglang/go-engine/internal/pool/termdec/core"
 )
@@ -48,7 +48,9 @@ func (definitionTestDecRepo) GetRecByQN(context.Context, tx.Conn, uniqsym.ADT) (
 	return termdec.DecRec{}, nil
 }
 
-func (definitionTestDecRepo) GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.Rec, error) { return termsig.Rec{}, nil }
+func (definitionTestDecRepo) GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.Rec, error) {
+	return termsig.Rec{}, nil
+}
 
 func (r definitionTestDecRepo) GetQNByID(context.Context, tx.Conn, identity.ADT) (uniqsym.ADT, error) {
 	return r.qn, nil

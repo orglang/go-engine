@@ -10,7 +10,7 @@ import (
 )
 
 // TermSig stores one immutable content-addressed signature node.
-type TermSig struct { ent.Schema }
+type TermSig struct{ ent.Schema }
 
 func (TermSig) Fields() []ent.Field {
 	return []ent.Field{
@@ -21,5 +21,5 @@ func (TermSig) Fields() []ent.Field {
 }
 
 func (TermSig) Annotations() []schema.Annotation {
-	return []schema.Annotation{entsql.Annotation{Table:"pool_term_sigs"}}
+	return []schema.Annotation{entsql.Annotation{Table: "pool_term_sigs"}}
 }

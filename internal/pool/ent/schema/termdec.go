@@ -7,7 +7,7 @@ import (
 	"entgo.io/ent/schema/field"
 )
 
-type TermDec struct { ent.Schema }
+type TermDec struct{ ent.Schema }
 
 func (TermDec) Fields() []ent.Field {
 	return []ent.Field{
@@ -19,5 +19,5 @@ func (TermDec) Fields() []ent.Field {
 }
 
 func (TermDec) Annotations() []schema.Annotation {
-	return []schema.Annotation{entsql.Annotation{Table:"pool_term_decs"}}
+	return []schema.Annotation{entsql.Annotation{Table: "pool_term_decs"}}
 }

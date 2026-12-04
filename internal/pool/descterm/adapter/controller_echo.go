@@ -87,7 +87,7 @@ func (h *controllerEcho) GetPoolDefinition(c *echo.Context, id string, _ webapi.
 	}
 	spec, err := h.api.RetrieveDefByID(c.Request().Context(), termID)
 	if err != nil {
-		if errors.Is(err, core.ErrDefinitionMissing) || errors.Is(err, core.ErrTermDoesNotExist) {
+		if errors.Is(err, core.ErrDefinitionMissing) || errors.Is(err, core.ErrTermMissing) {
 			return echo.NewHTTPError(http.StatusNotFound, err.Error())
 		}
 		return err
@@ -123,9 +123,9 @@ func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descID string
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
-	case errors.Is(err, core.ErrDefinitionAlreadyExists):
+	case errors.Is(err, core.ErrDefAlreadyExists):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
-	case errors.Is(err, descroot.ErrDoesNotExist), errors.Is(err, core.ErrTermDoesNotExist):
+	case errors.Is(err, descroot.ErrDoesNotExist), errors.Is(err, core.ErrTermMissing):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
 	case err != nil:
 		return err

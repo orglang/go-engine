@@ -88,14 +88,14 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 		}
 		decIDs := commact.CollectEnv(exprSpec)
 		typeQNs := make([]uniqsym.ADT, 0, len(decIDs))
-		getErr2 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) error {
+		_, getErr2 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (struct{}, error) {
 			for _, id := range decIDs {
 				term, err := s.termRepo.GetTermByRef(txCtx, conn, descterm.TermRef{TermID: id})
-				if err != nil { return err }
-				if _, err = s.decRepo.GetDecByRef(txCtx, conn, term.TermRef); err != nil { return err }
+				if err != nil { return struct{}{}, err }
+				if _, err = s.decRepo.GetDecByRef(txCtx, conn, term.TermRef); err != nil { return struct{}{}, err }
 				typeQNs = append(typeQNs, term.TermQN)
 			}
-			return nil
+			return struct{}{}, nil
 		})
 		if getErr2 != nil {
 			s.log.Error("step taking failed", execAttr, slog.Any("decs", decIDs))

@@ -22,4 +22,6 @@ func ErrRootMissingInEnv(rid identity.ADT) error { return fmt.Errorf("root missi
 func ErrDoesNotExist(want identity.ADT) error    { return fmt.Errorf("rec doesn't exist: %v", want) }
 func ErrMissingInCfg(want symbol.ADT) error      { return fmt.Errorf("channel missing in cfg: %v", want) }
 func ErrMissingInCfg2(want identity.ADT) error   { return fmt.Errorf("channel missing in cfg: %v", want) }
-func ErrMissingInCtx(want symbol.ADT) error      { return fmt.Errorf("channel missing in ctx: %v", want) }
+func ErrMissingInCtx(want symbol.ADT) error      { return fmt.Errorf("channel missing in ctx: %v", want)
+	ErrDecMissing = errors.New("term has no Declaration")
+	ErrDefMissing = errors.New("term has no Definition") }

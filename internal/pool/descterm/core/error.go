@@ -15,4 +15,6 @@ var (
 )
 
 func ErrTermMissing(id identity.ADT) error    { return fmt.Errorf("%w: %v", ErrTermDoesNotExist, id) }
-func DefinitionMissing(id identity.ADT) error { return fmt.Errorf("%w: %v", ErrDefinitionMissing, id) }
+func DefinitionMissing(id identity.ADT) error { return fmt.Errorf("%w: %v", ErrDefinitionMissing, id)
+	ErrDecMissing = errors.New("term has no Declaration")
+	ErrDefMissing = errors.New("term has no Definition") }

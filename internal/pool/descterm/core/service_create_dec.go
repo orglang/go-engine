@@ -1,5 +1,5 @@
 package core
-import("context";"errors";"fmt";contkey "orglang/go-engine/internal/adt/contkey/core";"orglang/go-engine/internal/adt/descroot";identity "orglang/go-engine/internal/adt/identity/core";"orglang/go-engine/internal/adt/option/core";"orglang/go-engine/internal/adt/termvar";"orglang/go-engine/internal/adt/uniqsym";"orglang/go-engine/internal/lib/tx";termsig "orglang/go-engine/internal/adt/termsig/core")
+import("context";"errors";"fmt";contkey "orglang/go-engine/internal/adt/contkey/core";"orglang/go-engine/internal/adt/descroot";identity "orglang/go-engine/internal/adt/identity/core";option "orglang/go-engine/internal/adt/option/core";"orglang/go-engine/internal/adt/termvar";"orglang/go-engine/internal/adt/uniqsym";"orglang/go-engine/internal/lib/tx";termsig "orglang/go-engine/internal/adt/termsig/core")
 func(s *service)CreateDec(ctx context.Context,dr descroot.RootRef,spec termsig.SigSpec)(TermRef,error){
  names:=make([]uniqsym.ADT,0,len(spec.AssetVars)+1);for _,v:=range spec.AssetVars{names=append(names,v.TypeQN)};names=append(names,spec.LiabVar.TypeQN);var out TermRef
  e:=s.transactor.ExplicitTx(ctx,func(c context.Context,x tx.Conn)error{

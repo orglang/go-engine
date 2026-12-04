@@ -1,5 +1,5 @@
 package core
-import("context";"errors";"fmt";contkey "orglang/go-engine/internal/adt/contkey/core";"orglang/go-engine/internal/adt/descroot";identity "orglang/go-engine/internal/adt/identity/core";"orglang/go-engine/internal/lib/tx";"orglang/go-engine/internal/adt/option/core";"orglang/go-engine/internal/adt/symbol")
+import("context";"errors";"fmt";contkey "orglang/go-engine/internal/adt/contkey/core";"orglang/go-engine/internal/adt/descroot";identity "orglang/go-engine/internal/adt/identity/core";"orglang/go-engine/internal/lib/tx";option "orglang/go-engine/internal/adt/option/core";"orglang/go-engine/internal/adt/symbol")
 func(s *service)CreateDef(ctx context.Context,dr descroot.RootRef,name symbol.ADT,spec ExprSpec)(TermRef,error){
  rec,e:=ConvertSpecToRec(spec);if e!=nil{return TermRef{},e};ck:=rec.ContentKey();var out TermRef
  e=s.transactor.ExplicitTx(ctx,func(c context.Context,x tx.Conn)error{

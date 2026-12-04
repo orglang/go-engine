@@ -13,11 +13,12 @@ import (
 
 type API interface {
 	CreateDec(context.Context, descroot.RootRef, termsig.SigSpec) (TermRef, error)
-	RetrieveDecByID(context.Context, identity.ADT) (DecSpec, error)
-	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecSpec, error)
-	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecSpec, error)
+	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
+	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
+	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecRec, error)
 	CreateDef(context.Context, descroot.RootRef, symbol.ADT, ExprSpec) (TermRef, error)
-	RetrieveDefByID(context.Context, identity.ADT) (DefSpec, error)
+	RetrieveDefByID(context.Context, identity.ADT) (DefRec, error)
+	RetrieveDefSpecByID(context.Context, identity.ADT) (DefSpec, error)
 }
 
 type TermRepo interface {

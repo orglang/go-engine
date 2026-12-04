@@ -1,5 +1,5 @@
 package core
 import("errors";"fmt";identity "orglang/go-engine/internal/adt/identity/core")
-var(ErrAlreadyExists=errors.New("term declaration already exists");ErrTermMissing=errors.New("pool term does not exist");ErrDefinitionMissing=errors.New("pool term has no Definition");ErrDefAlreadyExists=errors.New("pool term already has a Definition");ErrDefinitionAlreadyExists=ErrDefAlreadyExists;ErrDecMissing=errors.New("pool term has no Declaration");ErrDefMissing=ErrDefinitionMissing)
-func ErrTermMissingByID(id identity.ADT)error{return fmt.Errorf("%w: %v",ErrTermMissing,id)}
+var(ErrAlreadyExists=errors.New("term declaration already exists");ErrTermDoesNotExist=errors.New("pool term does not exist");ErrDefinitionMissing=errors.New("pool term has no Definition");ErrDefinitionAlreadyExists=errors.New("pool term already has a Definition");ErrDecMissing=errors.New("pool term has no Declaration");ErrDefMissing=ErrDefinitionMissing)
+func ErrTermMissing(id identity.ADT)error{return fmt.Errorf("%w: %v",ErrTermDoesNotExist,id)}
 func DefinitionMissing(id identity.ADT)error{return fmt.Errorf("%w: %v",ErrDefinitionMissing,id)}

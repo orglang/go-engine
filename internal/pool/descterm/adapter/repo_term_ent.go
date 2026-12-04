@@ -2,6 +2,7 @@ package adapter
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
@@ -21,25 +22,29 @@ import (
 const termBindKind int16 = 2
 
 func (r *repoEnt) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.TermRec, error) {
-	rec, err := scanTermRec(conn.Pgx.QueryRow(ctx, selectTermByQN, uniqsym.ConvertToString(qn)))
+	row, err := pgx.RowToStructByName[termRow](conn.Pgx.QueryRow(ctx, selectTermByQN, uniqsym.ConvertToString(qn)))
 	if err != nil {
 		if err == pgx.ErrNoRows {
 			return descterm.TermRec{}, descterm.ErrTermMissing
 		}
 		return descterm.TermRec{}, err
 	}
-	return rec, nil
+	return row.toTermRec()
 }
 
 func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.TermRec, error) {
 	if ref.TermID.IsEmpty() {
 		return descterm.TermRec{}, identity.ErrEmpty
 	}
-	rec, err := scanTermRec(conn.Pgx.QueryRow(ctx, selectTermByID, ref.TermID.String()))
+	row, err := pgx.RowToStructByName[termRow](conn.Pgx.QueryRow(ctx, selectTermByID, ref.TermID.String()))
 	if err != nil {
 		if err == pgx.ErrNoRows {
 			return descterm.TermRec{}, descterm.ErrTermMissingByID(ref.TermID)
 		}
+		return descterm.TermRec{}, err
+	}
+	rec, err := row.toTermRec()
+	if err != nil {
 		return descterm.TermRec{}, err
 	}
 	if !ref.DescID.IsEmpty() && rec.DescID != ref.DescID {
@@ -48,42 +53,42 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 	return rec, nil
 }
 
-func scanTermRec(row pgx.Row) (descterm.TermRec, error) {
-	var termIDRaw string
-	var descIDRaw string
-	var descRN int64
-	var qnRaw string
-	var sigCK *int64
-	var exprCK *int64
-	if err := row.Scan(&termIDRaw, &descIDRaw, &descRN, &qnRaw, &sigCK, &exprCK); err != nil {
-		return descterm.TermRec{}, err
-	}
-	termID, err := identity.ConvertFromString(termIDRaw)
+type termRow struct {
+	TermID string        `db:"term_id"`
+	DescID string        `db:"desc_id"`
+	DescRN int64         `db:"desc_rn"`
+	TermQN string        `db:"term_qn"`
+	SigCK  sql.NullInt64 `db:"sig_ck"`
+	ExprCK sql.NullInt64 `db:"expr_ck"`
+}
+
+func (row termRow) toTermRec() (descterm.TermRec, error) {
+	termID, err := identity.ConvertFromString(row.TermID)
 	if err != nil {
 		return descterm.TermRec{}, err
 	}
-	descID, err := identity.ConvertFromString(descIDRaw)
+	descID, err := identity.ConvertFromString(row.DescID)
 	if err != nil {
 		return descterm.TermRec{}, err
 	}
-	qn, err := uniqsym.ConvertFromString(qnRaw)
+	qn, err := uniqsym.ConvertFromString(row.TermQN)
 	if err != nil {
 		return descterm.TermRec{}, err
 	}
 	rec := descterm.TermRec{
 		TermRef: descterm.TermRef{
-			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(descRN)},
-			TermID: termID,
+			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
+			TermID:  termID,
 		},
 		TermQN: qn,
-		SigCK: core.None[contkey.ADT](),
+		SigCK:  core.None[contkey.ADT](),
 		ExprCK: core.None[contkey.ADT](),
 	}
-	if sigCK != nil {
-		rec.SigCK = core.Some(contkey.ADT(*sigCK))
+	if row.SigCK.Valid {
+		rec.SigCK = core.Some(contkey.ADT(row.SigCK.Int64))
 	}
-	if exprCK != nil {
-		rec.ExprCK = core.Some(contkey.ADT(*exprCK))
+	if row.ExprCK.Valid {
+		rec.ExprCK = core.Some(contkey.ADT(row.ExprCK.Int64))
 	}
 	return rec, nil
 }
@@ -93,7 +98,7 @@ SELECT
     term.term_id,
     term.desc_id,
     root.desc_rn,
-    bind.desc_qn::text,
+    bind.desc_qn::text AS term_qn,
     term.sig_ck,
     term.expr_ck
 FROM pool_desc_terms AS term
@@ -108,7 +113,7 @@ SELECT
     term.term_id,
     term.desc_id,
     root.desc_rn,
-    bind.desc_qn::text,
+    bind.desc_qn::text AS term_qn,
     term.sig_ck,
     term.expr_ck
 FROM pool_desc_binds AS bind

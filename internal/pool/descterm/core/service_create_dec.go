@@ -55,11 +55,11 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err != nil {
 			return err
 		}
-		signatureContentKey, _, err := termsig.ContentKey(sigRec.TermName, sigRec.ValExprs, sigRec.ContExpr)
+		sigCK, _, err := termsig.ContentKey(sigRec.TermName, sigRec.ValExprs, sigRec.ContExpr)
 		if err != nil {
 			return err
 		}
-		if err = s.sigRepo.AddSig(txContext, txConn, signatureContentKey, sigRec); err != nil {
+		if err = s.sigRepo.AddSig(txContext, txConn, sigCK, sigRec); err != nil {
 			return err
 		}
 		termQN := descRootRec.DescNS.New(spec.TermName)
@@ -79,7 +79,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			return fmt.Errorf("%w: %v", ErrAlreadyExists, termRec.TermID)
 		}
 		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.decRepo.SaveDec(txContext, txConn, createdTermRef, DecRec{SigCK: signatureContentKey})
+		return s.decRepo.SaveDec(txContext, txConn, createdTermRef, DecRec{SigCK: sigCK})
 	})
 	if err != nil {
 		return TermRef{}, err

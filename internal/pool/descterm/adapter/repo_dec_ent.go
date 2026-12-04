@@ -2,6 +2,7 @@ package adapter
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 
@@ -37,31 +38,39 @@ func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	if ref.TermID.IsEmpty() {
 		return descterm.DecRec{}, identity.ErrEmpty
 	}
-	rec, hasSig, err := scanDecRec(conn.Pgx.QueryRow(ctx, selectDecByID, ref.TermID.String()))
+	row, err := pgx.RowToStructByName[decRow](conn.Pgx.QueryRow(ctx, selectDecByID, ref.TermID.String()))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
 		}
 		return descterm.DecRec{}, err
 	}
+	rec, err := row.toDecRec()
+	if err != nil {
+		return descterm.DecRec{}, err
+	}
 	if !ref.DescID.IsEmpty() && rec.DescID != ref.DescID {
 		return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
 	}
-	if !hasSig {
+	if !row.SigCK.Valid {
 		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, ref.TermID)
 	}
 	return rec, nil
 }
 
 func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.DecRec, error) {
-	rec, hasSig, err := scanDecRec(conn.Pgx.QueryRow(ctx, selectDecByQN, uniqsym.ConvertToString(qn)))
+	row, err := pgx.RowToStructByName[decRow](conn.Pgx.QueryRow(ctx, selectDecByQN, uniqsym.ConvertToString(qn)))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DecRec{}, descterm.ErrTermMissing
 		}
 		return descterm.DecRec{}, err
 	}
-	if !hasSig {
+	rec, err := row.toDecRec()
+	if err != nil {
+		return descterm.DecRec{}, err
+	}
+	if !row.SigCK.Valid {
 		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, rec.TermID)
 	}
 	return rec, nil
@@ -85,19 +94,21 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	}
 	defer rows.Close()
 
+	decRows, err := pgx.CollectRows(rows, pgx.RowToStructByName[decRow])
+	if err != nil {
+		return nil, err
+	}
+
 	recordsByID := make(map[string]descterm.DecRec, len(ids))
 	hasSigByID := make(map[string]bool, len(ids))
-	for rows.Next() {
-		rec, hasSig, err := scanDecRec(rows)
+	for _, row := range decRows {
+		rec, err := row.toDecRec()
 		if err != nil {
 			return nil, err
 		}
 		termID := rec.TermID.String()
 		recordsByID[termID] = rec
-		hasSigByID[termID] = hasSig
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
+		hasSigByID[termID] = row.SigCK.Valid
 	}
 
 	result := make([]descterm.DecRec, 0, len(ids))
@@ -114,38 +125,38 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	return result, nil
 }
 
-func scanDecRec(row pgx.Row) (descterm.DecRec, bool, error) {
-	var termIDRaw string
-	var descIDRaw string
-	var descRN int64
-	var qnRaw string
-	var sigCK *int64
-	if err := row.Scan(&termIDRaw, &descIDRaw, &descRN, &qnRaw, &sigCK); err != nil {
-		return descterm.DecRec{}, false, err
-	}
-	termID, err := identity.ConvertFromString(termIDRaw)
+type decRow struct {
+	TermID string        `db:"term_id"`
+	DescID string        `db:"desc_id"`
+	DescRN int64         `db:"desc_rn"`
+	TermQN string        `db:"term_qn"`
+	SigCK  sql.NullInt64 `db:"sig_ck"`
+}
+
+func (row decRow) toDecRec() (descterm.DecRec, error) {
+	termID, err := identity.ConvertFromString(row.TermID)
 	if err != nil {
-		return descterm.DecRec{}, false, err
+		return descterm.DecRec{}, err
 	}
-	descID, err := identity.ConvertFromString(descIDRaw)
+	descID, err := identity.ConvertFromString(row.DescID)
 	if err != nil {
-		return descterm.DecRec{}, false, err
+		return descterm.DecRec{}, err
 	}
-	qn, err := uniqsym.ConvertFromString(qnRaw)
+	qn, err := uniqsym.ConvertFromString(row.TermQN)
 	if err != nil {
-		return descterm.DecRec{}, false, err
+		return descterm.DecRec{}, err
 	}
 	rec := descterm.DecRec{
 		TermRef: descterm.TermRef{
-			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(descRN)},
-			TermID: termID,
+			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
+			TermID:  termID,
 		},
 		TermQN: qn,
 	}
-	if sigCK != nil {
-		rec.SigCK = contkey.ADT(*sigCK)
+	if row.SigCK.Valid {
+		rec.SigCK = contkey.ADT(row.SigCK.Int64)
 	}
-	return rec, sigCK != nil, nil
+	return rec, nil
 }
 
 const selectDecByID = `
@@ -153,7 +164,7 @@ SELECT
     term.term_id,
     term.desc_id,
     root.desc_rn,
-    bind.desc_qn::text,
+    bind.desc_qn::text AS term_qn,
     term.sig_ck
 FROM pool_desc_terms AS term
 JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
@@ -167,7 +178,7 @@ SELECT
     term.term_id,
     term.desc_id,
     root.desc_rn,
-    bind.desc_qn::text,
+    bind.desc_qn::text AS term_qn,
     term.sig_ck
 FROM pool_desc_binds AS bind
 JOIN pool_desc_terms AS term ON term.term_id = bind.desc_id
@@ -181,7 +192,7 @@ SELECT
     term.term_id,
     term.desc_id,
     root.desc_rn,
-    bind.desc_qn::text,
+    bind.desc_qn::text AS term_qn,
     term.sig_ck
 FROM pool_desc_terms AS term
 JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id

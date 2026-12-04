@@ -82,7 +82,7 @@ func TestUnifiedReadAPI(t *testing.T) {
 	tr := &testTermRepo{rec: TermRec{TermRef: TermRef{RootRef: descroot.RootRef{DescID: descID, DescRN: 7}, TermID: id}, TermQN: qn}}
 	sig := termsig.SigRec{}
 	expr := ExprCloseSpec{}
-	api := NewService(tr, &testDecRepo{rec: DecRec{SigCK: 11}}, &testSigRepo{sig: sig}, &testDefRepo{rec: DefRec{ExprCK: 42}}, &testExprRepo{spec: expr}, nil, nil, testTransactor{})
+	api := NewService(tr, &testDecRepo{rec: DecRec{TermRef: tr.rec.TermRef, TermQN: qn, SigCK: 11}}, &testSigRepo{sig: sig}, &testDefRepo{rec: DefRec{TermRef: tr.rec.TermRef, TermQN: qn, ExprCK: 42}}, &testExprRepo{spec: expr}, nil, nil, testTransactor{})
 	dec, e := api.RetrieveDecByID(context.Background(), id)
 	if e != nil {
 		t.Fatal(e)
@@ -101,8 +101,10 @@ func TestUnifiedReadAPI(t *testing.T) {
 	if def.TermQN != qn {
 		t.Fatalf("Definition TermQN = %v, want %v", def.TermQN, qn)
 	}
-	if _, ok := def.Expr.(ExprCloseSpec); !ok {
-		t.Fatalf("Definition Expr = %T", def.Expr)
+	defSpec, e := api.RetrieveDefSpecByID(context.Background(), id)
+	if e != nil { t.Fatal(e) }
+	if _, ok := defSpec.Expr.(ExprCloseSpec); !ok {
+		t.Fatalf("Definition Expr = %T", defSpec.Expr)
 	}
 }
 func TestGetDefByIDReturnsMissingDefinition(t *testing.T) {

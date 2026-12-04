@@ -21,10 +21,18 @@ type TermRec struct {
 	ExprCK option.ADT[contkey.ADT]
 }
 
-type DecRec struct { TermRef; TermQN uniqsym.ADT; SigCK contkey.ADT }
+type DecRec struct {
+	TermRef
+	TermQN uniqsym.ADT
+	SigCK  contkey.ADT
+}
 
-type DecSpec struct { Sig termsig.SigSpec }
+type DecSpec struct{ Sig termsig.SigSpec }
 
-type DefRec struct { TermRef; TermQN uniqsym.ADT; ExprCK contkey.ADT }
+type DefRec struct {
+	TermRef
+	TermQN uniqsym.ADT
+	ExprCK contkey.ADT
+}
 
-type DefSpec struct { Expr ExprSpec }
+type DefSpec struct{ Expr ExprSpec }

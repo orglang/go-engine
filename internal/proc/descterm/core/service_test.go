@@ -102,7 +102,9 @@ func TestUnifiedReadAPI(t *testing.T) {
 		t.Fatalf("Definition TermQN = %v, want %v", def.TermQN, qn)
 	}
 	defSpec, e := api.RetrieveDefSpecByID(context.Background(), id)
-	if e != nil { t.Fatal(e) }
+	if e != nil {
+		t.Fatal(e)
+	}
 	if _, ok := defSpec.Expr.(ExprCloseSpec); !ok {
 		t.Fatalf("Definition Expr = %T", defSpec.Expr)
 	}

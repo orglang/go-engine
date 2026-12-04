@@ -22,11 +22,7 @@ func (s *service) CreateDec(ctx context.Context, dr descroot.RootRef, spec terms
 	names = append(names, spec.LiabVar.TypeQN)
 	var out TermRef
 	e := s.transactor.ExplicitTx(ctx, func(c context.Context, x tx.Conn) error {
-		root, e := s.descRootRepo.GetRec(c, x, dr.DescID)
-		if e != nil {
-			return e
-		}
-		if e = s.descRootRepo.TouchRef(c, x, dr); e != nil {
+		if e := s.descRootRepo.TouchRef(c, x, dr); e != nil {
 			return e
 		}
 		updated, e := s.descRootRepo.GetRec(c, x, dr.DescID)
@@ -66,7 +62,7 @@ func (s *service) CreateDec(ctx context.Context, dr descroot.RootRef, spec terms
 		if e = s.sigRepo.AddSig(c, x, ck, sig); e != nil {
 			return e
 		}
-		qn := root.DescNS.New(spec.TermName)
+		qn := updated.DescNS.New(spec.TermName)
 		term, e := s.termRepo.GetTermByQN(c, x, qn)
 		if e != nil {
 			if !errors.Is(e, ErrTermMissing) {

@@ -26,7 +26,7 @@ func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	if term.SigCK.IsEmpty() {
 		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, ref.TermID)
 	}
-	return descterm.DecRec{SigCK: term.SigCK.Get()}, nil
+	return descterm.DecRec{TermRef: term.TermRef, TermQN: term.TermQN, SigCK: term.SigCK.Get()}, nil
 }
 
 var _ descterm.DecRepo = (*repoEnt)(nil)

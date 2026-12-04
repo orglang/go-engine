@@ -13,7 +13,7 @@ func (DescTerm) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("id").StorageKey("term_id").Immutable(),
 		field.String("desc_id"),
-		field.Int64("sig_ck").StorageKey("sig_ck").Immutable(),
+		field.Int64("sig_ck").StorageKey("sig_ck").Optional().Immutable(),
 		field.Int64("expr_ck").Optional(),
 	}
 }

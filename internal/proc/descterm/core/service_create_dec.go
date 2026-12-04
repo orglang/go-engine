@@ -20,20 +20,20 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		typeQNs = append(typeQNs, assetVar.TypeQN)
 	}
 	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
-	var out TermRef
-	e := s.transactor.ExplicitTx(ctx, func(c context.Context, x tx.Conn) error {
-		if e := s.descRootRepo.TouchRef(c, x, descRootRef); e != nil {
-			return e
+	var createdTermRef TermRef
+	err := s.transactor.ExplicitTx(ctx, func(txContext context.Context, txConn tx.Conn) error {
+		if err := s.descRootRepo.TouchRef(txContext, txConn, descRootRef); err != nil {
+			return err
 		}
-		descRootRec, e := s.descRootRepo.GetRec(c, x, descRootRef.DescID)
-		if e != nil {
-			return e
+		descRootRec, err := s.descRootRepo.GetRec(txContext, txConn, descRootRef.DescID)
+		if err != nil {
+			return err
 		}
-		defs, e := s.typeDefRepo.SelectEnv(c, x, typeQNs)
-		if e != nil {
-			return e
+		typeDefsByQN, err := s.typeDefRepo.SelectEnv(txContext, txConn, typeQNs)
+		if err != nil {
+			return err
 		}
-		liabilityTypeDef, ok := defs[spec.LiabVar.TypeQN]
+		liabilityTypeDef, ok := typeDefsByQN[spec.LiabVar.TypeQN]
 		if !ok {
 			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
 		}
@@ -42,7 +42,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		}
 		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
 		for _, assetVar := range spec.AssetVars {
-			typeDef, ok := defs[assetVar.TypeQN]
+			typeDef, ok := typeDefsByQN[assetVar.TypeQN]
 			if !ok {
 				return fmt.Errorf("asset type definition does not exist: %v", assetVar.TypeQN)
 			}
@@ -51,38 +51,38 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			}
 			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
 		}
-		signature, e := termsig.NewSigRec(spec.TermName, assetVars, termvar.VarRec{TypeID: liabilityTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabilityTypeDef.ExprCK})
-		if e != nil {
-			return e
+		signature, err := termsig.NewSigRec(spec.TermName, assetVars, termvar.VarRec{TypeID: liabilityTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabilityTypeDef.ExprCK})
+		if err != nil {
+			return err
 		}
-		signatureContentKey, _, e := termsig.ContentKey(signature.TermName, signature.ValExprs, signature.ContExpr)
-		if e != nil {
-			return e
+		signatureContentKey, _, err := termsig.ContentKey(signature.TermName, signature.ValExprs, signature.ContExpr)
+		if err != nil {
+			return err
 		}
-		if e = s.sigRepo.AddSig(c, x, signatureContentKey, signature); e != nil {
-			return e
+		if err = s.sigRepo.AddSig(txContext, txConn, signatureContentKey, signature); err != nil {
+			return err
 		}
 		termQN := descRootRec.DescNS.New(spec.TermName)
-		term, e := s.termRepo.GetTermByQN(c, x, termQN)
-		if e != nil {
-			if !errors.Is(e, ErrTermMissing) {
-				return e
+		termRec, err := s.termRepo.GetTermByQN(txContext, txConn, termQN)
+		if err != nil {
+			if !errors.Is(err, ErrTermMissing) {
+				return err
 			}
-			term = TermRec{TermRef: TermRef{RootRef: descRootRec.DescRef, TermID: identity.New()}, TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
-			if e = s.termRepo.AddTerm(c, x, term); e != nil {
-				return e
+			termRec = TermRec{TermRef: TermRef{RootRef: descRootRec.DescRef, TermID: identity.New()}, TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			if err = s.termRepo.AddTerm(txContext, txConn, termRec); err != nil {
+				return err
 			}
-		} else if term.DescID != descRootRef.DescID {
+		} else if termRec.DescID != descRootRef.DescID {
 			return fmt.Errorf("%w: %v belongs to another description", ErrTermMissing, termQN)
 		}
-		if !term.SigCK.IsEmpty() {
-			return fmt.Errorf("%w: %v", ErrAlreadyExists, term.TermID)
+		if !termRec.SigCK.IsEmpty() {
+			return fmt.Errorf("%w: %v", ErrAlreadyExists, termRec.TermID)
 		}
-		out = TermRef{RootRef: descRootRec.DescRef, TermID: term.TermID}
-		return s.decRepo.SaveDec(c, x, out, DecRec{SigCK: signatureContentKey})
+		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
+		return s.decRepo.SaveDec(txContext, txConn, createdTermRef, DecRec{SigCK: signatureContentKey})
 	})
-	if e != nil {
-		return TermRef{}, e
+	if err != nil {
+		return TermRef{}, err
 	}
-	return out, nil
+	return createdTermRef, nil
 }

@@ -7,11 +7,7 @@ import (
 )
 
 func (s *service) RetrieveDecByID(ctx context.Context, id identity.ADT) (DecRec, error) {
-	return implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) (DecRec, error) {
-		term, err := s.termRepo.GetTermByRef(c, x, TermRef{TermID: id})
-		if err != nil {
-			return DecRec{}, err
-		}
-		return s.decRepo.GetDecByRef(c, x, term.TermRef)
+	return implicit(ctx, s.transactor, func(txContext context.Context, txConn tx.Conn) (DecRec, error) {
+		return s.decRepo.GetDecByRef(txContext, txConn, TermRef{TermID: id})
 	})
 }

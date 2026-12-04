@@ -43,6 +43,22 @@ func (r *testDecRepo) SaveDec(context.Context, tx.Conn, TermRef, DecRec) error {
 func (r *testDecRepo) GetDecByRef(context.Context, tx.Conn, TermRef) (DecRec, error) {
 	return r.rec, r.err
 }
+func (r *testDecRepo) GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec, error) {
+	return r.rec, r.err
+}
+func (r *testDecRepo) GetDecsByIDs(_ context.Context, _ tx.Conn, ids []identity.ADT) ([]DecRec, error) {
+	if r.err != nil {
+		if errors.Is(r.err, ErrDecMissing) {
+			return []DecRec{}, nil
+		}
+		return nil, r.err
+	}
+	records := make([]DecRec, len(ids))
+	for i := range ids {
+		records[i] = r.rec
+	}
+	return records, nil
+}
 
 type testSigRepo struct {
 	sig termsig.SigRec

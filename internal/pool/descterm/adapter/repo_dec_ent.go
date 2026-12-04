@@ -80,16 +80,15 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	defer rows.Close()
 
 	recordsByID := make(map[string]descterm.DecRec, len(ids))
+	hasSigByID := make(map[string]bool, len(ids))
 	for rows.Next() {
 		rec, hasSig, err := scanDecRec(rows)
 		if err != nil {
 			return nil, err
 		}
-		if hasSig {
-			recordsByID[rec.TermID.String()] = rec
-		} else {
-			recordsByID[rec.TermID.String()] = descterm.DecRec{TermRef: rec.TermRef, TermQN: rec.TermQN}
-		}
+		termID := rec.TermID.String()
+		recordsByID[termID] = rec
+		hasSigByID[termID] = hasSig
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
@@ -99,11 +98,9 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	for _, id := range ids {
 		rec, found := recordsByID[id.String()]
 		if !found {
-			// A term without a Declaration is returned by the query with a zero SigCK.
-			// Missing terms are distinguished by checking the full result set below.
 			return nil, descterm.ErrTermMissingByID(id)
 		}
-		if rec.SigCK == 0 {
+		if !hasSigByID[id.String()] {
 			continue
 		}
 		result = append(result, rec)

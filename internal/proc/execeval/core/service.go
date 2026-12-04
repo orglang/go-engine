@@ -13,7 +13,6 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
-	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -32,6 +31,7 @@ type API interface {
 type service struct {
 	execEvalRepo Repo
 	commRepo     execcomm.Repo
+	termRepo     descterm.TermRepo
 	decRepo      descterm.DecRepo
 	typeDefRepo  typedef.Repo
 	transactor   tx.Transactor
@@ -46,6 +46,7 @@ func newAPI() API {
 func NewService(
 	execEvalRepo Repo,
 	commRepo execcomm.Repo,
+	termRepo descterm.TermRepo,
 	decRepo descterm.DecRepo,
 	typeDefRepo typedef.Repo,
 	transactor tx.Transactor,
@@ -54,7 +55,7 @@ func NewService(
 	name := slog.String("name", reflect.TypeFor[service]().Name())
 	return &service{
 		execEvalRepo, commRepo,
-		decRepo, typeDefRepo,
+		termRepo, decRepo, typeDefRepo,
 		transactor, log.With(name),
 	}
 }
@@ -85,18 +86,20 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			panic("zero channel binds")
 		}
 		decIDs := commact.CollectEnv(exprSpec)
-		procDecList, getErr2 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) ([]descterm.DecRec, error) {
-			return s.decRepo.GetDecsByIDs(txCtx, conn, decIDs)
+		typeQNs := make([]uniqsym.ADT, 0, len(decIDs))
+		getErr2 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) error {
+			for _, id := range decIDs {
+				term, err := s.termRepo.GetTermByRef(txCtx, conn, descterm.TermRef{TermID: id})
+				if err != nil { return err }
+				if _, err = s.decRepo.GetDecByRef(txCtx, conn, term.TermRef); err != nil { return err }
+				typeQNs = append(typeQNs, term.TermQN)
+			}
+			return nil
 		})
-		procDecs := make(map[identity.ADT]descterm.DecRec, len(procDecList))
-		for _, dec := range procDecList {
-			procDecs[dec.TermID] = dec
-		}
 		if getErr2 != nil {
 			s.log.Error("step taking failed", execAttr, slog.Any("decs", decIDs))
 			return getErr2
 		}
-		typeQNs := descterm.CollectEnv(maps.Values(procDecs))
 		typeDefs, getErr3 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (map[uniqsym.ADT]typedef.DefRec, error) {
 			return s.typeDefRepo.SelectEnv(txCtx, conn, typeQNs)
 		})
@@ -113,7 +116,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			s.log.Error("step taking failed", execAttr, slog.Any("env", envIDs), slog.Any("ctx", ctxIDs))
 			return getErr4
 		}
-		procEnv := Env{ProcDecs: procDecs, TypeDefs: typeDefs, TypeExprs: typeExprs}
+		procEnv := Env{TypeDefs: typeDefs, TypeExprs: typeExprs}
 		procCtx := convertToCtx(maps.Values(evalSnap.LinearVars), typeExprs)
 		// type checking
 		err = s.checkType(procEnv, procCtx, evalSnap, exprSpec)

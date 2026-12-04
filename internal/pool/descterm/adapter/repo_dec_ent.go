@@ -99,26 +99,23 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 		return nil, err
 	}
 
-	recordsByID := make(map[string]descterm.DecRec, len(ids))
-	hasSigByID := make(map[string]bool, len(ids))
+	recordsByID := make(map[string]decRow, len(decRows))
 	for _, row := range decRows {
-		rec, err := row.toDecRec()
-		if err != nil {
-			return nil, err
-		}
-		termID := rec.TermID.String()
-		recordsByID[termID] = rec
-		hasSigByID[termID] = row.SigCK.Valid
+		recordsByID[row.TermID] = row
 	}
 
 	result := make([]descterm.DecRec, 0, len(ids))
 	for _, id := range ids {
-		rec, found := recordsByID[id.String()]
+		row, found := recordsByID[id.String()]
 		if !found {
 			return nil, descterm.ErrTermMissingByID(id)
 		}
-		if !hasSigByID[id.String()] {
+		if !row.SigCK.Valid {
 			continue
+		}
+		rec, err := row.toDecRec()
+		if err != nil {
+			return nil, err
 		}
 		result = append(result, rec)
 	}

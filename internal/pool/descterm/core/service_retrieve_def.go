@@ -6,31 +6,24 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
+// RetrieveDefByID loads Definition metadata for a Term.
 func (s *service) RetrieveDefByID(ctx context.Context, id identity.ADT) (DefRec, error) {
-	return implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) (DefRec, error) {
-		term, err := s.termRepo.GetTermByRef(c, x, TermRef{TermID: id})
-		if err != nil {
-			return DefRec{}, err
-		}
-		return s.defRepo.GetDefByRef(c, x, term.TermRef)
+	return implicit(ctx, s.transactor, func(txContext context.Context, txConn tx.Conn) (DefRec, error) {
+		return s.defRepo.GetDefByRef(txContext, txConn, TermRef{TermID: id})
 	})
 }
 
 // RetrieveDefSpecByID loads the Definition payload for presentation.
 func (s *service) RetrieveDefSpecByID(ctx context.Context, id identity.ADT) (DefSpec, error) {
-	return implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) (DefSpec, error) {
-		term, err := s.termRepo.GetTermByRef(c, x, TermRef{TermID: id})
+	return implicit(ctx, s.transactor, func(txContext context.Context, txConn tx.Conn) (DefSpec, error) {
+		defRec, err := s.defRepo.GetDefByRef(txContext, txConn, TermRef{TermID: id})
 		if err != nil {
 			return DefSpec{}, err
 		}
-		rec, err := s.defRepo.GetDefByRef(c, x, term.TermRef)
+		exprSpec, err := s.exprRepo.GetExprByCK(txContext, txConn, defRec.ExprCK)
 		if err != nil {
 			return DefSpec{}, err
 		}
-		expr, err := s.exprRepo.GetExprByCK(c, x, rec.ExprCK)
-		if err != nil {
-			return DefSpec{}, err
-		}
-		return DefSpec{Expr: expr}, nil
+		return DefSpec{Expr: exprSpec}, nil
 	})
 }

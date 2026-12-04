@@ -43,6 +43,18 @@ func (r *testDecRepo) SaveDec(context.Context, tx.Conn, TermRef, DecRec) error {
 func (r *testDecRepo) GetDecByRef(context.Context, tx.Conn, TermRef) (DecRec, error) {
 	return r.rec, r.err
 }
+func (r *testDecRepo) GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec, error) {
+	return r.rec, r.err
+}
+func (r *testDecRepo) GetDecsByIDs(context.Context, tx.Conn, []identity.ADT) ([]DecRec, error) {
+	if errors.Is(r.err, ErrDecMissing) {
+		return []DecRec{}, nil
+	}
+	if r.err != nil {
+		return nil, r.err
+	}
+	return []DecRec{r.rec}, nil
+}
 
 type testSigRepo struct {
 	sig termsig.SigRec
@@ -121,12 +133,7 @@ func TestGetDefByIDReturnsMissingDefinition(t *testing.T) {
 
 func TestRetrieveDecsByIDsOmitsTermsWithoutDeclaration(t *testing.T) {
 	id := identity.New()
-	qn, err := uniqsym.ConvertFromString("example.term")
-	if err != nil {
-		t.Fatal(err)
-	}
-	termRepo := &testTermRepo{rec: TermRec{TermRef: TermRef{TermID: id}, TermQN: qn}}
-	api := NewService(termRepo, &testDecRepo{err: ErrDecMissing}, &testSigRepo{}, &testDefRepo{}, &testExprRepo{}, nil, nil, testTransactor{})
+	api := NewService(&testTermRepo{}, &testDecRepo{err: ErrDecMissing}, &testSigRepo{}, &testDefRepo{}, &testExprRepo{}, nil, nil, testTransactor{})
 	got, err := api.RetrieveDecsByIDs(context.Background(), []identity.ADT{id})
 	if err != nil {
 		t.Fatalf("RetrieveDecsByIDs() error = %v", err)

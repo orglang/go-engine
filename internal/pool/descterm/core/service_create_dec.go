@@ -33,11 +33,11 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err != nil {
 			return err
 		}
-		liabilityTypeDef, ok := typeDefsByQN[spec.LiabVar.TypeQN]
+		liabTypeDef, ok := typeDefsByQN[spec.LiabVar.TypeQN]
 		if !ok {
 			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
 		}
-		if liabilityTypeDef.DescRef.DescID != descRootRef.DescID {
+		if liabTypeDef.DescRef.DescID != descRootRef.DescID {
 			return fmt.Errorf("provider type definition does not belong to description %v", descRootRef.DescID)
 		}
 		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
@@ -51,15 +51,15 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			}
 			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
 		}
-		signature, err := termsig.NewSigRec(spec.TermName, assetVars, termvar.VarRec{TypeID: liabilityTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabilityTypeDef.ExprCK})
+		sigRec, err := termsig.NewSigRec(spec.TermName, assetVars, termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK})
 		if err != nil {
 			return err
 		}
-		signatureContentKey, _, err := termsig.ContentKey(signature.TermName, signature.ValExprs, signature.ContExpr)
+		signatureContentKey, _, err := termsig.ContentKey(sigRec.TermName, sigRec.ValExprs, sigRec.ContExpr)
 		if err != nil {
 			return err
 		}
-		if err = s.sigRepo.AddSig(txContext, txConn, signatureContentKey, signature); err != nil {
+		if err = s.sigRepo.AddSig(txContext, txConn, signatureContentKey, sigRec); err != nil {
 			return err
 		}
 		termQN := descRootRec.DescNS.New(spec.TermName)

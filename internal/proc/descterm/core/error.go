@@ -8,17 +8,15 @@ import (
 )
 
 var (
-	ErrAlreadyExists           = errors.New("term declaration already exists")
-	ErrTermMissing             = errors.New("process term does not exist")
+	ErrAlreadyExists    = errors.New("term declaration already exists")
+	ErrTermMissing      = errors.New("process term does not exist")
 	ErrDefMissing       = errors.New("process term has no Definition")
-	ErrDefMissing              = ErrDefinitionMissing
-	ErrDefAlreadyExists        = errors.New("process term already has a Definition")
-	ErrDefinitionAlreadyExists = ErrDefAlreadyExists
-	ErrDecMissing              = errors.New("process term has no Declaration")
+	ErrDefAlreadyExists = errors.New("process term already has a Definition")
+	ErrDecMissing       = errors.New("process term has no Declaration")
 )
 
 func ErrTermMissingByID(id identity.ADT) error   { return fmt.Errorf("%w: %v", ErrTermMissing, id) }
-func DefMissing(id identity.ADT) error    { return fmt.Errorf("%w: %v", ErrDefinitionMissing, id) }
+func DefMissing(id identity.ADT) error            { return fmt.Errorf("%w: %v", ErrDefMissing, id) }
 func ErrRootMissingInEnv(rid identity.ADT) error { return fmt.Errorf("root missing in env: %v", rid) }
 func ErrDoesNotExist(want identity.ADT) error    { return fmt.Errorf("rec doesn't exist: %v", want) }
 func ErrMissingInCfg(want symbol.ADT) error      { return fmt.Errorf("channel missing in cfg: %v", want) }

@@ -124,7 +124,7 @@ func (h *controllerEcho) CreateProcessTermDefinition(c *echo.Context, descID str
 	if err := c.Bind(&dto); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	termID, err := identity.ConvertFromString(dto.TermId)
+	termName, err := symbol.ConvertFromString(dto.TermName)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
@@ -132,7 +132,7 @@ func (h *controllerEcho) CreateProcessTermDefinition(c *echo.Context, descID str
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	termRef, err := h.api.CreateDef(c.Request().Context(), core.TermRef{DescID: descIdentity, DescRN: seqnum.ADT(params.Rn), TermID: termID}, spec)
+	termRef, err := h.api.CreateDef(c.Request().Context(), descroot.RootRef{DescID: descIdentity, DescRN: seqnum.ADT(params.Rn)}, termName, spec)
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
@@ -143,7 +143,7 @@ func (h *controllerEcho) CreateProcessTermDefinition(c *echo.Context, descID str
 	case err != nil:
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.ProcCreateTermDefinitionResponse{TermId: identity.ConvertToString(termID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termRef.DescID), DescRn: seqnum.ConvertToInt(termRef.DescRN)}})
+	return c.JSON(http.StatusCreated, webapi.ProcCreateTermDefinitionResponse{TermId: identity.ConvertToString(termRef.TermID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termRef.DescID), DescRn: seqnum.ConvertToInt(termRef.DescRN)}})
 }
 
 func termVarFromGenerated(dto webapi.AnyTermVarSpec) (termvar.VarSpec, error) {

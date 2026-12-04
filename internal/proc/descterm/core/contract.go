@@ -7,7 +7,6 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
-	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/lib/tx"
 )
 
@@ -16,7 +15,7 @@ type API interface {
 	RetrieveDecByID(context.Context, identity.ADT) (DecSpec, error)
 	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecSpec, error)
 	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecSpec, error)
-	CreateDef(context.Context, descroot.RootRef, symbol.ADT, ExprSpec) (TermRef, error)
+	CreateDef(context.Context, descroot.RootRef, uniqsym.ADT, ExprSpec) (TermRef, error)
 	RetrieveDefByID(context.Context, identity.ADT) (DefSpec, error)
 }
 
@@ -28,6 +27,7 @@ type TermRepo interface {
 type DecRepo interface {
 	SaveDec(context.Context, tx.Conn, TermRef, DecRec) error
 	GetDecByRef(context.Context, tx.Conn, TermRef) (DecRec, error)
+	GetDecsByIDs(context.Context, tx.Conn, []identity.ADT) ([]DecRec, error)
 }
 type SigRepo interface {
 	AddSig(context.Context, tx.Conn, contkey.ADT, termsig.SigRec) error

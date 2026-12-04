@@ -17,7 +17,13 @@ import (
 )
 
 func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, ref descterm.TermRef, rec descterm.DecRec) error {
-	tag, err := conn.Pgx.Exec(ctx, "UPDATE pool_desc_terms SET sig_ck = $1 WHERE term_id = $2 AND desc_id = $3 AND sig_ck IS NULL", int64(rec.SigCK), ref.TermID.String(), ref.DescID.String())
+	tag, err := conn.Pgx.Exec(ctx, `
+UPDATE pool_desc_terms
+SET sig_ck = $1
+WHERE term_id = $2
+    AND desc_id = $3
+    AND sig_ck IS NULL
+`, int64(rec.SigCK), ref.TermID.String(), ref.DescID.String())
 	if err != nil {
 		return err
 	}

@@ -26,6 +26,7 @@ model CreateTermDeclarationResponse {
   term_id: Any.Identity;
   desc_ref: Any.Desc.RootRef;
 }
+// A term can be created through either a declaration or a definition.
 model CreateTermDefinitionRequest {
   term_name: Any.Symbol;
   spec: Term.DefinitionSpec;

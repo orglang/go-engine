@@ -31,7 +31,7 @@ func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	if ref.TermID.IsEmpty() {
 		return descterm.DecRec{}, identity.ErrEmpty
 	}
-	rec, err := scanDecRec(conn.Pgx.QueryRow(ctx, selectDecByID, ref.TermID.String()))
+	rec, hasSig, err := scanDecRec(conn.Pgx.QueryRow(ctx, selectDecByID, ref.TermID.String()))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
@@ -41,21 +41,21 @@ func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	if !ref.DescID.IsEmpty() && rec.DescID != ref.DescID {
 		return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
 	}
-	if rec.SigCK == 0 {
+	if !hasSig {
 		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, ref.TermID)
 	}
 	return rec, nil
 }
 
 func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.DecRec, error) {
-	rec, err := scanDecRec(conn.Pgx.QueryRow(ctx, selectDecByQN, uniqsym.ConvertToString(qn)))
+	rec, hasSig, err := scanDecRec(conn.Pgx.QueryRow(ctx, selectDecByQN, uniqsym.ConvertToString(qn)))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DecRec{}, descterm.ErrTermMissing
 		}
 		return descterm.DecRec{}, err
 	}
-	if rec.SigCK == 0 {
+	if !hasSig {
 		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, rec.TermID)
 	}
 	return rec, nil
@@ -81,11 +81,15 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 
 	recordsByID := make(map[string]descterm.DecRec, len(ids))
 	for rows.Next() {
-		rec, err := scanDecRec(rows)
+		rec, hasSig, err := scanDecRec(rows)
 		if err != nil {
 			return nil, err
 		}
-		recordsByID[rec.TermID.String()] = rec
+		if hasSig {
+			recordsByID[rec.TermID.String()] = rec
+		} else {
+			recordsByID[rec.TermID.String()] = descterm.DecRec{TermRef: rec.TermRef, TermQN: rec.TermQN}
+		}
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
@@ -107,26 +111,26 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	return result, nil
 }
 
-func scanDecRec(row pgx.Row) (descterm.DecRec, error) {
+func scanDecRec(row pgx.Row) (descterm.DecRec, bool, error) {
 	var termIDRaw string
 	var descIDRaw string
 	var descRN int64
 	var qnRaw string
 	var sigCK *int64
 	if err := row.Scan(&termIDRaw, &descIDRaw, &descRN, &qnRaw, &sigCK); err != nil {
-		return descterm.DecRec{}, err
+		return descterm.DecRec{}, false, err
 	}
 	termID, err := identity.ConvertFromString(termIDRaw)
 	if err != nil {
-		return descterm.DecRec{}, err
+		return descterm.DecRec{}, false, err
 	}
 	descID, err := identity.ConvertFromString(descIDRaw)
 	if err != nil {
-		return descterm.DecRec{}, err
+		return descterm.DecRec{}, false, err
 	}
 	qn, err := uniqsym.ConvertFromString(qnRaw)
 	if err != nil {
-		return descterm.DecRec{}, err
+		return descterm.DecRec{}, false, err
 	}
 	rec := descterm.DecRec{
 		TermRef: descterm.TermRef{
@@ -138,7 +142,7 @@ func scanDecRec(row pgx.Row) (descterm.DecRec, error) {
 	if sigCK != nil {
 		rec.SigCK = contkey.ADT(*sigCK)
 	}
-	return rec, nil
+	return rec, sigCK != nil, nil
 }
 
 const selectDecByID = `

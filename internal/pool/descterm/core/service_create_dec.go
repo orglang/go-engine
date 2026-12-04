@@ -35,19 +35,19 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		}
 		liabilityTypeDef, ok := defs[spec.LiabVar.TypeQN]
 		if !ok {
-			return fmt.Errorf("provider type definition does not exist: %assetVar", spec.LiabVar.TypeQN)
+			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
 		}
 		if liabilityTypeDef.DescRef.DescID != descRootRef.DescID {
-			return fmt.Errorf("provider type definition does not belong to description %assetVar", descRootRef.DescID)
+			return fmt.Errorf("provider type definition does not belong to description %v", descRootRef.DescID)
 		}
 		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
 		for _, assetVar := range spec.AssetVars {
 			typeDef, ok := defs[assetVar.TypeQN]
 			if !ok {
-				return fmt.Errorf("asset type definition does not exist: %assetVar", assetVar.TypeQN)
+				return fmt.Errorf("asset type definition does not exist: %v", assetVar.TypeQN)
 			}
 			if typeDef.DescRef.DescID != descRootRef.DescID {
-				return fmt.Errorf("asset type definition does not belong to description %assetVar", descRootRef.DescID)
+				return fmt.Errorf("asset type definition does not belong to description %v", descRootRef.DescID)
 			}
 			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
 		}
@@ -73,10 +73,10 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 				return e
 			}
 		} else if term.DescID != descRootRef.DescID {
-			return fmt.Errorf("%w: %assetVar belongs to another description", ErrTermMissing, termQN)
+			return fmt.Errorf("%w: %v belongs to another description", ErrTermMissing, termQN)
 		}
 		if !term.SigCK.IsEmpty() {
-			return fmt.Errorf("%w: %assetVar", ErrAlreadyExists, term.TermID)
+			return fmt.Errorf("%w: %v", ErrAlreadyExists, term.TermID)
 		}
 		out = TermRef{RootRef: descRootRec.DescRef, TermID: term.TermID}
 		return s.decRepo.SaveDec(c, x, out, DecRec{SigCK: signatureContentKey})

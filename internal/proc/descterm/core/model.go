@@ -4,6 +4,7 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/option/core"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
@@ -13,25 +14,25 @@ type TermRef struct {
 	TermID identity.ADT
 }
 
-type DecRec struct {
+type TermRec struct {
 	TermRef
 	TermQN uniqsym.ADT
-	SigCK  contkey.ADT
+	SigCK option.ADT[contkey.ADT]
+	ExprCK option.ADT[contkey.ADT]
 }
+
+type DecRec struct { SigCK contkey.ADT }
 
 type DecSpec struct {
 	TermRef
 	TermQN uniqsym.ADT
-	Sig    termsig.SigRec
+	Sig termsig.SigRec
 }
 
-type DefRec struct {
-	TermID identity.ADT
-	DescID identity.ADT
-	ExprCK contkey.ADT
-}
+type DefRec struct { ExprCK contkey.ADT }
 
 type DefSpec struct {
+	TermRef
 	TermQN uniqsym.ADT
-	Expr   ExprSpec
+	Expr ExprSpec
 }

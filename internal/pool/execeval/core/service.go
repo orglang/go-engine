@@ -36,6 +36,7 @@ type service struct {
 	commRepo       execcomm.Repo
 	typeDefRepo    typedef.Repo
 	procEvalRepo   procexeceval.Repo
+	termRepo       descterm.TermRepo
 	decRepo        descterm.DecRepo
 	sigRepo        descterm.SigRepo
 	execRootRepo   execroot.Repo
@@ -55,6 +56,7 @@ type ServiceDeps struct {
 	ExecCommRepo   execcomm.Repo
 	TypeDefRepo    typedef.Repo
 	ProcEvalRepo   procexeceval.Repo
+	TermRepo       descterm.TermRepo
 	DecRepo        descterm.DecRepo
 	SigRepo        descterm.SigRepo
 	ExecRootRepo   execroot.Repo
@@ -66,7 +68,7 @@ func NewService(deps ServiceDeps) API {
 	name := slog.String("name", reflect.TypeFor[service]().Name())
 	return &service{
 		deps.ExecEvalRepo, deps.ExecEvalBroker, deps.ExecVarRepo,
-		deps.ExecCommRepo, deps.TypeDefRepo, deps.ProcEvalRepo, deps.DecRepo, deps.SigRepo,
+		deps.ExecCommRepo, deps.TypeDefRepo, deps.ProcEvalRepo, deps.TermRepo, deps.DecRepo, deps.SigRepo,
 		deps.ExecRootRepo,
 		deps.Transactor, deps.Logger.With(name),
 	}

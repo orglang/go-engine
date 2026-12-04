@@ -105,50 +105,6 @@ func (r *repoEnt) AddTerm(ctx context.Context, conn tx.Conn, rec descterm.TermRe
 	return err
 }
 
-func (r *repoEnt) SaveDef(ctx context.Context, conn tx.Conn, ref descterm.TermRef, rec descterm.DefRec) error {
-	tag, err := conn.Pgx.Exec(ctx, "UPDATE proc_desc_terms SET expr_ck = $1 WHERE term_id = $2 AND desc_id = $3 AND expr_ck IS NULL", int64(rec.ExprCK), ref.TermID.String(), ref.DescID.String())
-	if err != nil {
-		return err
-	}
-	if tag.RowsAffected() == 0 {
-		return fmt.Errorf("term %s was not available for Definition save", ref.TermID)
-	}
-	return nil
-}
-
-func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DefRec, error) {
-	term, err := r.GetTermByRef(ctx, conn, ref)
-	if err != nil {
-		return descterm.DefRec{}, err
-	}
-	if term.ExprCK.IsEmpty() {
-		return descterm.DefRec{}, fmt.Errorf("%w: %s", descterm.ErrDefMissing, ref.TermID)
-	}
-	return descterm.DefRec{ExprCK: term.ExprCK.Get()}, nil
-}
-
-func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, ref descterm.TermRef, rec descterm.DecRec) error {
-	tag, err := conn.Pgx.Exec(ctx, "UPDATE proc_desc_terms SET sig_ck = $1 WHERE term_id = $2 AND desc_id = $3 AND sig_ck IS NULL", int64(rec.SigCK), ref.TermID.String(), ref.DescID.String())
-	if err != nil {
-		return err
-	}
-	if tag.RowsAffected() == 0 {
-		return fmt.Errorf("term %s was not available for Declaration save", ref.TermID)
-	}
-	return nil
-}
-
-func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DecRec, error) {
-	term, err := r.GetTermByRef(ctx, conn, ref)
-	if err != nil {
-		return descterm.DecRec{}, err
-	}
-	if term.SigCK.IsEmpty() {
-		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, ref.TermID)
-	}
-	return descterm.DecRec{SigCK: term.SigCK.Get()}, nil
-}
-
 var _ descterm.TermRepo = (*repoEnt)(nil)
 var _ descterm.DefRepo = (*repoEnt)(nil)
 var _ descterm.DecRepo = (*repoEnt)(nil)

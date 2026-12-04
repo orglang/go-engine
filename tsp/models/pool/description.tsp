@@ -27,7 +27,7 @@ model CreateTermDeclarationResponse {
   desc_ref: Any.Desc.RootRef;
 }
 model CreateTermDefinitionRequest {
-  term_id: Any.Identity;
+  term_name: Any.Symbol;
   spec: Term.DefinitionSpec;
 }
 model CreateTermDefinitionResponse {

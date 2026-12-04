@@ -89,7 +89,7 @@ func (r *repoEnt) SaveDef(ctx context.Context, conn tx.Conn, ref descterm.TermRe
 func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DefRec, error) {
 	term, err := r.GetTermByRef(ctx, conn, ref)
 	if err != nil { return descterm.DefRec{}, err }
-	if term.ExprCK.IsEmpty() { return descterm.DefRec{}, descterm.ErrDefMissing(ref.TermID) }
+	if term.ExprCK.IsEmpty() { return descterm.DefRec{}, fmt.Errorf("%w: %s", descterm.ErrDefMissing, ref.TermID) }
 	return descterm.DefRec{ExprCK: term.ExprCK.Get()}, nil
 }
 
@@ -103,7 +103,7 @@ func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, ref descterm.TermRe
 func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DecRec, error) {
 	term, err := r.GetTermByRef(ctx, conn, ref)
 	if err != nil { return descterm.DecRec{}, err }
-	if term.SigCK.IsEmpty() { return descterm.DecRec{}, descterm.ErrDecMissing(ref.TermID) }
+	if term.SigCK.IsEmpty() { return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, ref.TermID) }
 	return descterm.DecRec{SigCK: term.SigCK.Get()}, nil
 }
 

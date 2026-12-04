@@ -2,6 +2,7 @@ package adapter
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 
@@ -10,8 +11,8 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/uniqsym"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
@@ -37,45 +38,50 @@ func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	if ref.TermID.IsEmpty() {
 		return descterm.DefRec{}, identity.ErrEmpty
 	}
-	var termIDRaw string
-	var descIDRaw string
-	var descRN int64
-	var qnRaw string
-	var exprCK *int64
-	err := conn.Pgx.QueryRow(ctx, selectDefByID, ref.TermID.String()).Scan(
-		&termIDRaw, &descIDRaw, &descRN, &qnRaw, &exprCK,
-	)
+	row, err := pgx.RowToStructByName[defRow](conn.Pgx.QueryRow(ctx, selectDefByID, ref.TermID.String()))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DefRec{}, descterm.ErrTermMissingByID(ref.TermID)
 		}
 		return descterm.DefRec{}, err
 	}
-	termID, err := identity.ConvertFromString(termIDRaw)
+	return row.toDefRec(ref)
+}
+
+type defRow struct {
+	TermID string        `db:"term_id"`
+	DescID string        `db:"desc_id"`
+	DescRN int64         `db:"desc_rn"`
+	TermQN string        `db:"term_qn"`
+	ExprCK sql.NullInt64 `db:"expr_ck"`
+}
+
+func (row defRow) toDefRec(ref descterm.TermRef) (descterm.DefRec, error) {
+	termID, err := identity.ConvertFromString(row.TermID)
 	if err != nil {
 		return descterm.DefRec{}, err
 	}
-	descID, err := identity.ConvertFromString(descIDRaw)
+	descID, err := identity.ConvertFromString(row.DescID)
 	if err != nil {
 		return descterm.DefRec{}, err
 	}
 	if !ref.DescID.IsEmpty() && descID != ref.DescID {
 		return descterm.DefRec{}, descterm.ErrTermMissingByID(ref.TermID)
 	}
-	if exprCK == nil {
+	if !row.ExprCK.Valid {
 		return descterm.DefRec{}, fmt.Errorf("%w: %s", descterm.ErrDefMissing, ref.TermID)
 	}
-	qn, err := uniqsym.ConvertFromString(qnRaw)
+	qn, err := uniqsym.ConvertFromString(row.TermQN)
 	if err != nil {
 		return descterm.DefRec{}, err
 	}
 	return descterm.DefRec{
 		TermRef: descterm.TermRef{
-			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(descRN)},
-			TermID: termID,
+			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
+			TermID:  termID,
 		},
 		TermQN: qn,
-		ExprCK: contkey.ADT(*exprCK),
+		ExprCK: contkey.ADT(row.ExprCK.Int64),
 	}, nil
 }
 
@@ -84,7 +90,7 @@ SELECT
     term.term_id,
     term.desc_id,
     root.desc_rn,
-    bind.desc_qn::text,
+    bind.desc_qn::text AS term_qn,
     term.expr_ck
 FROM pool_desc_terms AS term
 JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id

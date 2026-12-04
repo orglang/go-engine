@@ -12,6 +12,7 @@ import (
 	"orglang/go-engine/internal/adt/option/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 	poolent "orglang/go-engine/internal/pool/ent"

@@ -14,72 +14,72 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, dr descroot.RootRef, spec termsig.SigSpec) (TermRef, error) {
-	names := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
-	for _, v := range spec.AssetVars {
-		names = append(names, v.TypeQN)
+func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, spec termsig.SigSpec) (TermRef, error) {
+	typeQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
+	for _, assetVar := range spec.AssetVars {
+		typeQNs = append(typeQNs, assetVar.TypeQN)
 	}
-	names = append(names, spec.LiabVar.TypeQN)
+	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
 	var out TermRef
 	e := s.transactor.ExplicitTx(ctx, func(c context.Context, x tx.Conn) error {
-		if e := s.descRootRepo.TouchRef(c, x, dr); e != nil {
+		if e := s.descRootRepo.TouchRef(c, x, descRootRef); e != nil {
 			return e
 		}
-		updated, e := s.descRootRepo.GetRec(c, x, dr.DescID)
+		descRootRec, e := s.descRootRepo.GetRec(c, x, descRootRef.DescID)
 		if e != nil {
 			return e
 		}
-		defs, e := s.typeDefRepo.GetRecsByQNs(c, x, names)
+		defs, e := s.typeDefRepo.GetRecsByQNs(c, x, typeQNs)
 		if e != nil {
 			return e
 		}
-		liab, ok := defs[spec.LiabVar.TypeQN]
+		liabilityTypeDef, ok := defs[spec.LiabVar.TypeQN]
 		if !ok {
-			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
+			return fmt.Errorf("provider type definition does not exist: %assetVar", spec.LiabVar.TypeQN)
 		}
-		if liab.DescRef.DescID != dr.DescID {
-			return fmt.Errorf("provider type definition does not belong to description %v", dr.DescID)
+		if liabilityTypeDef.DescRef.DescID != descRootRef.DescID {
+			return fmt.Errorf("provider type definition does not belong to description %assetVar", descRootRef.DescID)
 		}
-		vals := make([]termvar.VarRec, 0, len(spec.AssetVars))
-		for _, v := range spec.AssetVars {
-			d, ok := defs[v.TypeQN]
+		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
+		for _, assetVar := range spec.AssetVars {
+			typeDef, ok := defs[assetVar.TypeQN]
 			if !ok {
-				return fmt.Errorf("asset type definition does not exist: %v", v.TypeQN)
+				return fmt.Errorf("asset type definition does not exist: %assetVar", assetVar.TypeQN)
 			}
-			if d.DescRef.DescID != dr.DescID {
-				return fmt.Errorf("asset type definition does not belong to description %v", dr.DescID)
+			if typeDef.DescRef.DescID != descRootRef.DescID {
+				return fmt.Errorf("asset type definition does not belong to description %assetVar", descRootRef.DescID)
 			}
-			vals = append(vals, termvar.VarRec{TypeID: d.TypeID, ChnlPH: v.ChnlPH, ExprCK: d.ExprCK})
+			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
 		}
-		sig, e := termsig.NewSigRec(spec.TermName, vals, termvar.VarRec{TypeID: liab.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liab.ExprCK})
+		signature, e := termsig.NewSigRec(spec.TermName, assetVars, termvar.VarRec{TypeID: liabilityTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabilityTypeDef.ExprCK})
 		if e != nil {
 			return e
 		}
-		ck, _, e := termsig.ContentKey(sig.TermName, sig.ValExprs, sig.ContExpr)
+		signatureContentKey, _, e := termsig.ContentKey(signature.TermName, signature.ValExprs, signature.ContExpr)
 		if e != nil {
 			return e
 		}
-		if e = s.sigRepo.AddSig(c, x, ck, sig); e != nil {
+		if e = s.sigRepo.AddSig(c, x, signatureContentKey, signature); e != nil {
 			return e
 		}
-		qn := updated.DescNS.New(spec.TermName)
-		term, e := s.termRepo.GetTermByQN(c, x, qn)
+		termQN := descRootRec.DescNS.New(spec.TermName)
+		term, e := s.termRepo.GetTermByQN(c, x, termQN)
 		if e != nil {
 			if !errors.Is(e, ErrTermMissing) {
 				return e
 			}
-			term = TermRec{TermRef: TermRef{RootRef: updated.DescRef, TermID: identity.New()}, TermQN: qn, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			term = TermRec{TermRef: TermRef{RootRef: descRootRec.DescRef, TermID: identity.New()}, TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if e = s.termRepo.AddTerm(c, x, term); e != nil {
 				return e
 			}
-		} else if term.DescID != dr.DescID {
-			return fmt.Errorf("%w: %v belongs to another description", ErrTermMissing, qn)
+		} else if term.DescID != descRootRef.DescID {
+			return fmt.Errorf("%w: %assetVar belongs to another description", ErrTermMissing, termQN)
 		}
 		if !term.SigCK.IsEmpty() {
-			return fmt.Errorf("%w: %v", ErrAlreadyExists, term.TermID)
+			return fmt.Errorf("%w: %assetVar", ErrAlreadyExists, term.TermID)
 		}
-		out = TermRef{RootRef: updated.DescRef, TermID: term.TermID}
-		return s.decRepo.SaveDec(c, x, out, DecRec{SigCK: ck})
+		out = TermRef{RootRef: descRootRec.DescRef, TermID: term.TermID}
+		return s.decRepo.SaveDec(c, x, out, DecRec{SigCK: signatureContentKey})
 	})
 	if e != nil {
 		return TermRef{}, e

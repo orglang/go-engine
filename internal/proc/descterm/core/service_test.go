@@ -1,36 +1,116 @@
 package core
-import("context";"errors";"testing";contkey "orglang/go-engine/internal/adt/contkey/core";"orglang/go-engine/internal/adt/descroot";identity "orglang/go-engine/internal/adt/identity/core";termsig "orglang/go-engine/internal/adt/termsig/core";"orglang/go-engine/internal/adt/uniqsym";"orglang/go-engine/internal/lib/tx")
+
+import (
+	"context"
+	"errors"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"orglang/go-engine/internal/adt/descroot"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
+	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/lib/tx"
+	"testing"
+)
+
 type testTransactor struct{}
-func(testTransactor)ExplicitTx(c context.Context,f func(context.Context,tx.Conn)error)error{return f(c,tx.Conn{})}
-func(testTransactor)ImplicitTx(c context.Context,f func(context.Context,tx.Conn)error)error{return f(c,tx.Conn{})}
-type testTermRepo struct{rec TermRec;err error}
-func(r *testTermRepo)GetTermByQN(context.Context,tx.Conn,uniqsym.ADT)(TermRec,error){return r.rec,r.err}
-func(r *testTermRepo)GetTermByRef(context.Context,tx.Conn,TermRef)(TermRec,error){return r.rec,r.err}
-func(*testTermRepo)AddTerm(context.Context,tx.Conn,TermRec)error{return nil}
-type testDecRepo struct{rec DecRec;err error}
-func(r *testDecRepo)SaveDec(context.Context,tx.Conn,TermRef,DecRec)error{return nil}
-func(r *testDecRepo)GetDecByRef(context.Context,tx.Conn,TermRef)(DecRec,error){return r.rec,r.err}
-type testSigRepo struct{sig termsig.SigRec;err error}
-func(*testSigRepo)AddSig(context.Context,tx.Conn,contkey.ADT,termsig.SigRec)error{return nil}
-func(r *testSigRepo)GetSigByCK(context.Context,tx.Conn,contkey.ADT)(termsig.SigRec,error){return r.sig,r.err}
-type testDefRepo struct{rec DefRec;err error}
-func(*testDefRepo)SaveDef(context.Context,tx.Conn,TermRef,DefRec)error{return nil}
-func(r *testDefRepo)GetDefByRef(context.Context,tx.Conn,TermRef)(DefRec,error){return r.rec,r.err}
-type testExprRepo struct{spec ExprSpec;err error}
-func(*testExprRepo)AddExpr(context.Context,tx.Conn,ExprSpec)error{return nil}
-func(r *testExprRepo)GetExprByCK(context.Context,tx.Conn,contkey.ADT)(ExprSpec,error){return r.spec,r.err}
-func TestUnifiedReadAPI(t *testing.T){
- id,descID:=identity.New(),identity.New();qn,e:=uniqsym.ConvertFromString("example.term");if e!=nil{t.Fatal(e)}
- tr:=&testTermRepo{rec:TermRec{TermRef:TermRef{RootRef:descroot.RootRef{DescID:descID,DescRN:7},TermID:id},TermQN:qn}}
- sig:=termsig.SigRec{};expr:=ExprCloseSpec{}
- api:=NewService(tr,&testDecRepo{rec:DecRec{SigCK:11}},&testSigRepo{sig:sig},&testDefRepo{rec:DefRec{ExprCK:42}},&testExprRepo{spec:expr},nil,nil,testTransactor{})
- dec,e:=api.RetrieveDecByID(context.Background(),id);if e!=nil{t.Fatal(e)};if dec.TermID!=id||dec.TermQN!=qn||dec.DescRN!=7{t.Fatalf("unexpected Declaration: %#v",dec)}
- many,e:=api.RetrieveDecsByIDs(context.Background(),[]identity.ADT{id});if e!=nil||len(many)!=1{t.Fatalf("RetrieveDecsByIDs() = %v, %v",many,e)}
- def,e:=api.RetrieveDefByID(context.Background(),id);if e!=nil{t.Fatal(e)};if def.TermQN!=qn{t.Fatalf("Definition TermQN = %v, want %v",def.TermQN,qn)}
- if _,ok:=def.Expr.(ExprCloseSpec);!ok{t.Fatalf("Definition Expr = %T",def.Expr)}
+
+func (testTransactor) ExplicitTx(c context.Context, f func(context.Context, tx.Conn) error) error {
+	return f(c, tx.Conn{})
 }
-func TestGetDefByIDReturnsMissingDefinition(t *testing.T){
- id,descID:=identity.New(),identity.New();qn,_:=uniqsym.ConvertFromString("example.term")
- api:=NewService(&testTermRepo{rec:TermRec{TermRef:TermRef{RootRef:descroot.RootRef{DescID:descID},TermID:id},TermQN:qn}},&testDecRepo{},&testSigRepo{},&testDefRepo{err:ErrDefinitionMissing},&testExprRepo{},nil,nil,testTransactor{})
- _,e:=api.RetrieveDefByID(context.Background(),id);if !errors.Is(e,ErrDefinitionMissing){t.Fatalf("RetrieveDefByID() error = %v, want ErrDefinitionMissing",e)}
+func (testTransactor) ImplicitTx(c context.Context, f func(context.Context, tx.Conn) error) error {
+	return f(c, tx.Conn{})
+}
+
+type testTermRepo struct {
+	rec TermRec
+	err error
+}
+
+func (r *testTermRepo) GetTermByQN(context.Context, tx.Conn, uniqsym.ADT) (TermRec, error) {
+	return r.rec, r.err
+}
+func (r *testTermRepo) GetTermByRef(context.Context, tx.Conn, TermRef) (TermRec, error) {
+	return r.rec, r.err
+}
+func (*testTermRepo) AddTerm(context.Context, tx.Conn, TermRec) error { return nil }
+
+type testDecRepo struct {
+	rec DecRec
+	err error
+}
+
+func (r *testDecRepo) SaveDec(context.Context, tx.Conn, TermRef, DecRec) error { return nil }
+func (r *testDecRepo) GetDecByRef(context.Context, tx.Conn, TermRef) (DecRec, error) {
+	return r.rec, r.err
+}
+
+type testSigRepo struct {
+	sig termsig.SigRec
+	err error
+}
+
+func (*testSigRepo) AddSig(context.Context, tx.Conn, contkey.ADT, termsig.SigRec) error { return nil }
+func (r *testSigRepo) GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.SigRec, error) {
+	return r.sig, r.err
+}
+
+type testDefRepo struct {
+	rec DefRec
+	err error
+}
+
+func (*testDefRepo) SaveDef(context.Context, tx.Conn, TermRef, DefRec) error { return nil }
+func (r *testDefRepo) GetDefByRef(context.Context, tx.Conn, TermRef) (DefRec, error) {
+	return r.rec, r.err
+}
+
+type testExprRepo struct {
+	spec ExprSpec
+	err  error
+}
+
+func (*testExprRepo) AddExpr(context.Context, tx.Conn, ExprSpec) error { return nil }
+func (r *testExprRepo) GetExprByCK(context.Context, tx.Conn, contkey.ADT) (ExprSpec, error) {
+	return r.spec, r.err
+}
+func TestUnifiedReadAPI(t *testing.T) {
+	id, descID := identity.New(), identity.New()
+	qn, e := uniqsym.ConvertFromString("example.term")
+	if e != nil {
+		t.Fatal(e)
+	}
+	tr := &testTermRepo{rec: TermRec{TermRef: TermRef{RootRef: descroot.RootRef{DescID: descID, DescRN: 7}, TermID: id}, TermQN: qn}}
+	sig := termsig.SigRec{}
+	expr := ExprCloseSpec{}
+	api := NewService(tr, &testDecRepo{rec: DecRec{SigCK: 11}}, &testSigRepo{sig: sig}, &testDefRepo{rec: DefRec{ExprCK: 42}}, &testExprRepo{spec: expr}, nil, nil, testTransactor{})
+	dec, e := api.RetrieveDecByID(context.Background(), id)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if dec.TermID != id || dec.TermQN != qn || dec.DescRN != 7 {
+		t.Fatalf("unexpected Declaration: %#v", dec)
+	}
+	many, e := api.RetrieveDecsByIDs(context.Background(), []identity.ADT{id})
+	if e != nil || len(many) != 1 {
+		t.Fatalf("RetrieveDecsByIDs() = %v, %v", many, e)
+	}
+	def, e := api.RetrieveDefByID(context.Background(), id)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if def.TermQN != qn {
+		t.Fatalf("Definition TermQN = %v, want %v", def.TermQN, qn)
+	}
+	if _, ok := def.Expr.(ExprCloseSpec); !ok {
+		t.Fatalf("Definition Expr = %T", def.Expr)
+	}
+}
+func TestGetDefByIDReturnsMissingDefinition(t *testing.T) {
+	id, descID := identity.New(), identity.New()
+	qn, _ := uniqsym.ConvertFromString("example.term")
+	api := NewService(&testTermRepo{rec: TermRec{TermRef: TermRef{RootRef: descroot.RootRef{DescID: descID}, TermID: id}, TermQN: qn}}, &testDecRepo{}, &testSigRepo{}, &testDefRepo{err: ErrDefinitionMissing}, &testExprRepo{}, nil, nil, testTransactor{})
+	_, e := api.RetrieveDefByID(context.Background(), id)
+	if !errors.Is(e, ErrDefinitionMissing) {
+		t.Fatalf("RetrieveDefByID() error = %v, want ErrDefinitionMissing", e)
+	}
 }

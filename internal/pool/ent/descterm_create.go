@@ -34,6 +34,14 @@ func (_c *DescTermCreate) SetSigCk(v int64) *DescTermCreate {
 	return _c
 }
 
+// SetNillableSigCk sets the "sig_ck" field if the given value is not nil.
+func (_c *DescTermCreate) SetNillableSigCk(v *int64) *DescTermCreate {
+	if v != nil {
+		_c.SetSigCk(*v)
+	}
+	return _c
+}
+
 // SetExprCk sets the "expr_ck" field.
 func (_c *DescTermCreate) SetExprCk(v int64) *DescTermCreate {
 	_c.mutation.SetExprCk(v)
@@ -91,9 +99,6 @@ func (_c *DescTermCreate) check() error {
 	if _, ok := _c.mutation.DescID(); !ok {
 		return &ValidationError{Name: "desc_id", err: errors.New(`ent: missing required field "DescTerm.desc_id"`)}
 	}
-	if _, ok := _c.mutation.SigCk(); !ok {
-		return &ValidationError{Name: "sig_ck", err: errors.New(`ent: missing required field "DescTerm.sig_ck"`)}
-	}
 	return nil
 }
 
@@ -136,11 +141,11 @@ func (_c *DescTermCreate) createSpec() (*DescTerm, *sqlgraph.CreateSpec) {
 	}
 	if value, ok := _c.mutation.SigCk(); ok {
 		_spec.SetField(descterm.FieldSigCk, field.TypeInt64, value)
-		_node.SigCk = value
+		_node.SigCk = &value
 	}
 	if value, ok := _c.mutation.ExprCk(); ok {
 		_spec.SetField(descterm.FieldExprCk, field.TypeInt64, value)
-		_node.ExprCk = value
+		_node.ExprCk = &value
 	}
 	return _node, _spec
 }

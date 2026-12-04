@@ -19,9 +19,9 @@ type DescTerm struct {
 	// DescID holds the value of the "desc_id" field.
 	DescID string `json:"desc_id,omitempty"`
 	// SigCk holds the value of the "sig_ck" field.
-	SigCk int64 `json:"sig_ck,omitempty"`
+	SigCk *int64 `json:"sig_ck,omitempty"`
 	// ExprCk holds the value of the "expr_ck" field.
-	ExprCk       int64 `json:"expr_ck,omitempty"`
+	ExprCk       *int64 `json:"expr_ck,omitempty"`
 	selectValues sql.SelectValues
 }
 
@@ -65,13 +65,15 @@ func (_m *DescTerm) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field sig_ck", values[i])
 			} else if value.Valid {
-				_m.SigCk = value.Int64
+				_m.SigCk = new(int64)
+				*_m.SigCk = value.Int64
 			}
 		case descterm.FieldExprCk:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field expr_ck", values[i])
 			} else if value.Valid {
-				_m.ExprCk = value.Int64
+				_m.ExprCk = new(int64)
+				*_m.ExprCk = value.Int64
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
@@ -112,11 +114,15 @@ func (_m *DescTerm) String() string {
 	builder.WriteString("desc_id=")
 	builder.WriteString(_m.DescID)
 	builder.WriteString(", ")
-	builder.WriteString("sig_ck=")
-	builder.WriteString(fmt.Sprintf("%v", _m.SigCk))
+	if v := _m.SigCk; v != nil {
+		builder.WriteString("sig_ck=")
+		builder.WriteString(fmt.Sprintf("%v", *v))
+	}
 	builder.WriteString(", ")
-	builder.WriteString("expr_ck=")
-	builder.WriteString(fmt.Sprintf("%v", _m.ExprCk))
+	if v := _m.ExprCk; v != nil {
+		builder.WriteString("expr_ck=")
+		builder.WriteString(fmt.Sprintf("%v", *v))
+	}
 	builder.WriteByte(')')
 	return builder.String()
 }

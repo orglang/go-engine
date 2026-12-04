@@ -32,7 +32,9 @@ var Package = do.Package(
 	do.Lazy[core.ExprRepo](func(i do.Injector) (core.ExprRepo, error) { return do.Invoke[*repoEnt](i) }),
 	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
 		term, err := do.Invoke[core.TermRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		dec, err := do.Invoke[core.DecRepo](i)
 		if err != nil {
 			return nil, err

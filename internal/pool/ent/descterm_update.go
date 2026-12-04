@@ -112,6 +112,9 @@ func (_u *DescTermUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.DescID(); ok {
 		_spec.SetField(descterm.FieldDescID, field.TypeString, value)
 	}
+	if _u.mutation.SigCkCleared() {
+		_spec.ClearField(descterm.FieldSigCk, field.TypeInt64)
+	}
 	if value, ok := _u.mutation.ExprCk(); ok {
 		_spec.SetField(descterm.FieldExprCk, field.TypeInt64, value)
 	}
@@ -255,6 +258,9 @@ func (_u *DescTermUpdateOne) sqlSave(ctx context.Context) (_node *DescTerm, err 
 	}
 	if value, ok := _u.mutation.DescID(); ok {
 		_spec.SetField(descterm.FieldDescID, field.TypeString, value)
+	}
+	if _u.mutation.SigCkCleared() {
+		_spec.ClearField(descterm.FieldSigCk, field.TypeInt64)
 	}
 	if value, ok := _u.mutation.ExprCk(); ok {
 		_spec.SetField(descterm.FieldExprCk, field.TypeInt64, value)

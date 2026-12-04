@@ -36,7 +36,9 @@ var Package = do.Package(
 			return nil, err
 		}
 		termRepo, err := do.Invoke[descterm.TermRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		decRepo, err := do.Invoke[descterm.DecRepo](i)
 		if err != nil {
 			return nil, err

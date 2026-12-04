@@ -727,11 +727,11 @@ components:
     Pool.CreateTermDefinitionRequest:
       type: object
       required:
-        - term_id
+        - term_name
         - spec
       properties:
-        term_id:
-          $ref: '#/components/schemas/Any.Identity'
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
         spec:
           $ref: '#/components/schemas/Pool.Term.DefinitionSpec'
     Pool.CreateTermDefinitionResponse:
@@ -1171,11 +1171,11 @@ components:
     Proc.CreateTermDefinitionRequest:
       type: object
       required:
-        - term_id
+        - term_name
         - spec
       properties:
-        term_id:
-          $ref: '#/components/schemas/Any.Identity'
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
         spec:
           $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
     Proc.CreateTermDefinitionResponse:

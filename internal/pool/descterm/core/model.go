@@ -17,22 +17,22 @@ type TermRef struct {
 type TermRec struct {
 	TermRef
 	TermQN uniqsym.ADT
-	SigCK option.ADT[contkey.ADT]
+	SigCK  option.ADT[contkey.ADT]
 	ExprCK option.ADT[contkey.ADT]
 }
 
-type DecRec struct { SigCK contkey.ADT }
+type DecRec struct{ SigCK contkey.ADT }
 
 type DecSpec struct {
 	TermRef
 	TermQN uniqsym.ADT
-	Sig termsig.SigRec
+	Sig    termsig.SigRec
 }
 
-type DefRec struct { ExprCK contkey.ADT }
+type DefRec struct{ ExprCK contkey.ADT }
 
 type DefSpec struct {
 	TermRef
 	TermQN uniqsym.ADT
-	Expr ExprSpec
+	Expr   ExprSpec
 }

@@ -8,10 +8,6 @@ import (
 
 func (s *service) RetrieveDecByQN(ctx context.Context, qn uniqsym.ADT) (DecRec, error) {
 	return implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) (DecRec, error) {
-		term, err := s.termRepo.GetTermByQN(c, x, qn)
-		if err != nil {
-			return DecRec{}, err
-		}
-		return s.decRepo.GetDecByRef(c, x, term.TermRef)
+		return s.decRepo.GetDecByQN(c, x, qn)
 	})
 }

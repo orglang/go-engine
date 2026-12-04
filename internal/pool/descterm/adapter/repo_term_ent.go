@@ -4,45 +4,41 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/jackc/pgx/v5"
+
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/option/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
-	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 	poolent "orglang/go-engine/internal/pool/ent"
-	"orglang/go-engine/internal/pool/ent/descbind"
-	descrootent "orglang/go-engine/internal/pool/ent/descroot"
-	entdescterm "orglang/go-engine/internal/pool/ent/descterm"
 )
 
 const termBindKind int16 = 2
 
 func (r *repoEnt) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.TermRec, error) {
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	bind, err := r.client.DescBind.Query().Where(descbind.ID(uniqsym.ConvertToString(qn)), descbind.KindEQ(termBindKind)).Only(ctx)
+	rec, err := scanTermRec(conn.Pgx.QueryRow(ctx, selectTermByQN, uniqsym.ConvertToString(qn)))
 	if err != nil {
-		if poolent.IsNotFound(err) {
+		if err == pgx.ErrNoRows {
 			return descterm.TermRec{}, descterm.ErrTermMissing
 		}
 		return descterm.TermRec{}, err
 	}
-	id, err := identity.ConvertFromString(bind.DescID)
-	if err != nil {
-		return descterm.TermRec{}, err
-	}
-	return r.getTermByID(ctx, conn, id)
+	return rec, nil
 }
 
 func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.TermRec, error) {
 	if ref.TermID.IsEmpty() {
 		return descterm.TermRec{}, identity.ErrEmpty
 	}
-	rec, err := r.getTermByID(ctx, conn, ref.TermID)
+	rec, err := scanTermRec(conn.Pgx.QueryRow(ctx, selectTermByID, ref.TermID.String()))
 	if err != nil {
+		if err == pgx.ErrNoRows {
+			return descterm.TermRec{}, descterm.ErrTermMissingByID(ref.TermID)
+		}
 		return descterm.TermRec{}, err
 	}
 	if !ref.DescID.IsEmpty() && rec.DescID != ref.DescID {
@@ -51,43 +47,75 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 	return rec, nil
 }
 
-func (r *repoEnt) getTermByID(ctx context.Context, conn tx.Conn, id identity.ADT) (descterm.TermRec, error) {
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	term, err := r.client.DescTerm.Query().Where(entdescterm.ID(id.String())).Only(ctx)
-	if err != nil {
-		if poolent.IsNotFound(err) {
-			return descterm.TermRec{}, descterm.ErrTermMissingByID(id)
-		}
+func scanTermRec(row pgx.Row) (descterm.TermRec, error) {
+	var termIDRaw string
+	var descIDRaw string
+	var descRN int64
+	var qnRaw string
+	var sigCK *int64
+	var exprCK *int64
+	if err := row.Scan(&termIDRaw, &descIDRaw, &descRN, &qnRaw, &sigCK, &exprCK); err != nil {
 		return descterm.TermRec{}, err
 	}
-	descID, err := identity.ConvertFromString(term.DescID)
-	if err != nil {
-		return descterm.TermRec{}, err
-	}
-	root, err := r.client.DescRoot.Query().Where(descrootent.ID(term.DescID)).Only(ctx)
+	termID, err := identity.ConvertFromString(termIDRaw)
 	if err != nil {
 		return descterm.TermRec{}, err
 	}
-	qnRaw, err := r.client.DescBind.Query().Where(descbind.DescID(id.String()), descbind.KindEQ(termBindKind)).Only(ctx)
+	descID, err := identity.ConvertFromString(descIDRaw)
 	if err != nil {
 		return descterm.TermRec{}, err
 	}
-	qn, err := uniqsym.ConvertFromString(qnRaw.ID)
+	qn, err := uniqsym.ConvertFromString(qnRaw)
 	if err != nil {
 		return descterm.TermRec{}, err
 	}
 	rec := descterm.TermRec{
-		TermRef: descterm.TermRef{RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(root.DescRn)}, TermID: id},
-		TermQN:  qn, SigCK: core.None[contkey.ADT](), ExprCK: core.None[contkey.ADT](),
+		TermRef: descterm.TermRef{
+			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(descRN)},
+			TermID: termID,
+		},
+		TermQN: qn,
+		SigCK: core.None[contkey.ADT](),
+		ExprCK: core.None[contkey.ADT](),
 	}
-	if term.SigCk != nil {
-		rec.SigCK = core.Some(contkey.ADT(*term.SigCk))
+	if sigCK != nil {
+		rec.SigCK = core.Some(contkey.ADT(*sigCK))
 	}
-	if term.ExprCk != nil {
-		rec.ExprCK = core.Some(contkey.ADT(*term.ExprCk))
+	if exprCK != nil {
+		rec.ExprCK = core.Some(contkey.ADT(*exprCK))
 	}
 	return rec, nil
 }
+
+const selectTermByID = `
+SELECT
+    term.term_id,
+    term.desc_id,
+    root.desc_rn,
+    bind.desc_qn::text,
+    term.sig_ck,
+    term.expr_ck
+FROM pool_desc_terms AS term
+JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
+JOIN pool_desc_binds AS bind ON bind.desc_id = term.term_id
+    AND bind.kind = 2
+WHERE term.term_id = $1
+`
+
+const selectTermByQN = `
+SELECT
+    term.term_id,
+    term.desc_id,
+    root.desc_rn,
+    bind.desc_qn::text,
+    term.sig_ck,
+    term.expr_ck
+FROM pool_desc_binds AS bind
+JOIN pool_desc_terms AS term ON term.term_id = bind.desc_id
+JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
+WHERE bind.desc_qn = $1::ltree
+    AND bind.kind = 2
+`
 
 func (r *repoEnt) AddTerm(ctx context.Context, conn tx.Conn, rec descterm.TermRec) error {
 	ctx = entpgx.WithConn(ctx, conn.Pgx)

@@ -25,7 +25,7 @@ func (r *repoEnt) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT)
 	ctx = entpgx.WithConn(ctx, conn.Pgx)
 	bind, err := r.client.DescBind.Query().Where(descbind.ID(uniqsym.ConvertToString(qn)), descbind.KindEQ(termBindKind)).Only(ctx)
 	if err != nil {
-		if procent.IsNotFound(err) { return descterm.TermRec{}, descterm.ErrTermMissing(identity.ADT{}) }
+		if procent.IsNotFound(err) { return descterm.TermRec{}, descterm.ErrTermMissing }
 		return descterm.TermRec{}, err
 	}
 	id, err := identity.ConvertFromString(bind.DescID)
@@ -38,7 +38,7 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 	rec, err := r.getTermByID(ctx, conn, ref.TermID)
 	if err != nil { return descterm.TermRec{}, err }
 	if !ref.DescID.IsEmpty() && rec.DescID != ref.DescID {
-		return descterm.TermRec{}, descterm.ErrTermMissing(ref.TermID)
+		return descterm.TermRec{}, descterm.ErrTermMissingByID(ref.TermID)
 	}
 	return rec, nil
 }
@@ -47,7 +47,7 @@ func (r *repoEnt) getTermByID(ctx context.Context, conn tx.Conn, id identity.ADT
 	ctx = entpgx.WithConn(ctx, conn.Pgx)
 	term, err := r.client.DescTerm.Query().Where(entdescterm.ID(id.String())).Only(ctx)
 	if err != nil {
-		if procent.IsNotFound(err) { return descterm.TermRec{}, descterm.ErrTermMissing(id) }
+		if procent.IsNotFound(err) { return descterm.TermRec{}, descterm.ErrTermMissingByID(id) }
 		return descterm.TermRec{}, err
 	}
 	descID, err := identity.ConvertFromString(term.DescID)

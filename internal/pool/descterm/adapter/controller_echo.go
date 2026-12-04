@@ -87,7 +87,7 @@ func (h *controllerEcho) GetPoolDefinition(c *echo.Context, id string, _ webapi.
 	}
 	spec, err := h.api.RetrieveDefByID(c.Request().Context(), termID)
 	if err != nil {
-		if errors.Is(err, core.ErrDefinitionMissing) || errors.Is(err, core.ErrTermMissing) {
+		if errors.Is(err, core.ErrDefMissing) || errors.Is(err, core.ErrTermMissing) {
 			return echo.NewHTTPError(http.StatusNotFound, err.Error())
 		}
 		return err

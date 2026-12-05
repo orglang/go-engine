@@ -79,7 +79,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			return fmt.Errorf("%w: %v", ErrAlreadyExists, termRec.TermID)
 		}
 		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.decRepo.SaveDec(txContext, txConn, createdTermRef, DecRec{SigCK: sigCK})
+		return s.decRepo.SaveDec(txContext, txConn, DecRec{TermRef: createdTermRef, SigCK: sigCK})
 	})
 	if err != nil {
 		return TermRef{}, err

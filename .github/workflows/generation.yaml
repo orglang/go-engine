@@ -36,11 +36,20 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
           fetch-depth: 0
 
+      # Keep task-artifact cache keys and restore prefixes consistent across workflows.
+      - name: Restore mise task cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mise/task-artifacts
+          key: mise-task-cache-${{ runner.os }}-${{ runner.arch }}-generation-${{ github.sha }}
+          restore-keys: |
+            mise-task-cache-${{ runner.os }}-${{ runner.arch }}-
+
       - name: Set up mise
         uses: jdx/mise-action@v5
         with:
+          # Keep mise-action's default key: custom keys have no restore-key fallback.
           cache: true
-          cache_key: "{{default}}-sources"
           cache_save_post: true
 
       - name: Lock dependencies

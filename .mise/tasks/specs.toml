@@ -1,11 +1,16 @@
 ["specs:lock"]
 description = "Refresh TypeSpec npm dependency lockfile"
 run = "npm install --prefix tsp --package-lock-only --ignore-scripts --no-audit --no-fund"
+sources = ["tsp/package.json"]
+outputs = ["tsp/package-lock.json"]
+cache = { enabled = true }
 
 ["specs:generate"]
 description = "Generate OpenAPI from TypeSpec"
-dir = "tsp"
-run = "npm run build"
+run = "npm --prefix tsp run build"
+sources = ["tsp/**"]
+outputs = ["openapi/openapi.yaml"]
+cache = { enabled = true }
 
 ["specs:format"]
 description = "Format TypeSpec sources"
@@ -49,3 +54,4 @@ sources = [
   ".mise/tasks/specs.toml",
 ]
 outputs = []
+cache = { enabled = true }

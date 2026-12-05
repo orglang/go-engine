@@ -25,43 +25,23 @@ In a shared `adapter` package, name files `<role>[_<component>][_<technology>].g
 
 In a technology-specific subpackage, omit the technology suffix (for example, `model_def.go`, `repo_def.go`, `controller_def.go`).
 
-## Type conversion
-
-- Prefer conversion functions in `converter_goverter.go`.
-- Place hand-written conversion functions in `converter.go`.
-
 ## Validation
 
 Follow [ADR-0005](adr/0005-validation-boundaries.md) for validation boundaries, TypeSpec/API contract ownership, `ozzo-validation` rule organization, generated DTO validation, and the separation of structural and domain invariants.
-
-- Prefer validation methods in `validation_ozzo.go`.
-- Place hand-written validation methods in `validation.go`.
 
 ## Query design
 
 Keep operation parameters beside their contract or implementation until query types form a distinct group.
 
-- Define static queries as constants in `query.go`.
-- Build dynamic queries with functions in `query_squirrel.go`.
-
-## Error handling
-
-- Prefer sentinel errors in `error.go`.
-- Wrap sentinel errors to add context.
-- When wrapping an error in a core error, hide the underlying error.
-
 ## Wiring (DI)
 
-- Keep dependencies pointing inward: core owns the ports; adapters implement them.
-- Adapters may depend on the core packages whose ports they implement. Core packages must not import adapters.
+Keep dependencies pointing inward: core owns the ports; adapters implement them. Adapters may depend on the core packages whose ports they implement; core packages must not import adapters.
 
 ## Code generation
 
-- Generation is configured in `generation.yaml` and runs automatically.
 - When renaming generated-code inputs, update generator configuration and regenerate outputs rather than editing generated code by hand.
 - Name generated files consistently with their generator directive and output role. Keep generated and source files in sync when renaming.
 
 ## Serialization and deserialization (serde)
 
-- Prefer serde functions in `serde_json.go`.
-- Name serialization and deserialization files by their behavior, not as converters unless they actually convert between representations.
+Name serialization and deserialization files by their behavior, not as converters unless they actually convert between representations.

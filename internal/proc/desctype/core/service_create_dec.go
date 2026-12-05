@@ -28,6 +28,7 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
 		if err != nil {
 			return err
 		}
+		ref.RootRef = root.DescRef
 		if err := s.sigRepo.AddSig(txCtx, conn, sigCK, sigRec); err != nil {
 			return err
 		}

@@ -29,6 +29,7 @@ var Package = do.Package(
 	execeval.Package,
 	typedef.Package,
 	descterm.Package,
+	desctype.Package,
 	do.LazyNamed[descroot.Repo]("pool-descroot", func(i do.Injector) (descroot.Repo, error) {
 		client, err := do.Invoke[*ent.Client](i)
 		if err != nil {

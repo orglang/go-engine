@@ -37,6 +37,7 @@ var Package = do.Package(
 	}),
 	execeval.Package,
 	descterm.Package,
+	desctype.Package,
 	typedef.Package,
 )
 

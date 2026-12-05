@@ -12,7 +12,7 @@
 - Make behavior-changing assumptions explicit.
 - Report what you verified and what you could not verify.
 
-## Agent environment
+## Operating mode
 
 - Work in the cloud agent environment, not in the user's local environment.
 

@@ -6,6 +6,7 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
@@ -40,4 +41,23 @@ type DecSpec struct {
 type DecSnap struct {
 	DecRec
 	Sig typesig.SigRec
+}
+
+// DefRec is a Type Definition record; ExprCK identifies its immutable expression.
+type DefRec struct {
+	TypeRef
+	TypeQN uniqsym.ADT
+	ExprCK contkey.ADT
+}
+
+// DefSpec is the symbolic Type Definition input.
+type DefSpec struct {
+	TypeName symbol.ADT
+	TypeExpr ExprSpec
+}
+
+// DefSnap combines the definition identity with its symbolic expression.
+type DefSnap struct {
+	DefRec
+	TypeExpr ExprSpec
 }

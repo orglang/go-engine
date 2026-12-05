@@ -14,23 +14,12 @@
 
 ## Coding
 
-### Naming
-
-- Name files by responsibility.
-- Use established project vocabulary and avoid unexplained abbreviations.
-- Include technology in filenames only when it distinguishes implementations.
-
 ### Structure design
 
 - Separate `Ref`, `Spec`, and `Rec` structures; use `Snap` optionally.
 - Reuse common fields through embedding, especially fields from `Ref`.
 - Initialize promoted fields directly in struct literals.
-
-### File organization
-
-- Organize files by responsibility.
-- Keep core files package-oriented and adapter files responsibility-first.
-- Split files when responsibilities can be understood and changed independently.
+- Export only the API required by other packages; keep implementation details unexported.
 
 ### Type conversion
 
@@ -53,11 +42,6 @@
 - Prefer sentinel errors in `error.go`.
 - Wrap sentinel errors to add context.
 - When wrapping an error in a core error, hide the underlying error.
-
-### Visibility
-
-- Export only the API required by other packages.
-- Keep implementation details unexported.
 
 ### Wiring
 

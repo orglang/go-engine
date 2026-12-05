@@ -39,3 +39,7 @@
 - Prefer sentinel errors in `error.go`.
 - Wrap sentinel errors to add context.
 - When wrapping an error in a core error, hide the underlying error.
+
+## Generation
+
+- Run generation automatically via `generation.yaml`.

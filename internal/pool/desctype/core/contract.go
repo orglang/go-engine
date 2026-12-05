@@ -11,8 +11,6 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-// API exposes Type Declaration operations. Definition operations are added to
-// this same boundary as the existing Type Definition lifecycle is migrated.
 type API interface {
 	CreateDec(context.Context, descroot.RootRef, typesig.SigSpec) (TypeRef, error)
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
@@ -22,7 +20,7 @@ type API interface {
 
 type DecRepo interface {
 	SaveDec(context.Context, tx.Conn, DecRec) error
-	GetDecByRef(context.Context, tx.Conn, TypeRef) (DecRec, error)
+	GetDecByID(context.Context, tx.Conn, identity.ADT) (DecRec, error)
 	GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec, error)
 	GetDecsByIDs(context.Context, tx.Conn, []identity.ADT) ([]DecRec, error)
 }

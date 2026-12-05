@@ -1,0 +1,17 @@
+package core
+
+import (
+	"errors"
+	"fmt"
+
+	identity "orglang/go-engine/internal/adt/identity/core"
+)
+
+var (
+	ErrTypeMissing = errors.New("type does not exist")
+	ErrDecMissing = errors.New("type has no Declaration")
+)
+
+func ErrTypeMissingByID(id identity.ADT) error {
+	return fmt.Errorf("%w: %s", ErrTypeMissing, id)
+}

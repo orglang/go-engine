@@ -18,3 +18,7 @@ Choose aspects that represent recurring, concrete areas of development and group
 - Avoid aspects that are too broad, overlap substantially, or cover only one-off details.
 - Distribute cross-cutting rules, such as naming, visibility, and file organization, among the relevant aspects instead of making them standalone aspects.
 - Keep coding and testing aspects in their respective standards documents.
+
+## Project-specific guidance
+
+- Document project-specific rules; omit obvious, widely accepted industry practices.

@@ -8,10 +8,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/slice"
 	"orglang/go-engine/internal/lib/tx"
@@ -40,17 +37,19 @@ func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 		}
 		return descterm.DecRec{}, err
 	}
-	rec, err := row.toDecRec()
-	if err != nil {
-		return descterm.DecRec{}, err
-	}
-	if !ref.DescID.IsEmpty() && rec.DescID != ref.DescID {
-		return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
+	if !ref.DescID.IsEmpty() {
+		descID, convErr := identity.ConvertFromString(row.DescID)
+		if convErr != nil {
+			return descterm.DecRec{}, convErr
+		}
+		if descID != ref.DescID {
+			return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
+		}
 	}
 	if !row.SigCK.Valid {
 		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, ref.TermID)
 	}
-	return rec, nil
+	return DataToDecRec(row)
 }
 
 func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.DecRec, error) {
@@ -61,14 +60,10 @@ func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) 
 		}
 		return descterm.DecRec{}, err
 	}
-	rec, err := row.toDecRec()
-	if err != nil {
-		return descterm.DecRec{}, err
-	}
 	if !row.SigCK.Valid {
-		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, rec.TermID)
+		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, row.TermID)
 	}
-	return rec, nil
+	return DataToDecRec(row)
 }
 
 func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity.ADT) ([]descterm.DecRec, error) {
@@ -100,7 +95,7 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 		if !row.SigCK.Valid {
 			continue
 		}
-		rec, err := row.toDecRec()
+		rec, err := DataToDecRec(row)
 		if err != nil {
 			return nil, err
 		}
@@ -115,32 +110,6 @@ type decRow struct {
 	DescRN int64         `db:"desc_rn"`
 	TermQN string        `db:"term_qn"`
 	SigCK  sql.NullInt64 `db:"sig_ck"`
-}
-
-func (row decRow) toDecRec() (descterm.DecRec, error) {
-	termID, err := identity.ConvertFromString(row.TermID)
-	if err != nil {
-		return descterm.DecRec{}, err
-	}
-	descID, err := identity.ConvertFromString(row.DescID)
-	if err != nil {
-		return descterm.DecRec{}, err
-	}
-	qn, err := uniqsym.ConvertFromString(row.TermQN)
-	if err != nil {
-		return descterm.DecRec{}, err
-	}
-	rec := descterm.DecRec{
-		TermRef: descterm.TermRef{
-			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
-			TermID:  termID,
-		},
-		TermQN: qn,
-	}
-	if row.SigCK.Valid {
-		rec.SigCK = contkey.ADT(row.SigCK.Int64)
-	}
-	return rec, nil
 }
 
 const selectDecBase = `

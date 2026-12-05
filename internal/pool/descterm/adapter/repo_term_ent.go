@@ -7,11 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/option/core"
-	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
@@ -29,7 +25,7 @@ func (r *repoEnt) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT)
 		}
 		return descterm.TermRec{}, err
 	}
-	return row.toTermRec()
+	return DataToTermRec(row)
 }
 
 func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.TermRec, error) {
@@ -43,7 +39,7 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 		}
 		return descterm.TermRec{}, err
 	}
-	rec, err := row.toTermRec()
+	rec, err := DataToTermRec(row)
 	if err != nil {
 		return descterm.TermRec{}, err
 	}
@@ -60,37 +56,6 @@ type termRow struct {
 	TermQN string        `db:"term_qn"`
 	SigCK  sql.NullInt64 `db:"sig_ck"`
 	ExprCK sql.NullInt64 `db:"expr_ck"`
-}
-
-func (row termRow) toTermRec() (descterm.TermRec, error) {
-	termID, err := identity.ConvertFromString(row.TermID)
-	if err != nil {
-		return descterm.TermRec{}, err
-	}
-	descID, err := identity.ConvertFromString(row.DescID)
-	if err != nil {
-		return descterm.TermRec{}, err
-	}
-	qn, err := uniqsym.ConvertFromString(row.TermQN)
-	if err != nil {
-		return descterm.TermRec{}, err
-	}
-	rec := descterm.TermRec{
-		TermRef: descterm.TermRef{
-			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
-			TermID:  termID,
-		},
-		TermQN: qn,
-		SigCK:  core.None[contkey.ADT](),
-		ExprCK: core.None[contkey.ADT](),
-	}
-	if row.SigCK.Valid {
-		rec.SigCK = core.Some(contkey.ADT(row.SigCK.Int64))
-	}
-	if row.ExprCK.Valid {
-		rec.ExprCK = core.Some(contkey.ADT(row.ExprCK.Int64))
-	}
-	return rec, nil
 }
 
 const selectTermByID = `

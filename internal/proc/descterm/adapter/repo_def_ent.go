@@ -8,11 +8,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	seqnum "orglang/go-engine/internal/adt/seqnum/core"
-	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
@@ -45,7 +41,19 @@ func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 		}
 		return descterm.DefRec{}, err
 	}
-	return row.toDefRec(ref)
+	if !ref.DescID.IsEmpty() {
+		descID, convErr := identity.ConvertFromString(row.DescID)
+		if convErr != nil {
+			return descterm.DefRec{}, convErr
+		}
+		if descID != ref.DescID {
+			return descterm.DefRec{}, descterm.ErrTermMissingByID(ref.TermID)
+		}
+	}
+	if !row.ExprCK.Valid {
+		return descterm.DefRec{}, fmt.Errorf("%w: %s", descterm.ErrDefMissing, ref.TermID)
+	}
+	return DataToDefRec(row)
 }
 
 type defRow struct {
@@ -54,35 +62,6 @@ type defRow struct {
 	DescRN int64         `db:"desc_rn"`
 	TermQN string        `db:"term_qn"`
 	ExprCK sql.NullInt64 `db:"expr_ck"`
-}
-
-func (row defRow) toDefRec(ref descterm.TermRef) (descterm.DefRec, error) {
-	termID, err := identity.ConvertFromString(row.TermID)
-	if err != nil {
-		return descterm.DefRec{}, err
-	}
-	descID, err := identity.ConvertFromString(row.DescID)
-	if err != nil {
-		return descterm.DefRec{}, err
-	}
-	if !ref.DescID.IsEmpty() && descID != ref.DescID {
-		return descterm.DefRec{}, descterm.ErrTermMissingByID(ref.TermID)
-	}
-	if !row.ExprCK.Valid {
-		return descterm.DefRec{}, fmt.Errorf("%w: %s", descterm.ErrDefMissing, ref.TermID)
-	}
-	qn, err := uniqsym.ConvertFromString(row.TermQN)
-	if err != nil {
-		return descterm.DefRec{}, err
-	}
-	return descterm.DefRec{
-		TermRef: descterm.TermRef{
-			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
-			TermID:  termID,
-		},
-		TermQN: qn,
-		ExprCK: contkey.ADT(row.ExprCK.Int64),
-	}, nil
 }
 
 const selectDefBase = `

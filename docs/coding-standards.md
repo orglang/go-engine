@@ -27,8 +27,6 @@ Do not introduce `core/model` or `core/service` subpackages merely to split file
 
 Start with a single `adapter` package. Move to technology-specific subpackages (such as `adapter/ent` or `adapter/echo`) when an adapter grows enough to benefit from independent encapsulation, navigation, or reuse.
 
-A directory is not automatically a package boundary: subpackages have separate visibility and imports.
-
 ## File organization
 
 ### Core files
@@ -74,7 +72,7 @@ Choose file boundaries by cohesive responsibility and by what is likely to chang
 
 - Split a file when it combines independently understandable responsibilities that can be navigated, changed, or tested separately (for example: model declarations, conversion, persistence, serialization, and validation).
 - Keep closely related types, methods, and small helpers together. Do not split solely because a file is long or because it contains several types.
-- Keep each domain model and each public service operation in its own file, even when small. Methods of one type may be declared across files in the same package. Keep private helpers beside the implementation they support; small, tightly related types may remain together.
+- Keep each domain model and each public service operation in its own file. Keep private helpers beside the implementation they support; small, tightly related types may remain together.
 - Name persistence models, converters, and repositories separately when they represent distinct responsibilities. Avoid vague suffixes such as `ds` when the file is actually a model, converter, or repository.
 - In core packages, use role-only names such as `model.go` and `error.go` when the package path makes the component clear; add a component prefix (for example, `expr_model.go` or `expr_error.go`) only when needed to distinguish another responsibility or group in the same package.
 - Name serialization and validation files by their behavior (for example, `serde_json.go` and `validation_def.go`), not as converters unless they actually convert between representations.
@@ -84,8 +82,6 @@ Choose file boundaries by cohesive responsibility and by what is likely to chang
 Keep operation parameters beside their contract or implementation until query types form a distinct group.
 
 ## Visibility
-
-Go has no private or public files. Visibility is determined by identifier capitalization and package boundaries, not filenames.
 
 ### Core
 

@@ -9,6 +9,7 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/entpgx"
+	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	procent "orglang/go-engine/internal/proc/ent"
@@ -17,7 +18,7 @@ import (
 const termBindKind int16 = 2
 
 func (r *repoEnt) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.TermRec, error) {
-	row, err := queryOne[termRow](ctx, conn, selectTermByQN, uniqsym.ConvertToString(qn))
+	row, err := db.QueryOne[termRow](ctx, conn, selectTermByQN, uniqsym.ConvertToString(qn))
 	if err != nil {
 		if err == pgx.ErrNoRows {
 			return descterm.TermRec{}, descterm.ErrTermMissing
@@ -31,7 +32,7 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 	if ref.TermID.IsEmpty() {
 		return descterm.TermRec{}, identity.ErrEmpty
 	}
-	row, err := queryOne[termRow](ctx, conn, selectTermByID, ref.TermID.String())
+	row, err := db.QueryOne[termRow](ctx, conn, selectTermByID, ref.TermID.String())
 	if err != nil {
 		if err == pgx.ErrNoRows {
 			return descterm.TermRec{}, descterm.ErrTermMissingByID(ref.TermID)

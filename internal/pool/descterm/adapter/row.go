@@ -24,6 +24,7 @@ func queryOne[T any](ctx context.Context, conn tx.Conn, query string, args ...an
 	}
 	return result, nil
 }
+
 type decRow struct {
 	TermID string        `db:"term_id"`
 	DescID string        `db:"desc_id"`

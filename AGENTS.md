@@ -52,6 +52,10 @@
 
 - Generation is configured in `generation.yaml` and runs automatically.
 
+### Serialization and deserialization (serde)
+
+- Name serialization and deserialization files by their behavior, not as converters unless they actually convert between representations.
+
 ## Testing
 
 ### Unit tests

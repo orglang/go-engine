@@ -48,7 +48,6 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 	return rec, nil
 }
 
-
 const selectTermBase = `
 SELECT
     term.term_id,

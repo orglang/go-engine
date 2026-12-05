@@ -55,7 +55,6 @@ func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	return DataToDefRec(row)
 }
 
-
 const selectDefBase = `
 SELECT
     term.term_id,

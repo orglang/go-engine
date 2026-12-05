@@ -109,7 +109,6 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	return result, nil
 }
 
-
 const selectDecBase = `
 SELECT
     term.term_id,

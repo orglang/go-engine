@@ -27,3 +27,9 @@
 
 - Prefer validation methods in `validation_ozzo.go`.
 - Place hand-written validation methods in `validation.go`.
+
+## Query building
+
+- Define static queries as constants in `query.go`.
+- Build dynamic queries with functions in `query_squirrel.go`.
+- Define data models in `row.go`.

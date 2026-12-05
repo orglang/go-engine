@@ -1,0 +1,37 @@
+package core
+
+import (
+	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"orglang/go-engine/internal/adt/descroot"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	option "orglang/go-engine/internal/adt/option/core"
+	typesig "orglang/go-engine/internal/adt/typesig/core"
+	"orglang/go-engine/internal/adt/uniqsym"
+)
+
+// TypeRef identifies a logical Type in a particular Description.
+type TypeRef struct {
+	descroot.RootRef
+	TypeID identity.ADT
+}
+
+// TypeRec is the persisted association between a logical Type and its
+// independently immutable Declaration and Definition content.
+type TypeRec struct {
+	TypeRef
+	TypeQN uniqsym.ADT
+	SigCK  option.ADT[contkey.ADT]
+	ExprCK option.ADT[contkey.ADT]
+}
+
+// DecRec is the declaration record. Its signature is stored separately by SigCK.
+type DecRec struct {
+	TypeRef
+	TypeQN uniqsym.ADT
+	SigCK  contkey.ADT
+}
+
+// DecSpec is the symbolic Type Declaration input.
+type DecSpec struct {
+	Sig typesig.SigSpec
+}

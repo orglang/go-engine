@@ -1,18 +1,68 @@
-# Architecture
+# Project guidance
 
-This project follows a **screaming hexagonal architecture**: package structure exposes business capabilities, while infrastructure stays at the edges.
+## General guidelines
 
-- Dependencies point inward. Domain and application code must not depend on drivers, frameworks, or concrete adapters.
-- Core packages own the ports they need. Adapters implement those ports; inject implementations through constructors.
-- Keep shared technical contracts in `lib/`. Keep concrete infrastructure integrations in adapter packages.
-- Organize `adt/`, `proc/`, and `pool/` around domain concepts and business capabilities. Keep technology-specific names at the outer edges.
-- Core code depends on `lib/tx`, never directly on pgx. Repositories receive `tx.Conn` and context from the transaction callback; they do not acquire connections or start transactions.
-- The transactor owns connection and transaction lifetime. Use `ExplicitTx` for atomic writes and `ImplicitTx` when only a pooled connection is needed. Nested transactions are unsupported.
+- Do not preserve backward compatibility.
+- Choose the simplest implementation that fully meets the current requirements.
+- Prefer established, well-maintained libraries over custom implementations.
+- Fix the cause, not the symptom.
+- Suggest best practices, even if they may require refactoring.
+- Prefer verifying information against sources over relying on training-derived knowledge.
+- Keep changes focused on the requested task.
+- Make behavior-changing assumptions explicit.
+- Report what you verified and what you could not verify.
 
-## SQL formatting
+## Operating mode
 
-- Write SQL in Go raw string literals with the first SQL token at column 0, independent of the surrounding Go indentation.
-- Put the opening and closing backticks on their own lines for multiline SQL strings.
-- Format SQL keywords in uppercase and indent nested clauses and expressions with four spaces.
-- Keep SQL structure readable; do not indent SQL to match the Go source indentation.
-- Do not add runtime trimming or rewriting of query strings to compensate for source formatting.
+- Work in the cloud agent environment, not in the user's local environment.
+
+## Coding
+
+### Data type design
+
+- Separate `Ref`, `Spec`, and `Rec` structures; use `Snap` optionally.
+- Reuse common fields through embedding, especially fields from `Ref`.
+- Initialize promoted fields directly in struct literals.
+- Place data models in `row.go`.
+
+### Type conversion
+
+- Prefer conversion functions in `converter_goverter.go`.
+- Place hand-written conversion functions in `converter.go`.
+
+### Validation
+
+- Prefer validation methods in `validation_ozzo.go`.
+- Place hand-written validation methods in `validation.go`.
+
+### Query design
+
+- Define static queries as constants in `query.go`.
+- Build dynamic queries with functions in `query_squirrel.go`.
+
+### Error handling
+
+- Prefer sentinel errors in `error.go`.
+- Wrap sentinel errors to add context.
+- When wrapping an error in a core error, hide the underlying error.
+
+### Code generation
+
+- Generation is configured in `generation.yaml` and runs automatically.
+
+### Serialization and deserialization (serde)
+
+- Prefer serde functions in `serde_json.go`.
+
+## Testing
+
+### Test organization
+
+- Put each test at the lowest level that can prove the behavior reliably.
+- Use higher-level tests only for additional boundaries or risks; avoid repeating the same test cases across levels.
+
+## Documentation
+
+- Consult [Instruction standards](docs/instruction-standards.md) when writing or modifying agent instructions.
+- Consult [Coding standards](docs/coding-standards.md) when writing or modifying code.
+- Consult [Testing standards](docs/testing-standards.md) when writing or modifying tests.

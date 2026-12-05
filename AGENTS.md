@@ -33,3 +33,9 @@
 - Define static queries as constants in `query.go`.
 - Build dynamic queries with functions in `query_squirrel.go`.
 - Define data models in `row.go`.
+
+## Error design
+
+- Prefer sentinel errors in `error.go`.
+- Wrap sentinel errors to add context.
+- When wrapping an error in a core error, hide the underlying error.

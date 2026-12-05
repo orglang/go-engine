@@ -2,6 +2,7 @@ package adapter
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
@@ -20,7 +21,7 @@ const termBindKind int16 = 2
 func (r *repoEnt) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.TermRec, error) {
 	row, err := db.QueryOne[termRow](ctx, conn, selectTermByQN, uniqsym.ConvertToString(qn))
 	if err != nil {
-		if err == pgx.ErrNoRows {
+		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.TermRec{}, descterm.ErrTermMissing
 		}
 		return descterm.TermRec{}, err
@@ -34,7 +35,7 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 	}
 	row, err := db.QueryOne[termRow](ctx, conn, selectTermByID, ref.TermID.String())
 	if err != nil {
-		if err == pgx.ErrNoRows {
+		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.TermRec{}, descterm.ErrTermMissingByID(ref.TermID)
 		}
 		return descterm.TermRec{}, err

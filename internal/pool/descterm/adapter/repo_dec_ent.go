@@ -13,6 +13,7 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/lib/slice"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
@@ -80,6 +81,7 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	if len(ids) == 0 {
 		return []descterm.DecRec{}, nil
 	}
+	ids = slice.Unique(ids)
 	termIDs := make([]string, len(ids))
 	for i, id := range ids {
 		if id.IsEmpty() {
@@ -99,17 +101,8 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 		return nil, err
 	}
 
-	recordsByID := make(map[string]decRow, len(decRows))
+	result := make([]descterm.DecRec, 0, len(decRows))
 	for _, row := range decRows {
-		recordsByID[row.TermID] = row
-	}
-
-	result := make([]descterm.DecRec, 0, len(ids))
-	for _, id := range ids {
-		row, found := recordsByID[id.String()]
-		if !found {
-			continue
-		}
 		if !row.SigCK.Valid {
 			continue
 		}

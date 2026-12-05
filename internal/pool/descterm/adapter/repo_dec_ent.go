@@ -156,7 +156,7 @@ func (row decRow) toDecRec() (descterm.DecRec, error) {
 	return rec, nil
 }
 
-const selectDecByID = `
+const selectDecBase = `
 SELECT
     term.term_id,
     term.desc_id,
@@ -167,34 +167,17 @@ FROM pool_desc_terms AS term
 JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
 JOIN pool_desc_binds AS bind ON bind.desc_id = term.term_id
     AND bind.kind = 2
+`
+
+const selectDecByID = selectDecBase + `
 WHERE term.term_id = $1
 `
 
-const selectDecByQN = `
-SELECT
-    term.term_id,
-    term.desc_id,
-    root.desc_rn,
-    bind.desc_qn::text AS term_qn,
-    term.sig_ck
-FROM pool_desc_binds AS bind
-JOIN pool_desc_terms AS term ON term.term_id = bind.desc_id
-JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
+const selectDecByQN = selectDecBase + `
 WHERE bind.desc_qn = $1::ltree
-    AND bind.kind = 2
 `
 
-const selectDecsByIDs = `
-SELECT
-    term.term_id,
-    term.desc_id,
-    root.desc_rn,
-    bind.desc_qn::text AS term_qn,
-    term.sig_ck
-FROM pool_desc_terms AS term
-JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
-JOIN pool_desc_binds AS bind ON bind.desc_id = term.term_id
-    AND bind.kind = 2
+const selectDecsByIDs = selectDecBase + `
 WHERE term.term_id = ANY($1::text[])
 `
 

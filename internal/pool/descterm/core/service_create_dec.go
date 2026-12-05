@@ -21,15 +21,15 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 	}
 	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
 	var createdTermRef TermRef
-	err := s.transactor.ExplicitTx(ctx, func(txContext context.Context, txConn tx.Conn) error {
-		if err := s.descRootRepo.TouchRef(txContext, txConn, descRootRef); err != nil {
+	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, txConn tx.Conn) error {
+		if err := s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {
 			return err
 		}
-		descRootRec, err := s.descRootRepo.GetRec(txContext, txConn, descRootRef.DescID)
+		descRootRec, err := s.descRootRepo.GetRec(txCtx, txConn, descRootRef.DescID)
 		if err != nil {
 			return err
 		}
-		typeDefsByQN, err := s.typeDefRepo.GetRecsByQNs(txContext, txConn, typeQNs)
+		typeDefsByQN, err := s.typeDefRepo.GetRecsByQNs(txCtx, txConn, typeQNs)
 		if err != nil {
 			return err
 		}
@@ -59,17 +59,17 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err != nil {
 			return err
 		}
-		if err = s.sigRepo.AddSig(txContext, txConn, sigCK, sigRec); err != nil {
+		if err = s.sigRepo.AddSig(txCtx, txConn, sigCK, sigRec); err != nil {
 			return err
 		}
 		termQN := descRootRec.DescNS.New(spec.TermName)
-		termRec, err := s.termRepo.GetTermByQN(txContext, txConn, termQN)
+		termRec, err := s.termRepo.GetTermByQN(txCtx, txConn, termQN)
 		if err != nil {
 			if !errors.Is(err, ErrTermMissing) {
 				return err
 			}
 			termRec = TermRec{TermRef: TermRef{RootRef: descRootRec.DescRef, TermID: identity.New()}, TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
-			if err = s.termRepo.AddTerm(txContext, txConn, termRec); err != nil {
+			if err = s.termRepo.AddTerm(txCtx, txConn, termRec); err != nil {
 				return err
 			}
 		} else if termRec.DescID != descRootRef.DescID {
@@ -79,7 +79,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			return fmt.Errorf("%w: %v", ErrAlreadyExists, termRec.TermID)
 		}
 		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.decRepo.SaveDec(txContext, txConn, DecRec{TermRef: createdTermRef, SigCK: sigCK})
+		return s.decRepo.SaveDec(txCtx, txConn, DecRec{TermRef: createdTermRef, SigCK: sigCK})
 	})
 	if err != nil {
 		return TermRef{}, err

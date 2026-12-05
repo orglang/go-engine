@@ -29,13 +29,15 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
 
+      # Cache scopes are branch-limited by GitHub; this prefix lets PRs restore
+      # the base-branch cache while keeping each commit's exact key immutable.
       - name: Restore mise task cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/mise/task-artifacts
-          key: mise-task-cache-${{ runner.os }}-${{ runner.arch }}-binaries-${{ github.ref }}-${{ github.sha }}
+          key: mise-task-cache-${{ runner.os }}-${{ runner.arch }}-binaries-${{ github.sha }}
           restore-keys: |
-            mise-task-cache-${{ runner.os }}-${{ runner.arch }}-binaries-${{ github.ref }}-
+            mise-task-cache-${{ runner.os }}-${{ runner.arch }}-binaries-
 
       - name: Set up mise
         uses: jdx/mise-action@v5

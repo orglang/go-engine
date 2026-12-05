@@ -10,7 +10,7 @@ This project follows a **screaming hexagonal architecture**: package structure e
 - `internal/adt/<capability>/` contains generic domain building blocks (ADTs). Keep each capability independent of the Proc and Pool aggregates.
 - `internal/proc/` and `internal/pool/` are separate bounded contexts. Their core packages must not depend on each other; compose them at the application boundary.
 - Keep application entry points and inbound adapters in `internal/app/`; keep dependency construction and runtime wiring at the outer bootstrap/composition boundary. The executable entry point is `cmd/engine/`.
-- `internal/proto/` contains protocol and generated format artifacts. Do not hand-edit generated files.
+- `internal/proto/` contains prototypes of the RAST processing pipeline (AST, elaboration, evaluation/execution, and type checking). Treat these as experimental/prototype implementations, not generated artifacts.
 - This is an application, not a published Go library. Do not add a speculative `pkg/` directory.
 
 Core packages own their ports; adapters may depend on the core packages whose ports they implement, but core packages must never import adapters. Preserve the dependency rules enforced by `.golangci.yml` (`depguard`), including the Proc, Pool, and ADT boundaries.

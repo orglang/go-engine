@@ -47,13 +47,6 @@ sources = [
   "@group:common",
   "*.go",
   "**/*.go",
-  # Generated Go files are outputs of sources:prepare, not stable task inputs.
-  "!**/*.gen.go",
-  "!internal/pool/ent/**/*.go",
-  "!internal/proc/ent/**/*.go",
-  # Keep the handwritten Ent schemas as inputs to Ent generation.
-  "internal/pool/ent/schema/**/*.go",
-  "internal/proc/ent/schema/**/*.go",
   ".golangci.yml",
   "staticcheck.conf",
   ".mise/conf.d/sources.toml",

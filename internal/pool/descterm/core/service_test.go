@@ -40,7 +40,7 @@ type testDecRepo struct {
 	err error
 }
 
-func (r *testDecRepo) SaveDec(context.Context, tx.Conn, TermRef, DecRec) error { return nil }
+func (r *testDecRepo) SaveDec(context.Context, tx.Conn, DecRec) error { return nil }
 func (r *testDecRepo) GetDecByRef(context.Context, tx.Conn, TermRef) (DecRec, error) {
 	return r.rec, r.err
 }
@@ -76,7 +76,7 @@ type testDefRepo struct {
 	err error
 }
 
-func (*testDefRepo) SaveDef(context.Context, tx.Conn, TermRef, DefRec) error { return nil }
+func (*testDefRepo) SaveDef(context.Context, tx.Conn, DefRec) error { return nil }
 func (r *testDefRepo) GetDefByRef(context.Context, tx.Conn, TermRef) (DefRec, error) {
 	return r.rec, r.err
 }

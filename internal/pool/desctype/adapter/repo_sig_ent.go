@@ -18,6 +18,11 @@ import (
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 )
 
+type sigRow struct {
+	Kind int16 `db:"kind"`
+	Spec []byte `db:"spec"`
+}
+
 type sigPayload struct {
 	TypeName string   `json:"type_name"`
 	Vars     []string `json:"vars"`
@@ -48,31 +53,39 @@ ON CONFLICT (sig_ck) DO NOTHING
 	if err != nil {
 		return err
 	}
-	var kind int16
-	var stored []byte
-	if err := conn.Pgx.QueryRow(ctx, `SELECT kind, spec FROM pool_type_sigs WHERE sig_ck = $1`, int64(key)).Scan(&kind, &stored); err != nil {
+	rows, err := conn.Pgx.Query(ctx, `SELECT kind, spec FROM pool_type_sigs WHERE sig_ck = $1`, int64(key))
+	if err != nil {
 		return err
 	}
-	if kind != 1 || !bytes.Equal(normalizeJSON(stored), normalizeJSON(payload)) {
+	defer rows.Close()
+	stored, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[sigRow])
+	if err != nil {
+		return err
+	}
+	if stored.Kind != 1 || !bytes.Equal(normalizeJSON(stored.Spec), normalizeJSON(payload)) {
 		return fmt.Errorf("type signature content conflict at key %d", key)
 	}
 	return nil
 }
 
 func (r *repoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (typesig.SigRec, error) {
-	var kind int16
-	var raw []byte
-	if err := conn.Pgx.QueryRow(ctx, `SELECT kind, spec FROM pool_type_sigs WHERE sig_ck = $1`, int64(key)).Scan(&kind, &raw); err != nil {
+	rows, err := conn.Pgx.Query(ctx, `SELECT kind, spec FROM pool_type_sigs WHERE sig_ck = $1`, int64(key))
+	if err != nil {
+		return typesig.SigRec{}, err
+	}
+	defer rows.Close()
+	stored, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[sigRow])
+	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return typesig.SigRec{}, fmt.Errorf("type signature %d does not exist", key)
 		}
 		return typesig.SigRec{}, err
 	}
-	if kind != 1 {
+	if stored.Kind != 1 {
 		return typesig.SigRec{}, fmt.Errorf("type signature %d is not a root record", key)
 	}
 	var payload sigPayload
-	if err := json.Unmarshal(raw, &payload); err != nil {
+	if err := json.Unmarshal(stored.Spec, &payload); err != nil {
 		return typesig.SigRec{}, err
 	}
 	vars := make([]typevar.VarRec, len(payload.Vars))

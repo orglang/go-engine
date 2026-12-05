@@ -7,7 +7,7 @@ import (
 )
 
 func (s *service) RetrieveDecByQN(ctx context.Context, qn uniqsym.ADT) (DecRec, error) {
-	return implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) (DecRec, error) {
+	return tx.Implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) (DecRec, error) {
 		return s.decRepo.GetDecByQN(c, x, qn)
 	})
 }

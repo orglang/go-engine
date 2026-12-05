@@ -7,7 +7,7 @@ import (
 )
 
 func (s *service) RetrieveDecsByIDs(ctx context.Context, ids []identity.ADT) ([]DecRec, error) {
-	return tx.Implicit(ctx, s.transactor, func(txContext context.Context, txConn tx.Conn) ([]DecRec, error) {
-		return s.decRepo.GetDecsByIDs(txContext, txConn, ids)
+	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, txConn tx.Conn) ([]DecRec, error) {
+		return s.decRepo.GetDecsByIDs(txCtx, txConn, ids)
 	})
 }

@@ -12,6 +12,12 @@
 - Make behavior-changing assumptions explicit.
 - Report what you verified and what you could not verify.
 
+## Structure design
+
+- Separate `Ref`, `Spec`, and `Rec` structures; use `Snap` optionally.
+- Reuse common fields through embedding, especially fields from `Ref`.
+- Initialize promoted fields directly in struct literals.
+
 ## Architecture
 
 This project follows a **screaming hexagonal architecture**: package structure exposes business capabilities, while infrastructure stays at the edges.

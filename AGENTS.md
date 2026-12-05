@@ -42,4 +42,4 @@
 
 ## Generation
 
-- Run generation automatically via `generation.yaml`.
+- Generation is configured in `generation.yaml` and runs automatically.

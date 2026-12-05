@@ -2,7 +2,7 @@
 
 ## Test organization
 
-Choose the test level based on the behavior and boundary being verified. Put each test at the lowest level that can prove the behavior reliably. Add a test at a higher level only when it covers an additional boundary or risk; avoid repeating the same test cases across levels.
+Put each test at the lowest level that can prove the behavior reliably. Add tests at higher levels only when they cover additional boundaries or risks; avoid repeating the same test cases across levels.
 
 ### Unit tests
 

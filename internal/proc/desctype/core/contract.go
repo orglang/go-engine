@@ -16,6 +16,9 @@ type API interface {
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
 	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
 	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecRec, error)
+	RetrieveDecSnapByID(context.Context, identity.ADT) (DecSnap, error)
+	RetrieveDecSnapByQN(context.Context, uniqsym.ADT) (DecSnap, error)
+	RetrieveDecSnapsByIDs(context.Context, []identity.ADT) ([]DecSnap, error)
 	RetrieveSigByCK(context.Context, contkey.ADT) (typesig.SigRec, error)
 }
 

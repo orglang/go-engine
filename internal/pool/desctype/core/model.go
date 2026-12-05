@@ -35,3 +35,9 @@ type DecRec struct {
 type DecSpec struct {
 	Sig typesig.SigSpec
 }
+
+// DecSnap is a declaration together with its resolved, immutable signature.
+type DecSnap struct {
+	DecRec
+	Sig typesig.SigRec
+}

@@ -54,19 +54,14 @@
 
 ### Serialization and deserialization (serde)
 
-- Name serialization and deserialization files by their behavior, not as converters unless they actually convert between representations.
+- Prefer serde functions in `serde_json.go`.
 
 ## Testing
 
-### Test design
-
-- Put each assertion at the lowest test level that can prove the behavior reliably.
-- Use higher-level tests only for additional boundaries or risks; avoid repeating the same input/output cases across levels.
-- See [Testing standards](docs/testing-standards.md) for project-specific test-level guidance.
-
 ### Test organization
 
-- Put each test function in its own `*_test.go` file, named after the behavior or scenario under test.
+- Put each test at the lowest level that can prove the behavior reliably.
+- Use higher-level tests only for additional boundaries or risks; avoid repeating the same test cases across levels.
 
 ## Documentation
 

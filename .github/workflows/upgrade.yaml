@@ -33,6 +33,7 @@ jobs:
         uses: jdx/mise-action@v5
         with:
           auto_update: true
+          # Keep mise-action's default key: custom keys have no restore-key fallback.
           cache: true
           install: false
           cache_save_post: true

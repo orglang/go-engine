@@ -46,5 +46,6 @@
 
 ## Documentation
 
+- Consult [Instruction standards](docs/instruction-standards.md) when writing or modifying agent instructions.
 - Consult [Coding standards](docs/coding-standards.md) when writing or modifying code.
 - Consult [Testing standards](docs/testing-standards.md) when writing or modifying tests.

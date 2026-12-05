@@ -1,6 +1,6 @@
 # Coding Standards
 
-These standards apply to Go source code in this repository. They complement the architecture decisions documented in [ADRs](adr/) and the project guidance in [AGENTS.md](../AGENTS.md). If these standards conflict with `AGENTS.md`, follow `AGENTS.md`.
+These standards apply to Go source code in this repository. They complement the architecture decisions documented in [ADRs](adr/).
 
 ## Naming
 

@@ -25,43 +25,7 @@ permissions:
   contents: read
 
 jobs:
-  changes:
-    name: Detect relevant changes
-    runs-on: ubuntu-latest
-    outputs:
-      relevant: ${{ steps.filter.outputs.relevant }}
-    steps:
-      - name: Checkout engine
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-
-      - name: Classify changed files
-        id: filter
-        working-directory: .
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.merge_group.base_sha }}
-          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
-        run: |
-          set -euo pipefail
-
-          if [[ "$EVENT_NAME" != "merge_group" ]]; then
-            echo "relevant=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          changed_files="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
-          if [[ -n "$changed_files" ]] && printf '%s\n' "$changed_files" | grep -Ev '^(docs/|.*\.(md|mdx|rst|adoc)$)' >/dev/null; then
-            echo "relevant=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "relevant=false" >> "$GITHUB_OUTPUT"
-          fi
-
   quality-gate:
-    needs: changes
-    if: ${{ needs.changes.outputs.relevant == 'true' }}
     name: Quality Gate
     runs-on: ubuntu-latest
     timeout-minutes: 90

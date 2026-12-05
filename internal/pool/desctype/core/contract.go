@@ -16,6 +16,7 @@ type API interface {
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
 	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
 	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecRec, error)
+	RetrieveSigByCK(context.Context, contkey.ADT) (typesig.SigRec, error)
 }
 
 type DecRepo interface {

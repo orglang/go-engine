@@ -27,6 +27,12 @@ CREATE TABLE pool_type_exprs (
     spec jsonb
 );
 
+CREATE TABLE pool_type_sigs (
+    sig_ck bigint PRIMARY KEY,
+    kind smallint NOT NULL,
+    spec jsonb NOT NULL
+);
+
 CREATE TABLE pool_term_sigs (
     sig_ck bigint UNIQUE NOT NULL,
     kind smallint NOT NULL,
@@ -122,6 +128,12 @@ CREATE TABLE proc_type_exprs (
     sup_expr_ck bigint,
     kind smallint,
     spec jsonb
+);
+
+CREATE TABLE proc_type_sigs (
+    sig_ck bigint PRIMARY KEY,
+    kind smallint NOT NULL,
+    spec jsonb NOT NULL
 );
 
 CREATE TABLE proc_term_sigs (

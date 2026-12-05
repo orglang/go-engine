@@ -4,10 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	option "orglang/go-engine/internal/adt/option/core"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/lib/tx"
 )
@@ -45,5 +43,3 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
 	return ref, nil
 }
 
-var _ = contkey.Zero
-var _ = option.None[contkey.ADT]

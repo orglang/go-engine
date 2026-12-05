@@ -17,7 +17,7 @@ func (TypeDef) Fields() []ent.Field {
 		field.String("id").StorageKey("type_id").Immutable(),
 		field.String("desc_id"),
 		field.Int64("sig_ck").Optional(),
-		field.Int64("expr_ck").StorageKey("expr_ck"),
+		field.Int64("expr_ck").StorageKey("expr_ck").Optional(),
 	}
 }
 

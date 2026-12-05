@@ -11,6 +11,7 @@ import (
 	"orglang/go-engine/internal/lib/wp"
 	descrootadapter "orglang/go-engine/internal/pool/descroot/adapter"
 	descterm "orglang/go-engine/internal/pool/descterm/adapter"
+	desctype "orglang/go-engine/internal/pool/desctype/adapter"
 	"orglang/go-engine/internal/pool/ent"
 	execcomm "orglang/go-engine/internal/pool/execcomm/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/adapter"

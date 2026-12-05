@@ -20,11 +20,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # Keep task-artifact cache keys and restore prefixes consistent across workflows.
+      - name: Restore mise task cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mise/task-artifacts
+          key: mise-task-cache-${{ runner.os }}-${{ runner.arch }}-upgrade-${{ github.sha }}
+          restore-keys: |
+            mise-task-cache-${{ runner.os }}-${{ runner.arch }}-upgrade-
+
       - name: Set up mise
         uses: jdx/mise-action@v5
         with:
           auto_update: true
+          cache: true
+          cache_key: "{{default}}-tools-${{ hashFiles('mise*.toml', 'mise*.lock', '.mise/**/*.toml', '.mise/**/*.lock', 'engine/mise*.toml', 'engine/mise*.lock', 'engine/.mise/**/*.toml', 'engine/.mise/**/*.lock') }}"
           install: false
+          cache_save_post: true
 
       - name: Upgrade Go
         run: mise upgrade --bump go

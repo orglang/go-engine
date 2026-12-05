@@ -1,7 +1,15 @@
 # Instruction Standards
 
-Use progressive disclosure to organize development instructions into layers:
+Use progressive disclosure to organize development instructions into two groups:
 
-- Keep `AGENTS.md` concise. It contains the general principles and key project-specific rules for each development aspect.
+## Coding aspects
+
+- Keep the key project-specific rules for each coding aspect in `AGENTS.md`.
 - Put the detailed instructions for those same aspects in `docs/coding-standards.md`.
-- Keep the aspect names and scope aligned across both documents. The detailed instructions expand the corresponding guidance in `AGENTS.md`; they do not introduce a separate or conflicting set of rules.
+
+## Testing aspects
+
+- Keep the key project-specific rules for each testing aspect in `AGENTS.md`.
+- Put the detailed instructions for those same aspects in `docs/testing-standards.md`.
+
+Keep aspect names and scope aligned between `AGENTS.md` and the corresponding standards document. Detailed instructions expand the corresponding key rules; they do not introduce a separate or conflicting set of rules.

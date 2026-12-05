@@ -4,18 +4,11 @@ These standards apply to Go source code in this repository. They complement the 
 
 ## Data type design
 
-Split files by cohesive responsibility and by what is likely to change together. Keep closely related types, methods, and small helpers together. Do not split solely because a file is long or contains several types.
-
 ### Core packages
 
 Each ADT at `internal/adt/<name>` has a dedicated `core` package that owns its public domain model and invariants, with adapters in the sibling `adapter` package.
 
 Do not introduce `core/model` or `core/service` subpackages merely to split files. Create a subpackage only when it establishes a real API, encapsulation, or dependency boundary.
-
-- Export only the API required by other packages: public domain models, ports/contracts, public operation input/output types, services, and required constructors.
-- Keep scenario implementation details, helpers, intermediate types, and internal conversions unexported.
-- Do not export symbols solely to make tests easier.
-- If an adapter needs an internal core type, first verify whether that type belongs in the core contract and whether the package boundary is correct.
 
 Use the package path for the component name in core filenames. Name files by responsibility:
 - `contract.go` — ports, interfaces, and types directly associated with those contracts.
@@ -26,7 +19,7 @@ Use the package path for the component name in core filenames. Name files by res
 - `error.go` — package errors.
 - `error_<name>.go` — a distinct error group when needed.
 
-Keep each domain model and each public service operation in its own file. Keep private helpers beside the implementation they support.
+Keep each domain model and each public service operation in its own file.
 
 ### Adapter packages
 
@@ -36,14 +29,9 @@ In a shared `adapter` package, name files `<role>[_<component>][_<technology>].g
 
 In a technology-specific subpackage, omit the technology suffix (for example, `model_def.go`, `repo_def.go`, `controller_def.go`).
 
-- Keep adapter implementations, internal types, and helpers unexported by default.
-- Export only what the composition root or another package needs to assemble the application.
-- Do not expose implementation details for consistency's sake or hypothetical reuse.
-- Name persistence models, converters, and repositories separately when they represent distinct responsibilities. Avoid vague suffixes such as `ds` when the file is actually a model, converter, or repository.
+Name persistence models, converters, and repositories separately when they represent distinct responsibilities. Avoid vague suffixes such as `ds` when the file is actually a model, converter, or repository.
 
 Use established project vocabulary and avoid unexplained abbreviations. Use `repo` rather than `repository`, `converter` rather than `conversion`, and `wirer` rather than `di`. Do not mechanically expand established, unambiguous names such as `tx`, `dto`, or `api`.
-
-Use agent nouns (`-er`, `-or`) for components that perform an operation (for example, `converter`, `parser`, or `serializer`). Use action or process nouns (`-tion`, `-ing`) for the operation or its logic (for example, `validation`, `serialization`, or `parsing`). Choose the term that matches the file's responsibility; do not force artificial pairs or apply suffixes mechanically.
 
 - Define data models in `row.go`.
 

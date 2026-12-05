@@ -4,6 +4,8 @@ These standards apply to Go source code in this repository. They complement the 
 
 ## Structure design
 
+Split files by cohesive responsibility and by what is likely to change together. Keep closely related types, methods, and small helpers together. Do not split solely because a file is long or contains several types.
+
 ### Core packages
 
 Each ADT at `internal/adt/<name>` has a dedicated `core` package that owns its public domain model and invariants, with adapters in the sibling `adapter` package.
@@ -24,6 +26,8 @@ Use the package path for the component name in core filenames. Name files by res
 - `error.go` — package errors.
 - `error_<name>.go` — a distinct error group when needed.
 
+Keep each domain model and each public service operation in its own file. Keep private helpers beside the implementation they support.
+
 ### Adapter packages
 
 Start with a single `adapter` package. Move to technology-specific subpackages (such as `adapter/ent` or `adapter/echo`) when an adapter grows enough to benefit from independent encapsulation, navigation, or reuse.
@@ -35,19 +39,11 @@ In a technology-specific subpackage, omit the technology suffix (for example, `m
 - Keep adapter implementations, internal types, and helpers unexported by default.
 - Export only what the composition root or another package needs to assemble the application.
 - Do not expose implementation details for consistency's sake or hypothetical reuse.
+- Name persistence models, converters, and repositories separately when they represent distinct responsibilities. Avoid vague suffixes such as `ds` when the file is actually a model, converter, or repository.
 
 Use established project vocabulary and avoid unexplained abbreviations. Use `repo` rather than `repository`, `converter` rather than `conversion`, and `wirer` rather than `di`. Do not mechanically expand established, unambiguous names such as `tx`, `dto`, or `api`.
 
 Use agent nouns (`-er`, `-or`) for components that perform an operation (for example, `converter`, `parser`, or `serializer`). Use action or process nouns (`-tion`, `-ing`) for the operation or its logic (for example, `validation`, `serialization`, or `parsing`). Choose the term that matches the file's responsibility; do not force artificial pairs or apply suffixes mechanically.
-
-### File boundaries
-
-Choose file boundaries by cohesive responsibility and by what is likely to change together, not by mechanically matching one file to one type.
-
-- Split a file when it combines independently understandable responsibilities that can be navigated, changed, or tested separately (for example: model declarations, conversion, persistence, serialization, and validation).
-- Keep closely related types, methods, and small helpers together. Do not split solely because a file is long or because it contains several types.
-- Keep each domain model and each public service operation in its own file. Keep private helpers beside the implementation they support; small, tightly related types may remain together.
-- Name persistence models, converters, and repositories separately when they represent distinct responsibilities. Avoid vague suffixes such as `ds` when the file is actually a model, converter, or repository.
 
 ## Query design
 

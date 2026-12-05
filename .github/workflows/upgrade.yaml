@@ -27,7 +27,7 @@ jobs:
           path: ~/.cache/mise/task-artifacts
           key: mise-task-cache-${{ runner.os }}-${{ runner.arch }}-upgrade-${{ github.sha }}
           restore-keys: |
-            mise-task-cache-${{ runner.os }}-${{ runner.arch }}-upgrade-
+            mise-task-cache-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Set up mise
         uses: jdx/mise-action@v5

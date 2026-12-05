@@ -85,7 +85,7 @@ func (row defRow) toDefRec(ref descterm.TermRef) (descterm.DefRec, error) {
 	}, nil
 }
 
-const selectDefByID = `
+const selectDefBase = `
 SELECT
     term.term_id,
     term.desc_id,
@@ -96,6 +96,9 @@ FROM pool_desc_terms AS term
 JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
 JOIN pool_desc_binds AS bind ON bind.desc_id = term.term_id
     AND bind.kind = 2
+`
+
+const selectDefByID = selectDefBase + `
 WHERE term.term_id = $1
 `
 

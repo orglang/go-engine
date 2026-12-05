@@ -12,7 +12,7 @@ import (
 )
 
 var Package = do.Package(
-	do.Lazy[*repoEnt](func(i do.Injector) (*repoEnt, error) {
+	do.Lazy[*RepoEnt](func(i do.Injector) (*RepoEnt, error) {
 		client, err := do.Invoke[*ent.Client](i)
 		if err != nil {
 			return nil, err
@@ -23,8 +23,8 @@ var Package = do.Package(
 		}
 		return NewRepoEnt(client, log), nil
 	}),
-	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*repoEnt](i) }),
-	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*repoEnt](i) }),
+	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*RepoEnt](i) }),
+	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*RepoEnt](i) }),
 	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
 		dec, err := do.Invoke[core.DecRepo](i)
 		if err != nil {

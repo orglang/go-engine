@@ -8,9 +8,7 @@ These standards apply to Go source code in this repository. They complement the 
 
 Each ADT at `internal/adt/<name>` has a dedicated `core` package that owns its public domain model and invariants, with adapters in the sibling `adapter` package.
 
-Do not introduce `core/model` or `core/service` subpackages merely to split files. Create a subpackage only when it establishes a real API, encapsulation, or dependency boundary.
-
-Use the package path for the component name in core filenames. Name files by responsibility:
+Name files by responsibility:
 - `contract.go` — ports, interfaces, and types directly associated with those contracts.
 - `model.go` — the primary domain model.
 - `model_<name>.go` — an additional domain model when needed to distinguish multiple models in the package.
@@ -19,8 +17,6 @@ Use the package path for the component name in core filenames. Name files by res
 - `error.go` — package errors.
 - `error_<name>.go` — a distinct error group when needed.
 
-Keep each domain model and each public service operation in its own file.
-
 ### Adapter packages
 
 Start with a single `adapter` package. Move to technology-specific subpackages (such as `adapter/ent` or `adapter/echo`) when an adapter grows enough to benefit from independent encapsulation, navigation, or reuse.
@@ -28,12 +24,6 @@ Start with a single `adapter` package. Move to technology-specific subpackages (
 In a shared `adapter` package, name files `<role>[_<component>][_<technology>].go`. Put the technology last and include it only when it distinguishes implementations (for example, `model_def.go`, `repo_def_ent.go`, `controller_def_echo.go`, `presenter_def_echo.go`).
 
 In a technology-specific subpackage, omit the technology suffix (for example, `model_def.go`, `repo_def.go`, `controller_def.go`).
-
-Name persistence models, converters, and repositories separately when they represent distinct responsibilities. Avoid vague suffixes such as `ds` when the file is actually a model, converter, or repository.
-
-Use established project vocabulary and avoid unexplained abbreviations. Use `repo` rather than `repository`, `converter` rather than `conversion`, and `wirer` rather than `di`. Do not mechanically expand established, unambiguous names such as `tx`, `dto`, or `api`.
-
-- Define data models in `row.go`.
 
 ## Type conversion
 

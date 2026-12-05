@@ -27,7 +27,7 @@ type TermRepo interface {
 	AddTerm(context.Context, tx.Conn, TermRec) error
 }
 type DecRepo interface {
-	SaveDec(context.Context, tx.Conn, TermRef, DecRec) error
+	SaveDec(context.Context, tx.Conn, DecRec) error
 	GetDecByRef(context.Context, tx.Conn, TermRef) (DecRec, error)
 	GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec, error)
 	GetDecsByIDs(context.Context, tx.Conn, []identity.ADT) ([]DecRec, error)
@@ -37,7 +37,7 @@ type SigRepo interface {
 	GetSigByCK(context.Context, tx.Conn, contkey.ADT) (termsig.SigRec, error)
 }
 type DefRepo interface {
-	SaveDef(context.Context, tx.Conn, TermRef, DefRec) error
+	SaveDef(context.Context, tx.Conn, DefRec) error
 	GetDefByRef(context.Context, tx.Conn, TermRef) (DefRec, error)
 }
 type ExprRepo interface {

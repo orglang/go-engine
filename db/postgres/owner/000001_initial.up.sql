@@ -17,6 +17,7 @@ CREATE INDEX pool_desc_qn_gist_idx ON pool_desc_binds USING GIST (desc_qn);
 CREATE TABLE pool_type_defs (
     type_id varchar UNIQUE,
     desc_id varchar NOT NULL,
+    sig_ck bigint,
     expr_ck bigint
 );
 
@@ -120,6 +121,7 @@ CREATE INDEX proc_desc_qn_gist_idx ON proc_desc_binds USING GIST (desc_qn);
 CREATE TABLE proc_type_defs (
     type_id varchar UNIQUE,
     desc_id varchar NOT NULL,
+    sig_ck bigint,
     expr_ck bigint
 );
 

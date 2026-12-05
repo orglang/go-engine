@@ -11,12 +11,12 @@ type TypeDef struct {
 	ent.Schema
 }
 
-// Mixin of the TypeDef.
 // Fields of the TypeDef.
 func (TypeDef) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("id").StorageKey("type_id").Immutable(),
 		field.String("desc_id"),
+		field.Int64("sig_ck").Optional(),
 		field.Int64("expr_ck").StorageKey("expr_ck"),
 	}
 }

@@ -18,6 +18,11 @@
 - Reuse common fields through embedding, especially fields from `Ref`.
 - Initialize promoted fields directly in struct literals.
 
+## Type conversion
+
+- Prefer conversion functions in `converter_goverter.go`.
+- Place hand-written conversion functions in `converter.go`.
+
 ## Architecture
 
 This project follows a **screaming hexagonal architecture**: package structure exposes business capabilities, while infrastructure stays at the edges.

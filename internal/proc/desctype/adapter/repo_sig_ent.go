@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 
 	"github.com/jackc/pgx/v5"
 
@@ -34,6 +35,7 @@ func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 	for i, variable := range rec.Vars {
 		names[i] = string(variable.Name)
 	}
+	slices.Sort(names)
 	payload, err := json.Marshal(sigPayload{TypeName: string(rec.TypeName), Vars: names})
 	if err != nil {
 		return err

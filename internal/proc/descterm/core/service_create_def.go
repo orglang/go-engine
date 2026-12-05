@@ -54,7 +54,7 @@ func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, t
 			return err
 		}
 		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.defRepo.SaveDef(txContext, txConn, createdTermRef, DefRec{ExprCK: exprContentKey})
+		return s.defRepo.SaveDef(txContext, txConn, DefRec{TermRef: createdTermRef, ExprCK: exprContentKey})
 	})
 	if err != nil {
 		return TermRef{}, err

@@ -12,37 +12,91 @@
 - Make behavior-changing assumptions explicit.
 - Report what you verified and what you could not verify.
 
-## Structure design
+## Coding
+
+### Naming
+
+- Name files by responsibility.
+- Use established project vocabulary and avoid unexplained abbreviations.
+- Include technology in filenames only when it distinguishes implementations.
+
+### Structure design
 
 - Separate `Ref`, `Spec`, and `Rec` structures; use `Snap` optionally.
 - Reuse common fields through embedding, especially fields from `Ref`.
 - Initialize promoted fields directly in struct literals.
 
-## Type conversion
+### File organization
+
+- Organize files by responsibility.
+- Keep core files package-oriented and adapter files responsibility-first.
+- Split files when responsibilities can be understood and changed independently.
+
+### Type conversion
 
 - Prefer conversion functions in `converter_goverter.go`.
 - Place hand-written conversion functions in `converter.go`.
 
-## Validation
+### Validation
 
 - Prefer validation methods in `validation_ozzo.go`.
 - Place hand-written validation methods in `validation.go`.
 
-## Query building
+### Query design
 
 - Define static queries as constants in `query.go`.
 - Build dynamic queries with functions in `query_squirrel.go`.
 - Define data models in `row.go`.
 
-## Error design
+### Error design
 
 - Prefer sentinel errors in `error.go`.
 - Wrap sentinel errors to add context.
 - When wrapping an error in a core error, hide the underlying error.
 
-## Generation
+### Visibility
+
+- Export only the API required by other packages.
+- Keep implementation details unexported.
+
+### Wiring
+
+- Keep dependencies pointing inward: core owns the ports; adapters implement them.
+- Core packages must not import adapters.
+
+### Code generation
 
 - Generation is configured in `generation.yaml` and runs automatically.
+
+## Testing
+
+### Unit tests
+
+- Test domain behavior in core packages without HTTP, database, or dependency-injection infrastructure.
+- Test adapter behavior in isolation.
+- Prefer small fakes or stubs for application-service ports.
+- Keep unit tests deterministic; do not use network services or a real database.
+
+### Integration tests
+
+- Put integration tests in `test/it` and reuse its shared harness.
+- Use real PostgreSQL only when correctness depends on database behavior that fakes cannot establish.
+
+### End-to-end tests
+
+- Put end-to-end tests in `test/e2e`.
+- Cover important externally observable workflows through the public HTTP API.
+
+### Choosing the test level
+
+- Put each assertion at the lowest level that can prove the behavior reliably.
+- Add higher-level coverage only for additional boundaries or risks.
+- Avoid repeating the same input/output cases at multiple levels.
+
+### Test file organization
+
+- Put each test function in its own `*_test.go` file.
+- Name the file after the behavior or scenario under test.
 
 ## Documentation
 

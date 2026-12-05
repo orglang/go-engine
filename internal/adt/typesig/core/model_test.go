@@ -32,6 +32,11 @@ func TestContentKeyIgnoresVariableOrder(t *testing.T) {
 	if firstKey != secondKey {
 		t.Fatalf("variable order changed key: %d != %d", firstKey, secondKey)
 	}
+	for i, want := range []symbol.ADT{symbol.New("left"), symbol.New("right")} {
+		if first.Vars[i].Name != want || second.Vars[i].Name != want {
+			t.Fatalf("signature variables are not canonical at index %d: first=%v second=%v", i, first.Vars, second.Vars)
+		}
+	}
 }
 
 func TestContentKeyIncludesTypeNameAndVariableNames(t *testing.T) {

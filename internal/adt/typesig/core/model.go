@@ -53,10 +53,21 @@ func ContentKey(name symbol.ADT, vars []typevar.VarRec) (contkey.ADT, []byte, er
 	})
 }
 
-// NewSigRec validates the signature and copies its variable records.
+// NewSigRec validates the signature and stores variables in canonical order.
 func NewSigRec(name symbol.ADT, vars []typevar.VarRec) (SigRec, error) {
 	if _, _, err := ContentKey(name, vars); err != nil {
 		return SigRec{}, err
 	}
-	return SigRec{TypeName: name, Vars: append([]typevar.VarRec(nil), vars...)}, nil
+	canonical := append([]typevar.VarRec(nil), vars...)
+	slices.SortFunc(canonical, func(a, b typevar.VarRec) int {
+		switch {
+		case a.Name < b.Name:
+			return -1
+		case a.Name > b.Name:
+			return 1
+		default:
+			return 0
+		}
+	})
+	return SigRec{TypeName: name, Vars: canonical}, nil
 }

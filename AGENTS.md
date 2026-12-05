@@ -14,12 +14,12 @@
 
 ## Coding
 
-### Structure design
+### Data type design
 
 - Separate `Ref`, `Spec`, and `Rec` structures; use `Snap` optionally.
 - Reuse common fields through embedding, especially fields from `Ref`.
 - Initialize promoted fields directly in struct literals.
-- Export only the API required by other packages; keep implementation details unexported.
+- Place data models in `row.go`.
 
 ### Type conversion
 
@@ -35,15 +35,14 @@
 
 - Define static queries as constants in `query.go`.
 - Build dynamic queries with functions in `query_squirrel.go`.
-- Define data models in `row.go`.
 
-### Error design
+### Error handling
 
 - Prefer sentinel errors in `error.go`.
 - Wrap sentinel errors to add context.
 - When wrapping an error in a core error, hide the underlying error.
 
-### Wiring
+### Wiring (DI)
 
 - Keep dependencies pointing inward: core owns the ports; adapters implement them.
 - Core packages must not import adapters.

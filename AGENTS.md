@@ -58,33 +58,15 @@
 
 ## Testing
 
-### Unit tests
+### Test design
 
-- Test domain behavior in core packages without HTTP, database, or dependency-injection infrastructure.
-- Test adapter behavior in isolation.
-- Prefer small fakes or stubs for application-service ports.
-- Keep unit tests deterministic; do not use network services or a real database.
+- Put each assertion at the lowest test level that can prove the behavior reliably.
+- Use higher-level tests only for additional boundaries or risks; avoid repeating the same input/output cases across levels.
+- See [Testing standards](docs/testing-standards.md) for project-specific test-level guidance.
 
-### Integration tests
+### Test organization
 
-- Put integration tests in `test/it` and reuse its shared harness.
-- Use real PostgreSQL only when correctness depends on database behavior that fakes cannot establish.
-
-### End-to-end tests
-
-- Put end-to-end tests in `test/e2e`.
-- Cover important externally observable workflows through the public HTTP API.
-
-### Choosing the test level
-
-- Put each assertion at the lowest level that can prove the behavior reliably.
-- Add higher-level coverage only for additional boundaries or risks.
-- Avoid repeating the same input/output cases at multiple levels.
-
-### Test file organization
-
-- Put each test function in its own `*_test.go` file.
-- Name the file after the behavior or scenario under test.
+- Put each test function in its own `*_test.go` file, named after the behavior or scenario under test.
 
 ## Documentation
 

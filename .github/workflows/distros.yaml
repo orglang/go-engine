@@ -45,8 +45,7 @@ jobs:
           path: engine
           fetch-depth: 0
 
-      # Cache scopes are branch-limited by GitHub; this prefix allows PRs to
-      # restore the base-branch cache while keeping exact keys commit-specific.
+      # Keep task-artifact cache keys and restore prefixes consistent across workflows.
       - name: Restore mise task cache
         uses: actions/cache@v4
         with:
@@ -59,7 +58,7 @@ jobs:
         uses: jdx/mise-action@v5
         with:
           cache: true
-          cache_key: "{{default}}-distros-${{ hashFiles('mise.toml', 'mise.lock', 'engine/mise*.toml', 'engine/mise*.lock') }}"
+          cache_key: "{{default}}-tools-${{ hashFiles('mise*.toml', 'mise*.lock', '.mise/**/*.toml', '.mise/**/*.lock', 'engine/mise*.toml', 'engine/mise*.lock', 'engine/.mise/**/*.toml', 'engine/.mise/**/*.lock') }}"
           install: true
           cache_save_post: true
 

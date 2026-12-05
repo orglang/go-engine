@@ -2,19 +2,6 @@
 
 These standards apply to Go source code in this repository. They complement the architecture decisions documented in [ADRs](adr/).
 
-## Naming
-
-- Name a file for its primary responsibility, not merely for the types it happens to contain.
-- Avoid local or unexplained abbreviations. Use established project vocabulary consistently.
-- Include a technology name only when it distinguishes concrete implementations of the same responsibility.
-- In a shared `adapter` package, order filename parts as **role → component → technology**; omit the component when the package already makes it clear (for example, `model_def.go`, `repo_def_ent.go`, `controller_def_echo.go`, `presenter_def_echo.go`). Put the technology last, and include it only when it distinguishes implementations of the same responsibility.
-- When a technology-specific subpackage is justified, the package name already identifies the technology; omit it from filenames inside that package.
-- Use `repo` rather than `repository`, `converter` rather than `conversion`, and `wirer` rather than `di`.
-- Use agent nouns (`-er`, `-or`) for components that perform an operation (for example, `converter`, `parser`, or `serializer`). Use action or process nouns (`-tion`, `-ing`) for the operation or its logic (for example, `validation`, `serialization`, or `parsing`). Choose the term that matches the file's responsibility; do not force artificial pairs or apply suffixes mechanically.
-- Name generated files consistently with their generator directive and output role. Keep generated and source files in sync when renaming.
-
-Do not mechanically expand every short name. A short name is appropriate when it is established and unambiguous in its package (for example, `tx`, `dto`, or `api`). The package context should make the responsibility clear.
-
 ## Structure design
 
 ### Core packages
@@ -23,48 +10,35 @@ Each ADT at `internal/adt/<name>` has a dedicated `core` package that owns its p
 
 Do not introduce `core/model` or `core/service` subpackages merely to split files. Create a subpackage only when it establishes a real API, encapsulation, or dependency boundary.
 
+- Export only the API required by other packages: public domain models, ports/contracts, public operation input/output types, services, and required constructors.
+- Keep scenario implementation details, helpers, intermediate types, and internal conversions unexported.
+- Do not export symbols solely to make tests easier.
+- If an adapter needs an internal core type, first verify whether that type belongs in the core contract and whether the package boundary is correct.
+
+Use the package path for the component name in core filenames. Name files by responsibility:
+- `contract.go` — ports, interfaces, and types directly associated with those contracts.
+- `model.go` — the primary domain model.
+- `model_<name>.go` — an additional domain model when needed to distinguish multiple models in the package.
+- `service.go` — service type and constructor.
+- `service_<operation>.go` — one public service operation.
+- `error.go` — package errors.
+- `error_<name>.go` — a distinct error group when needed.
+
 ### Adapter packages
 
 Start with a single `adapter` package. Move to technology-specific subpackages (such as `adapter/ent` or `adapter/echo`) when an adapter grows enough to benefit from independent encapsulation, navigation, or reuse.
 
-## File organization
+In a shared `adapter` package, name files `<role>[_<component>][_<technology>].go`. Put the technology last and include it only when it distinguishes implementations (for example, `model_def.go`, `repo_def_ent.go`, `controller_def_echo.go`, `presenter_def_echo.go`).
 
-### Core files
+In a technology-specific subpackage, omit the technology suffix (for example, `model_def.go`, `repo_def.go`, `controller_def.go`).
 
-Do not create a `core.go` file whose only purpose is to repeat the package name. Group core files by responsibility:
+- Keep adapter implementations, internal types, and helpers unexported by default.
+- Export only what the composition root or another package needs to assemble the application.
+- Do not expose implementation details for consistency's sake or hypothetical reuse.
 
-- `contract.go` — ports, interfaces, and types directly associated with those contracts.
-- `model.go` — the package's primary domain model when the package path already identifies the component.
-- `model_<name>.go` — an additional, distinct domain model when the same package contains multiple models and the name is needed to distinguish them (for example, `model_def.go` alongside `model.go`).
-- `service.go` — service type and constructor.
-- `service_<operation>.go` — implementation of one public service operation (for example, `service_create.go`).
-- `converter.go` — core conversions when they form a distinct responsibility.
-- `error.go` — errors belonging to the package. The package path already supplies the component/domain context, so do not repeat it in the filename.
-- `error_<name>.go` — only when one package contains multiple independently meaningful groups of errors and the name is needed to distinguish them (for example, `error_def.go` alongside `error.go`).
+Use established project vocabulary and avoid unexplained abbreviations. Use `repo` rather than `repository`, `converter` rather than `conversion`, and `wirer` rather than `di`. Do not mechanically expand established, unambiguous names such as `tx`, `dto`, or `api`.
 
-In core packages, rely on the package path for the component name instead of repeating it in filenames. Keep package-wide names such as `contract.go`, `service.go`, and `error.go`. Use a component suffix only when needed to distinguish another responsibility or model in the same package.
-
-### Adapter files
-
-In a shared `adapter` package, use **`<role>[_<component>][_<technology>].go`**. Keep the role and component (when needed) first; append a technology only when it distinguishes a concrete implementation (for example, `model_def.go`, `converter_def.go`, `repo_def_ent.go` and `converter_def_goverter.go`). This keeps the filename readable by responsibility before implementation detail.
-
-Start with responsibility-first filenames, appending technology when needed:
-
-```text
-adapter/
-├── repo_ent.go
-├── repo_def_ent.go
-├── controller_echo.go
-├── controller_def_echo.go
-├── presenter_echo.go
-├── presenter_def_echo.go
-├── converter_goverter.go
-└── wirer_do.go
-```
-
-In a technology-specific subpackage, use responsibility-based names such as `model_def.go`, `repo_def.go`, and `controller_def.go`; do not repeat the technology suffix.
-
-Keep each adapter model (DTOs, request/response structures, view models, row models) and each public adapter operation in its own file. Closely related helpers may stay beside the implementation.
+Use agent nouns (`-er`, `-or`) for components that perform an operation (for example, `converter`, `parser`, or `serializer`). Use action or process nouns (`-tion`, `-ing`) for the operation or its logic (for example, `validation`, `serialization`, or `parsing`). Choose the term that matches the file's responsibility; do not force artificial pairs or apply suffixes mechanically.
 
 ### File boundaries
 
@@ -74,41 +48,44 @@ Choose file boundaries by cohesive responsibility and by what is likely to chang
 - Keep closely related types, methods, and small helpers together. Do not split solely because a file is long or because it contains several types.
 - Keep each domain model and each public service operation in its own file. Keep private helpers beside the implementation they support; small, tightly related types may remain together.
 - Name persistence models, converters, and repositories separately when they represent distinct responsibilities. Avoid vague suffixes such as `ds` when the file is actually a model, converter, or repository.
-- In core packages, use role-only names such as `model.go` and `error.go` when the package path makes the component clear; add a component prefix (for example, `expr_model.go` or `expr_error.go`) only when needed to distinguish another responsibility or group in the same package.
-- Name serialization and validation files by their behavior (for example, `serde_json.go` and `validation_def.go`), not as converters unless they actually convert between representations.
 
 ## Query design
 
 Keep operation parameters beside their contract or implementation until query types form a distinct group.
 
-## Visibility
+- Define static queries as constants in `query.go`.
+- Build dynamic queries with functions in `query_squirrel.go`.
+- Define data models in `row.go`.
 
-### Core
+## Type conversion
 
-- Export only the API required by other packages to use the capability: public domain models, ports/contracts, public operation input/output types, services, and required constructors.
-- Keep scenario implementation details, helpers, intermediate types, and internal conversions unexported.
-- Do not export symbols solely to make tests easier.
-- If an adapter needs an internal core type, first verify whether that type belongs in the core contract and whether the package boundary is correct.
+- Prefer conversion functions in `converter_goverter.go`.
+- Place hand-written conversion functions in `converter.go`.
 
-### Adapter
+## Validation
 
-- Keep adapter implementations, internal types, and helpers unexported by default.
-- Export only what the composition root or another package needs to assemble the application.
-- Do not expose implementation details for consistency's sake or hypothetical reuse.
+Follow [ADR-0005](adr/0005-validation-boundaries.md) for validation boundaries, TypeSpec/API contract ownership, `ozzo-validation` rule organization, generated DTO validation, and the separation of structural and domain invariants.
 
-## Wiring (DI)
+- Prefer validation methods in `validation_ozzo.go`.
+- Place hand-written validation methods in `validation.go`.
+
+## Error design
+
+- Prefer sentinel errors in `error.go`.
+- Wrap sentinel errors to add context.
+- When wrapping an error in a core error, hide the underlying error.
+
+## Wiring
 
 - Keep dependencies pointing inward: core owns the ports; adapters implement them.
 - Adapters may depend on the core packages whose ports they implement. Core packages must not import adapters.
 
 ## Code generation
 
+- Generation is configured in `generation.yaml` and runs automatically.
 - When renaming generated-code inputs, update generator configuration and regenerate outputs rather than editing generated code by hand.
-
-## Validation
-
-Follow [ADR-0005](adr/0005-validation-boundaries.md) for validation boundaries, TypeSpec/API contract ownership, `ozzo-validation` rule organization, generated DTO validation, and the separation of structural and domain invariants.
-
-## Type conversion
+- Name generated files consistently with their generator directive and output role. Keep generated and source files in sync when renaming.
 
 ## Serialization and deserialization (serde)
+
+Name serialization and deserialization files by their behavior (for example, `serde_json.go`), not as converters unless they actually convert between representations.

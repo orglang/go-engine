@@ -45,13 +45,15 @@ jobs:
           path: engine
           fetch-depth: 0
 
+      # Cache scopes are branch-limited by GitHub; this prefix allows PRs to
+      # restore the base-branch cache while keeping exact keys commit-specific.
       - name: Restore mise task cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/mise/task-artifacts
-          key: mise-task-cache-${{ runner.os }}-${{ runner.arch }}-distros-${{ github.ref }}-${{ github.sha }}
+          key: mise-task-cache-${{ runner.os }}-${{ runner.arch }}-distros-${{ github.sha }}
           restore-keys: |
-            mise-task-cache-${{ runner.os }}-${{ runner.arch }}-distros-${{ github.ref }}-
+            mise-task-cache-${{ runner.os }}-${{ runner.arch }}-distros-
 
       - name: Set up mise
         uses: jdx/mise-action@v5

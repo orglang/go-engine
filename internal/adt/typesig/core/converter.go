@@ -6,7 +6,7 @@ import "orglang/go-engine/internal/adt/typevar"
 func ConvertSpecToRec(spec SigSpec) (SigRec, error) {
 	vars := make([]typevar.VarRec, len(spec.Vars))
 	for i, variable := range spec.Vars {
-		vars[i] = typevar.VarRec{Name: variable.Name}
+		vars[i] = typevar.VarRec(variable)
 	}
 	return NewSigRec(spec.TypeName, vars)
 }
@@ -15,7 +15,7 @@ func ConvertSpecToRec(spec SigSpec) (SigRec, error) {
 func ConvertRecToSpec(rec SigRec) SigSpec {
 	vars := make([]typevar.VarSpec, len(rec.Vars))
 	for i, variable := range rec.Vars {
-		vars[i] = typevar.VarSpec{Name: variable.Name}
+		vars[i] = typevar.VarSpec(variable)
 	}
 	return SigSpec{TypeName: rec.TypeName, Vars: vars}
 }

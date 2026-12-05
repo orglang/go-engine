@@ -17,19 +17,19 @@ import (
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
-func (r *repoEnt) SaveDef(ctx context.Context, conn tx.Conn, ref descterm.TermRef, rec descterm.DefRec) error {
+func (r *repoEnt) SaveDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec) error {
 	tag, err := conn.Pgx.Exec(ctx, `
 UPDATE pool_desc_terms
 SET expr_ck = $1
 WHERE term_id = $2
     AND desc_id = $3
     AND expr_ck IS NULL
-`, int64(rec.ExprCK), ref.TermID.String(), ref.DescID.String())
+`, int64(rec.ExprCK), rec.TermID.String(), rec.DescID.String())
 	if err != nil {
 		return err
 	}
 	if tag.RowsAffected() == 0 {
-		return fmt.Errorf("term %s was not available for Definition save", ref.TermID)
+		return fmt.Errorf("term %s was not available for Definition save", rec.TermID)
 	}
 	return nil
 }

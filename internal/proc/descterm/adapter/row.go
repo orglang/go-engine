@@ -18,7 +18,7 @@ func queryOne[T any](ctx context.Context, conn tx.Conn, query string, args ...an
 	}
 	defer rows.Close()
 
-	result, _, err := pgx.CollectOneRow(rows, pgx.RowToStructByName[T])
+	result, err := pgx.CollectOneRow(rows, pgx.RowToStructByName[T])
 	if err != nil {
 		return zero, err
 	}

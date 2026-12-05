@@ -49,7 +49,7 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 }
 
 
-const selectTermByID = `
+const selectTermBase = `
 SELECT
     term.term_id,
     term.desc_id,
@@ -61,22 +61,14 @@ FROM proc_desc_terms AS term
 JOIN proc_desc_roots AS root ON root.desc_id = term.desc_id
 JOIN proc_desc_binds AS bind ON bind.desc_id = term.term_id
     AND bind.kind = 2
+`
+
+const selectTermByID = selectTermBase + `
 WHERE term.term_id = $1
 `
 
-const selectTermByQN = `
-SELECT
-    term.term_id,
-    term.desc_id,
-    root.desc_rn,
-    bind.desc_qn::text AS term_qn,
-    term.sig_ck,
-    term.expr_ck
-FROM proc_desc_binds AS bind
-JOIN proc_desc_terms AS term ON term.term_id = bind.desc_id
-JOIN proc_desc_roots AS root ON root.desc_id = term.desc_id
+const selectTermByQN = selectTermBase + `
 WHERE bind.desc_qn = $1::ltree
-    AND bind.kind = 2
 `
 
 func (r *repoEnt) AddTerm(ctx context.Context, conn tx.Conn, rec descterm.TermRec) error {

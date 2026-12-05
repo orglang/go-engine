@@ -8,7 +8,6 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
-	"orglang/go-engine/internal/adt/uniqsym"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 

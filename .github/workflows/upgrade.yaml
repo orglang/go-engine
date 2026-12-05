@@ -34,6 +34,7 @@ jobs:
         with:
           auto_update: true
           cache: true
+          # Share the tools cache across workflows; mise-action does not support restore-key prefixes.
           cache_key: "{{default}}-tools-${{ hashFiles('mise*.toml', 'mise*.lock', '.mise/**/*.toml', '.mise/**/*.lock', 'engine/mise*.toml', 'engine/mise*.lock', 'engine/.mise/**/*.toml', 'engine/.mise/**/*.lock') }}"
           install: false
           cache_save_post: true

@@ -5,10 +5,10 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
-	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/symbol"
-	typedef "orglang/go-engine/internal/proc/typedef/core"
+	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
+	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
 // TypeRef identifies a logical Type in a particular Description.

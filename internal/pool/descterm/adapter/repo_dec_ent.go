@@ -108,7 +108,7 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	for _, id := range ids {
 		row, found := recordsByID[id.String()]
 		if !found {
-			return nil, descterm.ErrTermMissingByID(id)
+			continue
 		}
 		if !row.SigCK.Valid {
 			continue

@@ -53,3 +53,4 @@ sources = [
   ".mise/tasks/sources.toml",
 ]
 outputs = []
+cache = { enabled = true, command_inputs = ["go version", "golangci-lint --version"] }

@@ -7,23 +7,15 @@ import (
 )
 
 func (s *service) RetrieveDefByID(ctx context.Context, id identity.ADT) (DefRec, error) {
-	return implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) (DefRec, error) {
-		term, err := s.termRepo.GetTermByRef(c, x, TermRef{TermID: id})
-		if err != nil {
-			return DefRec{}, err
-		}
-		return s.defRepo.GetDefByRef(c, x, term.TermRef)
+	return tx.Implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) (DefRec, error) {
+		return s.defRepo.GetDefByRef(c, x, TermRef{TermID: id})
 	})
 }
 
 // RetrieveDefSpecByID loads the Definition payload for presentation.
 func (s *service) RetrieveDefSpecByID(ctx context.Context, id identity.ADT) (DefSpec, error) {
-	return implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) (DefSpec, error) {
-		term, err := s.termRepo.GetTermByRef(c, x, TermRef{TermID: id})
-		if err != nil {
-			return DefSpec{}, err
-		}
-		rec, err := s.defRepo.GetDefByRef(c, x, term.TermRef)
+	return tx.Implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) (DefSpec, error) {
+		rec, err := s.defRepo.GetDefByRef(c, x, TermRef{TermID: id})
 		if err != nil {
 			return DefSpec{}, err
 		}

@@ -183,6 +183,16 @@ func SigCkLTE(v int64) predicate.DescTerm {
 	return predicate.DescTerm(sql.FieldLTE(FieldSigCk, v))
 }
 
+// SigCkIsNil applies the IsNil predicate on the "sig_ck" field.
+func SigCkIsNil() predicate.DescTerm {
+	return predicate.DescTerm(sql.FieldIsNull(FieldSigCk))
+}
+
+// SigCkNotNil applies the NotNil predicate on the "sig_ck" field.
+func SigCkNotNil() predicate.DescTerm {
+	return predicate.DescTerm(sql.FieldNotNull(FieldSigCk))
+}
+
 // ExprCkEQ applies the EQ predicate on the "expr_ck" field.
 func ExprCkEQ(v int64) predicate.DescTerm {
 	return predicate.DescTerm(sql.FieldEQ(FieldExprCk, v))

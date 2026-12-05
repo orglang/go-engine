@@ -2,64 +2,75 @@ package adapter
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
-	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"github.com/jackc/pgx/v5"
+
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/lib/entpgx"
+	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
-	poolent "orglang/go-engine/internal/pool/ent"
-	entdescterm "orglang/go-engine/internal/pool/ent/descterm"
 )
 
-func (r *repoEnt) AddDef(ctx context.Context, conn tx.Conn, termID, descID identity.ADT) error {
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	_, err := r.client.DescTerm.Query().
-		Where(entdescterm.ID(termID.String()), entdescterm.DescID(descID.String()), entdescterm.ExprCkIsNil()).
-		Only(ctx)
-	if poolent.IsNotFound(err) {
-		return descterm.ErrTermMissing(termID)
-	}
-	return err
-}
-
-func (r *repoEnt) GetDefByID(ctx context.Context, conn tx.Conn, termID identity.ADT) (descterm.DefRec, error) {
-	if termID.IsEmpty() {
-		return descterm.DefRec{}, identity.ErrEmpty
-	}
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	term, err := r.client.DescTerm.Query().Where(entdescterm.ID(termID.String())).Only(ctx)
-	if err != nil {
-		if poolent.IsNotFound(err) {
-			return descterm.DefRec{}, descterm.ErrTermMissing(termID)
-		}
-		return descterm.DefRec{}, err
-	}
-	descID, err := identity.ConvertFromString(term.DescID)
-	if err != nil {
-		return descterm.DefRec{}, err
-	}
-	key, err := contkey.ConvertFromInt(term.ExprCk)
-	if err != nil {
-		return descterm.DefRec{}, err
-	}
-	return descterm.DefRec{TermID: termID, DescID: descID, ExprCK: key}, nil
-}
-
-func (r *repoEnt) SetDefExprCK(ctx context.Context, conn tx.Conn, termID identity.ADT, key contkey.ADT) error {
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	updated, err := r.client.DescTerm.Update().
-		Where(entdescterm.ID(termID.String()), entdescterm.ExprCkIsNil()).
-		SetExprCk(int64(key)).
-		Save(ctx)
+func (r *repoEnt) SaveDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec) error {
+	tag, err := conn.Pgx.Exec(ctx, `
+UPDATE pool_desc_terms
+SET expr_ck = $1
+WHERE term_id = $2
+    AND desc_id = $3
+    AND expr_ck IS NULL
+`, int64(rec.ExprCK), rec.TermID.String(), rec.DescID.String())
 	if err != nil {
 		return err
 	}
-	if updated == 0 {
-		return fmt.Errorf("%w: %s", descterm.ErrDefinitionAlreadyExists, termID)
+	if tag.RowsAffected() == 0 {
+		return fmt.Errorf("term %s was not available for Definition save", rec.TermID)
 	}
 	return nil
 }
+
+func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DefRec, error) {
+	if ref.TermID.IsEmpty() {
+		return descterm.DefRec{}, identity.ErrEmpty
+	}
+	row, err := db.QueryOne[defRow](ctx, conn, selectDefByID, ref.TermID.String())
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return descterm.DefRec{}, descterm.ErrTermMissingByID(ref.TermID)
+		}
+		return descterm.DefRec{}, err
+	}
+	if !ref.DescID.IsEmpty() {
+		descID, convErr := identity.ConvertFromString(row.DescID)
+		if convErr != nil {
+			return descterm.DefRec{}, convErr
+		}
+		if descID != ref.DescID {
+			return descterm.DefRec{}, descterm.ErrTermMissingByID(ref.TermID)
+		}
+	}
+	if !row.ExprCK.Valid {
+		return descterm.DefRec{}, fmt.Errorf("%w: %s", descterm.ErrDefMissing, ref.TermID)
+	}
+	return DataToDefRec(row)
+}
+
+const selectDefBase = `
+SELECT
+    term.term_id,
+    term.desc_id,
+    root.desc_rn,
+    bind.desc_qn::text AS term_qn,
+    term.expr_ck
+FROM pool_desc_terms AS term
+JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
+JOIN pool_desc_binds AS bind ON bind.desc_id = term.term_id
+    AND bind.kind = 2
+`
+
+const selectDefByID = selectDefBase + `
+WHERE term.term_id = $1
+`
 
 var _ descterm.DefRepo = (*repoEnt)(nil)

@@ -37,7 +37,7 @@ var (
 	PoolDescTermsColumns = []*schema.Column{
 		{Name: "term_id", Type: field.TypeString},
 		{Name: "desc_id", Type: field.TypeString},
-		{Name: "sig_ck", Type: field.TypeInt64},
+		{Name: "sig_ck", Type: field.TypeInt64, Nullable: true},
 		{Name: "expr_ck", Type: field.TypeInt64, Nullable: true},
 	}
 	// PoolDescTermsTable holds the schema information for the "pool_desc_terms" table.

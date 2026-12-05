@@ -35,6 +35,10 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
+		termRepo, err := do.Invoke[descterm.TermRepo](i)
+		if err != nil {
+			return nil, err
+		}
 		decRepo, err := do.Invoke[descterm.DecRepo](i)
 		if err != nil {
 			return nil, err
@@ -51,7 +55,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return core.NewService(evalRepo, commRepo, decRepo, typeDefRepo, transactor, logger), nil
+		return core.NewService(evalRepo, commRepo, termRepo, decRepo, typeDefRepo, transactor, logger), nil
 	}),
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		api, err := do.Invoke[core.API](i)

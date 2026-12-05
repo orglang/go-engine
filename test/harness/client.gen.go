@@ -117,8 +117,8 @@ type PoolCreateTermDefinitionRequest struct {
 	// Spec Declarative pool term Definition persisted independently from execution expressions.
 	Spec PoolTermDefinitionSpec `json:"spec"`
 
-	// TermId API contract scalar for an xid identity.
-	TermId AnyIdentity `json:"term_id"`
+	// TermName API contract scalar for a non-empty symbol.
+	TermName AnySymbol `json:"term_name"`
 }
 
 // PoolCreateTermDefinitionResponse defines model for Pool.CreateTermDefinitionResponse.
@@ -440,8 +440,8 @@ type ProcCreateTermDefinitionRequest struct {
 	// Spec Declarative process term Definition persisted independently from execution expressions.
 	Spec ProcTermDefinitionSpec `json:"spec"`
 
-	// TermId API contract scalar for an xid identity.
-	TermId AnyIdentity `json:"term_id"`
+	// TermName API contract scalar for a non-empty symbol.
+	TermName AnySymbol `json:"term_name"`
 }
 
 // ProcCreateTermDefinitionResponse defines model for Proc.CreateTermDefinitionResponse.

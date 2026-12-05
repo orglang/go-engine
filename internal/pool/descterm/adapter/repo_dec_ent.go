@@ -9,7 +9,8 @@ import (
 
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
-	"orglang/go-engine/internal/lib/slice"
+	libcore "orglang/go-engine/internal/lib/core"
+	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
@@ -35,7 +36,7 @@ func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	if ref.TermID.IsEmpty() {
 		return descterm.DecRec{}, identity.ErrEmpty
 	}
-	row, err := queryOne[decRow](ctx, conn, selectDecByID, ref.TermID.String())
+	row, err := db.QueryOne[decRow](ctx, conn, selectDecByID, ref.TermID.String())
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
@@ -58,7 +59,7 @@ func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 }
 
 func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.DecRec, error) {
-	row, err := queryOne[decRow](ctx, conn, selectDecByQN, uniqsym.ConvertToString(qn))
+	row, err := db.QueryOne[decRow](ctx, conn, selectDecByQN, uniqsym.ConvertToString(qn))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DecRec{}, descterm.ErrTermMissing
@@ -75,7 +76,7 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	if len(ids) == 0 {
 		return []descterm.DecRec{}, nil
 	}
-	ids = slice.Unique(ids)
+	ids = libcore.Unique(ids)
 	termIDs := make([]string, len(ids))
 	for i, id := range ids {
 		if id.IsEmpty() {

@@ -18,6 +18,7 @@ import (
 	"orglang/go-engine/internal/pool/ent/termsig"
 	"orglang/go-engine/internal/pool/ent/typedef"
 	"orglang/go-engine/internal/pool/ent/typeexpr"
+	"orglang/go-engine/internal/pool/ent/typesig"
 	"sync"
 
 	"entgo.io/ent"
@@ -42,6 +43,7 @@ const (
 	TypeTermSig  = "TermSig"
 	TypeTypeDef  = "TypeDef"
 	TypeTypeExpr = "TypeExpr"
+	TypeTypeSig  = "TypeSig"
 )
 
 // DescBindMutation represents an operation that mutates the DescBind nodes in the graph.
@@ -3710,6 +3712,8 @@ type TypeDefMutation struct {
 	typ           string
 	id            *string
 	desc_id       *string
+	sig_ck        *int64
+	addsig_ck     *int64
 	expr_ck       *int64
 	addexpr_ck    *int64
 	clearedFields map[string]struct{}
@@ -3858,6 +3862,76 @@ func (m *TypeDefMutation) ResetDescID() {
 	m.desc_id = nil
 }
 
+// SetSigCk sets the "sig_ck" field.
+func (m *TypeDefMutation) SetSigCk(i int64) {
+	m.sig_ck = &i
+	m.addsig_ck = nil
+}
+
+// SigCk returns the value of the "sig_ck" field in the mutation.
+func (m *TypeDefMutation) SigCk() (r int64, exists bool) {
+	v := m.sig_ck
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldSigCk returns the old "sig_ck" field's value of the TypeDef entity.
+// If the TypeDef object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TypeDefMutation) OldSigCk(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldSigCk is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldSigCk requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldSigCk: %w", err)
+	}
+	return oldValue.SigCk, nil
+}
+
+// AddSigCk adds i to the "sig_ck" field.
+func (m *TypeDefMutation) AddSigCk(i int64) {
+	if m.addsig_ck != nil {
+		*m.addsig_ck += i
+	} else {
+		m.addsig_ck = &i
+	}
+}
+
+// AddedSigCk returns the value that was added to the "sig_ck" field in this mutation.
+func (m *TypeDefMutation) AddedSigCk() (r int64, exists bool) {
+	v := m.addsig_ck
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ClearSigCk clears the value of the "sig_ck" field.
+func (m *TypeDefMutation) ClearSigCk() {
+	m.sig_ck = nil
+	m.addsig_ck = nil
+	m.clearedFields[typedef.FieldSigCk] = struct{}{}
+}
+
+// SigCkCleared returns if the "sig_ck" field was cleared in this mutation.
+func (m *TypeDefMutation) SigCkCleared() bool {
+	_, ok := m.clearedFields[typedef.FieldSigCk]
+	return ok
+}
+
+// ResetSigCk resets all changes to the "sig_ck" field.
+func (m *TypeDefMutation) ResetSigCk() {
+	m.sig_ck = nil
+	m.addsig_ck = nil
+	delete(m.clearedFields, typedef.FieldSigCk)
+}
+
 // SetExprCk sets the "expr_ck" field.
 func (m *TypeDefMutation) SetExprCk(i int64) {
 	m.expr_ck = &i
@@ -3908,10 +3982,24 @@ func (m *TypeDefMutation) AddedExprCk() (r int64, exists bool) {
 	return *v, true
 }
 
+// ClearExprCk clears the value of the "expr_ck" field.
+func (m *TypeDefMutation) ClearExprCk() {
+	m.expr_ck = nil
+	m.addexpr_ck = nil
+	m.clearedFields[typedef.FieldExprCk] = struct{}{}
+}
+
+// ExprCkCleared returns if the "expr_ck" field was cleared in this mutation.
+func (m *TypeDefMutation) ExprCkCleared() bool {
+	_, ok := m.clearedFields[typedef.FieldExprCk]
+	return ok
+}
+
 // ResetExprCk resets all changes to the "expr_ck" field.
 func (m *TypeDefMutation) ResetExprCk() {
 	m.expr_ck = nil
 	m.addexpr_ck = nil
+	delete(m.clearedFields, typedef.FieldExprCk)
 }
 
 // Where appends a list predicates to the TypeDefMutation builder.
@@ -3948,9 +4036,12 @@ func (m *TypeDefMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *TypeDefMutation) Fields() []string {
-	fields := make([]string, 0, 2)
+	fields := make([]string, 0, 3)
 	if m.desc_id != nil {
 		fields = append(fields, typedef.FieldDescID)
+	}
+	if m.sig_ck != nil {
+		fields = append(fields, typedef.FieldSigCk)
 	}
 	if m.expr_ck != nil {
 		fields = append(fields, typedef.FieldExprCk)
@@ -3965,6 +4056,8 @@ func (m *TypeDefMutation) Field(name string) (ent.Value, bool) {
 	switch name {
 	case typedef.FieldDescID:
 		return m.DescID()
+	case typedef.FieldSigCk:
+		return m.SigCk()
 	case typedef.FieldExprCk:
 		return m.ExprCk()
 	}
@@ -3978,6 +4071,8 @@ func (m *TypeDefMutation) OldField(ctx context.Context, name string) (ent.Value,
 	switch name {
 	case typedef.FieldDescID:
 		return m.OldDescID(ctx)
+	case typedef.FieldSigCk:
+		return m.OldSigCk(ctx)
 	case typedef.FieldExprCk:
 		return m.OldExprCk(ctx)
 	}
@@ -3996,6 +4091,13 @@ func (m *TypeDefMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetDescID(v)
 		return nil
+	case typedef.FieldSigCk:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetSigCk(v)
+		return nil
 	case typedef.FieldExprCk:
 		v, ok := value.(int64)
 		if !ok {
@@ -4011,6 +4113,9 @@ func (m *TypeDefMutation) SetField(name string, value ent.Value) error {
 // this mutation.
 func (m *TypeDefMutation) AddedFields() []string {
 	var fields []string
+	if m.addsig_ck != nil {
+		fields = append(fields, typedef.FieldSigCk)
+	}
 	if m.addexpr_ck != nil {
 		fields = append(fields, typedef.FieldExprCk)
 	}
@@ -4022,6 +4127,8 @@ func (m *TypeDefMutation) AddedFields() []string {
 // was not set, or was not defined in the schema.
 func (m *TypeDefMutation) AddedField(name string) (ent.Value, bool) {
 	switch name {
+	case typedef.FieldSigCk:
+		return m.AddedSigCk()
 	case typedef.FieldExprCk:
 		return m.AddedExprCk()
 	}
@@ -4033,6 +4140,13 @@ func (m *TypeDefMutation) AddedField(name string) (ent.Value, bool) {
 // type.
 func (m *TypeDefMutation) AddField(name string, value ent.Value) error {
 	switch name {
+	case typedef.FieldSigCk:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddSigCk(v)
+		return nil
 	case typedef.FieldExprCk:
 		v, ok := value.(int64)
 		if !ok {
@@ -4047,7 +4161,14 @@ func (m *TypeDefMutation) AddField(name string, value ent.Value) error {
 // ClearedFields returns all nullable fields that were cleared during this
 // mutation.
 func (m *TypeDefMutation) ClearedFields() []string {
-	return nil
+	var fields []string
+	if m.FieldCleared(typedef.FieldSigCk) {
+		fields = append(fields, typedef.FieldSigCk)
+	}
+	if m.FieldCleared(typedef.FieldExprCk) {
+		fields = append(fields, typedef.FieldExprCk)
+	}
+	return fields
 }
 
 // FieldCleared returns a boolean indicating if a field with the given name was
@@ -4060,6 +4181,14 @@ func (m *TypeDefMutation) FieldCleared(name string) bool {
 // ClearField clears the value of the field with the given name. It returns an
 // error if the field is not defined in the schema.
 func (m *TypeDefMutation) ClearField(name string) error {
+	switch name {
+	case typedef.FieldSigCk:
+		m.ClearSigCk()
+		return nil
+	case typedef.FieldExprCk:
+		m.ClearExprCk()
+		return nil
+	}
 	return fmt.Errorf("unknown TypeDef nullable field %s", name)
 }
 
@@ -4069,6 +4198,9 @@ func (m *TypeDefMutation) ResetField(name string) error {
 	switch name {
 	case typedef.FieldDescID:
 		m.ResetDescID()
+		return nil
+	case typedef.FieldSigCk:
+		m.ResetSigCk()
 		return nil
 	case typedef.FieldExprCk:
 		m.ResetExprCk()
@@ -4654,4 +4786,442 @@ func (m *TypeExprMutation) ClearEdge(name string) error {
 // It returns an error if the edge is not defined in the schema.
 func (m *TypeExprMutation) ResetEdge(name string) error {
 	return fmt.Errorf("unknown TypeExpr edge %s", name)
+}
+
+// TypeSigMutation represents an operation that mutates the TypeSig nodes in the graph.
+type TypeSigMutation struct {
+	config
+	op            Op
+	typ           string
+	id            *int64
+	kind          *int16
+	addkind       *int16
+	spec          *jsontext.Value
+	appendspec    jsontext.Value
+	clearedFields map[string]struct{}
+	done          bool
+	oldValue      func(context.Context) (*TypeSig, error)
+	predicates    []predicate.TypeSig
+}
+
+var _ ent.Mutation = (*TypeSigMutation)(nil)
+
+// typesigOption allows management of the mutation configuration using functional options.
+type typesigOption func(*TypeSigMutation)
+
+// newTypeSigMutation creates new mutation for the TypeSig entity.
+func newTypeSigMutation(c config, op Op, opts ...typesigOption) *TypeSigMutation {
+	m := &TypeSigMutation{
+		config:        c,
+		op:            op,
+		typ:           TypeTypeSig,
+		clearedFields: make(map[string]struct{}),
+	}
+	for _, opt := range opts {
+		opt(m)
+	}
+	return m
+}
+
+// withTypeSigID sets the ID field of the mutation.
+func withTypeSigID(id int64) typesigOption {
+	return func(m *TypeSigMutation) {
+		var (
+			err   error
+			once  sync.Once
+			value *TypeSig
+		)
+		m.oldValue = func(ctx context.Context) (*TypeSig, error) {
+			once.Do(func() {
+				if m.done {
+					err = errors.New("querying old values post mutation is not allowed")
+				} else {
+					value, err = m.Client().TypeSig.Get(ctx, id)
+				}
+			})
+			return value, err
+		}
+		m.id = &id
+	}
+}
+
+// withTypeSig sets the old TypeSig of the mutation.
+func withTypeSig(node *TypeSig) typesigOption {
+	return func(m *TypeSigMutation) {
+		m.oldValue = func(context.Context) (*TypeSig, error) {
+			return node, nil
+		}
+		m.id = &node.ID
+	}
+}
+
+// Client returns a new `ent.Client` from the mutation. If the mutation was
+// executed in a transaction (ent.Tx), a transactional client is returned.
+func (m TypeSigMutation) Client() *Client {
+	client := &Client{config: m.config}
+	client.init()
+	return client
+}
+
+// Tx returns an `ent.Tx` for mutations that were executed in transactions;
+// it returns an error otherwise.
+func (m TypeSigMutation) Tx() (*Tx, error) {
+	if _, ok := m.driver.(*txDriver); !ok {
+		return nil, errors.New("ent: mutation is not running in a transaction")
+	}
+	tx := &Tx{config: m.config}
+	tx.init()
+	return tx, nil
+}
+
+// SetID sets the value of the id field. Note that this
+// operation is only accepted on creation of TypeSig entities.
+func (m *TypeSigMutation) SetID(id int64) {
+	m.id = &id
+}
+
+// ID returns the ID value in the mutation. Note that the ID is only available
+// if it was provided to the builder or after it was returned from the database.
+func (m *TypeSigMutation) ID() (id int64, exists bool) {
+	if m.id == nil {
+		return
+	}
+	return *m.id, true
+}
+
+// IDs queries the database and returns the entity ids that match the mutation's predicate.
+// That means, if the mutation is applied within a transaction with an isolation level such
+// as sql.LevelSerializable, the returned ids match the ids of the rows that will be updated
+// or updated by the mutation.
+func (m *TypeSigMutation) IDs(ctx context.Context) ([]int64, error) {
+	switch {
+	case m.op.Is(OpUpdateOne | OpDeleteOne):
+		id, exists := m.ID()
+		if exists {
+			return []int64{id}, nil
+		}
+		fallthrough
+	case m.op.Is(OpUpdate | OpDelete):
+		return m.Client().TypeSig.Query().Where(m.predicates...).IDs(ctx)
+	default:
+		return nil, fmt.Errorf("IDs is not allowed on %s operations", m.op)
+	}
+}
+
+// SetKind sets the "kind" field.
+func (m *TypeSigMutation) SetKind(i int16) {
+	m.kind = &i
+	m.addkind = nil
+}
+
+// Kind returns the value of the "kind" field in the mutation.
+func (m *TypeSigMutation) Kind() (r int16, exists bool) {
+	v := m.kind
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldKind returns the old "kind" field's value of the TypeSig entity.
+// If the TypeSig object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TypeSigMutation) OldKind(ctx context.Context) (v int16, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldKind is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldKind requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldKind: %w", err)
+	}
+	return oldValue.Kind, nil
+}
+
+// AddKind adds i to the "kind" field.
+func (m *TypeSigMutation) AddKind(i int16) {
+	if m.addkind != nil {
+		*m.addkind += i
+	} else {
+		m.addkind = &i
+	}
+}
+
+// AddedKind returns the value that was added to the "kind" field in this mutation.
+func (m *TypeSigMutation) AddedKind() (r int16, exists bool) {
+	v := m.addkind
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetKind resets all changes to the "kind" field.
+func (m *TypeSigMutation) ResetKind() {
+	m.kind = nil
+	m.addkind = nil
+}
+
+// SetSpec sets the "spec" field.
+func (m *TypeSigMutation) SetSpec(j jsontext.Value) {
+	m.spec = &j
+	m.appendspec = nil
+}
+
+// Spec returns the value of the "spec" field in the mutation.
+func (m *TypeSigMutation) Spec() (r jsontext.Value, exists bool) {
+	v := m.spec
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldSpec returns the old "spec" field's value of the TypeSig entity.
+// If the TypeSig object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TypeSigMutation) OldSpec(ctx context.Context) (v jsontext.Value, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldSpec is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldSpec requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldSpec: %w", err)
+	}
+	return oldValue.Spec, nil
+}
+
+// AppendSpec adds j to the "spec" field.
+func (m *TypeSigMutation) AppendSpec(j jsontext.Value) {
+	m.appendspec = append(m.appendspec, j...)
+}
+
+// AppendedSpec returns the list of values that were appended to the "spec" field in this mutation.
+func (m *TypeSigMutation) AppendedSpec() (jsontext.Value, bool) {
+	if len(m.appendspec) == 0 {
+		return nil, false
+	}
+	return m.appendspec, true
+}
+
+// ResetSpec resets all changes to the "spec" field.
+func (m *TypeSigMutation) ResetSpec() {
+	m.spec = nil
+	m.appendspec = nil
+}
+
+// Where appends a list predicates to the TypeSigMutation builder.
+func (m *TypeSigMutation) Where(ps ...predicate.TypeSig) {
+	m.predicates = append(m.predicates, ps...)
+}
+
+// WhereP appends storage-level predicates to the TypeSigMutation builder. Using this method,
+// users can use type-assertion to append predicates that do not depend on any generated package.
+func (m *TypeSigMutation) WhereP(ps ...func(*sql.Selector)) {
+	p := make([]predicate.TypeSig, len(ps))
+	for i := range ps {
+		p[i] = ps[i]
+	}
+	m.Where(p...)
+}
+
+// Op returns the operation name.
+func (m *TypeSigMutation) Op() Op {
+	return m.op
+}
+
+// SetOp allows setting the mutation operation.
+func (m *TypeSigMutation) SetOp(op Op) {
+	m.op = op
+}
+
+// Type returns the node type of this mutation (TypeSig).
+func (m *TypeSigMutation) Type() string {
+	return m.typ
+}
+
+// Fields returns all fields that were changed during this mutation. Note that in
+// order to get all numeric fields that were incremented/decremented, call
+// AddedFields().
+func (m *TypeSigMutation) Fields() []string {
+	fields := make([]string, 0, 2)
+	if m.kind != nil {
+		fields = append(fields, typesig.FieldKind)
+	}
+	if m.spec != nil {
+		fields = append(fields, typesig.FieldSpec)
+	}
+	return fields
+}
+
+// Field returns the value of a field with the given name. The second boolean
+// return value indicates that this field was not set, or was not defined in the
+// schema.
+func (m *TypeSigMutation) Field(name string) (ent.Value, bool) {
+	switch name {
+	case typesig.FieldKind:
+		return m.Kind()
+	case typesig.FieldSpec:
+		return m.Spec()
+	}
+	return nil, false
+}
+
+// OldField returns the old value of the field from the database. An error is
+// returned if the mutation operation is not UpdateOne, or the query to the
+// database failed.
+func (m *TypeSigMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
+	switch name {
+	case typesig.FieldKind:
+		return m.OldKind(ctx)
+	case typesig.FieldSpec:
+		return m.OldSpec(ctx)
+	}
+	return nil, fmt.Errorf("unknown TypeSig field %s", name)
+}
+
+// SetField sets the value of a field with the given name. It returns an error if
+// the field is not defined in the schema, or if the type mismatched the field
+// type.
+func (m *TypeSigMutation) SetField(name string, value ent.Value) error {
+	switch name {
+	case typesig.FieldKind:
+		v, ok := value.(int16)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetKind(v)
+		return nil
+	case typesig.FieldSpec:
+		v, ok := value.(jsontext.Value)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetSpec(v)
+		return nil
+	}
+	return fmt.Errorf("unknown TypeSig field %s", name)
+}
+
+// AddedFields returns all numeric fields that were incremented/decremented during
+// this mutation.
+func (m *TypeSigMutation) AddedFields() []string {
+	var fields []string
+	if m.addkind != nil {
+		fields = append(fields, typesig.FieldKind)
+	}
+	return fields
+}
+
+// AddedField returns the numeric value that was incremented/decremented on a field
+// with the given name. The second boolean return value indicates that this field
+// was not set, or was not defined in the schema.
+func (m *TypeSigMutation) AddedField(name string) (ent.Value, bool) {
+	switch name {
+	case typesig.FieldKind:
+		return m.AddedKind()
+	}
+	return nil, false
+}
+
+// AddField adds the value to the field with the given name. It returns an error if
+// the field is not defined in the schema, or if the type mismatched the field
+// type.
+func (m *TypeSigMutation) AddField(name string, value ent.Value) error {
+	switch name {
+	case typesig.FieldKind:
+		v, ok := value.(int16)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddKind(v)
+		return nil
+	}
+	return fmt.Errorf("unknown TypeSig numeric field %s", name)
+}
+
+// ClearedFields returns all nullable fields that were cleared during this
+// mutation.
+func (m *TypeSigMutation) ClearedFields() []string {
+	return nil
+}
+
+// FieldCleared returns a boolean indicating if a field with the given name was
+// cleared in this mutation.
+func (m *TypeSigMutation) FieldCleared(name string) bool {
+	_, ok := m.clearedFields[name]
+	return ok
+}
+
+// ClearField clears the value of the field with the given name. It returns an
+// error if the field is not defined in the schema.
+func (m *TypeSigMutation) ClearField(name string) error {
+	return fmt.Errorf("unknown TypeSig nullable field %s", name)
+}
+
+// ResetField resets all changes in the mutation for the field with the given name.
+// It returns an error if the field is not defined in the schema.
+func (m *TypeSigMutation) ResetField(name string) error {
+	switch name {
+	case typesig.FieldKind:
+		m.ResetKind()
+		return nil
+	case typesig.FieldSpec:
+		m.ResetSpec()
+		return nil
+	}
+	return fmt.Errorf("unknown TypeSig field %s", name)
+}
+
+// AddedEdges returns all edge names that were set/added in this mutation.
+func (m *TypeSigMutation) AddedEdges() []string {
+	edges := make([]string, 0, 0)
+	return edges
+}
+
+// AddedIDs returns all IDs (to other nodes) that were added for the given edge
+// name in this mutation.
+func (m *TypeSigMutation) AddedIDs(name string) []ent.Value {
+	return nil
+}
+
+// RemovedEdges returns all edge names that were removed in this mutation.
+func (m *TypeSigMutation) RemovedEdges() []string {
+	edges := make([]string, 0, 0)
+	return edges
+}
+
+// RemovedIDs returns all IDs (to other nodes) that were removed for the edge with
+// the given name in this mutation.
+func (m *TypeSigMutation) RemovedIDs(name string) []ent.Value {
+	return nil
+}
+
+// ClearedEdges returns all edge names that were cleared in this mutation.
+func (m *TypeSigMutation) ClearedEdges() []string {
+	edges := make([]string, 0, 0)
+	return edges
+}
+
+// EdgeCleared returns a boolean which indicates if the edge with the given name
+// was cleared in this mutation.
+func (m *TypeSigMutation) EdgeCleared(name string) bool {
+	return false
+}
+
+// ClearEdge clears the value of the edge with the given name. It returns an error
+// if that edge is not defined in the schema.
+func (m *TypeSigMutation) ClearEdge(name string) error {
+	return fmt.Errorf("unknown TypeSig unique edge %s", name)
+}
+
+// ResetEdge resets all changes to the edge with the given name in this mutation.
+// It returns an error if the edge is not defined in the schema.
+func (m *TypeSigMutation) ResetEdge(name string) error {
+	return fmt.Errorf("unknown TypeSig edge %s", name)
 }

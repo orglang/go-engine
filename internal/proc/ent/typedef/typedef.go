@@ -13,6 +13,8 @@ const (
 	FieldID = "type_id"
 	// FieldDescID holds the string denoting the desc_id field in the database.
 	FieldDescID = "desc_id"
+	// FieldSigCk holds the string denoting the sig_ck field in the database.
+	FieldSigCk = "sig_ck"
 	// FieldExprCk holds the string denoting the expr_ck field in the database.
 	FieldExprCk = "expr_ck"
 	// Table holds the table name of the typedef in the database.
@@ -23,6 +25,7 @@ const (
 var Columns = []string{
 	FieldID,
 	FieldDescID,
+	FieldSigCk,
 	FieldExprCk,
 }
 
@@ -47,6 +50,11 @@ func ByID(opts ...sql.OrderTermOption) OrderOption {
 // ByDescID orders the results by the desc_id field.
 func ByDescID(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldDescID, opts...).ToFunc()
+}
+
+// BySigCk orders the results by the sig_ck field.
+func BySigCk(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldSigCk, opts...).ToFunc()
 }
 
 // ByExprCk orders the results by the expr_ck field.

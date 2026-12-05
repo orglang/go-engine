@@ -20,6 +20,7 @@ import (
 	"orglang/go-engine/internal/pool/ent/termsig"
 	"orglang/go-engine/internal/pool/ent/typedef"
 	"orglang/go-engine/internal/pool/ent/typeexpr"
+	"orglang/go-engine/internal/pool/ent/typesig"
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect"
@@ -49,6 +50,8 @@ type Client struct {
 	TypeDef *TypeDefClient
 	// TypeExpr is the client for interacting with the TypeExpr builders.
 	TypeExpr *TypeExprClient
+	// TypeSig is the client for interacting with the TypeSig builders.
+	TypeSig *TypeSigClient
 }
 
 // NewClient creates a new client configured with the given options.
@@ -69,6 +72,7 @@ func (c *Client) init() {
 	c.TermSig = NewTermSigClient(c.config)
 	c.TypeDef = NewTypeDefClient(c.config)
 	c.TypeExpr = NewTypeExprClient(c.config)
+	c.TypeSig = NewTypeSigClient(c.config)
 }
 
 type (
@@ -170,6 +174,7 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 		TermSig:  NewTermSigClient(cfg),
 		TypeDef:  NewTypeDefClient(cfg),
 		TypeExpr: NewTypeExprClient(cfg),
+		TypeSig:  NewTypeSigClient(cfg),
 	}, nil
 }
 
@@ -198,6 +203,7 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 		TermSig:  NewTermSigClient(cfg),
 		TypeDef:  NewTypeDefClient(cfg),
 		TypeExpr: NewTypeExprClient(cfg),
+		TypeSig:  NewTypeSigClient(cfg),
 	}, nil
 }
 
@@ -228,7 +234,7 @@ func (c *Client) Close() error {
 func (c *Client) Use(hooks ...Hook) {
 	for _, n := range []interface{ Use(...Hook) }{
 		c.DescBind, c.DescRoot, c.DescTerm, c.ExecComm, c.ExecEval, c.TermExpr,
-		c.TermSig, c.TypeDef, c.TypeExpr,
+		c.TermSig, c.TypeDef, c.TypeExpr, c.TypeSig,
 	} {
 		n.Use(hooks...)
 	}
@@ -239,7 +245,7 @@ func (c *Client) Use(hooks ...Hook) {
 func (c *Client) Intercept(interceptors ...Interceptor) {
 	for _, n := range []interface{ Intercept(...Interceptor) }{
 		c.DescBind, c.DescRoot, c.DescTerm, c.ExecComm, c.ExecEval, c.TermExpr,
-		c.TermSig, c.TypeDef, c.TypeExpr,
+		c.TermSig, c.TypeDef, c.TypeExpr, c.TypeSig,
 	} {
 		n.Intercept(interceptors...)
 	}
@@ -266,6 +272,8 @@ func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 		return c.TypeDef.mutate(ctx, m)
 	case *TypeExprMutation:
 		return c.TypeExpr.mutate(ctx, m)
+	case *TypeSigMutation:
+		return c.TypeSig.mutate(ctx, m)
 	default:
 		return nil, fmt.Errorf("ent: unknown mutation type %T", m)
 	}
@@ -1468,14 +1476,147 @@ func (c *TypeExprClient) mutate(ctx context.Context, m *TypeExprMutation) (Value
 	}
 }
 
+// TypeSigClient is a client for the TypeSig schema.
+type TypeSigClient struct {
+	config
+}
+
+// NewTypeSigClient returns a client for the TypeSig from the given config.
+func NewTypeSigClient(c config) *TypeSigClient {
+	return &TypeSigClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `typesig.Hooks(f(g(h())))`.
+func (c *TypeSigClient) Use(hooks ...Hook) {
+	c.hooks.TypeSig = append(c.hooks.TypeSig, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `typesig.Intercept(f(g(h())))`.
+func (c *TypeSigClient) Intercept(interceptors ...Interceptor) {
+	c.inters.TypeSig = append(c.inters.TypeSig, interceptors...)
+}
+
+// Create returns a builder for creating a TypeSig entity.
+func (c *TypeSigClient) Create() *TypeSigCreate {
+	mutation := newTypeSigMutation(c.config, OpCreate)
+	return &TypeSigCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of TypeSig entities.
+func (c *TypeSigClient) CreateBulk(builders ...*TypeSigCreate) *TypeSigCreateBulk {
+	return &TypeSigCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *TypeSigClient) MapCreateBulk(slice any, setFunc func(*TypeSigCreate, int)) *TypeSigCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &TypeSigCreateBulk{err: fmt.Errorf("calling to TypeSigClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*TypeSigCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &TypeSigCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for TypeSig.
+func (c *TypeSigClient) Update() *TypeSigUpdate {
+	mutation := newTypeSigMutation(c.config, OpUpdate)
+	return &TypeSigUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *TypeSigClient) UpdateOne(_m *TypeSig) *TypeSigUpdateOne {
+	mutation := newTypeSigMutation(c.config, OpUpdateOne, withTypeSig(_m))
+	return &TypeSigUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *TypeSigClient) UpdateOneID(id int64) *TypeSigUpdateOne {
+	mutation := newTypeSigMutation(c.config, OpUpdateOne, withTypeSigID(id))
+	return &TypeSigUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for TypeSig.
+func (c *TypeSigClient) Delete() *TypeSigDelete {
+	mutation := newTypeSigMutation(c.config, OpDelete)
+	return &TypeSigDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *TypeSigClient) DeleteOne(_m *TypeSig) *TypeSigDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *TypeSigClient) DeleteOneID(id int64) *TypeSigDeleteOne {
+	builder := c.Delete().Where(typesig.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &TypeSigDeleteOne{builder}
+}
+
+// Query returns a query builder for TypeSig.
+func (c *TypeSigClient) Query() *TypeSigQuery {
+	return &TypeSigQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeTypeSig},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a TypeSig entity by its id.
+func (c *TypeSigClient) Get(ctx context.Context, id int64) (*TypeSig, error) {
+	return c.Query().Where(typesig.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *TypeSigClient) GetX(ctx context.Context, id int64) *TypeSig {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// Hooks returns the client hooks.
+func (c *TypeSigClient) Hooks() []Hook {
+	return c.hooks.TypeSig
+}
+
+// Interceptors returns the client interceptors.
+func (c *TypeSigClient) Interceptors() []Interceptor {
+	return c.inters.TypeSig
+}
+
+func (c *TypeSigClient) mutate(ctx context.Context, m *TypeSigMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&TypeSigCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&TypeSigUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&TypeSigUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&TypeSigDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown TypeSig mutation op: %q", m.Op())
+	}
+}
+
 // hooks and interceptors per client, for fast access.
 type (
 	hooks struct {
 		DescBind, DescRoot, DescTerm, ExecComm, ExecEval, TermExpr, TermSig, TypeDef,
-		TypeExpr []ent.Hook
+		TypeExpr, TypeSig []ent.Hook
 	}
 	inters struct {
 		DescBind, DescRoot, DescTerm, ExecComm, ExecEval, TermExpr, TermSig, TypeDef,
-		TypeExpr []ent.Interceptor
+		TypeExpr, TypeSig []ent.Interceptor
 	}
 )

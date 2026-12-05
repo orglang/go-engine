@@ -15,6 +15,7 @@ import (
 	"orglang/go-engine/internal/pool/ent/termsig"
 	"orglang/go-engine/internal/pool/ent/typedef"
 	"orglang/go-engine/internal/pool/ent/typeexpr"
+	"orglang/go-engine/internal/pool/ent/typesig"
 	"reflect"
 	"sync"
 
@@ -90,6 +91,7 @@ func checkColumn(t, c string) error {
 			termsig.Table:  termsig.ValidColumn,
 			typedef.Table:  typedef.ValidColumn,
 			typeexpr.Table: typeexpr.ValidColumn,
+			typesig.Table:  typesig.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

@@ -32,3 +32,6 @@ type TypeDef func(*sql.Selector)
 
 // TypeExpr is the predicate function for typeexpr builders.
 type TypeExpr func(*sql.Selector)
+
+// TypeSig is the predicate function for typesig builders.
+type TypeSig func(*sql.Selector)

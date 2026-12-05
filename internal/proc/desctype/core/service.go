@@ -6,10 +6,10 @@ import (
 )
 
 type service struct {
-	decRepo DecRepo
-	sigRepo SigRepo
+	decRepo      DecRepo
+	sigRepo      SigRepo
 	descRootRepo descroot.Repo
-	transactor tx.Transactor
+	transactor   tx.Transactor
 }
 
 func NewService(decRepo DecRepo, sigRepo SigRepo, rootRepo descroot.Repo, transactor tx.Transactor) API {

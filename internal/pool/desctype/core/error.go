@@ -9,7 +9,7 @@ import (
 
 var (
 	ErrTypeMissing = errors.New("type does not exist")
-	ErrDecMissing = errors.New("type has no Declaration")
+	ErrDecMissing  = errors.New("type has no Declaration")
 )
 
 func ErrTypeMissingByID(id identity.ADT) error {

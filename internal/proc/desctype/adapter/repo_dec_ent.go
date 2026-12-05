@@ -6,9 +6,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	contkey "orglang/go-engine/internal/adt/contkey/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
@@ -18,9 +18,9 @@ import (
 type decRow struct {
 	TypeID string `db:"type_id"`
 	DescID string `db:"desc_id"`
-	DescRN int64 `db:"desc_rn"`
+	DescRN int64  `db:"desc_rn"`
 	TypeQN string `db:"type_qn"`
-	SigCK int64 `db:"sig_ck"`
+	SigCK  int64  `db:"sig_ck"`
 }
 
 func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, rec desctype.DecRec) error {
@@ -125,10 +125,10 @@ func decRowToRec(row decRow) (desctype.DecRec, error) {
 	return desctype.DecRec{
 		TypeRef: desctype.TypeRef{
 			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)},
-			TypeID: id,
+			TypeID:  id,
 		},
 		TypeQN: qn,
-		SigCK: contkey.ADT(row.SigCK),
+		SigCK:  contkey.ADT(row.SigCK),
 	}, nil
 }
 

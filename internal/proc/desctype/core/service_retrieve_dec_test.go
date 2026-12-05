@@ -9,8 +9,8 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/typevar"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
+	"orglang/go-engine/internal/adt/typevar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 )
@@ -37,7 +37,9 @@ func (r snapshotTestDecRepo) GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (
 	return r.rec, r.err
 }
 func (r snapshotTestDecRepo) GetDecsByIDs(context.Context, tx.Conn, []identity.ADT) ([]DecRec, error) {
-	if r.err != nil { return nil, r.err }
+	if r.err != nil {
+		return nil, r.err
+	}
 	return []DecRec{r.rec}, nil
 }
 
@@ -51,35 +53,53 @@ func (r snapshotTestSigRepo) AddSig(context.Context, tx.Conn, contkey.ADT, types
 	return nil
 }
 func (r snapshotTestSigRepo) GetSigByCK(_ context.Context, _ tx.Conn, key contkey.ADT) (typesig.SigRec, error) {
-	if r.key != 0 && key != r.key { return typesig.SigRec{}, errors.New("unexpected signature key") }
+	if r.key != 0 && key != r.key {
+		return typesig.SigRec{}, errors.New("unexpected signature key")
+	}
 	return r.rec, r.err
 }
 
 func TestRetrieveDecSnapshot(t *testing.T) {
 	id, descID := identity.New(), identity.New()
 	qn, err := uniqsym.ConvertFromString("sample.widget")
-	if err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
 	sig, err := typesig.NewSigRec(symbol.ADT("Widget"), []typevar.VarRec{{Name: symbol.ADT("A")}})
-	if err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
 	key, _, err := typesig.ContentKey(sig.TypeName, sig.Vars)
-	if err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
 	rec := DecRec{
 		TypeRef: TypeRef{RootRef: descroot.RootRef{DescID: descID, DescRN: 3}, TypeID: id},
-		TypeQN: qn, SigCK: key,
+		TypeQN:  qn, SigCK: key,
 	}
 	api := NewService(snapshotTestDecRepo{rec: rec}, snapshotTestSigRepo{rec: sig, key: key}, nil, snapshotTestTransactor{})
 
 	got, err := api.RetrieveDecSnapByID(context.Background(), id)
-	if err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
 	if got.TypeID != id || got.SigCK != key || got.Sig.TypeName != sig.TypeName || len(got.Sig.Vars) != 1 || got.Sig.Vars[0].Name != symbol.ADT("A") {
 		t.Fatalf("unexpected declaration snapshot: %#v", got)
 	}
 	byQN, err := api.RetrieveDecSnapByQN(context.Background(), qn)
-	if err != nil { t.Fatal(err) }
-	if byQN.TypeID != id { t.Fatalf("snapshot TypeID = %v, want %v", byQN.TypeID, id) }
+	if err != nil {
+		t.Fatal(err)
+	}
+	if byQN.TypeID != id {
+		t.Fatalf("snapshot TypeID = %v, want %v", byQN.TypeID, id)
+	}
 	many, err := api.RetrieveDecSnapsByIDs(context.Background(), []identity.ADT{id})
-	if err != nil { t.Fatal(err) }
-	if len(many) != 1 || many[0].SigCK != key { t.Fatalf("unexpected snapshots: %#v", many) }
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(many) != 1 || many[0].SigCK != key {
+		t.Fatalf("unexpected snapshots: %#v", many)
+	}
 }
 
 func TestRetrieveDecSnapshotPropagatesSignatureError(t *testing.T) {
@@ -87,5 +107,7 @@ func TestRetrieveDecSnapshotPropagatesSignatureError(t *testing.T) {
 	rec := DecRec{SigCK: 17}
 	api := NewService(snapshotTestDecRepo{rec: rec}, snapshotTestSigRepo{err: wantErr}, nil, snapshotTestTransactor{})
 	_, err := api.RetrieveDecSnapByID(context.Background(), identity.New())
-	if !errors.Is(err, wantErr) { t.Fatalf("error = %v, want %v", err, wantErr) }
+	if !errors.Is(err, wantErr) {
+		t.Fatalf("error = %v, want %v", err, wantErr)
+	}
 }

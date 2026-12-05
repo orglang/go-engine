@@ -30,6 +30,8 @@ type Tx struct {
 	TypeDef *TypeDefClient
 	// TypeExpr is the client for interacting with the TypeExpr builders.
 	TypeExpr *TypeExprClient
+	// TypeSig is the client for interacting with the TypeSig builders.
+	TypeSig *TypeSigClient
 
 	// lazily loaded.
 	client     *Client
@@ -170,6 +172,7 @@ func (tx *Tx) init() {
 	tx.TermSig = NewTermSigClient(tx.config)
 	tx.TypeDef = NewTypeDefClient(tx.config)
 	tx.TypeExpr = NewTypeExprClient(tx.config)
+	tx.TypeSig = NewTypeSigClient(tx.config)
 }
 
 // txDriver wraps the given dialect.Tx with a nop dialect.Driver implementation.

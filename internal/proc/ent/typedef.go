@@ -18,6 +18,8 @@ type TypeDef struct {
 	ID string `json:"id,omitempty"`
 	// DescID holds the value of the "desc_id" field.
 	DescID string `json:"desc_id,omitempty"`
+	// SigCk holds the value of the "sig_ck" field.
+	SigCk int64 `json:"sig_ck,omitempty"`
 	// ExprCk holds the value of the "expr_ck" field.
 	ExprCk       int64 `json:"expr_ck,omitempty"`
 	selectValues sql.SelectValues
@@ -28,7 +30,7 @@ func (*TypeDef) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case typedef.FieldExprCk:
+		case typedef.FieldSigCk, typedef.FieldExprCk:
 			values[i] = new(sql.NullInt64)
 		case typedef.FieldID, typedef.FieldDescID:
 			values[i] = new(sql.NullString)
@@ -58,6 +60,12 @@ func (_m *TypeDef) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field desc_id", values[i])
 			} else if value.Valid {
 				_m.DescID = value.String
+			}
+		case typedef.FieldSigCk:
+			if value, ok := values[i].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field sig_ck", values[i])
+			} else if value.Valid {
+				_m.SigCk = value.Int64
 			}
 		case typedef.FieldExprCk:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
@@ -103,6 +111,9 @@ func (_m *TypeDef) String() string {
 	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("desc_id=")
 	builder.WriteString(_m.DescID)
+	builder.WriteString(", ")
+	builder.WriteString("sig_ck=")
+	builder.WriteString(fmt.Sprintf("%v", _m.SigCk))
 	builder.WriteString(", ")
 	builder.WriteString("expr_ck=")
 	builder.WriteString(fmt.Sprintf("%v", _m.ExprCk))

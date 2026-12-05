@@ -41,6 +41,33 @@ func (_u *TypeDefUpdate) SetNillableDescID(v *string) *TypeDefUpdate {
 	return _u
 }
 
+// SetSigCk sets the "sig_ck" field.
+func (_u *TypeDefUpdate) SetSigCk(v int64) *TypeDefUpdate {
+	_u.mutation.ResetSigCk()
+	_u.mutation.SetSigCk(v)
+	return _u
+}
+
+// SetNillableSigCk sets the "sig_ck" field if the given value is not nil.
+func (_u *TypeDefUpdate) SetNillableSigCk(v *int64) *TypeDefUpdate {
+	if v != nil {
+		_u.SetSigCk(*v)
+	}
+	return _u
+}
+
+// AddSigCk adds value to the "sig_ck" field.
+func (_u *TypeDefUpdate) AddSigCk(v int64) *TypeDefUpdate {
+	_u.mutation.AddSigCk(v)
+	return _u
+}
+
+// ClearSigCk clears the value of the "sig_ck" field.
+func (_u *TypeDefUpdate) ClearSigCk() *TypeDefUpdate {
+	_u.mutation.ClearSigCk()
+	return _u
+}
+
 // SetExprCk sets the "expr_ck" field.
 func (_u *TypeDefUpdate) SetExprCk(v int64) *TypeDefUpdate {
 	_u.mutation.ResetExprCk()
@@ -59,6 +86,12 @@ func (_u *TypeDefUpdate) SetNillableExprCk(v *int64) *TypeDefUpdate {
 // AddExprCk adds value to the "expr_ck" field.
 func (_u *TypeDefUpdate) AddExprCk(v int64) *TypeDefUpdate {
 	_u.mutation.AddExprCk(v)
+	return _u
+}
+
+// ClearExprCk clears the value of the "expr_ck" field.
+func (_u *TypeDefUpdate) ClearExprCk() *TypeDefUpdate {
+	_u.mutation.ClearExprCk()
 	return _u
 }
 
@@ -106,11 +139,23 @@ func (_u *TypeDefUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.DescID(); ok {
 		_spec.SetField(typedef.FieldDescID, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.SigCk(); ok {
+		_spec.SetField(typedef.FieldSigCk, field.TypeInt64, value)
+	}
+	if value, ok := _u.mutation.AddedSigCk(); ok {
+		_spec.AddField(typedef.FieldSigCk, field.TypeInt64, value)
+	}
+	if _u.mutation.SigCkCleared() {
+		_spec.ClearField(typedef.FieldSigCk, field.TypeInt64)
+	}
 	if value, ok := _u.mutation.ExprCk(); ok {
 		_spec.SetField(typedef.FieldExprCk, field.TypeInt64, value)
 	}
 	if value, ok := _u.mutation.AddedExprCk(); ok {
 		_spec.AddField(typedef.FieldExprCk, field.TypeInt64, value)
+	}
+	if _u.mutation.ExprCkCleared() {
+		_spec.ClearField(typedef.FieldExprCk, field.TypeInt64)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
@@ -146,6 +191,33 @@ func (_u *TypeDefUpdateOne) SetNillableDescID(v *string) *TypeDefUpdateOne {
 	return _u
 }
 
+// SetSigCk sets the "sig_ck" field.
+func (_u *TypeDefUpdateOne) SetSigCk(v int64) *TypeDefUpdateOne {
+	_u.mutation.ResetSigCk()
+	_u.mutation.SetSigCk(v)
+	return _u
+}
+
+// SetNillableSigCk sets the "sig_ck" field if the given value is not nil.
+func (_u *TypeDefUpdateOne) SetNillableSigCk(v *int64) *TypeDefUpdateOne {
+	if v != nil {
+		_u.SetSigCk(*v)
+	}
+	return _u
+}
+
+// AddSigCk adds value to the "sig_ck" field.
+func (_u *TypeDefUpdateOne) AddSigCk(v int64) *TypeDefUpdateOne {
+	_u.mutation.AddSigCk(v)
+	return _u
+}
+
+// ClearSigCk clears the value of the "sig_ck" field.
+func (_u *TypeDefUpdateOne) ClearSigCk() *TypeDefUpdateOne {
+	_u.mutation.ClearSigCk()
+	return _u
+}
+
 // SetExprCk sets the "expr_ck" field.
 func (_u *TypeDefUpdateOne) SetExprCk(v int64) *TypeDefUpdateOne {
 	_u.mutation.ResetExprCk()
@@ -164,6 +236,12 @@ func (_u *TypeDefUpdateOne) SetNillableExprCk(v *int64) *TypeDefUpdateOne {
 // AddExprCk adds value to the "expr_ck" field.
 func (_u *TypeDefUpdateOne) AddExprCk(v int64) *TypeDefUpdateOne {
 	_u.mutation.AddExprCk(v)
+	return _u
+}
+
+// ClearExprCk clears the value of the "expr_ck" field.
+func (_u *TypeDefUpdateOne) ClearExprCk() *TypeDefUpdateOne {
+	_u.mutation.ClearExprCk()
 	return _u
 }
 
@@ -241,11 +319,23 @@ func (_u *TypeDefUpdateOne) sqlSave(ctx context.Context) (_node *TypeDef, err er
 	if value, ok := _u.mutation.DescID(); ok {
 		_spec.SetField(typedef.FieldDescID, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.SigCk(); ok {
+		_spec.SetField(typedef.FieldSigCk, field.TypeInt64, value)
+	}
+	if value, ok := _u.mutation.AddedSigCk(); ok {
+		_spec.AddField(typedef.FieldSigCk, field.TypeInt64, value)
+	}
+	if _u.mutation.SigCkCleared() {
+		_spec.ClearField(typedef.FieldSigCk, field.TypeInt64)
+	}
 	if value, ok := _u.mutation.ExprCk(); ok {
 		_spec.SetField(typedef.FieldExprCk, field.TypeInt64, value)
 	}
 	if value, ok := _u.mutation.AddedExprCk(); ok {
 		_spec.AddField(typedef.FieldExprCk, field.TypeInt64, value)
+	}
+	if _u.mutation.ExprCkCleared() {
+		_spec.ClearField(typedef.FieldExprCk, field.TypeInt64)
 	}
 	_node = &TypeDef{config: _u.config}
 	_spec.Assign = _node.assignValues

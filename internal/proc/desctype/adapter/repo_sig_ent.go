@@ -19,7 +19,7 @@ import (
 )
 
 type sigRow struct {
-	Kind int16 `db:"kind"`
+	Kind int16  `db:"kind"`
 	Spec []byte `db:"spec"`
 }
 

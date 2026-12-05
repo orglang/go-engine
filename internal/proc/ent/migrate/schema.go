@@ -103,7 +103,8 @@ var (
 	ProcTypeDefsColumns = []*schema.Column{
 		{Name: "type_id", Type: field.TypeString},
 		{Name: "desc_id", Type: field.TypeString},
-		{Name: "expr_ck", Type: field.TypeInt64},
+		{Name: "sig_ck", Type: field.TypeInt64, Nullable: true},
+		{Name: "expr_ck", Type: field.TypeInt64, Nullable: true},
 	}
 	// ProcTypeDefsTable holds the schema information for the "proc_type_defs" table.
 	ProcTypeDefsTable = &schema.Table{
@@ -124,6 +125,18 @@ var (
 		Columns:    ProcTypeExprsColumns,
 		PrimaryKey: []*schema.Column{ProcTypeExprsColumns[0]},
 	}
+	// ProcTypeSigsColumns holds the columns for the "proc_type_sigs" table.
+	ProcTypeSigsColumns = []*schema.Column{
+		{Name: "sig_ck", Type: field.TypeInt64, Increment: true},
+		{Name: "kind", Type: field.TypeInt16},
+		{Name: "spec", Type: field.TypeJSON},
+	}
+	// ProcTypeSigsTable holds the schema information for the "proc_type_sigs" table.
+	ProcTypeSigsTable = &schema.Table{
+		Name:       "proc_type_sigs",
+		Columns:    ProcTypeSigsColumns,
+		PrimaryKey: []*schema.Column{ProcTypeSigsColumns[0]},
+	}
 	// Tables holds all the tables in the schema.
 	Tables = []*schema.Table{
 		ProcDescBindsTable,
@@ -135,6 +148,7 @@ var (
 		ProcTermSigsTable,
 		ProcTypeDefsTable,
 		ProcTypeExprsTable,
+		ProcTypeSigsTable,
 	}
 )
 
@@ -165,5 +179,8 @@ func init() {
 	}
 	ProcTypeExprsTable.Annotation = &entsql.Annotation{
 		Table: "proc_type_exprs",
+	}
+	ProcTypeSigsTable.Annotation = &entsql.Annotation{
+		Table: "proc_type_sigs",
 	}
 }

@@ -12,18 +12,36 @@ import (
 )
 
 var Package = do.Package(
-	do.Lazy[*repoEnt](func(i do.Injector) (*repoEnt,error) {
-		client,err:=do.Invoke[*ent.Client](i);if err!=nil{return nil,err}
-		log,err:=do.Invoke[*slog.Logger](i);if err!=nil{return nil,err}
-		return NewRepoEnt(client,log),nil
+	do.Lazy[*repoEnt](func(i do.Injector) (*repoEnt, error) {
+		client, err := do.Invoke[*ent.Client](i)
+		if err != nil {
+			return nil, err
+		}
+		log, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
+		return NewRepoEnt(client, log), nil
 	}),
-	do.Lazy[core.DecRepo](func(i do.Injector)(core.DecRepo,error){return do.Invoke[*repoEnt](i)}),
-	do.Lazy[core.SigRepo](func(i do.Injector)(core.SigRepo,error){return do.Invoke[*repoEnt](i)}),
-	do.Lazy[core.API](func(i do.Injector)(core.API,error){
-		dec,err:=do.Invoke[core.DecRepo](i);if err!=nil{return nil,err}
-		sig,err:=do.Invoke[core.SigRepo](i);if err!=nil{return nil,err}
-		root,err:=do.InvokeNamed[descroot.Repo](i,"pool-descroot");if err!=nil{return nil,err}
-		txr,err:=do.Invoke[tx.Transactor](i);if err!=nil{return nil,err}
-		return core.NewService(dec,sig,root,txr),nil
+	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*repoEnt](i) }),
+	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*repoEnt](i) }),
+	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
+		dec, err := do.Invoke[core.DecRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		sig, err := do.Invoke[core.SigRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		root, err := do.InvokeNamed[descroot.Repo](i, "pool-descroot")
+		if err != nil {
+			return nil, err
+		}
+		txr, err := do.Invoke[tx.Transactor](i)
+		if err != nil {
+			return nil, err
+		}
+		return core.NewService(dec, sig, root, txr), nil
 	}),
 )

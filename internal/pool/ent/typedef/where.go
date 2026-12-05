@@ -68,6 +68,11 @@ func DescID(v string) predicate.TypeDef {
 	return predicate.TypeDef(sql.FieldEQ(FieldDescID, v))
 }
 
+// SigCk applies equality check predicate on the "sig_ck" field. It's identical to SigCkEQ.
+func SigCk(v int64) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldEQ(FieldSigCk, v))
+}
+
 // ExprCk applies equality check predicate on the "expr_ck" field. It's identical to ExprCkEQ.
 func ExprCk(v int64) predicate.TypeDef {
 	return predicate.TypeDef(sql.FieldEQ(FieldExprCk, v))
@@ -138,6 +143,56 @@ func DescIDContainsFold(v string) predicate.TypeDef {
 	return predicate.TypeDef(sql.FieldContainsFold(FieldDescID, v))
 }
 
+// SigCkEQ applies the EQ predicate on the "sig_ck" field.
+func SigCkEQ(v int64) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldEQ(FieldSigCk, v))
+}
+
+// SigCkNEQ applies the NEQ predicate on the "sig_ck" field.
+func SigCkNEQ(v int64) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldNEQ(FieldSigCk, v))
+}
+
+// SigCkIn applies the In predicate on the "sig_ck" field.
+func SigCkIn(vs ...int64) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldIn(FieldSigCk, vs...))
+}
+
+// SigCkNotIn applies the NotIn predicate on the "sig_ck" field.
+func SigCkNotIn(vs ...int64) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldNotIn(FieldSigCk, vs...))
+}
+
+// SigCkGT applies the GT predicate on the "sig_ck" field.
+func SigCkGT(v int64) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldGT(FieldSigCk, v))
+}
+
+// SigCkGTE applies the GTE predicate on the "sig_ck" field.
+func SigCkGTE(v int64) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldGTE(FieldSigCk, v))
+}
+
+// SigCkLT applies the LT predicate on the "sig_ck" field.
+func SigCkLT(v int64) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldLT(FieldSigCk, v))
+}
+
+// SigCkLTE applies the LTE predicate on the "sig_ck" field.
+func SigCkLTE(v int64) predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldLTE(FieldSigCk, v))
+}
+
+// SigCkIsNil applies the IsNil predicate on the "sig_ck" field.
+func SigCkIsNil() predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldIsNull(FieldSigCk))
+}
+
+// SigCkNotNil applies the NotNil predicate on the "sig_ck" field.
+func SigCkNotNil() predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldNotNull(FieldSigCk))
+}
+
 // ExprCkEQ applies the EQ predicate on the "expr_ck" field.
 func ExprCkEQ(v int64) predicate.TypeDef {
 	return predicate.TypeDef(sql.FieldEQ(FieldExprCk, v))
@@ -176,6 +231,16 @@ func ExprCkLT(v int64) predicate.TypeDef {
 // ExprCkLTE applies the LTE predicate on the "expr_ck" field.
 func ExprCkLTE(v int64) predicate.TypeDef {
 	return predicate.TypeDef(sql.FieldLTE(FieldExprCk, v))
+}
+
+// ExprCkIsNil applies the IsNil predicate on the "expr_ck" field.
+func ExprCkIsNil() predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldIsNull(FieldExprCk))
+}
+
+// ExprCkNotNil applies the NotNil predicate on the "expr_ck" field.
+func ExprCkNotNil() predicate.TypeDef {
+	return predicate.TypeDef(sql.FieldNotNull(FieldExprCk))
 }
 
 // And groups predicates with the AND operator between them.

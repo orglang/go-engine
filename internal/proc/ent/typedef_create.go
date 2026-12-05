@@ -28,9 +28,31 @@ func (_c *TypeDefCreate) SetDescID(v string) *TypeDefCreate {
 	return _c
 }
 
+// SetSigCk sets the "sig_ck" field.
+func (_c *TypeDefCreate) SetSigCk(v int64) *TypeDefCreate {
+	_c.mutation.SetSigCk(v)
+	return _c
+}
+
+// SetNillableSigCk sets the "sig_ck" field if the given value is not nil.
+func (_c *TypeDefCreate) SetNillableSigCk(v *int64) *TypeDefCreate {
+	if v != nil {
+		_c.SetSigCk(*v)
+	}
+	return _c
+}
+
 // SetExprCk sets the "expr_ck" field.
 func (_c *TypeDefCreate) SetExprCk(v int64) *TypeDefCreate {
 	_c.mutation.SetExprCk(v)
+	return _c
+}
+
+// SetNillableExprCk sets the "expr_ck" field if the given value is not nil.
+func (_c *TypeDefCreate) SetNillableExprCk(v *int64) *TypeDefCreate {
+	if v != nil {
+		_c.SetExprCk(*v)
+	}
 	return _c
 }
 
@@ -77,9 +99,6 @@ func (_c *TypeDefCreate) check() error {
 	if _, ok := _c.mutation.DescID(); !ok {
 		return &ValidationError{Name: "desc_id", err: errors.New(`ent: missing required field "TypeDef.desc_id"`)}
 	}
-	if _, ok := _c.mutation.ExprCk(); !ok {
-		return &ValidationError{Name: "expr_ck", err: errors.New(`ent: missing required field "TypeDef.expr_ck"`)}
-	}
 	return nil
 }
 
@@ -119,6 +138,10 @@ func (_c *TypeDefCreate) createSpec() (*TypeDef, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.DescID(); ok {
 		_spec.SetField(typedef.FieldDescID, field.TypeString, value)
 		_node.DescID = value
+	}
+	if value, ok := _c.mutation.SigCk(); ok {
+		_spec.SetField(typedef.FieldSigCk, field.TypeInt64, value)
+		_node.SigCk = value
 	}
 	if value, ok := _c.mutation.ExprCk(); ok {
 		_spec.SetField(typedef.FieldExprCk, field.TypeInt64, value)
@@ -188,6 +211,30 @@ func (u *TypeDefUpsert) UpdateDescID() *TypeDefUpsert {
 	return u
 }
 
+// SetSigCk sets the "sig_ck" field.
+func (u *TypeDefUpsert) SetSigCk(v int64) *TypeDefUpsert {
+	u.Set(typedef.FieldSigCk, v)
+	return u
+}
+
+// UpdateSigCk sets the "sig_ck" field to the value that was provided on create.
+func (u *TypeDefUpsert) UpdateSigCk() *TypeDefUpsert {
+	u.SetExcluded(typedef.FieldSigCk)
+	return u
+}
+
+// AddSigCk adds v to the "sig_ck" field.
+func (u *TypeDefUpsert) AddSigCk(v int64) *TypeDefUpsert {
+	u.Add(typedef.FieldSigCk, v)
+	return u
+}
+
+// ClearSigCk clears the value of the "sig_ck" field.
+func (u *TypeDefUpsert) ClearSigCk() *TypeDefUpsert {
+	u.SetNull(typedef.FieldSigCk)
+	return u
+}
+
 // SetExprCk sets the "expr_ck" field.
 func (u *TypeDefUpsert) SetExprCk(v int64) *TypeDefUpsert {
 	u.Set(typedef.FieldExprCk, v)
@@ -203,6 +250,12 @@ func (u *TypeDefUpsert) UpdateExprCk() *TypeDefUpsert {
 // AddExprCk adds v to the "expr_ck" field.
 func (u *TypeDefUpsert) AddExprCk(v int64) *TypeDefUpsert {
 	u.Add(typedef.FieldExprCk, v)
+	return u
+}
+
+// ClearExprCk clears the value of the "expr_ck" field.
+func (u *TypeDefUpsert) ClearExprCk() *TypeDefUpsert {
+	u.SetNull(typedef.FieldExprCk)
 	return u
 }
 
@@ -268,6 +321,34 @@ func (u *TypeDefUpsertOne) UpdateDescID() *TypeDefUpsertOne {
 	})
 }
 
+// SetSigCk sets the "sig_ck" field.
+func (u *TypeDefUpsertOne) SetSigCk(v int64) *TypeDefUpsertOne {
+	return u.Update(func(s *TypeDefUpsert) {
+		s.SetSigCk(v)
+	})
+}
+
+// AddSigCk adds v to the "sig_ck" field.
+func (u *TypeDefUpsertOne) AddSigCk(v int64) *TypeDefUpsertOne {
+	return u.Update(func(s *TypeDefUpsert) {
+		s.AddSigCk(v)
+	})
+}
+
+// UpdateSigCk sets the "sig_ck" field to the value that was provided on create.
+func (u *TypeDefUpsertOne) UpdateSigCk() *TypeDefUpsertOne {
+	return u.Update(func(s *TypeDefUpsert) {
+		s.UpdateSigCk()
+	})
+}
+
+// ClearSigCk clears the value of the "sig_ck" field.
+func (u *TypeDefUpsertOne) ClearSigCk() *TypeDefUpsertOne {
+	return u.Update(func(s *TypeDefUpsert) {
+		s.ClearSigCk()
+	})
+}
+
 // SetExprCk sets the "expr_ck" field.
 func (u *TypeDefUpsertOne) SetExprCk(v int64) *TypeDefUpsertOne {
 	return u.Update(func(s *TypeDefUpsert) {
@@ -286,6 +367,13 @@ func (u *TypeDefUpsertOne) AddExprCk(v int64) *TypeDefUpsertOne {
 func (u *TypeDefUpsertOne) UpdateExprCk() *TypeDefUpsertOne {
 	return u.Update(func(s *TypeDefUpsert) {
 		s.UpdateExprCk()
+	})
+}
+
+// ClearExprCk clears the value of the "expr_ck" field.
+func (u *TypeDefUpsertOne) ClearExprCk() *TypeDefUpsertOne {
+	return u.Update(func(s *TypeDefUpsert) {
+		s.ClearExprCk()
 	})
 }
 
@@ -517,6 +605,34 @@ func (u *TypeDefUpsertBulk) UpdateDescID() *TypeDefUpsertBulk {
 	})
 }
 
+// SetSigCk sets the "sig_ck" field.
+func (u *TypeDefUpsertBulk) SetSigCk(v int64) *TypeDefUpsertBulk {
+	return u.Update(func(s *TypeDefUpsert) {
+		s.SetSigCk(v)
+	})
+}
+
+// AddSigCk adds v to the "sig_ck" field.
+func (u *TypeDefUpsertBulk) AddSigCk(v int64) *TypeDefUpsertBulk {
+	return u.Update(func(s *TypeDefUpsert) {
+		s.AddSigCk(v)
+	})
+}
+
+// UpdateSigCk sets the "sig_ck" field to the value that was provided on create.
+func (u *TypeDefUpsertBulk) UpdateSigCk() *TypeDefUpsertBulk {
+	return u.Update(func(s *TypeDefUpsert) {
+		s.UpdateSigCk()
+	})
+}
+
+// ClearSigCk clears the value of the "sig_ck" field.
+func (u *TypeDefUpsertBulk) ClearSigCk() *TypeDefUpsertBulk {
+	return u.Update(func(s *TypeDefUpsert) {
+		s.ClearSigCk()
+	})
+}
+
 // SetExprCk sets the "expr_ck" field.
 func (u *TypeDefUpsertBulk) SetExprCk(v int64) *TypeDefUpsertBulk {
 	return u.Update(func(s *TypeDefUpsert) {
@@ -535,6 +651,13 @@ func (u *TypeDefUpsertBulk) AddExprCk(v int64) *TypeDefUpsertBulk {
 func (u *TypeDefUpsertBulk) UpdateExprCk() *TypeDefUpsertBulk {
 	return u.Update(func(s *TypeDefUpsert) {
 		s.UpdateExprCk()
+	})
+}
+
+// ClearExprCk clears the value of the "expr_ck" field.
+func (u *TypeDefUpsertBulk) ClearExprCk() *TypeDefUpsertBulk {
+	return u.Update(func(s *TypeDefUpsert) {
+		s.ClearExprCk()
 	})
 }
 

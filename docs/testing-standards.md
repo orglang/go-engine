@@ -1,8 +1,8 @@
 # Testing standards
 
-## Test design
+## Test organization
 
-Choose the test level based on the behavior and boundary being verified. Put each assertion at the lowest level that can prove the relevant behavior reliably. Add a test at a higher level only when it covers an additional boundary or risk; avoid repeating the same input/output matrix across levels.
+Choose the test level based on the behavior and boundary being verified. Put each test at the lowest level that can prove the behavior reliably. Add a test at a higher level only when it covers an additional boundary or risk; avoid repeating the same test cases across levels.
 
 ### Unit tests
 
@@ -30,7 +30,3 @@ Choose the test level based on the behavior and boundary being verified. Put eac
 
 - For shared Proc and Pool behavior, cover common invariants in both bounded contexts where their implementations can diverge. Keep context-specific behavior and differences explicit rather than forcing artificial symmetry.
 - For transaction atomicity, test orchestration and failure handling with fakes when that is sufficient; verify actual rollback or concurrency guarantees in `test/it` when they depend on PostgreSQL semantics.
-
-## Test organization
-
-- Put each test function in its own `*_test.go` file. Name the file after the behavior or scenario under test; keep shared test infrastructure in `main_test.go` when it is package-wide.

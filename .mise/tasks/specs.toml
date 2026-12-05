@@ -49,3 +49,4 @@ sources = [
   ".mise/tasks/specs.toml",
 ]
 outputs = []
+cache = { enabled = true, command_inputs = ["node --version", "npm --version"] }

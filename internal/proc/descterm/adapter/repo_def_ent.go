@@ -8,6 +8,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
@@ -33,7 +34,7 @@ func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	if ref.TermID.IsEmpty() {
 		return descterm.DefRec{}, identity.ErrEmpty
 	}
-	row, err := queryOne[defRow](ctx, conn, selectDefByID, ref.TermID.String())
+	row, err := db.QueryOne[defRow](ctx, conn, selectDefByID, ref.TermID.String())
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DefRec{}, descterm.ErrTermMissingByID(ref.TermID)

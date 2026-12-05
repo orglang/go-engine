@@ -129,10 +129,10 @@ func TestUnifiedReadAPI(t *testing.T) {
 func TestGetDefByIDReturnsMissingDefinition(t *testing.T) {
 	id, descID := identity.New(), identity.New()
 	qn, _ := uniqsym.ConvertFromString("example.term")
-	api := NewService(&testTermRepo{rec: TermRec{TermRef: TermRef{RootRef: descroot.RootRef{DescID: descID}, TermID: id}, TermQN: qn}}, &testDecRepo{}, &testSigRepo{}, &testDefRepo{err: ErrDefinitionMissing}, &testExprRepo{}, nil, nil, testTransactor{})
+	api := NewService(&testTermRepo{rec: TermRec{TermRef: TermRef{RootRef: descroot.RootRef{DescID: descID}, TermID: id}, TermQN: qn}}, &testDecRepo{}, &testSigRepo{}, &testDefRepo{err: ErrDefMissing}, &testExprRepo{}, nil, nil, testTransactor{})
 	_, e := api.RetrieveDefByID(context.Background(), id)
-	if !errors.Is(e, ErrDefinitionMissing) {
-		t.Fatalf("RetrieveDefByID() error = %v, want ErrDefinitionMissing", e)
+	if !errors.Is(e, ErrDefMissing) {
+		t.Fatalf("RetrieveDefByID() error = %v, want ErrDefMissing", e)
 	}
 }
 

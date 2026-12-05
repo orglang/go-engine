@@ -96,7 +96,7 @@ Keep operation parameters beside their contract or implementation until query ty
 - Export only what the composition root or another package needs to assemble the application.
 - Do not expose implementation details for consistency's sake or hypothetical reuse.
 
-## Dependency management
+## Wiring (DI)
 
 - Keep dependencies pointing inward: core owns the ports; adapters implement them.
 - Adapters may depend on the core packages whose ports they implement. Core packages must not import adapters.
@@ -105,12 +105,10 @@ Keep operation parameters beside their contract or implementation until query ty
 
 - When renaming generated-code inputs, update generator configuration and regenerate outputs rather than editing generated code by hand.
 
-## Change verification
-
-- Do not change architecture or public APIs merely to make filenames uniform.
-- Do not retain obsolete files or create formal replacements for integrations that have been removed. Name a composition file by its responsibility followed by the technology when that distinction is useful (for example, `wirer_do.go`); do not introduce a technology-named wiring file for a framework that is no longer used.
-- Prefer small, behavior-preserving renames. Run `gofmt`, the affected module's tests, and the relevant build/CI checks after changes.
-
 ## Validation
 
 Follow [ADR-0005](adr/0005-validation-boundaries.md) for validation boundaries, TypeSpec/API contract ownership, `ozzo-validation` rule organization, generated DTO validation, and the separation of structural and domain invariants.
+
+## Type conversion
+
+## Serialization and deserialization (serde)

@@ -43,3 +43,8 @@
 ## Generation
 
 - Generation is configured in `generation.yaml` and runs automatically.
+
+## Documentation
+
+- Consult [Coding standards](docs/coding-standards.md) when writing or modifying code.
+- Consult [Testing standards](docs/testing-standards.md) when writing or modifying tests.

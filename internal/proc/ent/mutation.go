@@ -1105,7 +1105,7 @@ func (m *DescTermMutation) SigCk() (r int64, exists bool) {
 // OldSigCk returns the old "sig_ck" field's value of the DescTerm entity.
 // If the DescTerm object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *DescTermMutation) OldSigCk(ctx context.Context) (v int64, err error) {
+func (m *DescTermMutation) OldSigCk(ctx context.Context) (v *int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldSigCk is only allowed on UpdateOne operations")
 	}
@@ -1137,10 +1137,24 @@ func (m *DescTermMutation) AddedSigCk() (r int64, exists bool) {
 	return *v, true
 }
 
+// ClearSigCk clears the value of the "sig_ck" field.
+func (m *DescTermMutation) ClearSigCk() {
+	m.sig_ck = nil
+	m.addsig_ck = nil
+	m.clearedFields[descterm.FieldSigCk] = struct{}{}
+}
+
+// SigCkCleared returns if the "sig_ck" field was cleared in this mutation.
+func (m *DescTermMutation) SigCkCleared() bool {
+	_, ok := m.clearedFields[descterm.FieldSigCk]
+	return ok
+}
+
 // ResetSigCk resets all changes to the "sig_ck" field.
 func (m *DescTermMutation) ResetSigCk() {
 	m.sig_ck = nil
 	m.addsig_ck = nil
+	delete(m.clearedFields, descterm.FieldSigCk)
 }
 
 // SetExprCk sets the "expr_ck" field.
@@ -1161,7 +1175,7 @@ func (m *DescTermMutation) ExprCk() (r int64, exists bool) {
 // OldExprCk returns the old "expr_ck" field's value of the DescTerm entity.
 // If the DescTerm object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *DescTermMutation) OldExprCk(ctx context.Context) (v int64, err error) {
+func (m *DescTermMutation) OldExprCk(ctx context.Context) (v *int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldExprCk is only allowed on UpdateOne operations")
 	}
@@ -1373,6 +1387,9 @@ func (m *DescTermMutation) AddField(name string, value ent.Value) error {
 // mutation.
 func (m *DescTermMutation) ClearedFields() []string {
 	var fields []string
+	if m.FieldCleared(descterm.FieldSigCk) {
+		fields = append(fields, descterm.FieldSigCk)
+	}
 	if m.FieldCleared(descterm.FieldExprCk) {
 		fields = append(fields, descterm.FieldExprCk)
 	}
@@ -1390,6 +1407,9 @@ func (m *DescTermMutation) FieldCleared(name string) bool {
 // error if the field is not defined in the schema.
 func (m *DescTermMutation) ClearField(name string) error {
 	switch name {
+	case descterm.FieldSigCk:
+		m.ClearSigCk()
+		return nil
 	case descterm.FieldExprCk:
 		m.ClearExprCk()
 		return nil

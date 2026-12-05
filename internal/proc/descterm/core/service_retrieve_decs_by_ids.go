@@ -2,25 +2,12 @@ package core
 
 import (
 	"context"
-
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) RetrieveDecsByIDs(ctx context.Context, ids []identity.ADT) ([]DecSpec, error) {
-	return implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) ([]DecSpec, error) {
-		recs, err := s.decRepo.GetDecsByIDs(txCtx, conn, ids)
-		if err != nil {
-			return nil, err
-		}
-		out := make([]DecSpec, 0, len(recs))
-		for _, rec := range recs {
-			sig, err := s.sigRepo.GetSigByCK(txCtx, conn, rec.SigCK)
-			if err != nil {
-				return nil, err
-			}
-			out = append(out, DecSpec{DescID: rec.DescID, DescRN: rec.DescRN, TermID: rec.TermID, TermQN: rec.TermQN, Sig: sig})
-		}
-		return out, nil
+func (s *service) RetrieveDecsByIDs(ctx context.Context, ids []identity.ADT) ([]DecRec, error) {
+	return tx.Implicit(ctx, s.transactor, func(c context.Context, x tx.Conn) ([]DecRec, error) {
+		return s.decRepo.GetDecsByIDs(c, x, ids)
 	})
 }

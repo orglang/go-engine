@@ -2,193 +2,131 @@ package adapter
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
-	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"github.com/jackc/pgx/v5"
+
 	identity "orglang/go-engine/internal/adt/identity/core"
-	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
-	"orglang/go-engine/internal/lib/entpgx"
+	libcore "orglang/go-engine/internal/lib/core"
+	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
-	procent "orglang/go-engine/internal/proc/ent"
-	"orglang/go-engine/internal/proc/ent/descbind"
-	descrootent "orglang/go-engine/internal/proc/ent/descroot"
-	entdescterm "orglang/go-engine/internal/proc/ent/descterm"
 )
 
-const termBindKind int16 = 2
-
-func (r *repoEnt) AddDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec) error {
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	_, err := r.client.DescTerm.Create().
-		SetID(rec.TermID.String()).
-		SetDescID(rec.DescID.String()).
-		SetSigCk(int64(rec.SigCK)).
-		Save(ctx)
+func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec) error {
+	tag, err := conn.Pgx.Exec(ctx, "UPDATE proc_desc_terms SET sig_ck = $1 WHERE term_id = $2 AND desc_id = $3 AND sig_ck IS NULL", int64(rec.SigCK), rec.TermID.String(), rec.DescID.String())
 	if err != nil {
-		if procent.IsConstraintError(err) {
-			return fmt.Errorf("%w: %w", descterm.ErrAlreadyExists, err)
-		}
 		return err
 	}
-	_, err = r.client.DescBind.Create().
-		SetID(uniqsym.ConvertToString(rec.TermQN)).
-		SetDescID(rec.TermID.String()).
-		SetKind(termBindKind).
-		Save(ctx)
-	if err != nil && procent.IsConstraintError(err) {
-		return fmt.Errorf("%w: %w", descterm.ErrAlreadyExists, err)
+	if tag.RowsAffected() == 0 {
+		return fmt.Errorf("term %s was not available for Declaration save", rec.TermID)
 	}
-	return err
+	return nil
 }
 
-func (r *repoEnt) GetDecByID(ctx context.Context, conn tx.Conn, id identity.ADT) (descterm.DecRec, error) {
-	if id.IsEmpty() {
+func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DecRec, error) {
+	if ref.TermID.IsEmpty() {
 		return descterm.DecRec{}, identity.ErrEmpty
 	}
-	recs, err := r.GetDecsByIDs(ctx, conn, []identity.ADT{id})
+	row, err := db.QueryOne[decRow](ctx, conn, selectDecByID, ref.TermID.String())
 	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
+		}
 		return descterm.DecRec{}, err
 	}
-	if len(recs) == 0 {
-		return descterm.DecRec{}, descterm.ErrTermMissing(id)
+	if !ref.DescID.IsEmpty() {
+		descID, convErr := identity.ConvertFromString(row.DescID)
+		if convErr != nil {
+			return descterm.DecRec{}, convErr
+		}
+		if descID != ref.DescID {
+			return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
+		}
 	}
-	return recs[0], nil
+	if !row.SigCK.Valid {
+		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, ref.TermID)
+	}
+	return DataToDecRec(row)
 }
 
 func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.DecRec, error) {
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	bind, err := r.client.DescBind.Query().
-		Where(descbind.ID(uniqsym.ConvertToString(qn)), descbind.KindEQ(termBindKind)).
-		Only(ctx)
+	row, err := db.QueryOne[decRow](ctx, conn, selectDecByQN, uniqsym.ConvertToString(qn))
 	if err != nil {
-		if procent.IsNotFound(err) {
-			return descterm.DecRec{}, fmt.Errorf("declaration %s not found", qn)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return descterm.DecRec{}, descterm.ErrTermMissing
 		}
 		return descterm.DecRec{}, err
 	}
-	id, err := identity.ConvertFromString(bind.DescID)
-	if err != nil {
-		return descterm.DecRec{}, err
+	if !row.SigCK.Valid {
+		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, row.TermID)
 	}
-	rec, err := r.GetDecByID(ctx, conn, id)
-	if err != nil {
-		return descterm.DecRec{}, err
-	}
-	rec.TermQN = qn
-	return rec, nil
+	return DataToDecRec(row)
 }
 
 func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity.ADT) ([]descterm.DecRec, error) {
 	if len(ids) == 0 {
 		return []descterm.DecRec{}, nil
 	}
-	idStrings := make([]string, len(ids))
+	ids = libcore.Unique(ids)
+	termIDs := make([]string, len(ids))
 	for i, id := range ids {
 		if id.IsEmpty() {
 			return nil, identity.ErrEmpty
 		}
-		idStrings[i] = id.String()
+		termIDs[i] = id.String()
 	}
 
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	terms, err := r.client.DescTerm.Query().Where(entdescterm.IDIn(idStrings...)).All(ctx)
+	rows, err := conn.Pgx.Query(ctx, selectDecsByIDs, termIDs)
 	if err != nil {
 		return nil, err
 	}
-	if len(terms) != len(ids) {
-		found := make(map[string]struct{}, len(terms))
-		for _, term := range terms {
-			found[term.ID] = struct{}{}
-		}
-		for _, id := range ids {
-			if _, ok := found[id.String()]; !ok {
-				return nil, descterm.ErrTermMissing(id)
-			}
-		}
-	}
-	descIDs := make([]string, 0, len(terms))
-	seenDescIDs := make(map[string]struct{}, len(terms))
-	termIDs := make([]string, 0, len(terms))
-	for _, term := range terms {
-		termIDs = append(termIDs, term.ID)
-		if _, ok := seenDescIDs[term.DescID]; !ok {
-			seenDescIDs[term.DescID] = struct{}{}
-			descIDs = append(descIDs, term.DescID)
-		}
-	}
-	roots, err := r.client.DescRoot.Query().Where(descrootent.IDIn(descIDs...)).All(ctx)
+	defer rows.Close()
+
+	decRows, err := pgx.CollectRows(rows, pgx.RowToStructByName[decRow])
 	if err != nil {
 		return nil, err
 	}
-	binds, err := r.client.DescBind.Query().
-		Where(descbind.And(descbind.DescIDIn(termIDs...), descbind.KindEQ(termBindKind))).
-		All(ctx)
-	if err != nil {
-		return nil, err
-	}
-	rootByID := make(map[string]*procent.DescRoot, len(roots))
-	for _, root := range roots {
-		rootByID[root.ID] = root
-	}
-	qnByTermID := make(map[string]uniqsym.ADT, len(binds))
-	for _, bind := range binds {
-		qn, err := uniqsym.ConvertFromString(bind.ID)
+
+	result := make([]descterm.DecRec, 0, len(decRows))
+	for _, row := range decRows {
+		if !row.SigCK.Valid {
+			continue
+		}
+		rec, err := DataToDecRec(row)
 		if err != nil {
 			return nil, err
 		}
-		qnByTermID[bind.DescID] = qn
+		result = append(result, rec)
 	}
-	termByID := make(map[string]*procent.DescTerm, len(terms))
-	for _, term := range terms {
-		termByID[term.ID] = term
-	}
-	out := make([]descterm.DecRec, 0, len(ids))
-	for _, id := range ids {
-		term := termByID[id.String()]
-		if term == nil {
-			return nil, descterm.ErrTermMissing(id)
-		}
-		root := rootByID[term.DescID]
-		if root == nil {
-			return nil, fmt.Errorf("description root %s not found", term.DescID)
-		}
-		qn, ok := qnByTermID[term.ID]
-		if !ok {
-			return nil, fmt.Errorf("declaration binding for %s not found", id)
-		}
-		descID, err := identity.ConvertFromString(term.DescID)
-		if err != nil {
-			return nil, err
-		}
-		sigCK, err := contkey.ConvertFromInt(term.SigCk)
-		if err != nil {
-			return nil, err
-		}
-		out = append(out, descterm.DecRec{
-			DescID: descID,
-			DescRN: seqnum.ConvertFromInt(root.DescRn),
-			TermID: id,
-			TermQN: qn,
-			SigCK:  sigCK,
-		})
-	}
-	return out, nil
+	return result, nil
 }
 
-func (r *repoEnt) GetTermQNByID(ctx context.Context, conn tx.Conn, id identity.ADT) (uniqsym.ADT, error) {
-	if id.IsEmpty() {
-		return uniqsym.ADT{}, identity.ErrEmpty
-	}
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	bind, err := r.client.DescBind.Query().
-		Where(descbind.DescID(id.String()), descbind.KindEQ(termBindKind)).
-		Only(ctx)
-	if err != nil {
-		return uniqsym.ADT{}, err
-	}
-	return uniqsym.ConvertFromString(bind.ID)
-}
+const selectDecBase = `
+SELECT
+    term.term_id,
+    term.desc_id,
+    root.desc_rn,
+    bind.desc_qn::text AS term_qn,
+    term.sig_ck
+FROM proc_desc_terms AS term
+JOIN proc_desc_roots AS root ON root.desc_id = term.desc_id
+JOIN proc_desc_binds AS bind ON bind.desc_id = term.term_id
+    AND bind.kind = 2
+`
+
+const selectDecByID = selectDecBase + `
+WHERE term.term_id = $1
+`
+
+const selectDecByQN = selectDecBase + `
+WHERE bind.desc_qn = $1::ltree
+`
+
+const selectDecsByIDs = selectDecBase + `
+WHERE term.term_id = ANY($1::text[])
+`
 
 var _ descterm.DecRepo = (*repoEnt)(nil)

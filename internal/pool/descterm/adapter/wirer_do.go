@@ -25,11 +25,16 @@ var Package = do.Package(
 		}
 		return newRepoEnt(client, log), nil
 	}),
+	do.Lazy[core.TermRepo](func(i do.Injector) (core.TermRepo, error) { return do.Invoke[*repoEnt](i) }),
 	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*repoEnt](i) }),
 	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*repoEnt](i) }),
 	do.Lazy[core.DefRepo](func(i do.Injector) (core.DefRepo, error) { return do.Invoke[*repoEnt](i) }),
 	do.Lazy[core.ExprRepo](func(i do.Injector) (core.ExprRepo, error) { return do.Invoke[*repoEnt](i) }),
 	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
+		term, err := do.Invoke[core.TermRepo](i)
+		if err != nil {
+			return nil, err
+		}
 		dec, err := do.Invoke[core.DecRepo](i)
 		if err != nil {
 			return nil, err
@@ -58,7 +63,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return core.NewService(dec, sig, def, expr, root, types, txr), nil
+		return core.NewService(term, dec, sig, def, expr, root, types, txr), nil
 	}),
 	// Register the generated HTTP contract separately from the concrete Echo handler.
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {

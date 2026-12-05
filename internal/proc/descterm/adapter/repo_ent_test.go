@@ -11,6 +11,7 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	procent "orglang/go-engine/internal/proc/ent"
 )
 
@@ -26,12 +27,12 @@ func (p queryErrorPgx) SendBatch(context.Context, *pgx.Batch) pgx.BatchResults {
 	panic("unexpected SendBatch")
 }
 
-func TestGetRecsReturnsQueryError(t *testing.T) {
+func TestGetTermByRefReturnsQueryError(t *testing.T) {
 	queryErr := errors.New("query failed")
 	repo := &repoEnt{client: procent.NewClient(procent.Driver(entpgx.New()))}
 	conn := tx.Conn{Pgx: queryErrorPgx{queryErr: queryErr}}
-	_, err := repo.GetDecsByIDs(context.Background(), conn, []identity.ADT{identity.New()})
+	_, err := repo.GetTermByRef(context.Background(), conn, descterm.TermRef{TermID: identity.New()})
 	if !errors.Is(err, queryErr) {
-		t.Fatalf("GetRecs() error = %v, want %v", err, queryErr)
+		t.Fatalf("GetTermByRef() error = %v, want %v", err, queryErr)
 	}
 }

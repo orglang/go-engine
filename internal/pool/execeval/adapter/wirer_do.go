@@ -73,6 +73,10 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
+		termRepo, err := do.Invoke[descterm.TermRepo](i)
+		if err != nil {
+			return nil, err
+		}
 		decRepo, err := do.Invoke[descterm.DecRepo](i)
 		if err != nil {
 			return nil, err
@@ -100,6 +104,7 @@ var Package = do.Package(
 			ExecCommRepo:   commRepo,
 			TypeDefRepo:    typeRepo,
 			ProcEvalRepo:   procRepo,
+			TermRepo:       termRepo,
 			DecRepo:        decRepo,
 			SigRepo:        sigRepo,
 			ExecRootRepo:   execRootRepo,

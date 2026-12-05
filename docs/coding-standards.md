@@ -1,6 +1,6 @@
 # Coding Standards
 
-These standards apply to Go source code in this repository. They complement the architecture decisions documented in [ADRs](adr/).
+These standards apply to Go source code in this repository. They complement the architecture decisions documented in [ADRs](adr/) and the project guidance in [AGENTS.md](../AGENTS.md). If these standards conflict with `AGENTS.md`, follow `AGENTS.md`.
 
 ## Naming
 
@@ -32,7 +32,7 @@ Each ADT at `internal/adt/<name>` has a dedicated `core` package that owns its p
 
 Use the same responsibility-first order in core and adapters: role first, component or operation second. In core packages, rely on the package path for the component name instead of repeating it in filenames. Keep package-wide names such as `contract.go`, `service.go`, and `error.go`. Use a component suffix only when needed to distinguish another responsibility or model in the same package. Keep each domain model and each public service operation in its own file, even when small. Methods of one type may be declared across files in the same package. Keep private helpers beside the implementation they support; small, tightly related types may remain together.
 
-Do not introduce `core/model` or `core/service` subpackages merely to split files. Create a subpackage only when it establishes a real API, encapsulation, or dependency boundary. Do not add a speculative `query.go`; keep operation parameters beside their contract or implementation until query types form a distinct group.
+Do not introduce `core/model` or `core/service` subpackages merely to split files. Create a subpackage only when it establishes a real API, encapsulation, or dependency boundary. Keep operation parameters beside their contract or implementation until query types form a distinct group.
 
 ## Adapter file organization
 

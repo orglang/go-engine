@@ -17,13 +17,13 @@ import (
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
-func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, ref descterm.TermRef, rec descterm.DecRec) error {
-	tag, err := conn.Pgx.Exec(ctx, "UPDATE proc_desc_terms SET sig_ck = $1 WHERE term_id = $2 AND desc_id = $3 AND sig_ck IS NULL", int64(rec.SigCK), ref.TermID.String(), ref.DescID.String())
+func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec) error {
+	tag, err := conn.Pgx.Exec(ctx, "UPDATE proc_desc_terms SET sig_ck = $1 WHERE term_id = $2 AND desc_id = $3 AND sig_ck IS NULL", int64(rec.SigCK), rec.TermID.String(), rec.DescID.String())
 	if err != nil {
 		return err
 	}
 	if tag.RowsAffected() == 0 {
-		return fmt.Errorf("term %s was not available for Declaration save", ref.TermID)
+		return fmt.Errorf("term %s was not available for Declaration save", rec.TermID)
 	}
 	return nil
 }

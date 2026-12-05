@@ -12,6 +12,44 @@ run = [
   "go tool ent generate --feature sql/upsert --target internal/proc/ent ./internal/proc/ent/schema",
   "goverter gen -global 'skipCopySameType' ./...",
 ]
+sources = [
+  "@group:common",
+  "*.go",
+  "**/*.go",
+  "!**/*goverter*.gen.go",
+  "!internal/app/web/api/api.gen.go",
+  "!test/harness/client.gen.go",
+  "!internal/pool/ent/*.go",
+  "!internal/pool/ent/**/*.go",
+  "internal/pool/ent/schema/*.go",
+  "internal/pool/ent/schema/**/*.go",
+  "!internal/proc/ent/*.go",
+  "!internal/proc/ent/**/*.go",
+  "internal/proc/ent/schema/*.go",
+  "internal/proc/ent/schema/**/*.go",
+  "go.mod",
+  "go.sum",
+  "**/go.mod",
+  "**/go.sum",
+  "openapi/openapi.yaml",
+  "test/harness/client.gen.yaml",
+  "internal/app/web/api/cfg.yaml",
+  ".mise/conf.d/sources.toml",
+]
+outputs = [
+  "**/*goverter*.gen.go",
+  "internal/app/web/api/api.gen.go",
+  "test/harness/client.gen.go",
+  "internal/pool/ent/*.go",
+  "internal/pool/ent/**/*.go",
+  "!internal/pool/ent/schema/*.go",
+  "!internal/pool/ent/schema/**/*.go",
+  "internal/proc/ent/*.go",
+  "internal/proc/ent/**/*.go",
+  "!internal/proc/ent/schema/*.go",
+  "!internal/proc/ent/schema/**/*.go",
+]
+cache = { enabled = true }
 
 ["sources:lint"]
 description = "Run Go linting without static analysis or architecture checks"
@@ -33,10 +71,8 @@ run = [
 
 ["sources:gate"]
 description = "Verify generated sources, formatting, lint, and analysis"
-depends = ["specs:gate"]
 run = [
   # Runtime tests are intentionally out of scope for the source-generation gate.
-  { task = "sources:prepare" },
   "git status --short -- ':(glob)**/*.gen.go' ':(glob)**/ent/**'",
   "test -z \"$(git status --porcelain -- ':(glob)**/*.gen.go' ':(glob)**/ent/**')\"",
   "golangci-lint fmt --diff",

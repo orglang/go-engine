@@ -42,11 +42,6 @@
 - Wrap sentinel errors to add context.
 - When wrapping an error in a core error, hide the underlying error.
 
-### Wiring (DI)
-
-- Keep dependencies pointing inward: core owns the ports; adapters implement them.
-- Core packages must not import adapters.
-
 ### Code generation
 
 - Generation is configured in `generation.yaml` and runs automatically.

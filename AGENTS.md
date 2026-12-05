@@ -1,5 +1,17 @@
 # Project guidance
 
+## General guidelines
+
+- Do not preserve backward compatibility.
+- Choose the simplest implementation that fully meets the current requirements.
+- Prefer established, well-maintained libraries over custom implementations.
+- Fix the cause, not the symptom.
+- Suggest best practices, even if they may require refactoring.
+- Prefer verifying information against sources over relying on training-derived knowledge.
+- Keep changes focused on the requested task.
+- Make behavior-changing assumptions explicit.
+- Report what you verified and what you could not verify.
+
 ## Architecture
 
 This project follows a **screaming hexagonal architecture**: package structure exposes business capabilities, while infrastructure stays at the edges.

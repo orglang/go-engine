@@ -14,7 +14,7 @@
 
 ## Operating mode
 
-- Work in the cloud agent environment, not in the user's local environment.
+- Work as a cloud agent through the available repository APIs. Do not assume access to a local checkout, shell, or filesystem. Read and modify repository contents through the available APIs, and report checks that cannot be run in this environment.
 
 ## Coding
 

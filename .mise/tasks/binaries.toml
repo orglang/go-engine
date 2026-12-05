@@ -23,10 +23,8 @@ run = "go test -timeout 10m -parallel 4 -run=TestIntegration ./internal/... ./cm
 
 ["binaries:gate"]
 description = "Run Specs, Sources, then Binaries in the CI pipeline"
+depends = ["sources:gate"]
 run = [
-  { task = "specs:gate" },
-  { task = "sources:prepare" },
-  { task = "sources:gate" },
   { task = "binaries:check" },
   { task = "binaries:unit-test" },
   { task = "binaries:build" },

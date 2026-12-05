@@ -23,7 +23,7 @@ type decRow struct {
 	SigCK  int64  `db:"sig_ck"`
 }
 
-func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, rec desctype.DecRec) error {
+func (r *RepoEnt) SaveDec(ctx context.Context, conn tx.Conn, rec desctype.DecRec) error {
 	_, err := conn.Pgx.Exec(ctx, `
 INSERT INTO proc_type_defs (type_id, desc_id, sig_ck)
 VALUES ($1, $2, $3)
@@ -46,7 +46,7 @@ JOIN proc_desc_binds db ON db.desc_id = td.type_id AND db.kind = 1
 WHERE td.sig_ck IS NOT NULL
 `
 
-func (r *repoEnt) GetDecByID(ctx context.Context, conn tx.Conn, id identity.ADT) (desctype.DecRec, error) {
+func (r *RepoEnt) GetDecByID(ctx context.Context, conn tx.Conn, id identity.ADT) (desctype.DecRec, error) {
 	if id.IsEmpty() {
 		return desctype.DecRec{}, identity.ErrEmpty
 	}
@@ -65,7 +65,7 @@ func (r *repoEnt) GetDecByID(ctx context.Context, conn tx.Conn, id identity.ADT)
 	return decRowToRec(row)
 }
 
-func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (desctype.DecRec, error) {
+func (r *RepoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (desctype.DecRec, error) {
 	rows, err := conn.Pgx.Query(ctx, selectDecBase+" AND db.desc_qn = $1::ltree", uniqsym.ConvertToString(qn))
 	if err != nil {
 		return desctype.DecRec{}, err
@@ -78,7 +78,7 @@ func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) 
 	return decRowToRec(row)
 }
 
-func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity.ADT) ([]desctype.DecRec, error) {
+func (r *RepoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity.ADT) ([]desctype.DecRec, error) {
 	if len(ids) == 0 {
 		return []desctype.DecRec{}, nil
 	}
@@ -132,4 +132,4 @@ func decRowToRec(row decRow) (desctype.DecRec, error) {
 	}, nil
 }
 
-var _ desctype.DecRepo = (*repoEnt)(nil)
+var _ desctype.DecRepo = (*RepoEnt)(nil)

@@ -48,6 +48,7 @@ jobs:
       - name: Set up mise
         uses: jdx/mise-action@v5
         with:
+          # Keep mise-action's default key: custom keys have no restore-key fallback.
           cache: true
           cache_save_post: true
 

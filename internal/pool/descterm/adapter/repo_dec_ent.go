@@ -2,7 +2,6 @@ package adapter
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
 
@@ -110,13 +109,6 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	return result, nil
 }
 
-type decRow struct {
-	TermID string        `db:"term_id"`
-	DescID string        `db:"desc_id"`
-	DescRN int64         `db:"desc_rn"`
-	TermQN string        `db:"term_qn"`
-	SigCK  sql.NullInt64 `db:"sig_ck"`
-}
 
 const selectDecBase = `
 SELECT

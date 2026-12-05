@@ -2,7 +2,6 @@ package adapter
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
 
@@ -56,13 +55,6 @@ func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	return DataToDefRec(row)
 }
 
-type defRow struct {
-	TermID string        `db:"term_id"`
-	DescID string        `db:"desc_id"`
-	DescRN int64         `db:"desc_rn"`
-	TermQN string        `db:"term_qn"`
-	ExprCK sql.NullInt64 `db:"expr_ck"`
-}
 
 const selectDefBase = `
 SELECT

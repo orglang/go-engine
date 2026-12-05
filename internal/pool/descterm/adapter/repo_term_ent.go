@@ -2,7 +2,6 @@ package adapter
 
 import (
 	"context"
-	"database/sql"
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
@@ -49,14 +48,6 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 	return rec, nil
 }
 
-type termRow struct {
-	TermID string        `db:"term_id"`
-	DescID string        `db:"desc_id"`
-	DescRN int64         `db:"desc_rn"`
-	TermQN string        `db:"term_qn"`
-	SigCK  sql.NullInt64 `db:"sig_ck"`
-	ExprCK sql.NullInt64 `db:"expr_ck"`
-}
 
 const selectTermByID = `
 SELECT

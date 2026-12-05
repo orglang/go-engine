@@ -29,7 +29,7 @@ func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	if ref.TermID.IsEmpty() {
 		return descterm.DecRec{}, identity.ErrEmpty
 	}
-	row, err := pgx.RowToStructByName[decRow](conn.Pgx.QueryRow(ctx, selectDecByID, ref.TermID.String()))
+	row, err := queryOne[decRow](ctx, conn, selectDecByID, ref.TermID.String())
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
@@ -52,7 +52,7 @@ func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 }
 
 func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.DecRec, error) {
-	row, err := pgx.RowToStructByName[decRow](conn.Pgx.QueryRow(ctx, selectDecByQN, uniqsym.ConvertToString(qn)))
+	row, err := queryOne[decRow](ctx, conn, selectDecByQN, uniqsym.ConvertToString(qn))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DecRec{}, descterm.ErrTermMissing

@@ -33,7 +33,7 @@ func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	if ref.TermID.IsEmpty() {
 		return descterm.DefRec{}, identity.ErrEmpty
 	}
-	row, err := pgx.RowToStructByName[defRow](conn.Pgx.QueryRow(ctx, selectDefByID, ref.TermID.String()))
+	row, err := queryOne[defRow](ctx, conn, selectDefByID, ref.TermID.String())
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descterm.DefRec{}, descterm.ErrTermMissingByID(ref.TermID)

@@ -1,17 +1,20 @@
 # Instruction Standards
 
-Use progressive disclosure to organize development instructions into two groups:
+## Progressive disclosure
 
-## Coding aspects
+Organize development instructions in layers. Keep `AGENTS.md` concise: it provides the key project-specific rules and points to the relevant detailed guidance. Put the details in the corresponding standards documents:
 
-- Keep the key project-specific rules for each coding aspect in `AGENTS.md`.
-- Put the detailed instructions for those same aspects in `docs/coding-standards.md`.
+- Keep key coding rules in `AGENTS.md` and detailed coding guidance in `docs/coding-standards.md`.
+- Keep key testing rules in `AGENTS.md` and detailed testing guidance in `docs/testing-standards.md`.
 
-## Testing aspects
+The detailed guidance expands the corresponding key rules; it must not introduce a separate or conflicting set of rules. Keep aspect names and scope aligned between `AGENTS.md` and the corresponding standards document.
 
-- Keep the key project-specific rules for each testing aspect in `AGENTS.md`.
-- Put the detailed instructions for those same aspects in `docs/testing-standards.md`.
+## Decomposition into aspects
 
-Use concrete development aspects as section headings. Distribute cross-cutting rules, such as naming, visibility, and file organization, among the relevant aspects.
+Choose aspects that represent recurring, concrete areas of development and group related rules that guide decisions within that area.
 
-Keep aspect names and scope aligned between `AGENTS.md` and the corresponding standards document. Detailed instructions expand the corresponding key rules; they do not introduce a separate or conflicting set of rules.
+- Use an aspect when it has a cohesive set of project-specific rules that are useful across tasks.
+- Name aspects after the development area they describe, not after individual rule types.
+- Avoid aspects that are too broad, overlap substantially, or cover only one-off details.
+- Distribute cross-cutting rules, such as naming, visibility, and file organization, among the relevant aspects instead of making them standalone aspects.
+- Keep coding and testing aspects in their respective standards documents.

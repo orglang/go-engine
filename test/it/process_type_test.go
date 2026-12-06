@@ -53,7 +53,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	}](createdTypeDec)
 	require.NoError(t, err)
 	require.NotEmpty(t, typeDec.TypeID)
-	require.Equal(t, int64(2), typeDec.DescRef.DescRN)
+	require.Empty(t, cmp.Diff(int64(2), typeDec.DescRef.DescRN))
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	gotTypeDec, err := client.GetProcessTypeDeclaration(t.Context(), typeDec.TypeID)
@@ -62,10 +62,11 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	decSnap, err := harness.DecodeJSON[typeDeclarationSnapshot](gotTypeDec)
 	require.NoError(t, err)
 	require.NotZero(t, decSnap.SigCK)
-	require.Equal(t, "Provider", decSnap.Spec.TypeName)
-	require.Len(t, decSnap.Spec.Vars, 2)
-	require.Equal(t, "A", decSnap.Spec.Vars[0].Name)
-	require.Equal(t, "B", decSnap.Spec.Vars[1].Name)
+	wantSpec := typeSignatureSpec{
+		TypeName: "Provider",
+		Vars:     []typeVariableSpec{{Name: "A"}, {Name: "B"}},
+	}
+	require.Empty(t, cmp.Diff(wantSpec, decSnap.Spec))
 
 	var expr harness.ProcTypeExprSpec
 	require.NoError(t, expr.FromProcTypeOneSpec(harness.ProcTypeOneSpec{}))

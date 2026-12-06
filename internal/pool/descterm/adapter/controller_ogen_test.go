@@ -3,52 +3,29 @@ package adapter
 import (
 	"testing"
 
-	webapi "orglang/go-engine/internal/app/web/api"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 )
 
-func TestDecodePoolTermRequest(t *testing.T) {
-	req := &ogenapi.PoolCreateTermDeclarationRequest{
-		TermName: "transfer",
-		LiabVar: ogenapi.AnyTermVarSpec{
-			CommPh: "liability",
-			TypeQn: "acme.currency",
-		},
-		AssetVars: []ogenapi.AnyTermVarSpec{{
-			CommPh: "asset",
-			TypeQn: "acme.currency",
-		}},
-	}
-
-	got, err := decodePoolTermRequest[webapi.PoolCreateTermDeclarationRequest](req)
-	if err != nil {
-		t.Fatalf("decode Ogen request: %v", err)
-	}
-	if got.TermName != "transfer" {
-		t.Fatalf("unexpected term name: %q", got.TermName)
-	}
-	if got.LiabVar.CommPh != "liability" || got.LiabVar.TypeQn != "acme.currency" {
-		t.Fatalf("unexpected liability variable: %#v", got.LiabVar)
-	}
-	if len(got.AssetVars) != 1 || got.AssetVars[0].CommPh != "asset" {
-		t.Fatalf("unexpected asset variables: %#v", got.AssetVars)
+func TestTermVarFromOgen(t *testing.T) {
+	got, err := termVarFromOgen(ogenapi.AnyTermVarSpec{
+		CommPh: ogenapi.AnySymbol("liability"),
+		TypeQn: ogenapi.AnyUniqsym("acme.currency"),
+	})
+	if err != nil { t.Fatalf("convert term variable: %v", err) }
+	if got.ChnlPH.String() != "liability" || got.TypeQN.String() != "acme.currency" {
+		t.Fatalf("unexpected term variable: %#v", got)
 	}
 }
 
-func TestEncodePoolTermResponse(t *testing.T) {
-	dto := webapi.PoolCreateTermDeclarationResponse{
-		TermId: "term-id",
-		DescRef: webapi.AnyDescRootRef{DescId: "description-id", DescRn: 4},
+func TestDefinitionSpecFromOgen(t *testing.T) {
+	dto := ogenapi.PoolTermDefinitionSpec{
+		OneOf: ogenapi.NewPoolTermDefReleaseSpecPoolTermDefinitionSpecSum(
+			ogenapi.PoolTermDefReleaseSpec{CommPh: ogenapi.AnySymbol("payment")},
+		),
 	}
-
-	got, err := encodePoolTermResponse[ogenapi.PoolCreateTermDeclarationResponse](dto)
-	if err != nil {
-		t.Fatalf("encode Ogen response: %v", err)
-	}
-	if string(got.TermID) != "term-id" {
-		t.Fatalf("unexpected term identity: %q", got.TermID)
-	}
-	if string(got.DescRef.DescID) != "description-id" || int64(got.DescRef.DescRn) != 4 {
-		t.Fatalf("unexpected description reference: %#v", got.DescRef)
+	got, err := DefinitionSpecFromOgen(dto)
+	if err != nil { t.Fatalf("convert definition: %v", err) }
+	if _, ok := got.(descterm.ExprReleaseSpec); !ok {
+		t.Fatalf("unexpected definition type: %T", got)
 	}
 }

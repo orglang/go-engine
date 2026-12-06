@@ -21,7 +21,7 @@ var (
 // goverter:variables
 // goverter:output:format assign-variable
 // goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
- // goverter:extend OgenEvalVarToCore
+// goverter:extend OgenEvalVarToCore
 var (
 	// goverter:map TermQn TermQN
 	OgenEvalSpecToCore func(ogenapi.AnyEvalSpec) (execeval.EvalSpec, error)

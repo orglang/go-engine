@@ -37,6 +37,7 @@ func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *oge
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
+	if err := req.ValidateOzzo(); err != nil { return nil, err }
 
 	name, err := symbol.ConvertFromString(string(req.TermName))
 	if err != nil { return nil, err }
@@ -65,6 +66,7 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
+	if err := req.ValidateOzzo(); err != nil { return nil, err }
 
 	name, err := symbol.ConvertFromString(string(req.TermName))
 	if err != nil { return nil, err }

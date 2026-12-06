@@ -10,6 +10,7 @@ import (
 
 	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
 	"orglang/go-engine/internal/lib/tx"
@@ -70,7 +71,7 @@ func TestDescriptionImports(t *testing.T) {
 		procImporterNS, descNS, "shared_again",
 	)
 	require.NotEqual(t, procImport.ImportID, secondProcImport.ImportID)
-	require.Equal(t, procImport.ImporteeRef, secondProcImport.DescRef)
+	require.Equal(t, procImport.ImporteeRef, secondProcImport.ImporteeRef)
 
 	poolRootRepo := pooldescroot.NewDaoPgx(slog.Default())
 	poolDescAPI := pooldesctype.NewService(nil, nil, nil, nil, nil, poolRootRepo, transactor)
@@ -112,7 +113,7 @@ func createAndCheckDescriptionImport(
 			return err
 		}
 		rec, err := importAPI.Create(ctx, conn, importerRoot, descimp.ImportSpec{
-			DescNS: sourceNS, AliasName: alias,
+			DescNS: sourceNS, AliasName: symbol.New(alias),
 		})
 		if err != nil {
 			return err

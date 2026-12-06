@@ -41,8 +41,8 @@ depends = ["specs:gate"]
 run = [
   # Runtime tests are intentionally out of scope for the source-generation gate.
   { task = "sources:prepare" },
-  "git status --short -- ':(glob)**/*.gen.go' ':(glob)**/ent/**'",
-  "test -z \"$(git status --porcelain -- ':(glob)**/*.gen.go' ':(glob)**/ent/**')\"",
+  "git status --short -- ':(glob)**/*.gen.go' ':(glob)**/ent/**' internal/app/web/api/ogen",
+  "test -z \"$(git status --porcelain -- ':(glob)**/*.gen.go' ':(glob)**/ent/**' internal/app/web/api/ogen)\"",
   "golangci-lint fmt --diff",
   { task = "sources:lint" },
   { task = "sources:analyze" },

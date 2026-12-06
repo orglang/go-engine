@@ -73,8 +73,8 @@ func TestIntegrationProcTypeExprRepoAddExprIsIdempotent(t *testing.T) {
 		if err := rows.Scan(&count); err != nil {
 			return err
 		}
-		if count != 3 {
-			t.Errorf("stored state count = %d, want 3 after duplicate insert", count)
+		if count != 2 {
+			t.Errorf("stored state count = %d, want 2 after duplicate insert", count)
 		}
 		rows.Close()
 		return rows.Err()

@@ -47,7 +47,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDec.StatusCode)
 	typeDec, err := harness.DecodeJSON[struct {
-		TypeID string `json:"type_id"`
+		TypeID  string              `json:"type_id"`
 		DescRef procfixture.DescRef `json:"desc_ref"`
 	}](createdTypeDec)
 	require.NoError(t, err)
@@ -134,7 +134,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDec.StatusCode)
 	typeDec, err := harness.DecodeJSON[struct {
-		TypeID string `json:"type_id"`
+		TypeID  string              `json:"type_id"`
 		DescRef procfixture.DescRef `json:"desc_ref"`
 	}](createdTypeDec)
 	require.NoError(t, err)

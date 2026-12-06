@@ -27,7 +27,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name 
 		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
 			return err
 		}
-		root.DescRef.DescRN = rootRef.DescRN.Next()
+		root.DescRef = descroot.RootRef{DescID: root.DescRef.DescID, DescRN: rootRef.DescRN.Next()}
 		typeQN := descroot.TypeQN(root.DescNS, name)
 		typeRec, err := s.typeRepo.GetTypeByQN(txCtx, conn, typeQN)
 		if err != nil {

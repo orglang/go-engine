@@ -42,7 +42,7 @@ type sigRow struct {
 	Spec []byte `db:"spec"`
 }
 
-func (r *RepoPgx) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec termsig.SigRec) error {
+func (r *repoPgx) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec termsig.SigRec) error {
 	actualKey, _, err := termsig.ContentKey(rec.TermName, rec.ValExprs, rec.ContExpr)
 	if err != nil {
 		return err
@@ -136,7 +136,7 @@ func (r *RepoPgx) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 	return nil
 }
 
-func (r *RepoPgx) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
+func (r *repoPgx) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
 	rows, err := conn.Pgx.Query(ctx, selectTermSigRoot, int64(key))
 	if err != nil {
 		return termsig.SigRec{}, err
@@ -264,4 +264,4 @@ func decodeSigJSON(raw []byte, target any) error {
 	return nil
 }
 
-var _ descterm.SigRepo = (*RepoPgx)(nil)
+var _ descterm.SigRepo = (*repoPgx)(nil)

@@ -19,7 +19,6 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
-// goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
 var (
 	// goverter:map CommPh ChnlPH
 	// goverter:map TypeQn TypeQN

@@ -31,12 +31,6 @@ type State struct {
 	Spec      ExprSpec `db:"spec"`
 }
 
-type (
-	ExprSpec = enttypeschema.ExprSpec
-	Prod     = enttypeschema.ExprProd
-	Sum      = enttypeschema.ExprSum
-)
-
 type ExprSpec struct {
 	Link string `json:"link,omitempty"`
 	Tensor *Prod `json:"tensor,omitempty"`

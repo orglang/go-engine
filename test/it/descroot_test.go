@@ -9,6 +9,7 @@ import (
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
+	"orglang/go-engine/internal/adt/descimp"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 	pooldescroot "orglang/go-engine/internal/pool/descroot/adapter"
@@ -72,6 +73,8 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 
 	txConn := tx.Conn{Pgx: conn}
 	procRepo := procdescroot.NewDaoPgx(slog.Default())
+	procImportRepo := procdescroot.NewImportDaoPgx(slog.Default())
+	procImportService := descimp.NewService(procRepo)
 	sourceNS, err := uniqsym.ConvertFromString(descNS)
 	require.NoError(t, err)
 	importerNS, err := uniqsym.ConvertFromString("org.test.importer")
@@ -116,6 +119,8 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 
 	insertRoot("pool", poolImporterID, "org.test.poolimporter")
 	poolRepo := pooldescroot.NewDaoPgx(slog.Default())
+	poolImportRepo := pooldescroot.NewImportDaoPgx(slog.Default())
+	poolImportService := descimp.NewService(poolRepo)
 	poolSourceRoot, err := poolRepo.GetRecByNS(t.Context(), txConn, sourceNS)
 	require.NoError(t, err)
 	poolImporterNS, err := uniqsym.ConvertFromString("org.test.poolimporter")

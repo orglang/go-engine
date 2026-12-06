@@ -11,7 +11,7 @@ import (
 // goverter:variables
 // goverter:output:format assign-variable
 // goverter:extend orglang/go-engine/internal/adt/symbol:Convert.*
-// goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
+// goverter:extend OgenUniqsymToCore
 var (
 	// goverter:map CommPh ChnlPH
 	// goverter:map TermQn TermQN

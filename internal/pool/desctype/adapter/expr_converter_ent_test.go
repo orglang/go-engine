@@ -42,7 +42,7 @@ func TestExprRecRoundTrip(t *testing.T) {
 			if err != nil {
 				t.Fatalf("dataToExprRec() error = %v", err)
 			}
-			if diff := cmp.Diff(want, got, cmp.Transformer("uniqsym", uniqsym.ConvertToString)); diff != "" {
+			if diff := cmp.Diff(want, got, cmp.Comparer(func(x, y uniqsym.ADT) bool { return uniqsym.ConvertToString(x) == uniqsym.ConvertToString(y) })); diff != "" {
 				t.Fatalf("round trip mismatch (-want +got):\n%s", diff)
 			}
 		})

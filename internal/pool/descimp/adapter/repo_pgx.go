@@ -69,8 +69,8 @@ func (dao *importDaoPgx) GetImportRecByAliasQN(ctx context.Context, conn tx.Conn
 	}
 	return descimp.ImportRec{
 		ImportID:    importID,
-		ImporterRef: descroot.RootRef{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRn)},
-		ImporteeRef: descroot.RootRef{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRn)},
+		ImporterRef: descroot.RootRef{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRN)},
+		ImporteeRef: descroot.RootRef{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRN)},
 		AliasQN:     aliasQN,
 	}, nil
 }

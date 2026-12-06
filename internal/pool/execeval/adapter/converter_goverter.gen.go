@@ -102,7 +102,7 @@ func init() {
 		comm, err := symbol.ConvertFromString(string(source.CommPh))
 		if err != nil { return target, err }
 		target.ChnlPH = comm
-		qn, err := uniqsym.ConvertFromString(string(source.TermQn))
+		qn, err := OgenUniqsymToCore(source.TermQn)
 		if err != nil { return target, err }
 		target.TermQN = qn
 		return target, nil

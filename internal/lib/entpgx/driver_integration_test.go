@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"orglang/go-engine/internal/pool/ent"
+	"orglang/go-engine/internal/pool/ent/schema"
 	"orglang/go-engine/internal/testutil/pgxtest"
 )
 
@@ -31,12 +32,12 @@ func TestIntegrationEntPGXUsesCallbackTransaction(t *testing.T) {
 			}
 			t.Cleanup(conn.Release)
 
-			_, err = conn.Exec(ctx, "CREATE TEMP TABLE pool_desc_types (type_id varchar UNIQUE, desc_id varchar NOT NULL, sig_ck bigint, expr_ck bigint) ON COMMIT PRESERVE ROWS")
+			_, err = conn.Exec(ctx, "CREATE TEMP TABLE pool_type_exprs (expr_ck bigint UNIQUE, sup_expr_ck bigint NOT NULL, kind smallint NOT NULL, spec jsonb) ON COMMIT PRESERVE ROWS")
 			if err != nil {
 				t.Fatalf("create temporary table: %v", err)
 			}
 			t.Cleanup(func() {
-				_, dropErr := conn.Exec(cleanupCtx, "DROP TABLE IF EXISTS pool_desc_types")
+				_, dropErr := conn.Exec(cleanupCtx, "DROP TABLE IF EXISTS pool_type_exprs")
 				if dropErr != nil {
 					t.Errorf("drop temporary table: %v", dropErr)
 				}
@@ -57,35 +58,36 @@ func TestIntegrationEntPGXUsesCallbackTransaction(t *testing.T) {
 				}
 			})
 
-			id := "entpgx-" + test.name
+			const id int64 = 11
 			entCtx := WithConn(ctx, tx)
-			created, err := client.TypeDef.Create().
+			created, err := client.TypeExpr.Create().
 				SetID(id).
-				SetDescID(id).
-				SetExprCk(11).
+				SetSupExprCk(7).
+				SetKind(1).
+				SetSpec(schema.ExprSpec{Link: "callback-transaction"}).
 				Save(entCtx)
 			if err != nil {
 				t.Fatalf("create entity through Ent: %v", err)
 			}
 			if created.ID != id {
-				t.Fatalf("created ID = %q, want %q", created.ID, id)
+				t.Fatalf("created ID = %d, want %d", created.ID, id)
 			}
 
-			loaded, err := client.TypeDef.Get(entCtx, id)
+			loaded, err := client.TypeExpr.Get(entCtx, id)
 			if err != nil {
 				t.Fatalf("read entity through Ent in callback transaction: %v", err)
 			}
-			if loaded.DescID != id || loaded.ExprCk != 11 {
-				t.Fatalf("loaded entity = %#v, want desc_id=%q expr_ck=11", loaded, id)
+			if loaded.SupExprCk != 7 || loaded.Kind != 1 || loaded.Spec.Link != "callback-transaction" {
+				t.Fatalf("loaded entity = %#v, want sup_expr_ck=7 kind=1 spec.link=callback-transaction", loaded)
 			}
 
-			var visibleID string
-			err = tx.QueryRow(ctx, "SELECT type_id FROM pool_desc_types WHERE type_id = $1", id).Scan(&visibleID)
+			var visibleID int64
+			err = tx.QueryRow(ctx, "SELECT expr_ck FROM pool_type_exprs WHERE expr_ck = $1", id).Scan(&visibleID)
 			if err != nil {
 				t.Fatalf("read Ent insert through native pgx transaction: %v", err)
 			}
 			if visibleID != id {
-				t.Fatalf("pgx read ID = %q, want %q", visibleID, id)
+				t.Fatalf("pgx read ID = %d, want %d", visibleID, id)
 			}
 
 			if test.commit {
@@ -99,7 +101,7 @@ func TestIntegrationEntPGXUsesCallbackTransaction(t *testing.T) {
 			}
 
 			var count int
-			err = conn.QueryRow(ctx, "SELECT count(*) FROM pool_desc_types WHERE type_id = $1", id).Scan(&count)
+			err = conn.QueryRow(ctx, "SELECT count(*) FROM pool_type_exprs WHERE expr_ck = $1", id).Scan(&count)
 			if err != nil {
 				t.Fatalf("count rows after transaction: %v", err)
 			}

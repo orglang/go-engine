@@ -9,6 +9,7 @@ on:
     paths:
       - "tsp/**"
       - ".mise/tasks/sources.toml"
+      - ".mise/conf.d/sources.toml"
       - "internal/app/web/api/**"
       - "internal/proc/ent/schema/**"
       - "internal/pool/ent/schema/**"
@@ -53,6 +54,9 @@ jobs:
           # Keep mise-action's default key: custom keys have no restore-key fallback.
           cache: true
           cache_save_post: true
+
+      - name: Verify mise-installed ogen
+        run: ogen --help >/dev/null
 
       - name: Lock dependencies
         run: |

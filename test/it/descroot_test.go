@@ -9,7 +9,6 @@ import (
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 	pooldescroot "orglang/go-engine/internal/pool/descroot/adapter"
@@ -81,25 +80,25 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 	require.NoError(t, err)
 	importerRoot, err := procRepo.GetRecByNS(t.Context(), txConn, importerNS)
 	require.NoError(t, err)
-	importRec, err := descroot.ResolveImportSpec(t.Context(), txConn, procRepo, importerRoot, descroot.ImportSpec{
+	importRec, err := procImportService.Resolve(t.Context(), txConn, importerRoot, descimp.ImportSpec{
 		DescNS: sourceNS, AliasName: "shared",
 	})
 	require.NoError(t, err)
 	require.Equal(t, sourceRoot.DescRef, importRec.DescRef)
-	require.NoError(t, procRepo.AddImportRec(t.Context(), txConn, importerRoot.DescRef.DescID, importRec))
-	gotImport, err := procRepo.GetImportRecByAliasQN(t.Context(), txConn, importRec.AliasQN)
+	require.NoError(t, procImportRepo.AddImportRec(t.Context(), txConn, importRec))
+	gotImport, err := procImportRepo.GetImportRecByAliasQN(t.Context(), txConn, importRec.AliasQN)
 	require.NoError(t, err)
 	require.Equal(t, importRec, gotImport)
 
 	// A second alias to the same source is a distinct import record.
-	secondImportRec, err := descroot.ResolveImportSpec(t.Context(), txConn, procRepo, importerRoot, descroot.ImportSpec{
+	secondImportRec, err := procImportService.Resolve(t.Context(), txConn, importerRoot, descimp.ImportSpec{
 		DescNS: sourceNS, AliasName: "shared_again",
 	})
 	require.NoError(t, err)
 	require.NotEqual(t, importRec.ImportID, secondImportRec.ImportID)
 	require.Equal(t, importRec.DescRef, secondImportRec.DescRef)
-	require.NoError(t, procRepo.AddImportRec(t.Context(), txConn, importerRoot.DescRef.DescID, secondImportRec))
-	gotSecondImport, err := procRepo.GetImportRecByAliasQN(t.Context(), txConn, secondImportRec.AliasQN)
+	require.NoError(t, procImportRepo.AddImportRec(t.Context(), txConn, secondImportRec))
+	gotSecondImport, err := procImportRepo.GetImportRecByAliasQN(t.Context(), txConn, secondImportRec.AliasQN)
 	require.NoError(t, err)
 	require.Equal(t, secondImportRec, gotSecondImport)
 
@@ -123,13 +122,13 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 	require.NoError(t, err)
 	poolImporterRoot, err := poolRepo.GetRecByNS(t.Context(), txConn, poolImporterNS)
 	require.NoError(t, err)
-	poolImportRec, err := descroot.ResolveImportSpec(t.Context(), txConn, poolRepo, poolImporterRoot, descroot.ImportSpec{
+	poolImportRec, err := poolImportService.Resolve(t.Context(), txConn, poolImporterRoot, descimp.ImportSpec{
 		DescNS: sourceNS, AliasName: "shared",
 	})
 	require.NoError(t, err)
 	require.Equal(t, poolSourceID, poolSourceRoot.DescRef.DescID.String())
-	require.NoError(t, poolRepo.AddImportRec(t.Context(), txConn, poolImporterRoot.DescRef.DescID, poolImportRec))
-	gotPoolImport, err := poolRepo.GetImportRecByAliasQN(t.Context(), txConn, poolImportRec.AliasQN)
+	require.NoError(t, poolImportRepo.AddImportRec(t.Context(), txConn, poolImportRec))
+	gotPoolImport, err := poolImportRepo.GetImportRecByAliasQN(t.Context(), txConn, poolImportRec.AliasQN)
 	require.NoError(t, err)
 	require.Equal(t, poolImportRec, gotPoolImport)
 }

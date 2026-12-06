@@ -1,5 +1,6 @@
 import "@typespec/http";
 import "@typespec/openapi3";
+import "@typespec/openapi";
 
 import "./models/any/identifiers.tsp";
 import "./models/any/term/var.tsp";
@@ -27,6 +28,7 @@ import "./models/pool/term/dec.tsp";
 import "./models/pool/exec.tsp";
 
 using TypeSpec.Http;
+using TypeSpec.OpenAPI;
 
 @service(#{ title: "OrgLang Go Engine API" })
 @server("http://localhost:8080", "Local development server")
@@ -55,18 +57,21 @@ model NoContent {
 /** Submit description source text for parsing and registration. */
 @post
 @route("/descriptions")
+@extension("x-ogen-operation-group", "Program")
 op createDescription(@body source: string): CreatedNoBody;
 
 // Pool Descriptions
 /** Create a Pool Description independently from its Type Definition. */
 @post
 @route("/pools/descriptions")
+@extension("x-ogen-operation-group", "Pool")
 op createPoolDescription(
   @body request: Pool.CreateDescriptionRequest,
 ): Created<Pool.CreateDescriptionResponse>;
 /** Add a Type Declaration to an existing Pool Description using its expected revision. */
 @post
 @route("/pools/descriptions/{descId}/type-declarations")
+@extension("x-ogen-operation-group", "Pool")
 op createPoolTypeDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Seqnum,
@@ -74,6 +79,7 @@ op createPoolTypeDeclaration(
 ): Created<Pool.CreateTypeDeclarationResponse>;
 @patch
 @route("/pools/types/{id}")
+@extension("x-ogen-operation-group", "Pool")
 op modifyPoolTypeDefinition(
   @path id: Any.Identity,
   @query rn: Any.Seqnum,
@@ -83,11 +89,13 @@ op modifyPoolTypeDefinition(
 /** Get a Pool Type Declaration and its signature by logical Type identity. */
 @get
 @route("/pools/types/{id}/declaration")
+@extension("x-ogen-operation-group", "Pool")
 op getPoolTypeDeclaration(@path id: Any.Identity): Ok<Pool.Type.DecSnap>;
 
 /** Add a Type Definition to an existing Pool Description using its expected revision. */
 @post
 @route("/pools/descriptions/{descId}/type-definitions")
+@extension("x-ogen-operation-group", "Pool")
 op createPoolTypeDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Seqnum,
@@ -96,6 +104,7 @@ op createPoolTypeDefinition(
 /** Create the initial Definition for a Term in an existing Pool Description. */
 @post
 @route("/pools/descriptions/{descId}/term-definitions")
+@extension("x-ogen-operation-group", "Pool")
 op createPoolTermDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Seqnum,
@@ -104,6 +113,7 @@ op createPoolTermDefinition(
 /** Add a Term Declaration to an existing Pool Description using its expected revision. */
 @post
 @route("/pools/descriptions/{descId}/term-declarations")
+@extension("x-ogen-operation-group", "Pool")
 op createPoolTermDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Seqnum,
@@ -112,6 +122,7 @@ op createPoolTermDeclaration(
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/pools/types/{id}")
+@extension("x-ogen-operation-group", "Pool")
 op getPoolTypeDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Seqnum,
@@ -121,6 +132,7 @@ op getPoolTypeDefinition(
 /** Get a process declaration by identity and revision. */
 @get
 @route("/processes/declarations/{id}")
+@extension("x-ogen-operation-group", "Process")
 op getProcessDeclaration(
   @path id: Any.Identity,
   @query rn?: Any.Seqnum,
@@ -128,6 +140,7 @@ op getProcessDeclaration(
 /** Get the declaration associated with a process. */
 @get
 @route("/processes/{id}/declaration")
+@extension("x-ogen-operation-group", "Process")
 op getProcessAssociatedDeclaration(
   @path id: Any.Identity,
   @query rn?: Any.Seqnum,
@@ -135,10 +148,12 @@ op getProcessAssociatedDeclaration(
 /** List execution identities associated with a process. */
 @get
 @route("/processes/{id}/executions")
+@extension("x-ogen-operation-group", "Process")
 op listProcessExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
 /** Get a process execution; omit rn to select the latest available revision. */
 @get
 @route("/processes/executions/{id}")
+@extension("x-ogen-operation-group", "Process")
 op getProcessExecution(
   @path id: Any.Identity,
   @query rn?: Any.Seqnum,
@@ -146,6 +161,7 @@ op getProcessExecution(
 /** Apply one step to a process execution. */
 @post
 @route("/processes/executions/{id}/steps")
+@extension("x-ogen-operation-group", "Process")
 op stepProcessExecution(
   @path id: Any.Identity,
   @body spec: Proc.StepSpec,
@@ -155,12 +171,14 @@ op stepProcessExecution(
 /** Create a Proc Description independently from its Type Definition. */
 @post
 @route("/procs/descriptions")
+@extension("x-ogen-operation-group", "Process")
 op createProcDescription(
   @body request: Proc.CreateDescriptionRequest,
 ): Created<Proc.CreateDescriptionResponse>;
 /** Add a Type Declaration to an existing Proc Description using its expected revision. */
 @post
 @route("/procs/descriptions/{descId}/type-declarations")
+@extension("x-ogen-operation-group", "Process")
 op createProcessTypeDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Seqnum,
@@ -168,6 +186,7 @@ op createProcessTypeDeclaration(
 ): Created<Proc.CreateTypeDeclarationResponse>;
 @patch
 @route("/processes/types/{id}")
+@extension("x-ogen-operation-group", "Process")
 op modifyProcessTypeDefinition(
   @path id: Any.Identity,
   @query rn: Any.Seqnum,
@@ -177,11 +196,13 @@ op modifyProcessTypeDefinition(
 /** Get a Proc Type Declaration and its signature by logical Type identity. */
 @get
 @route("/processes/types/{id}/declaration")
+@extension("x-ogen-operation-group", "Process")
 op getProcessTypeDeclaration(@path id: Any.Identity): Ok<Proc.Type.DecSnap>;
 
 /** Add a Type Definition to an existing Proc Description using its expected revision. */
 @post
 @route("/procs/descriptions/{descId}/type-definitions")
+@extension("x-ogen-operation-group", "Process")
 op createProcessTypeDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Seqnum,
@@ -190,6 +211,7 @@ op createProcessTypeDefinition(
 /** Create the initial Definition for a Term in an existing Proc Description. */
 @post
 @route("/procs/descriptions/{descId}/term-definitions")
+@extension("x-ogen-operation-group", "Process")
 op createProcessTermDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Seqnum,
@@ -198,6 +220,7 @@ op createProcessTermDefinition(
 /** Add a Term Declaration to an existing Proc Description using its expected revision. */
 @post
 @route("/procs/descriptions/{descId}/term-declarations")
+@extension("x-ogen-operation-group", "Process")
 op createProcessTermDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Seqnum,
@@ -206,6 +229,7 @@ op createProcessTermDeclaration(
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/processes/types/{id}")
+@extension("x-ogen-operation-group", "Process")
 op getProcessTypeDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Seqnum,
@@ -213,6 +237,7 @@ op getProcessTypeDefinition(
 /** Get the current declarative term Definition; rn is reserved and currently ignored. */
 @get
 @route("/processes/{id}/definition")
+@extension("x-ogen-operation-group", "Process")
 op getProcessDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Seqnum,
@@ -220,6 +245,7 @@ op getProcessDefinition(
 /** Extend a process term Definition using the expected Description revision. */
 @patch
 @route("/processes/{id}/definition")
+@extension("x-ogen-operation-group", "Process")
 op extendProcessDefinition(
   @path id: Any.Identity,
   @query rn: Any.Seqnum,
@@ -230,6 +256,7 @@ op extendProcessDefinition(
 /** Get the declaration associated with a pool. */
 @get
 @route("/pools/{id}/declaration")
+@extension("x-ogen-operation-group", "Pool")
 op getPoolAssociatedDeclaration(
   @path id: Any.Identity,
   @query rn?: Any.Seqnum,
@@ -237,6 +264,7 @@ op getPoolAssociatedDeclaration(
 /** Get the current declarative term Definition; rn is reserved and currently ignored. */
 @get
 @route("/pools/{id}/definition")
+@extension("x-ogen-operation-group", "Pool")
 op getPoolDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Seqnum,
@@ -244,6 +272,7 @@ op getPoolDefinition(
 /** Extend a pool term Definition using the expected Description revision. */
 @patch
 @route("/pools/{id}/definition")
+@extension("x-ogen-operation-group", "Pool")
 op extendPoolDefinition(
   @path id: Any.Identity,
   @query rn: Any.Seqnum,
@@ -252,16 +281,20 @@ op extendPoolDefinition(
 /** List execution identities associated with a pool. */
 @get
 @route("/pools/{id}/executions")
+@extension("x-ogen-operation-group", "Pool")
 op listPoolExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
 /** Create a pool execution and return its identity. */
 @post
 @route("/pools/executions")
+@extension("x-ogen-operation-group", "Pool")
 op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.Exec.RootRef>;
 /** Apply a batch of steps to pool executions. */
 @post
 @route("/pools/executions/steps")
+@extension("x-ogen-operation-group", "Pool")
 op stepPoolExecution(@body spec: Pool.StepSpec): NoContent;
 /** Spawn a child execution from a pool execution and return its identity. */
 @post
 @route("/pools/executions/spawns")
+@extension("x-ogen-operation-group", "Pool")
 op spawnPoolExecution(@body spec: Pool.StepSpec): Created<Any.Exec.RootRef>;

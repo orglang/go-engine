@@ -24,6 +24,6 @@ func (TypeDef) Fields() []ent.Field {
 // Annotations maps the schema to its existing PostgreSQL table.
 func (TypeDef) Annotations() []schema.Annotation {
 	return []schema.Annotation{
-		entsql.Annotation{Table: "proc_type_defs"},
+		entsql.Annotation{Table: "proc_desc_types"},
 	}
 }

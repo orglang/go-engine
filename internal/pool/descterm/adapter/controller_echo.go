@@ -14,7 +14,7 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/qualsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 	"orglang/go-engine/internal/pool/descterm/core"
 )
@@ -138,7 +138,7 @@ func termVarFromGenerated(dto webapi.AnyTermVarSpec) (termvar.VarSpec, error) {
 	if err != nil {
 		return termvar.VarSpec{}, err
 	}
-	typeQN, err := uniqsym.ConvertFromString(dto.TypeQn)
+	typeQN, err := qualsym.ConvertFromString(dto.TypeQn)
 	if err != nil {
 		return termvar.VarSpec{}, err
 	}

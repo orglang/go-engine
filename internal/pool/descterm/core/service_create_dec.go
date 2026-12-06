@@ -11,12 +11,12 @@ import (
 	option "orglang/go-engine/internal/adt/option/core"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/lib/tx"
 )
 
 func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, spec termsig.SigSpec) (TermRef, error) {
-	typeQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
+	typeQNs := make([]qualsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
 		typeQNs = append(typeQNs, assetVar.TypeQN)
 	}

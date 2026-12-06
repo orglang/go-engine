@@ -7,6 +7,8 @@ import (
 	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/qualsym"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 )
@@ -67,12 +69,13 @@ func TestResolveTypeQNs(t *testing.T) {
 	}
 
 	localQN := descroot.TypeQN(consumerNS, "Local")
-	importedQN := aliasQN.New("Provider")
-	resolved, queryQNs, err := svc.resolveTypeQNs(context.Background(), tx.Conn{}, root, []uniqsym.ADT{localQN, importedQN})
+	importedQN := qualsym.New(symbol.New("Provider")).Qualify(symbol.New("shared"))
+	localRef := qualsym.New(symbol.New("Local"))
+	resolved, queryQNs, err := svc.resolveTypeQNs(context.Background(), tx.Conn{}, root, []qualsym.ADT{localRef, importedQN})
 	if err != nil {
 		t.Fatalf("resolveTypeQNs() error = %v", err)
 	}
-	if !resolved[localQN].QN.Equal(localQN) || resolved[localQN].DescID != root.DescRef.DescID {
+	if !resolved[localRef].QN.Equal(localQN) || resolved[localQN].DescID != root.DescRef.DescID {
 		t.Fatalf("local Type resolution = %#v", resolved[localQN])
 	}
 

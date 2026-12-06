@@ -173,9 +173,9 @@ func (s *suite) waitClose(t *testing.T) {
 		&harness.CreatePoolTermDeclarationParams{Rn: gotTypeDef.DescRef.DescRN},
 		harness.CreatePoolTermDeclarationJSONRequestBody{
 			TermName: termName,
-			LiabVar:  harness.AnyTermVarSpec{CommPh: liabPH, TypeQn: typeQN},
+			LiabVar:  harness.AnyTermVarSpec{CommPh: liabPH, TypeQn: typeName},
 			AssetVars: []harness.AnyTermVarSpec{
-				{CommPh: assetPH, TypeQn: typeQN},
+				{CommPh: assetPH, TypeQn: typeName},
 			},
 		},
 	)

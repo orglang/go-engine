@@ -4,7 +4,7 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/qualsym"
 )
 
 // human-readable specification of term variable
@@ -13,7 +13,7 @@ type VarSpec struct {
 	// channel placeholder (aka variable name)
 	ChnlPH symbol.ADT
 	// type qualified name (aka variable type)
-	TypeQN uniqsym.ADT
+	TypeQN qualsym.ADT
 }
 
 // machine-readable record of term variable

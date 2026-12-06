@@ -28,7 +28,7 @@ func TestIntegrationProcTypeExprRepoAddExprIsIdempotent(t *testing.T) {
 		t.Fatalf("create temporary integration schema: %v", err)
 	}
 	conn.Release()
-	repo := NewRepoPgx(slog.Default())
+	repo := NewrepoPgx(slog.Default())
 	transactor := dbadapter.NewTransactorPgx(pool)
 	want := desctype.TensorSpec{Val: desctype.OneSpec{}, Cont: desctype.OneSpec{}}
 	wantRec, err := desctype.ConvertSpecToRec(want)

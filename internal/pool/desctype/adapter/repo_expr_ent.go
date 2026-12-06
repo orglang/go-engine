@@ -3,29 +3,40 @@ package adapter
 import (
 	"context"
 	"fmt"
+	"encoding/json"
+	"errors"
 	"github.com/jackc/pgx/v5"
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
-	"orglang/go-engine/internal/pool/ent"
-	typeexprent "orglang/go-engine/internal/pool/ent/typeexpr"
 )
 
-func (r *RepoEnt) AddExpr(ctx context.Context, conn tx.Conn, spec desctype.ExprSpec) error {
+func (r *RepoPgx) AddExpr(ctx context.Context, conn tx.Conn, spec desctype.ExprSpec) error {
 	rec, err := desctype.ConvertSpecToRec(spec)
 	if err != nil {
 		return err
 	}
 	dto := dataFromExprRec(rec)
-	builders := make([]*ent.TypeExprCreate, 0, len(dto.States))
+	batch := &pgx.Batch{}
 	for _, state := range dto.States {
-		builders = append(builders, r.client.TypeExpr.Create().SetID(state.ExprCK).SetSupExprCk(state.SupExprCK).SetKind(int16(state.K)).SetSpec(state.Spec))
+		payload, err := json.Marshal(state.Spec)
+		if err != nil {
+			return err
+		}
+		batch.Queue(insertTypeExprState, state.ExprCK, state.SupExprCK, int16(state.K), payload)
 	}
-	return r.client.TypeExpr.CreateBulk(builders...).OnConflictColumns(typeexprent.FieldID).DoNothing().Exec(entpgx.WithConn(ctx, conn.Pgx))
+	results := conn.Pgx.SendBatch(ctx, batch)
+	var batchErr error
+	for range dto.States {
+		if _, err := results.Exec(); err != nil {
+			batchErr = errors.Join(batchErr, err)
+			break
+		}
+	}
+	return errors.Join(batchErr, results.Close())
 }
 
-func (r *RepoEnt) GetExprByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (desctype.ExprSpec, error) {
+func (r *RepoPgx) GetExprByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (desctype.ExprSpec, error) {
 	rows, err := conn.Pgx.Query(ctx, selectTypeExprTree, int64(key))
 	if err != nil {
 		return nil, err
@@ -45,13 +56,4 @@ func (r *RepoEnt) GetExprByCK(ctx context.Context, conn tx.Conn, key contkey.ADT
 	return desctype.ConvertRecToSpec(rec), nil
 }
 
-const selectTypeExprTree = `
-WITH RECURSIVE expr_tree AS (
- SELECT top.* FROM pool_type_exprs AS top WHERE top.expr_ck = $1
- UNION ALL
- SELECT sub.* FROM pool_type_exprs AS sub JOIN expr_tree AS sup ON sub.sup_expr_ck = sup.expr_ck
-)
-SELECT expr_ck, sup_expr_ck, kind, spec FROM expr_tree
-`
-
-var _ desctype.ExprRepo = (*RepoEnt)(nil)
+var _ desctype.ExprRepo = (*RepoPgx)(nil)

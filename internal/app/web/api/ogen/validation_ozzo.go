@@ -58,7 +58,7 @@ func (dto AnyEvalSpec) Validate() error {
 func (dto PoolStepSpec) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.RootRef),
-		validation.Field(&dto.PoolExpr, validation.Required),
+		validation.Field(&dto.PoolExpr, validation.Required, validation.By(func(any) error { return validatePoolTermExprPointer(dto.PoolExpr) })),
 	)
 }
 
@@ -77,7 +77,7 @@ func (dto PoolCreateTermDeclarationRequest) Validate() error {
 func (dto PoolCreateTermDefinitionRequest) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TermName, symboladapter.Required...),
-		validation.Field(&dto.Spec, validation.Required),
+		validation.Field(&dto.Spec, validation.Required, validation.By(func(any) error { return validatePoolTermDefinitionPointer(dto.Spec) })),
 	)
 }
 
@@ -91,12 +91,34 @@ func (dto PoolTypeSigSpec) Validate() error {
 func (dto PoolTypeDefSpec) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TypeName, symboladapter.Required...),
-		validation.Field(&dto.Expr, validation.Required),
+		validation.Field(&dto.Expr, validation.Required, validation.By(func(any) error { return validatePoolTypeExprPointer(dto.Expr) })),
 	)
 }
 
 func (dto PoolTypeModifyTypeDefinitionRequest) Validate() error {
-	return validation.ValidateStruct(&dto, validation.Field(&dto.Expr, validation.Required))
+	return validation.ValidateStruct(&dto, validation.Field(&dto.Expr, validation.Required, validation.By(func(any) error { return validatePoolTypeExprPointer(dto.Expr) })))
+}
+
+
+func validatePoolTermDefinitionPointer(dto *PoolTermDefinitionSpec) error {
+	if dto == nil {
+		return nil
+	}
+	return dto.Validate()
+}
+
+func validatePoolTermExprPointer(dto *PoolTermExprSpec) error {
+	if dto == nil {
+		return nil
+	}
+	return dto.Validate()
+}
+
+func validatePoolTypeExprPointer(dto *PoolTypeExprSpec) error {
+	if dto == nil {
+		return nil
+	}
+	return dto.Validate()
 }
 
 func (dto PoolTermDefinitionSpec) Validate() error {
@@ -109,13 +131,13 @@ func (dto PoolTermDefinitionSpec) Validate() error {
 		return validation.ValidateStruct(&s.PoolTermDefHireSpec,
 			validation.Field(&s.PoolTermDefHireSpec.CommPh, symboladapter.Required...),
 			validation.Field(&s.PoolTermDefHireSpec.ProcQn, uniqsymadapter.Required...),
-			validation.Field(&s.PoolTermDefHireSpec.ContExpr, validation.Required),
+			validation.Field(&s.PoolTermDefHireSpec.ContExpr, validation.Required, validation.By(func(any) error { return validatePoolTermDefinitionPointer(s.PoolTermDefHireSpec.ContExpr) })),
 		)
 	case PoolTermDefApplySpecPoolTermDefinitionSpecSum:
 		return validation.ValidateStruct(&s.PoolTermDefApplySpec,
 			validation.Field(&s.PoolTermDefApplySpec.CommPh, symboladapter.Required...),
 			validation.Field(&s.PoolTermDefApplySpec.ProcQn, uniqsymadapter.Required...),
-			validation.Field(&s.PoolTermDefApplySpec.ContExpr, validation.Required),
+			validation.Field(&s.PoolTermDefApplySpec.ContExpr, validation.Required, validation.By(func(any) error { return validatePoolTermDefinitionPointer(s.PoolTermDefApplySpec.ContExpr) })),
 		)
 	case PoolTermDefReleaseSpecPoolTermDefinitionSpecSum:
 		return validation.Validate(s.PoolTermDefReleaseSpec.CommPh, symboladapter.Required...)
@@ -148,7 +170,7 @@ func validatePoolTermDefinitionContinuation(commPh AnySymbol, cont *PoolTermDefi
 	}{CommPh: commPh, ContExpr: cont}
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.CommPh, symboladapter.Required...),
-		validation.Field(&dto.ContExpr, validation.Required),
+		validation.Field(&dto.ContExpr, validation.Required, validation.By(func(any) error { return validatePoolTermDefinitionPointer(dto.ContExpr) })),
 	)
 }
 
@@ -158,24 +180,24 @@ func (dto PoolTermExprSpec) Validate() error {
 	case PoolTermAcquireSpecPoolTermExprSpecSum:
 		return validation.ValidateStruct(&s.PoolTermAcquireSpec,
 			validation.Field(&s.PoolTermAcquireSpec.CommPh, symboladapter.Required...),
-			validation.Field(&s.PoolTermAcquireSpec.ContExpr, validation.Required),
+			validation.Field(&s.PoolTermAcquireSpec.ContExpr, validation.Required, validation.By(func(any) error { return validatePoolTermExprPointer(s.PoolTermAcquireSpec.ContExpr) })),
 		)
 	case PoolTermAcceptSpecPoolTermExprSpecSum:
 		return validation.ValidateStruct(&s.PoolTermAcceptSpec,
 			validation.Field(&s.PoolTermAcceptSpec.CommPh, symboladapter.Required...),
-			validation.Field(&s.PoolTermAcceptSpec.ContExpr, validation.Required),
+			validation.Field(&s.PoolTermAcceptSpec.ContExpr, validation.Required, validation.By(func(any) error { return validatePoolTermExprPointer(s.PoolTermAcceptSpec.ContExpr) })),
 		)
 	case PoolTermHireSpecPoolTermExprSpecSum:
 		return validation.ValidateStruct(&s.PoolTermHireSpec,
 			validation.Field(&s.PoolTermHireSpec.CommPh, symboladapter.Required...),
 			validation.Field(&s.PoolTermHireSpec.ProcQn, uniqsymadapter.Required...),
-			validation.Field(&s.PoolTermHireSpec.ContExpr, validation.Required),
+			validation.Field(&s.PoolTermHireSpec.ContExpr, validation.Required, validation.By(func(any) error { return validatePoolTermExprPointer(s.PoolTermHireSpec.ContExpr) })),
 		)
 	case PoolTermApplySpecPoolTermExprSpecSum:
 		return validation.ValidateStruct(&s.PoolTermApplySpec,
 			validation.Field(&s.PoolTermApplySpec.CommPh, symboladapter.Required...),
 			validation.Field(&s.PoolTermApplySpec.ProcQn, uniqsymadapter.Required...),
-			validation.Field(&s.PoolTermApplySpec.ContExpr, validation.Required),
+			validation.Field(&s.PoolTermApplySpec.ContExpr, validation.Required, validation.By(func(any) error { return validatePoolTermExprPointer(s.PoolTermApplySpec.ContExpr) })),
 		)
 	case PoolTermReleaseSpecPoolTermExprSpecSum:
 		return validation.Validate(s.PoolTermReleaseSpec.CommPh, symboladapter.Required...)
@@ -211,9 +233,9 @@ func (dto PoolTypeExprSpec) Validate() error {
 	case PoolTypeWithSpecPoolTypeExprSpecSum:
 		return validatePoolTypeContinuation(s.PoolTypeWithSpec.ProcQns, s.PoolTypeWithSpec.ContExpr)
 	case PoolTypeUpSpecPoolTypeExprSpecSum:
-		return validation.Validate(s.PoolTypeUpSpec.ContExpr, validation.Required)
+		return validation.ValidateStruct(&s.PoolTypeUpSpec, validation.Field(&s.PoolTypeUpSpec.ContExpr, validation.Required, validation.By(func(any) error { return validatePoolTypeExprPointer(s.PoolTypeUpSpec.ContExpr) })))
 	case PoolTypeDownSpecPoolTypeExprSpecSum:
-		return validation.Validate(s.PoolTypeDownSpec.ContExpr, validation.Required)
+		return validation.ValidateStruct(&s.PoolTypeDownSpec, validation.Field(&s.PoolTypeDownSpec.ContExpr, validation.Required, validation.By(func(any) error { return validatePoolTypeExprPointer(s.PoolTypeDownSpec.ContExpr) })))
 	default:
 		return validation.Errors{"kind": fmt.Errorf("unsupported pool type expression kind %q", s.Type)}
 	}
@@ -226,7 +248,7 @@ func validatePoolTypeContinuation(procQns []AnyUniqsym, cont *PoolTypeExprSpec) 
 	}{ProcQns: procQns, ContExpr: cont}
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.ProcQns, validation.Required, validation.Length(1, 10), validation.Each(validation.By(func(v any) error { return validation.Validate(string(v.(AnyUniqsym)), uniqsymadapter.Required...) }))),
-		validation.Field(&dto.ContExpr, validation.Required),
+		validation.Field(&dto.ContExpr, validation.Required, validation.By(func(any) error { return validatePoolTypeExprPointer(dto.ContExpr) })),
 	)
 }
 

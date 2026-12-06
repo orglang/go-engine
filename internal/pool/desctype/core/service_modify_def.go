@@ -2,6 +2,7 @@ package core
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"orglang/go-engine/internal/adt/descroot"
@@ -13,6 +14,9 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
 	exprRec, err := ConvertSpecToRec(spec)
 	if err != nil {
 		return DefSnap{}, err
+	}
+	if exprRec == nil {
+		return DefSnap{}, errors.New("type Definition expression is empty")
 	}
 	newCK := exprRec.Key()
 	type currentState struct {

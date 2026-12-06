@@ -49,7 +49,7 @@ func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *oge
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
-	sig, err := poolSigSpecFromOgen(req.Spec)
+	sig, err := OgenTypeSigToCore(req.Spec)
 	if err != nil { return nil, err }
 	ref, err := h.api.CreateDec(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, sig)
 	if err != nil { return nil, err }

@@ -82,7 +82,7 @@ func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *oge
 		return nil, err
 	}
 	return encodeOgenResponse[ogenapi.PoolCreateTypeDeclarationResponse](webapi.PoolCreateTypeDeclarationResponse{
-		TypeId: identity.ConvertToString(ref.TypeID),
+		TypeId:  identity.ConvertToString(ref.TypeID),
 		DescRef: descRefToGenerated(ref.RootRef),
 	})
 }
@@ -116,7 +116,7 @@ func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogen
 		return nil, err
 	}
 	return encodeOgenResponse[ogenapi.PoolCreateTypeDefinitionResponse](webapi.PoolCreateTypeDefinitionResponse{
-		TypeId: identity.ConvertToString(ref.TypeID),
+		TypeId:  identity.ConvertToString(ref.TypeID),
 		DescRef: descRefToGenerated(ref.RootRef),
 	})
 }
@@ -150,9 +150,9 @@ func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogen
 		return nil, err
 	}
 	return encodeOgenResponse[ogenapi.PoolTypeDefSnap](webapi.PoolTypeDefSnap{
-		TypeId: identity.ConvertToString(snap.TypeID),
+		TypeId:  identity.ConvertToString(snap.TypeID),
 		DescRef: descRefToGenerated(snap.RootRef),
-		Expr: poolTypeExprToGenerated(snap.TypeExpr),
+		Expr:    poolTypeExprToGenerated(snap.TypeExpr),
 	})
 }
 
@@ -166,10 +166,10 @@ func (h *controllerOgen) GetPoolTypeDeclaration(ctx context.Context, params ogen
 		return nil, err
 	}
 	return encodeOgenResponse[ogenapi.PoolTypeDecSnap](webapi.PoolTypeDecSnap{
-		TypeId: identity.ConvertToString(snap.TypeID),
+		TypeId:  identity.ConvertToString(snap.TypeID),
 		DescRef: descRefToGenerated(snap.RootRef),
-		SigCk: contkey.ConvertToInt(snap.SigCK),
-		Spec: poolSigSpecToGenerated(snap.Sig),
+		SigCk:   contkey.ConvertToInt(snap.SigCK),
+		Spec:    poolSigSpecToGenerated(snap.Sig),
 	})
 }
 
@@ -183,9 +183,9 @@ func (h *controllerOgen) GetPoolTypeDefinition(ctx context.Context, params ogena
 		return nil, err
 	}
 	return encodeOgenResponse[ogenapi.PoolTypeDefSnap](webapi.PoolTypeDefSnap{
-		TypeId: identity.ConvertToString(snap.TypeID),
+		TypeId:  identity.ConvertToString(snap.TypeID),
 		DescRef: descRefToGenerated(snap.RootRef),
-		Expr: poolTypeExprToGenerated(snap.TypeExpr),
+		Expr:    poolTypeExprToGenerated(snap.TypeExpr),
 	})
 }
 

@@ -21,7 +21,7 @@
 
 Type и Term — разные доменные сущности первого уровня со своими identity и контрактами. Они принадлежат одному Description aggregate, но не становятся взаимозаменяемыми. Description может содержать несколько независимых Provider Types и Terms; Terms не обязаны реализовывать один общий Provider Type.
 
-Каждый Term реализует ровно один Provider Type. Этот Provider Type принадлежит тому же Description, что и Term. Один Provider Type может иметь несколько Terms-реализаций. Description не обязан содержать Terms.
+Каждый Term реализует ровно один Provider Type. Provider Type может принадлежать той же или импортированной Description в пределах того же bounded context. Один Provider Type может иметь несколько Terms-реализаций. Description не обязан содержать Terms.
 
 Description не имеет собственного QN и не имеет доменного `kind`. Descriptor registry не определяет отдельный вид Description.
 
@@ -79,7 +79,9 @@ Type хранит ссылку на текущее expression state через `
 Provider — роль Type, контракт которого реализует Term.
 
 - Каждый Term имеет ровно один Provider Type.
-- Provider Type и реализующие его Terms принадлежат одному Description.
+- Provider Type и реализующие его Terms могут принадлежать разным Description одного bounded context; для внешнего Provider Type требуется whole-Description import.
+- Import задаёт локальный qualifier для всех Types и Terms исходной Description. Импорт не передаёт владение и не объединяет агрегаты.
+- Ссылки на импортированные Types и Terms фиксируют конкретное immutable state через соответствующие identity и content keys; изменения исходной Description не перенаправляют ссылки автоматически.
 - Один Provider Type может иметь несколько Terms-реализаций; разные Terms одного Description могут реализовывать разные Provider Types.
 - Description может содержать Provider Types до появления Terms-реализаций.
 - Изменение Provider Type допустимо, если все реализующие его Terms корректны в итоговом состоянии.
@@ -91,7 +93,7 @@ Provider — роль Type, контракт которого реализует
 Client — роль Type, контракт которого Term использует, но не реализует.
 
 - Term может иметь ноль или более Client references.
-- Client Type может находиться в другом Description того же bounded context.
+- Client Type может находиться в той же или импортированной Description того же bounded context.
 - Cross-bounded-context references запрещены.
 - Client reference фиксирует конкретное состояние Type, а не `DescRN` всего Description.
 - Последующие изменения Type не перенаправляют существующий Client reference автоматически.

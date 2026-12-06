@@ -64,18 +64,4 @@ func (r *repoEnt) GetExprByCK(ctx context.Context, conn tx.Conn, key contkey.ADT
 	return descterm.ConvertRecToSpec(rec), nil
 }
 
-const selectTermExprTree = `
-WITH RECURSIVE expr_tree AS (
-    SELECT top.*
-    FROM proc_term_exprs AS top
-    WHERE top.expr_ck = $1
-    UNION
-    SELECT sub.*
-    FROM proc_term_exprs AS sub
-    JOIN expr_tree AS sup ON sub.sup_expr_ck = sup.expr_ck
-)
-SELECT expr_ck, sup_expr_ck, kind, spec
-FROM expr_tree
-`
-
 var _ descterm.ExprRepo = (*repoEnt)(nil)

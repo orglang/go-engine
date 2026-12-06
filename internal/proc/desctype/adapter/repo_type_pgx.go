@@ -24,7 +24,7 @@ type typeRow struct {
 	ExprCK *int64
 }
 
-func (r *RepoPgx) GetTypeByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (desctype.TypeRec, error) {
+func (r *repoPgx) GetTypeByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (desctype.TypeRec, error) {
 	rows, err := conn.Pgx.Query(ctx, `
 SELECT t.type_id, t.desc_id, root.desc_rn, bind.desc_qn::text AS type_qn, t.sig_ck, t.expr_ck
 FROM proc_desc_types t
@@ -69,7 +69,7 @@ WHERE bind.desc_qn=$1::ltree
 	return rec, nil
 }
 
-func (r *RepoPgx) GetTypesByQNs(ctx context.Context, conn tx.Conn, qns []uniqsym.ADT) (map[uniqsym.ADT]desctype.TypeRec, error) {
+func (r *repoPgx) GetTypesByQNs(ctx context.Context, conn tx.Conn, qns []uniqsym.ADT) (map[uniqsym.ADT]desctype.TypeRec, error) {
 	result := make(map[uniqsym.ADT]desctype.TypeRec, len(qns))
 	for _, qn := range qns {
 		rec, err := r.GetTypeByQN(ctx, conn, qn)
@@ -84,7 +84,7 @@ func (r *RepoPgx) GetTypesByQNs(ctx context.Context, conn tx.Conn, qns []uniqsym
 	return result, nil
 }
 
-func (r *RepoPgx) AddType(ctx context.Context, conn tx.Conn, rec desctype.TypeRec) error {
+func (r *repoPgx) AddType(ctx context.Context, conn tx.Conn, rec desctype.TypeRec) error {
 	_, err := conn.Pgx.Exec(ctx, `INSERT INTO proc_desc_types (type_id, desc_id) VALUES ($1,$2)`, rec.TypeID.String(), rec.DescID.String())
 	if err != nil {
 		return err
@@ -96,7 +96,7 @@ func (r *RepoPgx) AddType(ctx context.Context, conn tx.Conn, rec desctype.TypeRe
 	return nil
 }
 
-func (r *RepoPgx) GetTypeIDs(ctx context.Context, conn tx.Conn) ([]identity.ADT, error) {
+func (r *repoPgx) GetTypeIDs(ctx context.Context, conn tx.Conn) ([]identity.ADT, error) {
 	rows, err := conn.Pgx.Query(ctx, `SELECT type_id FROM proc_desc_types WHERE expr_ck IS NOT NULL`)
 	if err != nil {
 		return nil, err
@@ -116,4 +116,4 @@ func (r *RepoPgx) GetTypeIDs(ctx context.Context, conn tx.Conn) ([]identity.ADT,
 	return ids, nil
 }
 
-var _ desctype.TypeRepo = (*RepoPgx)(nil)
+var _ desctype.TypeRepo = (*repoPgx)(nil)

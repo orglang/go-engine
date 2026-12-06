@@ -18,7 +18,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return NewrepoPgx(log), nil
+		return NewRepoPgx(log), nil
 	}),
 	do.Lazy[core.TermRepo](func(i do.Injector) (core.TermRepo, error) { return do.Invoke[*repoPgx](i) }),
 	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*repoPgx](i) }),

@@ -41,7 +41,7 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	return nil
 }
 
-func (dao *daoEnt) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnap, error) {
+func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnap, error) {
 	refAttr := slog.Any("ref", ref)
 	chnlRows, err := conn.Pgx.Query(ctx, selectChnls, ref.ExecID.String())
 	if err != nil {
@@ -65,7 +65,7 @@ func (dao *daoEnt) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.
 	}, nil
 }
 
-func (dao *daoEnt) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.EvalMod) (err error) {
+func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.EvalMod) (err error) {
 	if len(mod.ExecRefs) == 0 {
 		panic("empty locks")
 	}

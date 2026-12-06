@@ -65,7 +65,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		typeRepo, err := do.Invoke[desctype.ExprRepo](i)
+		exprRepo, err := do.Invoke[desctype.ExprRepo](i)
 		if err != nil {
 			return nil, err
 		}
@@ -102,7 +102,7 @@ var Package = do.Package(
 			ExecEvalBroker: broker,
 			ExecVarRepo:    varRepo,
 			ExecCommRepo:   commRepo,
-			ExprRepo:       typeRepo,
+			ExprRepo:       exprRepo,
 			ProcEvalRepo:   procRepo,
 			TermRepo:       termRepo,
 			DecRepo:        decRepo,

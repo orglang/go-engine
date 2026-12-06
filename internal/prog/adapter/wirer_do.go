@@ -7,17 +7,22 @@ import (
 	"github.com/samber/do/v2"
 
 	webapi "orglang/go-engine/internal/app/web/api"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	coreprog "orglang/go-engine/internal/prog/core"
 )
 
-// Controller is the generated API contract implemented by the program adapter.
-// It is a distinct port so it can coexist with other generated controllers in
-// the same application injector.
+// Controller is the generated API contract implemented by the legacy Echo adapter.
+// It remains wired while the application HTTP composition is migrated.
 type Controller interface {
 	webapi.ServerInterface
 }
 
-// Package registers the program service and its generated HTTP adapter.
+// OgenHandler is the Program operation group implemented by the Ogen adapter.
+type OgenHandler interface {
+	ogenapi.ProgramHandler
+}
+
+// Package registers the program service and both transport adapters during migration.
 var Package = do.Package(
 	do.Lazy[coreprog.API](func(i do.Injector) (coreprog.API, error) {
 		logger, err := do.Invoke[*slog.Logger](i)
@@ -37,10 +42,21 @@ var Package = do.Package(
 		}
 		return newControllerEcho(api, logger), nil
 	}),
+	do.Lazy[OgenHandler](func(i do.Injector) (OgenHandler, error) {
+		api, err := do.Invoke[coreprog.API](i)
+		if err != nil {
+			return nil, err
+		}
+		logger, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
+		return newControllerOgen(api, logger), nil
+	}),
 )
 
-// RegisterRoutes mounts the generated program endpoint on the application's
-// existing Echo server. It does not start an HTTP listener.
+// RegisterRoutes mounts the legacy generated program endpoint on Echo while
+// the application HTTP composition is migrated to the shared Ogen server.
 func RegisterRoutes(e *echo.Echo, h Controller) error {
 	registerGeneratedServer(e, h)
 	return nil

@@ -9,10 +9,8 @@ import (
 	"time"
 
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
-	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
-	"orglang/go-engine/internal/proc/ent"
 	"orglang/go-engine/internal/testutil/pgxtest"
 )
 
@@ -30,13 +28,7 @@ func TestIntegrationProcTypeExprRepoAddExprIsIdempotent(t *testing.T) {
 		t.Fatalf("create temporary integration schema: %v", err)
 	}
 	conn.Release()
-	client := ent.NewClient(ent.Driver(entpgx.New()))
-	t.Cleanup(func() {
-		if err := client.Close(); err != nil {
-			t.Errorf("close Ent client: %v", err)
-		}
-	})
-	repo := NewRepoEnt(client, slog.Default())
+	repo := NewRepoPgx(slog.Default())
 	transactor := dbadapter.NewTransactorPgx(pool)
 	want := desctype.TensorSpec{Val: desctype.OneSpec{}, Cont: desctype.OneSpec{}}
 	wantRec, err := desctype.ConvertSpecToRec(want)

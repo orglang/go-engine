@@ -1,0 +1,107 @@
+package adapter
+
+import (
+	"context"
+	"errors"
+	"fmt"
+
+	"github.com/jackc/pgx/v5"
+
+	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/uniqsym"
+	libcore "orglang/go-engine/internal/lib/core"
+	"orglang/go-engine/internal/lib/db"
+	"orglang/go-engine/internal/lib/tx"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
+)
+
+func (r *repoPgx) SaveDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec) error {
+	tag, err := conn.Pgx.Exec(ctx, saveDec, int64(rec.SigCK), rec.TermID.String(), rec.DescID.String())
+	if err != nil {
+		return err
+	}
+	if tag.RowsAffected() == 0 {
+		return fmt.Errorf("term %s was not available for Declaration save", rec.TermID)
+	}
+	return nil
+}
+
+func (r *repoPgx) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DecRec, error) {
+	if ref.TermID.IsEmpty() {
+		return descterm.DecRec{}, identity.ErrEmpty
+	}
+	row, err := db.QueryOne[decRow](ctx, conn, selectDecByID, ref.TermID.String())
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
+		}
+		return descterm.DecRec{}, err
+	}
+	if !ref.DescID.IsEmpty() {
+		descID, convErr := identity.ConvertFromString(row.DescID)
+		if convErr != nil {
+			return descterm.DecRec{}, convErr
+		}
+		if descID != ref.DescID {
+			return descterm.DecRec{}, descterm.ErrTermMissingByID(ref.TermID)
+		}
+	}
+	if !row.SigCK.Valid {
+		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, ref.TermID)
+	}
+	return DataToDecRec(row)
+}
+
+func (r *repoPgx) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.DecRec, error) {
+	row, err := db.QueryOne[decRow](ctx, conn, selectDecByQN, uniqsym.ConvertToString(qn))
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return descterm.DecRec{}, descterm.ErrTermMissing
+		}
+		return descterm.DecRec{}, err
+	}
+	if !row.SigCK.Valid {
+		return descterm.DecRec{}, fmt.Errorf("%w: %s", descterm.ErrDecMissing, row.TermID)
+	}
+	return DataToDecRec(row)
+}
+
+func (r *repoPgx) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity.ADT) ([]descterm.DecRec, error) {
+	if len(ids) == 0 {
+		return []descterm.DecRec{}, nil
+	}
+	ids = libcore.Unique(ids)
+	termIDs := make([]string, len(ids))
+	for i, id := range ids {
+		if id.IsEmpty() {
+			return nil, identity.ErrEmpty
+		}
+		termIDs[i] = id.String()
+	}
+
+	rows, err := conn.Pgx.Query(ctx, selectDecsByIDs, termIDs)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	decRows, err := pgx.CollectRows(rows, pgx.RowToStructByName[decRow])
+	if err != nil {
+		return nil, err
+	}
+
+	result := make([]descterm.DecRec, 0, len(decRows))
+	for _, row := range decRows {
+		if !row.SigCK.Valid {
+			continue
+		}
+		rec, err := DataToDecRec(row)
+		if err != nil {
+			return nil, err
+		}
+		result = append(result, rec)
+	}
+	return result, nil
+}
+
+var _ descterm.DecRepo = (*repoPgx)(nil)

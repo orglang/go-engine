@@ -7,21 +7,16 @@ import (
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/adt/descroot"
-	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/wp"
 	descrootadapter "orglang/go-engine/internal/pool/descroot/adapter"
 	descterm "orglang/go-engine/internal/pool/descterm/adapter"
 	desctype "orglang/go-engine/internal/pool/desctype/adapter"
-	"orglang/go-engine/internal/pool/ent"
 	execcomm "orglang/go-engine/internal/pool/execcomm/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/adapter"
 	execvar "orglang/go-engine/internal/pool/execvar/adapter"
 )
 
 var Package = do.Package(
-	do.Lazy[*ent.Client](func(do.Injector) (*ent.Client, error) {
-		return ent.NewClient(ent.Driver(entpgx.New())), nil
-	}),
 	wp.Package,
 	execcomm.Package,
 	execvar.Package,
@@ -29,15 +24,11 @@ var Package = do.Package(
 	descterm.Package,
 	desctype.Package,
 	do.LazyNamed[descroot.Repo]("pool-descroot", func(i do.Injector) (descroot.Repo, error) {
-		client, err := do.Invoke[*ent.Client](i)
-		if err != nil {
-			return nil, err
-		}
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err
 		}
-		return descrootadapter.NewDaoEnt(client, logger), nil
+		return descrootadapter.NewDaoPgx(logger), nil
 	}),
 )
 

@@ -26,7 +26,7 @@ func NewPostgresPool(t *testing.T) *pgxpool.Pool {
 			Env: map[string]string{
 				"POSTGRES_USER":     "postgres",
 				"POSTGRES_PASSWORD": "postgres",
-				"POSTGRES_DB":       "entpgx_test",
+				"POSTGRES_DB":       "pgx_test",
 			},
 			// The official image starts a temporary server during initialization.
 			// Wait for the second ready message so clients only connect after the
@@ -58,7 +58,7 @@ func NewPostgresPool(t *testing.T) *pgxpool.Pool {
 		t.Fatalf("get mapped PostgreSQL port: %v", err)
 	}
 
-	dsn := fmt.Sprintf("postgres://postgres:postgres@%s:%s/entpgx_test?sslmode=disable", host, port.Port())
+	dsn := fmt.Sprintf("postgres://postgres:postgres@%s:%s/pgx_test?sslmode=disable", host, port.Port())
 	config, err := pgxpool.ParseConfig(dsn)
 	if err != nil {
 		t.Fatalf("parse PostgreSQL connection string: %v", err)

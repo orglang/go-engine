@@ -15,87 +15,87 @@ import (
 // Ogen's generated validators only enforce OpenAPI constraints; these methods enforce domain
 // input requirements and recursively validate nested DTOs.
 
-func (dto AnyDescRootRef) Validate() error {
+func (dto AnyDescRootRef) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.DescID, validation.By(func(any) error { return validation.Validate(string(dto.DescID), identityadapter.Required...) })),
 		validation.Field(&dto.DescRn, seqnumadapter.Required...),
 	)
 }
 
-func (dto AnyExecRootRef) Validate() error {
+func (dto AnyExecRootRef) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.ExecID, validation.By(func(any) error { return validation.Validate(string(dto.ExecID), identityadapter.Required...) })),
 		validation.Field(&dto.ExecRn, seqnumadapter.Required...),
 	)
 }
 
-func (dto AnyTermVarSpec) Validate() error {
+func (dto AnyTermVarSpec) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.CommPh, symboladapter.Required...),
 		validation.Field(&dto.TypeQn, uniqsymadapter.Required...),
 	)
 }
 
-func (dto AnyEvalVarSpec) Validate() error {
+func (dto AnyEvalVarSpec) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.CommPh, symboladapter.Required...),
 		validation.Field(&dto.TermQn, uniqsymadapter.Required...),
 	)
 }
 
-func (dto AnyTypeVarSpec) Validate() error {
+func (dto AnyTypeVarSpec) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto, validation.Field(&dto.Name, symboladapter.Required...))
 }
 
-func (dto AnyEvalSpec) Validate() error {
+func (dto AnyEvalSpec) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TermQn, uniqsymadapter.Required...),
-		validation.Field(&dto.LiabVar),
-		validation.Field(&dto.AssetVars, validation.Length(0, 10), validation.Each()),
+		validation.Field(&dto.LiabVar, validation.By(func(any) error { return dto.LiabVar.ValidateOzzo() })),
+		validation.Field(&dto.AssetVars, validation.Length(0, 10), validation.Each(validation.By(func(v any) error { return v.(AnyEvalVarSpec).ValidateOzzo() }))),
 	)
 }
 
-func (dto PoolStepSpec) Validate() error {
+func (dto PoolStepSpec) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
-		validation.Field(&dto.RootRef),
+		validation.Field(&dto.RootRef, validation.By(func(any) error { return dto.RootRef.ValidateOzzo() })),
 		validation.Field(&dto.PoolExpr, validation.Required, validation.By(func(any) error { return validatePoolTermExprPointer(dto.PoolExpr) })),
 	)
 }
 
-func (dto PoolCreateDescriptionRequest) Validate() error {
+func (dto PoolCreateDescriptionRequest) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto, validation.Field(&dto.DescNs, uniqsymadapter.Required...))
 }
 
-func (dto PoolCreateTermDeclarationRequest) Validate() error {
+func (dto PoolCreateTermDeclarationRequest) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TermName, symboladapter.Required...),
 		validation.Field(&dto.LiabVar),
-		validation.Field(&dto.AssetVars, validation.Required, validation.Length(1, 10), validation.Each()),
+		validation.Field(&dto.AssetVars, validation.Required, validation.Length(1, 10), validation.Each(validation.By(func(v any) error { return v.(AnyTermVarSpec).ValidateOzzo() }))),
 	)
 }
 
-func (dto PoolCreateTermDefinitionRequest) Validate() error {
+func (dto PoolCreateTermDefinitionRequest) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TermName, symboladapter.Required...),
 		validation.Field(&dto.Spec, validation.Required, validation.By(func(any) error { return validatePoolTermDefinitionPointer(dto.Spec) })),
 	)
 }
 
-func (dto PoolTypeSigSpec) Validate() error {
+func (dto PoolTypeSigSpec) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TypeName, symboladapter.Required...),
-		validation.Field(&dto.Vars, validation.Length(0, 10), validation.Each()),
+		validation.Field(&dto.Vars, validation.Length(0, 10), validation.Each(validation.By(func(v any) error { return v.(AnyTypeVarSpec).ValidateOzzo() }))),
 	)
 }
 
-func (dto PoolTypeDefSpec) Validate() error {
+func (dto PoolTypeDefSpec) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TypeName, symboladapter.Required...),
 		validation.Field(&dto.Expr, validation.Required, validation.By(func(any) error { return validatePoolTypeExprPointer(dto.Expr) })),
 	)
 }
 
-func (dto PoolTypeModifyTypeDefinitionRequest) Validate() error {
+func (dto PoolTypeModifyTypeDefinitionRequest) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto, validation.Field(&dto.Expr, validation.Required, validation.By(func(any) error { return validatePoolTypeExprPointer(dto.Expr) })))
 }
 
@@ -104,7 +104,7 @@ func validatePoolTermDefinitionPointer(dto *PoolTermDefinitionSpec) error {
 	if dto == nil {
 		return nil
 	}
-	return dto.Validate()
+	return dto.ValidateOzzo()
 }
 
 func validatePoolTermExprPointer(dto *PoolTermExprSpec) error {
@@ -121,7 +121,7 @@ func validatePoolTypeExprPointer(dto *PoolTypeExprSpec) error {
 	return dto.Validate()
 }
 
-func (dto PoolTermDefinitionSpec) Validate() error {
+func (dto PoolTermDefinitionSpec) ValidateOzzo() error {
 	switch s := dto.OneOf; s.Type {
 	case PoolTermDefAcquireSpecPoolTermDefinitionSpecSum:
 		return validatePoolTermDefinitionContinuation(s.PoolTermDefAcquireSpec.CommPh, s.PoolTermDefAcquireSpec.ContExpr)
@@ -174,7 +174,7 @@ func validatePoolTermDefinitionContinuation(commPh AnySymbol, cont *PoolTermDefi
 	)
 }
 
-func (dto PoolTermExprSpec) Validate() error {
+func (dto PoolTermExprSpec) ValidateOzzo() error {
 	s := dto.OneOf
 	switch s.Type {
 	case PoolTermAcquireSpecPoolTermExprSpecSum:
@@ -213,15 +213,15 @@ func (dto PoolTermExprSpec) Validate() error {
 	case PoolTermSpawnSpecPoolTermExprSpecSum:
 		return validation.ValidateStruct(&s.PoolTermSpawnSpec,
 			validation.Field(&s.PoolTermSpawnSpec.ProcTermID, validation.By(func(any) error { return validation.Validate(string(s.PoolTermSpawnSpec.ProcTermID), identityadapter.Required...) })),
-			validation.Field(&s.PoolTermSpawnSpec.ProcDescRef),
-			validation.Field(&s.PoolTermSpawnSpec.ProcExecRefs, validation.Required, validation.Length(1, 10), validation.Each()),
+			validation.Field(&s.PoolTermSpawnSpec.ProcDescRef, validation.By(func(any) error { return s.PoolTermSpawnSpec.ProcDescRef.ValidateOzzo() })),
+			validation.Field(&s.PoolTermSpawnSpec.ProcExecRefs, validation.Required, validation.Length(1, 10), validation.Each(validation.By(func(v any) error { return v.(AnyExecRootRef).ValidateOzzo() }))),
 		)
 	default:
 		return validation.Errors{"kind": fmt.Errorf("unsupported pool term expression kind %q", s.Type)}
 	}
 }
 
-func (dto PoolTypeExprSpec) Validate() error {
+func (dto PoolTypeExprSpec) ValidateOzzo() error {
 	s := dto.OneOf
 	switch s.Type {
 	case PoolTypeOneSpecPoolTypeExprSpecSum:

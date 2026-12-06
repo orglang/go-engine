@@ -91,15 +91,29 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, importRec, gotImport)
 
+	// A second alias to the same source is a distinct import record.
+	secondImportRec, err := descroot.ResolveImportSpec(t.Context(), txConn, procRepo, importerRoot, descroot.ImportSpec{
+		DescNS: sourceNS, AliasName: "shared_again",
+	})
+	require.NoError(t, err)
+	require.NotEqual(t, importRec.ImportID, secondImportRec.ImportID)
+	require.Equal(t, importRec.DescRef, secondImportRec.DescRef)
+	require.NoError(t, procRepo.AddImportRec(t.Context(), txConn, importerRoot.DescRef.DescID, secondImportRec))
+	gotSecondImport, err := procRepo.GetImportRecByAliasQN(t.Context(), txConn, secondImportRec.AliasQN)
+	require.NoError(t, err)
+	require.Equal(t, secondImportRec, gotSecondImport)
+
 	aliasQN := uniqsym.ConvertToString(importRec.AliasQN)
 	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 4)", aliasQN, procSourceID)
 	requireUniqueViolation(t, err)
 
-	invalidAlias := "org.test.importer.pool"
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 4)", invalidAlias, poolSourceID)
+	// Import identity and Description IDs are intentionally not constrained by foreign keys.
+	invalidAlias := "org.test.importer.unchecked"
+	unknownImportID := xid.New().String()
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 4)", invalidAlias, unknownImportID)
 	require.NoError(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_imports (importer_desc_id, source_desc_id, source_desc_rn, alias_qn) VALUES ($1, $2, 1, $3)", procImporterID, poolSourceID, invalidAlias)
-	requireForeignKeyViolation(t, err)
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_imports (import_id, importer_desc_id, importee_desc_id, importee_desc_rn) VALUES ($1, $2, $3, 1)", unknownImportID, xid.New().String(), xid.New().String())
+	require.NoError(t, err)
 
 	insertRoot("pool", poolImporterID, "org.test.poolimporter")
 	poolRepo := pooldescroot.NewDaoPgx(slog.Default())
@@ -128,10 +142,3 @@ func requireUniqueViolation(t *testing.T, err error) {
 	require.Equal(t, "23505", pgErr.Code)
 }
 
-func requireForeignKeyViolation(t *testing.T, err error) {
-	t.Helper()
-	require.Error(t, err)
-	var pgErr *pgconn.PgError
-	require.ErrorAs(t, err, &pgErr)
-	require.Equal(t, "23503", pgErr.Code)
-}

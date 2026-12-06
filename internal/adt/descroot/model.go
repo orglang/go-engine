@@ -29,8 +29,9 @@ type ImportSpec struct {
 
 // ImportRec contains the resolved source Description and its fully qualified local alias.
 type ImportRec struct {
-	DescRef RootRef
-	AliasQN uniqsym.ADT
+	ImportID identity.ADT
+	DescRef  RootRef
+	AliasQN  uniqsym.ADT
 }
 
 // New creates a reference for a new Description aggregate.

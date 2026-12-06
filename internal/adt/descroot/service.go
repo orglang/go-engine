@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 )
@@ -18,7 +19,8 @@ func ResolveImportSpec(ctx context.Context, conn tx.Conn, repo Repo, importer Ro
 		return ImportRec{}, ErrImportSelfReference
 	}
 	return ImportRec{
-		DescRef: source.DescRef,
-		AliasQN: ImportQN(importer.DescNS, spec.AliasName),
+		ImportID: identity.New(),
+		DescRef:  source.DescRef,
+		AliasQN:  ImportQN(importer.DescNS, spec.AliasName),
 	}, nil
 }

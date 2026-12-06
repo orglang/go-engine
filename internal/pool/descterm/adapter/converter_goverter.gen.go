@@ -4,28 +4,11 @@
 package adapter
 
 import (
-	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/termvar"
-	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	uniqsym "orglang/go-engine/internal/adt/uniqsym"
 	core "orglang/go-engine/internal/pool/descterm/core"
 )
 
 func init() {
-	OgenTermVarToCore = func(source ogenapi.AnyTermVarSpec) (termvar.VarSpec, error) {
-		var target termvar.VarSpec
-		symbolValue, err := symbol.ConvertFromString(string(source.CommPh))
-		if err != nil {
-			return target, err
-		}
-		target.ChnlPH = symbolValue
-		uniqsymValue, err := uniqsym.ConvertFromString(string(source.TypeQn))
-		if err != nil {
-			return target, err
-		}
-		target.TypeQN = uniqsymValue
-		return target, nil
-	}
 	DataToDecRec = func(source decRow) (core.DecRec, error) {
 		var coreDecRec core.DecRec
 		coreTermRef, err := dataToDecTermRef(source)

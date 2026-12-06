@@ -14,7 +14,7 @@ import (
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	typedef "orglang/go-engine/internal/pool/typedef/core"
+	desctype "orglang/go-engine/internal/pool/desctype/core"
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
 
@@ -65,7 +65,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		typeRepo, err := do.Invoke[typedef.Repo](i)
+		typeRepo, err := do.Invoke[desctype.ExprRepo](i)
 		if err != nil {
 			return nil, err
 		}
@@ -102,7 +102,7 @@ var Package = do.Package(
 			ExecEvalBroker: broker,
 			ExecVarRepo:    varRepo,
 			ExecCommRepo:   commRepo,
-			TypeDefRepo:    typeRepo,
+			ExprRepo:       typeRepo,
 			ProcEvalRepo:   procRepo,
 			TermRepo:       termRepo,
 			DecRepo:        decRepo,

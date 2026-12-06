@@ -37,18 +37,28 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 	poolImporterID := xid.New().String()
 	descNS := "org.test.shared"
 
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_roots (desc_id, desc_rn, desc_ns) VALUES ($1, 1, $2)", procSourceID, descNS)
-	require.NoError(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_roots (desc_id, desc_rn, desc_ns) VALUES ($1, 1, $2)", poolSourceID, descNS)
-	require.NoError(t, err, "the same namespace may exist in the other bounded context")
+	insertRoot := func(contextName, id, namespace string) {
+		t.Helper()
+		_, err := conn.Exec(t.Context(), "INSERT INTO "+contextName+"_desc_roots (desc_id, desc_rn) VALUES ($1, 1)", id)
+		require.NoError(t, err)
+		_, err = conn.Exec(t.Context(), "INSERT INTO "+contextName+"_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 3)", namespace, id)
+		require.NoError(t, err)
+	}
+	insertRoot("proc", procSourceID, descNS)
+	insertRoot("pool", poolSourceID, descNS)
 
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_roots (desc_id, desc_rn, desc_ns) VALUES ($1, 1, $2)", xid.New().String(), descNS)
+	duplicateProcID := xid.New().String()
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_roots (desc_id, desc_rn) VALUES ($1, 1)", duplicateProcID)
+	require.NoError(t, err)
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 3)", descNS, duplicateProcID)
 	requireUniqueViolation(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_roots (desc_id, desc_rn, desc_ns) VALUES ($1, 1, $2)", xid.New().String(), descNS)
+	duplicatePoolID := xid.New().String()
+	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_roots (desc_id, desc_rn) VALUES ($1, 1)", duplicatePoolID)
+	require.NoError(t, err)
+	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 3)", descNS, duplicatePoolID)
 	requireUniqueViolation(t, err)
 
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_roots (desc_id, desc_rn, desc_ns) VALUES ($1, 1, $2)", procImporterID, "org.test.importer")
-	require.NoError(t, err)
+	insertRoot("proc", procImporterID, "org.test.importer")
 
 	txConn := tx.Conn{Pgx: conn}
 	procRepo := procdescroot.NewDaoPgx(slog.Default())
@@ -71,14 +81,16 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 	require.Equal(t, importRec, gotImport)
 
 	aliasQN := uniqsym.ConvertToString(importRec.AliasQN)
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_imports (importer_desc_id, source_desc_id, source_desc_rn, alias_qn) VALUES ($1, $2, 1, $3)", procImporterID, procSourceID, aliasQN)
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 4)", aliasQN, procSourceID)
 	requireUniqueViolation(t, err)
 
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_imports (importer_desc_id, source_desc_id, source_desc_rn, alias_qn) VALUES ($1, $2, 1, $3)", procImporterID, poolSourceID, "org.test.importer.pool")
+	invalidAlias := "org.test.importer.pool"
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 4)", invalidAlias, poolSourceID)
+	require.NoError(t, err)
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_imports (importer_desc_id, source_desc_id, source_desc_rn, alias_qn) VALUES ($1, $2, 1, $3)", procImporterID, poolSourceID, invalidAlias)
 	requireForeignKeyViolation(t, err)
 
-	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_roots (desc_id, desc_rn, desc_ns) VALUES ($1, 1, $2)", poolImporterID, "org.test.poolimporter")
-	require.NoError(t, err)
+	insertRoot("pool", poolImporterID, "org.test.poolimporter")
 	poolRepo := pooldescroot.NewDaoPgx(slog.Default())
 	poolSourceRoot, err := poolRepo.GetRecByNS(t.Context(), txConn, sourceNS)
 	require.NoError(t, err)

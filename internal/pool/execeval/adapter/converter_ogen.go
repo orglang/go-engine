@@ -15,6 +15,7 @@ import (
 
 func poolStepSpecFromOgen(dto *ogenapi.PoolStepSpec) (execstep.StepSpec, error) {
 	if err := dto.Validate(); err != nil { return execstep.StepSpec{}, err }
+	if err := dto.ValidateOzzo(); err != nil { return execstep.StepSpec{}, err }
 	id, err := identity.ConvertFromString(string(dto.RootRef.ExecID))
 	if err != nil { return execstep.StepSpec{}, err }
 	expr, err := poolTermExprFromOgen(dto.PoolExpr)

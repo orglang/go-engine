@@ -38,6 +38,59 @@ jobs:
             --clean \
             openapi/openapi.yaml
 
+      - name: Add recursive oneOf round-trip tests
+        working-directory: ${{ runner.temp }}/ogen-spike
+        run: |
+          cat > recursive_test.go <<'EOF'
+          package ogen
+
+          import (
+            "encoding/json"
+            "reflect"
+            "testing"
+          )
+
+          func assertJSONRoundTrip[T any](t *testing.T, input string) {
+            t.Helper()
+            var first T
+            if err := json.Unmarshal([]byte(input), &first); err != nil {
+              t.Fatalf("decode input: %v", err)
+            }
+            if validator, ok := any(&first).(interface{ Validate() error }); ok {
+              if err := validator.Validate(); err != nil {
+                t.Fatalf("validate decoded value: %v", err)
+              }
+            }
+            encoded, err := json.Marshal(&first)
+            if err != nil {
+              t.Fatalf("encode value: %v", err)
+            }
+            var second T
+            if err := json.Unmarshal(encoded, &second); err != nil {
+              t.Fatalf("decode round trip: %v", err)
+            }
+            if !reflect.DeepEqual(first, second) {
+              t.Fatalf("round trip mismatch:\\nfirst:  %#v\\nsecond: %#v", first, second)
+            }
+          }
+
+          func TestRecursiveOneOfRoundTrip(t *testing.T) {
+            t.Run("pool term expression", func(t *testing.T) {
+              assertJSONRoundTrip[PoolTermExprSpec](t, `{"kind":"hire","comm_ph":"worker","proc_qn":"proc","cont_expr":{"kind":"apply","comm_ph":"worker","proc_qn":"proc","cont_expr":{"kind":"fire","comm_ph":"worker"}}}`)
+            })
+            t.Run("process term expression", func(t *testing.T) {
+              assertJSONRoundTrip[ProcTermExprSpec](t, `{"kind":"wait","comm_ph":"channel","cont_expr":{"kind":"send","comm_ph":"channel","val_ph":"value"}}`)
+            })
+          }
+
+          func TestOneOfRequiresKnownDiscriminator(t *testing.T) {
+            var expr PoolTermExprSpec
+            if err := json.Unmarshal([]byte(`{"kind":"unknown"}`), &expr); err == nil {
+              t.Fatal("expected unknown discriminator to be rejected")
+            }
+          }
+          EOF
+
       - name: Compile generated package
         working-directory: ${{ runner.temp }}/ogen-spike
         run: |

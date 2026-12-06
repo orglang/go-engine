@@ -10,11 +10,11 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	desctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	desctypeadapter "orglang/go-engine/internal/proc/desctype/adapter"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execevaladapter "orglang/go-engine/internal/proc/execeval/adapter"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
-	desctypeadapter "orglang/go-engine/internal/proc/desctype/adapter"
-	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 type testTransactor struct{}

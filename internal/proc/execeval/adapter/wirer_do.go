@@ -7,10 +7,10 @@ import (
 
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 	"orglang/go-engine/internal/proc/ent"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	"orglang/go-engine/internal/proc/execeval/core"
-	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 // Package registers the process evaluation repository, service, and HTTP controller.
@@ -44,7 +44,9 @@ var Package = do.Package(
 			return nil, err
 		}
 		typeRepo, err := do.Invoke[desctype.TypeRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		exprRepo, err := do.Invoke[desctype.ExprRepo](i)
 		if err != nil {
 			return nil, err

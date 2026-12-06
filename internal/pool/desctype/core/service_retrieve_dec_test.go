@@ -77,7 +77,7 @@ func TestRetrieveDecSnapshot(t *testing.T) {
 		TypeRef: TypeRef{RootRef: descroot.RootRef{DescID: descID, DescRN: 3}, TypeID: id},
 		TypeQN:  qn, SigCK: key,
 	}
-	api := NewService(snapshotTestDecRepo{rec: rec}, snapshotTestSigRepo{rec: sig, key: key}, nil, snapshotTestTransactor{})
+	api := NewService(nil, snapshotTestDecRepo{rec: rec}, snapshotTestSigRepo{rec: sig, key: key}, nil, nil, nil, snapshotTestTransactor{})
 
 	got, err := api.RetrieveDecSnapByID(context.Background(), id)
 	if err != nil {
@@ -105,7 +105,7 @@ func TestRetrieveDecSnapshot(t *testing.T) {
 func TestRetrieveDecSnapshotPropagatesSignatureError(t *testing.T) {
 	wantErr := errors.New("signature unavailable")
 	rec := DecRec{SigCK: 17}
-	api := NewService(snapshotTestDecRepo{rec: rec}, snapshotTestSigRepo{err: wantErr}, nil, snapshotTestTransactor{})
+	api := NewService(nil, snapshotTestDecRepo{rec: rec}, snapshotTestSigRepo{err: wantErr}, nil, nil, nil, snapshotTestTransactor{})
 	_, err := api.RetrieveDecSnapByID(context.Background(), identity.New())
 	if !errors.Is(err, wantErr) {
 		t.Fatalf("error = %v, want %v", err, wantErr)

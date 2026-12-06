@@ -31,8 +31,8 @@ func TestEncodeOgenResponse(t *testing.T) {
 	if err != nil {
 		t.Fatalf("encode Ogen response: %v", err)
 	}
-	if string(got.DescRef.DescId) != "description-id" {
-		t.Fatalf("unexpected description identity: %q", got.DescRef.DescId)
+	if string(got.DescRef.DescID) != "description-id" {
+		t.Fatalf("unexpected description identity: %q", got.DescRef.DescID)
 	}
 	if int64(got.DescRef.DescRn) != 3 {
 		t.Fatalf("unexpected description revision: %d", got.DescRef.DescRn)

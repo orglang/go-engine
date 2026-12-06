@@ -27,7 +27,7 @@ type sigPayload struct {
 	Vars     []string `json:"vars"`
 }
 
-func (r *RepoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec typesig.SigRec) error {
+func (r *RepoPgx) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec typesig.SigRec) error {
 	actual, _, err := typesig.ContentKey(rec.TypeName, rec.Vars)
 	if err != nil {
 		return err
@@ -55,7 +55,7 @@ ON CONFLICT (sig_ck) DO NOTHING
 	return nil
 }
 
-func (r *RepoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (typesig.SigRec, error) {
+func (r *RepoPgx) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (typesig.SigRec, error) {
 	rows, err := conn.Pgx.Query(ctx, `SELECT kind, spec FROM pool_type_sigs WHERE sig_ck = $1`, int64(key))
 	if err != nil {
 		return typesig.SigRec{}, err
@@ -93,4 +93,4 @@ func (r *RepoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 	return rec, nil
 }
 
-var _ desctype.SigRepo = (*RepoEnt)(nil)
+var _ desctype.SigRepo = (*RepoPgx)(nil)

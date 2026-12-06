@@ -1,8 +1,8 @@
 package adapter
 
 import (
-	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/adt/execvar/core"
+	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 
 	execeval "orglang/go-engine/internal/pool/execeval/core"

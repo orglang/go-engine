@@ -4,28 +4,27 @@
 package adapter
 
 import (
-	"orglang/go-engine/internal/adt/symbol"
-	typesig "orglang/go-engine/internal/adt/typesig/core"
-	"orglang/go-engine/internal/adt/typevar"
-	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
+	symbol "orglang/go-engine/internal/adt/symbol"
+	core "orglang/go-engine/internal/adt/typesig/core"
+	typevar "orglang/go-engine/internal/adt/typevar"
+	ogen "orglang/go-engine/internal/app/web/api/ogen"
 )
 
 func init() {
-	OgenTypeSigToCore = func(source ogenapi.PoolTypeSigSpec) (typesig.SigSpec, error) {
-		var target typesig.SigSpec
-		typeName, err := symbol.ConvertFromString(string(source.TypeName))
-		if err != nil {
-			return target, err
-		}
-		target.TypeName = typeName
-		target.Vars = make([]typevar.VarSpec, len(source.Vars))
-		for i, item := range source.Vars {
-			name, err := symbol.ConvertFromString(string(item.Name))
-			if err != nil {
-				return target, err
+	OgenTypeSigToCore = func(source ogen.PoolTypeSigSpec) (core.SigSpec, error) {
+		var coreSigSpec core.SigSpec
+		coreSigSpec.TypeName = symbol.ADT(source.TypeName)
+		if source.Vars != nil {
+			coreSigSpec.Vars = make([]typevar.VarSpec, len(source.Vars))
+			for i := 0; i < len(source.Vars); i++ {
+				coreSigSpec.Vars[i] = ogenAnyTypeVarSpecToTypevarVarSpec(source.Vars[i])
 			}
-			target.Vars[i] = typevar.VarSpec{Name: name}
 		}
-		return target, nil
+		return coreSigSpec, nil
 	}
+}
+func ogenAnyTypeVarSpecToTypevarVarSpec(source ogen.AnyTypeVarSpec) typevar.VarSpec {
+	var typevarVarSpec typevar.VarSpec
+	typevarVarSpec.Name = symbol.ADT(source.Name)
+	return typevarVarSpec
 }

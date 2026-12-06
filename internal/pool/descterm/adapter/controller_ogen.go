@@ -8,9 +8,9 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/symbol"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
@@ -34,22 +34,34 @@ func newControllerOgen(api descterm.API, log *slog.Logger) *controllerOgen {
 
 func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *ogenapi.PoolCreateTermDeclarationRequest, params ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclarationResponse, error) {
 	descID, err := identity.ConvertFromString(string(params.DescId))
-	if err != nil { return nil, err }
-	if err := req.Validate(); err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
 
 	name, err := symbol.ConvertFromString(string(req.TermName))
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	liability, err := OgenTermVarToCore(req.LiabVar)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	assets := make([]termvar.VarSpec, len(req.AssetVars))
 	for i, asset := range req.AssetVars {
 		assets[i], err = OgenTermVarToCore(asset)
-		if err != nil { return nil, fmt.Errorf("asset_vars[%d]: %w", i, err) }
+		if err != nil {
+			return nil, fmt.Errorf("asset_vars[%d]: %w", i, err)
+		}
 	}
 
 	ref := descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
 	termRef, err := h.api.CreateDec(ctx, ref, termsig.SigSpec{TermName: name, LiabVar: liability, AssetVars: assets})
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &ogenapi.PoolCreateTermDeclarationResponse{
 		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.TermID)),
 		DescRef: ogenapi.AnyDescRootRef{
@@ -61,15 +73,25 @@ func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *oge
 
 func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogenapi.PoolCreateTermDefinitionRequest, params ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.PoolCreateTermDefinitionResponse, error) {
 	descID, err := identity.ConvertFromString(string(params.DescId))
-	if err != nil { return nil, err }
-	if err := req.Validate(); err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
 
 	name, err := symbol.ConvertFromString(string(req.TermName))
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	spec, err := DefinitionSpecFromOgen(*req.Spec)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	termRef, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, name, spec)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &ogenapi.PoolCreateTermDefinitionResponse{
 		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.TermID)),
 		DescRef: ogenapi.AnyDescRootRef{
@@ -81,11 +103,16 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 
 func (h *controllerOgen) GetPoolDefinition(ctx context.Context, params ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error) {
 	termID, err := identity.ConvertFromString(string(params.ID))
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	spec, err := h.api.RetrieveDefSpecByID(ctx, termID)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	dto, err := DefinitionToOgen(spec)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &dto, nil
 }
-

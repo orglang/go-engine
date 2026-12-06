@@ -35,86 +35,132 @@ func newControllerOgen(api desctype.API, log *slog.Logger) *controllerOgen {
 }
 
 func (h *controllerOgen) CreatePoolDescription(ctx context.Context, req *ogenapi.PoolCreateDescriptionRequest) (*ogenapi.PoolCreateDescriptionResponse, error) {
-	if err := req.Validate(); err != nil { return nil, err }
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
 	ns, err := uniqsym.ConvertFromString(string(req.DescNs))
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	ref, err := h.api.CreateDesc(ctx, ns)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &ogenapi.PoolCreateDescriptionResponse{DescRef: descRefToOgen(ref)}, nil
 }
 
 func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *ogenapi.PoolCreateTypeDeclarationRequest, params ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.PoolCreateTypeDeclarationResponse, error) {
 	descID, err := identity.ConvertFromString(string(params.DescId))
-	if err != nil { return nil, err }
-	if err := req.Validate(); err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
 	sig, err := OgenTypeSigToCore(req.Spec)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	ref, err := h.api.CreateDec(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, sig)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &ogenapi.PoolCreateTypeDeclarationResponse{
-		TypeID: ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
+		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
 		DescRef: descRefToOgen(ref.RootRef),
 	}, nil
 }
 
 func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogenapi.PoolCreateTypeDefinitionRequest, params ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.PoolCreateTypeDefinitionResponse, error) {
 	descID, err := identity.ConvertFromString(string(params.DescId))
-	if err != nil { return nil, err }
-	if err := req.Validate(); err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
 	name, err := symbol.ConvertFromString(string(req.Spec.TypeName))
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	expr, err := poolTypeExprFromOgen(req.Spec.Expr)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	ref, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, name, expr)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &ogenapi.PoolCreateTypeDefinitionResponse{
-		TypeID: ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
+		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
 		DescRef: descRefToOgen(ref.RootRef),
 	}, nil
 }
 
 func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogenapi.PoolTypeModifyTypeDefinitionRequest, params ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error) {
 	id, err := identity.ConvertFromString(string(params.ID))
-	if err != nil { return nil, err }
-	if err := req.Validate(); err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
 	expr, err := poolTypeExprFromOgen(req.Expr)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	current, err := h.api.RetrieveDefByID(ctx, id)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	snap, err := h.api.ModifyDef(ctx, descroot.RootRef{DescID: current.DescID, DescRN: seqnum.ADT(params.Rn)}, id, expr)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	ogenExpr, err := poolTypeExprToOgen(snap.TypeExpr)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &ogenapi.PoolTypeDefSnap{
-		TypeID: ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
+		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescRef: descRefToOgen(snap.RootRef),
-		Expr: ogenExpr,
+		Expr:    ogenExpr,
 	}, nil
 }
 
 func (h *controllerOgen) GetPoolTypeDeclaration(ctx context.Context, params ogenapi.GetPoolTypeDeclarationParams) (*ogenapi.PoolTypeDecSnap, error) {
 	id, err := identity.ConvertFromString(string(params.ID))
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	snap, err := h.api.RetrieveDecSnapByID(ctx, id)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &ogenapi.PoolTypeDecSnap{
-		TypeID: ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
+		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescRef: descRefToOgen(snap.RootRef),
-		SigCk: ogenapi.AnyContkey(contkey.ConvertToInt(snap.SigCK)),
-		Spec: poolSigSpecToOgen(snap.Sig),
+		SigCk:   ogenapi.AnyContkey(contkey.ConvertToInt(snap.SigCK)),
+		Spec:    poolSigSpecToOgen(snap.Sig),
 	}, nil
 }
 
 func (h *controllerOgen) GetPoolTypeDefinition(ctx context.Context, params ogenapi.GetPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error) {
 	id, err := identity.ConvertFromString(string(params.ID))
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	snap, err := h.api.RetrieveDefSnapByID(ctx, id)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	expr, err := poolTypeExprToOgen(snap.TypeExpr)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &ogenapi.PoolTypeDefSnap{
-		TypeID: ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
+		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescRef: descRefToOgen(snap.RootRef),
-		Expr: expr,
+		Expr:    expr,
 	}, nil
 }

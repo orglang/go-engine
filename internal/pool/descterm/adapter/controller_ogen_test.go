@@ -12,7 +12,9 @@ func TestTermVarFromOgen(t *testing.T) {
 		CommPh: ogenapi.AnySymbol("liability"),
 		TypeQn: ogenapi.AnyUniqsym("acme.currency"),
 	})
-	if err != nil { t.Fatalf("convert term variable: %v", err) }
+	if err != nil {
+		t.Fatalf("convert term variable: %v", err)
+	}
 	if got.ChnlPH != "liability" || got.TypeQN != "acme.currency" {
 		t.Fatalf("unexpected term variable: %#v", got)
 	}
@@ -25,7 +27,9 @@ func TestDefinitionSpecFromOgen(t *testing.T) {
 		),
 	}
 	got, err := DefinitionSpecFromOgen(dto)
-	if err != nil { t.Fatalf("convert definition: %v", err) }
+	if err != nil {
+		t.Fatalf("convert definition: %v", err)
+	}
 	if _, ok := got.(descterm.ExprReleaseSpec); !ok {
 		t.Fatalf("unexpected definition type: %T", got)
 	}

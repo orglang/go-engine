@@ -6,35 +6,73 @@ package adapter
 import (
 	core3 "orglang/go-engine/internal/adt/execroot/core"
 	adapter "orglang/go-engine/internal/adt/execvar/adapter"
-	core2 "orglang/go-engine/internal/adt/execvar/core"
-	core1 "orglang/go-engine/internal/adt/identity/core"
+	core "orglang/go-engine/internal/adt/execvar/core"
+	core2 "orglang/go-engine/internal/adt/identity/core"
 	core4 "orglang/go-engine/internal/adt/seqnum/core"
-	"orglang/go-engine/internal/adt/symbol"
+	symbol "orglang/go-engine/internal/adt/symbol"
 	uniqsym "orglang/go-engine/internal/adt/uniqsym"
-	"orglang/go-engine/internal/app/web/api/ogen"
-	core "orglang/go-engine/internal/pool/execeval/core"
+	ogen "orglang/go-engine/internal/app/web/api/ogen"
+	core1 "orglang/go-engine/internal/pool/execeval/core"
 )
 
 func init() {
-	DataFromEvalRec = func(source core.EvalRec) EvalRec {
+	OgenEvalVarToCore = func(source ogen.AnyEvalVarSpec) (core.VarSpec, error) {
+		var coreVarSpec core.VarSpec
+		coreVarSpec.ChnlPH = symbol.ADT(source.CommPh)
+		uniqsymADT, err := OgenUniqsymToCore(source.TermQn)
+		if err != nil {
+			return coreVarSpec, err
+		}
+		coreVarSpec.TermQN = uniqsymADT
+		return coreVarSpec, nil
+	}
+}
+func init() {
+	OgenEvalSpecToCore = func(source ogen.AnyEvalSpec) (core1.EvalSpec, error) {
+		var coreEvalSpec core1.EvalSpec
+		uniqsymADT, err := OgenUniqsymToCore(source.TermQn)
+		if err != nil {
+			return coreEvalSpec, err
+		}
+		coreEvalSpec.TermQN = uniqsymADT
+		coreVarSpec, err := OgenEvalVarToCore(source.LiabVar)
+		if err != nil {
+			return coreEvalSpec, err
+		}
+		coreEvalSpec.LiabVar = coreVarSpec
+		if source.AssetVars != nil {
+			coreEvalSpec.AssetVars = make([]core.VarSpec, len(source.AssetVars))
+			for i := 0; i < len(source.AssetVars); i++ {
+				coreVarSpec2, err := OgenEvalVarToCore(source.AssetVars[i])
+				if err != nil {
+					return coreEvalSpec, err
+				}
+				coreEvalSpec.AssetVars[i] = coreVarSpec2
+			}
+		}
+		return coreEvalSpec, nil
+	}
+}
+func init() {
+	DataFromEvalRec = func(source core1.EvalRec) EvalRec {
 		var adapterEvalRec EvalRec
-		adapterEvalRec.ExecID = core1.ConvertToString(source.RootRef.ExecID)
+		adapterEvalRec.ExecID = core2.ConvertToString(source.RootRef.ExecID)
 		adapterEvalRec.ExecRN = int64(source.RootRef.ExecRN)
 		adapterEvalRec.TermQN = uniqsym.ConvertToString(source.TermQN)
 		adapterEvalRec.LiabMode = int16(source.LiabMode)
 		return adapterEvalRec
 	}
-	DataFromEvalSnap2 = func(source core.EvalSnap2) EvalSnap2 {
+	DataFromEvalSnap2 = func(source core1.EvalSnap2) EvalSnap2 {
 		var adapterEvalSnap2 EvalSnap2
-		adapterEvalSnap2.ExecID = core1.ConvertToString(source.RootRef.ExecID)
+		adapterEvalSnap2.ExecID = core2.ConvertToString(source.RootRef.ExecID)
 		adapterEvalSnap2.ExecRN = int64(source.RootRef.ExecRN)
 		adapterEvalSnap2.LiabMode = int16(source.LiabMode)
 		adapterEvalSnap2.StructVars = adapter.DataFromStructRecs(source.StructVars)
 		adapterEvalSnap2.LinearVars = adapter.DataFromLinearRecs(source.LinearVars)
 		return adapterEvalSnap2
 	}
-	DataToEvalRec = func(source EvalRec) (core.EvalRec, error) {
-		var coreEvalRec core.EvalRec
+	DataToEvalRec = func(source EvalRec) (core1.EvalRec, error) {
+		var coreEvalRec core1.EvalRec
 		coreRootRef, err := adapterEvalRecToCoreRootRef(source)
 		if err != nil {
 			return coreEvalRec, err
@@ -45,17 +83,17 @@ func init() {
 			return coreEvalRec, err
 		}
 		coreEvalRec.TermQN = uniqsymADT
-		coreEvalRec.LiabMode = core2.Mode(source.LiabMode)
+		coreEvalRec.LiabMode = core.Mode(source.LiabMode)
 		return coreEvalRec, nil
 	}
-	DataToEvalSnap2 = func(source EvalSnap2) (core.EvalSnap2, error) {
-		var coreEvalSnap2 core.EvalSnap2
+	DataToEvalSnap2 = func(source EvalSnap2) (core1.EvalSnap2, error) {
+		var coreEvalSnap2 core1.EvalSnap2
 		coreRootRef, err := adapterEvalSnap2ToCoreRootRef(source)
 		if err != nil {
 			return coreEvalSnap2, err
 		}
 		coreEvalSnap2.RootRef = coreRootRef
-		coreEvalSnap2.LiabMode = core2.Mode(source.LiabMode)
+		coreEvalSnap2.LiabMode = core.Mode(source.LiabMode)
 		coreStructRecList, err := adapter.DataToStructRecs(source.StructVars)
 		if err != nil {
 			return coreEvalSnap2, err
@@ -68,10 +106,10 @@ func init() {
 		coreEvalSnap2.LinearVars = coreLinearRecList
 		return coreEvalSnap2, nil
 	}
-	DataToRefMap = func(source map[uniqsym.ADT]EvalSnap2) (map[uniqsym.ADT]core.EvalSnap2, error) {
-		var mapUniqsymADTCoreEvalSnap2 map[uniqsym.ADT]core.EvalSnap2
+	DataToRefMap = func(source map[uniqsym.ADT]EvalSnap2) (map[uniqsym.ADT]core1.EvalSnap2, error) {
+		var mapUniqsymADTCoreEvalSnap2 map[uniqsym.ADT]core1.EvalSnap2
 		if source != nil {
-			mapUniqsymADTCoreEvalSnap2 = make(map[uniqsym.ADT]core.EvalSnap2, len(source))
+			mapUniqsymADTCoreEvalSnap2 = make(map[uniqsym.ADT]core1.EvalSnap2, len(source))
 			for key, value := range source {
 				coreEvalSnap2, err := DataToEvalSnap2(value)
 				if err != nil {
@@ -82,10 +120,10 @@ func init() {
 		}
 		return mapUniqsymADTCoreEvalSnap2, nil
 	}
-	DataToSnapMap = func(source map[uniqsym.ADT]EvalSnap1) (map[uniqsym.ADT]core.EvalSnap1, error) {
-		var mapUniqsymADTCoreEvalSnap1 map[uniqsym.ADT]core.EvalSnap1
+	DataToSnapMap = func(source map[uniqsym.ADT]EvalSnap1) (map[uniqsym.ADT]core1.EvalSnap1, error) {
+		var mapUniqsymADTCoreEvalSnap1 map[uniqsym.ADT]core1.EvalSnap1
 		if source != nil {
-			mapUniqsymADTCoreEvalSnap1 = make(map[uniqsym.ADT]core.EvalSnap1, len(source))
+			mapUniqsymADTCoreEvalSnap1 = make(map[uniqsym.ADT]core1.EvalSnap1, len(source))
 			for key, value := range source {
 				coreEvalSnap1, err := DataToEvalSnap1(value)
 				if err != nil {
@@ -96,47 +134,10 @@ func init() {
 		}
 		return mapUniqsymADTCoreEvalSnap1, nil
 	}
-
-	OgenEvalVarToCore = func(source ogen.AnyEvalVarSpec) (core2.VarSpec, error) {
-		var target core2.VarSpec
-		comm, err := symbol.ConvertFromString(string(source.CommPh))
-		if err != nil {
-			return target, err
-		}
-		target.ChnlPH = comm
-		qn, err := OgenUniqsymToCore(source.TermQn)
-		if err != nil {
-			return target, err
-		}
-		target.TermQN = qn
-		return target, nil
-	}
-	OgenEvalSpecToCore = func(source ogen.AnyEvalSpec) (core.EvalSpec, error) {
-		var target core.EvalSpec
-		qn, err := OgenUniqsymToCore(source.TermQn)
-		if err != nil {
-			return target, err
-		}
-		target.TermQN = qn
-		liab, err := OgenEvalVarToCore(source.LiabVar)
-		if err != nil {
-			return target, err
-		}
-		target.LiabVar = liab
-		target.AssetVars = make([]core2.VarSpec, len(source.AssetVars))
-		for i, item := range source.AssetVars {
-			v, err := OgenEvalVarToCore(item)
-			if err != nil {
-				return target, err
-			}
-			target.AssetVars[i] = v
-		}
-		return target, nil
-	}
 }
 func adapterEvalRecToCoreRootRef(source EvalRec) (core3.RootRef, error) {
 	var coreRootRef core3.RootRef
-	coreADT, err := core1.ConvertFromString(source.ExecID)
+	coreADT, err := core2.ConvertFromString(source.ExecID)
 	if err != nil {
 		return coreRootRef, err
 	}
@@ -146,7 +147,7 @@ func adapterEvalRecToCoreRootRef(source EvalRec) (core3.RootRef, error) {
 }
 func adapterEvalSnap2ToCoreRootRef(source EvalSnap2) (core3.RootRef, error) {
 	var coreRootRef core3.RootRef
-	coreADT, err := core1.ConvertFromString(source.ExecID)
+	coreADT, err := core2.ConvertFromString(source.ExecID)
 	if err != nil {
 		return coreRootRef, err
 	}

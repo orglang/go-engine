@@ -14,12 +14,16 @@ func init() {
 	OgenTypeSigToCore = func(source ogenapi.PoolTypeSigSpec) (typesig.SigSpec, error) {
 		var target typesig.SigSpec
 		typeName, err := symbol.ConvertFromString(string(source.TypeName))
-		if err != nil { return target, err }
+		if err != nil {
+			return target, err
+		}
 		target.TypeName = typeName
 		target.Vars = make([]typevar.VarSpec, len(source.Vars))
 		for i, item := range source.Vars {
 			name, err := symbol.ConvertFromString(string(item.Name))
-			if err != nil { return target, err }
+			if err != nil {
+			return target, err
+		}
 			target.Vars[i] = typevar.VarSpec{Name: name}
 		}
 		return target, nil

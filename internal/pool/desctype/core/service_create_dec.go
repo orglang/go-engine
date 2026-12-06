@@ -23,7 +23,7 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
 	}
 	var createdRef TypeRef
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		root, err := s.descRootRepo.GetRec(txCtx, conn, rootRef.DescID)
+		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootRef.DescID)
 		if err != nil {
 			return err
 		}

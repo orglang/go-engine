@@ -31,19 +31,21 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec descroot.RootRe
 	_, err := conn.Pgx.Exec(ctx, insertRootRecQuery,
 		rec.DescRef.DescID.String(),
 		int64(rec.DescRef.DescRN),
-		uniqsym.ConvertToString(rec.DescNS),
 	)
+	if err == nil {
+		_, err = conn.Pgx.Exec(ctx, insertRootBindQuery, uniqsym.ConvertToString(rec.DescNS), rec.DescRef.DescID.String())
+	}
 	if err != nil {
 		dao.log.Error("description creation failed", slog.Any("rec", rec), slog.Any("error", err))
 	}
 	return err
 }
 
-func (dao *daoPgx) GetRec(ctx context.Context, conn tx.Conn, descID identity.ADT) (descroot.RootRec, error) {
+func (dao *daoPgx) GetRecByID(ctx context.Context, conn tx.Conn, descID identity.ADT) (descroot.RootRec, error) {
 	stored, err := db.QueryOne[struct {
 		DescRn int64
 		DescNs string
-	}](ctx, conn, getRootRecQuery, descID.String())
+	}](ctx, conn, selectRootRecQuery, descID.String())
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descroot.RootRec{}, descroot.DoesNotExist(descID)
@@ -53,6 +55,27 @@ func (dao *daoPgx) GetRec(ctx context.Context, conn tx.Conn, descID identity.ADT
 	descNS, err := uniqsym.ConvertFromString(stored.DescNs)
 	if err != nil {
 		return descroot.RootRec{}, fmt.Errorf("invalid stored description namespace: %w", err)
+	}
+	return descroot.RootRec{
+		DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},
+		DescNS:  descNS,
+	}, nil
+}
+
+func (dao *daoPgx) GetRecByNS(ctx context.Context, conn tx.Conn, descNS uniqsym.ADT) (descroot.RootRec, error) {
+	stored, err := db.QueryOne[struct {
+		DescID string
+		DescRn int64
+	}](ctx, conn, selectRootRecByNSQuery, uniqsym.ConvertToString(descNS))
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return descroot.RootRec{}, fmt.Errorf("%w: namespace %s", descroot.ErrDoesNotExist, uniqsym.ConvertToString(descNS))
+		}
+		return descroot.RootRec{}, err
+	}
+	descID, err := identity.ConvertFromString(stored.DescID)
+	if err != nil {
+		return descroot.RootRec{}, fmt.Errorf("invalid stored description identity: %w", err)
 	}
 	return descroot.RootRec{
 		DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},

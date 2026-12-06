@@ -6,6 +6,7 @@ import (
 	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/descterm/core"
@@ -50,6 +51,10 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
+		imports, err := do.InvokeNamed[descimp.Repo](i, "proc-descimp")
+		if err != nil {
+			return nil, err
+		}
 		types, err := do.Invoke[desctype.TypeRepo](i)
 		if err != nil {
 			return nil, err
@@ -58,7 +63,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return core.NewService(term, dec, sig, def, expr, root, types, txr), nil
+		return core.NewService(term, dec, sig, def, expr, root, imports, types, txr), nil
 	}),
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		controller, err := do.Invoke[*controllerEcho](i)

@@ -6,8 +6,10 @@ import (
 	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	descrootadapter "orglang/go-engine/internal/proc/descroot/adapter"
+	descimpadapter "orglang/go-engine/internal/proc/descimp/adapter"
 	descterm "orglang/go-engine/internal/proc/descterm/adapter"
 	desctype "orglang/go-engine/internal/proc/desctype/adapter"
 	execcomm "orglang/go-engine/internal/proc/execcomm/adapter"
@@ -18,6 +20,11 @@ import (
 // persistence adapters and services currently used by production endpoints.
 var Package = do.Package(
 	execcomm.Package,
+	do.LazyNamed[descimp.Repo]("proc-descimp", func(i do.Injector) (descimp.Repo, error) {
+		logger, err := do.Invoke[*slog.Logger](i)
+		if err != nil { return nil, err }
+		return descimpadapter.NewDaoPgx(logger), nil
+	}),
 	do.LazyNamed[descroot.Repo]("proc-descroot", func(i do.Injector) (descroot.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {

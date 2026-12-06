@@ -99,7 +99,7 @@ func TestUnifiedReadAPI(t *testing.T) {
 	tr := &testTermRepo{rec: TermRec{TermRef: TermRef{RootRef: descroot.RootRef{DescID: descID, DescRN: 7}, TermID: id}, TermQN: qn}}
 	sig := termsig.SigRec{}
 	expr := ExprReleaseSpec{}
-	api := NewService(tr, &testDecRepo{rec: DecRec{TermRef: tr.rec.TermRef, TermQN: qn, SigCK: 11}}, &testSigRepo{sig: sig}, &testDefRepo{rec: DefRec{TermRef: tr.rec.TermRef, TermQN: qn, ExprCK: 42}}, &testExprRepo{spec: expr}, nil, nil, testTransactor{})
+	api := NewService(tr, &testDecRepo{rec: DecRec{TermRef: tr.rec.TermRef, TermQN: qn, SigCK: 11}}, &testSigRepo{sig: sig}, &testDefRepo{rec: DefRec{TermRef: tr.rec.TermRef, TermQN: qn, ExprCK: 42}}, &testExprRepo{spec: expr}, nil, nil, nil, testTransactor{})
 	dec, e := api.RetrieveDecByID(context.Background(), id)
 	if e != nil {
 		t.Fatal(e)
@@ -129,7 +129,7 @@ func TestUnifiedReadAPI(t *testing.T) {
 func TestGetDefByIDReturnsMissingDefinition(t *testing.T) {
 	id, descID := identity.New(), identity.New()
 	qn, _ := uniqsym.ConvertFromString("example.term")
-	api := NewService(&testTermRepo{rec: TermRec{TermRef: TermRef{RootRef: descroot.RootRef{DescID: descID}, TermID: id}, TermQN: qn}}, &testDecRepo{}, &testSigRepo{}, &testDefRepo{err: ErrDefMissing}, &testExprRepo{}, nil, nil, testTransactor{})
+	api := NewService(&testTermRepo{rec: TermRec{TermRef: TermRef{RootRef: descroot.RootRef{DescID: descID}, TermID: id}, TermQN: qn}}, &testDecRepo{}, &testSigRepo{}, &testDefRepo{err: ErrDefMissing}, &testExprRepo{}, nil, nil, nil, testTransactor{})
 	_, e := api.RetrieveDefByID(context.Background(), id)
 	if !errors.Is(e, ErrDefMissing) {
 		t.Fatalf("RetrieveDefByID() error = %v, want ErrDefMissing", e)
@@ -143,7 +143,7 @@ func TestRetrieveDecsByIDsOmitsTermsWithoutDeclaration(t *testing.T) {
 		t.Fatal(err)
 	}
 	termRepo := &testTermRepo{rec: TermRec{TermRef: TermRef{TermID: id}, TermQN: qn}}
-	api := NewService(termRepo, &testDecRepo{err: ErrDecMissing}, &testSigRepo{}, &testDefRepo{}, &testExprRepo{}, nil, nil, testTransactor{})
+	api := NewService(termRepo, &testDecRepo{err: ErrDecMissing}, &testSigRepo{}, &testDefRepo{}, &testExprRepo{}, nil, nil, nil, testTransactor{})
 	got, err := api.RetrieveDecsByIDs(context.Background(), []identity.ADT{id})
 	if err != nil {
 		t.Fatalf("RetrieveDecsByIDs() error = %v", err)

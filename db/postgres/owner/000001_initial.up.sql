@@ -2,17 +2,23 @@ CREATE EXTENSION IF NOT EXISTS ltree;
 
 CREATE TABLE pool_desc_roots (
     desc_id varchar PRIMARY KEY,
-    desc_rn bigint NOT NULL,
-    desc_ns varchar NOT NULL
+    desc_rn bigint NOT NULL
 );
 
 CREATE TABLE pool_desc_binds (
-    desc_qn ltree UNIQUE,
-    desc_id varchar,
-    kind smallint
+    bind_qn ltree NOT NULL UNIQUE,
+    bind_id varchar NOT NULL,
+    kind smallint NOT NULL
 );
 
-CREATE INDEX pool_desc_qn_gist_idx ON pool_desc_binds USING GIST (desc_qn);
+CREATE TABLE pool_desc_imports (
+    import_id varchar PRIMARY KEY,
+    importer_desc_id varchar NOT NULL,
+    importee_desc_id varchar NOT NULL,
+    importee_desc_rn bigint NOT NULL
+);
+
+CREATE INDEX pool_bind_qn_gist_idx ON pool_desc_binds USING GIST (bind_qn);
 
 CREATE TABLE pool_desc_types (
     type_id varchar UNIQUE,
@@ -106,17 +112,23 @@ CREATE TABLE pool_comm_acts (
 
 CREATE TABLE proc_desc_roots (
     desc_id varchar PRIMARY KEY,
-    desc_rn bigint NOT NULL,
-    desc_ns varchar NOT NULL
+    desc_rn bigint NOT NULL
 );
 
 CREATE TABLE proc_desc_binds (
-    desc_qn ltree UNIQUE,
-    desc_id varchar,
-    kind smallint
+    bind_qn ltree NOT NULL UNIQUE,
+    bind_id varchar NOT NULL,
+    kind smallint NOT NULL
 );
 
-CREATE INDEX proc_desc_qn_gist_idx ON proc_desc_binds USING GIST (desc_qn);
+CREATE TABLE proc_desc_imports (
+    import_id varchar PRIMARY KEY,
+    importer_desc_id varchar NOT NULL,
+    importee_desc_id varchar NOT NULL,
+    importee_desc_rn bigint NOT NULL
+);
+
+CREATE INDEX proc_bind_qn_gist_idx ON proc_desc_binds USING GIST (bind_qn);
 
 CREATE TABLE proc_desc_types (
     type_id varchar UNIQUE,

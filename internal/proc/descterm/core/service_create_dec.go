@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
@@ -25,29 +26,29 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err := s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {
 			return err
 		}
-		descRootRec, err := s.descRootRepo.GetRec(txCtx, txConn, descRootRef.DescID)
+		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
 		if err != nil {
 			return err
 		}
-		typeDefsByQN, err := s.typeRepo.GetTypesByQNs(txCtx, txConn, typeQNs)
+		resolvedTypeQNs, queryTypeQNs, err := s.resolveTypeQNs(txCtx, txConn, descRootRec, typeQNs)
 		if err != nil {
 			return err
 		}
-		liabTypeDef, ok := typeDefsByQN[spec.LiabVar.TypeQN]
-		if !ok || liabTypeDef.ExprCK.IsEmpty() {
-			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
+		typeDefsByQN, err := s.typeRepo.GetTypesByQNs(txCtx, txConn, queryTypeQNs)
+		if err != nil {
+			return err
 		}
-		if liabTypeDef.DescID != descRootRef.DescID {
-			return fmt.Errorf("provider type definition does not belong to description %v", descRootRef.DescID)
+		liabScope := resolvedTypeQNs[spec.LiabVar.TypeQN]
+		liabTypeDef, ok := typeDefsByQN[liabScope.QN]
+		if !ok || liabTypeDef.DescID != liabScope.DescID || liabTypeDef.ExprCK.IsEmpty() {
+			return fmt.Errorf("provider type definition does not exist or is not imported: %v", spec.LiabVar.TypeQN)
 		}
 		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
 		for _, assetVar := range spec.AssetVars {
-			typeDef, ok := typeDefsByQN[assetVar.TypeQN]
-			if !ok || typeDef.ExprCK.IsEmpty() {
-				return fmt.Errorf("asset type definition does not exist: %v", assetVar.TypeQN)
-			}
-			if typeDef.DescID != descRootRef.DescID {
-				return fmt.Errorf("asset type definition does not belong to description %v", descRootRef.DescID)
+			scope := resolvedTypeQNs[assetVar.TypeQN]
+			typeDef, ok := typeDefsByQN[scope.QN]
+			if !ok || typeDef.DescID != scope.DescID || typeDef.ExprCK.IsEmpty() {
+				return fmt.Errorf("asset type definition does not exist or is not imported: %v", assetVar.TypeQN)
 			}
 			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK.Get()})
 		}

@@ -36,10 +36,10 @@ func (r *repoPgx) SaveDec(ctx context.Context, conn tx.Conn, rec desctype.DecRec
 }
 
 const selectDecBase = `
-SELECT td.type_id, td.desc_id, dr.desc_rn, db.desc_qn::text AS type_qn, td.sig_ck
+SELECT td.type_id, td.desc_id, dr.desc_rn, db.bind_qn::text AS type_qn, td.sig_ck
 FROM pool_desc_types td
 JOIN pool_desc_roots dr ON dr.desc_id=td.desc_id
-JOIN pool_desc_binds db ON db.desc_id=td.type_id AND db.kind=1
+JOIN pool_desc_binds db ON db.bind_id=td.type_id AND db.kind=1
 `
 
 func (r *repoPgx) GetDecByID(ctx context.Context, conn tx.Conn, id identity.ADT) (desctype.DecRec, error) {
@@ -65,7 +65,7 @@ func (r *repoPgx) GetDecByID(ctx context.Context, conn tx.Conn, id identity.ADT)
 }
 
 func (r *repoPgx) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (desctype.DecRec, error) {
-	rows, err := conn.Pgx.Query(ctx, selectDecBase+" WHERE db.desc_qn=$1::ltree", uniqsym.ConvertToString(qn))
+	rows, err := conn.Pgx.Query(ctx, selectDecBase+" WHERE db.bind_qn=$1::ltree", uniqsym.ConvertToString(qn))
 	if err != nil {
 		return desctype.DecRec{}, err
 	}

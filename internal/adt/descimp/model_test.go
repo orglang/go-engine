@@ -8,7 +8,7 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-func TestNewRec(t *testing.T) {
+func TestNewImportRec(t *testing.T) {
 	t.Parallel()
 
 	importerNS, err := uniqsym.ConvertFromString("org.consumer")
@@ -22,18 +22,18 @@ func TestNewRec(t *testing.T) {
 	importer := descroot.RootRec{DescRef: descroot.New(), DescNS: importerNS}
 	source := descroot.RootRec{DescRef: descroot.New(), DescNS: sourceNS}
 
-	got, err := newRec(importer, source, ImportSpec{DescNS: sourceNS, AliasName: "common"})
+	got, err := newImportRec(importer, source, ImportSpec{DescNS: sourceNS, AliasName: "common"})
 	if err != nil {
-		t.Fatalf("newRec() error = %v", err)
+		t.Fatalf("newImportRec() error = %v", err)
 	}
 	if got.RootRef != importer.DescRef || got.DescRef != source.DescRef || got.ImportID.IsEmpty() {
-		t.Fatalf("newRec() = %#v", got)
+		t.Fatalf("newImportRec() = %#v", got)
 	}
 	if want := importerNS.New("common"); !got.AliasQN.Equal(want) {
 		t.Fatalf("AliasQN = %s, want %s", got.AliasQN, want)
 	}
 
-	_, err = newRec(importer, importer, ImportSpec{DescNS: importerNS, AliasName: "self"})
+	_, err = newImportRec(importer, importer, ImportSpec{DescNS: importerNS, AliasName: "self"})
 	if !errors.Is(err, ErrSelfReference) {
 		t.Fatalf("self-import error = %v, want %v", err, ErrSelfReference)
 	}

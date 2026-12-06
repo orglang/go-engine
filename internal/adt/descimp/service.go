@@ -20,20 +20,20 @@ func NewService(descRootRepo descroot.Repo) API {
 
 var _ API = (*service)(nil)
 
-func (s *service) Resolve(ctx context.Context, conn tx.Conn, importer descroot.RootRec, spec ImportSpec) (Rec, error) {
+func (s *service) Create(ctx context.Context, conn tx.Conn, importer descroot.RootRec, spec ImportSpec) (ImportRec, error) {
 	source, err := s.descRootRepo.GetRecByNS(ctx, conn, spec.DescNS)
 	if err != nil {
-		return Rec{}, fmt.Errorf("resolve imported Description namespace %s: %w", uniqsym.ConvertToString(spec.DescNS), err)
+		return ImportRec{}, fmt.Errorf("resolve imported Description namespace %s: %w", uniqsym.ConvertToString(spec.DescNS), err)
 	}
-	return newRec(importer, source, spec)
+	return newImportRec(importer, source, spec)
 }
 
-func newRec(importer, source descroot.RootRec, spec ImportSpec) (Rec, error) {
+func newImportRec(importer, source descroot.RootRec, spec ImportSpec) (ImportRec, error) {
 	if source.DescRef.DescID == importer.DescRef.DescID {
-		return Rec{}, ErrSelfReference
+		return ImportRec{}, ErrSelfReference
 	}
 	if !source.DescNS.Equal(spec.DescNS) {
-		return Rec{}, ErrSourceNamespaceMismatch
+		return ImportRec{}, ErrSourceNamespaceMismatch
 	}
 
 	aliasQN := importer.DescNS.New(spec.AliasName)
@@ -41,7 +41,7 @@ func newRec(importer, source descroot.RootRec, spec ImportSpec) (Rec, error) {
 		aliasQN = uniqsym.New(spec.AliasName)
 	}
 
-	return Rec{
+	return ImportRec{
 		ImportRef: ImportRef{
 			RootRef:  importer.DescRef,
 			ImportID: identity.New(),

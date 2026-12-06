@@ -21,12 +21,12 @@ func (r resolveDescRootRepo) GetRec(_ context.Context, _ tx.Conn, id identity.AD
 func (resolveDescRootRepo) GetRecByNS(context.Context, tx.Conn, uniqsym.ADT) (descroot.RootRec, error) { panic("unexpected GetRecByNS") }
 func (resolveDescRootRepo) TouchRef(context.Context, tx.Conn, descroot.RootRef) error { panic("unexpected TouchRef") }
 
-type resolveDescImpRepo struct{ importRec descimp.Rec }
+type resolveDescImpRepo struct{ importRec descimp.ImportRec }
 
-func (resolveDescImpRepo) AddImportRec(context.Context, tx.Conn, descimp.Rec) error { panic("unexpected AddImportRec") }
-func (r resolveDescImpRepo) GetImportRecByAliasQN(_ context.Context, _ tx.Conn, aliasQN uniqsym.ADT) (descimp.Rec, error) {
+func (resolveDescImpRepo) AddImportRec(context.Context, tx.Conn, descimp.ImportRec) error { panic("unexpected AddImportRec") }
+func (r resolveDescImpRepo) GetImportRecByAliasQN(_ context.Context, _ tx.Conn, aliasQN uniqsym.ADT) (descimp.ImportRec, error) {
 	if aliasQN.Equal(r.importRec.AliasQN) { return r.importRec, nil }
-	return descimp.Rec{}, descimp.ErrDoesNotExist
+	return descimp.ImportRec{}, descimp.ErrDoesNotExist
 }
 
 func TestResolveTypeQNs(t *testing.T) {
@@ -41,7 +41,7 @@ func TestResolveTypeQNs(t *testing.T) {
 	source := descroot.RootRec{DescRef: sourceRef, DescNS: sourceNS}
 	svc := service{
 		descRootRepo: resolveDescRootRepo{source: source},
-		descImpRepo: resolveDescImpRepo{importRec: descimp.Rec{DescRef: sourceRef, AliasQN: aliasQN}},
+		descImpRepo: resolveDescImpRepo{importRec: descimp.ImportRec{DescRef: sourceRef, AliasQN: aliasQN}},
 	}
 	localQN := descroot.TypeQN(consumerNS, "Local")
 	importedQN := aliasQN.New("Provider")

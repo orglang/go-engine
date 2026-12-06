@@ -8,13 +8,13 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-// API resolves Description import specifications.
+// API creates Description imports from their specifications.
 type API interface {
-	Resolve(context.Context, tx.Conn, descroot.RootRec, ImportSpec) (Rec, error)
+	Create(context.Context, tx.Conn, descroot.RootRec, ImportSpec) (ImportRec, error)
 }
 
 // Repo persists Description imports.
 type Repo interface {
-	AddImportRec(context.Context, tx.Conn, Rec) error
-	GetImportRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (Rec, error)
+	AddImportRec(context.Context, tx.Conn, ImportRec) error
+	GetImportRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (ImportRec, error)
 }

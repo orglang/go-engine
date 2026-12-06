@@ -30,7 +30,7 @@ func (s *service) resolveTypeQNs(ctx context.Context, conn tx.Conn, root descroo
 			if err != nil {
 				return nil, nil, fmt.Errorf("resolve imported Type namespace %s: %w", uniqsym.ConvertToString(qn.NS()), err)
 			}
-			sourceRoot, err := s.descRootRepo.GetRec(ctx, conn, importRec.DescRef.DescID)
+			sourceRoot, err := s.descRootRepo.GetRecByID(ctx, conn, importRec.DescRef.DescID)
 			if err != nil {
 				return nil, nil, fmt.Errorf("resolve imported Description %s: %w", importRec.DescRef.DescID, err)
 			}

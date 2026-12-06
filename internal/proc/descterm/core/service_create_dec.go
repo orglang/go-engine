@@ -26,7 +26,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err := s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {
 			return err
 		}
-		descRootRec, err := s.descRootRepo.GetRec(txCtx, txConn, descRootRef.DescID)
+		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
 		if err != nil {
 			return err
 		}

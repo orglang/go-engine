@@ -9,6 +9,7 @@ import (
 	"orglang/go-engine/internal/adt/descimp"
 	"orglang/go-engine/internal/adt/descroot"
 	descrootadapter "orglang/go-engine/internal/proc/descroot/adapter"
+	descimpadapter "orglang/go-engine/internal/proc/descimp/adapter"
 	descterm "orglang/go-engine/internal/proc/descterm/adapter"
 	desctype "orglang/go-engine/internal/proc/desctype/adapter"
 	execcomm "orglang/go-engine/internal/proc/execcomm/adapter"
@@ -22,7 +23,7 @@ var Package = do.Package(
 	do.LazyNamed[descimp.Repo]("proc-descimp", func(i do.Injector) (descimp.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil { return nil, err }
-		return descrootadapter.NewImportDaoPgx(logger), nil
+		return descimpadapter.NewDaoPgx(logger), nil
 	}),
 	do.LazyNamed[descroot.Repo]("proc-descroot", func(i do.Injector) (descroot.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)

@@ -9,7 +9,6 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"orglang/go-engine/internal/adt/descimp"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
@@ -28,12 +27,6 @@ func NewDaoPgx(log *slog.Logger) descroot.Repo {
 	return &daoPgx{log: log.With(name)}
 }
 
-// NewImportDaoPgx creates a Description import repository backed directly by pgx.
-func NewImportDaoPgx(log *slog.Logger) descimp.Repo {
-	name := slog.String("name", reflect.TypeFor[daoPgx]().Name())
-	return &daoPgx{log: log.With(name)}
-}
-
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec descroot.RootRec) error {
 	_, err := conn.Pgx.Exec(ctx, insertRootRecQuery,
 		rec.DescRef.DescID.String(),
@@ -48,7 +41,7 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec descroot.RootRe
 	return err
 }
 
-func (dao *daoPgx) GetRec(ctx context.Context, conn tx.Conn, descID identity.ADT) (descroot.RootRec, error) {
+func (dao *daoPgx) GetRecByID(ctx context.Context, conn tx.Conn, descID identity.ADT) (descroot.RootRec, error) {
 	stored, err := db.QueryOne[struct {
 		DescRn int64
 		DescNs string
@@ -87,61 +80,6 @@ func (dao *daoPgx) GetRecByNS(ctx context.Context, conn tx.Conn, descNS uniqsym.
 	return descroot.RootRec{
 		DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},
 		DescNS:  descNS,
-	}, nil
-}
-
-func (dao *daoPgx) AddImportRec(ctx context.Context, conn tx.Conn, rec descimp.Rec) error {
-	_, err := conn.Pgx.Exec(ctx, insertImportBindQuery,
-		uniqsym.ConvertToString(rec.AliasQN),
-		rec.ImportID.String(),
-	)
-	if err == nil {
-		_, err = conn.Pgx.Exec(ctx, insertImportRecQuery,
-			rec.ImportID.String(),
-			rec.RootRef.DescID.String(),
-			rec.DescRef.DescID.String(),
-			int64(rec.DescRef.DescRN),
-		)
-	}
-	if err != nil {
-		dao.log.Error("description import creation failed", slog.Any("rec", rec), slog.Any("error", err))
-	}
-	return err
-}
-
-func (dao *daoPgx) GetImportRecByAliasQN(ctx context.Context, conn tx.Conn, aliasQN uniqsym.ADT) (descimp.Rec, error) {
-	stored, err := db.QueryOne[struct {
-		ImporterDescID string
-		ImporterDescRn int64
-		ImportID       string
-		ImporteeDescID string
-		ImporteeDescRn int64
-	}](ctx, conn, selectImportRecByAliasQNQuery, uniqsym.ConvertToString(aliasQN))
-	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return descimp.Rec{}, fmt.Errorf("%w: %s", descimp.ErrDoesNotExist, uniqsym.ConvertToString(aliasQN))
-		}
-		return descimp.Rec{}, err
-	}
-	importID, err := identity.ConvertFromString(stored.ImportID)
-	if err != nil {
-		return descimp.Rec{}, fmt.Errorf("invalid stored import identity: %w", err)
-	}
-	importeeDescID, err := identity.ConvertFromString(stored.ImporteeDescID)
-	if err != nil {
-		return descimp.Rec{}, fmt.Errorf("invalid stored imported Description identity: %w", err)
-	}
-	importerDescID, err := identity.ConvertFromString(stored.ImporterDescID)
-	if err != nil {
-		return descimp.Rec{}, fmt.Errorf("invalid importing Description identity: %w", err)
-	}
-	return descimp.Rec{
-		ImportRef: descimp.ImportRef{
-			RootRef:  descroot.RootRef{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRn)},
-			ImportID: importID,
-		},
-		DescRef: descroot.RootRef{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRn)},
-		AliasQN: aliasQN,
 	}, nil
 }
 

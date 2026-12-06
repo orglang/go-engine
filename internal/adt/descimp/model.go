@@ -20,8 +20,8 @@ type ImportSpec struct {
 	AliasName symbol.ADT
 }
 
-// Rec contains the import identity, resolved source Description, and local alias.
-type Rec struct {
+// ImportRec contains the import identity, resolved source Description, and local alias.
+type ImportRec struct {
 	ImportRef
 	DescRef descroot.RootRef
 	AliasQN uniqsym.ADT

@@ -20,7 +20,7 @@ func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, t
 	exprContentKey := exprRec.ContentKey()
 	var createdTermRef TermRef
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, txConn tx.Conn) error {
-		initialDescRootRec, err := s.descRootRepo.GetRec(txCtx, txConn, descRootRef.DescID)
+		initialDescRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
 		if err != nil {
 			return err
 		}
@@ -30,7 +30,7 @@ func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, t
 		if err = s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {
 			return err
 		}
-		descRootRec, err := s.descRootRepo.GetRec(txCtx, txConn, descRootRef.DescID)
+		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
 		if err != nil {
 			return err
 		}

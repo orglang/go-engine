@@ -13,7 +13,9 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 	pooldescroot "orglang/go-engine/internal/pool/descroot/adapter"
+	pooldescimp "orglang/go-engine/internal/pool/descimp/adapter"
 	procdescroot "orglang/go-engine/internal/proc/descroot/adapter"
+	procdescimp "orglang/go-engine/internal/proc/descimp/adapter"
 )
 
 func TestIntegrationDescriptionImportConstraints(t *testing.T) {
@@ -73,7 +75,7 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 
 	txConn := tx.Conn{Pgx: conn}
 	procRepo := procdescroot.NewDaoPgx(slog.Default())
-	procImportRepo := procdescroot.NewImportDaoPgx(slog.Default())
+	procImportRepo := procdescimp.NewDaoPgx(slog.Default())
 	procImportService := descimp.NewService(procRepo)
 	sourceNS, err := uniqsym.ConvertFromString(descNS)
 	require.NoError(t, err)
@@ -83,7 +85,7 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 	require.NoError(t, err)
 	importerRoot, err := procRepo.GetRecByNS(t.Context(), txConn, importerNS)
 	require.NoError(t, err)
-	importRec, err := procImportService.Resolve(t.Context(), txConn, importerRoot, descimp.ImportSpec{
+	importRec, err := procImportService.Create(t.Context(), txConn, importerRoot, descimp.ImportSpec{
 		DescNS: sourceNS, AliasName: "shared",
 	})
 	require.NoError(t, err)
@@ -94,7 +96,7 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 	require.Equal(t, importRec, gotImport)
 
 	// A second alias to the same source is a distinct import record.
-	secondImportRec, err := procImportService.Resolve(t.Context(), txConn, importerRoot, descimp.ImportSpec{
+	secondImportRec, err := procImportService.Create(t.Context(), txConn, importerRoot, descimp.ImportSpec{
 		DescNS: sourceNS, AliasName: "shared_again",
 	})
 	require.NoError(t, err)
@@ -119,7 +121,7 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 
 	insertRoot("pool", poolImporterID, "org.test.poolimporter")
 	poolRepo := pooldescroot.NewDaoPgx(slog.Default())
-	poolImportRepo := pooldescroot.NewImportDaoPgx(slog.Default())
+	poolImportRepo := pooldescimp.NewDaoPgx(slog.Default())
 	poolImportService := descimp.NewService(poolRepo)
 	poolSourceRoot, err := poolRepo.GetRecByNS(t.Context(), txConn, sourceNS)
 	require.NoError(t, err)
@@ -127,7 +129,7 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 	require.NoError(t, err)
 	poolImporterRoot, err := poolRepo.GetRecByNS(t.Context(), txConn, poolImporterNS)
 	require.NoError(t, err)
-	poolImportRec, err := poolImportService.Resolve(t.Context(), txConn, poolImporterRoot, descimp.ImportSpec{
+	poolImportRec, err := poolImportService.Create(t.Context(), txConn, poolImporterRoot, descimp.ImportSpec{
 		DescNS: sourceNS, AliasName: "shared",
 	})
 	require.NoError(t, err)

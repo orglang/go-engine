@@ -11,7 +11,7 @@ import (
 // Repo persists Description aggregate references and enforces their OCC boundary.
 type Repo interface {
 	AddRec(context.Context, tx.Conn, RootRec) error
-	GetRec(context.Context, tx.Conn, identity.ADT) (RootRec, error)
+	GetRecByID(context.Context, tx.Conn, identity.ADT) (RootRec, error)
 	GetRecByNS(context.Context, tx.Conn, uniqsym.ADT) (RootRec, error)
 	TouchRef(context.Context, tx.Conn, RootRef) error
 }

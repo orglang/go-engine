@@ -41,7 +41,7 @@ jobs:
       #       restoring and saving mise task artifacts (jdx/mise-action#770).
       # Keep task-artifact cache keys and restore prefixes consistent across workflows.
       - name: Restore mise task cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/mise/task-artifacts
           key: mise-task-cache-${{ runner.os }}-${{ runner.arch }}-generation-${{ github.sha }}

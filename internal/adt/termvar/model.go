@@ -12,7 +12,7 @@ import (
 type VarSpec struct {
 	// channel placeholder (aka variable name)
 	ChnlPH symbol.ADT
-	// type qualified name (aka variable type)
+	// Type name, optionally qualified by an imported Description alias.
 	TypeQN qualsym.ADT
 }
 

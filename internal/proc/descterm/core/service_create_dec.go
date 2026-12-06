@@ -10,15 +10,15 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
-	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/qualsym"
+	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/lib/tx"
 )
 
 func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, spec termsig.SigSpec) (TermRef, error) {
-	typeQNs := make([]qualsym.ADT, 0, len(spec.AssetVars)+1)
+	typeRefs := make([]qualsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
-		typeQNs = append(typeQNs, assetVar.TypeQN)
+		typeRefs = append(typeRefs, assetVar.TypeQN)
 	}
 	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
 	var createdTermRef TermRef
@@ -30,7 +30,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err != nil {
 			return err
 		}
-		resolvedTypeQNs, queryTypeQNs, err := s.resolveTypeQNs(txCtx, txConn, descRootRec, typeQNs)
+		resolvedTypeQNs, queryTypeQNs, err := s.resolveTypeQNs(txCtx, txConn, descRootRec, typeRefs)
 		if err != nil {
 			return err
 		}

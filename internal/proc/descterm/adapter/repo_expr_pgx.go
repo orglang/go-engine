@@ -30,7 +30,7 @@ func (r *RepoPgx) AddExpr(ctx context.Context, conn tx.Conn, spec descterm.ExprS
 		if err != nil {
 			return err
 		}
-		batch.Queue(insertTermExprState, state.ExprCK, state.SupExprCK, state.K, raw)
+		batch.Queue(insertTermExprState, state.ExprCK, state.SupExprCK, state.K, string(raw))
 	}
 	if batch.Len() == 0 {
 		return nil

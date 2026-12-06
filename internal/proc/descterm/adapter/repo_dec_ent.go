@@ -15,7 +15,7 @@ import (
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
-func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec) error {
+func (r *RepoPgx) SaveDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec) error {
 	tag, err := conn.Pgx.Exec(ctx, saveDec, int64(rec.SigCK), rec.TermID.String(), rec.DescID.String())
 	if err != nil {
 		return err
@@ -26,7 +26,7 @@ func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec
 	return nil
 }
 
-func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DecRec, error) {
+func (r *RepoPgx) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DecRec, error) {
 	if ref.TermID.IsEmpty() {
 		return descterm.DecRec{}, identity.ErrEmpty
 	}
@@ -52,7 +52,7 @@ func (r *repoEnt) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	return DataToDecRec(row)
 }
 
-func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.DecRec, error) {
+func (r *RepoPgx) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.DecRec, error) {
 	row, err := db.QueryOne[decRow](ctx, conn, selectDecByQN, uniqsym.ConvertToString(qn))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -66,7 +66,7 @@ func (r *repoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) 
 	return DataToDecRec(row)
 }
 
-func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity.ADT) ([]descterm.DecRec, error) {
+func (r *RepoPgx) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity.ADT) ([]descterm.DecRec, error) {
 	if len(ids) == 0 {
 		return []descterm.DecRec{}, nil
 	}
@@ -104,4 +104,4 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	return result, nil
 }
 
-var _ descterm.DecRepo = (*repoEnt)(nil)
+var _ descterm.DecRepo = (*RepoPgx)(nil)

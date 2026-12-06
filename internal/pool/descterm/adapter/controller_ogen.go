@@ -8,10 +8,7 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
-	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
-	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
@@ -41,11 +38,11 @@ func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *oge
 
 	name, err := symbol.ConvertFromString(string(req.TermName))
 	if err != nil { return nil, err }
-	liability, err := termVarFromOgen(req.LiabVar)
+	liability, err := OgenTermVarToCore(req.LiabVar)
 	if err != nil { return nil, err }
 	assets := make([]termvar.VarSpec, len(req.AssetVars))
 	for i, asset := range req.AssetVars {
-		assets[i], err = termVarFromOgen(asset)
+		assets[i], err = OgenTermVarToCore(asset)
 		if err != nil { return nil, fmt.Errorf("asset_vars[%d]: %w", i, err) }
 	}
 
@@ -97,10 +94,3 @@ func validateOgenRevision(rn int64) error {
 	return nil
 }
 
-func termVarFromOgen(dto ogenapi.AnyTermVarSpec) (termvar.VarSpec, error) {
-	channel, err := symbol.ConvertFromString(string(dto.CommPh))
-	if err != nil { return termvar.VarSpec{}, err }
-	typeQN, err := uniqsym.ConvertFromString(string(dto.TypeQn))
-	if err != nil { return termvar.VarSpec{}, err }
-	return termvar.VarSpec{ChnlPH: channel, TypeQN: typeQN}, nil
-}

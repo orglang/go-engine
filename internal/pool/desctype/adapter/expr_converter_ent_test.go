@@ -1,7 +1,7 @@
 package adapter
 
 import (
-	"reflect"
+	"github.com/google/go-cmp/cmp"
 	"testing"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
@@ -42,8 +42,8 @@ func TestExprRecRoundTrip(t *testing.T) {
 			if err != nil {
 				t.Fatalf("dataToExprRec() error = %v", err)
 			}
-			if !reflect.DeepEqual(got, want) {
-				t.Fatalf("round trip mismatch: got %#v, want %#v", got, want)
+			if diff := cmp.Diff(want, got, cmp.Transformer("uniqsym", uniqsym.ConvertToString)); diff != "" {
+				t.Fatalf("round trip mismatch (-want +got):\n%s", diff)
 			}
 		})
 	}

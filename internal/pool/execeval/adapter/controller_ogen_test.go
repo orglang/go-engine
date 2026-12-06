@@ -6,17 +6,17 @@ import (
 	"log/slog"
 	"testing"
 
-	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 )
 
 type poolExecutionAPISpy struct {
-	runCalls int
-	takeCalls int
+	runCalls   int
+	takeCalls  int
 	spawnCalls int
-	runSpec execeval.EvalSpec
+	runSpec    execeval.EvalSpec
 }
 
 func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (execroot.RootRef, error) {
@@ -41,8 +41,8 @@ func TestControllerOgenCreatePoolExecution(t *testing.T) {
 	handler := newControllerOgen(api, logger)
 
 	ref, err := handler.CreatePoolExecution(context.Background(), &ogenapi.AnyEvalSpec{
-		TermQn: "pool.term",
-		LiabVar: ogenapi.AnyEvalVarSpec{CommPh: "liab", TermQn: "pool.term"},
+		TermQn:    "pool.term",
+		LiabVar:   ogenapi.AnyEvalVarSpec{CommPh: "liab", TermQn: "pool.term"},
 		AssetVars: []ogenapi.AnyEvalVarSpec{},
 	})
 	if err != nil {

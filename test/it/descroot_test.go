@@ -11,14 +11,14 @@ import (
 	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/uniqsym"
-	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
-	pooldescroot "orglang/go-engine/internal/pool/descroot/adapter"
-	pooldescimp "orglang/go-engine/internal/pool/descimp/adapter"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
 	"orglang/go-engine/internal/lib/tx"
+	pooldescimp "orglang/go-engine/internal/pool/descimp/adapter"
+	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
+	pooldescroot "orglang/go-engine/internal/pool/descroot/adapter"
+	procdescimp "orglang/go-engine/internal/proc/descimp/adapter"
 	procdesctype "orglang/go-engine/internal/proc/desctype/core"
 	procdescroot "orglang/go-engine/internal/proc/descroot/adapter"
-	procdescimp "orglang/go-engine/internal/proc/descimp/adapter"
 )
 
 func TestDescriptionImports(t *testing.T) {

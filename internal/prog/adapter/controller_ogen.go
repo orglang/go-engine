@@ -39,8 +39,5 @@ func (h *controllerOgen) CreateDescription(_ context.Context, req ogenapi.Create
 		return err
 	}
 
-	if err := h.api.Create(spec); err != nil {
-		return err
-	}
-	return nil
+	return h.api.Create(spec)
 }

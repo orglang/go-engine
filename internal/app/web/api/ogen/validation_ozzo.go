@@ -69,7 +69,7 @@ func (dto PoolCreateDescriptionRequest) ValidateOzzo() error {
 func (dto PoolCreateTermDeclarationRequest) ValidateOzzo() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.TermName, symboladapter.Required...),
-		validation.Field(&dto.LiabVar),
+		validation.Field(&dto.LiabVar, validation.By(func(any) error { return dto.LiabVar.ValidateOzzo() })),
 		validation.Field(&dto.AssetVars, validation.Required, validation.Length(1, 10), validation.Each(validation.By(func(v any) error { return v.(AnyTermVarSpec).ValidateOzzo() }))),
 	)
 }
@@ -79,6 +79,20 @@ func (dto PoolCreateTermDefinitionRequest) ValidateOzzo() error {
 		validation.Field(&dto.TermName, symboladapter.Required...),
 		validation.Field(&dto.Spec, validation.Required, validation.By(func(any) error { return validatePoolTermDefinitionPointer(dto.Spec) })),
 	)
+}
+
+
+func (dto PoolCreateTypeDeclarationRequest) ValidateOzzo() error {
+	return validation.ValidateStruct(&dto, validation.Field(&dto.Spec, validation.By(func(any) error { return dto.Spec.ValidateOzzo() })))
+}
+
+func (dto PoolCreateTypeDefinitionRequest) ValidateOzzo() error {
+	return validation.ValidateStruct(&dto, validation.Field(&dto.Spec, validation.Required, validation.By(func(any) error {
+		if dto.Spec == nil {
+			return nil
+		}
+		return dto.Spec.ValidateOzzo()
+	})))
 }
 
 func (dto PoolTypeSigSpec) ValidateOzzo() error {
@@ -111,7 +125,7 @@ func validatePoolTermExprPointer(dto *PoolTermExprSpec) error {
 	if dto == nil {
 		return nil
 	}
-	return dto.Validate()
+	return dto.ValidateOzzo()
 }
 
 func validatePoolTypeExprPointer(dto *PoolTypeExprSpec) error {

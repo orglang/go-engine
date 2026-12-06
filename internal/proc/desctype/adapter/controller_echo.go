@@ -95,11 +95,6 @@ func typeOperationError(err error)error{
 }
 
 // Expression DTO conversion is shared by the process Type Definition endpoints.
-func exprChoicesToGenerated(values map[uniqsym.ADT]desctype.ExprSpec) map[string]webapi.ProcTypeExprSpec {
- choices:=make(map[string]webapi.ProcTypeExprSpec,len(values))
- for label,cont:=range values { choices[uniqsym.ConvertToString(label)]=exprSpecToGenerated(cont) }
- return choices
-}
 func exprSpecFromGenerated(dto webapi.ProcTypeExprSpec) (desctype.ExprSpec, error) {
 	kind, err := dto.Discriminator()
 	if err != nil {

@@ -144,3 +144,10 @@ func (params CreatePoolTypeDeclarationParams) Validate() error {
 func (params CreateProcessTypeDeclarationParams) Validate() error {
  return validation.ValidateStruct(&params,validation.Field(&params.Rn,validation.Required,validation.Min(int64(1))))
 }
+
+func (params CreatePoolTypeDefinitionParams) Validate() error {
+ return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+}
+func (params CreateProcessTypeDefinitionParams) Validate() error {
+ return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+}

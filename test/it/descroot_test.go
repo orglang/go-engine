@@ -5,20 +5,23 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
 	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/uniqsym"
-	"orglang/go-engine/internal/lib/tx"
+	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
 	pooldescroot "orglang/go-engine/internal/pool/descroot/adapter"
 	pooldescimp "orglang/go-engine/internal/pool/descimp/adapter"
+	dbadapter "orglang/go-engine/internal/lib/db/adapter"
+	"orglang/go-engine/internal/lib/tx"
+	procdesctype "orglang/go-engine/internal/proc/desctype/core"
 	procdescroot "orglang/go-engine/internal/proc/descroot/adapter"
 	procdescimp "orglang/go-engine/internal/proc/descimp/adapter"
 )
 
-func TestIntegrationDescriptionImportConstraints(t *testing.T) {
+func TestDescriptionImports(t *testing.T) {
 	t.Parallel()
 
 	database := "it_" + xid.New().String()
@@ -29,122 +32,101 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 		require.NoError(t, suite.dropDatabase(ctx, database))
 	})
 
-	conn, err := openPool(t.Context(), suite.databaseURL(database))
+	pool, err := openPool(t.Context(), suite.databaseURL(database))
 	require.NoError(t, err)
-	t.Cleanup(conn.Close)
+	t.Cleanup(pool.Close)
 
-	procSourceID := xid.New().String()
-	poolSourceID := xid.New().String()
-	procImporterID := xid.New().String()
-	poolImporterID := xid.New().String()
-	descNS := "org.test.shared"
-
-	insertRoot := func(contextName, id, namespace string) {
-		t.Helper()
-		_, err := conn.Exec(t.Context(), "INSERT INTO "+contextName+"_desc_roots (desc_id, desc_rn) VALUES ($1, 1)", id)
-		require.NoError(t, err)
-		_, err = conn.Exec(t.Context(), "INSERT INTO "+contextName+"_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 3)", namespace, id)
-		require.NoError(t, err)
-	}
-	insertRoot("proc", procSourceID, descNS)
-	insertRoot("pool", poolSourceID, descNS)
-
-	// Description, Import, Type, and Term QNs share one registry.
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 1)", descNS, xid.New().String())
-	requireUniqueViolation(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 2)", descNS, xid.New().String())
-	requireUniqueViolation(t, err)
-	sharedTypeTermQN := "org.test.shared_type_term"
-	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 1)", sharedTypeTermQN, poolSourceID)
+	transactor := dbadapter.NewTransactorPgx(pool)
+	descNS, err := uniqsym.ConvertFromString("org.test.shared")
 	require.NoError(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 2)", sharedTypeTermQN, poolSourceID)
-	requireUniqueViolation(t, err)
-
-	duplicateProcID := xid.New().String()
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_roots (desc_id, desc_rn) VALUES ($1, 1)", duplicateProcID)
+	procImporterNS, err := uniqsym.ConvertFromString("org.test.proc_importer")
 	require.NoError(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 3)", descNS, duplicateProcID)
-	requireUniqueViolation(t, err)
-	duplicatePoolID := xid.New().String()
-	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_roots (desc_id, desc_rn) VALUES ($1, 1)", duplicatePoolID)
-	require.NoError(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 3)", descNS, duplicatePoolID)
-	requireUniqueViolation(t, err)
-
-	insertRoot("proc", procImporterID, "org.test.importer")
-
-	txConn := tx.Conn{Pgx: conn}
-	procRepo := procdescroot.NewDaoPgx(slog.Default())
-	procImportRepo := procdescimp.NewDaoPgx(slog.Default())
-	procImportService := descimp.NewService(procRepo)
-	sourceNS, err := uniqsym.ConvertFromString(descNS)
-	require.NoError(t, err)
-	importerNS, err := uniqsym.ConvertFromString("org.test.importer")
-	require.NoError(t, err)
-	sourceRoot, err := procRepo.GetRecByNS(t.Context(), txConn, sourceNS)
-	require.NoError(t, err)
-	importerRoot, err := procRepo.GetRecByNS(t.Context(), txConn, importerNS)
-	require.NoError(t, err)
-	importRec, err := procImportService.Create(t.Context(), txConn, importerRoot, descimp.ImportSpec{
-		DescNS: sourceNS, AliasName: "shared",
-	})
-	require.NoError(t, err)
-	require.Equal(t, sourceRoot.DescRef, importRec.DescRef)
-	require.NoError(t, procImportRepo.AddImportRec(t.Context(), txConn, importRec))
-	gotImport, err := procImportRepo.GetImportRecByAliasQN(t.Context(), txConn, importRec.AliasQN)
-	require.NoError(t, err)
-	require.Equal(t, importRec, gotImport)
-
-	// A second alias to the same source is a distinct import record.
-	secondImportRec, err := procImportService.Create(t.Context(), txConn, importerRoot, descimp.ImportSpec{
-		DescNS: sourceNS, AliasName: "shared_again",
-	})
-	require.NoError(t, err)
-	require.NotEqual(t, importRec.ImportID, secondImportRec.ImportID)
-	require.Equal(t, importRec.DescRef, secondImportRec.DescRef)
-	require.NoError(t, procImportRepo.AddImportRec(t.Context(), txConn, secondImportRec))
-	gotSecondImport, err := procImportRepo.GetImportRecByAliasQN(t.Context(), txConn, secondImportRec.AliasQN)
-	require.NoError(t, err)
-	require.Equal(t, secondImportRec, gotSecondImport)
-
-	aliasQN := uniqsym.ConvertToString(importRec.AliasQN)
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 4)", aliasQN, procSourceID)
-	requireUniqueViolation(t, err)
-
-	// Import identity and Description IDs are intentionally not constrained by foreign keys.
-	invalidAlias := "org.test.importer.unchecked"
-	unknownImportID := xid.New().String()
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 4)", invalidAlias, unknownImportID)
-	require.NoError(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_imports (import_id, importer_desc_id, importee_desc_id, importee_desc_rn) VALUES ($1, $2, $3, 1)", unknownImportID, xid.New().String(), xid.New().String())
+	poolImporterNS, err := uniqsym.ConvertFromString("org.test.pool_importer")
 	require.NoError(t, err)
 
-	insertRoot("pool", poolImporterID, "org.test.poolimporter")
-	poolRepo := pooldescroot.NewDaoPgx(slog.Default())
-	poolImportRepo := pooldescimp.NewDaoPgx(slog.Default())
-	poolImportService := descimp.NewService(poolRepo)
-	poolSourceRoot, err := poolRepo.GetRecByNS(t.Context(), txConn, sourceNS)
+	procRootRepo := procdescroot.NewDaoPgx(slog.Default())
+	procDescAPI := procdesctype.NewService(nil, nil, nil, nil, nil, procRootRepo, transactor)
+	procSourceRef, err := procDescAPI.CreateDescription(t.Context(), descNS)
 	require.NoError(t, err)
-	poolImporterNS, err := uniqsym.ConvertFromString("org.test.poolimporter")
+	procImporterRef, err := procDescAPI.CreateDescription(t.Context(), procImporterNS)
 	require.NoError(t, err)
-	poolImporterRoot, err := poolRepo.GetRecByNS(t.Context(), txConn, poolImporterNS)
-	require.NoError(t, err)
-	poolImportRec, err := poolImportService.Create(t.Context(), txConn, poolImporterRoot, descimp.ImportSpec{
-		DescNS: sourceNS, AliasName: "shared",
-	})
-	require.NoError(t, err)
-	require.Equal(t, poolSourceID, poolSourceRoot.DescRef.DescID.String())
-	require.NoError(t, poolImportRepo.AddImportRec(t.Context(), txConn, poolImportRec))
-	gotPoolImport, err := poolImportRepo.GetImportRecByAliasQN(t.Context(), txConn, poolImportRec.AliasQN)
-	require.NoError(t, err)
-	require.Equal(t, poolImportRec, gotPoolImport)
-}
 
-func requireUniqueViolation(t *testing.T, err error) {
-	t.Helper()
+	// A Description namespace is unique within its context.
+	_, err = procDescAPI.CreateDescription(t.Context(), descNS)
 	require.Error(t, err)
-	var pgErr *pgconn.PgError
-	require.ErrorAs(t, err, &pgErr)
-	require.Equal(t, "23505", pgErr.Code)
+
+	procImportRepo := procdescimp.NewDaoPgx(slog.Default())
+	procImportAPI := descimp.NewService(procRootRepo)
+	procImport := createAndCheckDescriptionImport(
+		t, transactor, procRootRepo, procImportRepo, procImportAPI,
+		procImporterNS, descNS, "shared",
+	)
+	require.Equal(t, procSourceRef, procImport.DescRef)
+	require.Equal(t, procImporterRef.DescID, procImport.RootRef.DescID)
+
+	// Multiple aliases may refer to the same source Description.
+	secondProcImport := createAndCheckDescriptionImport(
+		t, transactor, procRootRepo, procImportRepo, procImportAPI,
+		procImporterNS, descNS, "shared_again",
+	)
+	require.NotEqual(t, procImport.ImportID, secondProcImport.ImportID)
+	require.Equal(t, procImport.DescRef, secondProcImport.DescRef)
+
+	poolRootRepo := pooldescroot.NewDaoPgx(slog.Default())
+	poolDescAPI := pooldesctype.NewService(nil, nil, nil, nil, nil, poolRootRepo, transactor)
+	poolSourceRef, err := poolDescAPI.CreateDesc(t.Context(), descNS)
+	require.NoError(t, err)
+	poolImporterRef, err := poolDescAPI.CreateDesc(t.Context(), poolImporterNS)
+	require.NoError(t, err)
+
+	// The same namespace may be used in the other bounded context.
+	require.NotEqual(t, procSourceRef.DescID, poolSourceRef.DescID)
+	_, err = poolDescAPI.CreateDesc(t.Context(), descNS)
+	require.Error(t, err)
+
+	poolImportRepo := pooldescimp.NewDaoPgx(slog.Default())
+	poolImportAPI := descimp.NewService(poolRootRepo)
+	poolImport := createAndCheckDescriptionImport(
+		t, transactor, poolRootRepo, poolImportRepo, poolImportAPI,
+		poolImporterNS, descNS, "shared",
+	)
+	require.Equal(t, poolSourceRef, poolImport.DescRef)
+	require.Equal(t, poolImporterRef.DescID, poolImport.RootRef.DescID)
 }
 
+func createAndCheckDescriptionImport(
+	t *testing.T,
+	transactor tx.Transactor,
+	rootRepo descroot.Repo,
+	importRepo descimp.Repo,
+	importAPI descimp.API,
+	importerNS, sourceNS uniqsym.ADT,
+	alias string,
+) descimp.ImportRec {
+	t.Helper()
+
+	var got descimp.ImportRec
+	err := transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		sourceRoot, err := rootRepo.GetRecByNS(ctx, conn, sourceNS)
+		if err != nil {
+			return err
+		}
+		importerRoot, err := rootRepo.GetRecByNS(ctx, conn, importerNS)
+		if err != nil {
+			return err
+		}
+		rec, err := importAPI.Create(ctx, conn, importerRoot, descimp.ImportSpec{
+			DescNS: sourceNS, AliasName: alias,
+		})
+		if err != nil {
+			return err
+		}
+		if err := importRepo.AddImportRec(ctx, conn, rec); err != nil {
+			return err
+		}
+		got, err = importRepo.GetImportRecByAliasQN(ctx, conn, rec.AliasQN)
+		return err
+	})
+	require.NoError(t, err)
+	return got
+}

@@ -33,7 +33,7 @@ func newControllerOgen(api descterm.API, log *slog.Logger) *controllerOgen {
 }
 
 func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *ogenapi.PoolCreateTermDeclarationRequest, params ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclarationResponse, error) {
-	if err := validateOgenRevision(int64(params.Rn)); err != nil { return nil, err }
+	if err := params.Validate(); err != nil { return nil, err }
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
@@ -82,6 +82,7 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 }
 
 func (h *controllerOgen) GetPoolDefinition(ctx context.Context, params ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error) {
+	if err := params.Validate(); err != nil { return nil, err }
 	termID, err := identity.ConvertFromString(string(params.ID))
 	if err != nil { return nil, err }
 	spec, err := h.api.RetrieveDefSpecByID(ctx, termID)
@@ -89,10 +90,5 @@ func (h *controllerOgen) GetPoolDefinition(ctx context.Context, params ogenapi.G
 	dto, err := DefinitionToOgen(spec)
 	if err != nil { return nil, err }
 	return &dto, nil
-}
-
-func validateOgenRevision(rn int64) error {
-	if rn < 1 { return fmt.Errorf("rn must be greater than or equal to 1") }
-	return nil
 }
 

@@ -44,11 +44,11 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	return nil
 }
 
-func (dao *daoEnt) ModifyRec(context.Context, tx.Conn, execeval.EvalMod) error {
+func (dao *daoPgx) ModifyRec(context.Context, tx.Conn, execeval.EvalMod) error {
 	panic("unimplemented")
 }
 
-func (dao *daoEnt) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnap2, error) {
+func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnap2, error) {
 	refAttr := slog.Any("ref", ref)
 	rows, err := conn.Pgx.Query(ctx, selectSnapByRef,
 		execrootadapter.DataFromRef(ref).ExecID,
@@ -74,7 +74,7 @@ func (dao *daoEnt) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.
 	return rec, nil
 }
 
-func (dao *daoEnt) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []uniqsym.ADT) (_ map[uniqsym.ADT]execeval.EvalSnap1, err error) {
+func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []uniqsym.ADT) (_ map[uniqsym.ADT]execeval.EvalSnap1, err error) {
 	dao.log.Log(ctx, lf.LevelTrace, "getting started", slog.Any("qns", termQNs))
 	if len(termQNs) == 0 {
 		return map[uniqsym.ADT]execeval.EvalSnap1{}, nil

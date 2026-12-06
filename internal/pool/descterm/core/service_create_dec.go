@@ -34,7 +34,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			return err
 		}
 		liabTypeDef, ok := typeDefsByQN[spec.LiabVar.TypeQN]
-		if !ok {
+		if !ok || liabTypeDef.ExprCK.IsEmpty() {
 			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
 		}
 		if liabTypeDef.DescID != descRootRef.DescID {
@@ -43,7 +43,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
 		for _, assetVar := range spec.AssetVars {
 			typeDef, ok := typeDefsByQN[assetVar.TypeQN]
-			if !ok {
+			if !ok || typeDef.ExprCK.IsEmpty() {
 				return fmt.Errorf("asset type definition does not exist: %v", assetVar.TypeQN)
 			}
 			if typeDef.DescID != descRootRef.DescID {

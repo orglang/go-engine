@@ -27,7 +27,7 @@ func (s *service) resolveTypeQNs(ctx context.Context, conn tx.Conn, root descroo
 		}
 
 		scope := resolvedTypeQN{
-			QN:     descroot.TypeQN(root.DescNS, ref.Sym()),
+			QN:     descroot.TypeQN(root.DescNS, ref.Name()),
 			DescID: root.DescRef.DescID,
 		}
 		if qualifier := ref.Qualifier(); qualifier != symbol.Zero {
@@ -41,7 +41,7 @@ func (s *service) resolveTypeQNs(ctx context.Context, conn tx.Conn, root descroo
 				return nil, nil, fmt.Errorf("resolve imported Description %s: %w", importRec.ImporteeRef.DescID, err)
 			}
 			scope = resolvedTypeQN{
-				QN:     descroot.TypeQN(importeeRoot.DescNS, ref.Sym()),
+				QN:     descroot.TypeQN(importeeRoot.DescNS, ref.Name()),
 				DescID: importRec.ImporteeRef.DescID,
 			}
 		}

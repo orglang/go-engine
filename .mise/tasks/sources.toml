@@ -6,10 +6,6 @@ run = [
   "oapi-codegen -config test/harness/client.gen.yaml openapi/openapi.yaml",
   # Goverter loads ./... and needs the web API package to match the current OpenAPI spec.
   "oapi-codegen -config internal/app/web/api/cfg.yaml openapi/openapi.yaml",
-  # Generate Ent packages before Goverter loads ./...: Description adapters
-  # import the newly named descroot packages generated from these schemas.
-  "go tool ent generate --feature sql/upsert --target internal/pool/ent ./internal/pool/ent/schema",
-  "go tool ent generate --feature sql/upsert --target internal/proc/ent ./internal/proc/ent/schema",
   "goverter gen -global 'skipCopySameType' ./...",
 ]
 

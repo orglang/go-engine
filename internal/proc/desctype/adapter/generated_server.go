@@ -1,0 +1,15 @@
+package adapter
+import (
+ "fmt"
+ "github.com/labstack/echo/v5"
+ webapi "orglang/go-engine/internal/app/web/api"
+)
+func RegisterGeneratedRoutes(e *echo.Echo,h GeneratedController) error {
+ e.POST("/api/v1/procs/descriptions",h.CreateProcDescription)
+ e.POST("/api/v1/procs/descriptions/:descId/type-declarations",func(c *echo.Context)error{v,err:=parseRevision(c);if err!=nil{return err};return h.CreateProcessTypeDeclaration(c,c.Param("descId"),webapi.CreateProcessTypeDeclarationParams{Rn:webapi.AnySeqnum(v)})})
+ e.POST("/api/v1/procs/descriptions/:descId/type-definitions",func(c *echo.Context)error{v,err:=parseRevision(c);if err!=nil{return err};return h.CreateProcessTypeDefinition(c,c.Param("descId"),webapi.CreateProcessTypeDefinitionParams{Rn:webapi.AnySeqnum(v)})})
+ e.GET("/api/v1/processes/types/:id/declaration",func(c *echo.Context)error{return h.GetProcessTypeDeclaration(c,c.Param("id"))})
+ e.GET("/api/v1/processes/types/:id",func(c *echo.Context)error{return h.GetProcessTypeDefinition(c,c.Param("id"),webapi.GetProcessTypeDefinitionParams{})})
+ return nil
+}
+func parseRevision(c *echo.Context)(int64,error){var v int64;_,err:=fmt.Sscan(c.QueryParam("rn"),&v);if err!=nil||v<1{return 0,echo.NewHTTPError(400,"invalid description revision")};return v,nil}

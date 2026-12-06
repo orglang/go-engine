@@ -7,6 +7,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/desctype/core"
 	"orglang/go-engine/internal/proc/ent"
+ "github.com/labstack/echo/v5"
 )
 
 var Package = do.Package(
@@ -57,4 +58,7 @@ var Package = do.Package(
 		}
 		return core.NewService(typ, dec, sig, def, expr, root, txr), nil
 	}),
+ do.Lazy[GeneratedController](func(i do.Injector)(GeneratedController,error){api,err:=do.Invoke[core.API](i);if err!=nil{return nil,err};log,err:=do.Invoke[*slog.Logger](i);if err!=nil{return nil,err};return newControllerEcho(api,log),nil}),
 )
+
+func RegisterRoutes(server *echo.Echo,i do.Injector) error { h,err:=do.Invoke[GeneratedController](i);if err!=nil{return err};return RegisterGeneratedRoutes(server,h) }

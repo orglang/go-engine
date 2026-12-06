@@ -52,11 +52,11 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 		return err
 	}
 
-	typeController, err := do.Invoke[typedef.GeneratedController](i)
+	typeController, err := do.Invoke[desctype.GeneratedController](i)
 	if err != nil {
 		return err
 	}
-	if err := typedef.RegisterGeneratedRoutes(server, typeController); err != nil {
+	if err := desctype.RegisterGeneratedRoutes(server, typeController); err != nil {
 		return err
 	}
 

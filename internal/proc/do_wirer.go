@@ -52,7 +52,7 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err := descterm.RegisterRoutes(server, i); err != nil {
 		return err
 	}
-	typeDefController, err := do.Invoke[typedef.GeneratedController](i)
+	typeDefController, err := do.Invoke[desctype.GeneratedController](i)
 	if err != nil {
 		return err
 	}
@@ -63,7 +63,7 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err := execeval.RegisterGeneratedRoutes(server, evalController); err != nil {
 		return err
 	}
-	if err := typedef.RegisterGeneratedRoutes(server, typeDefController); err != nil {
+	if err := desctype.RegisterGeneratedRoutes(server, typeDefController); err != nil {
 		return err
 	}
 	return typedef.RegisterPresenterRoutes(server, typeDefPresenter)

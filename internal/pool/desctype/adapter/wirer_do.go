@@ -1,9 +1,11 @@
 package adapter
 
 import (
+	"log/slog"
+
 	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
-	"log/slog"
+
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/desctype/core"
@@ -52,6 +54,17 @@ var Package = do.Package(
 			return nil, err
 		}
 		return core.NewService(typ, dec, sig, def, expr, root, txr), nil
+	}),
+	do.Lazy[*controllerOgen](func(i do.Injector) (*controllerOgen, error) {
+		api, err := do.Invoke[core.API](i)
+		if err != nil {
+			return nil, err
+		}
+		log, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
+		return newControllerOgen(api, log), nil
 	}),
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		api, err := do.Invoke[core.API](i)

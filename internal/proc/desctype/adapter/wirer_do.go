@@ -2,7 +2,6 @@ package adapter
 
 import (
 	"github.com/labstack/echo/v5"
-	"orglang/go-engine/internal/lib/te"
 	"github.com/samber/do/v2"
 	"log/slog"
 	"orglang/go-engine/internal/adt/descroot"

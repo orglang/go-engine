@@ -36,9 +36,9 @@ func (dao *importDaoPgx) AddImportRec(ctx context.Context, conn tx.Conn, rec des
 	if err == nil {
 		_, err = conn.Pgx.Exec(ctx, insertImportRecQuery,
 			rec.ImportID.String(),
-			rec.RootRef.DescID.String(),
-			rec.DescRef.DescID.String(),
-			int64(rec.DescRef.DescRN),
+			rec.ImporterRef.DescID.String(),
+			rec.ImporteeRef.DescID.String(),
+			int64(rec.ImporteeRef.DescRN),
 		)
 	}
 	if err != nil {
@@ -74,11 +74,9 @@ func (dao *importDaoPgx) GetImportRecByAliasQN(ctx context.Context, conn tx.Conn
 		return descimp.ImportRec{}, fmt.Errorf("invalid importing Description identity: %w", err)
 	}
 	return descimp.ImportRec{
-		ImportRef: descimp.ImportRef{
-			RootRef:  descroot.RootRef{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRn)},
-			ImportID: importID,
-		},
-		DescRef: descroot.RootRef{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRn)},
-		AliasQN: aliasQN,
+		ImportID:    importID,
+		ImporterRef: descroot.RootRef{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRn)},
+		ImporteeRef: descroot.RootRef{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRn)},
+		AliasQN:     aliasQN,
 	}, nil
 }

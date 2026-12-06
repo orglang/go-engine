@@ -61,8 +61,8 @@ func TestDescriptionImports(t *testing.T) {
 		t, transactor, procRootRepo, procImportRepo, procImportAPI,
 		procImporterNS, descNS, "shared",
 	)
-	require.Equal(t, procSourceRef, procImport.DescRef)
-	require.Equal(t, procImporterRef.DescID, procImport.RootRef.DescID)
+	require.Equal(t, procSourceRef, procImport.ImporteeRef)
+	require.Equal(t, procImporterRef.DescID, procImport.ImporterRef.DescID)
 
 	// Multiple aliases may refer to the same source Description.
 	secondProcImport := createAndCheckDescriptionImport(
@@ -70,7 +70,7 @@ func TestDescriptionImports(t *testing.T) {
 		procImporterNS, descNS, "shared_again",
 	)
 	require.NotEqual(t, procImport.ImportID, secondProcImport.ImportID)
-	require.Equal(t, procImport.DescRef, secondProcImport.DescRef)
+	require.Equal(t, procImport.ImporteeRef, secondProcImport.DescRef)
 
 	poolRootRepo := pooldescroot.NewDaoPgx(slog.Default())
 	poolDescAPI := pooldesctype.NewService(nil, nil, nil, nil, nil, poolRootRepo, transactor)
@@ -90,8 +90,8 @@ func TestDescriptionImports(t *testing.T) {
 		t, transactor, poolRootRepo, poolImportRepo, poolImportAPI,
 		poolImporterNS, descNS, "shared",
 	)
-	require.Equal(t, poolSourceRef, poolImport.DescRef)
-	require.Equal(t, poolImporterRef.DescID, poolImport.RootRef.DescID)
+	require.Equal(t, poolSourceRef, poolImport.ImporteeRef)
+	require.Equal(t, poolImporterRef.DescID, poolImport.ImporterRef.DescID)
 }
 
 func createAndCheckDescriptionImport(
@@ -107,10 +107,6 @@ func createAndCheckDescriptionImport(
 
 	var got descimp.ImportRec
 	err := transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		sourceRoot, err := rootRepo.GetRecByNS(ctx, conn, sourceNS)
-		if err != nil {
-			return err
-		}
 		importerRoot, err := rootRepo.GetRecByNS(ctx, conn, importerNS)
 		if err != nil {
 			return err

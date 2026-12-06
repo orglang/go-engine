@@ -26,7 +26,7 @@ func TestNewImportRec(t *testing.T) {
 	if err != nil {
 		t.Fatalf("newImportRec() error = %v", err)
 	}
-	if got.RootRef != importer.DescRef || got.DescRef != importee.DescRef || got.ImportID.IsEmpty() {
+	if got.ImporterRef != importer.DescRef || got.ImporteeRef != importee.DescRef || got.ImportID.IsEmpty() {
 		t.Fatalf("newImportRec() = %#v", got)
 	}
 	if want := importerNS.New("common"); !got.AliasQN.Equal(want) {

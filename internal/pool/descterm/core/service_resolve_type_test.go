@@ -63,7 +63,7 @@ func TestResolveTypeQNs(t *testing.T) {
 	importee := descroot.RootRec{DescRef: importeeRef, DescNS: importeeNS}
 	svc := service{
 		descRootRepo: resolveDescRootRepo{importee: importee},
-		descImpRepo:  resolveDescImpRepo{importRec: descimp.ImportRec{DescRef: importeeRef, AliasQN: aliasQN}},
+		descImpRepo:  resolveDescImpRepo{importRec: descimp.ImportRec{ImporteeRef: importeeRef, AliasQN: aliasQN}},
 	}
 
 	localQN := descroot.TypeQN(consumerNS, "Local")

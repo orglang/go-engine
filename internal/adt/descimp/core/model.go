@@ -22,7 +22,8 @@ type ImportSpec struct {
 
 // ImportRec contains the import identity, resolved importee Description, and local alias.
 type ImportRec struct {
-	ImportRef
-	DescRef descroot.RootRef
-	AliasQN uniqsym.ADT
+	ImportID    identity.ADT
+	ImporterRef descroot.RootRef
+	ImporteeRef descroot.RootRef
+	AliasQN     uniqsym.ADT
 }

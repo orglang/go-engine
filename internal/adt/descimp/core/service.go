@@ -42,11 +42,9 @@ func newImportRec(importer, importee descroot.RootRec, spec ImportSpec) (ImportR
 	}
 
 	return ImportRec{
-		ImportRef: ImportRef{
-			RootRef:  importer.DescRef,
-			ImportID: identity.New(),
-		},
-		DescRef: importee.DescRef,
-		AliasQN: aliasQN,
+		ImportID:    identity.New(),
+		ImporterRef: importer.DescRef,
+		ImporteeRef: importee.DescRef,
+		AliasQN:     aliasQN,
 	}, nil
 }

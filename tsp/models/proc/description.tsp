@@ -11,8 +11,13 @@ model CreateDescriptionRequest {
 model CreateDescriptionResponse {
   desc_ref: Any.Desc.RootRef;
 }
-model CreateTypeDeclarationRequest { spec: Type.SigSpec; }
-model CreateTypeDeclarationResponse { type_id: Any.Identity; desc_ref: Any.Desc.RootRef; }
+model CreateTypeDeclarationRequest {
+  spec: Type.SigSpec;
+}
+model CreateTypeDeclarationResponse {
+  type_id: Any.Identity;
+  desc_ref: Any.Desc.RootRef;
+}
 model CreateTypeDefinitionRequest {
   spec: Type.DefSpec;
 }

@@ -1,29 +1,60 @@
 package adapter
 
 import (
- "log/slog"
- "github.com/samber/do/v2"
- "orglang/go-engine/internal/adt/descroot"
- "orglang/go-engine/internal/lib/tx"
- "orglang/go-engine/internal/pool/desctype/core"
- "orglang/go-engine/internal/pool/ent"
+	"github.com/samber/do/v2"
+	"log/slog"
+	"orglang/go-engine/internal/adt/descroot"
+	"orglang/go-engine/internal/lib/tx"
+	"orglang/go-engine/internal/pool/desctype/core"
+	"orglang/go-engine/internal/pool/ent"
 )
 
 var Package = do.Package(
- do.Lazy[*RepoEnt](func(i do.Injector)(*RepoEnt,error){client,err:=do.Invoke[*ent.Client](i);if err!=nil{return nil,err};log,err:=do.Invoke[*slog.Logger](i);if err!=nil{return nil,err};return NewRepoEnt(client,log),nil}),
- do.Lazy[core.TypeRepo](func(i do.Injector)(core.TypeRepo,error){return do.Invoke[*RepoEnt](i)}),
- do.Lazy[core.DecRepo](func(i do.Injector)(core.DecRepo,error){return do.Invoke[*RepoEnt](i)}),
- do.Lazy[core.SigRepo](func(i do.Injector)(core.SigRepo,error){return do.Invoke[*RepoEnt](i)}),
- do.Lazy[core.DefRepo](func(i do.Injector)(core.DefRepo,error){return do.Invoke[*RepoEnt](i)}),
- do.Lazy[core.ExprRepo](func(i do.Injector)(core.ExprRepo,error){return do.Invoke[*RepoEnt](i)}),
- do.Lazy[core.API](func(i do.Injector)(core.API,error){
-  typ,err:=do.Invoke[core.TypeRepo](i);if err!=nil{return nil,err}
-  dec,err:=do.Invoke[core.DecRepo](i);if err!=nil{return nil,err}
-  sig,err:=do.Invoke[core.SigRepo](i);if err!=nil{return nil,err}
-  def,err:=do.Invoke[core.DefRepo](i);if err!=nil{return nil,err}
-  expr,err:=do.Invoke[core.ExprRepo](i);if err!=nil{return nil,err}
-  root,err:=do.InvokeNamed[descroot.Repo](i,"pool-descroot");if err!=nil{return nil,err}
-  txr,err:=do.Invoke[tx.Transactor](i);if err!=nil{return nil,err}
-  return core.NewService(typ,dec,sig,def,expr,root,txr),nil
- }),
+	do.Lazy[*RepoEnt](func(i do.Injector) (*RepoEnt, error) {
+		client, err := do.Invoke[*ent.Client](i)
+		if err != nil {
+			return nil, err
+		}
+		log, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
+		return NewRepoEnt(client, log), nil
+	}),
+	do.Lazy[core.TypeRepo](func(i do.Injector) (core.TypeRepo, error) { return do.Invoke[*RepoEnt](i) }),
+	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*RepoEnt](i) }),
+	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*RepoEnt](i) }),
+	do.Lazy[core.DefRepo](func(i do.Injector) (core.DefRepo, error) { return do.Invoke[*RepoEnt](i) }),
+	do.Lazy[core.ExprRepo](func(i do.Injector) (core.ExprRepo, error) { return do.Invoke[*RepoEnt](i) }),
+	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
+		typ, err := do.Invoke[core.TypeRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		dec, err := do.Invoke[core.DecRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		sig, err := do.Invoke[core.SigRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		def, err := do.Invoke[core.DefRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		expr, err := do.Invoke[core.ExprRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		root, err := do.InvokeNamed[descroot.Repo](i, "pool-descroot")
+		if err != nil {
+			return nil, err
+		}
+		txr, err := do.Invoke[tx.Transactor](i)
+		if err != nil {
+			return nil, err
+		}
+		return core.NewService(typ, dec, sig, def, expr, root, txr), nil
+	}),
 )

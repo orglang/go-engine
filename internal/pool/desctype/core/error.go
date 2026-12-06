@@ -1,17 +1,17 @@
 package core
 
 import (
- "errors"
- "fmt"
- identity "orglang/go-engine/internal/adt/identity/core"
+	"errors"
+	"fmt"
+	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
 var (
- ErrAlreadyExists = errors.New("type declaration already exists")
- ErrTypeMissing = errors.New("type does not exist")
- ErrDecMissing = errors.New("type has no Declaration")
- ErrDefAlreadyExists = errors.New("type Definition already exists")
- ErrDefMissing = errors.New("type has no Definition")
+	ErrAlreadyExists    = errors.New("type declaration already exists")
+	ErrTypeMissing      = errors.New("type does not exist")
+	ErrDecMissing       = errors.New("type has no Declaration")
+	ErrDefAlreadyExists = errors.New("type Definition already exists")
+	ErrDefMissing       = errors.New("type has no Definition")
 )
 
 func ErrTypeMissingByID(id identity.ADT) error { return fmt.Errorf("%w: %s", ErrTypeMissing, id) }

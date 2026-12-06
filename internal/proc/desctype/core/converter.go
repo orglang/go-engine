@@ -36,9 +36,9 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 			return nil, err
 		}
 		key, _, err := contkey.HashJSON(struct {
-			Kind        string `json:"kind"`
-			ValExprCK   int64  `json:"val_expr_ck"`
-			ContExprCK  int64  `json:"cont_expr_ck"`
+			Kind       string `json:"kind"`
+			ValExprCK  int64  `json:"val_expr_ck"`
+			ContExprCK int64  `json:"cont_expr_ck"`
 		}{Kind: "tensor", ValExprCK: int64(val.Key()), ContExprCK: int64(cont.Key())})
 		if err != nil {
 			return nil, err
@@ -54,9 +54,9 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 			return nil, err
 		}
 		key, _, err := contkey.HashJSON(struct {
-			Kind        string `json:"kind"`
-			ValExprCK   int64  `json:"val_expr_ck"`
-			ContExprCK  int64  `json:"cont_expr_ck"`
+			Kind       string `json:"kind"`
+			ValExprCK  int64  `json:"val_expr_ck"`
+			ContExprCK int64  `json:"cont_expr_ck"`
 		}{Kind: "lolli", ValExprCK: int64(val.Key()), ContExprCK: int64(cont.Key())})
 		if err != nil {
 			return nil, err

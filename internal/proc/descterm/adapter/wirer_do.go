@@ -10,7 +10,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/descterm/core"
 	"orglang/go-engine/internal/proc/ent"
-	typedef "orglang/go-engine/internal/proc/typedef/core"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 var Package = do.Package(
@@ -55,7 +55,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		types, err := do.Invoke[typedef.Repo](i)
+		types, err := do.Invoke[desctype.TypeRepo](i)
 		if err != nil {
 			return nil, err
 		}

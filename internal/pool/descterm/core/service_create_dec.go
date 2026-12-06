@@ -29,7 +29,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err != nil {
 			return err
 		}
-		typeDefsByQN, err := s.typeDefRepo.GetRecsByQNs(txCtx, txConn, typeQNs)
+		typeDefsByQN, err := s.typeRepo.GetTypesByQNs(txCtx, txConn, typeQNs)
 		if err != nil {
 			return err
 		}
@@ -49,9 +49,9 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			if typeDef.DescRef.DescID != descRootRef.DescID {
 				return fmt.Errorf("asset type definition does not belong to description %v", descRootRef.DescID)
 			}
-			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
+			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK.Get()})
 		}
-		sigRec, err := termsig.NewSigRec(spec.TermName, assetVars, termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK})
+		sigRec, err := termsig.NewSigRec(spec.TermName, assetVars, termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK.Get()})
 		if err != nil {
 			return err
 		}

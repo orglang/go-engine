@@ -16,7 +16,6 @@ import (
 	execcomm "orglang/go-engine/internal/pool/execcomm/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/adapter"
 	execvar "orglang/go-engine/internal/pool/execvar/adapter"
-	typedef "orglang/go-engine/internal/pool/typedef/adapter"
 )
 
 var Package = do.Package(
@@ -27,7 +26,6 @@ var Package = do.Package(
 	execcomm.Package,
 	execvar.Package,
 	execeval.Package,
-	typedef.Package,
 	descterm.Package,
 	desctype.Package,
 	do.LazyNamed[descroot.Repo]("pool-descroot", func(i do.Injector) (descroot.Repo, error) {

@@ -27,6 +27,7 @@ type API interface {
 }
 type TypeRepo interface {
 	GetTypeByQN(context.Context, tx.Conn, uniqsym.ADT) (TypeRec, error)
+ GetTypesByQNs(context.Context, tx.Conn, []uniqsym.ADT) (map[uniqsym.ADT]TypeRec, error)
 	AddType(context.Context, tx.Conn, TypeRec) error
 }
 type DecRepo interface {

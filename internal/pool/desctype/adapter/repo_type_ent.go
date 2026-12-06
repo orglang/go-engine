@@ -69,6 +69,17 @@ WHERE bind.desc_qn=$1::ltree
 	return rec, nil
 }
 
+
+func (r *RepoEnt) GetTypesByQNs(ctx context.Context, conn tx.Conn, qns []uniqsym.ADT) (map[uniqsym.ADT]desctype.TypeRec, error) {
+ result:=make(map[uniqsym.ADT]desctype.TypeRec,len(qns))
+ for _,qn:=range qns {
+  rec,err:=r.GetTypeByQN(ctx,conn,qn)
+  if err!=nil { if errors.Is(err,desctype.ErrTypeMissing) { continue }; return nil,err }
+  result[qn]=rec
+ }
+ return result,nil
+}
+
 func (r *RepoEnt) AddType(ctx context.Context, conn tx.Conn, rec desctype.TypeRec) error {
 	_, err := conn.Pgx.Exec(ctx, `INSERT INTO pool_desc_types (type_id, desc_id) VALUES ($1,$2)`, rec.TypeID.String(), rec.DescID.String())
 	if err != nil {

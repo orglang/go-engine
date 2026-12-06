@@ -3,8 +3,8 @@ package adapter
 import (
 	"testing"
 
-	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/internal/adt/uniqsym"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 

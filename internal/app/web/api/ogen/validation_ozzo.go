@@ -225,7 +225,7 @@ func validatePoolTypeContinuation(procQns []AnyUniqsym, cont *PoolTypeExprSpec) 
 		ContExpr *PoolTypeExprSpec
 	}{ProcQns: procQns, ContExpr: cont}
 	return validation.ValidateStruct(&dto,
-		validation.Field(&dto.ProcQns, validation.Required, validation.Length(1, 10), validation.Each(validation.Required)),
+		validation.Field(&dto.ProcQns, validation.Required, validation.Length(1, 10), validation.Each(validation.By(func(v any) error { return validation.Validate(string(v.(AnyUniqsym)), uniqsymadapter.Required...) }))),
 		validation.Field(&dto.ContExpr, validation.Required),
 	)
 }

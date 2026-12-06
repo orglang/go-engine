@@ -3,7 +3,7 @@ package adapter
 import (
 	"fmt"
 
-	"orglang/go-engine/internal/adt/execroot/core"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
@@ -19,7 +19,7 @@ func poolStepSpecFromOgen(dto *ogenapi.PoolStepSpec) (execstep.StepSpec, error) 
 	if err != nil { return execstep.StepSpec{}, err }
 	expr, err := poolTermExprFromOgen(dto.PoolExpr)
 	if err != nil { return execstep.StepSpec{}, err }
-	return execstep.StepSpec{RootRef: core.RootRef{ExecID: id, ExecRN: seqnum.ADT(dto.RootRef.ExecRn)}, PoolExpr: expr}, nil
+	return execstep.StepSpec{RootRef: execroot.RootRef{ExecID: id, ExecRN: seqnum.ADT(dto.RootRef.ExecRn)}, PoolExpr: expr}, nil
 }
 
 func poolTermExprFromOgen(dto *ogenapi.PoolTermExprSpec) (execeval.ExprSpec, error) {

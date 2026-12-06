@@ -36,6 +36,7 @@ func newControllerOgen(api desctype.API, log *slog.Logger) *controllerOgen {
 
 func (h *controllerOgen) CreatePoolDescription(ctx context.Context, req *ogenapi.PoolCreateDescriptionRequest) (*ogenapi.PoolCreateDescriptionResponse, error) {
 	if err := req.Validate(); err != nil { return nil, err }
+	if err := req.ValidateOzzo(); err != nil { return nil, err }
 	ns, err := uniqsym.ConvertFromString(string(req.DescNs))
 	if err != nil { return nil, err }
 	ref, err := h.api.CreateDesc(ctx, ns)
@@ -48,6 +49,7 @@ func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *oge
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
+	if err := req.ValidateOzzo(); err != nil { return nil, err }
 	sig, err := OgenTypeSigToCore(req.Spec)
 	if err != nil { return nil, err }
 	ref, err := h.api.CreateDec(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, sig)
@@ -63,6 +65,7 @@ func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogen
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
+	if err := req.ValidateOzzo(); err != nil { return nil, err }
 	name, err := symbol.ConvertFromString(string(req.Spec.TypeName))
 	if err != nil { return nil, err }
 	expr, err := poolTypeExprFromOgen(req.Spec.Expr)
@@ -80,6 +83,7 @@ func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogen
 	id, err := identity.ConvertFromString(string(params.ID))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
+	if err := req.ValidateOzzo(); err != nil { return nil, err }
 	expr, err := poolTypeExprFromOgen(req.Expr)
 	if err != nil { return nil, err }
 	current, err := h.api.RetrieveDefByID(ctx, id)

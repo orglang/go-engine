@@ -12,7 +12,7 @@ import (
 )
 
 type API interface {
-	CreateDescription(context.Context, uniqsym.ADT) (descroot.RootRef, error)
+	CreateDesc(context.Context, uniqsym.ADT) (descroot.RootRef, error)
 	RetrieveTypeIDs(context.Context) ([]identity.ADT, error)
 	CreateDec(context.Context, descroot.RootRef, typesig.SigSpec) (TypeRef, error)
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)

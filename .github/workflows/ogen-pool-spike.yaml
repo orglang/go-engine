@@ -1,0 +1,52 @@
+name: Ogen Pool Description Spike
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "openapi/openapi.yaml"
+      - ".github/workflows/ogen-pool-spike.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Generate with ogen v1.27.0
+        env:
+          GOTOOLCHAIN: local
+        run: |
+          go run github.com/ogen-go/ogen/cmd/ogen@v1.27.0 \
+            --target "$RUNNER_TEMP/ogen-spike" \
+            -package ogen \
+            --clean \
+            openapi/openapi.yaml
+
+      - name: Inspect generated handler API
+        run: |
+          grep -R -n -A100 'type Handler interface' "$RUNNER_TEMP/ogen-spike"
+          grep -R -n -A12 'func NewServer' "$RUNNER_TEMP/ogen-spike"
+
+      - name: Compile generated package
+        working-directory: ${{ runner.temp }}/ogen-spike
+        run: |
+          go mod init example.com/ogen-spike
+          go mod edit -require=github.com/ogen-go/ogen@v1.27.0
+          go mod tidy
+          go test ./...

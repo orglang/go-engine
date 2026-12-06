@@ -3,13 +3,15 @@ name: Ogen Pool Description Spike
 on:
   pull_request:
     branches: [main]
+    types: [opened, reopened, synchronize, converted_to_draft]
     paths:
       - "openapi/openapi.yaml"
       - ".github/workflows/ogen-pool-spike.yaml"
+      - "internal/pool/descterm/adapter/ogen_spike/**"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   generate:
@@ -21,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
       - name: Set up Go
         uses: actions/setup-go@v6
@@ -32,21 +36,37 @@ jobs:
         env:
           GOTOOLCHAIN: local
         run: |
+          target=internal/pool/descterm/adapter/ogen_spike/gen
+          mkdir -p "$target"
           go run github.com/ogen-go/ogen/cmd/ogen@v1.27.0 \
-            --target "$RUNNER_TEMP/ogen-spike" \
+            --target "$target" \
             -package ogen \
             --clean \
             openapi/openapi.yaml
 
-      - name: Inspect generated handler API
-        run: |
-          grep -R -n -A100 'type Handler interface' "$RUNNER_TEMP/ogen-spike"
-          grep -R -n -A12 'func NewServer' "$RUNNER_TEMP/ogen-spike"
+          cat > internal/pool/descterm/adapter/ogen_spike/go.mod <<'EOF'
+          module orglang/go-engine/internal/pool/descterm/adapter/ogen_spike
+
+          go 1.27.4
+
+          require github.com/ogen-go/ogen v1.27.0
+          EOF
 
       - name: Compile generated package
-        working-directory: ${{ runner.temp }}/ogen-spike
+        working-directory: internal/pool/descterm/adapter/ogen_spike
         run: |
-          go mod init example.com/ogen-spike
-          go mod edit -require=github.com/ogen-go/ogen@v1.27.0
           go mod tidy
           go test ./...
+
+      - name: Commit generated sources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add internal/pool/descterm/adapter/ogen_spike
+          if git diff --cached --quiet; then
+            echo "Generated sources are up to date"
+            exit 0
+          fi
+          git diff --cached --check
+          git commit -m "chore(generated): add isolated ogen pool spike"
+          git push origin "HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}"

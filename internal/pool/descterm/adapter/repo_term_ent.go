@@ -17,7 +17,7 @@ import (
 
 const termBindKind int16 = 2
 
-func (r *repoEnt) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.TermRec, error) {
+func (r *RepoPgx) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.TermRec, error) {
 	row, err := db.QueryOne[termRow](ctx, conn, selectTermByQN, uniqsym.ConvertToString(qn))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -28,7 +28,7 @@ func (r *repoEnt) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT)
 	return DataToTermRec(row)
 }
 
-func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.TermRec, error) {
+func (r *RepoPgx) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.TermRec, error) {
 	if ref.TermID.IsEmpty() {
 		return descterm.TermRec{}, identity.ErrEmpty
 	}
@@ -49,7 +49,7 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 	return rec, nil
 }
 
-func (r *repoEnt) AddTerm(ctx context.Context, conn tx.Conn, rec descterm.TermRec) error {
+func (r *RepoPgx) AddTerm(ctx context.Context, conn tx.Conn, rec descterm.TermRec) error {
 	_, err := conn.Pgx.Exec(ctx, insertTermRec, rec.TermID.String(), rec.DescID.String())
 	if err != nil {
 		var pgErr *pgconn.PgError
@@ -68,6 +68,6 @@ func (r *repoEnt) AddTerm(ctx context.Context, conn tx.Conn, rec descterm.TermRe
 	return err
 }
 
-var _ descterm.TermRepo = (*repoEnt)(nil)
-var _ descterm.DefRepo = (*repoEnt)(nil)
-var _ descterm.DecRepo = (*repoEnt)(nil)
+var _ descterm.TermRepo = (*RepoPgx)(nil)
+var _ descterm.DefRepo = (*RepoPgx)(nil)
+var _ descterm.DecRepo = (*RepoPgx)(nil)

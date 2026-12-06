@@ -122,10 +122,27 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
+	createdTypeDecl, err := s.api.CreatePoolTypeDeclaration(
+		t.Context(),
+		gotDesc.DescRef.DescID,
+		&harness.CreatePoolTypeDeclarationParams{Rn: gotDesc.DescRef.DescRN},
+		harness.CreatePoolTypeDeclarationJSONRequestBody{Spec: harness.PoolTypeSigSpec{TypeName: typeName}},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if createdTypeDecl.StatusCode != http.StatusCreated {
+		t.Fatalf("create pool type declaration: status %d", createdTypeDecl.StatusCode)
+	}
+	if err := createdTypeDecl.Body.Close(); err != nil {
+		t.Errorf("close type declaration response body: %v", err)
+	}
+
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
 		gotDesc.DescRef.DescID,
-		&harness.CreatePoolTypeDefinitionParams{Rn: gotDesc.DescRef.DescRN},
+		&harness.CreatePoolTypeDefinitionParams{Rn: gotDesc.DescRef.DescRN + 1},
 		harness.CreatePoolTypeDefinitionJSONRequestBody{Spec: genSpec},
 	)
 	if err != nil {
@@ -141,7 +158,7 @@ func (s *suite) waitClose(t *testing.T) {
 	if gotTypeDef.TypeID == "" || gotTypeDef.DescRef.DescID == "" {
 		t.Fatal("create pool type definition: empty generated identifier")
 	}
-	wantTypeDef := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(2))))
+	wantTypeDef := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(3))))
 	if diff := cmp.Diff(wantTypeDef, gotTypeDef, gotTypeDef.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool type definition mismatch (-want +got):\n%s", diff)
 	}
@@ -175,7 +192,7 @@ func (s *suite) waitClose(t *testing.T) {
 	if gotDecl.TermID == "" || gotDecl.DescRef.DescID == "" {
 		t.Fatal("create pool declaration: empty generated identifier")
 	}
-	wantDecl := pool.NewTermDeclResp(pool.WithTermDeclRespRef(pool.NewDescRef(pool.WithDescRN(3))))
+	wantDecl := pool.NewTermDeclResp(pool.WithTermDeclRespRef(pool.NewDescRef(pool.WithDescRN(4))))
 	if diff := cmp.Diff(wantDecl, gotDecl, gotDecl.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool declaration mismatch (-want +got):\n%s", diff)
 	}

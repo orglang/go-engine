@@ -132,7 +132,7 @@ func validatePoolTypeExprPointer(dto *PoolTypeExprSpec) error {
 	if dto == nil {
 		return nil
 	}
-	return dto.Validate()
+	return dto.ValidateOzzo()
 }
 
 func (dto PoolTermDefinitionSpec) ValidateOzzo() error {

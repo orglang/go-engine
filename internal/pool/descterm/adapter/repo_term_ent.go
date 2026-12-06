@@ -3,6 +3,7 @@ package adapter
 import (
 	"context"
 	"errors"
+	"github.com/jackc/pgx/v5/pgconn"
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
@@ -10,10 +11,8 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/db"
-	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
-	poolent "orglang/go-engine/internal/pool/ent"
 )
 
 const termBindKind int16 = 2
@@ -73,17 +72,20 @@ WHERE bind.desc_qn = $1::ltree
 `
 
 func (r *repoEnt) AddTerm(ctx context.Context, conn tx.Conn, rec descterm.TermRec) error {
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	_, err := r.client.DescTerm.Create().SetID(rec.TermID.String()).SetDescID(rec.DescID.String()).Save(ctx)
+	_, err := conn.Pgx.Exec(ctx, insertTermRec, rec.TermID.String(), rec.DescID.String())
 	if err != nil {
-		if poolent.IsConstraintError(err) {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
 			return fmt.Errorf("%w: %w", descterm.ErrAlreadyExists, err)
 		}
 		return err
 	}
-	_, err = r.client.DescBind.Create().SetID(uniqsym.ConvertToString(rec.TermQN)).SetDescID(rec.TermID.String()).SetKind(termBindKind).Save(ctx)
-	if err != nil && poolent.IsConstraintError(err) {
-		return fmt.Errorf("%w: %w", descterm.ErrAlreadyExists, err)
+	_, err = conn.Pgx.Exec(ctx, insertTermBind, uniqsym.ConvertToString(rec.TermQN), rec.TermID.String(), termBindKind)
+	if err != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+			return fmt.Errorf("%w: %w", descterm.ErrAlreadyExists, err)
+		}
 	}
 	return err
 }

@@ -62,9 +62,9 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	require.Equal(t, http.StatusOK, gotTypeDec.StatusCode)
 	decSnap, err := harness.DecodeJSON[struct {
 		SigCK int64 `json:"sig_ck"`
-		Spec struct {
+		Spec  struct {
 			TypeName string `json:"type_name"`
-			Vars []struct {
+			Vars     []struct {
 				Name string `json:"name"`
 			} `json:"vars"`
 		} `json:"spec"`

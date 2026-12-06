@@ -3,6 +3,7 @@ package core
 import (
 	"context"
 	"fmt"
+
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/tx"
@@ -43,14 +44,17 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
 		if e := s.descRootRepo.TouchRef(txCtx, conn, expectedRoot); e != nil {
 			return e
 		}
-		root, e := s.descRootRepo.GetRec(txCtx, conn, expectedRoot.DescID)
-		if e != nil {
+		if e := s.exprRepo.AddExpr(txCtx, conn, spec); e != nil {
 			return e
 		}
-		if e = s.exprRepo.AddExpr(txCtx, conn, spec); e != nil {
-			return e
+		updated = DefRec{
+			TypeRef: TypeRef{
+				RootRef: descroot.RootRef{DescID: expectedRoot.DescID, DescRN: expectedRoot.DescRN.Next()},
+				TypeID:  id,
+			},
+			TypeQN: current.rec.TypeQN,
+			ExprCK: newCK,
 		}
-		updated = DefRec{TypeRef: TypeRef{RootRef: root.DescRef, TypeID: id}, TypeQN: current.rec.TypeQN, ExprCK: newCK}
 		return s.defRepo.SetDef(txCtx, conn, updated, current.rec.ExprCK)
 	})
 	if err != nil {

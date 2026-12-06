@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/lib/tx"
@@ -19,13 +20,14 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name 
 	}
 	var createdRef TypeRef
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
-			return err
-		}
 		root, err := s.descRootRepo.GetRec(txCtx, conn, rootRef.DescID)
 		if err != nil {
 			return err
 		}
+		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
+			return err
+		}
+		root.DescRef.DescRN = rootRef.DescRN.Next()
 		typeQN := descroot.TypeQN(root.DescNS, name)
 		typeRec, err := s.typeRepo.GetTypeByQN(txCtx, conn, typeQN)
 		if err != nil {

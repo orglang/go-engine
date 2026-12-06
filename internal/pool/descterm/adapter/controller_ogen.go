@@ -9,6 +9,7 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
+	"orglang/go-engine/internal/adt/termvar"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )

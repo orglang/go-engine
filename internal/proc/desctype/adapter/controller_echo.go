@@ -152,7 +152,7 @@ func (h *controllerEcho) GetProcessTypeDeclaration(c *echo.Context, idText strin
 	if err != nil {
 		return typeOperationError(err)
 	}
-	return c.JSON(http.StatusOK, webapi.ProcTypeDecSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootRef), SigCk: webapi.AnyContkey(contkey.ConvertToInt(snap.SigCK)), Spec: procSigSpecToGenerated(snap.Sig)})
+	return c.JSON(http.StatusOK, webapi.ProcTypeDecSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootRef), SigCk: contkey.ConvertToInt(snap.SigCK), Spec: procSigSpecToGenerated(snap.Sig)})
 }
 func (h *controllerEcho) GetProcessTypeDefinition(c *echo.Context, idText string, _ webapi.GetProcessTypeDefinitionParams) error {
 	id, err := identity.ConvertFromString(idText)

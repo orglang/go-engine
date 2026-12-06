@@ -27,7 +27,7 @@ func RegisterGeneratedRoutes(e *echo.Echo, h GeneratedController) error {
 		if err != nil {
 			return err
 		}
-		return h.ModifyPoolTypeDefinition(c, c.Param("id"), webapi.ModifyPoolTypeDefinitionParams{Rn: webapi.AnySeqnum(v)})
+		return h.ModifyPoolTypeDefinition(c, c.Param("id"), webapi.ModifyPoolTypeDefinitionParams{Rn: v})
 	})
 	e.GET("/api/v1/pools/types/:id/declaration", func(c *echo.Context) error { return h.GetPoolTypeDeclaration(c, c.Param("id")) })
 	e.GET("/api/v1/pools/types/:id", func(c *echo.Context) error {
@@ -37,11 +37,11 @@ func RegisterGeneratedRoutes(e *echo.Echo, h GeneratedController) error {
 }
 func poolCreateParams(c *echo.Context) (webapi.CreatePoolTypeDeclarationParams, error) {
 	v, err := parseRevision(c)
-	return webapi.CreatePoolTypeDeclarationParams{Rn: webapi.AnySeqnum(v)}, err
+	return webapi.CreatePoolTypeDeclarationParams{Rn: v}, err
 }
 func poolDefParams(c *echo.Context) (webapi.CreatePoolTypeDefinitionParams, error) {
 	v, err := parseRevision(c)
-	return webapi.CreatePoolTypeDefinitionParams{Rn: webapi.AnySeqnum(v)}, err
+	return webapi.CreatePoolTypeDefinitionParams{Rn: v}, err
 }
 func parseRevision(c *echo.Context) (int64, error) {
 	v, err := strconv.ParseInt(c.QueryParam("rn"), 10, 64)

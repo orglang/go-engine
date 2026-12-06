@@ -156,7 +156,7 @@ func (h *controllerEcho) GetPoolTypeDeclaration(c *echo.Context, idText string) 
 	if err != nil {
 		return typeOperationError(err)
 	}
-	return c.JSON(http.StatusOK, webapi.PoolTypeDecSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootRef), SigCk: webapi.AnyContkey(contkey.ConvertToInt(snap.SigCK)), Spec: poolSigSpecToGenerated(snap.Sig)})
+	return c.JSON(http.StatusOK, webapi.PoolTypeDecSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootRef), SigCk: contkey.ConvertToInt(snap.SigCK), Spec: poolSigSpecToGenerated(snap.Sig)})
 }
 
 func (h *controllerEcho) GetPoolTypeDefinition(c *echo.Context, idText string, _ webapi.GetPoolTypeDefinitionParams) error {

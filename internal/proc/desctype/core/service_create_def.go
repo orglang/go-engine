@@ -15,7 +15,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name 
 		return TypeRef{}, err
 	}
 	if exprRec == nil {
-		return TypeRef{}, fmt.Errorf("type Definition expression is empty")
+		return TypeRef{}, errors.New("type Definition expression is empty")
 	}
 	var createdRef TypeRef
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {

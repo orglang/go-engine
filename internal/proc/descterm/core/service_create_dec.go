@@ -20,7 +20,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 	for _, assetVar := range spec.AssetVars {
 		typeRefs = append(typeRefs, assetVar.TypeQN)
 	}
-	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
+	typeRefs = append(typeRefs, spec.LiabVar.TypeQN)
 	var createdTermRef TermRef
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, txConn tx.Conn) error {
 		if err := s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {

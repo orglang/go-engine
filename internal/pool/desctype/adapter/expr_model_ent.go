@@ -1,6 +1,6 @@
 package adapter
 
-import enttypeschema "orglang/go-engine/internal/pool/ent/schema"
+
 
 type ExprKind int
 
@@ -33,10 +33,3 @@ type State struct {
 	Spec      ExprSpec `db:"spec" fieldopt:"noexpand"`
 }
 
-// Keep the adapter DTO aligned with the JSON type used by the Ent schema.
-type (
-	ExprSpec = enttypeschema.ExprSpec
-	Prod     = enttypeschema.ExprProd
-	Sum      = enttypeschema.ExprSum
-	Shift    = enttypeschema.ExprShift
-)

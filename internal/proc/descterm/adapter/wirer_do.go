@@ -13,18 +13,18 @@ import (
 )
 
 var Package = do.Package(
-	do.Lazy[*RepoPgx](func(i do.Injector) (*RepoPgx, error) {
+	do.Lazy[*repoPgx](func(i do.Injector) (*repoPgx, error) {
 		log, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err
 		}
-		return NewRepoPgx(log), nil
+		return NewrepoPgx(log), nil
 	}),
-	do.Lazy[core.TermRepo](func(i do.Injector) (core.TermRepo, error) { return do.Invoke[*RepoPgx](i) }),
-	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*RepoPgx](i) }),
-	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*RepoPgx](i) }),
-	do.Lazy[core.DefRepo](func(i do.Injector) (core.DefRepo, error) { return do.Invoke[*RepoPgx](i) }),
-	do.Lazy[core.ExprRepo](func(i do.Injector) (core.ExprRepo, error) { return do.Invoke[*RepoPgx](i) }),
+	do.Lazy[core.TermRepo](func(i do.Injector) (core.TermRepo, error) { return do.Invoke[*repoPgx](i) }),
+	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*repoPgx](i) }),
+	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*repoPgx](i) }),
+	do.Lazy[core.DefRepo](func(i do.Injector) (core.DefRepo, error) { return do.Invoke[*repoPgx](i) }),
+	do.Lazy[core.ExprRepo](func(i do.Injector) (core.ExprRepo, error) { return do.Invoke[*repoPgx](i) }),
 	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
 		term, err := do.Invoke[core.TermRepo](i)
 		if err != nil {

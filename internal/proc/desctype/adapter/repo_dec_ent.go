@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+
 	"github.com/jackc/pgx/v5"
+
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
@@ -19,7 +21,7 @@ type decRow struct {
 	DescID string
 	DescRN int64
 	TypeQN string
-	SigCK  int64
+	SigCK  *int64
 }
 
 func (r *RepoEnt) SaveDec(ctx context.Context, conn tx.Conn, rec desctype.DecRec) error {
@@ -33,13 +35,18 @@ func (r *RepoEnt) SaveDec(ctx context.Context, conn tx.Conn, rec desctype.DecRec
 	return nil
 }
 
-const selectDecBase = `SELECT td.type_id,td.desc_id,dr.desc_rn,db.desc_qn::text AS type_qn,td.sig_ck FROM proc_desc_types td JOIN proc_desc_roots dr ON dr.desc_id=td.desc_id JOIN proc_desc_binds db ON db.desc_id=td.type_id AND db.kind=1 WHERE td.sig_ck IS NOT NULL`
+const selectDecBase = `
+SELECT td.type_id, td.desc_id, dr.desc_rn, db.desc_qn::text AS type_qn, td.sig_ck
+FROM proc_desc_types td
+JOIN proc_desc_roots dr ON dr.desc_id=td.desc_id
+JOIN proc_desc_binds db ON db.desc_id=td.type_id AND db.kind=1
+`
 
 func (r *RepoEnt) GetDecByID(ctx context.Context, conn tx.Conn, id identity.ADT) (desctype.DecRec, error) {
 	if id.IsEmpty() {
 		return desctype.DecRec{}, identity.ErrEmpty
 	}
-	rows, err := conn.Pgx.Query(ctx, selectDecBase+" AND td.type_id=$1", id.String())
+	rows, err := conn.Pgx.Query(ctx, selectDecBase+" WHERE td.type_id=$1", id.String())
 	if err != nil {
 		return desctype.DecRec{}, err
 	}
@@ -51,20 +58,31 @@ func (r *RepoEnt) GetDecByID(ctx context.Context, conn tx.Conn, id identity.ADT)
 		}
 		return desctype.DecRec{}, err
 	}
+	if row.SigCK == nil {
+		return desctype.DecRec{}, fmt.Errorf("%w: %s", desctype.ErrDecMissing, id)
+	}
 	return decRowToRec(row)
 }
+
 func (r *RepoEnt) GetDecByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (desctype.DecRec, error) {
-	rows, err := conn.Pgx.Query(ctx, selectDecBase+" AND db.desc_qn=$1::ltree", uniqsym.ConvertToString(qn))
+	rows, err := conn.Pgx.Query(ctx, selectDecBase+" WHERE db.desc_qn=$1::ltree", uniqsym.ConvertToString(qn))
 	if err != nil {
 		return desctype.DecRec{}, err
 	}
 	defer rows.Close()
 	row, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[decRow])
 	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return desctype.DecRec{}, desctype.ErrTypeMissing
+		}
 		return desctype.DecRec{}, err
+	}
+	if row.SigCK == nil {
+		return desctype.DecRec{}, fmt.Errorf("%w: %s", desctype.ErrDecMissing, qn)
 	}
 	return decRowToRec(row)
 }
+
 func (r *RepoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity.ADT) ([]desctype.DecRec, error) {
 	if len(ids) == 0 {
 		return []desctype.DecRec{}, nil
@@ -76,7 +94,7 @@ func (r *RepoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 		}
 		values[i] = id.String()
 	}
-	rows, err := conn.Pgx.Query(ctx, selectDecBase+" AND td.type_id=ANY($1::text[])", values)
+	rows, err := conn.Pgx.Query(ctx, selectDecBase+" WHERE td.type_id=ANY($1::text[]) AND td.sig_ck IS NOT NULL", values)
 	if err != nil {
 		return nil, err
 	}
@@ -95,6 +113,7 @@ func (r *RepoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	}
 	return result, rows.Err()
 }
+
 func decRowToRec(row decRow) (desctype.DecRec, error) {
 	id, err := identity.ConvertFromString(row.TypeID)
 	if err != nil {
@@ -108,7 +127,17 @@ func decRowToRec(row decRow) (desctype.DecRec, error) {
 	if err != nil {
 		return desctype.DecRec{}, err
 	}
-	return desctype.DecRec{TypeRef: desctype.TypeRef{RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: id}, TypeQN: qn, SigCK: contkey.ADT(row.SigCK)}, nil
+	if row.SigCK == nil {
+		return desctype.DecRec{}, desctype.ErrDecMissing
+	}
+	return desctype.DecRec{
+		TypeRef: desctype.TypeRef{
+			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)},
+			TypeID:  id,
+		},
+		TypeQN: qn,
+		SigCK:  contkey.ADT(*row.SigCK),
+	}, nil
 }
 
 var _ desctype.DecRepo = (*RepoEnt)(nil)

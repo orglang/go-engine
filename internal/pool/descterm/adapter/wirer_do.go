@@ -68,6 +68,17 @@ var Package = do.Package(
 		}
 		return controller, nil
 	}),
+	do.Lazy[*controllerOgen](func(i do.Injector) (*controllerOgen, error) {
+		api, err := do.Invoke[core.API](i)
+		if err != nil {
+			return nil, err
+		}
+		log, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
+		return newControllerOgen(api, log), nil
+	}),
 	do.Lazy[*controllerEcho](func(i do.Injector) (*controllerEcho, error) {
 		api, err := do.Invoke[core.API](i)
 		if err != nil {

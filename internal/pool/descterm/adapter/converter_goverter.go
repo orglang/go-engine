@@ -8,15 +8,22 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/termvar"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
 // goverter:variables
 // goverter:output:format assign-variable
+// goverter:extend orglang/go-engine/internal/adt/symbol:Convert.*
+// goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
-// goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
 var (
+	// goverter:map CommPh ChnlPH
+	// goverter:map TypeQn TypeQN
+	OgenTermVarToCore func(ogenapi.AnyTermVarSpec) (termvar.VarSpec, error)
+
 	// goverter:map . TermRef | dataToDecTermRef
 	// goverter:map SigCK | dataToContKey
 	DataToDecRec func(decRow) (descterm.DecRec, error)

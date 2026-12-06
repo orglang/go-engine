@@ -5,6 +5,8 @@ package adapter
 
 import (
 	core3 "orglang/go-engine/internal/adt/execroot/core"
+	"orglang/go-engine/internal/adt/symbol"
+	"orglang/go-engine/internal/app/web/api/ogen"
 	adapter "orglang/go-engine/internal/adt/execvar/adapter"
 	core2 "orglang/go-engine/internal/adt/execvar/core"
 	core1 "orglang/go-engine/internal/adt/identity/core"
@@ -93,6 +95,33 @@ func init() {
 			}
 		}
 		return mapUniqsymADTCoreEvalSnap1, nil
+	}
+
+	OgenEvalVarToCore = func(source ogen.AnyEvalVarSpec) (core2.VarSpec, error) {
+		var target core2.VarSpec
+		comm, err := symbol.ConvertFromString(string(source.CommPh))
+		if err != nil { return target, err }
+		target.ChnlPH = comm
+		qn, err := uniqsym.ConvertFromString(string(source.TermQn))
+		if err != nil { return target, err }
+		target.TermQN = qn
+		return target, nil
+	}
+	OgenEvalSpecToCore = func(source ogen.AnyEvalSpec) (core.EvalSpec, error) {
+		var target core.EvalSpec
+		qn, err := uniqsym.ConvertFromString(string(source.TermQn))
+		if err != nil { return target, err }
+		target.TermQN = qn
+		liab, err := OgenEvalVarToCore(source.LiabVar)
+		if err != nil { return target, err }
+		target.LiabVar = liab
+		target.AssetVars = make([]core2.VarSpec, len(source.AssetVars))
+		for i, item := range source.AssetVars {
+			v, err := OgenEvalVarToCore(item)
+			if err != nil { return target, err }
+			target.AssetVars[i] = v
+		}
+		return target, nil
 	}
 }
 func adapterEvalRecToCoreRootRef(source EvalRec) (core3.RootRef, error) {

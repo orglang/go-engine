@@ -26,7 +26,7 @@ func (s *service) resolveTypeQNs(ctx context.Context, conn tx.Conn, root descroo
 
 		scope := resolvedTypeQN{QN: qn, DescID: root.DescRef.DescID}
 		if !qn.NS().Equal(root.DescNS) {
-			importRec, err := s.descRootRepo.GetImportRecByAliasQN(ctx, conn, qn.NS())
+			importRec, err := s.descImpRepo.GetImportRecByAliasQN(ctx, conn, qn.NS())
 			if err != nil {
 				return nil, nil, fmt.Errorf("resolve imported Type namespace %s: %w", uniqsym.ConvertToString(qn.NS()), err)
 			}

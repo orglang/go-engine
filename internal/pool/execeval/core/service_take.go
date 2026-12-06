@@ -12,10 +12,10 @@ import (
 	option "orglang/go-engine/internal/adt/option/core"
 
 	commact "orglang/go-engine/internal/pool/commact/core"
+	desctype "orglang/go-engine/internal/pool/desctype/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	desctype "orglang/go-engine/internal/pool/desctype/core"
 	procterm "orglang/go-engine/internal/proc/descterm/core"
 )
 

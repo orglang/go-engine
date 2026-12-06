@@ -5,9 +5,9 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 
+	desctype "orglang/go-engine/internal/pool/desctype/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	desctype "orglang/go-engine/internal/pool/desctype/core"
 )
 
 type EvalSpec struct {

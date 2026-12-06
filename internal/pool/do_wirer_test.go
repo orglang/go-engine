@@ -10,12 +10,12 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	desctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
+	desctypeadapter "orglang/go-engine/internal/pool/desctype/adapter"
+	desctype "orglang/go-engine/internal/pool/desctype/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execevaladapter "orglang/go-engine/internal/pool/execeval/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	desctypeadapter "orglang/go-engine/internal/pool/desctype/adapter"
-	desctype "orglang/go-engine/internal/pool/desctype/core"
 	"orglang/go-engine/internal/proc"
 )
 

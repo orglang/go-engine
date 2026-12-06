@@ -10,11 +10,11 @@ import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
+	desctype "orglang/go-engine/internal/pool/desctype/core"
 	"orglang/go-engine/internal/pool/ent"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	desctype "orglang/go-engine/internal/pool/desctype/core"
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
 

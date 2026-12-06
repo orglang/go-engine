@@ -8,8 +8,10 @@ import (
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/symbol"
 	webapi "orglang/go-engine/internal/app/web/api"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 )
@@ -101,7 +103,7 @@ func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogen
 	if err := dto.Spec.Validate(); err != nil {
 		return nil, err
 	}
-	name, err := symbolFromString(dto.Spec.TypeName)
+	name, err := symbol.ConvertFromString(dto.Spec.TypeName)
 	if err != nil {
 		return nil, err
 	}

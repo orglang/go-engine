@@ -42,7 +42,7 @@ func NewService(execEvalRepo Repo,commRepo execcomm.Repo,termRepo descterm.TermR
  name:=slog.String("name",reflect.TypeFor[service]().Name())
  return &service{execEvalRepo:execEvalRepo,commRepo:commRepo,termRepo:termRepo,decRepo:decRepo,typeRepo:typeRepo,exprRepo:exprRepo,transactor:transactor,log:log.With(name)}
 }
-func (s *service) RetrieveSnap(ref execroot.RootRef)(_ EvalSnap,error){return EvalSnap{},nil}
+func (s *service) RetrieveSnap(ref execroot.RootRef) (EvalSnap, error){return EvalSnap{},nil}
 func ErrMissingChnl(want symbol.ADT)error{return fmt.Errorf("channel missing in cfg: %v",want)}
 
 func (s *service) Take(ctx context.Context,spec execstep.StepSpec)(err error){

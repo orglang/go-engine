@@ -15,7 +15,7 @@ import (
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
-func (r *repoEnt) AddExpr(ctx context.Context, conn tx.Conn, spec descterm.ExprSpec) error {
+func (r *RepoPgx) AddExpr(ctx context.Context, conn tx.Conn, spec descterm.ExprSpec) error {
 	rec, err := descterm.ConvertSpecToRec(spec)
 	if err != nil { return err }
 	dto, err := dataFromExprRec(rec)
@@ -44,7 +44,7 @@ func (r *repoEnt) AddExpr(ctx context.Context, conn tx.Conn, spec descterm.ExprS
 	return nil
 }
 
-func (r *repoEnt) GetExprByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (descterm.ExprSpec, error) {
+func (r *RepoPgx) GetExprByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (descterm.ExprSpec, error) {
 	rows, err := conn.Pgx.Query(ctx, selectTermExprTree, int64(key))
 	if err != nil {
 		return nil, err
@@ -64,4 +64,4 @@ func (r *repoEnt) GetExprByCK(ctx context.Context, conn tx.Conn, key contkey.ADT
 	return descterm.ConvertRecToSpec(rec), nil
 }
 
-var _ descterm.ExprRepo = (*repoEnt)(nil)
+var _ descterm.ExprRepo = (*RepoPgx)(nil)

@@ -53,8 +53,8 @@ SELECT td.type_id, td.desc_id, dr.desc_rn, db.desc_qn::text AS type_qn, td.expr_
 FROM proc_desc_types td
 JOIN proc_desc_roots dr ON dr.desc_id=td.desc_id
 JOIN proc_desc_binds db ON db.desc_id=td.type_id AND db.kind=1
-WHERE td.type_id=$1 AND ($2='' OR td.desc_id=$2) AND td.expr_ck IS NOT NULL
-`, ref.TypeID.String(), ref.DescID.String())
+WHERE td.type_id=$1 AND td.expr_ck IS NOT NULL
+`, ref.TypeID.String())
 	if err != nil {
 		return desctype.DefRec{}, err
 	}
@@ -73,6 +73,9 @@ WHERE td.type_id=$1 AND ($2='' OR td.desc_id=$2) AND td.expr_ck IS NOT NULL
 	descID, err := identity.ConvertFromString(row.DescID)
 	if err != nil {
 		return desctype.DefRec{}, err
+	}
+	if !ref.DescID.IsEmpty() && descID != ref.DescID {
+		return desctype.DefRec{}, fmt.Errorf("%w: %s", desctype.ErrDefMissing, ref.TypeID)
 	}
 	qn, err := uniqsym.ConvertFromString(row.TypeQN)
 	if err != nil {

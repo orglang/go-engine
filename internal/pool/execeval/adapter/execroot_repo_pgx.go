@@ -1,0 +1,36 @@
+package adapter
+
+import (
+	"context"
+	"fmt"
+	"log/slog"
+	"reflect"
+
+	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
+	"orglang/go-engine/internal/lib/lf"
+	"orglang/go-engine/internal/lib/tx"
+)
+
+type execRootDaoPgx struct { log *slog.Logger }
+
+func NewExecRootDaoPgx(log *slog.Logger) execroot.Repo {
+	name := slog.String("name", reflect.TypeFor[execRootDaoPgx]().Name())
+	return &execRootDaoPgx{log: log.With(name)}
+}
+
+func (dao *execRootDaoPgx) TouchRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) error {
+	dto := execrootadapter.DataFromRef(ref)
+	refAttr := slog.Any("ref", ref)
+	tag, err := conn.Pgx.Exec(ctx, touchExecRoot, dto.ExecID, dto.ExecRN)
+	if err != nil {
+		dao.log.Error("query execution failed", refAttr, slog.Any("error", err))
+		return err
+	}
+	if tag.RowsAffected() == 0 {
+		dao.log.Error("touching failed", refAttr)
+		return fmt.Errorf("concurrent modification: %v", ref)
+	}
+	dao.log.Log(ctx, lf.LevelTrace, "touching succeed", refAttr)
+	return nil
+}

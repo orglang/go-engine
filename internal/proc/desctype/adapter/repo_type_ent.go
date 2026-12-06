@@ -92,4 +92,16 @@ func (r *RepoEnt) AddType(ctx context.Context, conn tx.Conn, rec desctype.TypeRe
 	return nil
 }
 
+
+func (r *RepoEnt) GetTypeIDs(ctx context.Context, conn tx.Conn) ([]identity.ADT,error) {
+ rows,err:=conn.Pgx.Query(ctx,`SELECT type_id FROM proc_desc_types`)
+ if err!=nil{return nil,err}
+ defer rows.Close()
+ values,err:=pgx.CollectRows(rows,pgx.RowTo[string])
+ if err!=nil{return nil,err}
+ ids:=make([]identity.ADT,len(values))
+ for i,value:=range values { ids[i],err=identity.ConvertFromString(value);if err!=nil{return nil,err} }
+ return ids,nil
+}
+
 var _ desctype.TypeRepo = (*RepoEnt)(nil)

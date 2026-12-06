@@ -6,7 +6,7 @@ import (
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/lib/te"
-	typedef "orglang/go-engine/internal/proc/typedef/core"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 // Package registers the web application's renderer and HTTP controller.
@@ -19,7 +19,7 @@ var Package = do.Package(
 		return newRendererStdlib(logger)
 	}),
 	do.Lazy[Controller](func(i do.Injector) (Controller, error) {
-		api, err := do.Invoke[typedef.API](i)
+		api, err := do.Invoke[desctype.API](i)
 		if err != nil {
 			return nil, err
 		}

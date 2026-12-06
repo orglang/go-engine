@@ -5,13 +5,13 @@ package adapter
 
 import (
 	core3 "orglang/go-engine/internal/adt/execroot/core"
-	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/app/web/api/ogen"
 	adapter "orglang/go-engine/internal/adt/execvar/adapter"
 	core2 "orglang/go-engine/internal/adt/execvar/core"
 	core1 "orglang/go-engine/internal/adt/identity/core"
 	core4 "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/symbol"
 	uniqsym "orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/app/web/api/ogen"
 	core "orglang/go-engine/internal/pool/execeval/core"
 )
 
@@ -127,8 +127,8 @@ func init() {
 		for i, item := range source.AssetVars {
 			v, err := OgenEvalVarToCore(item)
 			if err != nil {
-			return target, err
-		}
+				return target, err
+			}
 			target.AssetVars[i] = v
 		}
 		return target, nil

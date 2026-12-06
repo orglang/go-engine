@@ -104,29 +104,4 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	return result, nil
 }
 
-const selectDecBase = `
-SELECT
-    term.term_id,
-    term.desc_id,
-    root.desc_rn,
-    bind.desc_qn::text AS term_qn,
-    term.sig_ck
-FROM proc_desc_terms AS term
-JOIN proc_desc_roots AS root ON root.desc_id = term.desc_id
-JOIN proc_desc_binds AS bind ON bind.desc_id = term.term_id
-    AND bind.kind = 2
-`
-
-const selectDecByID = selectDecBase + `
-WHERE term.term_id = $1
-`
-
-const selectDecByQN = selectDecBase + `
-WHERE bind.desc_qn = $1::ltree
-`
-
-const selectDecsByIDs = selectDecBase + `
-WHERE term.term_id = ANY($1::text[])
-`
-
 var _ descterm.DecRepo = (*repoEnt)(nil)

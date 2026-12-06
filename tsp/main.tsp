@@ -72,6 +72,10 @@ op createPoolTypeDeclaration(
   @query rn: Any.Seqnum,
   @body request: Pool.CreateTypeDeclarationRequest,
 ): Created<Pool.CreateTypeDeclarationResponse>;
+@patch
+@route("/pools/types/{id}")
+op modifyPoolTypeDefinition(@path id: Any.Identity, @query rn: Any.Seqnum, @body request: Pool.Type.ModifyTypeDefinitionRequest): Ok<Pool.Type.DefSnap>;
+
 /** Get a Pool Type Declaration and its signature by logical Type identity. */
 @get
 @route("/pools/types/{id}/declaration")
@@ -158,6 +162,10 @@ op createProcessTypeDeclaration(
   @query rn: Any.Seqnum,
   @body request: Proc.CreateTypeDeclarationRequest,
 ): Created<Proc.CreateTypeDeclarationResponse>;
+@patch
+@route("/processes/types/{id}")
+op modifyProcessTypeDefinition(@path id: Any.Identity, @query rn: Any.Seqnum, @body request: Proc.Type.ModifyTypeDefinitionRequest): Ok<Proc.Type.DefSnap>;
+
 /** Get a Proc Type Declaration and its signature by logical Type identity. */
 @get
 @route("/processes/types/{id}/declaration")

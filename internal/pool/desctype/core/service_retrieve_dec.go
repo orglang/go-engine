@@ -3,9 +3,7 @@ package core
 import (
 	"context"
 
-	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 )
@@ -71,12 +69,5 @@ func (s *service) RetrieveDecSnapsByIDs(ctx context.Context, ids []identity.ADT)
 			snaps = append(snaps, DecSnap{DecRec: rec, Sig: sig})
 		}
 		return snaps, nil
-	})
-}
-
-// RetrieveSigByCK loads immutable signature content independently of a declaration.
-func (s *service) RetrieveSigByCK(ctx context.Context, key contkey.ADT) (typesig.SigRec, error) {
-	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (typesig.SigRec, error) {
-		return s.sigRepo.GetSigByCK(txCtx, conn, key)
 	})
 }

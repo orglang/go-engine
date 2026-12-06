@@ -43,3 +43,8 @@ func (h Handler) CreatePoolTermDefinition(ctx context.Context, req *ogen.PoolCre
 func (h Handler) GetPoolDefinition(ctx context.Context, params ogen.GetPoolDefinitionParams) (*ogen.PoolTermDefinitionSpec, error) {
 	return h.pool.GetPoolDefinition(ctx, params)
 }
+
+ // NewServer mounts the composed handler on Ogen's single generated router.
+func NewServer(fallback ogen.Handler, pool PoolDescriptionHandler, opts ...ogen.ServerOption) (*ogen.Server, error) {
+	return ogen.NewServer(NewHandler(fallback, pool), opts...)
+}

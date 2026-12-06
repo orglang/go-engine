@@ -72,7 +72,7 @@ WHERE td.type_id = $1 AND td.desc_id = $2 AND td.expr_ck IS NOT NULL
 	return desctype.DefRec{
 		TypeRef: desctype.TypeRef{
 			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)},
-			TypeID: id,
+			TypeID:  id,
 		},
 		TypeQN: qn,
 		ExprCK: contkey.ADT(row.ExprCK),

@@ -14,7 +14,7 @@ import (
 )
 
 func (r *repoEnt) SaveDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec) error {
-	tag, err := conn.Pgx.Exec(ctx, saveDec, int64(rec.ExprCK), rec.TermID.String(), rec.DescID.String())
+	tag, err := conn.Pgx.Exec(ctx, saveDef, int64(rec.ExprCK), rec.TermID.String(), rec.DescID.String())
 	if err != nil {
 		return err
 	}

@@ -7,7 +7,6 @@ import (
 	option "orglang/go-engine/internal/adt/option/core"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
-	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
 // TypeRef identifies a logical Type in a particular Description.
@@ -43,8 +42,7 @@ type DecSnap struct {
 	Sig typesig.SigRec
 }
 
-// ExprSpec aliases the context-specific legacy expression AST during migration.
-type ExprSpec = typedef.ExprSpec
+// ExprSpec is the Type Definition expression input.
 
 // DefRec is a Type Definition record; ExprCK identifies its immutable expression.
 type DefRec struct {

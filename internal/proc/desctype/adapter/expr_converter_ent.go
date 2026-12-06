@@ -6,56 +6,56 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 
-	typedef "orglang/go-engine/internal/proc/typedef/core"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
-func dataFromExprRef(ref typedef.ExprRef) ExprRef {
+func dataFromExprRef(ref desctype.ExprRef) ExprRef {
 	if ref == nil {
 		panic("can't be null")
 	}
 	exprCK := contkey.ConvertToInt(ref.Key())
 	switch ref.(type) {
-	case typedef.OneRef, typedef.OneRec:
+	case desctype.OneRef, desctype.OneRec:
 		return ExprRef{K: OneKind, ExprCK: exprCK}
-	case typedef.LinkRef, typedef.LinkRec:
+	case desctype.LinkRef, desctype.LinkRec:
 		return ExprRef{K: LinkKind, ExprCK: exprCK}
-	case typedef.TensorRef, typedef.TensorRec:
+	case desctype.TensorRef, desctype.TensorRec:
 		return ExprRef{K: TensorKind, ExprCK: exprCK}
-	case typedef.LolliRef, typedef.LolliRec:
+	case desctype.LolliRef, desctype.LolliRec:
 		return ExprRef{K: LolliKind, ExprCK: exprCK}
-	case typedef.PlusRef, typedef.PlusRec:
+	case desctype.PlusRef, desctype.PlusRec:
 		return ExprRef{K: PlusKind, ExprCK: exprCK}
-	case typedef.WithRef, typedef.WithRec:
+	case desctype.WithRef, desctype.WithRec:
 		return ExprRef{K: WithKind, ExprCK: exprCK}
 	default:
-		panic(typedef.ErrRefTypeUnexpected(ref))
+		panic(desctype.ErrRefTypeUnexpected(ref))
 	}
 }
 
-func dataToExprRef(dto ExprRef) (typedef.ExprRef, error) {
+func dataToExprRef(dto ExprRef) (desctype.ExprRef, error) {
 	exprCK, err := contkey.ConvertFromInt(dto.ExprCK)
 	if err != nil {
 		return nil, err
 	}
 	switch dto.K {
 	case OneKind:
-		return typedef.OneRef{ExprCK: exprCK}, nil
+		return desctype.OneRef{ExprCK: exprCK}, nil
 	case LinkKind:
-		return typedef.LinkRef{ExprCK: exprCK}, nil
+		return desctype.LinkRef{ExprCK: exprCK}, nil
 	case TensorKind:
-		return typedef.TensorRef{ExprCK: exprCK}, nil
+		return desctype.TensorRef{ExprCK: exprCK}, nil
 	case LolliKind:
-		return typedef.LolliRef{ExprCK: exprCK}, nil
+		return desctype.LolliRef{ExprCK: exprCK}, nil
 	case PlusKind:
-		return typedef.PlusRef{ExprCK: exprCK}, nil
+		return desctype.PlusRef{ExprCK: exprCK}, nil
 	case WithKind:
-		return typedef.WithRef{ExprCK: exprCK}, nil
+		return desctype.WithRef{ExprCK: exprCK}, nil
 	default:
 		panic(errUnexpectedKind(dto.K))
 	}
 }
 
-func dataToExprRec(dto ExprRec) (typedef.ExprRec, error) {
+func dataToExprRec(dto ExprRec) (desctype.ExprRec, error) {
 	states := make(map[int64]State, len(dto.States))
 	for _, dto := range dto.States {
 		states[dto.ExprCK] = dto
@@ -63,7 +63,7 @@ func dataToExprRec(dto ExprRec) (typedef.ExprRec, error) {
 	return statesToExprRec(states, states[dto.ExprCK])
 }
 
-func dataFromExprRec(rec typedef.ExprRec) ExprRec {
+func dataFromExprRec(rec desctype.ExprRec) ExprRec {
 	if rec == nil {
 		panic("can't be nil")
 	}
@@ -75,20 +75,20 @@ func dataFromExprRec(rec typedef.ExprRec) ExprRec {
 	return *dto
 }
 
-func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) {
+func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error) {
 	exprCK, err := contkey.ConvertFromInt(st.ExprCK)
 	if err != nil {
 		return nil, err
 	}
 	switch st.K {
 	case OneKind:
-		return typedef.OneRec{ExprCK: exprCK}, nil
+		return desctype.OneRec{ExprCK: exprCK}, nil
 	case LinkKind:
 		typeQN, err := uniqsym.ConvertFromString(st.Spec.Link)
 		if err != nil {
 			return nil, err
 		}
-		return typedef.LinkRec{ExprCK: exprCK, TypeQN: typeQN}, nil
+		return desctype.LinkRec{ExprCK: exprCK, TypeQN: typeQN}, nil
 	case TensorKind:
 		b, err := statesToExprRec(states, states[st.Spec.Tensor.ValExprCK])
 		if err != nil {
@@ -98,7 +98,7 @@ func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) 
 		if err != nil {
 			return nil, err
 		}
-		return typedef.TensorRec{ExprCK: exprCK, Val: b, Cont: c}, nil
+		return desctype.TensorRec{ExprCK: exprCK, Val: b, Cont: c}, nil
 	case LolliKind:
 		y, err := statesToExprRec(states, states[st.Spec.Lolli.ValExprCK])
 		if err != nil {
@@ -108,9 +108,9 @@ func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) 
 		if err != nil {
 			return nil, err
 		}
-		return typedef.LolliRec{ExprCK: exprCK, Val: y, Cont: z}, nil
+		return desctype.LolliRec{ExprCK: exprCK, Val: y, Cont: z}, nil
 	case PlusKind:
-		choices := make(map[uniqsym.ADT]typedef.ExprRec, len(st.Spec.Plus))
+		choices := make(map[uniqsym.ADT]desctype.ExprRec, len(st.Spec.Plus))
 		for _, ch := range st.Spec.Plus {
 			choice, err := statesToExprRec(states, states[ch.ContExprCK])
 			if err != nil {
@@ -122,9 +122,9 @@ func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) 
 			}
 			choices[label] = choice
 		}
-		return typedef.PlusRec{ExprCK: exprCK, Choices: choices}, nil
+		return desctype.PlusRec{ExprCK: exprCK, Choices: choices}, nil
 	case WithKind:
-		choices := make(map[uniqsym.ADT]typedef.ExprRec, len(st.Spec.With))
+		choices := make(map[uniqsym.ADT]desctype.ExprRec, len(st.Spec.With))
 		for _, ch := range st.Spec.With {
 			choice, err := statesToExprRec(states, states[ch.ContExprCK])
 			if err != nil {
@@ -136,20 +136,20 @@ func statesToExprRec(states map[int64]State, st State) (typedef.ExprRec, error) 
 			}
 			choices[label] = choice
 		}
-		return typedef.WithRec{ExprCK: exprCK, Choices: choices}, nil
+		return desctype.WithRec{ExprCK: exprCK, Choices: choices}, nil
 	default:
 		panic(errUnexpectedKind(st.K))
 	}
 }
 
-func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
+func statesFromExprRec(fromID int64, r desctype.ExprRec, dto *ExprRec) int64 {
 	exprCK := contkey.ConvertToInt(r.Key())
 	switch rec := r.(type) {
-	case typedef.OneRec:
+	case desctype.OneRec:
 		st := State{ExprCK: exprCK, K: OneKind, SupExprCK: fromID}
 		dto.States = append(dto.States, st)
 		return exprCK
-	case typedef.LinkRec:
+	case desctype.LinkRec:
 		st := State{
 			ExprCK:    exprCK,
 			K:         LinkKind,
@@ -160,7 +160,7 @@ func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
 		}
 		dto.States = append(dto.States, st)
 		return exprCK
-	case typedef.TensorRec:
+	case desctype.TensorRec:
 		val := statesFromExprRec(exprCK, rec.Val, dto)
 		cont := statesFromExprRec(exprCK, rec.Cont, dto)
 		st := State{
@@ -173,7 +173,7 @@ func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
 		}
 		dto.States = append(dto.States, st)
 		return exprCK
-	case typedef.LolliRec:
+	case desctype.LolliRec:
 		val := statesFromExprRec(exprCK, rec.Val, dto)
 		cont := statesFromExprRec(exprCK, rec.Cont, dto)
 		st := State{
@@ -186,7 +186,7 @@ func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
 		}
 		dto.States = append(dto.States, st)
 		return exprCK
-	case typedef.PlusRec:
+	case desctype.PlusRec:
 		var choices []Sum
 		for label, choice := range rec.Choices {
 			cont := statesFromExprRec(exprCK, choice, dto)
@@ -200,7 +200,7 @@ func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
 		}
 		dto.States = append(dto.States, st)
 		return exprCK
-	case typedef.WithRec:
+	case desctype.WithRec:
 		var choices []Sum
 		for label, choice := range rec.Choices {
 			cont := statesFromExprRec(exprCK, choice, dto)
@@ -215,7 +215,7 @@ func statesFromExprRec(fromID int64, r typedef.ExprRec, dto *ExprRec) int64 {
 		dto.States = append(dto.States, st)
 		return exprCK
 	default:
-		panic(typedef.ErrRecTypeUnexpected(r))
+		panic(desctype.ErrRecTypeUnexpected(r))
 	}
 }
 

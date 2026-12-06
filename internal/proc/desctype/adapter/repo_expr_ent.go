@@ -7,14 +7,14 @@ import (
  contkey "orglang/go-engine/internal/adt/contkey/core"
  "orglang/go-engine/internal/lib/entpgx"
  "orglang/go-engine/internal/lib/tx"
- "proc/ent"
- typeexprent "proc/ent/typeexpr"
- typedef "orglang/go-engine/internal/proc/typedef/core"
+ "orglang/go-engine/internal/proc/ent"
+ typeexprent "orglang/go-engine/internal/proc/ent/typeexpr"
+ desctype "orglang/go-engine/internal/proc/desctype/core"
  desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 func (r *RepoEnt) AddExpr(ctx context.Context, conn tx.Conn, spec desctype.ExprSpec) error {
- rec, err := typedef.ConvertSpecToRec(spec)
+ rec, err := desctype.ConvertSpecToRec(spec)
  if err != nil { return err }
  dto := dataFromExprRec(rec)
  builders := make([]*ent.TypeExprCreate, 0, len(dto.States))
@@ -33,7 +33,7 @@ func (r *RepoEnt) GetExprByCK(ctx context.Context, conn tx.Conn, key contkey.ADT
  if len(states)==0 { return nil, fmt.Errorf("type Definition expression %d does not exist", key) }
  rec, err := dataToExprRec(ExprRec{ExprCK:int64(key), States:states})
  if err != nil { return nil, err }
- return typedef.ConvertRecToSpec(rec), nil
+ return desctype.ConvertRecToSpec(rec), nil
 }
 
 const selectTypeExprTree = `

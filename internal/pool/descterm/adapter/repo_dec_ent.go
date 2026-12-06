@@ -16,13 +16,7 @@ import (
 )
 
 func (r *repoEnt) SaveDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec) error {
-	tag, err := conn.Pgx.Exec(ctx, `
-UPDATE pool_desc_terms
-SET sig_ck = $1
-WHERE term_id = $2
-    AND desc_id = $3
-    AND sig_ck IS NULL
-`, int64(rec.SigCK), rec.TermID.String(), rec.DescID.String())
+	tag, err := conn.Pgx.Exec(ctx, saveDec, int64(rec.SigCK), rec.TermID.String(), rec.DescID.String())
 	if err != nil {
 		return err
 	}
@@ -109,30 +103,5 @@ func (r *repoEnt) GetDecsByIDs(ctx context.Context, conn tx.Conn, ids []identity
 	}
 	return result, nil
 }
-
-const selectDecBase = `
-SELECT
-    term.term_id,
-    term.desc_id,
-    root.desc_rn,
-    bind.desc_qn::text AS term_qn,
-    term.sig_ck
-FROM pool_desc_terms AS term
-JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
-JOIN pool_desc_binds AS bind ON bind.desc_id = term.term_id
-    AND bind.kind = 2
-`
-
-const selectDecByID = selectDecBase + `
-WHERE term.term_id = $1
-`
-
-const selectDecByQN = selectDecBase + `
-WHERE bind.desc_qn = $1::ltree
-`
-
-const selectDecsByIDs = selectDecBase + `
-WHERE term.term_id = ANY($1::text[])
-`
 
 var _ descterm.DecRepo = (*repoEnt)(nil)

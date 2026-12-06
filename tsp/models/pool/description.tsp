@@ -2,6 +2,7 @@ import "../any/desc/root.tsp";
 import "../any/identifiers.tsp";
 import "../any/term/var.tsp";
 import "./type/def.tsp";
+import "./type/dec.tsp";
 import "./term/def.tsp";
 namespace OrgLang.Pool;
 model CreateDescriptionRequest {
@@ -10,6 +11,8 @@ model CreateDescriptionRequest {
 model CreateDescriptionResponse {
   desc_ref: Any.Desc.RootRef;
 }
+model CreateTypeDeclarationRequest { spec: Type.SigSpec; }
+model CreateTypeDeclarationResponse { type_id: Any.Identity; desc_ref: Any.Desc.RootRef; }
 model CreateTypeDefinitionRequest {
   spec: Type.DefSpec;
 }

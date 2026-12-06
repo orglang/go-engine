@@ -48,13 +48,7 @@ func (dao *importDaoPgx) AddImportRec(ctx context.Context, conn tx.Conn, rec des
 }
 
 func (dao *importDaoPgx) GetImportRecByAliasQN(ctx context.Context, conn tx.Conn, aliasQN uniqsym.ADT) (descimp.ImportRec, error) {
-	stored, err := db.QueryOne[struct {
-		ImporterDescID string
-		ImporterDescRn int64
-		ImportID       string
-		ImporteeDescID string
-		ImporteeDescRn int64
-	}](ctx, conn, selectImportRecByAliasQNQuery, uniqsym.ConvertToString(aliasQN))
+	stored, err := db.QueryOne[importRow](ctx, conn, selectImportRecByAliasQNQuery, uniqsym.ConvertToString(aliasQN))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descimp.ImportRec{}, fmt.Errorf("%w: %s", descimp.ErrDoesNotExist, uniqsym.ConvertToString(aliasQN))

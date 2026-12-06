@@ -11,10 +11,11 @@ import (
 
 func (s *service) retrieveSnap(ctx context.Context, ref execroot.RootRef) (_ EvalSnap3, err error) {
 	var evalSnap EvalSnap2
-	if err = s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+	err = s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		evalSnap, err = s.execEvalRepo.GetSnapByRef(txCtx, conn, ref)
 		return err
-	}); err != nil {
+	})
+	if err != nil {
 		return EvalSnap3{}, err
 	}
 	structExprs := make(map[symbol.ADT]desctype.ExprRec, len(evalSnap.StructVars))

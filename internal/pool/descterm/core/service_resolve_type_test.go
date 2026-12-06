@@ -75,8 +75,8 @@ func TestResolveTypeQNs(t *testing.T) {
 	if err != nil {
 		t.Fatalf("resolveTypeQNs() error = %v", err)
 	}
-	if !resolved[localRef].QN.Equal(localQN) || resolved[localQN].DescID != root.DescRef.DescID {
-		t.Fatalf("local Type resolution = %#v", resolved[localQN])
+	if !resolved[localRef].QN.Equal(localQN) || resolved[localRef].DescID != root.DescRef.DescID {
+		t.Fatalf("local Type resolution = %#v", resolved[localRef])
 	}
 
 	wantImportedQN := descroot.TypeQN(importeeNS, "Provider")

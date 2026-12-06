@@ -38,6 +38,11 @@ jobs:
             --clean \
             openapi/openapi.yaml
 
+      - name: Inspect generated server API
+        run: |
+          grep -R -n -A80 'type Handler interface' "$RUNNER_TEMP/ogen-spike" || true
+          grep -R -n -A12 'func NewServer' "$RUNNER_TEMP/ogen-spike" || true
+
       - name: Add recursive oneOf round-trip tests
         working-directory: ${{ runner.temp }}/ogen-spike
         run: |

@@ -8,6 +8,11 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
+type choiceContentKey struct {
+	Label  string `json:"label"`
+	ExprCK int64  `json:"expr_ck"`
+}
+
 func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 	if s == nil {
 		return nil, nil
@@ -30,7 +35,14 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		if err != nil {
 			return nil, err
 		}
-		key := val.Key() + cont.Key()
+		key, _, err := contkey.HashJSON(struct {
+			Kind        string `json:"kind"`
+			ValExprCK   int64  `json:"val_expr_ck"`
+			ContExprCK  int64  `json:"cont_expr_ck"`
+		}{Kind: "tensor", ValExprCK: int64(val.Key()), ContExprCK: int64(cont.Key())})
+		if err != nil {
+			return nil, err
+		}
 		return TensorRec{ExprCK: key, Val: val, Cont: cont}, nil
 	case LolliSpec:
 		val, err := ConvertSpecToRec(spec.Val)
@@ -41,67 +53,68 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		if err != nil {
 			return nil, err
 		}
-		key := val.Key() + cont.Key()
+		key, _, err := contkey.HashJSON(struct {
+			Kind        string `json:"kind"`
+			ValExprCK   int64  `json:"val_expr_ck"`
+			ContExprCK  int64  `json:"cont_expr_ck"`
+		}{Kind: "lolli", ValExprCK: int64(val.Key()), ContExprCK: int64(cont.Key())})
+		if err != nil {
+			return nil, err
+		}
 		return LolliRec{ExprCK: key, Val: val, Cont: cont}, nil
 	case WithSpec:
 		conts := make(map[uniqsym.ADT]ExprRec, len(spec.Choices))
-		keys := make([]contkey.ADT, 0, len(spec.Choices)*2)
-		labels := make([]uniqsym.ADT, 0, len(spec.Choices))
-		for lab := range spec.Choices {
-			labels = append(labels, lab)
-		}
-		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
-			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
-		})
-		for _, lab := range labels {
-			spec := spec.Choices[lab]
-			cont, err := ConvertSpecToRec(spec)
+		for lab, choiceSpec := range spec.Choices {
+			cont, err := ConvertSpecToRec(choiceSpec)
 			if err != nil {
 				return nil, err
 			}
 			conts[lab] = cont
-			labCK, err := lab.Key()
-			if err != nil {
-				return nil, err
-			}
-			keys = append(keys, labCK, cont.Key())
 		}
-		exprCK, err := contkey.Compose(keys...)
+		key, err := choiceExprKey("with", conts)
 		if err != nil {
 			return nil, err
 		}
-		return WithRec{ExprCK: exprCK, Choices: conts}, nil
+		return WithRec{ExprCK: key, Choices: conts}, nil
 	case PlusSpec:
 		conts := make(map[uniqsym.ADT]ExprRec, len(spec.Choices))
-		keys := make([]contkey.ADT, 0, len(spec.Choices)*2)
-		labels := make([]uniqsym.ADT, 0, len(spec.Choices))
-		for lab := range spec.Choices {
-			labels = append(labels, lab)
-		}
-		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
-			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
-		})
-		for _, lab := range labels {
-			spec := spec.Choices[lab]
-			cont, err := ConvertSpecToRec(spec)
+		for lab, choiceSpec := range spec.Choices {
+			cont, err := ConvertSpecToRec(choiceSpec)
 			if err != nil {
 				return nil, err
 			}
 			conts[lab] = cont
-			labCK, err := lab.Key()
-			if err != nil {
-				return nil, err
-			}
-			keys = append(keys, labCK, cont.Key())
 		}
-		exprCK, err := contkey.Compose(keys...)
+		key, err := choiceExprKey("plus", conts)
 		if err != nil {
 			return nil, err
 		}
-		return PlusRec{ExprCK: exprCK, Choices: conts}, nil
+		return PlusRec{ExprCK: key, Choices: conts}, nil
 	default:
 		panic(ErrSpecTypeUnexpected(spec))
 	}
+}
+
+func choiceExprKey(kind string, choices map[uniqsym.ADT]ExprRec) (contkey.ADT, error) {
+	labels := make([]uniqsym.ADT, 0, len(choices))
+	for label := range choices {
+		labels = append(labels, label)
+	}
+	slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
+		return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
+	})
+	values := make([]choiceContentKey, 0, len(labels))
+	for _, label := range labels {
+		values = append(values, choiceContentKey{
+			Label:  uniqsym.ConvertToString(label),
+			ExprCK: int64(choices[label].Key()),
+		})
+	}
+	key, _, err := contkey.HashJSON(struct {
+		Kind    string             `json:"kind"`
+		Choices []choiceContentKey `json:"choices"`
+	}{Kind: kind, Choices: values})
+	return key, err
 }
 
 func ConvertRecToSpec(r ExprRec) ExprSpec {

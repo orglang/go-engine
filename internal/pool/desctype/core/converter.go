@@ -1,6 +1,8 @@
 package core
 
 import (
+	"slices"
+
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 )
 
@@ -22,15 +24,16 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		if err != nil {
 			return nil, err
 		}
-		cks := make([]contkey.ADT, 0, len(spec.ProcQNs)+1)
+		keys := make([]contkey.ADT, 0, len(spec.ProcQNs)+1)
 		for _, qn := range spec.ProcQNs {
 			ck, err := qn.Key()
 			if err != nil {
 				return nil, err
 			}
-			cks = append(cks, ck)
+			keys = append(keys, ck)
 		}
-		exprCK, err := contkey.Compose(append(cks, contExpr.Key())...)
+		keys = append(keys, contExpr.Key())
+		exprCK, err := compositeExprKey("with", keys)
 		if err != nil {
 			return nil, err
 		}
@@ -40,15 +43,16 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		if err != nil {
 			return nil, err
 		}
-		cks := make([]contkey.ADT, 0, len(spec.ProcQNs)+1)
+		keys := make([]contkey.ADT, 0, len(spec.ProcQNs)+1)
 		for _, qn := range spec.ProcQNs {
 			ck, err := qn.Key()
 			if err != nil {
 				return nil, err
 			}
-			cks = append(cks, ck)
+			keys = append(keys, ck)
 		}
-		exprCK, err := contkey.Compose(append(cks, contExpr.Key())...)
+		keys = append(keys, contExpr.Key())
+		exprCK, err := compositeExprKey("plus", keys)
 		if err != nil {
 			return nil, err
 		}
@@ -58,7 +62,7 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		if err != nil {
 			return nil, err
 		}
-		exprCK, err := contkey.Compose([]contkey.ADT{contkey.Two, contExpr.Key()}...)
+		exprCK, err := compositeExprKey("up", []contkey.ADT{contExpr.Key()})
 		if err != nil {
 			return nil, err
 		}
@@ -68,7 +72,7 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		if err != nil {
 			return nil, err
 		}
-		exprCK, err := contkey.Compose([]contkey.ADT{contkey.Three, contExpr.Key()}...)
+		exprCK, err := compositeExprKey("down", []contkey.ADT{contExpr.Key()})
 		if err != nil {
 			return nil, err
 		}
@@ -76,6 +80,19 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 	default:
 		panic(ErrSpecTypeUnexpected(spec))
 	}
+}
+
+func compositeExprKey(kind string, keys []contkey.ADT) (contkey.ADT, error) {
+	values := make([]int64, len(keys))
+	for i, key := range keys {
+		values[i] = int64(key)
+	}
+	slices.Sort(values)
+	key, _, err := contkey.HashJSON(struct {
+		Kind string  `json:"kind"`
+		Keys []int64 `json:"keys"`
+	}{Kind: kind, Keys: values})
+	return key, err
 }
 
 func ConvertRecToSpec(r ExprRec) ExprSpec {

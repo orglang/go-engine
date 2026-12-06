@@ -119,10 +119,6 @@ var Package = do.Package(
 		return newControllerEcho(api, logger), nil
 	}),
 	do.Lazy[execroot.Repo](func(i do.Injector) (execroot.Repo, error) {
-		client, err := do.Invoke[*ent.Client](i)
-		if err != nil {
-			return nil, err
-		}
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err

@@ -14,13 +14,7 @@ import (
 )
 
 func (r *repoEnt) SaveDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec) error {
-	tag, err := conn.Pgx.Exec(ctx, `
-UPDATE proc_desc_terms
-SET expr_ck = $1
-WHERE term_id = $2
-    AND desc_id = $3
-    AND expr_ck IS NULL
-`, int64(rec.ExprCK), rec.TermID.String(), rec.DescID.String())
+	tag, err := conn.Pgx.Exec(ctx, saveDec, int64(rec.ExprCK), rec.TermID.String(), rec.DescID.String())
 	if err != nil {
 		return err
 	}
@@ -55,22 +49,5 @@ func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	}
 	return DataToDefRec(row)
 }
-
-const selectDefBase = `
-SELECT
-    term.term_id,
-    term.desc_id,
-    root.desc_rn,
-    bind.desc_qn::text AS term_qn,
-    term.expr_ck
-FROM proc_desc_terms AS term
-JOIN proc_desc_roots AS root ON root.desc_id = term.desc_id
-JOIN proc_desc_binds AS bind ON bind.desc_id = term.term_id
-    AND bind.kind = 2
-`
-
-const selectDefByID = selectDefBase + `
-WHERE term.term_id = $1
-`
 
 var _ descterm.DefRepo = (*repoEnt)(nil)

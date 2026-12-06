@@ -3,7 +3,14 @@ CREATE EXTENSION IF NOT EXISTS ltree;
 CREATE TABLE pool_desc_roots (
     desc_id varchar PRIMARY KEY,
     desc_rn bigint NOT NULL,
-    desc_ns varchar NOT NULL
+    desc_ns varchar NOT NULL UNIQUE
+);
+
+CREATE TABLE pool_desc_imports (
+    importer_desc_id varchar NOT NULL REFERENCES pool_desc_roots (desc_id),
+    source_desc_id varchar NOT NULL REFERENCES pool_desc_roots (desc_id),
+    source_desc_rn bigint NOT NULL,
+    alias_qn ltree NOT NULL UNIQUE
 );
 
 CREATE TABLE pool_desc_binds (
@@ -107,7 +114,14 @@ CREATE TABLE pool_comm_acts (
 CREATE TABLE proc_desc_roots (
     desc_id varchar PRIMARY KEY,
     desc_rn bigint NOT NULL,
-    desc_ns varchar NOT NULL
+    desc_ns varchar NOT NULL UNIQUE
+);
+
+CREATE TABLE proc_desc_imports (
+    importer_desc_id varchar NOT NULL REFERENCES proc_desc_roots (desc_id),
+    source_desc_id varchar NOT NULL REFERENCES proc_desc_roots (desc_id),
+    source_desc_rn bigint NOT NULL,
+    alias_qn ltree NOT NULL UNIQUE
 );
 
 CREATE TABLE proc_desc_binds (

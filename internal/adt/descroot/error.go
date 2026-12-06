@@ -8,6 +8,8 @@ import (
 )
 
 var (
+	ErrImportSelfReference    = errors.New("description cannot import itself")
+	ErrImportDoesNotExist     = errors.New("description import does not exist")
 	ErrDoesNotExist           = errors.New("description does not exist")
 	ErrConcurrentModification = errors.New("description was concurrently modified")
 )

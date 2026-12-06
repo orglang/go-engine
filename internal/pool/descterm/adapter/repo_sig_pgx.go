@@ -1,12 +1,9 @@
 package adapter
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 
 	"github.com/jackc/pgx/v5"
 
@@ -36,10 +33,16 @@ type sigRootSpec struct {
 	ContExprCK int64   `json:"cont_expr_ck"`
 }
 
-type sigRow struct {
-	ID   int64  `db:"sig_ck"`
-	Kind int16  `db:"kind"`
-	Spec []byte `db:"spec"`
+type sigLeafRow struct {
+	ID   int64       `db:"sig_ck"`
+	Kind int16       `db:"kind"`
+	Spec sigLeafSpec `db:"spec"`
+}
+
+type sigRootRow struct {
+	ID   int64       `db:"sig_ck"`
+	Kind int16       `db:"kind"`
+	Spec sigRootSpec `db:"spec"`
 }
 
 func (r *repoPgx) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec termsig.SigRec) error {
@@ -60,11 +63,7 @@ func (r *repoPgx) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 			return 0, err
 		}
 		spec := sigLeafSpec{TypeID: v.TypeID.String(), ExprCK: int64(v.ExprCK), ChnlPH: string(v.ChnlPH)}
-		raw, err := json.Marshal(spec)
-		if err != nil {
-			return 0, err
-		}
-		batch.Queue(insertTermSigNode, int64(leafKey), leafKind, string(raw))
+		batch.Queue(insertTermSigNode, int64(leafKey), leafKind, spec)
 		leafKeys = append(leafKeys, int64(leafKey))
 		expectedLeaves = append(expectedLeaves, spec)
 		return int64(leafKey), nil
@@ -81,11 +80,8 @@ func (r *repoPgx) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 		return err
 	}
 	sortSigKeys(values)
-	rootRaw, err := json.Marshal(sigRootSpec{TermName: string(rec.TermName), ValExprCKs: values, ContExprCK: contKey})
-	if err != nil {
-		return err
-	}
-	batch.Queue(insertTermSigNode, int64(key), rootKind, string(rootRaw))
+	rootSpec := sigRootSpec{TermName: string(rec.TermName), ValExprCKs: values, ContExprCK: contKey}
+	batch.Queue(insertTermSigNode, int64(key), rootKind, rootSpec)
 
 	results := conn.Pgx.SendBatch(ctx, batch)
 	var batchErr error
@@ -99,38 +95,37 @@ func (r *repoPgx) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 		return err
 	}
 
-	allKeys := append(append([]int64(nil), leafKeys...), int64(key))
-	rows, err := conn.Pgx.Query(ctx, selectTermSigNodes, allKeys)
+	rows, err := conn.Pgx.Query(ctx, selectTermSigLeaves, leafKeys)
 	if err != nil {
 		return err
 	}
-	stored, err := pgx.CollectRows(rows, pgx.RowToStructByName[sigRow])
+	storedLeaves, err := pgx.CollectRows(rows, pgx.RowToStructByName[sigLeafRow])
 	if err != nil {
 		return err
 	}
-	storedByKey := make(map[int64]sigRow, len(stored))
-	for _, node := range stored {
+	storedByKey := make(map[int64]sigLeafRow, len(storedLeaves))
+	for _, node := range storedLeaves {
 		storedByKey[node.ID] = node
 	}
 	for i, leafKey := range leafKeys {
 		node, ok := storedByKey[leafKey]
-		if !ok || node.Kind != leafKind {
-			return fmt.Errorf("sig leaf content conflict at key %d", leafKey)
-		}
-		var actual sigLeafSpec
-		if err := decodeSigJSON(node.Spec, &actual); err != nil || actual != expectedLeaves[i] {
+		if !ok || node.Kind != leafKind || node.Spec != expectedLeaves[i] {
 			return fmt.Errorf("sig leaf content conflict at key %d", leafKey)
 		}
 	}
-	root, ok := storedByKey[int64(key)]
-	if !ok || root.Kind != rootKind {
-		return fmt.Errorf("sig root content conflict at key %d", key)
+
+	rootRows, err := conn.Pgx.Query(ctx, selectTermSigRoot, int64(key))
+	if err != nil {
+		return err
 	}
-	var actualRoot sigRootSpec
-	if err := decodeSigJSON(root.Spec, &actualRoot); err != nil ||
-		actualRoot.TermName != string(rec.TermName) ||
-		actualRoot.ContExprCK != contKey ||
-		!equalSigKeys(actualRoot.ValExprCKs, values) {
+	storedRoots, err := pgx.CollectRows(rootRows, pgx.RowToStructByName[sigRootRow])
+	if err != nil {
+		return err
+	}
+	if len(storedRoots) != 1 || storedRoots[0].Kind != rootKind ||
+		storedRoots[0].Spec.TermName != rootSpec.TermName ||
+		storedRoots[0].Spec.ContExprCK != rootSpec.ContExprCK ||
+		!equalSigKeys(storedRoots[0].Spec.ValExprCKs, rootSpec.ValExprCKs) {
 		return fmt.Errorf("sig root content conflict at key %d", key)
 	}
 	return nil
@@ -141,7 +136,7 @@ func (r *repoPgx) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
-	rootRows, err := pgx.CollectRows(rows, pgx.RowToStructByName[sigRow])
+	rootRows, err := pgx.CollectRows(rows, pgx.RowToStructByName[sigRootRow])
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
@@ -152,23 +147,20 @@ func (r *repoPgx) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 	if rootNode.Kind != rootKind {
 		return termsig.SigRec{}, fmt.Errorf("sig %d is not a root node", key)
 	}
-	var root sigRootSpec
-	if err := decodeSigJSON(rootNode.Spec, &root); err != nil {
-		return termsig.SigRec{}, err
-	}
+	root := rootNode.Spec
 	if root.TermName == "" || root.ValExprCKs == nil || root.ContExprCK == 0 {
 		return termsig.SigRec{}, fmt.Errorf("malformed sig root %d", key)
 	}
 	childKeys := append(append([]int64(nil), root.ValExprCKs...), root.ContExprCK)
-	rows, err = conn.Pgx.Query(ctx, selectTermSigNodes, childKeys)
+	rows, err = conn.Pgx.Query(ctx, selectTermSigLeaves, childKeys)
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
-	nodes, err := pgx.CollectRows(rows, pgx.RowToStructByName[sigRow])
+	nodes, err := pgx.CollectRows(rows, pgx.RowToStructByName[sigLeafRow])
 	if err != nil {
 		return termsig.SigRec{}, err
 	}
-	nodesByKey := make(map[int64]sigRow, len(nodes))
+	nodesByKey := make(map[int64]sigLeafRow, len(nodes))
 	for _, node := range nodes {
 		nodesByKey[node.ID] = node
 	}
@@ -180,10 +172,7 @@ func (r *repoPgx) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 		if node.Kind != leafKind {
 			return termvar.VarRec{}, fmt.Errorf("sig child %d is not a leaf", leafKey)
 		}
-		var spec sigLeafSpec
-		if err := decodeSigJSON(node.Spec, &spec); err != nil {
-			return termvar.VarRec{}, err
-		}
+		spec := node.Spec
 		id, err := identity.ConvertFromString(spec.TypeID)
 		if err != nil {
 			return termvar.VarRec{}, err
@@ -246,22 +235,6 @@ func equalSigKeys(a, b []int64) bool {
 		}
 	}
 	return true
-}
-
-func decodeSigJSON(raw []byte, target any) error {
-	decoder := json.NewDecoder(bytes.NewReader(raw))
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(target); err != nil {
-		return err
-	}
-	var extra any
-	if err := decoder.Decode(&extra); err != io.EOF {
-		if err == nil {
-			return errors.New("trailing JSON data")
-		}
-		return err
-	}
-	return nil
 }
 
 var _ descterm.SigRepo = (*repoPgx)(nil)

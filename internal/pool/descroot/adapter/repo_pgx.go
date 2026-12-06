@@ -40,10 +40,6 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec descroot.RootRe
 }
 
 func (dao *daoPgx) GetRec(ctx context.Context, conn tx.Conn, descID identity.ADT) (descroot.RootRec, error) {
-	var stored struct {
-		DescRn int64
-		DescNs string
-	}
 	stored, err := db.QueryOne[struct {
 		DescRn int64
 		DescNs string

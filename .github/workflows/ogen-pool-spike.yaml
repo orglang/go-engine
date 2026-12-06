@@ -55,8 +55,10 @@ jobs:
       - name: Compile generated package
         working-directory: internal/pool/descterm/adapter/ogen_spike
         run: |
+          gofmt -w ./*.go
           go mod tidy
           go test ./...
+          go vet ./...
 
       - name: Commit generated sources
         run: |

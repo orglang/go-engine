@@ -2,6 +2,7 @@ package adapter
 
 import (
 	"github.com/labstack/echo/v5"
+	"orglang/go-engine/internal/lib/te"
 	"github.com/samber/do/v2"
 	"log/slog"
 	"orglang/go-engine/internal/adt/descroot"
@@ -69,6 +70,12 @@ var Package = do.Package(
 		}
 		return newControllerEcho(api, log), nil
 	}),
+ do.Lazy[Presenter](func(i do.Injector)(Presenter,error){
+  api,err:=do.Invoke[core.API](i);if err!=nil{return nil,err}
+  log,err:=do.Invoke[*slog.Logger](i);if err!=nil{return nil,err}
+  renderer,err:=newRendererStdlib(log);if err!=nil{return nil,err}
+  return newEchoPresenter(api,renderer,log),nil
+ }),
 )
 
 func RegisterRoutes(server *echo.Echo, i do.Injector) error {

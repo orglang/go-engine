@@ -14,7 +14,6 @@ import (
 	"orglang/go-engine/internal/proc/ent"
 	execcomm "orglang/go-engine/internal/proc/execcomm/adapter"
 	execeval "orglang/go-engine/internal/proc/execeval/adapter"
-	typedef "orglang/go-engine/internal/proc/typedef/adapter"
 )
 
 // Package is the process-domain composition boundary. It registers the
@@ -38,7 +37,6 @@ var Package = do.Package(
 	execeval.Package,
 	descterm.Package,
 	desctype.Package,
-	typedef.Package,
 )
 
 // RegisterRoutes resolves the process HTTP adapters and mounts the currently
@@ -56,7 +54,7 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err != nil {
 		return err
 	}
-	typeDefPresenter, err := do.Invoke[typedef.Presenter](i)
+	typeDefPresenter, err := do.Invoke[desctype.Presenter](i)
 	if err != nil {
 		return err
 	}
@@ -66,5 +64,5 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err := desctype.RegisterGeneratedRoutes(server, typeDefController); err != nil {
 		return err
 	}
-	return typedef.RegisterPresenterRoutes(server, typeDefPresenter)
+	return desctype.RegisterPresenterRoutes(server, typeDefPresenter)
 }

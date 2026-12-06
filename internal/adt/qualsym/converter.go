@@ -14,21 +14,21 @@ func ConvertFromString(value string) (ADT, error) {
 	parts := strings.Split(value, sep)
 	switch len(parts) {
 	case 1:
-		sym, err := symbol.ConvertFromString(parts[0])
+		name, err := symbol.ConvertFromString(parts[0])
 		if err != nil {
 			return ADT{}, err
 		}
-		return New(sym), nil
+		return New(name), nil
 	case 2:
 		qualifier, err := symbol.ConvertFromString(parts[0])
 		if err != nil {
 			return ADT{}, err
 		}
-		sym, err := symbol.ConvertFromString(parts[1])
+		name, err := symbol.ConvertFromString(parts[1])
 		if err != nil {
 			return ADT{}, err
 		}
-		return New(sym).Qualify(qualifier), nil
+		return New(name).Qualify(qualifier), nil
 	default:
 		return ADT{}, fmt.Errorf("invalid qualified symbol: %s", value)
 	}
@@ -36,11 +36,11 @@ func ConvertFromString(value string) (ADT, error) {
 
 // ConvertToString formats a qualified symbol.
 func ConvertToString(value ADT) string {
-	if value.sym == symbol.Zero {
+	if value.name == symbol.Zero {
 		panic("invalid value")
 	}
 	if !value.IsQualified() {
-		return symbol.ConvertToString(value.sym)
+		return symbol.ConvertToString(value.name)
 	}
-	return symbol.ConvertToString(value.qualifier) + sep + symbol.ConvertToString(value.sym)
+	return symbol.ConvertToString(value.qualifier) + sep + symbol.ConvertToString(value.name)
 }

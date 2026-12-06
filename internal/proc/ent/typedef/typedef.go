@@ -18,7 +18,7 @@ const (
 	// FieldExprCk holds the string denoting the expr_ck field in the database.
 	FieldExprCk = "expr_ck"
 	// Table holds the table name of the typedef in the database.
-	Table = "proc_type_defs"
+	Table = "proc_desc_types"
 )
 
 // Columns holds all SQL columns for typedef fields.

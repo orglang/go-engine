@@ -28,6 +28,7 @@ type GeneratedController interface {
 	CreateProcessTypeDefinition(*echo.Context, string, webapi.CreateProcessTypeDefinitionParams) error
 	GetProcessTypeDeclaration(*echo.Context, string) error
 	GetProcessTypeDefinition(*echo.Context, string, webapi.GetProcessTypeDefinitionParams) error
+	ModifyProcessTypeDefinition(*echo.Context, string, webapi.ModifyProcessTypeDefinitionParams) error
 }
 type controllerEcho struct {
 	api desctype.API

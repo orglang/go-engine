@@ -2,6 +2,8 @@ package adapter
 
 import (
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/execvar/core"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 )
@@ -10,10 +12,20 @@ import (
 // goverter:output:format assign-variable
 // goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
+// goverter:extend orglang/go-engine/internal/adt/symbol:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Data.*
 // goverter:extend DataToEvalSnap1
 var (
+	// goverter:map CommPh ChnlPH
+	// goverter:map TermQn TermQN
+	OgenEvalVarToCore func(ogenapi.AnyEvalVarSpec) (core.VarSpec, error)
+	// goverter:map TermQn TermQN
+	// goverter:map LiabVar LiabVar
+	// goverter:map AssetVars AssetVars
+	// goverter:extend OgenEvalVarToCore
+	OgenEvalSpecToCore func(ogenapi.AnyEvalSpec) (execeval.EvalSpec, error)
+
 	// goverter:map . RootRef
 	DataToEvalRec func(EvalRec) (execeval.EvalRec, error)
 	// goverter:autoMap RootRef

@@ -22,8 +22,8 @@ func init() {
 		for i, item := range source.Vars {
 			name, err := symbol.ConvertFromString(string(item.Name))
 			if err != nil {
-			return target, err
-		}
+				return target, err
+			}
 			target.Vars[i] = typevar.VarSpec{Name: name}
 		}
 		return target, nil

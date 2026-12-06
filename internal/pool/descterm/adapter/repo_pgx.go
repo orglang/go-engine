@@ -9,7 +9,7 @@ type repoPgx struct {
 	log *slog.Logger
 }
 
-func NewrepoPgx(log *slog.Logger) *repoPgx {
+func NewRepoPgx(log *slog.Logger) *repoPgx {
 	name := slog.String("name", reflect.TypeFor[repoPgx]().Name())
 	return &repoPgx{log: log.With(name)}
 }

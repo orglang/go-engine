@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
+	"orglang/go-engine/internal/adt/uniqsym"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 

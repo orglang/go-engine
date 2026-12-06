@@ -165,10 +165,10 @@ func (params CreateProcessTypeDefinitionParams) Validate() error {
 }
 
 func (params ModifyPoolTypeDefinitionParams) Validate() error {
- return validation.ValidateStruct(&params,validation.Field(&params.Rn,validation.Required,validation.Min(int64(1))))
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
 }
 func (params ModifyProcessTypeDefinitionParams) Validate() error {
- return validation.ValidateStruct(&params,validation.Field(&params.Rn,validation.Required,validation.Min(int64(1))))
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
 }
 func (dto PoolTypeModifyTypeDefinitionRequest) Validate() error { return dto.Expr.Validate() }
 func (dto ProcTypeModifyTypeDefinitionRequest) Validate() error { return dto.TypeExpr.Validate() }

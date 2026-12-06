@@ -27,7 +27,7 @@ type GeneratedController interface {
 	CreatePoolTypeDefinition(*echo.Context, string, webapi.CreatePoolTypeDefinitionParams) error
 	GetPoolTypeDeclaration(*echo.Context, string) error
 	GetPoolTypeDefinition(*echo.Context, string, webapi.GetPoolTypeDefinitionParams) error
- ModifyPoolTypeDefinition(*echo.Context, string, webapi.ModifyPoolTypeDefinitionParams) error
+	ModifyPoolTypeDefinition(*echo.Context, string, webapi.ModifyPoolTypeDefinitionParams) error
 }
 
 type controllerEcho struct {
@@ -117,17 +117,34 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context, descIDText st
 	return c.JSON(http.StatusCreated, webapi.PoolCreateTypeDefinitionResponse{TypeId: identity.ConvertToString(ref.TypeID), DescRef: descRefToGenerated(ref.RootRef)})
 }
 
-func (h *controllerEcho) ModifyPoolTypeDefinition(c *echo.Context,idText string,params webapi.ModifyPoolTypeDefinitionParams) error {
- id,err:=identity.ConvertFromString(idText);if err!=nil{return echo.NewHTTPError(http.StatusBadRequest,err.Error())}
- if err:=params.Validate();err!=nil{return echo.NewHTTPError(http.StatusBadRequest,err.Error())}
- var dto webapi.PoolTypeModifyTypeDefinitionRequest
- if err:=c.Bind(&dto);err!=nil{return echo.NewHTTPError(http.StatusBadRequest,err.Error())}
- if err:=dto.Validate();err!=nil{return echo.NewHTTPError(http.StatusBadRequest,err.Error())}
- expr,err:=poolTypeExprFromGenerated(dto.Expr);if err!=nil{return echo.NewHTTPError(http.StatusBadRequest,err.Error())}
- current,err:=h.api.RetrieveDefByID(c.Request().Context(),id);if err!=nil{return typeOperationError(err)}
- snap,err:=h.api.ModifyDef(c.Request().Context(),descroot.RootRef{DescID:current.DescID,DescRN:seqnum.ADT(params.Rn)},id,expr)
- if err!=nil{return typeOperationError(err)}
- return c.JSON(http.StatusOK,webapi.PoolTypeDefSnap{TypeId:identity.ConvertToString(snap.TypeID),DescRef:descRefToGenerated(snap.RootRef),Expr:poolTypeExprToGenerated(snap.TypeExpr)})
+func (h *controllerEcho) ModifyPoolTypeDefinition(c *echo.Context, idText string, params webapi.ModifyPoolTypeDefinitionParams) error {
+	id, err := identity.ConvertFromString(idText)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := params.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	var dto webapi.PoolTypeModifyTypeDefinitionRequest
+	if err := c.Bind(&dto); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := dto.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	expr, err := poolTypeExprFromGenerated(dto.Expr)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	current, err := h.api.RetrieveDefByID(c.Request().Context(), id)
+	if err != nil {
+		return typeOperationError(err)
+	}
+	snap, err := h.api.ModifyDef(c.Request().Context(), descroot.RootRef{DescID: current.DescID, DescRN: seqnum.ADT(params.Rn)}, id, expr)
+	if err != nil {
+		return typeOperationError(err)
+	}
+	return c.JSON(http.StatusOK, webapi.PoolTypeDefSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootRef), Expr: poolTypeExprToGenerated(snap.TypeExpr)})
 }
 
 func (h *controllerEcho) GetPoolTypeDeclaration(c *echo.Context, idText string) error {

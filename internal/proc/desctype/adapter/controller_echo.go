@@ -113,18 +113,35 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context, descIDText
 	}
 	return c.JSON(http.StatusCreated, webapi.ProcCreateTypeDefinitionResponse{TypeId: identity.ConvertToString(ref.TypeID), DescRef: descRefToGenerated(ref.RootRef)})
 }
-func (h *controllerEcho) ModifyProcessTypeDefinition(c *echo.Context,idText string,params webapi.ModifyProcessTypeDefinitionParams)error{
- id,err:=identity.ConvertFromString(idText);if err!=nil{return echo.NewHTTPError(http.StatusBadRequest,err.Error())}
- if err:=params.Validate();err!=nil{return echo.NewHTTPError(http.StatusBadRequest,err.Error())}
- var dto webapi.ProcTypeModifyTypeDefinitionRequest
- if err:=c.Bind(&dto);err!=nil{return echo.NewHTTPError(http.StatusBadRequest,err.Error())}
- if err:=dto.Validate();err!=nil{return echo.NewHTTPError(http.StatusBadRequest,err.Error())}
- expr,err:=exprSpecFromGenerated(dto.TypeExpr);if err!=nil{return echo.NewHTTPError(http.StatusBadRequest,err.Error())}
- current,err:=h.api.RetrieveDefByID(c.Request().Context(),id);if err!=nil{return typeOperationError(err)}
- snap,err:=h.api.ModifyDef(c.Request().Context(),descroot.RootRef{DescID:current.DescID,DescRN:seqnum.ADT(params.Rn)},id,expr)
- if err!=nil{return typeOperationError(err)}
- spec:=webapi.ProcTypeDefSpec{TypeName:symbol.ConvertToString(snap.TypeQN.Sym()),TypeExpr:exprSpecToGenerated(snap.TypeExpr)}
- return c.JSON(http.StatusOK,webapi.ProcTypeDefSnap{TypeId:identity.ConvertToString(snap.TypeID),DescRef:descRefToGenerated(snap.RootRef),Spec:spec})
+func (h *controllerEcho) ModifyProcessTypeDefinition(c *echo.Context, idText string, params webapi.ModifyProcessTypeDefinitionParams) error {
+	id, err := identity.ConvertFromString(idText)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := params.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	var dto webapi.ProcTypeModifyTypeDefinitionRequest
+	if err := c.Bind(&dto); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if err := dto.Validate(); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	expr, err := exprSpecFromGenerated(dto.TypeExpr)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	current, err := h.api.RetrieveDefByID(c.Request().Context(), id)
+	if err != nil {
+		return typeOperationError(err)
+	}
+	snap, err := h.api.ModifyDef(c.Request().Context(), descroot.RootRef{DescID: current.DescID, DescRN: seqnum.ADT(params.Rn)}, id, expr)
+	if err != nil {
+		return typeOperationError(err)
+	}
+	spec := webapi.ProcTypeDefSpec{TypeName: symbol.ConvertToString(snap.TypeQN.Sym()), TypeExpr: exprSpecToGenerated(snap.TypeExpr)}
+	return c.JSON(http.StatusOK, webapi.ProcTypeDefSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootRef), Spec: spec})
 }
 func (h *controllerEcho) GetProcessTypeDeclaration(c *echo.Context, idText string) error {
 	id, err := identity.ConvertFromString(idText)

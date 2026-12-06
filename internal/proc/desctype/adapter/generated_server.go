@@ -22,8 +22,14 @@ func RegisterGeneratedRoutes(e *echo.Echo, h GeneratedController) error {
 		}
 		return h.CreateProcessTypeDefinition(c, c.Param("descId"), webapi.CreateProcessTypeDefinitionParams{Rn: webapi.AnySeqnum(v)})
 	})
-	e.PATCH("/api/v1/processes/types/:id",func(c *echo.Context)error{v,err:=parseRevision(c);if err!=nil{return err};return h.ModifyProcessTypeDefinition(c,c.Param("id"),webapi.ModifyProcessTypeDefinitionParams{Rn:webapi.AnySeqnum(v)})})
- e.GET("/api/v1/processes/types/:id/declaration", func(c *echo.Context) error { return h.GetProcessTypeDeclaration(c, c.Param("id")) })
+	e.PATCH("/api/v1/processes/types/:id", func(c *echo.Context) error {
+		v, err := parseRevision(c)
+		if err != nil {
+			return err
+		}
+		return h.ModifyProcessTypeDefinition(c, c.Param("id"), webapi.ModifyProcessTypeDefinitionParams{Rn: webapi.AnySeqnum(v)})
+	})
+	e.GET("/api/v1/processes/types/:id/declaration", func(c *echo.Context) error { return h.GetProcessTypeDeclaration(c, c.Param("id")) })
 	e.GET("/api/v1/processes/types/:id", func(c *echo.Context) error {
 		return h.GetProcessTypeDefinition(c, c.Param("id"), webapi.GetProcessTypeDefinitionParams{})
 	})

@@ -53,3 +53,4 @@ sources = [
   ".mise/tasks/sources.toml",
 ]
 outputs = []
+cache = { enabled = true }

@@ -2,6 +2,9 @@
 lockfile = false
 experimental = true
 
+[settings.task]
+source_freshness_hash_contents = true
+
 [task_config.input_groups]
 common = [
   ".github/**",

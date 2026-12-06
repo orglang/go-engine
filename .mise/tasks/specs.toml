@@ -4,8 +4,7 @@ run = "npm install --prefix tsp --package-lock-only --ignore-scripts --no-audit 
 
 ["specs:generate"]
 description = "Generate OpenAPI from TypeSpec"
-dir = "tsp"
-run = "npm run build"
+run = "npm --prefix tsp run build"
 
 ["specs:format"]
 description = "Format TypeSpec sources"
@@ -49,3 +48,4 @@ sources = [
   ".mise/tasks/specs.toml",
 ]
 outputs = []
+cache = { enabled = true }

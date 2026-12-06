@@ -47,7 +47,7 @@ jobs:
           go test ./...
 
       - name: Upload generated sources
-        if: always() && hashFiles('${{ runner.temp }}/ogen-spike/**/*.go') != ''
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: ogen-1.27.0-generated

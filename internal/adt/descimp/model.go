@@ -14,8 +14,8 @@ type ImportRef struct {
 	ImportID identity.ADT
 }
 
-// Spec declares a source Description namespace and its local alias.
-type Spec struct {
+// ImportSpec declares a source Description namespace and its local alias.
+type ImportSpec struct {
 	DescNS    uniqsym.ADT
 	AliasName symbol.ADT
 }

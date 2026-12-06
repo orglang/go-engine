@@ -22,18 +22,18 @@ func TestNewRec(t *testing.T) {
 	importer := descroot.RootRec{DescRef: descroot.New(), DescNS: importerNS}
 	source := descroot.RootRec{DescRef: descroot.New(), DescNS: sourceNS}
 
-	got, err := NewRec(importer, source, Spec{DescNS: sourceNS, AliasName: "common"})
+	got, err := newRec(importer, source, ImportSpec{DescNS: sourceNS, AliasName: "common"})
 	if err != nil {
-		t.Fatalf("NewRec() error = %v", err)
+		t.Fatalf("newRec() error = %v", err)
 	}
 	if got.RootRef != importer.DescRef || got.DescRef != source.DescRef || got.ImportID.IsEmpty() {
-		t.Fatalf("NewRec() = %#v", got)
+		t.Fatalf("newRec() = %#v", got)
 	}
 	if want := importerNS.New("common"); !got.AliasQN.Equal(want) {
 		t.Fatalf("AliasQN = %s, want %s", got.AliasQN, want)
 	}
 
-	_, err = NewRec(importer, importer, Spec{DescNS: importerNS, AliasName: "self"})
+	_, err = newRec(importer, importer, ImportSpec{DescNS: importerNS, AliasName: "self"})
 	if !errors.Is(err, ErrSelfReference) {
 		t.Fatalf("self-import error = %v, want %v", err, ErrSelfReference)
 	}

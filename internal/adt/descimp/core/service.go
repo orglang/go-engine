@@ -33,7 +33,7 @@ func newImportRec(importer, importee descroot.RootRec, spec ImportSpec) (ImportR
 		return ImportRec{}, ErrSelfReference
 	}
 	if !importee.DescNS.Equal(spec.DescNS) {
-		return ImportRec{}, ErrSourceNamespaceMismatch
+		return ImportRec{}, ErrImporteeNamespaceMismatch
 	}
 
 	aliasQN := importer.DescNS.New(spec.AliasName)

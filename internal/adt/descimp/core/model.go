@@ -14,13 +14,13 @@ type ImportRef struct {
 	ImportID identity.ADT
 }
 
-// ImportSpec declares a source Description namespace and its local alias.
+// ImportSpec declares a importee Description namespace and its local alias.
 type ImportSpec struct {
 	DescNS    uniqsym.ADT
 	AliasName symbol.ADT
 }
 
-// ImportRec contains the import identity, resolved source Description, and local alias.
+// ImportRec contains the import identity, resolved importee Description, and local alias.
 type ImportRec struct {
 	ImportRef
 	DescRef descroot.RootRef

@@ -10,7 +10,7 @@ import (
 var (
 	ErrSelfReference           = errors.New("description cannot import itself")
 	ErrDoesNotExist             = errors.New("description import does not exist")
-	ErrSourceNamespaceMismatch = errors.New("resolved Description namespace does not match import specification")
+	ErrImporteeNamespaceMismatch = errors.New("resolved Description namespace does not match import specification")
 )
 
 func DoesNotExist(aliasQN uniqsym.ADT) error {

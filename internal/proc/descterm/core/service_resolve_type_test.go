@@ -11,15 +11,15 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-type resolveDescRootRepo struct{ source descroot.RootRec }
+type resolveDescRootRepo struct{ importee descroot.RootRec }
 
 func (r resolveDescRootRepo) AddRec(context.Context, tx.Conn, descroot.RootRec) error {
 	panic("unexpected AddRec")
 }
 
 func (r resolveDescRootRepo) GetRecByID(_ context.Context, _ tx.Conn, id identity.ADT) (descroot.RootRec, error) {
-	if id == r.source.DescRef.DescID {
-		return r.source, nil
+	if id == r.importee.DescRef.DescID {
+		return r.importee, nil
 	}
 	panic("unexpected GetRecByID")
 }
@@ -52,18 +52,18 @@ func TestResolveTypeQNs(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	sourceNS, err := uniqsym.ConvertFromString("org.shared")
+	importeeNS, err := uniqsym.ConvertFromString("org.shared")
 	if err != nil {
 		t.Fatal(err)
 	}
 
 	aliasQN := consumerNS.New("shared")
-	sourceRef := descroot.New()
+	importeeRef := descroot.New()
 	root := descroot.RootRec{DescRef: descroot.New(), DescNS: consumerNS}
-	source := descroot.RootRec{DescRef: sourceRef, DescNS: sourceNS}
+	importee := descroot.RootRec{DescRef: importeeRef, DescNS: importeeNS}
 	svc := service{
-		descRootRepo: resolveDescRootRepo{source: source},
-		descImpRepo:  resolveDescImpRepo{importRec: descimp.ImportRec{DescRef: sourceRef, AliasQN: aliasQN}},
+		descRootRepo: resolveDescRootRepo{importee: importee},
+		descImpRepo:  resolveDescImpRepo{importRec: descimp.ImportRec{DescRef: importeeRef, AliasQN: aliasQN}},
 	}
 
 	localQN := descroot.TypeQN(consumerNS, "Local")
@@ -76,9 +76,9 @@ func TestResolveTypeQNs(t *testing.T) {
 		t.Fatalf("local Type resolution = %#v", resolved[localQN])
 	}
 
-	wantImportedQN := descroot.TypeQN(sourceNS, "Provider")
-	if !resolved[importedQN].QN.Equal(wantImportedQN) || resolved[importedQN].DescID != sourceRef.DescID {
-		t.Fatalf("imported Type resolution = %#v, want QN %s and Description %s", resolved[importedQN], uniqsym.ConvertToString(wantImportedQN), sourceRef.DescID)
+	wantImportedQN := descroot.TypeQN(importeeNS, "Provider")
+	if !resolved[importedQN].QN.Equal(wantImportedQN) || resolved[importedQN].DescID != importeeRef.DescID {
+		t.Fatalf("imported Type resolution = %#v, want QN %s and Description %s", resolved[importedQN], uniqsym.ConvertToString(wantImportedQN), importeeRef.DescID)
 	}
 	if len(queryQNs) != 2 || !queryQNs[0].Equal(localQN) || !queryQNs[1].Equal(wantImportedQN) {
 		t.Fatalf("queryQNs = %v, want local and resolved imported Type QNs", queryQNs)

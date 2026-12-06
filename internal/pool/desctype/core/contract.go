@@ -2,12 +2,13 @@ package core
 
 import (
  "context"
- contkey "orglang/go-engine/internal/adt/contkey/core"
  "orglang/go-engine/internal/adt/descroot"
  identity "orglang/go-engine/internal/adt/identity/core"
+ "orglang/go-engine/internal/adt/symbol"
  typesig "orglang/go-engine/internal/adt/typesig/core"
  "orglang/go-engine/internal/adt/uniqsym"
  "orglang/go-engine/internal/lib/tx"
+ contkey "orglang/go-engine/internal/adt/contkey/core"
 )
 
 type API interface {
@@ -18,7 +19,9 @@ type API interface {
  RetrieveDecSnapByID(context.Context, identity.ADT) (DecSnap, error)
  RetrieveDecSnapByQN(context.Context, uniqsym.ADT) (DecSnap, error)
  RetrieveDecSnapsByIDs(context.Context, []identity.ADT) ([]DecSnap, error)
- RetrieveSigByCK(context.Context, contkey.ADT) (typesig.SigRec, error)
+ CreateDef(context.Context, descroot.RootRef, symbol.ADT, ExprSpec) (TypeRef, error)
+ RetrieveDefByID(context.Context, identity.ADT) (DefRec, error)
+ RetrieveDefSpecByID(context.Context, identity.ADT) (DefSpec, error)
 }
 type TypeRepo interface {
  GetTypeByQN(context.Context, tx.Conn, uniqsym.ADT) (TypeRec, error)

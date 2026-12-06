@@ -28,7 +28,7 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
    if !errors.Is(err, ErrTypeMissing) { return err }
    typeRec = TypeRec{TypeRef:TypeRef{RootRef:root.DescRef, TypeID:identity.New()}, TypeQN:typeQN, SigCK:option.None[contkey.ADT](), ExprCK:option.None[contkey.ADT]()}
    if err := s.typeRepo.AddType(txCtx, conn, typeRec); err != nil { return err }
-  } else if typeRec.DescID != root.DescID {
+  } else if typeRec.DescID != root.DescRef.DescID {
    return fmt.Errorf("%w: %v belongs to another description", ErrTypeMissing, typeQN)
   }
   if !typeRec.SigCK.IsEmpty() { return fmt.Errorf("%w: %v", ErrAlreadyExists, typeRec.TypeID) }

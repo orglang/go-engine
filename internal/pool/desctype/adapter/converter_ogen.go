@@ -7,23 +7,10 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
-	"orglang/go-engine/internal/adt/typevar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 )
-
-func poolSigSpecFromOgen(dto ogenapi.PoolTypeSigSpec) (typesig.SigSpec, error) {
-	name, err := symbol.ConvertFromString(string(dto.TypeName))
-	if err != nil { return typesig.SigSpec{}, err }
-	vars := make([]typevar.VarSpec, len(dto.Vars))
-	for i, v := range dto.Vars {
-		n, e := symbol.ConvertFromString(string(v.Name))
-		if e != nil { return typesig.SigSpec{}, fmt.Errorf("vars[%d]: %w", i, e) }
-		vars[i] = typevar.VarSpec{Name: n}
-	}
-	return typesig.SigSpec{TypeName: name, Vars: vars}, nil
-}
 
 func poolSigSpecToOgen(sig typesig.SigRec) ogenapi.PoolTypeSigSpec {
 	vars := make([]ogenapi.AnyTypeVarSpec, len(sig.Vars))

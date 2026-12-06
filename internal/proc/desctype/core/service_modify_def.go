@@ -16,9 +16,9 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
  current,err:=tx.Implicit(ctx,s.transactor,func(txCtx context.Context,conn tx.Conn)(currentState,error){
   rec,e:=s.defRepo.GetDefByRef(txCtx,conn,TypeRef{RootRef:expectedRoot,TypeID:id})
   if e!=nil{return currentState{},e}
-  if rec.DescRN!=expectedRoot.DescRN{return DefRec{},nil,descroot.ErrConcurrentModification}
+  if rec.DescRN!=expectedRoot.DescRN{return currentState{},descroot.ErrConcurrentModification}
   old,e:=s.exprRepo.GetExprByCK(txCtx,conn,rec.ExprCK)
-  if e!=nil{return DefRec{},nil,e}
+  if e!=nil{return currentState{},e}
   return currentState{rec:rec,spec:old},nil
  })
  if err!=nil{return DefSnap{},err}

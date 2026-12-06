@@ -42,6 +42,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	descID, descRN := createPoolDescription(t, client, descNS)
 
 	// A Definition belongs to an existing logical Type and therefore follows its Declaration.
+	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	createdTypeDec, err := client.CreatePoolTypeDeclaration(t.Context(), descID, &harness.CreatePoolTypeDeclarationParams{Rn: descRN}, harness.CreatePoolTypeDeclarationJSONRequestBody{
 		Spec: harness.PoolTypeSigSpec{TypeName: "Provider", Vars: []harness.AnyTypeVarSpec{}},
 	})

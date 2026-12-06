@@ -41,6 +41,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
 	descID, descRN := createProcessDescription(t, client, descNS)
 
+	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	createdTypeDec, err := client.CreateProcessTypeDeclaration(t.Context(), descID, &harness.CreateProcessTypeDeclarationParams{Rn: descRN}, harness.CreateProcessTypeDeclarationJSONRequestBody{
 		Spec: harness.ProcTypeSigSpec{TypeName: "Provider", Vars: []harness.AnyTypeVarSpec{}},
 	})

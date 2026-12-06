@@ -23,13 +23,14 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
 	}
 	var createdRef TypeRef
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
-			return err
-		}
 		root, err := s.descRootRepo.GetRec(txCtx, conn, rootRef.DescID)
 		if err != nil {
 			return err
 		}
+		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
+			return err
+		}
+		root.DescRef.DescRN = rootRef.DescRN.Next()
 		typeQN := descroot.TypeQN(root.DescNS, sigRec.TypeName)
 		typeRec, err := s.typeRepo.GetTypeByQN(txCtx, conn, typeQN)
 		if err != nil {

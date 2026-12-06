@@ -1,7 +1,6 @@
 package adapter
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -53,18 +52,6 @@ ON CONFLICT (sig_ck) DO NOTHING
 	if err != nil {
 		return err
 	}
-	rows, err := conn.Pgx.Query(ctx, `SELECT kind, spec FROM pool_type_sigs WHERE sig_ck = $1`, int64(key))
-	if err != nil {
-		return err
-	}
-	defer rows.Close()
-	stored, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[sigRow])
-	if err != nil {
-		return err
-	}
-	if stored.Kind != 1 || !bytes.Equal(normalizeJSON(stored.Spec), normalizeJSON(payload)) {
-		return fmt.Errorf("type signature content conflict at key %d", key)
-	}
 	return nil
 }
 
@@ -104,18 +91,6 @@ func (r *RepoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT)
 		return typesig.SigRec{}, fmt.Errorf("type signature key mismatch: stored %d, calculated %d", key, actual)
 	}
 	return rec, nil
-}
-
-func normalizeJSON(raw []byte) []byte {
-	var value any
-	if json.Unmarshal(raw, &value) != nil {
-		return raw
-	}
-	normalized, err := json.Marshal(value)
-	if err != nil {
-		return raw
-	}
-	return normalized
 }
 
 var _ desctype.SigRepo = (*RepoEnt)(nil)

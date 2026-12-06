@@ -12,24 +12,25 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
  exprRec,err:=ConvertSpecToRec(spec)
  if err!=nil{return DefSnap{},err}
  newCK:=exprRec.Key()
- current,oldSpec,err:=tx.Implicit(ctx,s.transactor,func(txCtx context.Context,conn tx.Conn)(DefRec,ExprSpec,error){
+ type currentState struct { rec DefRec; spec ExprSpec }
+ current,err:=tx.Implicit(ctx,s.transactor,func(txCtx context.Context,conn tx.Conn)(currentState,error){
   rec,e:=s.defRepo.GetDefByRef(txCtx,conn,TypeRef{RootRef:expectedRoot,TypeID:id})
-  if e!=nil{return DefRec{},nil,e}
+  if e!=nil{return currentState{},e}
   if rec.DescRN!=expectedRoot.DescRN{return DefRec{},nil,descroot.ErrConcurrentModification}
   old,e:=s.exprRepo.GetExprByCK(txCtx,conn,rec.ExprCK)
   if e!=nil{return DefRec{},nil,e}
-  return rec,old,nil
+  return currentState{rec:rec,spec:old},nil
  })
  if err!=nil{return DefSnap{},err}
- if current.ExprCK==newCK{return DefSnap{DefRec:current,TypeExpr:oldSpec},nil}
+ if current.rec.ExprCK==newCK{return DefSnap{DefRec:current.rec,TypeExpr:current.spec},nil}
  var updated DefRec
  err=s.transactor.ExplicitTx(ctx,func(txCtx context.Context,conn tx.Conn)error{
   if e:=s.descRootRepo.TouchRef(txCtx,conn,expectedRoot);e!=nil{return e}
   root,e:=s.descRootRepo.GetRec(txCtx,conn,expectedRoot.DescID)
   if e!=nil{return e}
   if e=s.exprRepo.AddExpr(txCtx,conn,spec);e!=nil{return e}
-  updated=DefRec{TypeRef:TypeRef{RootRef:root.DescRef,TypeID:id},TypeQN:current.TypeQN,ExprCK:newCK}
-  return s.defRepo.SetDef(txCtx,conn,updated,current.ExprCK)
+  updated=DefRec{TypeRef:TypeRef{RootRef:root.DescRef,TypeID:id},TypeQN:current.rec.TypeQN,ExprCK:newCK}
+  return s.defRepo.SetDef(txCtx,conn,updated,current.rec.ExprCK)
  })
  if err!=nil{return DefSnap{},fmt.Errorf("modify Type Definition: %w",err)}
  return DefSnap{DefRec:updated,TypeExpr:spec},nil

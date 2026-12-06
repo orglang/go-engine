@@ -1,6 +1,7 @@
 ["sources:generate"]
 description = "Generate source artifacts"
 run = [
+  # Persistence adapters are hand-written; no ORM code generation is required.
   # Generate the shared test client first: Goverter loads ./... and needs
   # this package to exist even on a clean checkout.
   "oapi-codegen -config test/harness/client.gen.yaml openapi/openapi.yaml",

@@ -25,7 +25,7 @@ type defRow struct {
 
 func (r *RepoEnt) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec) error {
 	tag, err := conn.Pgx.Exec(ctx, `
-UPDATE pool_type_defs
+UPDATE pool_desc_types
 SET expr_ck = $1
 WHERE type_id = $2 AND desc_id = $3
 `, int64(rec.ExprCK), rec.TypeID.String(), rec.DescID.String())
@@ -44,7 +44,7 @@ func (r *RepoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref desctype.Ty
 	}
 	rows, err := conn.Pgx.Query(ctx, `
 SELECT td.type_id, td.desc_id, dr.desc_rn, db.desc_qn::text AS type_qn, td.expr_ck
-FROM pool_type_defs td
+FROM pool_desc_types td
 JOIN pool_desc_roots dr ON dr.desc_id = td.desc_id
 JOIN pool_desc_binds db ON db.desc_id = td.type_id AND db.kind = 1
 WHERE td.type_id = $1 AND td.desc_id = $2 AND td.expr_ck IS NOT NULL

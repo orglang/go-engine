@@ -68,7 +68,7 @@ func (dao *daoEnt) GetRecsByQNs(ctx context.Context, conn tx.Conn, typeQNs []uni
 	}
 	const query = `
 SELECT db.desc_qn AS type_qn, td.type_id, td.desc_id, dr.desc_rn AS desc_rn, td.expr_ck
-FROM pool_type_defs AS td
+FROM pool_desc_types AS td
 JOIN pool_desc_roots AS dr
     ON dr.desc_id = td.desc_id
 JOIN pool_desc_binds AS db

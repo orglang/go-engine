@@ -228,20 +228,20 @@ func (dao *daoEnt) GetRecsByQNs(ctx context.Context, conn tx.Conn, qns []uniqsym
 const (
 	selectRecByQN = `
 SELECT db.desc_qn AS type_qn, td.type_id, td.desc_id, td.expr_ck, dr.desc_rn AS desc_rn
-FROM proc_type_defs AS td
+FROM proc_desc_types AS td
 JOIN proc_desc_roots AS dr ON dr.desc_id = td.desc_id
 JOIN proc_desc_binds AS db ON db.desc_id = td.type_id
 WHERE db.desc_qn = $1
 `
 	selectRecByID = `
 SELECT db.desc_qn AS type_qn, td.type_id, td.desc_id, td.expr_ck, dr.desc_rn AS desc_rn
-FROM proc_type_defs AS td
+FROM proc_desc_types AS td
 JOIN proc_desc_roots AS dr ON dr.desc_id = td.desc_id
 JOIN proc_desc_binds AS db ON db.desc_id = td.type_id
 WHERE td.type_id = $1
 `
 	selectIDs = `
 SELECT td.type_id
-FROM proc_type_defs AS td
+FROM proc_desc_types AS td
 `
 )

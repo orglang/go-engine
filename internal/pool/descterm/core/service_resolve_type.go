@@ -17,20 +17,20 @@ type resolvedTypeQN struct {
 	DescID identity.ADT
 }
 
-func (s *service) resolveTypeQNs(ctx context.Context, conn tx.Conn, root descroot.RootRec, refs []qualsym.ADT) (map[qualsym.ADT]resolvedTypeQN, []uniqsym.ADT, error) {
-	resolved := make(map[qualsym.ADT]resolvedTypeQN, len(refs))
-	resolvedQNs := make([]uniqsym.ADT, 0, len(refs))
-	for _, ref := range refs {
-		if existing, ok := resolved[ref]; ok {
+func (s *service) resolveTypeQNs(ctx context.Context, conn tx.Conn, root descroot.RootRec, typeQNs []qualsym.ADT) (map[qualsym.ADT]resolvedTypeQN, []uniqsym.ADT, error) {
+	resolved := make(map[qualsym.ADT]resolvedTypeQN, len(typeQNs))
+	resolvedQNs := make([]uniqsym.ADT, 0, len(typeQNs))
+	for _, typeQN := range typeQNs {
+		if existing, ok := resolved[typeQN]; ok {
 			resolvedQNs = append(resolvedQNs, existing.QN)
 			continue
 		}
 
 		scope := resolvedTypeQN{
-			QN:     descroot.TypeQN(root.DescNS, ref.Name()),
+			QN:     descroot.TypeQN(root.DescNS, typeQN.Name()),
 			DescID: root.DescRef.DescID,
 		}
-		if qualifier := ref.Qualifier(); qualifier != symbol.Zero {
+		if qualifier := typeQN.Qualifier(); qualifier != symbol.Zero {
 			aliasQN := root.DescNS.New(qualifier)
 			importRec, err := s.descImpRepo.GetImportRecByAliasQN(ctx, conn, aliasQN)
 			if err != nil {
@@ -41,11 +41,11 @@ func (s *service) resolveTypeQNs(ctx context.Context, conn tx.Conn, root descroo
 				return nil, nil, fmt.Errorf("resolve imported Description %s: %w", importRec.ImporteeRef.DescID, err)
 			}
 			scope = resolvedTypeQN{
-				QN:     descroot.TypeQN(importeeRoot.DescNS, ref.Name()),
+				QN:     descroot.TypeQN(importeeRoot.DescNS, typeQN.Name()),
 				DescID: importRec.ImporteeRef.DescID,
 			}
 		}
-		resolved[ref] = scope
+		resolved[typeQN] = scope
 		resolvedQNs = append(resolvedQNs, scope.QN)
 	}
 	return resolved, resolvedQNs, nil

@@ -21,6 +21,7 @@ var (
 // goverter:variables
 // goverter:output:format assign-variable
 // goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
+// goverter:extend OgenUniqsymToCore
 // goverter:extend OgenEvalVarToCore
 var (
 	// goverter:map TermQn TermQN

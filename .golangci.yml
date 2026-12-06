@@ -123,9 +123,6 @@ linters:
 formatters:
   exclusions:
     generated: strict
-    paths:
-      - internal/pool/ent/
-      - internal/proc/ent/
 
 issues:
   max-issues-per-linter: 0

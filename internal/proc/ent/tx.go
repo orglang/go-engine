@@ -26,8 +26,6 @@ type Tx struct {
 	TermExpr *TermExprClient
 	// TermSig is the client for interacting with the TermSig builders.
 	TermSig *TermSigClient
-	// TypeDef is the client for interacting with the TypeDef builders.
-	TypeDef *TypeDefClient
 	// TypeExpr is the client for interacting with the TypeExpr builders.
 	TypeExpr *TypeExprClient
 	// TypeSig is the client for interacting with the TypeSig builders.
@@ -170,7 +168,6 @@ func (tx *Tx) init() {
 	tx.ExecEval = NewExecEvalClient(tx.config)
 	tx.TermExpr = NewTermExprClient(tx.config)
 	tx.TermSig = NewTermSigClient(tx.config)
-	tx.TypeDef = NewTypeDefClient(tx.config)
 	tx.TypeExpr = NewTypeExprClient(tx.config)
 	tx.TypeSig = NewTypeSigClient(tx.config)
 }

@@ -18,7 +18,6 @@ import (
 	"orglang/go-engine/internal/proc/ent/execeval"
 	"orglang/go-engine/internal/proc/ent/termexpr"
 	"orglang/go-engine/internal/proc/ent/termsig"
-	"orglang/go-engine/internal/proc/ent/typedef"
 	"orglang/go-engine/internal/proc/ent/typeexpr"
 	"orglang/go-engine/internal/proc/ent/typesig"
 
@@ -46,8 +45,6 @@ type Client struct {
 	TermExpr *TermExprClient
 	// TermSig is the client for interacting with the TermSig builders.
 	TermSig *TermSigClient
-	// TypeDef is the client for interacting with the TypeDef builders.
-	TypeDef *TypeDefClient
 	// TypeExpr is the client for interacting with the TypeExpr builders.
 	TypeExpr *TypeExprClient
 	// TypeSig is the client for interacting with the TypeSig builders.
@@ -70,7 +67,6 @@ func (c *Client) init() {
 	c.ExecEval = NewExecEvalClient(c.config)
 	c.TermExpr = NewTermExprClient(c.config)
 	c.TermSig = NewTermSigClient(c.config)
-	c.TypeDef = NewTypeDefClient(c.config)
 	c.TypeExpr = NewTypeExprClient(c.config)
 	c.TypeSig = NewTypeSigClient(c.config)
 }
@@ -172,7 +168,6 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 		ExecEval: NewExecEvalClient(cfg),
 		TermExpr: NewTermExprClient(cfg),
 		TermSig:  NewTermSigClient(cfg),
-		TypeDef:  NewTypeDefClient(cfg),
 		TypeExpr: NewTypeExprClient(cfg),
 		TypeSig:  NewTypeSigClient(cfg),
 	}, nil
@@ -201,7 +196,6 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 		ExecEval: NewExecEvalClient(cfg),
 		TermExpr: NewTermExprClient(cfg),
 		TermSig:  NewTermSigClient(cfg),
-		TypeDef:  NewTypeDefClient(cfg),
 		TypeExpr: NewTypeExprClient(cfg),
 		TypeSig:  NewTypeSigClient(cfg),
 	}, nil
@@ -234,7 +228,7 @@ func (c *Client) Close() error {
 func (c *Client) Use(hooks ...Hook) {
 	for _, n := range []interface{ Use(...Hook) }{
 		c.DescBind, c.DescRoot, c.DescTerm, c.ExecComm, c.ExecEval, c.TermExpr,
-		c.TermSig, c.TypeDef, c.TypeExpr, c.TypeSig,
+		c.TermSig, c.TypeExpr, c.TypeSig,
 	} {
 		n.Use(hooks...)
 	}
@@ -245,7 +239,7 @@ func (c *Client) Use(hooks ...Hook) {
 func (c *Client) Intercept(interceptors ...Interceptor) {
 	for _, n := range []interface{ Intercept(...Interceptor) }{
 		c.DescBind, c.DescRoot, c.DescTerm, c.ExecComm, c.ExecEval, c.TermExpr,
-		c.TermSig, c.TypeDef, c.TypeExpr, c.TypeSig,
+		c.TermSig, c.TypeExpr, c.TypeSig,
 	} {
 		n.Intercept(interceptors...)
 	}
@@ -268,8 +262,6 @@ func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 		return c.TermExpr.mutate(ctx, m)
 	case *TermSigMutation:
 		return c.TermSig.mutate(ctx, m)
-	case *TypeDefMutation:
-		return c.TypeDef.mutate(ctx, m)
 	case *TypeExprMutation:
 		return c.TypeExpr.mutate(ctx, m)
 	case *TypeSigMutation:
@@ -1210,139 +1202,6 @@ func (c *TermSigClient) mutate(ctx context.Context, m *TermSigMutation) (Value, 
 	}
 }
 
-// TypeDefClient is a client for the TypeDef schema.
-type TypeDefClient struct {
-	config
-}
-
-// NewTypeDefClient returns a client for the TypeDef from the given config.
-func NewTypeDefClient(c config) *TypeDefClient {
-	return &TypeDefClient{config: c}
-}
-
-// Use adds a list of mutation hooks to the hooks stack.
-// A call to `Use(f, g, h)` equals to `typedef.Hooks(f(g(h())))`.
-func (c *TypeDefClient) Use(hooks ...Hook) {
-	c.hooks.TypeDef = append(c.hooks.TypeDef, hooks...)
-}
-
-// Intercept adds a list of query interceptors to the interceptors stack.
-// A call to `Intercept(f, g, h)` equals to `typedef.Intercept(f(g(h())))`.
-func (c *TypeDefClient) Intercept(interceptors ...Interceptor) {
-	c.inters.TypeDef = append(c.inters.TypeDef, interceptors...)
-}
-
-// Create returns a builder for creating a TypeDef entity.
-func (c *TypeDefClient) Create() *TypeDefCreate {
-	mutation := newTypeDefMutation(c.config, OpCreate)
-	return &TypeDefCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// CreateBulk returns a builder for creating a bulk of TypeDef entities.
-func (c *TypeDefClient) CreateBulk(builders ...*TypeDefCreate) *TypeDefCreateBulk {
-	return &TypeDefCreateBulk{config: c.config, builders: builders}
-}
-
-// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
-// a builder and applies setFunc on it.
-func (c *TypeDefClient) MapCreateBulk(slice any, setFunc func(*TypeDefCreate, int)) *TypeDefCreateBulk {
-	rv := reflect.ValueOf(slice)
-	if rv.Kind() != reflect.Slice {
-		return &TypeDefCreateBulk{err: fmt.Errorf("calling to TypeDefClient.MapCreateBulk with wrong type %T, need slice", slice)}
-	}
-	builders := make([]*TypeDefCreate, rv.Len())
-	for i := 0; i < rv.Len(); i++ {
-		builders[i] = c.Create()
-		setFunc(builders[i], i)
-	}
-	return &TypeDefCreateBulk{config: c.config, builders: builders}
-}
-
-// Update returns an update builder for TypeDef.
-func (c *TypeDefClient) Update() *TypeDefUpdate {
-	mutation := newTypeDefMutation(c.config, OpUpdate)
-	return &TypeDefUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// UpdateOne returns an update builder for the given entity.
-func (c *TypeDefClient) UpdateOne(_m *TypeDef) *TypeDefUpdateOne {
-	mutation := newTypeDefMutation(c.config, OpUpdateOne, withTypeDef(_m))
-	return &TypeDefUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// UpdateOneID returns an update builder for the given id.
-func (c *TypeDefClient) UpdateOneID(id string) *TypeDefUpdateOne {
-	mutation := newTypeDefMutation(c.config, OpUpdateOne, withTypeDefID(id))
-	return &TypeDefUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// Delete returns a delete builder for TypeDef.
-func (c *TypeDefClient) Delete() *TypeDefDelete {
-	mutation := newTypeDefMutation(c.config, OpDelete)
-	return &TypeDefDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// DeleteOne returns a builder for deleting the given entity.
-func (c *TypeDefClient) DeleteOne(_m *TypeDef) *TypeDefDeleteOne {
-	return c.DeleteOneID(_m.ID)
-}
-
-// DeleteOneID returns a builder for deleting the given entity by its id.
-func (c *TypeDefClient) DeleteOneID(id string) *TypeDefDeleteOne {
-	builder := c.Delete().Where(typedef.ID(id))
-	builder.mutation.id = &id
-	builder.mutation.op = OpDeleteOne
-	return &TypeDefDeleteOne{builder}
-}
-
-// Query returns a query builder for TypeDef.
-func (c *TypeDefClient) Query() *TypeDefQuery {
-	return &TypeDefQuery{
-		config: c.config,
-		ctx:    &QueryContext{Type: TypeTypeDef},
-		inters: c.Interceptors(),
-	}
-}
-
-// Get returns a TypeDef entity by its id.
-func (c *TypeDefClient) Get(ctx context.Context, id string) (*TypeDef, error) {
-	return c.Query().Where(typedef.ID(id)).Only(ctx)
-}
-
-// GetX is like Get, but panics if an error occurs.
-func (c *TypeDefClient) GetX(ctx context.Context, id string) *TypeDef {
-	obj, err := c.Get(ctx, id)
-	if err != nil {
-		panic(err)
-	}
-	return obj
-}
-
-// Hooks returns the client hooks.
-func (c *TypeDefClient) Hooks() []Hook {
-	return c.hooks.TypeDef
-}
-
-// Interceptors returns the client interceptors.
-func (c *TypeDefClient) Interceptors() []Interceptor {
-	return c.inters.TypeDef
-}
-
-func (c *TypeDefClient) mutate(ctx context.Context, m *TypeDefMutation) (Value, error) {
-	switch m.Op() {
-	case OpCreate:
-		return (&TypeDefCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
-	case OpUpdate:
-		return (&TypeDefUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
-	case OpUpdateOne:
-		return (&TypeDefUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
-	case OpDelete, OpDeleteOne:
-		return (&TypeDefDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
-	default:
-		return nil, fmt.Errorf("ent: unknown TypeDef mutation op: %q", m.Op())
-	}
-}
-
 // TypeExprClient is a client for the TypeExpr schema.
 type TypeExprClient struct {
 	config
@@ -1612,11 +1471,11 @@ func (c *TypeSigClient) mutate(ctx context.Context, m *TypeSigMutation) (Value, 
 // hooks and interceptors per client, for fast access.
 type (
 	hooks struct {
-		DescBind, DescRoot, DescTerm, ExecComm, ExecEval, TermExpr, TermSig, TypeDef,
-		TypeExpr, TypeSig []ent.Hook
+		DescBind, DescRoot, DescTerm, ExecComm, ExecEval, TermExpr, TermSig, TypeExpr,
+		TypeSig []ent.Hook
 	}
 	inters struct {
-		DescBind, DescRoot, DescTerm, ExecComm, ExecEval, TermExpr, TermSig, TypeDef,
-		TypeExpr, TypeSig []ent.Interceptor
+		DescBind, DescRoot, DescTerm, ExecComm, ExecEval, TermExpr, TermSig, TypeExpr,
+		TypeSig []ent.Interceptor
 	}
 )

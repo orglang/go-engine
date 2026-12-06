@@ -12,8 +12,8 @@ import (
 
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
+	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
- typesig "orglang/go-engine/internal/adt/typesig/core"
 	webapi "orglang/go-engine/internal/app/web/api"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
@@ -69,11 +69,17 @@ func (p *echoPresenter) PostOne(c *echo.Context) error {
 		return err
 	}
 	expr, err := exprSpecFromGenerated(dto.TypeExpr)
-	if err != nil { return err }
-	decRef, err := p.api.CreateDec(ctx, descriptionRef, typesig.SigSpec{TypeName:name})
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
+	decRef, err := p.api.CreateDec(ctx, descriptionRef, typesig.SigSpec{TypeName: name})
+	if err != nil {
+		return err
+	}
 	defRef, err := p.api.CreateDef(ctx, decRef.RootRef, name, expr)
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	snap, err := p.api.RetrieveDefSnapByID(ctx, defRef.TypeID)
 	if err != nil {
 		return err

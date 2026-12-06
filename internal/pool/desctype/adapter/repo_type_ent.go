@@ -69,15 +69,19 @@ WHERE bind.desc_qn=$1::ltree
 	return rec, nil
 }
 
-
 func (r *RepoEnt) GetTypesByQNs(ctx context.Context, conn tx.Conn, qns []uniqsym.ADT) (map[uniqsym.ADT]desctype.TypeRec, error) {
- result:=make(map[uniqsym.ADT]desctype.TypeRec,len(qns))
- for _,qn:=range qns {
-  rec,err:=r.GetTypeByQN(ctx,conn,qn)
-  if err!=nil { if errors.Is(err,desctype.ErrTypeMissing) { continue }; return nil,err }
-  result[qn]=rec
- }
- return result,nil
+	result := make(map[uniqsym.ADT]desctype.TypeRec, len(qns))
+	for _, qn := range qns {
+		rec, err := r.GetTypeByQN(ctx, conn, qn)
+		if err != nil {
+			if errors.Is(err, desctype.ErrTypeMissing) {
+				continue
+			}
+			return nil, err
+		}
+		result[qn] = rec
+	}
+	return result, nil
 }
 
 func (r *RepoEnt) AddType(ctx context.Context, conn tx.Conn, rec desctype.TypeRec) error {
@@ -92,16 +96,24 @@ func (r *RepoEnt) AddType(ctx context.Context, conn tx.Conn, rec desctype.TypeRe
 	return nil
 }
 
-
-func (r *RepoEnt) GetTypeIDs(ctx context.Context, conn tx.Conn) ([]identity.ADT,error) {
- rows,err:=conn.Pgx.Query(ctx,`SELECT type_id FROM pool_desc_types`)
- if err!=nil{return nil,err}
- defer rows.Close()
- values,err:=pgx.CollectRows(rows,pgx.RowTo[string])
- if err!=nil{return nil,err}
- ids:=make([]identity.ADT,len(values))
- for i,value:=range values { ids[i],err=identity.ConvertFromString(value);if err!=nil{return nil,err} }
- return ids,nil
+func (r *RepoEnt) GetTypeIDs(ctx context.Context, conn tx.Conn) ([]identity.ADT, error) {
+	rows, err := conn.Pgx.Query(ctx, `SELECT type_id FROM pool_desc_types`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	values, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err != nil {
+		return nil, err
+	}
+	ids := make([]identity.ADT, len(values))
+	for i, value := range values {
+		ids[i], err = identity.ConvertFromString(value)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return ids, nil
 }
 
 var _ desctype.TypeRepo = (*RepoEnt)(nil)

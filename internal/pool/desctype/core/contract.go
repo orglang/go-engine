@@ -13,7 +13,7 @@ import (
 
 type API interface {
 	CreateDescription(context.Context, uniqsym.ADT) (descroot.RootRef, error)
- RetrieveTypeIDs(context.Context) ([]identity.ADT, error)
+	RetrieveTypeIDs(context.Context) ([]identity.ADT, error)
 	CreateDec(context.Context, descroot.RootRef, typesig.SigSpec) (TypeRef, error)
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
 	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
@@ -28,8 +28,8 @@ type API interface {
 }
 type TypeRepo interface {
 	GetTypeByQN(context.Context, tx.Conn, uniqsym.ADT) (TypeRec, error)
- GetTypesByQNs(context.Context, tx.Conn, []uniqsym.ADT) (map[uniqsym.ADT]TypeRec, error)
- GetTypeIDs(context.Context, tx.Conn) ([]identity.ADT, error)
+	GetTypesByQNs(context.Context, tx.Conn, []uniqsym.ADT) (map[uniqsym.ADT]TypeRec, error)
+	GetTypeIDs(context.Context, tx.Conn) ([]identity.ADT, error)
 	AddType(context.Context, tx.Conn, TypeRec) error
 }
 type DecRepo interface {

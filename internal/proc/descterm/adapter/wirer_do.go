@@ -9,8 +9,8 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/descterm/core"
-	"orglang/go-engine/internal/proc/ent"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
+	"orglang/go-engine/internal/proc/ent"
 )
 
 var Package = do.Package(

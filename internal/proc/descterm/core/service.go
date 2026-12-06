@@ -13,7 +13,7 @@ type service struct {
 	defRepo      DefRepo
 	exprRepo     ExprRepo
 	descRootRepo descroot.Repo
-	typeRepo  desctype.TypeRepo
+	typeRepo     desctype.TypeRepo
 	transactor   tx.Transactor
 }
 

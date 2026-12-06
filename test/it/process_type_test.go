@@ -43,7 +43,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	createdTypeDec, err := client.CreateProcessTypeDeclaration(t.Context(), descID, &harness.CreateProcessTypeDeclarationParams{Rn: descRN}, harness.CreateProcessTypeDeclarationJSONRequestBody{
-		Spec: harness.ProcTypeSigSpec{TypeName: "Provider", Vars: []harness.AnyTypeVarSpec{}},
+		Spec: harness.ProcTypeSigSpec{TypeName: "Provider", Vars: []harness.AnyTypeVarSpec{{Name: "B"}, {Name: "A"}}},
 	})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDec.StatusCode)
@@ -55,11 +55,25 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	require.NotEmpty(t, typeDec.TypeID)
 	require.Equal(t, int64(2), typeDec.DescRef.DescRN)
 
-	//nolint:bodyclose // Declaration retrieval is asserted by its HTTP status.
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	gotTypeDec, err := client.GetProcessTypeDeclaration(t.Context(), typeDec.TypeID)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, gotTypeDec.StatusCode)
-	require.NoError(t, gotTypeDec.Body.Close())
+	decSnap, err := harness.DecodeJSON[struct {
+		SigCK int64 `json:"sig_ck"`
+		Spec struct {
+			TypeName string `json:"type_name"`
+			Vars []struct {
+				Name string `json:"name"`
+			} `json:"vars"`
+		} `json:"spec"`
+	}](gotTypeDec)
+	require.NoError(t, err)
+	require.NotZero(t, decSnap.SigCK)
+	require.Equal(t, "Provider", decSnap.Spec.TypeName)
+	require.Len(t, decSnap.Spec.Vars, 2)
+	require.Equal(t, "A", decSnap.Spec.Vars[0].Name)
+	require.Equal(t, "B", decSnap.Spec.Vars[1].Name)
 
 	var expr harness.ProcTypeExprSpec
 	require.NoError(t, expr.FromProcTypeOneSpec(harness.ProcTypeOneSpec{}))

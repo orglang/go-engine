@@ -42,3 +42,4 @@ sources = [
   ".mise/tasks/binaries.toml",
 ]
 outputs = []
+cache = { enabled = true }

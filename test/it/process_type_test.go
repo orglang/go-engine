@@ -143,6 +143,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	descID, _ := createProcessDescription(t, client, descNS)
 
 	// A Type Declaration must exist before its Definition and before Terms can reference it.
+	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	createdTypeDec, err := client.CreateProcessTypeDeclaration(t.Context(), descID, &harness.CreateProcessTypeDeclarationParams{Rn: 1}, harness.CreateProcessTypeDeclarationJSONRequestBody{
 		Spec: harness.ProcTypeSigSpec{TypeName: "Provider", Vars: []harness.AnyTypeVarSpec{}},
 	})

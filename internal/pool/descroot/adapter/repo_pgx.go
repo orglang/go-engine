@@ -113,7 +113,7 @@ func (dao *daoPgx) GetImportRecByAliasQN(ctx context.Context, conn tx.Conn, alia
 	stored, err := db.QueryOne[struct {
 		ImporterDescID string
 		ImporterDescRn int64
-		ImportID string
+		ImportID       string
 		ImporteeDescID string
 		ImporteeDescRn int64
 	}](ctx, conn, getImportRecByAliasQNQuery, uniqsym.ConvertToString(aliasQN))

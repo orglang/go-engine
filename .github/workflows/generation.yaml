@@ -55,9 +55,6 @@ jobs:
           cache: true
           cache_save_post: true
 
-      - name: Verify mise-installed ogen
-        run: ogen --help >/dev/null
-
       - name: Lock dependencies
         run: |
           mise run specs:lock

@@ -10,12 +10,12 @@ func TestPoolCreateTermDeclarationRequestValidate(t *testing.T) {
 			{CommPh: "asset", TypeQn: "acme.currency"},
 		},
 	}
-	if err := dto.Validate(); err != nil {
+	if err := dto.ValidateOzzo(); err != nil {
 		t.Fatalf("valid declaration rejected: %v", err)
 	}
 
 	dto.AssetVars[0].TypeQn = "not a qualified name"
-	if err := dto.Validate(); err == nil {
+	if err := dto.ValidateOzzo(); err == nil {
 		t.Fatal("invalid nested asset variable accepted")
 	}
 }
@@ -31,7 +31,7 @@ func TestPoolTermDefinitionSpecValidateRecursively(t *testing.T) {
 			},
 		}),
 	}
-	if err := valid.Validate(); err != nil {
+	if err := valid.ValidateOzzo(); err != nil {
 		t.Fatalf("valid recursive definition rejected: %v", err)
 	}
 
@@ -40,7 +40,7 @@ func TestPoolTermDefinitionSpecValidateRecursively(t *testing.T) {
 			CommPh: "payment",
 		}),
 	}
-	if err := invalid.Validate(); err == nil {
+	if err := invalid.ValidateOzzo(); err == nil {
 		t.Fatal("definition with missing continuation accepted")
 	}
 }
@@ -54,7 +54,7 @@ func TestPoolTypeExprSpecValidateCollection(t *testing.T) {
 			},
 		}),
 	}
-	if err := invalid.Validate(); err == nil {
+	if err := invalid.ValidateOzzo(); err == nil {
 		t.Fatal("type expression with empty proc_qns accepted")
 	}
 }

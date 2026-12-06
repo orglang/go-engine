@@ -6,7 +6,7 @@ import (
 	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
-	"orglang/go-engine/internal/adt/descimp"
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/descterm/core"

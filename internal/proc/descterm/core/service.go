@@ -1,7 +1,7 @@
 package core
 
 import (
-	"orglang/go-engine/internal/adt/descimp"
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	desctype "orglang/go-engine/internal/proc/desctype/core"

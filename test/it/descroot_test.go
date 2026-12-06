@@ -9,7 +9,7 @@ import (
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	"orglang/go-engine/internal/adt/descimp"
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 	pooldescroot "orglang/go-engine/internal/pool/descroot/adapter"

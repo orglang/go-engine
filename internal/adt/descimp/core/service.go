@@ -1,4 +1,4 @@
-package descimp
+package core
 
 import (
 	"context"

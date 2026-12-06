@@ -1,5 +1,5 @@
-// Package descimp defines Description imports.
-package descimp
+// Package core defines Description imports.
+package core
 
 import (
 	"orglang/go-engine/internal/adt/descroot"

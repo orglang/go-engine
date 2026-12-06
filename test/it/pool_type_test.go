@@ -41,6 +41,26 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
 	descID, descRN := createPoolDescription(t, client, descNS)
 
+	// A Definition belongs to an existing logical Type and therefore follows its Declaration.
+	createdTypeDec, err := client.CreatePoolTypeDeclaration(t.Context(), descID, &harness.CreatePoolTypeDeclarationParams{Rn: descRN}, harness.CreatePoolTypeDeclarationJSONRequestBody{
+		Spec: harness.PoolTypeSigSpec{TypeName: "Provider", Vars: []harness.AnyTypeVarSpec{}},
+	})
+	require.NoError(t, err)
+	require.Equal(t, http.StatusCreated, createdTypeDec.StatusCode)
+	typeDec, err := harness.DecodeJSON[struct {
+		TypeID string `json:"type_id"`
+		DescRef pool.DescRef `json:"desc_ref"`
+	}](createdTypeDec)
+	require.NoError(t, err)
+	require.NotEmpty(t, typeDec.TypeID)
+	require.Equal(t, int64(2), typeDec.DescRef.DescRN)
+
+	//nolint:bodyclose // Declaration retrieval is asserted by its HTTP status.
+	gotTypeDec, err := client.GetPoolTypeDeclaration(t.Context(), typeDec.TypeID)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusOK, gotTypeDec.StatusCode)
+	require.NoError(t, gotTypeDec.Body.Close())
+
 	expr, err := harness.NewPoolTypeExprSpec(pool.NewTypeExpr())
 	require.NoError(t, err)
 	typeDefReq := harness.CreatePoolTypeDefinitionJSONRequestBody{
@@ -48,7 +68,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdTypeDef, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefReq)
+	createdTypeDef, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: typeDec.DescRef.DescRN}, typeDefReq)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
 
@@ -56,7 +76,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	require.NoError(t, err)
 	require.NotEmpty(t, got.TypeID)
 	require.NotEmpty(t, got.DescRef.DescID)
-	want := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(2))))
+	want := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(3))))
 	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 
 	staleResp, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefReq)

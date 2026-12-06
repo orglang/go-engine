@@ -2,9 +2,10 @@ package adapter
 
 import (
 	"context"
-	"fmt"
 	"encoding/json"
 	"errors"
+	"fmt"
+
 	"github.com/jackc/pgx/v5"
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/lib/tx"
@@ -23,7 +24,7 @@ func (r *RepoPgx) AddExpr(ctx context.Context, conn tx.Conn, spec desctype.ExprS
 		if err != nil {
 			return err
 		}
-		batch.Queue(insertTypeExprState, state.ExprCK, state.SupExprCK, int16(state.K), payload)
+		batch.Queue(insertTypeExprState, state.ExprCK, state.SupExprCK, int16(state.K), string(payload))
 	}
 	results := conn.Pgx.SendBatch(ctx, batch)
 	var batchErr error

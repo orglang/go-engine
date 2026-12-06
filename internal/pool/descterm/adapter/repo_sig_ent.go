@@ -8,18 +8,15 @@ import (
 	"fmt"
 	"io"
 
-	"encoding/json/jsontext"
+	"github.com/jackc/pgx/v5"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
-	"orglang/go-engine/internal/pool/ent"
-	enttermsig "orglang/go-engine/internal/pool/ent/termsig"
 )
 
 const (
@@ -39,32 +36,27 @@ type sigRootSpec struct {
 	ContExprCK int64   `json:"cont_expr_ck"`
 }
 
-func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec termsig.SigRec) error {
+type sigRow struct {
+	ID   int64  `db:"sig_ck"`
+	Kind int16  `db:"kind"`
+	Spec []byte `db:"spec"`
+}
+
+func (r *RepoPgx) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec termsig.SigRec) error {
 	actualKey, _, err := termsig.ContentKey(rec.TermName, rec.ValExprs, rec.ContExpr)
-	if err != nil {
-		return err
-	}
-	if actualKey != key {
-		return fmt.Errorf("sig key mismatch: got %d, want %d", key, actualKey)
-	}
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	builders := make([]*ent.TermSigCreate, 0, len(rec.ValExprs)+2)
+	if err != nil { return err }
+	if actualKey != key { return fmt.Errorf("sig key mismatch: got %d, want %d", key, actualKey) }
+
+	batch := &pgx.Batch{}
 	leafKeys := make([]int64, 0, len(rec.ValExprs)+1)
 	expectedLeaves := make([]sigLeafSpec, 0, len(rec.ValExprs)+1)
 	addLeaf := func(v termvar.VarRec) (int64, error) {
 		leafKey, _, err := termsig.LeafContentKey(v)
-		if err != nil {
-			return 0, err
-		}
-		spec := sigLeafSpec{TypeID: v.TypeID.String(), ExprCK: int64(v.ExprCK), ChnlPH: string(v.ChnlPH)}
+		if err != nil { return 0, err }
+		spec := sigLeafSpec{TypeID:v.TypeID.String(), ExprCK:int64(v.ExprCK), ChnlPH:string(v.ChnlPH)}
 		raw, err := json.Marshal(spec)
-		if err != nil {
-			return 0, err
-		}
-		builders = append(builders, r.client.TermSig.Create().
-			SetID(int64(leafKey)).
-			SetKind(leafKind).
-			SetSpec(jsontext.Value(raw)))
+		if err != nil { return 0, err }
+		batch.Queue(insertTermSigNode, int64(leafKey), leafKind, string(raw))
 		leafKeys = append(leafKeys, int64(leafKey))
 		expectedLeaves = append(expectedLeaves, spec)
 		return int64(leafKey), nil
@@ -72,60 +64,44 @@ func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 	values := make([]int64, len(rec.ValExprs))
 	for i, value := range rec.ValExprs {
 		values[i], err = addLeaf(value)
-		if err != nil {
-			return err
-		}
+		if err != nil { return err }
 	}
 	contKey, err := addLeaf(rec.ContExpr)
-	if err != nil {
-		return err
-	}
+	if err != nil { return err }
 	sortSigKeys(values)
-	rootRaw, err := json.Marshal(sigRootSpec{
-		TermName: string(rec.TermName), ValExprCKs: values, ContExprCK: contKey,
-	})
-	if err != nil {
-		return err
-	}
-	builders = append(builders, r.client.TermSig.Create().
-		SetID(int64(key)).
-		SetKind(rootKind).
-		SetSpec(jsontext.Value(rootRaw)))
-	err = r.client.TermSig.CreateBulk(builders...).
-		OnConflictColumns(enttermsig.FieldID).
-		DoNothing().
-		Exec(ctx)
-	if err != nil {
-		return err
-	}
+	rootRaw, err := json.Marshal(sigRootSpec{TermName:string(rec.TermName), ValExprCKs:values, ContExprCK:contKey})
+	if err != nil { return err }
+	batch.Queue(insertTermSigNode, int64(key), rootKind, string(rootRaw))
 
-	allKeys := make([]int64, len(leafKeys)+1)
-	copy(allKeys, leafKeys)
-	allKeys[len(leafKeys)] = int64(key)
-	stored, err := r.client.TermSig.Query().Where(enttermsig.IDIn(allKeys...)).All(ctx)
-	if err != nil {
-		return err
+	results := conn.Pgx.SendBatch(ctx, batch)
+	var batchErr error
+	for range batch.Len() {
+		if _, err := results.Exec(); err != nil {
+			batchErr = errors.Join(batchErr, err)
+			break
+		}
 	}
-	storedByKey := make(map[int64]*ent.TermSig, len(stored))
-	for _, node := range stored {
-		storedByKey[node.ID] = node
-	}
+	if err := errors.Join(batchErr, results.Close()); err != nil { return err }
+
+	allKeys := append(append([]int64(nil), leafKeys...), int64(key))
+	rows, err := conn.Pgx.Query(ctx, selectTermSigNodes, allKeys)
+	if err != nil { return err }
+	stored, err := pgx.CollectRows(rows, pgx.RowToStructByName[sigRow])
+	if err != nil { return err }
+	storedByKey := make(map[int64]sigRow, len(stored))
+	for _, node := range stored { storedByKey[node.ID] = node }
 	for i, leafKey := range leafKeys {
-		node := storedByKey[leafKey]
-		if node == nil || node.Kind != leafKind {
-			return fmt.Errorf("sig leaf content conflict at key %d", leafKey)
-		}
+		node, ok := storedByKey[leafKey]
+		if !ok || node.Kind != leafKind { return fmt.Errorf("sig leaf content conflict at key %d", leafKey) }
 		var actual sigLeafSpec
-		if err := decodeSigJSON([]byte(node.Spec), &actual); err != nil || actual != expectedLeaves[i] {
+		if err := decodeSigJSON(node.Spec, &actual); err != nil || actual != expectedLeaves[i] {
 			return fmt.Errorf("sig leaf content conflict at key %d", leafKey)
 		}
 	}
-	root := storedByKey[int64(key)]
-	if root == nil || root.Kind != rootKind {
-		return fmt.Errorf("sig root content conflict at key %d", key)
-	}
+	root, ok := storedByKey[int64(key)]
+	if !ok || root.Kind != rootKind { return fmt.Errorf("sig root content conflict at key %d", key) }
 	var actualRoot sigRootSpec
-	if err := decodeSigJSON([]byte(root.Spec), &actualRoot); err != nil ||
+	if err := decodeSigJSON(root.Spec, &actualRoot); err != nil ||
 		actualRoot.TermName != string(rec.TermName) ||
 		actualRoot.ContExprCK != contKey ||
 		!equalSigKeys(actualRoot.ValExprCKs, values) {
@@ -134,121 +110,80 @@ func (r *repoEnt) AddSig(ctx context.Context, conn tx.Conn, key contkey.ADT, rec
 	return nil
 }
 
-func (r *repoEnt) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
-	ctx = entpgx.WithConn(ctx, conn.Pgx)
-	rootNode, err := r.client.TermSig.Query().Where(enttermsig.ID(int64(key))).Only(ctx)
-	if err != nil {
-		return termsig.SigRec{}, err
-	}
-	if rootNode.Kind != rootKind {
-		return termsig.SigRec{}, fmt.Errorf("sig %d is not a root node", key)
-	}
+func (r *RepoPgx) GetSigByCK(ctx context.Context, conn tx.Conn, key contkey.ADT) (termsig.SigRec, error) {
+	rows, err := conn.Pgx.Query(ctx, selectTermSigRoot, int64(key))
+	if err != nil { return termsig.SigRec{}, err }
+	rootRows, err := pgx.CollectRows(rows, pgx.RowToStructByName[sigRow])
+	if err != nil { return termsig.SigRec{}, err }
+	if len(rootRows) == 0 { return termsig.SigRec{}, fmt.Errorf("signature %d does not exist", key) }
+	rootNode := rootRows[0]
+	if rootNode.Kind != rootKind { return termsig.SigRec{}, fmt.Errorf("sig %d is not a root node", key) }
 	var root sigRootSpec
-	if err := decodeSigJSON([]byte(rootNode.Spec), &root); err != nil {
-		return termsig.SigRec{}, err
-	}
+	if err := decodeSigJSON(rootNode.Spec, &root); err != nil { return termsig.SigRec{}, err }
 	if root.TermName == "" || root.ValExprCKs == nil || root.ContExprCK == 0 {
 		return termsig.SigRec{}, fmt.Errorf("malformed sig root %d", key)
 	}
 	childKeys := append(append([]int64(nil), root.ValExprCKs...), root.ContExprCK)
-	nodes, err := r.client.TermSig.Query().Where(enttermsig.IDIn(childKeys...)).All(ctx)
-	if err != nil {
-		return termsig.SigRec{}, err
-	}
-	nodesByKey := make(map[int64]*ent.TermSig, len(nodes))
-	for _, node := range nodes {
-		nodesByKey[node.ID] = node
-	}
+	rows, err = conn.Pgx.Query(ctx, selectTermSigNodes, childKeys)
+	if err != nil { return termsig.SigRec{}, err }
+	nodes, err := pgx.CollectRows(rows, pgx.RowToStructByName[sigRow])
+	if err != nil { return termsig.SigRec{}, err }
+	nodesByKey := make(map[int64]sigRow, len(nodes))
+	for _, node := range nodes { nodesByKey[node.ID] = node }
 	readLeaf := func(leafKey int64) (termvar.VarRec, error) {
-		node := nodesByKey[leafKey]
-		if node == nil {
-			return termvar.VarRec{}, fmt.Errorf("sig child %d not found", leafKey)
-		}
-		if node.Kind != leafKind {
-			return termvar.VarRec{}, fmt.Errorf("sig child %d is not a leaf", leafKey)
-		}
+		node, ok := nodesByKey[leafKey]
+		if !ok { return termvar.VarRec{}, fmt.Errorf("sig child %d not found", leafKey) }
+		if node.Kind != leafKind { return termvar.VarRec{}, fmt.Errorf("sig child %d is not a leaf", leafKey) }
 		var spec sigLeafSpec
-		if err := decodeSigJSON([]byte(node.Spec), &spec); err != nil {
-			return termvar.VarRec{}, err
-		}
+		if err := decodeSigJSON(node.Spec, &spec); err != nil { return termvar.VarRec{}, err }
 		id, err := identity.ConvertFromString(spec.TypeID)
-		if err != nil {
-			return termvar.VarRec{}, err
-		}
-		rec := termvar.VarRec{TypeID: id, ExprCK: contkey.ADT(spec.ExprCK), ChnlPH: symbol.ADT(spec.ChnlPH)}
+		if err != nil { return termvar.VarRec{}, err }
+		rec := termvar.VarRec{TypeID:id, ExprCK:contkey.ADT(spec.ExprCK), ChnlPH:symbol.ADT(spec.ChnlPH)}
 		actual, _, err := termsig.LeafContentKey(rec)
-		if err != nil {
-			return termvar.VarRec{}, err
-		}
-		if int64(actual) != leafKey {
-			return termvar.VarRec{}, fmt.Errorf("sig leaf key mismatch at %d", leafKey)
-		}
+		if err != nil { return termvar.VarRec{}, err }
+		if int64(actual) != leafKey { return termvar.VarRec{}, fmt.Errorf("sig leaf key mismatch at %d", leafKey) }
 		return rec, nil
 	}
-	for i := 1; i < len(root.ValExprCKs); i++ {
-		if root.ValExprCKs[i-1] >= root.ValExprCKs[i] {
-			return termsig.SigRec{}, errors.New("sig value leaf keys are not canonical")
-		}
+	for i:=1; i<len(root.ValExprCKs); i++ {
+		if root.ValExprCKs[i-1] >= root.ValExprCKs[i] { return termsig.SigRec{}, errors.New("sig value leaf keys are not canonical") }
 	}
 	values := make([]termvar.VarRec, len(root.ValExprCKs))
 	for i, leafKey := range root.ValExprCKs {
 		values[i], err = readLeaf(leafKey)
-		if err != nil {
-			return termsig.SigRec{}, err
-		}
+		if err != nil { return termsig.SigRec{}, err }
 	}
 	cont, err := readLeaf(root.ContExprCK)
-	if err != nil {
-		return termsig.SigRec{}, err
-	}
+	if err != nil { return termsig.SigRec{}, err }
 	actual, err := termsig.NewSigRec(symbol.ADT(root.TermName), values, cont)
-	if err != nil {
-		return termsig.SigRec{}, err
-	}
+	if err != nil { return termsig.SigRec{}, err }
 	actualKey, _, err := termsig.ContentKey(actual.TermName, actual.ValExprs, actual.ContExpr)
-	if err != nil {
-		return termsig.SigRec{}, err
-	}
-	if actualKey != key {
-		return termsig.SigRec{}, fmt.Errorf("sig root key mismatch: got %d, want %d", actualKey, key)
-	}
+	if err != nil { return termsig.SigRec{}, err }
+	if actualKey != key { return termsig.SigRec{}, fmt.Errorf("sig root key mismatch: got %d, want %d", actualKey, key) }
 	return actual, nil
 }
 
 func sortSigKeys(values []int64) {
 	for i := 1; i < len(values); i++ {
-		for j := i; j > 0 && values[j] < values[j-1]; j-- {
-			values[j], values[j-1] = values[j-1], values[j]
-		}
+		for j := i; j > 0 && values[j] < values[j-1]; j-- { values[j], values[j-1] = values[j-1], values[j] }
 	}
 }
 
 func equalSigKeys(a, b []int64) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := range a {
-		if a[i] != b[i] {
-			return false
-		}
-	}
+	if len(a) != len(b) { return false }
+	for i := range a { if a[i] != b[i] { return false } }
 	return true
 }
 
 func decodeSigJSON(raw []byte, target any) error {
 	decoder := json.NewDecoder(bytes.NewReader(raw))
 	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(target); err != nil {
-		return err
-	}
+	if err := decoder.Decode(target); err != nil { return err }
 	var extra any
 	if err := decoder.Decode(&extra); err != io.EOF {
-		if err == nil {
-			return errors.New("trailing JSON data")
-		}
+		if err == nil { return errors.New("trailing JSON data") }
 		return err
 	}
 	return nil
 }
 
-var _ descterm.SigRepo = (*repoEnt)(nil)
+var _ descterm.SigRepo = (*RepoPgx)(nil)

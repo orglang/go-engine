@@ -3,7 +3,7 @@ package adapter
 const (
 	insertCommRec = `INSERT INTO pool_exec_comms (comm_id, provider_exec_id, provider_exec_rn, client_exec_id, client_exec_rn, offset_nr, act_nr) VALUES ($1, $2, $3, $4, $5, $6, $7)`
 	updateCommRec = `UPDATE pool_exec_comms SET offset_nr = CASE WHEN $2 THEN $3 ELSE offset_nr END, act_nr = CASE WHEN $4 THEN $5 ELSE act_nr END WHERE comm_id = $1`
-	insertActRec = `
+	insertActRec  = `
 INSERT INTO pool_comm_acts
 (comm_id, act_nr, exec_id, exec_rn, chnl_id, kind, expr)
 VALUES ($1, $2, $3, $4, $5, $6, $7)

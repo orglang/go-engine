@@ -18,7 +18,7 @@ import (
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 )
 
-type daoPgx struct { log *slog.Logger }
+type daoPgx struct{ log *slog.Logger }
 
 func NewDaoPgx(log *slog.Logger) execeval.Repo {
 	name := slog.String("name", reflect.TypeFor[daoPgx]().Name())
@@ -106,4 +106,3 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 	dao.log.Log(ctx, lf.LevelTrace, "getting succeed", slog.Any("dtos", dtos))
 	return DataToSnapMap(dtos)
 }
-

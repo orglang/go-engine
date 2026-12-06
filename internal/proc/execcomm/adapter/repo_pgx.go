@@ -18,7 +18,7 @@ import (
 	"orglang/go-engine/internal/proc/execcomm/core"
 )
 
-type daoPgx struct { log *slog.Logger }
+type daoPgx struct{ log *slog.Logger }
 
 func NewDaoPgx(log *slog.Logger) core.Repo {
 	name := slog.String("name", reflect.TypeFor[daoPgx]().Name())
@@ -42,8 +42,12 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod core.CommMod
 	}
 	if offsetNr != nil || actNr != nil {
 		var offsetValue, actValue int64
-		if offsetNr != nil { offsetValue = *offsetNr }
-		if actNr != nil { actValue = *actNr }
+		if offsetNr != nil {
+			offsetValue = *offsetNr
+		}
+		if actNr != nil {
+			actValue = *actNr
+		}
 		tag, err := conn.Pgx.Exec(ctx, updateCommRec,
 			identity.ConvertToString(mod.CommID), offsetNr != nil, offsetValue, actNr != nil, actValue)
 		if err != nil {
@@ -56,7 +60,9 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod core.CommMod
 	}
 	for _, act := range mod.Acts {
 		dto, err := commactadapter.DataFromStepRec(act)
-		if err != nil { return err }
+		if err != nil {
+			return err
+		}
 		dto.ActNr = int64(mod.ProviderExecRN) + 1
 		if _, err = conn.Pgx.Exec(ctx, insertActRec, dto.CommID, dto.ActNr, dto.ExecID, dto.ExecRN, dto.ChnlID, dto.K, dto.Expr); err != nil {
 			dao.log.Error("Act insertion failed", slog.Any("act", act), slog.Any("error", err))
@@ -81,21 +87,29 @@ func (dao *daoPgx) GetSnapByQry(ctx context.Context, conn tx.Conn, qry core.Comm
 	}
 	defer rows.Close()
 	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[CommSnap])
-	if errors.Is(err, pgx.ErrNoRows) { return core.CommSnap{CommID: qry.CommID}, nil }
+	if errors.Is(err, pgx.ErrNoRows) {
+		return core.CommSnap{CommID: qry.CommID}, nil
+	}
 	if err != nil {
 		dao.log.Error("Communication snapshot scan failed", slog.Any("comm_id", qry.CommID), slog.Any("error", err))
 		return core.CommSnap{}, err
 	}
 	parsedCommID, err := identity.ConvertFromString(dto.CommID)
-	if err != nil { return core.CommSnap{}, err }
+	if err != nil {
+		return core.CommSnap{}, err
+	}
 	providerExecID, err := identity.ConvertFromString(dto.ProviderExecID)
-	if err != nil { return core.CommSnap{}, err }
+	if err != nil {
+		return core.CommSnap{}, err
+	}
 	snap := core.CommSnap{CommID: parsedCommID, ProviderExecID: providerExecID,
 		ProviderExecRN: seqnum.ADT(dto.ProviderExecRN), OffsetNr: seqnum.ADT(dto.OffsetNr),
 		Acts: make([]commact.ActRec, 0, len(dto.Acts))}
 	for _, actDTO := range dto.Acts {
 		act, err := commactadapter.DataToStepRec(actDTO)
-		if err != nil { return core.CommSnap{}, err }
+		if err != nil {
+			return core.CommSnap{}, err
+		}
 		snap.Acts = append(snap.Acts, act)
 	}
 	dao.log.Log(ctx, lf.LevelTrace, "Communication snapshot loaded", slog.Any("comm_id", qry.CommID))

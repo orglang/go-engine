@@ -12,7 +12,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-type execRootDaoPgx struct { log *slog.Logger }
+type execRootDaoPgx struct{ log *slog.Logger }
 
 func NewExecRootDaoPgx(log *slog.Logger) execroot.Repo {
 	name := slog.String("name", reflect.TypeFor[execRootDaoPgx]().Name())

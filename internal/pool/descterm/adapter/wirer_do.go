@@ -15,7 +15,9 @@ import (
 var Package = do.Package(
 	do.Lazy[*RepoPgx](func(i do.Injector) (*RepoPgx, error) {
 		log, err := do.Invoke[*slog.Logger](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		return NewRepoPgx(log), nil
 	}),
 	do.Lazy[core.TermRepo](func(i do.Injector) (core.TermRepo, error) { return do.Invoke[*RepoPgx](i) }),

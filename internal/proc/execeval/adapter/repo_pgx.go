@@ -19,7 +19,7 @@ import (
 )
 
 // Adapter
-type daoPgx struct { log *slog.Logger }
+type daoPgx struct{ log *slog.Logger }
 
 // for compilation purposes
 func newRepo() execeval.Repo { return new(daoPgx) }
@@ -127,7 +127,6 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 	dao.log.Debug("update succeed")
 	return nil
 }
-
 
 func errOptimisticUpdate(got seqnum.ADT) error {
 	return fmt.Errorf("entity concurrent modification: got revision %v", got)

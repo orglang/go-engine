@@ -2,7 +2,7 @@ package adapter
 
 const (
 	insertExecEval = `INSERT INTO proc_exec_evals (exec_id, exec_rn, liab_mode) VALUES ($1, $2, $3)`
-	insertBind = `
+	insertBind     = `
 INSERT INTO proc_binds (
     impl_id, chnl_ph, chnl_id, state_id, impl_rn
 ) VALUES (

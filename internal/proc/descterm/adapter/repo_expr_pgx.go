@@ -17,16 +17,24 @@ import (
 
 func (r *RepoPgx) AddExpr(ctx context.Context, conn tx.Conn, spec descterm.ExprSpec) error {
 	rec, err := descterm.ConvertSpecToRec(spec)
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	dto, err := dataFromExprRec(rec)
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	batch := pgx.Batch{}
 	for _, state := range dto.States {
 		raw, err := json.Marshal(state.Spec)
-		if err != nil { return err }
+		if err != nil {
+			return err
+		}
 		batch.Queue(insertTermExprState, state.ExprCK, state.SupExprCK, state.K, raw)
 	}
-	if batch.Len() == 0 { return nil }
+	if batch.Len() == 0 {
+		return nil
+	}
 	br := conn.Pgx.SendBatch(ctx, &batch)
 	var execErr error
 	for range dto.States {

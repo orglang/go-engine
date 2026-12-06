@@ -14,9 +14,9 @@ FROM proc_desc_terms AS term
 JOIN proc_desc_roots AS root ON root.desc_id = term.desc_id
 JOIN proc_desc_binds AS bind ON bind.desc_id = term.term_id AND bind.kind = 2
 `
-	selectDecByID    = selectDecBase + `WHERE term.term_id = $1`
-	selectDecByQN    = selectDecBase + `WHERE bind.desc_qn = $1::ltree`
-	selectDecsByIDs  = selectDecBase + `WHERE term.term_id = ANY($1::text[])`
+	selectDecByID   = selectDecBase + `WHERE term.term_id = $1`
+	selectDecByQN   = selectDecBase + `WHERE bind.desc_qn = $1::ltree`
+	selectDecsByIDs = selectDecBase + `WHERE term.term_id = ANY($1::text[])`
 
 	selectDefByID = `
 SELECT term.term_id, term.desc_id, root.desc_rn, bind.desc_qn::text AS term_qn, term.expr_ck
@@ -44,7 +44,7 @@ WITH RECURSIVE expr_tree AS (
 SELECT expr_ck, sup_expr_ck, kind, spec FROM expr_tree
 `
 
-	insertTermSigNode = `INSERT INTO proc_term_sigs (sig_ck, kind, spec) VALUES ($1, $2, $3::jsonb) ON CONFLICT (sig_ck) DO NOTHING`
+	insertTermSigNode  = `INSERT INTO proc_term_sigs (sig_ck, kind, spec) VALUES ($1, $2, $3::jsonb) ON CONFLICT (sig_ck) DO NOTHING`
 	selectTermSigNodes = `SELECT sig_ck, kind, spec FROM proc_term_sigs WHERE sig_ck = ANY($1::bigint[])`
-	selectTermSigRoot = `SELECT sig_ck, kind, spec FROM proc_term_sigs WHERE sig_ck = $1`
+	selectTermSigRoot  = `SELECT sig_ck, kind, spec FROM proc_term_sigs WHERE sig_ck = $1`
 )

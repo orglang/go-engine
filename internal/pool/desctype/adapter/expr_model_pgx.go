@@ -1,7 +1,5 @@
 package adapter
 
-
-
 type ExprKind int
 
 const (
@@ -33,25 +31,24 @@ type State struct {
 	Spec      ExprSpec `db:"spec" fieldopt:"noexpand"`
 }
 
-
 type ExprSpec struct {
-	Link string `json:"link,omitempty"`
-	Tensor *Prod `json:"tensor,omitempty"`
-	Lolli *Prod `json:"lolli,omitempty"`
-	Plus *Sum `json:"plus,omitempty"`
-	With *Sum `json:"with,omitempty"`
-	Up *Shift `json:"up,omitempty"`
-	Down *Shift `json:"down,omitempty"`
+	Link   string `json:"link,omitempty"`
+	Tensor *Prod  `json:"tensor,omitempty"`
+	Lolli  *Prod  `json:"lolli,omitempty"`
+	Plus   *Sum   `json:"plus,omitempty"`
+	With   *Sum   `json:"with,omitempty"`
+	Up     *Shift `json:"up,omitempty"`
+	Down   *Shift `json:"down,omitempty"`
 }
 
 type Prod struct {
-	ValExprCK int64 `json:"on"`
+	ValExprCK  int64 `json:"on"`
 	ContExprCK int64 `json:"to"`
 }
 
 type Sum struct {
-	ProcQNs []string `json:"on"`
-	ContExprCK int64 `json:"to"`
+	ProcQNs    []string `json:"on"`
+	ContExprCK int64    `json:"to"`
 }
 
 type Shift struct {

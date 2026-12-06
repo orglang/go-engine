@@ -1,7 +1,7 @@
 package adapter
 
 const (
-	touchExecRoot = `UPDATE pool_exec_evals SET exec_rn = exec_rn + 1 WHERE exec_id = $1 AND exec_rn = $2`
+	touchExecRoot  = `UPDATE pool_exec_evals SET exec_rn = exec_rn + 1 WHERE exec_id = $1 AND exec_rn = $2`
 	insertExecEval = `INSERT INTO pool_exec_evals (exec_id, exec_rn, liab_mode) VALUES ($1, $2, $3)`
 	insertImplBind = `
 INSERT INTO pool_impl_binds (impl_qn, impl_id, kind)

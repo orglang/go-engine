@@ -47,6 +47,17 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 	insertRoot("proc", procSourceID, descNS)
 	insertRoot("pool", poolSourceID, descNS)
 
+	// Description, Import, Type, and Term QNs share one registry.
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 1)", descNS, xid.New().String())
+	requireUniqueViolation(t, err)
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 2)", descNS, xid.New().String())
+	requireUniqueViolation(t, err)
+	sharedTypeTermQN := "org.test.shared_type_term"
+	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 1)", sharedTypeTermQN, poolSourceID)
+	require.NoError(t, err)
+	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 2)", sharedTypeTermQN, poolSourceID)
+	requireUniqueViolation(t, err)
+
 	duplicateProcID := xid.New().String()
 	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_roots (desc_id, desc_rn) VALUES ($1, 1)", duplicateProcID)
 	require.NoError(t, err)

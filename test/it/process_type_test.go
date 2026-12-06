@@ -59,15 +59,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	gotTypeDec, err := client.GetProcessTypeDeclaration(t.Context(), typeDec.TypeID)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, gotTypeDec.StatusCode)
-	decSnap, err := harness.DecodeJSON[struct {
-		SigCK int64 `json:"sig_ck"`
-		Spec  struct {
-			TypeName string `json:"type_name"`
-			Vars     []struct {
-				Name string `json:"name"`
-			} `json:"vars"`
-		} `json:"spec"`
-	}](gotTypeDec)
+	decSnap, err := harness.DecodeJSON[typeDeclarationSnapshot](gotTypeDec)
 	require.NoError(t, err)
 	require.NotZero(t, decSnap.SigCK)
 	require.Equal(t, "Provider", decSnap.Spec.TypeName)

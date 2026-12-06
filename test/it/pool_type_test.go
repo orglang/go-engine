@@ -60,15 +60,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	gotTypeDec, err := client.GetPoolTypeDeclaration(t.Context(), typeDec.TypeID)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, gotTypeDec.StatusCode)
-	decSnap, err := harness.DecodeJSON[struct {
-		SigCK int64 `json:"sig_ck"`
-		Spec  struct {
-			TypeName string `json:"type_name"`
-			Vars     []struct {
-				Name string `json:"name"`
-			} `json:"vars"`
-		} `json:"spec"`
-	}](gotTypeDec)
+	decSnap, err := harness.DecodeJSON[typeDeclarationSnapshot](gotTypeDec)
 	require.NoError(t, err)
 	require.NotZero(t, decSnap.SigCK)
 	require.Equal(t, "Provider", decSnap.Spec.TypeName)
@@ -118,4 +110,18 @@ func createPoolDescription(t *testing.T, client *harness.Client, descNS string) 
 	want := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescRef(pool.WithDescRN(1))))
 	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 	return got.DescRef.DescID, got.DescRef.DescRN
+}
+
+type typeDeclarationSnapshot struct {
+	SigCK int64              `json:"sig_ck"`
+	Spec  typeSignatureSpec  `json:"spec"`
+}
+
+type typeSignatureSpec struct {
+	TypeName string             `json:"type_name"`
+	Vars     []typeVariableSpec `json:"vars"`
+}
+
+type typeVariableSpec struct {
+	Name string `json:"name"`
 }

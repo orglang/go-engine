@@ -5,7 +5,6 @@ import (
  "errors"
  "fmt"
  "orglang/go-engine/internal/adt/descroot"
- identity "orglang/go-engine/internal/adt/identity/core"
  "orglang/go-engine/internal/adt/symbol"
  "orglang/go-engine/internal/lib/tx"
 )

@@ -2,7 +2,7 @@ package adapter
 
 import (
 	"context"
-	"fmt"
+	"errors"
 	"log/slog"
 
 	"orglang/go-engine/internal/adt/descroot"
@@ -80,7 +80,7 @@ func (h *controllerOgen) CreateProcessTypeDefinition(ctx context.Context, req *o
 		return nil, err
 	}
 	if req.Spec == nil {
-		return nil, fmt.Errorf("type definition spec is required")
+		return nil, errors.New("type definition spec is required")
 	}
 	name, err := symbol.ConvertFromString(string(req.Spec.TypeName))
 	if err != nil {

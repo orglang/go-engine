@@ -2,10 +2,8 @@ module orglang/go-engine
 
 go 1.27.4
 
-tool entgo.io/ent/cmd/ent
 
 require (
-	entgo.io/ent v0.14.6
 	github.com/Masterminds/sprig/v3 v3.3.0
 	github.com/alecthomas/participle/v2 v2.1.4
 	github.com/alitto/pond/v2 v2.7.3
@@ -31,7 +29,6 @@ require (
 )
 
 require (
-	ariga.io/atlas v0.36.2-0.20250730182955-2c6300d0a3e1 // indirect
 	dario.cat/mergo v1.0.2 // indirect
 	github.com/Azure/go-ansiterm v0.0.0-20261006220739-8c912ac31dd4 // indirect
 	github.com/Masterminds/goutils v1.1.1 // indirect

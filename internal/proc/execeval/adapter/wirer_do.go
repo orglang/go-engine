@@ -8,7 +8,6 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
-	"orglang/go-engine/internal/proc/ent"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	"orglang/go-engine/internal/proc/execeval/core"
 )
@@ -16,15 +15,11 @@ import (
 // Package registers the process evaluation repository, service, and HTTP controller.
 var Package = do.Package(
 	do.Lazy[core.Repo](func(i do.Injector) (core.Repo, error) {
-		client, err := do.Invoke[*ent.Client](i)
-		if err != nil {
-			return nil, err
-		}
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err
 		}
-		return newDaoEnt(client, logger), nil
+		return NewDaoPgx(logger), nil
 	}),
 	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
 		evalRepo, err := do.Invoke[core.Repo](i)

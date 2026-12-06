@@ -6,6 +6,7 @@ on:
     types: [opened, reopened, synchronize, converted_to_draft]
     paths:
       - "openapi/openapi.yaml"
+      - ".mise/conf.d/sources.toml"
       - ".github/workflows/ogen-pool-spike.yaml"
       - "internal/pool/descterm/adapter/ogen_spike/**"
   workflow_dispatch:
@@ -26,19 +27,20 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
-      - name: Set up Go
-        uses: actions/setup-go@v6
+      - name: Set up mise
+        uses: jdx/mise-action@v5
         with:
-          go-version-file: go.mod
-          cache: false
+          cache: true
+          install: true
 
-      - name: Generate with ogen v1.27.0
-        env:
-          GOTOOLCHAIN: local
+      - name: Verify mise-installed ogen
+        run: ogen --help >/dev/null
+
+      - name: Generate with mise-installed ogen v1.27.0
         run: |
           target=internal/pool/descterm/adapter/ogen_spike/gen
           mkdir -p "$target"
-          go run github.com/ogen-go/ogen/cmd/ogen@v1.27.0 \
+          ogen \
             --target "$target" \
             -package ogen \
             --clean \

@@ -1,45 +1,44 @@
 package core
 
 import (
-	"context"
-
-	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/descroot"
-	identity "orglang/go-engine/internal/adt/identity/core"
-	typesig "orglang/go-engine/internal/adt/typesig/core"
-	"orglang/go-engine/internal/adt/uniqsym"
-	"orglang/go-engine/internal/lib/tx"
+ "context"
+ contkey "orglang/go-engine/internal/adt/contkey/core"
+ "orglang/go-engine/internal/adt/descroot"
+ identity "orglang/go-engine/internal/adt/identity/core"
+ typesig "orglang/go-engine/internal/adt/typesig/core"
+ "orglang/go-engine/internal/adt/uniqsym"
+ "orglang/go-engine/internal/lib/tx"
 )
 
 type API interface {
-	CreateDec(context.Context, descroot.RootRef, typesig.SigSpec) (TypeRef, error)
-	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
-	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
-	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecRec, error)
-	RetrieveDecSnapByID(context.Context, identity.ADT) (DecSnap, error)
-	RetrieveDecSnapByQN(context.Context, uniqsym.ADT) (DecSnap, error)
-	RetrieveDecSnapsByIDs(context.Context, []identity.ADT) ([]DecSnap, error)
-	RetrieveSigByCK(context.Context, contkey.ADT) (typesig.SigRec, error)
+ CreateDec(context.Context, descroot.RootRef, typesig.SigSpec) (TypeRef, error)
+ RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
+ RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
+ RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecRec, error)
+ RetrieveDecSnapByID(context.Context, identity.ADT) (DecSnap, error)
+ RetrieveDecSnapByQN(context.Context, uniqsym.ADT) (DecSnap, error)
+ RetrieveDecSnapsByIDs(context.Context, []identity.ADT) ([]DecSnap, error)
+ RetrieveSigByCK(context.Context, contkey.ADT) (typesig.SigRec, error)
 }
-
+type TypeRepo interface {
+ GetTypeByQN(context.Context, tx.Conn, uniqsym.ADT) (TypeRec, error)
+ AddType(context.Context, tx.Conn, TypeRec) error
+}
 type DecRepo interface {
-	SaveDec(context.Context, tx.Conn, DecRec) error
-	GetDecByID(context.Context, tx.Conn, identity.ADT) (DecRec, error)
-	GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec, error)
-	GetDecsByIDs(context.Context, tx.Conn, []identity.ADT) ([]DecRec, error)
+ SaveDec(context.Context, tx.Conn, DecRec) error
+ GetDecByID(context.Context, tx.Conn, identity.ADT) (DecRec, error)
+ GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec, error)
+ GetDecsByIDs(context.Context, tx.Conn, []identity.ADT) ([]DecRec, error)
 }
-
 type DefRepo interface {
-	SaveDef(context.Context, tx.Conn, DefRec) error
-	GetDefByRef(context.Context, tx.Conn, TypeRef) (DefRec, error)
+ SaveDef(context.Context, tx.Conn, DefRec) error
+ GetDefByRef(context.Context, tx.Conn, TypeRef) (DefRec, error)
 }
-
 type ExprRepo interface {
-	AddExpr(context.Context, tx.Conn, ExprSpec) error
-	GetExprByCK(context.Context, tx.Conn, contkey.ADT) (ExprSpec, error)
+ AddExpr(context.Context, tx.Conn, ExprSpec) error
+ GetExprByCK(context.Context, tx.Conn, contkey.ADT) (ExprSpec, error)
 }
-
 type SigRepo interface {
-	AddSig(context.Context, tx.Conn, contkey.ADT, typesig.SigRec) error
-	GetSigByCK(context.Context, tx.Conn, contkey.ADT) (typesig.SigRec, error)
+ AddSig(context.Context, tx.Conn, contkey.ADT, typesig.SigRec) error
+ GetSigByCK(context.Context, tx.Conn, contkey.ADT) (typesig.SigRec, error)
 }

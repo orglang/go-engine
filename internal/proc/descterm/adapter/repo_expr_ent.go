@@ -3,7 +3,9 @@ package adapter
 import (
 	"context"
 	"encoding/json"
-	"encoding/json/jsontext"
+	"errors"
+	"log/slog"
+	"encoding/json"
 	"fmt"
 	"log/slog"
 
@@ -11,34 +13,35 @@ import (
 	termexprent "orglang/go-engine/internal/proc/ent/termexpr"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
-	"orglang/go-engine/internal/proc/ent"
 )
 
 func (r *repoEnt) AddExpr(ctx context.Context, conn tx.Conn, spec descterm.ExprSpec) error {
 	rec, err := descterm.ConvertSpecToRec(spec)
-	if err != nil {
-		return err
-	}
+	if err != nil { return err }
 	dto, err := dataFromExprRec(rec)
-	if err != nil {
-		return err
-	}
-	builders := make([]*ent.TermExprCreate, 0, len(dto.States))
+	if err != nil { return err }
+	batch := pgx.Batch{}
 	for _, state := range dto.States {
 		raw, err := json.Marshal(state.Spec)
-		if err != nil {
-			return err
-		}
-		builders = append(builders, r.client.TermExpr.Create().SetID(state.ExprCK).SetSupExprCk(state.SupExprCK).SetKind(state.K).SetSpec(jsontext.Value(raw)))
+		if err != nil { return err }
+		batch.Queue(insertTermExprState, state.ExprCK, state.SupExprCK, state.K, raw)
 	}
-	err = r.client.TermExpr.CreateBulk(builders...).OnConflictColumns(termexprent.FieldID).DoNothing().Exec(entpgx.WithConn(ctx, conn.Pgx))
-	if err != nil {
-		r.log.Error("proc term Definition insertion failed", slog.Any("error", err))
-		return err
+	if batch.Len() == 0 { return nil }
+	br := conn.Pgx.SendBatch(ctx, &batch)
+	var execErr error
+	for range dto.States {
+		if _, err := br.Exec(); err != nil {
+			execErr = errors.Join(execErr, err)
+			break
+		}
+	}
+	execErr = errors.Join(execErr, br.Close())
+	if execErr != nil {
+		r.log.Error("proc term Definition insertion failed", slog.Any("error", execErr))
+		return execErr
 	}
 	r.log.Log(ctx, lf.LevelTrace, "term Definition insertion succeeded", slog.Int("states", len(dto.States)))
 	return nil

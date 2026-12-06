@@ -2,7 +2,6 @@ package adapter
 
 import (
 	"context"
-	"fmt"
 	"log/slog"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
@@ -45,7 +44,7 @@ func (h *controllerOgen) CreatePoolDescription(ctx context.Context, req *ogenapi
 }
 
 func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *ogenapi.PoolCreateTypeDeclarationRequest, params ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.PoolCreateTypeDeclarationResponse, error) {
-	if err := validateOgenTypeRevision(int64(params.Rn)); err != nil { return nil, err }
+	if err := params.Validate(); err != nil { return nil, err }
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
@@ -97,6 +96,7 @@ func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogen
 }
 
 func (h *controllerOgen) GetPoolTypeDeclaration(ctx context.Context, params ogenapi.GetPoolTypeDeclarationParams) (*ogenapi.PoolTypeDecSnap, error) {
+	if err := params.Validate(); err != nil { return nil, err }
 	id, err := identity.ConvertFromString(string(params.ID))
 	if err != nil { return nil, err }
 	snap, err := h.api.RetrieveDecSnapByID(ctx, id)
@@ -110,6 +110,7 @@ func (h *controllerOgen) GetPoolTypeDeclaration(ctx context.Context, params ogen
 }
 
 func (h *controllerOgen) GetPoolTypeDefinition(ctx context.Context, params ogenapi.GetPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error) {
+	if err := params.Validate(); err != nil { return nil, err }
 	id, err := identity.ConvertFromString(string(params.ID))
 	if err != nil { return nil, err }
 	snap, err := h.api.RetrieveDefSnapByID(ctx, id)
@@ -121,9 +122,4 @@ func (h *controllerOgen) GetPoolTypeDefinition(ctx context.Context, params ogena
 		DescRef: descRefToOgen(snap.RootRef),
 		Expr: expr,
 	}, nil
-}
-
-func validateOgenTypeRevision(rn int64) error {
-	if rn < 1 { return fmt.Errorf("rn must be greater than or equal to 1") }
-	return nil
 }

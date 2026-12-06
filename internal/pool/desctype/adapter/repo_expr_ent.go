@@ -9,6 +9,7 @@ import (
  "orglang/go-engine/internal/lib/tx"
  "orglang/go-engine/internal/pool/ent"
  typeexprent "orglang/go-engine/internal/pool/ent/typeexpr"
+ desctype "orglang/go-engine/internal/pool/desctype/core"
 )
 
 func (r *RepoEnt) AddExpr(ctx context.Context, conn tx.Conn, spec desctype.ExprSpec) error {

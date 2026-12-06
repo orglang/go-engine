@@ -126,28 +126,40 @@ func (dto AnyDescRootRef) Validate() error {
 }
 
 func (dto AnyTypeVarSpec) Validate() error {
- return validation.ValidateStruct(&dto, validation.Field(&dto.Name, symboladapter.Required...))
+	return validation.ValidateStruct(&dto, validation.Field(&dto.Name, symboladapter.Required...))
 }
 func (dto PoolTypeSigSpec) Validate() error {
- if err:=validation.ValidateStruct(&dto,validation.Field(&dto.TypeName,symboladapter.Required...),validation.Field(&dto.Vars,validation.Length(0,10)));err!=nil{return err}
- for i,v:=range dto.Vars { if err:=v.Validate();err!=nil{return validation.Errors{fmt.Sprintf("vars.%d",i):err}} }
- return nil
+	if err := validation.ValidateStruct(&dto, validation.Field(&dto.TypeName, symboladapter.Required...), validation.Field(&dto.Vars, validation.Length(0, 10))); err != nil {
+		return err
+	}
+	for i, v := range dto.Vars {
+		if err := v.Validate(); err != nil {
+			return validation.Errors{fmt.Sprintf("vars.%d", i): err}
+		}
+	}
+	return nil
 }
 func (dto ProcTypeSigSpec) Validate() error {
- if err:=validation.ValidateStruct(&dto,validation.Field(&dto.TypeName,symboladapter.Required...),validation.Field(&dto.Vars,validation.Length(0,10)));err!=nil{return err}
- for i,v:=range dto.Vars { if err:=v.Validate();err!=nil{return validation.Errors{fmt.Sprintf("vars.%d",i):err}} }
- return nil
+	if err := validation.ValidateStruct(&dto, validation.Field(&dto.TypeName, symboladapter.Required...), validation.Field(&dto.Vars, validation.Length(0, 10))); err != nil {
+		return err
+	}
+	for i, v := range dto.Vars {
+		if err := v.Validate(); err != nil {
+			return validation.Errors{fmt.Sprintf("vars.%d", i): err}
+		}
+	}
+	return nil
 }
 func (params CreatePoolTypeDeclarationParams) Validate() error {
- return validation.ValidateStruct(&params,validation.Field(&params.Rn,validation.Required,validation.Min(int64(1))))
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
 }
 func (params CreateProcessTypeDeclarationParams) Validate() error {
- return validation.ValidateStruct(&params,validation.Field(&params.Rn,validation.Required,validation.Min(int64(1))))
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
 }
 
 func (params CreatePoolTypeDefinitionParams) Validate() error {
- return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
 }
 func (params CreateProcessTypeDefinitionParams) Validate() error {
- return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
 }

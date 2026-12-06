@@ -31,6 +31,7 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 
 func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecRootRef, error) {
 	if err := req.Validate(); err != nil { return nil, err }
+	if err := req.ValidateOzzo(); err != nil { return nil, err }
 	spec, err := OgenEvalSpecToCore(*req)
 	if err != nil { return nil, err }
 	ref, err := h.api.Run(ctx, spec)

@@ -22,7 +22,8 @@ func RegisterGeneratedRoutes(e *echo.Echo, h GeneratedController) error {
 		}
 		return h.CreatePoolTypeDefinition(c, c.Param("descId"), p)
 	})
-	e.GET("/api/v1/pools/types/:id/declaration", func(c *echo.Context) error { return h.GetPoolTypeDeclaration(c, c.Param("id")) })
+	e.PATCH("/api/v1/pools/types/:id",func(c *echo.Context)error{v,err:=parseRevision(c);if err!=nil{return err};return h.ModifyPoolTypeDefinition(c,c.Param("id"),webapi.ModifyPoolTypeDefinitionParams{Rn:webapi.AnySeqnum(v)})})
+ e.GET("/api/v1/pools/types/:id/declaration", func(c *echo.Context) error { return h.GetPoolTypeDeclaration(c, c.Param("id")) })
 	e.GET("/api/v1/pools/types/:id", func(c *echo.Context) error {
 		return h.GetPoolTypeDefinition(c, c.Param("id"), webapi.GetPoolTypeDefinitionParams{})
 	})

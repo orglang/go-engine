@@ -19,9 +19,9 @@ Name files by responsibility:
 
 ### Adapter packages
 
-Start with a single `adapter` package. Move to technology-specific subpackages (such as `adapter/ent` or `adapter/echo`) when an adapter grows enough to benefit from independent encapsulation, navigation, or reuse.
+Start with a single `adapter` package. Move to technology-specific subpackages (such as `adapter/pgx` or `adapter/echo`) when an adapter grows enough to benefit from independent encapsulation, navigation, or reuse.
 
-In a shared `adapter` package, name files `<role>[_<component>][_<technology>].go`. Put the technology last and include it only when it distinguishes implementations (for example, `model_def.go`, `repo_def_ent.go`, `controller_def_echo.go`, `presenter_def_echo.go`).
+In a shared `adapter` package, name files `<role>[_<component>][_<technology>].go`. Put the technology last and include it only when it distinguishes implementations (for example, `model_def.go`, `repo_def_pgx.go`, `controller_def_echo.go`, `presenter_def_echo.go`).
 
 In a technology-specific subpackage, omit the technology suffix (for example, `model_def.go`, `repo_def.go`, `controller_def.go`).
 
@@ -32,6 +32,10 @@ Follow [ADR-0005](adr/0005-validation-boundaries.md) for validation boundaries, 
 ## Query design
 
 Keep operation parameters beside their contract or implementation until query types form a distinct group.
+
+### SQL and query files
+
+Keep fixed SQL statements as named constants in `query.go`. Use `query_squirrel.go` only when query structure is genuinely dynamic (for example, optional predicates, conditional joins, or dynamic ordering); do not introduce a builder for static statements. Keep query arguments parameterized and preserve the owning repository's transaction boundary.
 
 ## Wiring (DI)
 

@@ -11,7 +11,6 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
-	"orglang/go-engine/internal/pool/ent"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
@@ -23,15 +22,11 @@ import (
 // composition steps.
 var Package = do.Package(
 	do.Lazy[execeval.Repo](func(i do.Injector) (execeval.Repo, error) {
-		client, err := do.Invoke[*ent.Client](i)
-		if err != nil {
-			return nil, err
-		}
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err
 		}
-		return NewDaoEnt(client, logger), nil
+		return NewDaoPgx(logger), nil
 	}),
 	do.Lazy[execeval.Broker](func(i do.Injector) (execeval.Broker, error) {
 		pool, err := do.Invoke[pond.Pool](i)
@@ -124,15 +119,11 @@ var Package = do.Package(
 		return newControllerEcho(api, logger), nil
 	}),
 	do.Lazy[execroot.Repo](func(i do.Injector) (execroot.Repo, error) {
-		client, err := do.Invoke[*ent.Client](i)
-		if err != nil {
-			return nil, err
-		}
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err
 		}
-		return NewExecRootDaoEnt(client, logger), nil
+		return NewExecRootDaoPgx(logger), nil
 	}),
 )
 

@@ -7,11 +7,9 @@ import (
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/adt/descroot"
-	"orglang/go-engine/internal/lib/entpgx"
 	descrootadapter "orglang/go-engine/internal/proc/descroot/adapter"
 	descterm "orglang/go-engine/internal/proc/descterm/adapter"
 	desctype "orglang/go-engine/internal/proc/desctype/adapter"
-	"orglang/go-engine/internal/proc/ent"
 	execcomm "orglang/go-engine/internal/proc/execcomm/adapter"
 	execeval "orglang/go-engine/internal/proc/execeval/adapter"
 )
@@ -19,20 +17,13 @@ import (
 // Package is the process-domain composition boundary. It registers the
 // persistence adapters and services currently used by production endpoints.
 var Package = do.Package(
-	do.Lazy[*ent.Client](func(do.Injector) (*ent.Client, error) {
-		return ent.NewClient(ent.Driver(entpgx.New())), nil
-	}),
 	execcomm.Package,
 	do.LazyNamed[descroot.Repo]("proc-descroot", func(i do.Injector) (descroot.Repo, error) {
-		client, err := do.Invoke[*ent.Client](i)
-		if err != nil {
-			return nil, err
-		}
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err
 		}
-		return descrootadapter.NewDaoEnt(client, logger), nil
+		return descrootadapter.NewDaoPgx(logger), nil
 	}),
 	execeval.Package,
 	descterm.Package,

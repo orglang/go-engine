@@ -8,6 +8,7 @@ import (
 
 	"github.com/labstack/echo/v5"
 
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/qualsym"
@@ -71,6 +72,8 @@ func (h *controllerEcho) CreateProcessTermDeclaration(c *echo.Context, descIDVal
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	case errors.Is(err, descimp.ErrDoesNotExist):
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	case errors.Is(err, descroot.ErrDoesNotExist):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
 	case errors.Is(err, core.ErrAlreadyExists):

@@ -60,7 +60,7 @@ func (r *batchExecErrorResults) Tx() pgx.Tx {
 func TestModifyRecReturnsBatchExecError(t *testing.T) {
 	execErr := errors.New("batch execution failed")
 	batch := &batchExecErrorResults{execErr: execErr}
-	dao := &daoEnt{
+	dao := &daoPgx{
 		log: slog.New(slog.NewTextHandler(io.Discard, nil)),
 	}
 	conn := tx.Conn{Pgx: batchExecErrorPgx{batch: batch}}

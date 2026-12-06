@@ -1,0 +1,109 @@
+package adapter
+
+import (
+	"context"
+	"errors"
+	"log/slog"
+	"reflect"
+
+	"github.com/georgysavva/scany/v2/pgxscan"
+	"github.com/jackc/pgx/v5"
+
+	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
+	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/lib/lf"
+	"orglang/go-engine/internal/lib/tx"
+
+	execeval "orglang/go-engine/internal/pool/execeval/core"
+)
+
+type daoPgx struct { log *slog.Logger }
+
+func NewDaoPgx(log *slog.Logger) execeval.Repo {
+	name := slog.String("name", reflect.TypeFor[daoPgx]().Name())
+	return &daoPgx{log: log.With(name)}
+}
+
+// for compilation purposes
+func newRepo() execeval.Repo { return new(daoPgx) }
+
+func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRec) error {
+	dto := DataFromEvalRec(rec)
+	refAttr := slog.Any("ref", rec.RootRef)
+	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.ExecID, dto.ExecRN, dto.LiabMode)
+	if err != nil {
+		dao.log.Error("query execution failed", refAttr)
+		return err
+	}
+	if _, err := conn.Pgx.Exec(ctx, insertImplBind, dto.TermQN, dto.ExecID); err != nil {
+		dao.log.Error("implementation binding insertion failed", refAttr, slog.String("sql", insertImplBind))
+		return err
+	}
+	dao.log.Log(ctx, lf.LevelTrace, "addition succeed", slog.Any("dto", dto))
+	return nil
+}
+
+func (dao *daoEnt) ModifyRec(context.Context, tx.Conn, execeval.EvalMod) error {
+	panic("unimplemented")
+}
+
+func (dao *daoEnt) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnap2, error) {
+	refAttr := slog.Any("ref", ref)
+	rows, err := conn.Pgx.Query(ctx, selectSnapByRef,
+		execrootadapter.DataFromRef(ref).ExecID,
+		execrootadapter.DataFromRef(ref).ExecID,
+		execrootadapter.DataFromRef(ref).ExecID,
+	)
+	if err != nil {
+		dao.log.Error("query execution failed", refAttr, slog.String("sql", selectSnapByRef))
+		return execeval.EvalSnap2{}, err
+	}
+	defer rows.Close()
+	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[EvalSnap2])
+	if err != nil {
+		dao.log.Error("rows scanning failed", refAttr, slog.Any("dto", dto))
+		return execeval.EvalSnap2{}, err
+	}
+	rec, err := DataToEvalSnap2(dto)
+	if err != nil {
+		dao.log.Error("model conversion failed", refAttr)
+		return execeval.EvalSnap2{}, err
+	}
+	dao.log.Log(ctx, lf.LevelTrace, "getting succeed", slog.Any("dto", dto))
+	return rec, nil
+}
+
+func (dao *daoEnt) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []uniqsym.ADT) (_ map[uniqsym.ADT]execeval.EvalSnap1, err error) {
+	dao.log.Log(ctx, lf.LevelTrace, "getting started", slog.Any("qns", termQNs))
+	if len(termQNs) == 0 {
+		return map[uniqsym.ADT]execeval.EvalSnap1{}, nil
+	}
+	batch := pgx.Batch{}
+	for _, termQN := range termQNs {
+		batch.Queue(selectSnapByQN, uniqsym.ConvertToString(termQN))
+	}
+	br := conn.Pgx.SendBatch(ctx, &batch)
+	defer func() {
+		err = errors.Join(err, br.Close())
+	}()
+	dtos := make(map[uniqsym.ADT]EvalSnap1, len(termQNs))
+	for _, termQN := range termQNs {
+		qnAttr := slog.Any("qn", termQN)
+		rows, readErr := br.Query()
+		if readErr != nil {
+			dao.log.Error("query execution failed", qnAttr)
+			return nil, readErr
+		}
+		var dto EvalSnap1
+		scanErr := pgxscan.ScanOne(&dto, rows)
+		if scanErr != nil {
+			dao.log.Error("row scanning failed", qnAttr)
+			return nil, scanErr
+		}
+		dtos[termQN] = dto
+	}
+	dao.log.Log(ctx, lf.LevelTrace, "getting succeed", slog.Any("dtos", dtos))
+	return DataToSnapMap(dtos)
+}
+

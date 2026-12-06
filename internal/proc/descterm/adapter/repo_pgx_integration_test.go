@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	dbadapter "orglang/go-engine/internal/lib/db/adapter"
 	"orglang/go-engine/internal/adt/symbol"
+	dbadapter "orglang/go-engine/internal/lib/db/adapter"
 	"orglang/go-engine/internal/lib/tx"
-	"orglang/go-engine/internal/testutil/pgxtest"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	"orglang/go-engine/internal/testutil/pgxtest"
 )
 
 func TestIntegrationProcTermExprRepoAddExprIsIdempotent(t *testing.T) {

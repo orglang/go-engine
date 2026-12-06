@@ -15,7 +15,7 @@ CREATE TABLE pool_desc_imports (
     importer_desc_id varchar NOT NULL REFERENCES pool_desc_roots (desc_id),
     source_desc_id varchar NOT NULL REFERENCES pool_desc_roots (desc_id),
     source_desc_rn bigint NOT NULL,
-    alias_qn ltree NOT NULL REFERENCES pool_desc_binds (desc_qn)
+    alias_qn ltree PRIMARY KEY REFERENCES pool_desc_binds (desc_qn)
 );
 
 CREATE INDEX pool_desc_qn_gist_idx ON pool_desc_binds USING GIST (desc_qn);
@@ -125,7 +125,7 @@ CREATE TABLE proc_desc_imports (
     importer_desc_id varchar NOT NULL REFERENCES proc_desc_roots (desc_id),
     source_desc_id varchar NOT NULL REFERENCES proc_desc_roots (desc_id),
     source_desc_rn bigint NOT NULL,
-    alias_qn ltree NOT NULL REFERENCES proc_desc_binds (desc_qn)
+    alias_qn ltree PRIMARY KEY REFERENCES proc_desc_binds (desc_qn)
 );
 
 CREATE INDEX proc_desc_qn_gist_idx ON proc_desc_binds USING GIST (desc_qn);

@@ -3,8 +3,8 @@ package adapter
 import (
 	"testing"
 
-	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	webapi "orglang/go-engine/internal/app/web/api"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 )
 
 func TestDecodeOgenRequest(t *testing.T) {

@@ -25,6 +25,7 @@ var Package = do.Package(
 	}),
 	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*RepoEnt](i) }),
 	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*RepoEnt](i) }),
+	do.Lazy[core.DefRepo](func(i do.Injector) (core.DefRepo, error) { return do.Invoke[*RepoEnt](i) }),
 	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
 		dec, err := do.Invoke[core.DecRepo](i)
 		if err != nil {

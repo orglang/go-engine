@@ -14,9 +14,10 @@ CREATE TABLE pool_desc_binds (
 
 CREATE INDEX pool_desc_qn_gist_idx ON pool_desc_binds USING GIST (desc_qn);
 
-CREATE TABLE pool_type_defs (
+CREATE TABLE pool_desc_types (
     type_id varchar UNIQUE,
     desc_id varchar NOT NULL,
+    sig_ck bigint,
     expr_ck bigint
 );
 
@@ -25,6 +26,12 @@ CREATE TABLE pool_type_exprs (
     sup_expr_ck bigint,
     kind smallint,
     spec jsonb
+);
+
+CREATE TABLE pool_type_sigs (
+    sig_ck bigint PRIMARY KEY,
+    kind smallint NOT NULL,
+    spec jsonb NOT NULL
 );
 
 CREATE TABLE pool_term_sigs (
@@ -111,9 +118,10 @@ CREATE TABLE proc_desc_binds (
 
 CREATE INDEX proc_desc_qn_gist_idx ON proc_desc_binds USING GIST (desc_qn);
 
-CREATE TABLE proc_type_defs (
+CREATE TABLE proc_desc_types (
     type_id varchar UNIQUE,
     desc_id varchar NOT NULL,
+    sig_ck bigint,
     expr_ck bigint
 );
 
@@ -122,6 +130,12 @@ CREATE TABLE proc_type_exprs (
     sup_expr_ck bigint,
     kind smallint,
     spec jsonb
+);
+
+CREATE TABLE proc_type_sigs (
+    sig_ck bigint PRIMARY KEY,
+    kind smallint NOT NULL,
+    spec jsonb NOT NULL
 );
 
 CREATE TABLE proc_term_sigs (

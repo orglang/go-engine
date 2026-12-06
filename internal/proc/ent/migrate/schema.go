@@ -99,18 +99,6 @@ var (
 		Columns:    ProcTermSigsColumns,
 		PrimaryKey: []*schema.Column{ProcTermSigsColumns[0]},
 	}
-	// ProcTypeDefsColumns holds the columns for the "proc_type_defs" table.
-	ProcTypeDefsColumns = []*schema.Column{
-		{Name: "type_id", Type: field.TypeString},
-		{Name: "desc_id", Type: field.TypeString},
-		{Name: "expr_ck", Type: field.TypeInt64},
-	}
-	// ProcTypeDefsTable holds the schema information for the "proc_type_defs" table.
-	ProcTypeDefsTable = &schema.Table{
-		Name:       "proc_type_defs",
-		Columns:    ProcTypeDefsColumns,
-		PrimaryKey: []*schema.Column{ProcTypeDefsColumns[0]},
-	}
 	// ProcTypeExprsColumns holds the columns for the "proc_type_exprs" table.
 	ProcTypeExprsColumns = []*schema.Column{
 		{Name: "expr_ck", Type: field.TypeInt64, Increment: true},
@@ -124,6 +112,18 @@ var (
 		Columns:    ProcTypeExprsColumns,
 		PrimaryKey: []*schema.Column{ProcTypeExprsColumns[0]},
 	}
+	// ProcTypeSigsColumns holds the columns for the "proc_type_sigs" table.
+	ProcTypeSigsColumns = []*schema.Column{
+		{Name: "sig_ck", Type: field.TypeInt64, Increment: true},
+		{Name: "kind", Type: field.TypeInt16},
+		{Name: "spec", Type: field.TypeJSON},
+	}
+	// ProcTypeSigsTable holds the schema information for the "proc_type_sigs" table.
+	ProcTypeSigsTable = &schema.Table{
+		Name:       "proc_type_sigs",
+		Columns:    ProcTypeSigsColumns,
+		PrimaryKey: []*schema.Column{ProcTypeSigsColumns[0]},
+	}
 	// Tables holds all the tables in the schema.
 	Tables = []*schema.Table{
 		ProcDescBindsTable,
@@ -133,8 +133,8 @@ var (
 		ProcExecEvalsTable,
 		ProcTermExprsTable,
 		ProcTermSigsTable,
-		ProcTypeDefsTable,
 		ProcTypeExprsTable,
+		ProcTypeSigsTable,
 	}
 )
 
@@ -160,10 +160,10 @@ func init() {
 	ProcTermSigsTable.Annotation = &entsql.Annotation{
 		Table: "proc_term_sigs",
 	}
-	ProcTypeDefsTable.Annotation = &entsql.Annotation{
-		Table: "proc_type_defs",
-	}
 	ProcTypeExprsTable.Annotation = &entsql.Annotation{
 		Table: "proc_type_exprs",
+	}
+	ProcTypeSigsTable.Annotation = &entsql.Annotation{
+		Table: "proc_type_sigs",
 	}
 }

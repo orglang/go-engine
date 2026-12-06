@@ -9,7 +9,7 @@ import (
 
 	"orglang/go-engine/internal/lib/te"
 
-	typedef "orglang/go-engine/internal/proc/typedef/core"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 // Controller is the inbound HTTP port implemented by the Echo adapter.
@@ -25,12 +25,12 @@ func RegisterRoutes(e *echo.Echo, h Controller) {
 
 // Adapter
 type controllerEcho struct {
-	api typedef.API
+	api desctype.API
 	ssr te.Renderer
 	log *slog.Logger
 }
 
-func newControllerEcho(a typedef.API, r te.Renderer, l *slog.Logger) *controllerEcho {
+func newControllerEcho(a desctype.API, r te.Renderer, l *slog.Logger) *controllerEcho {
 	name := slog.String("name", reflect.TypeFor[controllerEcho]().Name())
 	return &controllerEcho{a, r, l.With(name)}
 }
@@ -40,7 +40,7 @@ func cfgEchoController(e *echo.Echo, h *controllerEcho) {
 }
 
 func (h *controllerEcho) Home(c *echo.Context) error {
-	refs, err := h.api.RetreiveRefs(c.Request().Context())
+	refs, err := h.api.RetrieveTypeIDs(c.Request().Context())
 	if err != nil {
 		return err
 	}

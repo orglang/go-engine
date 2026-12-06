@@ -10,11 +10,11 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	desctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	desctypeadapter "orglang/go-engine/internal/proc/desctype/adapter"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execevaladapter "orglang/go-engine/internal/proc/execeval/adapter"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
-	typedefadapter "orglang/go-engine/internal/proc/typedef/adapter"
-	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
 type testTransactor struct{}
@@ -38,10 +38,10 @@ func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 		{"descriptor-term signature repository", func() error { _, err := do.Invoke[descterm.SigRepo](injector); return err }},
 		{"descriptor-term definition repository", func() error { _, err := do.Invoke[descterm.DefRepo](injector); return err }},
 		{"descriptor-term expression repository", func() error { _, err := do.Invoke[descterm.ExprRepo](injector); return err }},
-		{"type-definition repository", func() error { _, err := do.Invoke[typedef.Repo](injector); return err }},
+		{"desctype type repository", func() error { _, err := do.Invoke[desctype.TypeRepo](injector); return err }},
 		{"descriptor-term service", func() error { _, err := do.Invoke[descterm.API](injector); return err }},
 		{"execution-evaluation service", func() error { _, err := do.Invoke[execeval.API](injector); return err }},
-		{"type-definition service", func() error { _, err := do.Invoke[typedef.API](injector); return err }},
+		{"desctype service", func() error { _, err := do.Invoke[desctype.API](injector); return err }},
 	}
 	for _, provider := range providers {
 		t.Run(provider.name, func(t *testing.T) {
@@ -60,10 +60,10 @@ func TestPackageProvidesUnifiedDescriptorTermHTTPAdapters(t *testing.T) {
 	if _, err := do.Invoke[desctermadapter.Presenter](injector); err != nil {
 		t.Fatalf("resolve descriptor-term presenter: %v", err)
 	}
-	if _, err := do.Invoke[typedefadapter.GeneratedController](injector); err != nil {
+	if _, err := do.Invoke[desctypeadapter.GeneratedController](injector); err != nil {
 		t.Fatalf("resolve type-definition controller: %v", err)
 	}
-	if _, err := do.Invoke[typedefadapter.Presenter](injector); err != nil {
+	if _, err := do.Invoke[desctypeadapter.Presenter](injector); err != nil {
 		t.Fatalf("resolve type-definition presenter: %v", err)
 	}
 	if _, err := do.Invoke[execevaladapter.GeneratedController](injector); err != nil {

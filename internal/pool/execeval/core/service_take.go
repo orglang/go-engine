@@ -12,10 +12,10 @@ import (
 	option "orglang/go-engine/internal/adt/option/core"
 
 	commact "orglang/go-engine/internal/pool/commact/core"
+	desctype "orglang/go-engine/internal/pool/desctype/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	typedef "orglang/go-engine/internal/pool/typedef/core"
 	procterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
@@ -116,7 +116,7 @@ func (s *service) takeStep(
 			s.log.Error("step taking failed", execAttr)
 			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
-		nextExprCK := typeExpr.(typedef.ProdRec).Next()
+		nextExprCK := typeExpr.(desctype.ProdRec).Next()
 		// получаем снепшот соединения
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -209,7 +209,7 @@ func (s *service) takeStep(
 			s.log.Error("step taking failed", execAttr)
 			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
-		nextExprCK := typeExpr.(typedef.ProdRec).Next()
+		nextExprCK := typeExpr.(desctype.ProdRec).Next()
 		// получаем снепшот коммуникации
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -302,7 +302,7 @@ func (s *service) takeStep(
 			s.log.Error("step taking failed", execAttr)
 			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
-		nextExprCK := typeExpr.(typedef.ProdRec).Next()
+		nextExprCK := typeExpr.(desctype.ProdRec).Next()
 		// получаем снепшот коммуникации
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -395,7 +395,7 @@ func (s *service) takeStep(
 			s.log.Error("step taking failed", execAttr)
 			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
-		nextExprCK := typeExpr.(typedef.ProdRec).Next()
+		nextExprCK := typeExpr.(desctype.ProdRec).Next()
 		// получаем снепшот коммуникации
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -488,7 +488,7 @@ func (s *service) takeStep(
 			s.log.Error("step taking failed", execAttr)
 			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
-		nextExprCK := typeExpr.(typedef.ProdRec).Next()
+		nextExprCK := typeExpr.(desctype.ProdRec).Next()
 		// получаем снепшот коммуникации
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -565,7 +565,7 @@ func (s *service) takeStep(
 			s.log.Error("step taking failed", execAttr)
 			return evalMod, evalEff, commMod, procterm.ErrMissingInCtx(termExpr.CommChnlPH)
 		}
-		nextExprCK := typeExpr.(typedef.ProdRec).Next()
+		nextExprCK := typeExpr.(desctype.ProdRec).Next()
 		// получаем снепшот коммуникации
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {

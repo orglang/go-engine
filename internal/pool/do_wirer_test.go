@@ -10,12 +10,12 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	desctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
+	desctypeadapter "orglang/go-engine/internal/pool/desctype/adapter"
+	desctype "orglang/go-engine/internal/pool/desctype/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execevaladapter "orglang/go-engine/internal/pool/execeval/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	typedefadapter "orglang/go-engine/internal/pool/typedef/adapter"
-	typedef "orglang/go-engine/internal/pool/typedef/core"
 	"orglang/go-engine/internal/proc"
 )
 
@@ -37,13 +37,13 @@ func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 		{"pool communication repository", func() error { _, err := do.Invoke[execcomm.Repo](injector); return err }},
 		{"pool component-variable repository", func() error { _, err := do.Invoke[execvar.Repo](injector); return err }},
 		{"pool execution-evaluation repository", func() error { _, err := do.Invoke[execeval.Repo](injector); return err }},
-		{"pool type-definition repository", func() error { _, err := do.Invoke[typedef.Repo](injector); return err }},
+		{"pool desctype type repository", func() error { _, err := do.Invoke[desctype.TypeRepo](injector); return err }},
 		{"pool descriptor-term declaration repository", func() error { _, err := do.Invoke[descterm.DecRepo](injector); return err }},
 		{"pool descriptor-term signature repository", func() error { _, err := do.Invoke[descterm.SigRepo](injector); return err }},
 		{"pool descriptor-term definition repository", func() error { _, err := do.Invoke[descterm.DefRepo](injector); return err }},
 		{"pool descriptor-term expression repository", func() error { _, err := do.Invoke[descterm.ExprRepo](injector); return err }},
 		{"pool descriptor-term service", func() error { _, err := do.Invoke[descterm.API](injector); return err }},
-		{"pool type-definition service", func() error { _, err := do.Invoke[typedef.API](injector); return err }},
+		{"pool desctype service", func() error { _, err := do.Invoke[desctype.API](injector); return err }},
 		{"pool execution-evaluation service", func() error { _, err := do.Invoke[execeval.API](injector); return err }},
 		{"pool execution-evaluation broker subscription", func() error { return execevaladapter.SubscribeBroker(injector) }},
 	}
@@ -61,7 +61,7 @@ func TestPackageProvidesUnifiedDescriptorTermController(t *testing.T) {
 	if _, err := do.Invoke[desctermadapter.GeneratedController](injector); err != nil {
 		t.Fatalf("resolve descriptor-term controller: %v", err)
 	}
-	if _, err := do.Invoke[typedefadapter.GeneratedController](injector); err != nil {
+	if _, err := do.Invoke[desctypeadapter.GeneratedController](injector); err != nil {
 		t.Fatalf("resolve type-definition controller: %v", err)
 	}
 	if _, err := do.Invoke[execevaladapter.Controller](injector); err != nil {

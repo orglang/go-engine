@@ -99,18 +99,6 @@ var (
 		Columns:    PoolTermSigsColumns,
 		PrimaryKey: []*schema.Column{PoolTermSigsColumns[0]},
 	}
-	// PoolTypeDefsColumns holds the columns for the "pool_type_defs" table.
-	PoolTypeDefsColumns = []*schema.Column{
-		{Name: "type_id", Type: field.TypeString},
-		{Name: "desc_id", Type: field.TypeString},
-		{Name: "expr_ck", Type: field.TypeInt64},
-	}
-	// PoolTypeDefsTable holds the schema information for the "pool_type_defs" table.
-	PoolTypeDefsTable = &schema.Table{
-		Name:       "pool_type_defs",
-		Columns:    PoolTypeDefsColumns,
-		PrimaryKey: []*schema.Column{PoolTypeDefsColumns[0]},
-	}
 	// PoolTypeExprsColumns holds the columns for the "pool_type_exprs" table.
 	PoolTypeExprsColumns = []*schema.Column{
 		{Name: "expr_ck", Type: field.TypeInt64, Increment: true},
@@ -124,6 +112,18 @@ var (
 		Columns:    PoolTypeExprsColumns,
 		PrimaryKey: []*schema.Column{PoolTypeExprsColumns[0]},
 	}
+	// PoolTypeSigsColumns holds the columns for the "pool_type_sigs" table.
+	PoolTypeSigsColumns = []*schema.Column{
+		{Name: "sig_ck", Type: field.TypeInt64, Increment: true},
+		{Name: "kind", Type: field.TypeInt16},
+		{Name: "spec", Type: field.TypeJSON},
+	}
+	// PoolTypeSigsTable holds the schema information for the "pool_type_sigs" table.
+	PoolTypeSigsTable = &schema.Table{
+		Name:       "pool_type_sigs",
+		Columns:    PoolTypeSigsColumns,
+		PrimaryKey: []*schema.Column{PoolTypeSigsColumns[0]},
+	}
 	// Tables holds all the tables in the schema.
 	Tables = []*schema.Table{
 		PoolDescBindsTable,
@@ -133,8 +133,8 @@ var (
 		PoolExecEvalsTable,
 		PoolTermExprsTable,
 		PoolTermSigsTable,
-		PoolTypeDefsTable,
 		PoolTypeExprsTable,
+		PoolTypeSigsTable,
 	}
 )
 
@@ -160,10 +160,10 @@ func init() {
 	PoolTermSigsTable.Annotation = &entsql.Annotation{
 		Table: "pool_term_sigs",
 	}
-	PoolTypeDefsTable.Annotation = &entsql.Annotation{
-		Table: "pool_type_defs",
-	}
 	PoolTypeExprsTable.Annotation = &entsql.Annotation{
 		Table: "pool_type_exprs",
+	}
+	PoolTypeSigsTable.Annotation = &entsql.Annotation{
+		Table: "pool_type_sigs",
 	}
 }

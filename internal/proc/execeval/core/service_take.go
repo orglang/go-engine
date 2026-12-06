@@ -13,9 +13,9 @@ import (
 	polarity "orglang/go-engine/internal/adt/polarity/core"
 	commact "orglang/go-engine/internal/proc/commact/core"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"
-	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
 func (s *service) takeWith(
@@ -207,9 +207,9 @@ func (s *service) takeWith(
 		typeExpr, ok := procEnv.TypeExprs[commChnl.ExprCK]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, typedef.ErrMissingInEnv(commChnl.ExprCK)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, desctype.ErrMissingInEnv(commChnl.ExprCK)
 		}
-		nextExprCK := typeExpr.(typedef.ProdRec).Next()
+		nextExprCK := typeExpr.(desctype.ProdRec).Next()
 		valChnl, ok := evalSnap.LinearVars[termExpr.ValChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
@@ -313,9 +313,9 @@ func (s *service) takeWith(
 		typeExpr, ok := procEnv.TypeExprs[commChnl.ExprCK]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, typedef.ErrMissingInEnv(commChnl.ExprCK)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, desctype.ErrMissingInEnv(commChnl.ExprCK)
 		}
-		nextExprCK := typeExpr.(typedef.ProdRec).Next()
+		nextExprCK := typeExpr.(desctype.ProdRec).Next()
 		// получаем снепшот соединения
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -407,9 +407,9 @@ func (s *service) takeWith(
 		typeExpr, ok := procEnv.TypeExprs[commChnl.ExprCK]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, typedef.ErrMissingInEnv(commChnl.ExprCK)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, desctype.ErrMissingInEnv(commChnl.ExprCK)
 		}
-		nextExprCK := typeExpr.(typedef.SumRec).Next(termExpr.ValLabQN)
+		nextExprCK := typeExpr.(desctype.SumRec).Next(termExpr.ValLabQN)
 		// получаем снепшот соединения
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -569,7 +569,7 @@ func (s *service) takeWith(
 		typeExpr, ok := procEnv.TypeExprs[commChnl.ExprCK]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
-			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, typedef.ErrMissingInEnv(commChnl.ExprCK)
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, desctype.ErrMissingInEnv(commChnl.ExprCK)
 		}
 		// получаем снепшот соединения
 		var fwdCommSnap execcomm.CommSnap
@@ -712,7 +712,7 @@ func (s *service) takeWith(
 				panic(commact.ErrActRecTypeUnexpected(act))
 			}
 		default:
-			panic(typedef.ErrPolarityUnexpected(typeExpr))
+			panic(desctype.ErrPolarityUnexpected(typeExpr))
 		}
 	default:
 		panic(commact.ErrExprTypeUnexpected(expr))

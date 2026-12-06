@@ -1,8 +1,6 @@
 package api
 
 import (
-	"fmt"
-
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 
 	identityadapter "orglang/go-engine/internal/adt/identity/adapter"
@@ -32,17 +30,17 @@ func (dto PoolCreateDescriptionRequest) Validate() error {
 }
 
 func (dto ProcTypeDefSpec) Validate() error {
-	if err := validation.ValidateStruct(&dto, validation.Field(&dto.TypeName, symboladapter.Required...)); err != nil {
-		return err
-	}
-	return dto.TypeExpr.Validate()
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.TypeName, symboladapter.Required...),
+		validation.Field(&dto.TypeExpr),
+	)
 }
 
 func (dto PoolTypeDefSpec) Validate() error {
-	if err := validation.ValidateStruct(&dto, validation.Field(&dto.TypeName, symboladapter.Required...)); err != nil {
-		return err
-	}
-	return dto.Expr.Validate()
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.TypeName, symboladapter.Required...),
+		validation.Field(&dto.Expr),
+	)
 }
 
 func (dto AnyTermVarSpec) Validate() error {
@@ -84,31 +82,18 @@ func (dto AnyEvalVarSpec) Validate() error {
 }
 
 func (dto AnyEvalSpec) Validate() error {
-	if err := validation.Validate(dto.TermQn, uniqsymadapter.Required...); err != nil {
-		return validation.Errors{"term_qn": err}
-	}
-	if err := dto.LiabVar.Validate(); err != nil {
-		return validation.Errors{"liab_var": err}
-	}
-	if err := validation.Validate(dto.AssetVars, validation.Length(0, 10)); err != nil {
-		return validation.Errors{"asset_vars": err}
-	}
-	for i, value := range dto.AssetVars {
-		if err := value.Validate(); err != nil {
-			return validation.Errors{fmt.Sprintf("asset_vars.%d", i): err}
-		}
-	}
-	return nil
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.TermQn, uniqsymadapter.Required...),
+		validation.Field(&dto.LiabVar),
+		validation.Field(&dto.AssetVars, validation.Length(0, 10), validation.Each()),
+	)
 }
 
 func (dto PoolStepSpec) Validate() error {
-	if err := dto.RootRef.Validate(); err != nil {
-		return validation.Errors{"root_ref": err}
-	}
-	if err := dto.PoolExpr.Validate(); err != nil {
-		return validation.Errors{"pool_expr": err}
-	}
-	return nil
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.RootRef),
+		validation.Field(&dto.PoolExpr),
+	)
 }
 
 func (dto AnyExecRootRef) Validate() error {
@@ -123,4 +108,54 @@ func (dto AnyDescRootRef) Validate() error {
 		validation.Field(&dto.DescId, identityadapter.Required...),
 		validation.Field(&dto.DescRn, seqnumadapter.Required...),
 	)
+}
+
+func (dto AnyTypeVarSpec) Validate() error {
+	return validation.ValidateStruct(&dto, validation.Field(&dto.Name, symboladapter.Required...))
+}
+
+func (dto PoolTypeSigSpec) Validate() error {
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.TypeName, symboladapter.Required...),
+		validation.Field(&dto.Vars, validation.Length(0, 10), validation.Each()),
+	)
+}
+
+func (dto ProcTypeSigSpec) Validate() error {
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.TypeName, symboladapter.Required...),
+		validation.Field(&dto.Vars, validation.Length(0, 10), validation.Each()),
+	)
+}
+
+func (params CreatePoolTypeDeclarationParams) Validate() error {
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+}
+
+func (params CreateProcessTypeDeclarationParams) Validate() error {
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+}
+
+func (params CreatePoolTypeDefinitionParams) Validate() error {
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+}
+
+func (params CreateProcessTypeDefinitionParams) Validate() error {
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+}
+
+func (params ModifyPoolTypeDefinitionParams) Validate() error {
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+}
+
+func (params ModifyProcessTypeDefinitionParams) Validate() error {
+	return validation.ValidateStruct(&params, validation.Field(&params.Rn, validation.Required, validation.Min(int64(1))))
+}
+
+func (dto PoolTypeModifyTypeDefinitionRequest) Validate() error {
+	return validation.ValidateStruct(&dto, validation.Field(&dto.Expr))
+}
+
+func (dto ProcTypeModifyTypeDefinitionRequest) Validate() error {
+	return validation.ValidateStruct(&dto, validation.Field(&dto.TypeExpr))
 }

@@ -7,12 +7,12 @@ import (
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	commact "orglang/go-engine/internal/proc/commact/core"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
-	typedef "orglang/go-engine/internal/proc/typedef/core"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 func (s *service) checkType(
 	procEnv Env,
-	procCtx typedef.Context,
+	procCtx desctype.Context,
 	evalSnap EvalSnap,
 	exprSpec commact.ExprSpec,
 ) error {
@@ -28,7 +28,7 @@ func (s *service) checkType(
 
 func (s *service) checkProvider(
 	procEnv Env,
-	procCtx typedef.Context,
+	procCtx desctype.Context,
 	procCfg EvalSnap,
 	es commact.ExprSpec,
 ) error {
@@ -43,11 +43,11 @@ func (s *service) checkProvider(
 		// check via
 		gotVia, ok := procCtx.Liabs[exprSpec.ContChnlPH]
 		if !ok {
-			err := typedef.ErrMissingInCtx(exprSpec.ContChnlPH)
+			err := desctype.ErrMissingInCtx(exprSpec.ContChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
-		err := typedef.CheckRec(gotVia, typedef.OneRec{})
+		err := desctype.CheckRec(gotVia, desctype.OneRec{})
 		if err != nil {
 			s.log.Error("checking failed")
 			return err
@@ -63,13 +63,13 @@ func (s *service) checkProvider(
 		// check via
 		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
 		if !ok {
-			err := typedef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			err := desctype.ErrMissingInCtx(exprSpec.CommChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
-		wantVia, ok := gotVia.(typedef.TensorRec)
+		wantVia, ok := gotVia.(desctype.TensorRec)
 		if !ok {
-			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			err := desctype.ErrSnapTypeMismatch(gotVia, wantVia)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -80,7 +80,7 @@ func (s *service) checkProvider(
 			s.log.Error("checking failed")
 			return err
 		}
-		err := typedef.CheckRec(gotVal, wantVia.Val)
+		err := desctype.CheckRec(gotVal, wantVia.Val)
 		if err != nil {
 			s.log.Error("checking failed")
 			return err
@@ -93,13 +93,13 @@ func (s *service) checkProvider(
 		// check via
 		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
 		if !ok {
-			err := typedef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			err := desctype.ErrMissingInCtx(exprSpec.CommChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
-		wantVia, ok := gotVia.(typedef.LolliRec)
+		wantVia, ok := gotVia.(desctype.LolliRec)
 		if !ok {
-			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			err := desctype.ErrSnapTypeMismatch(gotVia, wantVia)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -110,7 +110,7 @@ func (s *service) checkProvider(
 			s.log.Error("checking failed")
 			return err
 		}
-		err := typedef.CheckRec(gotVal, wantVia.Val)
+		err := desctype.CheckRec(gotVal, wantVia.Val)
 		if err != nil {
 			s.log.Error("checking failed")
 			return err
@@ -123,13 +123,13 @@ func (s *service) checkProvider(
 		// check via
 		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
 		if !ok {
-			err := typedef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			err := desctype.ErrMissingInCtx(exprSpec.CommChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
-		wantVia, ok := gotVia.(typedef.PlusRec)
+		wantVia, ok := gotVia.(desctype.PlusRec)
 		if !ok {
-			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			err := desctype.ErrSnapTypeMismatch(gotVia, wantVia)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -147,13 +147,13 @@ func (s *service) checkProvider(
 		// check via
 		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
 		if !ok {
-			err := typedef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			err := desctype.ErrMissingInCtx(exprSpec.CommChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
-		wantVia, ok := gotVia.(typedef.WithRec)
+		wantVia, ok := gotVia.(desctype.WithRec)
 		if !ok {
-			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			err := desctype.ErrSnapTypeMismatch(gotVia, wantVia)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -186,7 +186,7 @@ func (s *service) checkProvider(
 		}
 		viaSt, ok := procCtx.Liabs[exprSpec.CommChnlPH]
 		if !ok {
-			err := typedef.ErrMissingInCtx(exprSpec.CommChnlPH)
+			err := desctype.ErrMissingInCtx(exprSpec.CommChnlPH)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -197,11 +197,11 @@ func (s *service) checkProvider(
 			return err
 		}
 		if fwdSt.Pol() != viaSt.Pol() {
-			err := typedef.ErrPolarityMismatch(fwdSt, viaSt)
+			err := desctype.ErrPolarityMismatch(fwdSt, viaSt)
 			s.log.Error("checking failed")
 			return err
 		}
-		err := typedef.CheckRec(fwdSt, viaSt)
+		err := desctype.CheckRec(fwdSt, viaSt)
 		if err != nil {
 			s.log.Error("checking failed")
 			return err
@@ -216,7 +216,7 @@ func (s *service) checkProvider(
 
 func (s *service) checkClient(
 	procEnv Env,
-	procCtx typedef.Context,
+	procCtx desctype.Context,
 	procCfg EvalSnap,
 	es commact.ExprSpec,
 ) error {
@@ -233,9 +233,9 @@ func (s *service) checkClient(
 			s.log.Error("checking failed")
 			return err
 		}
-		wantVia, ok := gotVia.(typedef.OneRec)
+		wantVia, ok := gotVia.(desctype.OneRec)
 		if !ok {
-			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			err := desctype.ErrSnapTypeMismatch(gotVia, wantVia)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -250,9 +250,9 @@ func (s *service) checkClient(
 			s.log.Error("checking failed")
 			return err
 		}
-		wantVia, ok := gotVia.(typedef.LolliRec)
+		wantVia, ok := gotVia.(desctype.LolliRec)
 		if !ok {
-			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			err := desctype.ErrSnapTypeMismatch(gotVia, wantVia)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -263,7 +263,7 @@ func (s *service) checkClient(
 			s.log.Error("checking failed")
 			return err
 		}
-		err := typedef.CheckRec(gotVal, wantVia.Val)
+		err := desctype.CheckRec(gotVal, wantVia.Val)
 		if err != nil {
 			s.log.Error("checking failed")
 			return err
@@ -279,9 +279,9 @@ func (s *service) checkClient(
 			s.log.Error("checking failed")
 			return err
 		}
-		wantVia, ok := gotVia.(typedef.TensorRec)
+		wantVia, ok := gotVia.(desctype.TensorRec)
 		if !ok {
-			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			err := desctype.ErrSnapTypeMismatch(gotVia, wantVia)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -292,7 +292,7 @@ func (s *service) checkClient(
 			s.log.Error("checking failed")
 			return err
 		}
-		err := typedef.CheckRec(gotVal, wantVia.Val)
+		err := desctype.CheckRec(gotVal, wantVia.Val)
 		if err != nil {
 			s.log.Error("checking failed")
 			return err
@@ -309,9 +309,9 @@ func (s *service) checkClient(
 			s.log.Error("checking failed")
 			return err
 		}
-		wantVia, ok := gotVia.(typedef.WithRec)
+		wantVia, ok := gotVia.(desctype.WithRec)
 		if !ok {
-			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			err := desctype.ErrSnapTypeMismatch(gotVia, wantVia)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -332,9 +332,9 @@ func (s *service) checkClient(
 			s.log.Error("checking failed")
 			return err
 		}
-		wantVia, ok := gotVia.(typedef.PlusRec)
+		wantVia, ok := gotVia.(desctype.PlusRec)
 		if !ok {
-			err := typedef.ErrSnapTypeMismatch(gotVia, wantVia)
+			err := desctype.ErrSnapTypeMismatch(gotVia, wantVia)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -378,13 +378,13 @@ func (s *service) checkClient(
 	// 	for i, ep := range procDec.ClientVRs {
 	// 		valType, ok := procEnv.TypeDefs[ep.ImplQN]
 	// 		if !ok {
-	// 			err := typedef.ErrSymMissingInEnv(ep.ImplQN)
+	// 			err := desctype.ErrSymMissingInEnv(ep.ImplQN)
 	// 			s.log.Error("checking failed")
 	// 			return err
 	// 		}
 	// 		wantVal, ok := procEnv.TypeExprs[valType.ExprCK]
 	// 		if !ok {
-	// 			err := typedef.ErrMissingInEnv(valType.ExprCK)
+	// 			err := desctype.ErrMissingInEnv(valType.ExprCK)
 	// 			s.log.Error("checking failed")
 	// 			return err
 	// 		}
@@ -394,7 +394,7 @@ func (s *service) checkClient(
 	// 			s.log.Error("checking failed")
 	// 			return err
 	// 		}
-	// 		err := typedef.CheckRec(gotVal, wantVal)
+	// 		err := desctype.CheckRec(gotVal, wantVal)
 	// 		if err != nil {
 	// 			s.log.Error("checking failed", slog.Any("want", wantVal), slog.Any("got", gotVal))
 	// 			return err
@@ -404,13 +404,13 @@ func (s *service) checkClient(
 	// 	// check via
 	// 	viaRole, ok := procEnv.TypeDefs[procDec.ProviderVR.ImplQN]
 	// 	if !ok {
-	// 		err := typedef.ErrSymMissingInEnv(procDec.ProviderVR.ImplQN)
+	// 		err := desctype.ErrSymMissingInEnv(procDec.ProviderVR.ImplQN)
 	// 		s.log.Error("checking failed")
 	// 		return err
 	// 	}
 	// 	wantVia, ok := procEnv.TypeExprs[viaRole.ExprCK]
 	// 	if !ok {
-	// 		err := typedef.ErrMissingInEnv(viaRole.ExprCK)
+	// 		err := desctype.ErrMissingInEnv(viaRole.ExprCK)
 	// 		s.log.Error("checking failed")
 	// 		return err
 	// 	}

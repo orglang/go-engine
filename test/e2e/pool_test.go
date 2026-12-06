@@ -47,9 +47,9 @@ func (s *suite) beforeAll(t *testing.T) {
 
 func (s *suite) beforeEach(t *testing.T) {
 	tables := []string{
-		"pool_desc_roots", "pool_desc_binds", "pool_type_defs", "pool_type_exprs", "pool_desc_terms", "pool_term_exprs", "pool_term_sigs",
+		"pool_desc_roots", "pool_desc_binds", "pool_desc_types", "pool_type_exprs", "pool_desc_terms", "pool_term_exprs", "pool_term_sigs",
 		"pool_impl_binds", "pool_exec_evals", "pool_exec_vars", "pool_exec_comms", "pool_comm_acts",
-		"proc_desc_roots", "proc_desc_binds", "proc_type_defs", "proc_type_exprs", "proc_desc_terms", "proc_term_exprs", "proc_term_sigs",
+		"proc_desc_roots", "proc_desc_binds", "proc_desc_types", "proc_type_exprs", "proc_desc_terms", "proc_term_exprs", "proc_term_sigs",
 		"proc_impl_binds", "proc_exec_evals", "proc_exec_vars", "proc_exec_comms", "proc_comm_acts",
 	}
 	for _, table := range tables {
@@ -122,10 +122,27 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
+	createdTypeDecl, err := s.api.CreatePoolTypeDeclaration(
+		t.Context(),
+		gotDesc.DescRef.DescID,
+		&harness.CreatePoolTypeDeclarationParams{Rn: gotDesc.DescRef.DescRN},
+		harness.CreatePoolTypeDeclarationJSONRequestBody{Spec: harness.PoolTypeSigSpec{TypeName: typeName}},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if createdTypeDecl.StatusCode != http.StatusCreated {
+		t.Fatalf("create pool type declaration: status %d", createdTypeDecl.StatusCode)
+	}
+	if err := createdTypeDecl.Body.Close(); err != nil {
+		t.Errorf("close type declaration response body: %v", err)
+	}
+
+	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
 		gotDesc.DescRef.DescID,
-		&harness.CreatePoolTypeDefinitionParams{Rn: gotDesc.DescRef.DescRN},
+		&harness.CreatePoolTypeDefinitionParams{Rn: gotDesc.DescRef.DescRN + 1},
 		harness.CreatePoolTypeDefinitionJSONRequestBody{Spec: genSpec},
 	)
 	if err != nil {
@@ -141,7 +158,7 @@ func (s *suite) waitClose(t *testing.T) {
 	if gotTypeDef.TypeID == "" || gotTypeDef.DescRef.DescID == "" {
 		t.Fatal("create pool type definition: empty generated identifier")
 	}
-	wantTypeDef := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(2))))
+	wantTypeDef := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(3))))
 	if diff := cmp.Diff(wantTypeDef, gotTypeDef, gotTypeDef.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool type definition mismatch (-want +got):\n%s", diff)
 	}
@@ -175,7 +192,7 @@ func (s *suite) waitClose(t *testing.T) {
 	if gotDecl.TermID == "" || gotDecl.DescRef.DescID == "" {
 		t.Fatal("create pool declaration: empty generated identifier")
 	}
-	wantDecl := pool.NewTermDeclResp(pool.WithTermDeclRespRef(pool.NewDescRef(pool.WithDescRN(3))))
+	wantDecl := pool.NewTermDeclResp(pool.WithTermDeclRespRef(pool.NewDescRef(pool.WithDescRN(4))))
 	if diff := cmp.Diff(wantDecl, gotDecl, gotDecl.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool declaration mismatch (-want +got):\n%s", diff)
 	}

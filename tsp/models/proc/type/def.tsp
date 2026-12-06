@@ -11,3 +11,8 @@ model DefSnap {
   desc_ref: Any.Desc.RootRef;
   spec: DefSpec;
 }
+
+/** Request to replace the current immutable Definition expression. */
+model ModifyTypeDefinitionRequest {
+  type_expr: ExprSpec;
+}

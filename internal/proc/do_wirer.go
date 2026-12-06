@@ -10,10 +10,10 @@ import (
 	"orglang/go-engine/internal/lib/entpgx"
 	descrootadapter "orglang/go-engine/internal/proc/descroot/adapter"
 	descterm "orglang/go-engine/internal/proc/descterm/adapter"
+	desctype "orglang/go-engine/internal/proc/desctype/adapter"
 	"orglang/go-engine/internal/proc/ent"
 	execcomm "orglang/go-engine/internal/proc/execcomm/adapter"
 	execeval "orglang/go-engine/internal/proc/execeval/adapter"
-	typedef "orglang/go-engine/internal/proc/typedef/adapter"
 )
 
 // Package is the process-domain composition boundary. It registers the
@@ -36,7 +36,7 @@ var Package = do.Package(
 	}),
 	execeval.Package,
 	descterm.Package,
-	typedef.Package,
+	desctype.Package,
 )
 
 // RegisterRoutes resolves the process HTTP adapters and mounts the currently
@@ -50,19 +50,19 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err := descterm.RegisterRoutes(server, i); err != nil {
 		return err
 	}
-	typeDefController, err := do.Invoke[typedef.GeneratedController](i)
+	typeDefController, err := do.Invoke[desctype.GeneratedController](i)
 	if err != nil {
 		return err
 	}
-	typeDefPresenter, err := do.Invoke[typedef.Presenter](i)
+	typeDefPresenter, err := do.Invoke[desctype.Presenter](i)
 	if err != nil {
 		return err
 	}
 	if err := execeval.RegisterGeneratedRoutes(server, evalController); err != nil {
 		return err
 	}
-	if err := typedef.RegisterGeneratedRoutes(server, typeDefController); err != nil {
+	if err := desctype.RegisterGeneratedRoutes(server, typeDefController); err != nil {
 		return err
 	}
-	return typedef.RegisterPresenterRoutes(server, typeDefPresenter)
+	return desctype.RegisterPresenterRoutes(server, typeDefPresenter)
 }

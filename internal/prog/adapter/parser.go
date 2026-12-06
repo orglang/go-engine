@@ -8,8 +8,8 @@ import (
 	"github.com/alecthomas/participle/v2/lexer"
 
 	"orglang/go-engine/internal/adt/uniqsym"
-	pooltypedef "orglang/go-engine/internal/pool/typedef/core"
-	proctypedef "orglang/go-engine/internal/proc/typedef/core"
+	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
+	procdesctype "orglang/go-engine/internal/proc/desctype/core"
 	coreprog "orglang/go-engine/internal/prog/core"
 )
 
@@ -130,7 +130,7 @@ func programASTToCore(ast programAST) (coreprog.Spec, error) {
 			if err != nil {
 				return coreprog.Spec{}, err
 			}
-			result.Pools = append(result.Pools, pooltypedef.DefSpec{TypeName: qn.Sym(), TypeExpr: expr})
+			result.Pools = append(result.Pools, coreprog.PoolTypeSpec{TypeName: qn.Sym(), TypeExpr: expr})
 		case procDefAST:
 			qn, err := uniqsym.ConvertFromString(expression.TypeQN)
 			if err != nil {
@@ -140,7 +140,7 @@ func programASTToCore(ast programAST) (coreprog.Spec, error) {
 			if err != nil {
 				return coreprog.Spec{}, err
 			}
-			result.Procs = append(result.Procs, proctypedef.DefSpec{TypeName: qn.Sym(), TypeExpr: expr})
+			result.Procs = append(result.Procs, coreprog.ProcTypeSpec{TypeName: qn.Sym(), TypeExpr: expr})
 		default:
 			return coreprog.Spec{}, fmt.Errorf("unsupported program expression: %T", expression)
 		}
@@ -148,16 +148,16 @@ func programASTToCore(ast programAST) (coreprog.Spec, error) {
 	return result, nil
 }
 
-func poolExprToCore(ast poolExprAST) (pooltypedef.ExprSpec, error) {
+func poolExprToCore(ast poolExprAST) (pooldesctype.ExprSpec, error) {
 	switch ast.Kind {
 	case "one":
-		return pooltypedef.OneSpec{}, nil
+		return pooldesctype.OneSpec{}, nil
 	case "link":
 		qn, err := uniqsym.ConvertFromString(ast.Link.TypeQN)
 		if err != nil {
 			return nil, err
 		}
-		return pooltypedef.LinkSpec{TypeQN: qn}, nil
+		return pooldesctype.LinkSpec{TypeQN: qn}, nil
 	case "plus", "with":
 		labor := ast.PlusOrWith()
 		qns := make([]uniqsym.ADT, len(labor.ProcQNs))
@@ -173,18 +173,18 @@ func poolExprToCore(ast poolExprAST) (pooltypedef.ExprSpec, error) {
 			return nil, err
 		}
 		if ast.Kind == "plus" {
-			return pooltypedef.PlusSpec{ProcQNs: qns, ContExpr: cont}, nil
+			return pooldesctype.PlusSpec{ProcQNs: qns, ContExpr: cont}, nil
 		}
-		return pooltypedef.WithSpec{ProcQNs: qns, ContExpr: cont}, nil
+		return pooldesctype.WithSpec{ProcQNs: qns, ContExpr: cont}, nil
 	case "up", "down":
 		cont, err := poolExprToCore(ast.Shift().Cont)
 		if err != nil {
 			return nil, err
 		}
 		if ast.Kind == "up" {
-			return pooltypedef.UpSpec{ContExpr: cont}, nil
+			return pooldesctype.UpSpec{ContExpr: cont}, nil
 		}
-		return pooltypedef.DownSpec{ContExpr: cont}, nil
+		return pooldesctype.DownSpec{ContExpr: cont}, nil
 	default:
 		return nil, fmt.Errorf("unsupported pool type expression kind %q", ast.Kind)
 	}
@@ -204,16 +204,16 @@ func (a poolExprAST) Shift() *shiftAST {
 	return a.Down
 }
 
-func procExprToCore(ast procExprAST) (proctypedef.ExprSpec, error) {
+func procExprToCore(ast procExprAST) (procdesctype.ExprSpec, error) {
 	switch ast.Kind {
 	case "one":
-		return proctypedef.OneSpec{}, nil
+		return procdesctype.OneSpec{}, nil
 	case "link":
 		qn, err := uniqsym.ConvertFromString(ast.Link.TypeQN)
 		if err != nil {
 			return nil, err
 		}
-		return proctypedef.LinkSpec{TypeQN: qn}, nil
+		return procdesctype.LinkSpec{TypeQN: qn}, nil
 	case "tensor", "lolli":
 		prod := ast.TensorOrLolli()
 		val, err := procExprToCore(prod.Val)
@@ -225,12 +225,12 @@ func procExprToCore(ast procExprAST) (proctypedef.ExprSpec, error) {
 			return nil, err
 		}
 		if ast.Kind == "tensor" {
-			return proctypedef.TensorSpec{Val: val, Cont: cont}, nil
+			return procdesctype.TensorSpec{Val: val, Cont: cont}, nil
 		}
-		return proctypedef.LolliSpec{Val: val, Cont: cont}, nil
+		return procdesctype.LolliSpec{Val: val, Cont: cont}, nil
 	case "plus", "with":
 		sum := ast.Sum()
-		choices := make(map[uniqsym.ADT]proctypedef.ExprSpec, len(sum.Choices))
+		choices := make(map[uniqsym.ADT]procdesctype.ExprSpec, len(sum.Choices))
 		for _, choice := range sum.Choices {
 			label, err := uniqsym.ConvertFromString(choice.Label)
 			if err != nil {
@@ -243,9 +243,9 @@ func procExprToCore(ast procExprAST) (proctypedef.ExprSpec, error) {
 			choices[label] = cont
 		}
 		if ast.Kind == "plus" {
-			return proctypedef.PlusSpec{Choices: choices}, nil
+			return procdesctype.PlusSpec{Choices: choices}, nil
 		}
-		return proctypedef.WithSpec{Choices: choices}, nil
+		return procdesctype.WithSpec{Choices: choices}, nil
 	default:
 		return nil, fmt.Errorf("unsupported process type expression kind %q", ast.Kind)
 	}

@@ -2,12 +2,20 @@ import "../any/desc/root.tsp";
 import "../any/identifiers.tsp";
 import "../any/term/var.tsp";
 import "./type/def.tsp";
+import "./type/dec.tsp";
 import "./term/def.tsp";
 namespace OrgLang.Proc;
 model CreateDescriptionRequest {
   desc_ns: Any.Uniqsym;
 }
 model CreateDescriptionResponse {
+  desc_ref: Any.Desc.RootRef;
+}
+model CreateTypeDeclarationRequest {
+  spec: Type.SigSpec;
+}
+model CreateTypeDeclarationResponse {
+  type_id: Any.Identity;
   desc_ref: Any.Desc.RootRef;
 }
 model CreateTypeDefinitionRequest {

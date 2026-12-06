@@ -7,10 +7,10 @@ import (
 
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 	"orglang/go-engine/internal/proc/ent"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	"orglang/go-engine/internal/proc/execeval/core"
-	typedef "orglang/go-engine/internal/proc/typedef/core"
 )
 
 // Package registers the process evaluation repository, service, and HTTP controller.
@@ -43,7 +43,11 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		typeDefRepo, err := do.Invoke[typedef.Repo](i)
+		typeRepo, err := do.Invoke[desctype.TypeRepo](i)
+		if err != nil {
+			return nil, err
+		}
+		exprRepo, err := do.Invoke[desctype.ExprRepo](i)
 		if err != nil {
 			return nil, err
 		}
@@ -55,7 +59,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return core.NewService(evalRepo, commRepo, termRepo, decRepo, typeDefRepo, transactor, logger), nil
+		return core.NewService(evalRepo, commRepo, termRepo, decRepo, typeRepo, exprRepo, transactor, logger), nil
 	}),
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		api, err := do.Invoke[core.API](i)

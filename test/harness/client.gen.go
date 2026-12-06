@@ -17,6 +17,9 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// AnyContkey API contract scalar for a content key.
+type AnyContkey = int64
+
 // AnyDescRootRef Description aggregate identity and revision.
 type AnyDescRootRef struct {
 	// DescId API contract scalar for an xid identity.
@@ -77,6 +80,12 @@ type AnyTypeLinkSpec struct {
 	TypeQn AnyUniqsym `json:"type_qn"`
 }
 
+// AnyTypeVarSpec A Type signature variable.
+type AnyTypeVarSpec struct {
+	// Name API contract scalar for a non-empty symbol.
+	Name AnySymbol `json:"name"`
+}
+
 // AnyUniqsym API contract scalar for a non-empty, dot-separated unique symbol.
 type AnyUniqsym = string
 
@@ -128,6 +137,20 @@ type PoolCreateTermDefinitionResponse struct {
 
 	// TermId API contract scalar for an xid identity.
 	TermId AnyIdentity `json:"term_id"`
+}
+
+// PoolCreateTypeDeclarationRequest defines model for Pool.CreateTypeDeclarationRequest.
+type PoolCreateTypeDeclarationRequest struct {
+	Spec PoolTypeSigSpec `json:"spec"`
+}
+
+// PoolCreateTypeDeclarationResponse defines model for Pool.CreateTypeDeclarationResponse.
+type PoolCreateTypeDeclarationResponse struct {
+	// DescRef Description aggregate identity and revision.
+	DescRef AnyDescRootRef `json:"desc_ref"`
+
+	// TypeId API contract scalar for an xid identity.
+	TypeId AnyIdentity `json:"type_id"`
 }
 
 // PoolCreateTypeDefinitionRequest defines model for Pool.CreateTypeDefinitionRequest.
@@ -343,6 +366,19 @@ type PoolTermSpawnSpec struct {
 	ProcTermId AnyIdentity `json:"proc_term_id"`
 }
 
+// PoolTypeDecSnap defines model for Pool.Type.DecSnap.
+type PoolTypeDecSnap struct {
+	// DescRef Description aggregate identity and revision.
+	DescRef AnyDescRootRef `json:"desc_ref"`
+
+	// SigCk API contract scalar for a content key.
+	SigCk AnyContkey      `json:"sig_ck"`
+	Spec  PoolTypeSigSpec `json:"spec"`
+
+	// TypeId API contract scalar for an xid identity.
+	TypeId AnyIdentity `json:"type_id"`
+}
+
 // PoolTypeDefSnap defines model for Pool.Type.DefSnap.
 type PoolTypeDefSnap struct {
 	// DescRef Description aggregate identity and revision.
@@ -380,6 +416,12 @@ type PoolTypeLinkSpec struct {
 	Link AnyTypeLinkSpec `json:"link"`
 }
 
+// PoolTypeModifyTypeDefinitionRequest Request to replace the current immutable Definition expression.
+type PoolTypeModifyTypeDefinitionRequest struct {
+	// Expr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
+	Expr PoolTypeExprSpec `json:"expr"`
+}
+
 // PoolTypeOneSpec defines model for Pool.Type.OneSpec.
 type PoolTypeOneSpec = map[string]any
 
@@ -388,6 +430,13 @@ type PoolTypePlusSpec struct {
 	// ContExpr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	ContExpr PoolTypeExprSpec `json:"cont_expr"`
 	ProcQns  []AnyUniqsym     `json:"proc_qns"`
+}
+
+// PoolTypeSigSpec defines model for Pool.Type.SigSpec.
+type PoolTypeSigSpec struct {
+	// TypeName API contract scalar for a non-empty symbol.
+	TypeName AnySymbol        `json:"type_name"`
+	Vars     []AnyTypeVarSpec `json:"vars"`
 }
 
 // PoolTypeUpSpec defines model for Pool.Type.UpSpec.
@@ -451,6 +500,20 @@ type ProcCreateTermDefinitionResponse struct {
 
 	// TermId API contract scalar for an xid identity.
 	TermId AnyIdentity `json:"term_id"`
+}
+
+// ProcCreateTypeDeclarationRequest defines model for Proc.CreateTypeDeclarationRequest.
+type ProcCreateTypeDeclarationRequest struct {
+	Spec ProcTypeSigSpec `json:"spec"`
+}
+
+// ProcCreateTypeDeclarationResponse defines model for Proc.CreateTypeDeclarationResponse.
+type ProcCreateTypeDeclarationResponse struct {
+	// DescRef Description aggregate identity and revision.
+	DescRef AnyDescRootRef `json:"desc_ref"`
+
+	// TypeId API contract scalar for an xid identity.
+	TypeId AnyIdentity `json:"type_id"`
 }
 
 // ProcCreateTypeDefinitionRequest defines model for Proc.CreateTypeDefinitionRequest.
@@ -736,6 +799,19 @@ type ProcTermWaitSpec struct {
 	ContExpr ProcTermExprSpec `json:"cont_expr"`
 }
 
+// ProcTypeDecSnap defines model for Proc.Type.DecSnap.
+type ProcTypeDecSnap struct {
+	// DescRef Description aggregate identity and revision.
+	DescRef AnyDescRootRef `json:"desc_ref"`
+
+	// SigCk API contract scalar for a content key.
+	SigCk AnyContkey      `json:"sig_ck"`
+	Spec  ProcTypeSigSpec `json:"spec"`
+
+	// TypeId API contract scalar for an xid identity.
+	TypeId AnyIdentity `json:"type_id"`
+}
+
 // ProcTypeDefSnap defines model for Proc.Type.DefSnap.
 type ProcTypeDefSnap struct {
 	// DescRef Description aggregate identity and revision.
@@ -780,12 +856,25 @@ type ProcTypeLolliSpec struct {
 	ValExpr ProcTypeExprSpec `json:"val_expr"`
 }
 
+// ProcTypeModifyTypeDefinitionRequest Request to replace the current immutable Definition expression.
+type ProcTypeModifyTypeDefinitionRequest struct {
+	// TypeExpr Process type expression specification. Exactly one variant is serialized inline with its kind discriminator.
+	TypeExpr ProcTypeExprSpec `json:"type_expr"`
+}
+
 // ProcTypeOneSpec defines model for Proc.Type.OneSpec.
 type ProcTypeOneSpec = map[string]any
 
 // ProcTypePlusSpec defines model for Proc.Type.PlusSpec.
 type ProcTypePlusSpec struct {
 	Choices map[string]ProcTypeExprSpec `json:"choices"`
+}
+
+// ProcTypeSigSpec defines model for Proc.Type.SigSpec.
+type ProcTypeSigSpec struct {
+	// TypeName API contract scalar for a non-empty symbol.
+	TypeName AnySymbol        `json:"type_name"`
+	Vars     []AnyTypeVarSpec `json:"vars"`
 }
 
 // ProcTypeTensorSpec defines model for Proc.Type.TensorSpec.
@@ -821,6 +910,11 @@ type CreatePoolTermDefinitionParams struct {
 	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
+// CreatePoolTypeDeclarationParams defines parameters for CreatePoolTypeDeclaration.
+type CreatePoolTypeDeclarationParams struct {
+	Rn AnySeqnum `form:"rn" json:"rn"`
+}
+
 // CreatePoolTypeDefinitionParams defines parameters for CreatePoolTypeDefinition.
 type CreatePoolTypeDefinitionParams struct {
 	Rn AnySeqnum `form:"rn" json:"rn"`
@@ -829,6 +923,11 @@ type CreatePoolTypeDefinitionParams struct {
 // GetPoolTypeDefinitionParams defines parameters for GetPoolTypeDefinition.
 type GetPoolTypeDefinitionParams struct {
 	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
+}
+
+// ModifyPoolTypeDefinitionParams defines parameters for ModifyPoolTypeDefinition.
+type ModifyPoolTypeDefinitionParams struct {
+	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
 // GetPoolAssociatedDeclarationParams defines parameters for GetPoolAssociatedDeclaration.
@@ -861,6 +960,11 @@ type GetProcessTypeDefinitionParams struct {
 	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
+// ModifyProcessTypeDefinitionParams defines parameters for ModifyProcessTypeDefinition.
+type ModifyProcessTypeDefinitionParams struct {
+	Rn AnySeqnum `form:"rn" json:"rn"`
+}
+
 // GetProcessAssociatedDeclarationParams defines parameters for GetProcessAssociatedDeclaration.
 type GetProcessAssociatedDeclarationParams struct {
 	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
@@ -886,6 +990,11 @@ type CreateProcessTermDefinitionParams struct {
 	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
+// CreateProcessTypeDeclarationParams defines parameters for CreateProcessTypeDeclaration.
+type CreateProcessTypeDeclarationParams struct {
+	Rn AnySeqnum `form:"rn" json:"rn"`
+}
+
 // CreateProcessTypeDefinitionParams defines parameters for CreateProcessTypeDefinition.
 type CreateProcessTypeDefinitionParams struct {
 	Rn AnySeqnum `form:"rn" json:"rn"`
@@ -903,6 +1012,9 @@ type CreatePoolTermDeclarationJSONRequestBody = PoolCreateTermDeclarationRequest
 // CreatePoolTermDefinitionJSONRequestBody defines body for CreatePoolTermDefinition for application/json ContentType.
 type CreatePoolTermDefinitionJSONRequestBody = PoolCreateTermDefinitionRequest
 
+// CreatePoolTypeDeclarationJSONRequestBody defines body for CreatePoolTypeDeclaration for application/json ContentType.
+type CreatePoolTypeDeclarationJSONRequestBody = PoolCreateTypeDeclarationRequest
+
 // CreatePoolTypeDefinitionJSONRequestBody defines body for CreatePoolTypeDefinition for application/json ContentType.
 type CreatePoolTypeDefinitionJSONRequestBody = PoolCreateTypeDefinitionRequest
 
@@ -915,11 +1027,17 @@ type SpawnPoolExecutionJSONRequestBody = PoolStepSpec
 // StepPoolExecutionJSONRequestBody defines body for StepPoolExecution for application/json ContentType.
 type StepPoolExecutionJSONRequestBody = PoolStepSpec
 
+// ModifyPoolTypeDefinitionJSONRequestBody defines body for ModifyPoolTypeDefinition for application/json ContentType.
+type ModifyPoolTypeDefinitionJSONRequestBody = PoolTypeModifyTypeDefinitionRequest
+
 // ExtendPoolDefinitionJSONRequestBody defines body for ExtendPoolDefinition for application/json ContentType.
 type ExtendPoolDefinitionJSONRequestBody = PoolTermDefinitionSpec
 
 // StepProcessExecutionJSONRequestBody defines body for StepProcessExecution for application/json ContentType.
 type StepProcessExecutionJSONRequestBody = ProcStepSpec
+
+// ModifyProcessTypeDefinitionJSONRequestBody defines body for ModifyProcessTypeDefinition for application/json ContentType.
+type ModifyProcessTypeDefinitionJSONRequestBody = ProcTypeModifyTypeDefinitionRequest
 
 // ExtendProcessDefinitionJSONRequestBody defines body for ExtendProcessDefinition for application/json ContentType.
 type ExtendProcessDefinitionJSONRequestBody = ProcTermDefinitionSpec
@@ -932,6 +1050,9 @@ type CreateProcessTermDeclarationJSONRequestBody = ProcCreateTermDeclarationRequ
 
 // CreateProcessTermDefinitionJSONRequestBody defines body for CreateProcessTermDefinition for application/json ContentType.
 type CreateProcessTermDefinitionJSONRequestBody = ProcCreateTermDefinitionRequest
+
+// CreateProcessTypeDeclarationJSONRequestBody defines body for CreateProcessTypeDeclaration for application/json ContentType.
+type CreateProcessTypeDeclarationJSONRequestBody = ProcCreateTypeDeclarationRequest
 
 // CreateProcessTypeDefinitionJSONRequestBody defines body for CreateProcessTypeDefinition for application/json ContentType.
 type CreateProcessTypeDefinitionJSONRequestBody = ProcCreateTypeDefinitionRequest
@@ -3212,6 +3333,18 @@ type ClientInterface interface {
 	// Create the initial Definition for a Term in an existing Pool Description.
 	CreatePoolTermDefinition(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreatePoolTypeDeclarationWithBody performs a POST /api/v1/pools/descriptions/{descId}/type-declarations (the `CreatePoolTypeDeclaration` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Add a Type Declaration to an existing Pool Description using its expected revision.
+	CreatePoolTypeDeclarationWithBody(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreatePoolTypeDeclaration performs a POST /api/v1/pools/descriptions/{descId}/type-declarations (the `CreatePoolTypeDeclaration` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Add a Type Declaration to an existing Pool Description using its expected revision.
+	CreatePoolTypeDeclaration(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDeclarationParams, body CreatePoolTypeDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreatePoolTypeDefinitionWithBody performs a POST /api/v1/pools/descriptions/{descId}/type-definitions (the `CreatePoolTypeDefinition` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -3264,6 +3397,19 @@ type ClientInterface interface {
 	//
 	// Get a pool type definition snapshot; omit rn to select the latest revision.
 	GetPoolTypeDefinition(ctx context.Context, id AnyIdentity, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ModifyPoolTypeDefinitionWithBody performs a PATCH /api/v1/pools/types/{id} (the `ModifyPoolTypeDefinition` operationId) request,
+	// with any type of body and a specified content type.
+	ModifyPoolTypeDefinitionWithBody(ctx context.Context, id AnyIdentity, params *ModifyPoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ModifyPoolTypeDefinition performs a PATCH /api/v1/pools/types/{id} (the `ModifyPoolTypeDefinition` operationId) request.
+	// Takes a body of the `application/json` content type.
+	ModifyPoolTypeDefinition(ctx context.Context, id AnyIdentity, params *ModifyPoolTypeDefinitionParams, body ModifyPoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPoolTypeDeclaration performs a GET /api/v1/pools/types/{id}/declaration (the `GetPoolTypeDeclaration` operationId) request.
+	//
+	// Get a Pool Type Declaration and its signature by logical Type identity.
+	GetPoolTypeDeclaration(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPoolAssociatedDeclaration performs a GET /api/v1/pools/{id}/declaration (the `GetPoolAssociatedDeclaration` operationId) request.
 	//
@@ -3318,6 +3464,19 @@ type ClientInterface interface {
 	//
 	// Get a process type definition snapshot; omit rn to select the latest revision.
 	GetProcessTypeDefinition(ctx context.Context, id AnyIdentity, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ModifyProcessTypeDefinitionWithBody performs a PATCH /api/v1/processes/types/{id} (the `ModifyProcessTypeDefinition` operationId) request,
+	// with any type of body and a specified content type.
+	ModifyProcessTypeDefinitionWithBody(ctx context.Context, id AnyIdentity, params *ModifyProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ModifyProcessTypeDefinition performs a PATCH /api/v1/processes/types/{id} (the `ModifyProcessTypeDefinition` operationId) request.
+	// Takes a body of the `application/json` content type.
+	ModifyProcessTypeDefinition(ctx context.Context, id AnyIdentity, params *ModifyProcessTypeDefinitionParams, body ModifyProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetProcessTypeDeclaration performs a GET /api/v1/processes/types/{id}/declaration (the `GetProcessTypeDeclaration` operationId) request.
+	//
+	// Get a Proc Type Declaration and its signature by logical Type identity.
+	GetProcessTypeDeclaration(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProcessAssociatedDeclaration performs a GET /api/v1/processes/{id}/declaration (the `GetProcessAssociatedDeclaration` operationId) request.
 	//
@@ -3381,6 +3540,18 @@ type ClientInterface interface {
 	//
 	// Create the initial Definition for a Term in an existing Proc Description.
 	CreateProcessTermDefinition(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateProcessTypeDeclarationWithBody performs a POST /api/v1/procs/descriptions/{descId}/type-declarations (the `CreateProcessTypeDeclaration` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Add a Type Declaration to an existing Proc Description using its expected revision.
+	CreateProcessTypeDeclarationWithBody(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateProcessTypeDeclaration performs a POST /api/v1/procs/descriptions/{descId}/type-declarations (the `CreateProcessTypeDeclaration` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Add a Type Declaration to an existing Proc Description using its expected revision.
+	CreateProcessTypeDeclaration(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDeclarationParams, body CreateProcessTypeDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProcessTypeDefinitionWithBody performs a POST /api/v1/procs/descriptions/{descId}/type-definitions (the `CreateProcessTypeDefinition` operationId) request,
 	// with any type of body and a specified content type.
@@ -3513,6 +3684,38 @@ func (c *Client) CreatePoolTermDefinitionWithBody(ctx context.Context, descId An
 // Create the initial Definition for a Term in an existing Pool Description.
 func (c *Client) CreatePoolTermDefinition(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePoolTermDefinitionRequest(c.Server, descId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreatePoolTypeDeclarationWithBody performs a POST /api/v1/pools/descriptions/{descId}/type-declarations (the `CreatePoolTypeDeclaration` operationId) request,
+// with any type of body and a specified content type.
+//
+// Add a Type Declaration to an existing Pool Description using its expected revision.
+func (c *Client) CreatePoolTypeDeclarationWithBody(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreatePoolTypeDeclarationRequestWithBody(c.Server, descId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreatePoolTypeDeclaration performs a POST /api/v1/pools/descriptions/{descId}/type-declarations (the `CreatePoolTypeDeclaration` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Add a Type Declaration to an existing Pool Description using its expected revision.
+func (c *Client) CreatePoolTypeDeclaration(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDeclarationParams, body CreatePoolTypeDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreatePoolTypeDeclarationRequest(c.Server, descId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -3656,6 +3859,49 @@ func (c *Client) StepPoolExecution(ctx context.Context, body StepPoolExecutionJS
 // Get a pool type definition snapshot; omit rn to select the latest revision.
 func (c *Client) GetPoolTypeDefinition(ctx context.Context, id AnyIdentity, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPoolTypeDefinitionRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ModifyPoolTypeDefinitionWithBody performs a PATCH /api/v1/pools/types/{id} (the `ModifyPoolTypeDefinition` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) ModifyPoolTypeDefinitionWithBody(ctx context.Context, id AnyIdentity, params *ModifyPoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewModifyPoolTypeDefinitionRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ModifyPoolTypeDefinition performs a PATCH /api/v1/pools/types/{id} (the `ModifyPoolTypeDefinition` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) ModifyPoolTypeDefinition(ctx context.Context, id AnyIdentity, params *ModifyPoolTypeDefinitionParams, body ModifyPoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewModifyPoolTypeDefinitionRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPoolTypeDeclaration performs a GET /api/v1/pools/types/{id}/declaration (the `GetPoolTypeDeclaration` operationId) request.
+//
+// Get a Pool Type Declaration and its signature by logical Type identity.
+func (c *Client) GetPoolTypeDeclaration(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPoolTypeDeclarationRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -3810,6 +4056,49 @@ func (c *Client) StepProcessExecution(ctx context.Context, id AnyIdentity, body 
 // Get a process type definition snapshot; omit rn to select the latest revision.
 func (c *Client) GetProcessTypeDefinition(ctx context.Context, id AnyIdentity, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetProcessTypeDefinitionRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ModifyProcessTypeDefinitionWithBody performs a PATCH /api/v1/processes/types/{id} (the `ModifyProcessTypeDefinition` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) ModifyProcessTypeDefinitionWithBody(ctx context.Context, id AnyIdentity, params *ModifyProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewModifyProcessTypeDefinitionRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ModifyProcessTypeDefinition performs a PATCH /api/v1/processes/types/{id} (the `ModifyProcessTypeDefinition` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) ModifyProcessTypeDefinition(ctx context.Context, id AnyIdentity, params *ModifyProcessTypeDefinitionParams, body ModifyProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewModifyProcessTypeDefinitionRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetProcessTypeDeclaration performs a GET /api/v1/processes/types/{id}/declaration (the `GetProcessTypeDeclaration` operationId) request.
+//
+// Get a Proc Type Declaration and its signature by logical Type identity.
+func (c *Client) GetProcessTypeDeclaration(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetProcessTypeDeclarationRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -3983,6 +4272,38 @@ func (c *Client) CreateProcessTermDefinitionWithBody(ctx context.Context, descId
 // Create the initial Definition for a Term in an existing Proc Description.
 func (c *Client) CreateProcessTermDefinition(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateProcessTermDefinitionRequest(c.Server, descId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateProcessTypeDeclarationWithBody performs a POST /api/v1/procs/descriptions/{descId}/type-declarations (the `CreateProcessTypeDeclaration` operationId) request,
+// with any type of body and a specified content type.
+//
+// Add a Type Declaration to an existing Proc Description using its expected revision.
+func (c *Client) CreateProcessTypeDeclarationWithBody(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateProcessTypeDeclarationRequestWithBody(c.Server, descId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateProcessTypeDeclaration performs a POST /api/v1/procs/descriptions/{descId}/type-declarations (the `CreateProcessTypeDeclaration` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Add a Type Declaration to an existing Proc Description using its expected revision.
+func (c *Client) CreateProcessTypeDeclaration(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDeclarationParams, body CreateProcessTypeDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateProcessTypeDeclarationRequest(c.Server, descId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -4203,6 +4524,76 @@ func NewCreatePoolTermDefinitionRequestWithBody(server string, descId AnyIdentit
 	}
 
 	operationPath := "/api/v1/pools/descriptions/" + pathParam0 + "/term-definitions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", false, "rn", params.Rn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCreatePoolTypeDeclarationRequest calls the generic CreatePoolTypeDeclaration builder with application/json body
+func NewCreatePoolTypeDeclarationRequest(server string, descId AnyIdentity, params *CreatePoolTypeDeclarationParams, body CreatePoolTypeDeclarationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreatePoolTypeDeclarationRequestWithBody(server, descId, params, "application/json", bodyReader)
+}
+
+// NewCreatePoolTypeDeclarationRequestWithBody constructs an http.Request for the CreatePoolTypeDeclaration method, with any body, and a specified content type
+func NewCreatePoolTypeDeclarationRequestWithBody(server string, descId AnyIdentity, params *CreatePoolTypeDeclarationParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "descId", descId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/pools/descriptions/" + pathParam0 + "/type-declarations"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -4486,6 +4877,110 @@ func NewGetPoolTypeDefinitionRequest(server string, id AnyIdentity, params *GetP
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewModifyPoolTypeDefinitionRequest calls the generic ModifyPoolTypeDefinition builder with application/json body
+func NewModifyPoolTypeDefinitionRequest(server string, id AnyIdentity, params *ModifyPoolTypeDefinitionParams, body ModifyPoolTypeDefinitionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewModifyPoolTypeDefinitionRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewModifyPoolTypeDefinitionRequestWithBody constructs an http.Request for the ModifyPoolTypeDefinition method, with any body, and a specified content type
+func NewModifyPoolTypeDefinitionRequestWithBody(server string, id AnyIdentity, params *ModifyPoolTypeDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/pools/types/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", false, "rn", params.Rn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetPoolTypeDeclarationRequest constructs an http.Request for the GetPoolTypeDeclaration method
+func NewGetPoolTypeDeclarationRequest(server string, id AnyIdentity) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/pools/types/" + pathParam0 + "/declaration"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -4952,6 +5447,110 @@ func NewGetProcessTypeDefinitionRequest(server string, id AnyIdentity, params *G
 	return req, nil
 }
 
+// NewModifyProcessTypeDefinitionRequest calls the generic ModifyProcessTypeDefinition builder with application/json body
+func NewModifyProcessTypeDefinitionRequest(server string, id AnyIdentity, params *ModifyProcessTypeDefinitionParams, body ModifyProcessTypeDefinitionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewModifyProcessTypeDefinitionRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewModifyProcessTypeDefinitionRequestWithBody constructs an http.Request for the ModifyProcessTypeDefinition method, with any body, and a specified content type
+func NewModifyProcessTypeDefinitionRequestWithBody(server string, id AnyIdentity, params *ModifyProcessTypeDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/processes/types/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", false, "rn", params.Rn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetProcessTypeDeclarationRequest constructs an http.Request for the GetProcessTypeDeclaration method
+func NewGetProcessTypeDeclarationRequest(server string, id AnyIdentity) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/processes/types/" + pathParam0 + "/declaration"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetProcessAssociatedDeclarationRequest constructs an http.Request for the GetProcessAssociatedDeclaration method
 func NewGetProcessAssociatedDeclarationRequest(server string, id AnyIdentity, params *GetProcessAssociatedDeclarationParams) (*http.Request, error) {
 	var err error
@@ -5358,6 +5957,76 @@ func NewCreateProcessTermDefinitionRequestWithBody(server string, descId AnyIden
 	return req, nil
 }
 
+// NewCreateProcessTypeDeclarationRequest calls the generic CreateProcessTypeDeclaration builder with application/json body
+func NewCreateProcessTypeDeclarationRequest(server string, descId AnyIdentity, params *CreateProcessTypeDeclarationParams, body CreateProcessTypeDeclarationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateProcessTypeDeclarationRequestWithBody(server, descId, params, "application/json", bodyReader)
+}
+
+// NewCreateProcessTypeDeclarationRequestWithBody constructs an http.Request for the CreateProcessTypeDeclaration method, with any body, and a specified content type
+func NewCreateProcessTypeDeclarationRequestWithBody(server string, descId AnyIdentity, params *CreateProcessTypeDeclarationParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "descId", descId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/procs/descriptions/" + pathParam0 + "/type-declarations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", false, "rn", params.Rn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewCreateProcessTypeDefinitionRequest calls the generic CreateProcessTypeDefinition builder with application/json body
 func NewCreateProcessTypeDefinitionRequest(server string, descId AnyIdentity, params *CreateProcessTypeDefinitionParams, body CreateProcessTypeDefinitionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -5528,6 +6197,20 @@ type ClientWithResponsesInterface interface {
 	// Create the initial Definition for a Term in an existing Pool Description.
 	CreatePoolTermDefinitionWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTermDefinitionParams, body CreatePoolTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTermDefinitionResponse, error)
 
+	// CreatePoolTypeDeclarationWithBodyWithResponse performs a POST /api/v1/pools/descriptions/{descId}/type-declarations (the `CreatePoolTypeDeclaration` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Add a Type Declaration to an existing Pool Description using its expected revision.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreatePoolTypeDeclarationWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTypeDeclarationResponse, error)
+
+	// CreatePoolTypeDeclarationWithResponse performs a POST /api/v1/pools/descriptions/{descId}/type-declarations (the `CreatePoolTypeDeclaration` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Add a Type Declaration to an existing Pool Description using its expected revision.
+	CreatePoolTypeDeclarationWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDeclarationParams, body CreatePoolTypeDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTypeDeclarationResponse, error)
+
 	// CreatePoolTypeDefinitionWithBodyWithResponse performs a POST /api/v1/pools/descriptions/{descId}/type-definitions (the `CreatePoolTypeDefinition` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -5590,6 +6273,23 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetPoolTypeDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *GetPoolTypeDefinitionParams, reqEditors ...RequestEditorFn) (*GetPoolTypeDefinitionResponse, error)
+
+	// ModifyPoolTypeDefinitionWithBodyWithResponse performs a PATCH /api/v1/pools/types/{id} (the `ModifyPoolTypeDefinition` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ModifyPoolTypeDefinitionWithBodyWithResponse(ctx context.Context, id AnyIdentity, params *ModifyPoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyPoolTypeDefinitionResponse, error)
+
+	// ModifyPoolTypeDefinitionWithResponse performs a PATCH /api/v1/pools/types/{id} (the `ModifyPoolTypeDefinition` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	ModifyPoolTypeDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *ModifyPoolTypeDefinitionParams, body ModifyPoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyPoolTypeDefinitionResponse, error)
+
+	// GetPoolTypeDeclarationWithResponse performs a GET /api/v1/pools/types/{id}/declaration (the `GetPoolTypeDeclaration` operationId) request.
+	//
+	// Get a Pool Type Declaration and its signature by logical Type identity.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetPoolTypeDeclarationWithResponse(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*GetPoolTypeDeclarationResponse, error)
 
 	// GetPoolAssociatedDeclarationWithResponse performs a GET /api/v1/pools/{id}/declaration (the `GetPoolAssociatedDeclaration` operationId) request.
 	//
@@ -5660,6 +6360,23 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetProcessTypeDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *GetProcessTypeDefinitionParams, reqEditors ...RequestEditorFn) (*GetProcessTypeDefinitionResponse, error)
+
+	// ModifyProcessTypeDefinitionWithBodyWithResponse performs a PATCH /api/v1/processes/types/{id} (the `ModifyProcessTypeDefinition` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ModifyProcessTypeDefinitionWithBodyWithResponse(ctx context.Context, id AnyIdentity, params *ModifyProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyProcessTypeDefinitionResponse, error)
+
+	// ModifyProcessTypeDefinitionWithResponse performs a PATCH /api/v1/processes/types/{id} (the `ModifyProcessTypeDefinition` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	ModifyProcessTypeDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *ModifyProcessTypeDefinitionParams, body ModifyProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyProcessTypeDefinitionResponse, error)
+
+	// GetProcessTypeDeclarationWithResponse performs a GET /api/v1/processes/types/{id}/declaration (the `GetProcessTypeDeclaration` operationId) request.
+	//
+	// Get a Proc Type Declaration and its signature by logical Type identity.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetProcessTypeDeclarationWithResponse(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*GetProcessTypeDeclarationResponse, error)
 
 	// GetProcessAssociatedDeclarationWithResponse performs a GET /api/v1/processes/{id}/declaration (the `GetProcessAssociatedDeclaration` operationId) request.
 	//
@@ -5737,6 +6454,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create the initial Definition for a Term in an existing Proc Description.
 	CreateProcessTermDefinitionWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTermDefinitionParams, body CreateProcessTermDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTermDefinitionResponse, error)
+
+	// CreateProcessTypeDeclarationWithBodyWithResponse performs a POST /api/v1/procs/descriptions/{descId}/type-declarations (the `CreateProcessTypeDeclaration` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Add a Type Declaration to an existing Proc Description using its expected revision.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreateProcessTypeDeclarationWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTypeDeclarationResponse, error)
+
+	// CreateProcessTypeDeclarationWithResponse performs a POST /api/v1/procs/descriptions/{descId}/type-declarations (the `CreateProcessTypeDeclaration` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Add a Type Declaration to an existing Proc Description using its expected revision.
+	CreateProcessTypeDeclarationWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDeclarationParams, body CreateProcessTypeDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTypeDeclarationResponse, error)
 
 	// CreateProcessTypeDefinitionWithBodyWithResponse performs a POST /api/v1/procs/descriptions/{descId}/type-definitions (the `CreateProcessTypeDefinition` operationId) request,
 	// with any type of body and a specified content type.
@@ -5904,6 +6635,47 @@ func (r CreatePoolTermDefinitionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreatePoolTermDefinitionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreatePoolTypeDeclarationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *PoolCreateTypeDeclarationResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreatePoolTypeDeclarationResponse) GetJSON201() *PoolCreateTypeDeclarationResponse {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r CreatePoolTypeDeclarationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreatePoolTypeDeclarationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreatePoolTypeDeclarationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreatePoolTypeDeclarationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -6102,6 +6874,88 @@ func (r GetPoolTypeDefinitionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetPoolTypeDefinitionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ModifyPoolTypeDefinitionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PoolTypeDefSnap
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ModifyPoolTypeDefinitionResponse) GetJSON200() *PoolTypeDefSnap {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ModifyPoolTypeDefinitionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ModifyPoolTypeDefinitionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ModifyPoolTypeDefinitionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ModifyPoolTypeDefinitionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPoolTypeDeclarationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PoolTypeDecSnap
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPoolTypeDeclarationResponse) GetJSON200() *PoolTypeDecSnap {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPoolTypeDeclarationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPoolTypeDeclarationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPoolTypeDeclarationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPoolTypeDeclarationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -6429,6 +7283,88 @@ func (r GetProcessTypeDefinitionResponse) ContentType() string {
 	return ""
 }
 
+type ModifyProcessTypeDefinitionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProcTypeDefSnap
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ModifyProcessTypeDefinitionResponse) GetJSON200() *ProcTypeDefSnap {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ModifyProcessTypeDefinitionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ModifyProcessTypeDefinitionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ModifyProcessTypeDefinitionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ModifyProcessTypeDefinitionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetProcessTypeDeclarationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProcTypeDecSnap
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetProcessTypeDeclarationResponse) GetJSON200() *ProcTypeDecSnap {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetProcessTypeDeclarationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetProcessTypeDeclarationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetProcessTypeDeclarationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetProcessTypeDeclarationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetProcessAssociatedDeclarationResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -6716,6 +7652,47 @@ func (r CreateProcessTermDefinitionResponse) ContentType() string {
 	return ""
 }
 
+type CreateProcessTypeDeclarationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ProcCreateTypeDeclarationResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateProcessTypeDeclarationResponse) GetJSON201() *ProcCreateTypeDeclarationResponse {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateProcessTypeDeclarationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateProcessTypeDeclarationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateProcessTypeDeclarationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateProcessTypeDeclarationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CreateProcessTypeDefinitionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -6861,6 +7838,32 @@ func (c *ClientWithResponses) CreatePoolTermDefinitionWithResponse(ctx context.C
 	return ParseCreatePoolTermDefinitionResponse(rsp)
 }
 
+// CreatePoolTypeDeclarationWithBodyWithResponse performs a POST /api/v1/pools/descriptions/{descId}/type-declarations (the `CreatePoolTypeDeclaration` operationId) request,
+// with any type of body and a specified content type.
+//
+// Add a Type Declaration to an existing Pool Description using its expected revision.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreatePoolTypeDeclarationWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePoolTypeDeclarationResponse, error) {
+	rsp, err := c.CreatePoolTypeDeclarationWithBody(ctx, descId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreatePoolTypeDeclarationResponse(rsp)
+}
+
+// CreatePoolTypeDeclarationWithResponse performs a POST /api/v1/pools/descriptions/{descId}/type-declarations (the `CreatePoolTypeDeclaration` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Add a Type Declaration to an existing Pool Description using its expected revision.
+func (c *ClientWithResponses) CreatePoolTypeDeclarationWithResponse(ctx context.Context, descId AnyIdentity, params *CreatePoolTypeDeclarationParams, body CreatePoolTypeDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePoolTypeDeclarationResponse, error) {
+	rsp, err := c.CreatePoolTypeDeclaration(ctx, descId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreatePoolTypeDeclarationResponse(rsp)
+}
+
 // CreatePoolTypeDefinitionWithBodyWithResponse performs a POST /api/v1/pools/descriptions/{descId}/type-definitions (the `CreatePoolTypeDefinition` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -6976,6 +7979,41 @@ func (c *ClientWithResponses) GetPoolTypeDefinitionWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseGetPoolTypeDefinitionResponse(rsp)
+}
+
+// ModifyPoolTypeDefinitionWithBodyWithResponse performs a PATCH /api/v1/pools/types/{id} (the `ModifyPoolTypeDefinition` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ModifyPoolTypeDefinitionWithBodyWithResponse(ctx context.Context, id AnyIdentity, params *ModifyPoolTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyPoolTypeDefinitionResponse, error) {
+	rsp, err := c.ModifyPoolTypeDefinitionWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseModifyPoolTypeDefinitionResponse(rsp)
+}
+
+// ModifyPoolTypeDefinitionWithResponse performs a PATCH /api/v1/pools/types/{id} (the `ModifyPoolTypeDefinition` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ModifyPoolTypeDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *ModifyPoolTypeDefinitionParams, body ModifyPoolTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyPoolTypeDefinitionResponse, error) {
+	rsp, err := c.ModifyPoolTypeDefinition(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseModifyPoolTypeDefinitionResponse(rsp)
+}
+
+// GetPoolTypeDeclarationWithResponse performs a GET /api/v1/pools/types/{id}/declaration (the `GetPoolTypeDeclaration` operationId) request.
+//
+// Get a Pool Type Declaration and its signature by logical Type identity.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetPoolTypeDeclarationWithResponse(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*GetPoolTypeDeclarationResponse, error) {
+	rsp, err := c.GetPoolTypeDeclaration(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPoolTypeDeclarationResponse(rsp)
 }
 
 // GetPoolAssociatedDeclarationWithResponse performs a GET /api/v1/pools/{id}/declaration (the `GetPoolAssociatedDeclaration` operationId) request.
@@ -7106,6 +8144,41 @@ func (c *ClientWithResponses) GetProcessTypeDefinitionWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParseGetProcessTypeDefinitionResponse(rsp)
+}
+
+// ModifyProcessTypeDefinitionWithBodyWithResponse performs a PATCH /api/v1/processes/types/{id} (the `ModifyProcessTypeDefinition` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ModifyProcessTypeDefinitionWithBodyWithResponse(ctx context.Context, id AnyIdentity, params *ModifyProcessTypeDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyProcessTypeDefinitionResponse, error) {
+	rsp, err := c.ModifyProcessTypeDefinitionWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseModifyProcessTypeDefinitionResponse(rsp)
+}
+
+// ModifyProcessTypeDefinitionWithResponse performs a PATCH /api/v1/processes/types/{id} (the `ModifyProcessTypeDefinition` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ModifyProcessTypeDefinitionWithResponse(ctx context.Context, id AnyIdentity, params *ModifyProcessTypeDefinitionParams, body ModifyProcessTypeDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyProcessTypeDefinitionResponse, error) {
+	rsp, err := c.ModifyProcessTypeDefinition(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseModifyProcessTypeDefinitionResponse(rsp)
+}
+
+// GetProcessTypeDeclarationWithResponse performs a GET /api/v1/processes/types/{id}/declaration (the `GetProcessTypeDeclaration` operationId) request.
+//
+// Get a Proc Type Declaration and its signature by logical Type identity.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetProcessTypeDeclarationWithResponse(ctx context.Context, id AnyIdentity, reqEditors ...RequestEditorFn) (*GetProcessTypeDeclarationResponse, error) {
+	rsp, err := c.GetProcessTypeDeclaration(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProcessTypeDeclarationResponse(rsp)
 }
 
 // GetProcessAssociatedDeclarationWithResponse performs a GET /api/v1/processes/{id}/declaration (the `GetProcessAssociatedDeclaration` operationId) request.
@@ -7251,6 +8324,32 @@ func (c *ClientWithResponses) CreateProcessTermDefinitionWithResponse(ctx contex
 	return ParseCreateProcessTermDefinitionResponse(rsp)
 }
 
+// CreateProcessTypeDeclarationWithBodyWithResponse performs a POST /api/v1/procs/descriptions/{descId}/type-declarations (the `CreateProcessTypeDeclaration` operationId) request,
+// with any type of body and a specified content type.
+//
+// Add a Type Declaration to an existing Proc Description using its expected revision.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateProcessTypeDeclarationWithBodyWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProcessTypeDeclarationResponse, error) {
+	rsp, err := c.CreateProcessTypeDeclarationWithBody(ctx, descId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateProcessTypeDeclarationResponse(rsp)
+}
+
+// CreateProcessTypeDeclarationWithResponse performs a POST /api/v1/procs/descriptions/{descId}/type-declarations (the `CreateProcessTypeDeclaration` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Add a Type Declaration to an existing Proc Description using its expected revision.
+func (c *ClientWithResponses) CreateProcessTypeDeclarationWithResponse(ctx context.Context, descId AnyIdentity, params *CreateProcessTypeDeclarationParams, body CreateProcessTypeDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProcessTypeDeclarationResponse, error) {
+	rsp, err := c.CreateProcessTypeDeclaration(ctx, descId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateProcessTypeDeclarationResponse(rsp)
+}
+
 // CreateProcessTypeDefinitionWithBodyWithResponse performs a POST /api/v1/procs/descriptions/{descId}/type-definitions (the `CreateProcessTypeDefinition` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -7371,6 +8470,32 @@ func ParseCreatePoolTermDefinitionResponse(rsp *http.Response) (*CreatePoolTermD
 	return response, nil
 }
 
+// ParseCreatePoolTypeDeclarationResponse parses an HTTP response from a CreatePoolTypeDeclarationWithResponse call
+func ParseCreatePoolTypeDeclarationResponse(rsp *http.Response) (*CreatePoolTypeDeclarationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreatePoolTypeDeclarationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest PoolCreateTypeDeclarationResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreatePoolTypeDefinitionResponse parses an HTTP response from a CreatePoolTypeDefinitionWithResponse call
 func ParseCreatePoolTypeDefinitionResponse(rsp *http.Response) (*CreatePoolTypeDefinitionResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -7481,6 +8606,58 @@ func ParseGetPoolTypeDefinitionResponse(rsp *http.Response) (*GetPoolTypeDefinit
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PoolTypeDefSnap
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseModifyPoolTypeDefinitionResponse parses an HTTP response from a ModifyPoolTypeDefinitionWithResponse call
+func ParseModifyPoolTypeDefinitionResponse(rsp *http.Response) (*ModifyPoolTypeDefinitionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ModifyPoolTypeDefinitionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PoolTypeDefSnap
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPoolTypeDeclarationResponse parses an HTTP response from a GetPoolTypeDeclarationWithResponse call
+func ParseGetPoolTypeDeclarationResponse(rsp *http.Response) (*GetPoolTypeDeclarationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPoolTypeDeclarationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PoolTypeDecSnap
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -7689,6 +8866,58 @@ func ParseGetProcessTypeDefinitionResponse(rsp *http.Response) (*GetProcessTypeD
 	return response, nil
 }
 
+// ParseModifyProcessTypeDefinitionResponse parses an HTTP response from a ModifyProcessTypeDefinitionWithResponse call
+func ParseModifyProcessTypeDefinitionResponse(rsp *http.Response) (*ModifyProcessTypeDefinitionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ModifyProcessTypeDefinitionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProcTypeDefSnap
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetProcessTypeDeclarationResponse parses an HTTP response from a GetProcessTypeDeclarationWithResponse call
+func ParseGetProcessTypeDeclarationResponse(rsp *http.Response) (*GetProcessTypeDeclarationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProcessTypeDeclarationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProcTypeDecSnap
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetProcessAssociatedDeclarationResponse parses an HTTP response from a GetProcessAssociatedDeclarationWithResponse call
 func ParseGetProcessAssociatedDeclarationResponse(rsp *http.Response) (*GetProcessAssociatedDeclarationResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -7861,6 +9090,32 @@ func ParseCreateProcessTermDefinitionResponse(rsp *http.Response) (*CreateProces
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
 		var dest ProcCreateTermDefinitionResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateProcessTypeDeclarationResponse parses an HTTP response from a CreateProcessTypeDeclarationWithResponse call
+func ParseCreateProcessTypeDeclarationResponse(rsp *http.Response) (*CreateProcessTypeDeclarationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateProcessTypeDeclarationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ProcCreateTypeDeclarationResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

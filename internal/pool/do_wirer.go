@@ -11,11 +11,11 @@ import (
 	"orglang/go-engine/internal/lib/wp"
 	descrootadapter "orglang/go-engine/internal/pool/descroot/adapter"
 	descterm "orglang/go-engine/internal/pool/descterm/adapter"
+	desctype "orglang/go-engine/internal/pool/desctype/adapter"
 	"orglang/go-engine/internal/pool/ent"
 	execcomm "orglang/go-engine/internal/pool/execcomm/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/adapter"
 	execvar "orglang/go-engine/internal/pool/execvar/adapter"
-	typedef "orglang/go-engine/internal/pool/typedef/adapter"
 )
 
 var Package = do.Package(
@@ -26,8 +26,8 @@ var Package = do.Package(
 	execcomm.Package,
 	execvar.Package,
 	execeval.Package,
-	typedef.Package,
 	descterm.Package,
+	desctype.Package,
 	do.LazyNamed[descroot.Repo]("pool-descroot", func(i do.Injector) (descroot.Repo, error) {
 		client, err := do.Invoke[*ent.Client](i)
 		if err != nil {
@@ -50,11 +50,11 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 		return err
 	}
 
-	typeController, err := do.Invoke[typedef.GeneratedController](i)
+	typeController, err := do.Invoke[desctype.GeneratedController](i)
 	if err != nil {
 		return err
 	}
-	if err := typedef.RegisterGeneratedRoutes(server, typeController); err != nil {
+	if err := desctype.RegisterGeneratedRoutes(server, typeController); err != nil {
 		return err
 	}
 

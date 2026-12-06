@@ -27,8 +27,8 @@ type TermExpr func(*sql.Selector)
 // TermSig is the predicate function for termsig builders.
 type TermSig func(*sql.Selector)
 
-// TypeDef is the predicate function for typedef builders.
-type TypeDef func(*sql.Selector)
-
 // TypeExpr is the predicate function for typeexpr builders.
 type TypeExpr func(*sql.Selector)
+
+// TypeSig is the predicate function for typesig builders.
+type TypeSig func(*sql.Selector)

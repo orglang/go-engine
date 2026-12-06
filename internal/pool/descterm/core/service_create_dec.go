@@ -29,29 +29,29 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err != nil {
 			return err
 		}
-		typeDefsByQN, err := s.typeDefRepo.GetRecsByQNs(txCtx, txConn, typeQNs)
+		typeDefsByQN, err := s.typeRepo.GetTypesByQNs(txCtx, txConn, typeQNs)
 		if err != nil {
 			return err
 		}
 		liabTypeDef, ok := typeDefsByQN[spec.LiabVar.TypeQN]
-		if !ok {
+		if !ok || liabTypeDef.ExprCK.IsEmpty() {
 			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
 		}
-		if liabTypeDef.DescRef.DescID != descRootRef.DescID {
+		if liabTypeDef.DescID != descRootRef.DescID {
 			return fmt.Errorf("provider type definition does not belong to description %v", descRootRef.DescID)
 		}
 		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
 		for _, assetVar := range spec.AssetVars {
 			typeDef, ok := typeDefsByQN[assetVar.TypeQN]
-			if !ok {
+			if !ok || typeDef.ExprCK.IsEmpty() {
 				return fmt.Errorf("asset type definition does not exist: %v", assetVar.TypeQN)
 			}
-			if typeDef.DescRef.DescID != descRootRef.DescID {
+			if typeDef.DescID != descRootRef.DescID {
 				return fmt.Errorf("asset type definition does not belong to description %v", descRootRef.DescID)
 			}
-			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK})
+			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK.Get()})
 		}
-		sigRec, err := termsig.NewSigRec(spec.TermName, assetVars, termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK})
+		sigRec, err := termsig.NewSigRec(spec.TermName, assetVars, termvar.VarRec{TypeID: liabTypeDef.TypeID, ChnlPH: spec.LiabVar.ChnlPH, ExprCK: liabTypeDef.ExprCK.Get()})
 		if err != nil {
 			return err
 		}

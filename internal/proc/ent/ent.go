@@ -13,8 +13,8 @@ import (
 	"orglang/go-engine/internal/proc/ent/execeval"
 	"orglang/go-engine/internal/proc/ent/termexpr"
 	"orglang/go-engine/internal/proc/ent/termsig"
-	"orglang/go-engine/internal/proc/ent/typedef"
 	"orglang/go-engine/internal/proc/ent/typeexpr"
+	"orglang/go-engine/internal/proc/ent/typesig"
 	"reflect"
 	"sync"
 
@@ -88,8 +88,8 @@ func checkColumn(t, c string) error {
 			execeval.Table: execeval.ValidColumn,
 			termexpr.Table: termexpr.ValidColumn,
 			termsig.Table:  termsig.ValidColumn,
-			typedef.Table:  typedef.ValidColumn,
 			typeexpr.Table: typeexpr.ValidColumn,
+			typesig.Table:  typesig.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

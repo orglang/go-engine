@@ -5,9 +5,9 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 
+	desctype "orglang/go-engine/internal/pool/desctype/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
-	typedef "orglang/go-engine/internal/pool/typedef/core"
 )
 
 type EvalSpec struct {
@@ -51,7 +51,7 @@ type EvalSnap2 struct {
 type EvalSnap3 struct {
 	RootRef     execroot.RootRef
 	StructVars  map[symbol.ADT]execvar.StructRec
-	StructExprs map[symbol.ADT]typedef.ExprRec
+	StructExprs map[symbol.ADT]desctype.ExprRec
 	LinearVars  map[symbol.ADT]execvar.LinearRec
-	LinearExprs map[symbol.ADT]typedef.ExprRec
+	LinearExprs map[symbol.ADT]desctype.ExprRec
 }

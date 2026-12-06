@@ -3,8 +3,8 @@ package adapter
 import (
 	"testing"
 
-	pooltypedef "orglang/go-engine/internal/pool/typedef/core"
-	proctypedef "orglang/go-engine/internal/proc/typedef/core"
+	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
+	procdesctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 func TestParseProgramAndConvertToCore(t *testing.T) {
@@ -28,14 +28,14 @@ proc type ProcA { tensor { one } { plus { @ok { one } @fail { link PoolA } } } }
 	if spec.Procs[0].TypeName != "ProcA" {
 		t.Fatalf("unexpected proc type name: %q", spec.Procs[0].TypeName)
 	}
-	if _, ok := spec.Pools[0].TypeExpr.(pooltypedef.PlusSpec); !ok {
+	if _, ok := spec.Pools[0].TypeExpr.(pooldesctype.PlusSpec); !ok {
 		t.Fatalf("unexpected pool expression type: %T", spec.Pools[0].TypeExpr)
 	}
-	procExpr, ok := spec.Procs[0].TypeExpr.(proctypedef.TensorSpec)
+	procExpr, ok := spec.Procs[0].TypeExpr.(procdesctype.TensorSpec)
 	if !ok {
 		t.Fatalf("unexpected process expression type: %T", spec.Procs[0].TypeExpr)
 	}
-	if _, ok := procExpr.Cont.(proctypedef.PlusSpec); !ok {
+	if _, ok := procExpr.Cont.(procdesctype.PlusSpec); !ok {
 		t.Fatalf("unexpected process continuation type: %T", procExpr.Cont)
 	}
 }

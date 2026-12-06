@@ -94,6 +94,35 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Pool.CreateTermDefinitionRequest'
+  /api/v1/pools/descriptions/{descId}/type-declarations:
+    post:
+      operationId: createPoolTypeDeclaration
+      description: Add a Type Declaration to an existing Pool Description using its expected revision.
+      parameters:
+        - name: descId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Seqnum'
+          explode: false
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.CreateTypeDeclarationResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.CreateTypeDeclarationRequest'
   /api/v1/pools/descriptions/{descId}/type-definitions:
     post:
       operationId: createPoolTypeDefinition
@@ -174,6 +203,33 @@ paths:
             schema:
               $ref: '#/components/schemas/Pool.StepSpec'
   /api/v1/pools/types/{id}:
+    patch:
+      operationId: modifyPoolTypeDefinition
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Seqnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.Type.DefSnap'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.Type.ModifyTypeDefinitionRequest'
     get:
       operationId: getPoolTypeDefinition
       description: Get a pool type definition snapshot; omit rn to select the latest revision.
@@ -196,6 +252,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Pool.Type.DefSnap'
+  /api/v1/pools/types/{id}/declaration:
+    get:
+      operationId: getPoolTypeDeclaration
+      description: Get a Pool Type Declaration and its signature by logical Type identity.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.Type.DecSnap'
   /api/v1/pools/{id}/declaration:
     get:
       operationId: getPoolAssociatedDeclaration
@@ -355,6 +428,33 @@ paths:
             schema:
               $ref: '#/components/schemas/Proc.StepSpec'
   /api/v1/processes/types/{id}:
+    patch:
+      operationId: modifyProcessTypeDefinition
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Seqnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc.Type.DefSnap'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Proc.Type.ModifyTypeDefinitionRequest'
     get:
       operationId: getProcessTypeDefinition
       description: Get a process type definition snapshot; omit rn to select the latest revision.
@@ -377,6 +477,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Proc.Type.DefSnap'
+  /api/v1/processes/types/{id}/declaration:
+    get:
+      operationId: getProcessTypeDeclaration
+      description: Get a Proc Type Declaration and its signature by logical Type identity.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc.Type.DecSnap'
   /api/v1/processes/{id}/declaration:
     get:
       operationId: getProcessAssociatedDeclaration
@@ -546,6 +663,35 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Proc.CreateTermDefinitionRequest'
+  /api/v1/procs/descriptions/{descId}/type-declarations:
+    post:
+      operationId: createProcessTypeDeclaration
+      description: Add a Type Declaration to an existing Proc Description using its expected revision.
+      parameters:
+        - name: descId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Seqnum'
+          explode: false
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc.CreateTypeDeclarationResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Proc.CreateTypeDeclarationRequest'
   /api/v1/procs/descriptions/{descId}/type-definitions:
     post:
       operationId: createProcessTypeDefinition
@@ -679,6 +825,14 @@ components:
       properties:
         type_qn:
           $ref: '#/components/schemas/Any.Uniqsym'
+    Any.Type.VarSpec:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          $ref: '#/components/schemas/Any.Symbol'
+      description: A Type signature variable.
     Any.Uniqsym:
       type: string
       minLength: 1
@@ -741,6 +895,23 @@ components:
         - desc_ref
       properties:
         term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
+    Pool.CreateTypeDeclarationRequest:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Pool.Type.SigSpec'
+    Pool.CreateTypeDeclarationResponse:
+      type: object
+      required:
+        - type_id
+        - desc_ref
+      properties:
+        type_id:
           $ref: '#/components/schemas/Any.Identity'
         desc_ref:
           $ref: '#/components/schemas/Any.Desc.RootRef'
@@ -1040,6 +1211,22 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Exec.RootRef'
+    Pool.Type.DecSnap:
+      type: object
+      required:
+        - type_id
+        - desc_ref
+        - sig_ck
+        - spec
+      properties:
+        type_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
+        sig_ck:
+          $ref: '#/components/schemas/Any.Contkey'
+        spec:
+          $ref: '#/components/schemas/Pool.Type.SigSpec'
     Pool.Type.DefSnap:
       type: object
       required:
@@ -1096,6 +1283,14 @@ components:
       properties:
         link:
           $ref: '#/components/schemas/Any.Type.LinkSpec'
+    Pool.Type.ModifyTypeDefinitionRequest:
+      type: object
+      required:
+        - expr
+      properties:
+        expr:
+          $ref: '#/components/schemas/Pool.Type.ExprSpec'
+      description: Request to replace the current immutable Definition expression.
     Pool.Type.OneSpec:
       type: object
     Pool.Type.PlusSpec:
@@ -1110,6 +1305,18 @@ components:
             $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
+    Pool.Type.SigSpec:
+      type: object
+      required:
+        - type_name
+        - vars
+      properties:
+        type_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        vars:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Type.VarSpec'
     Pool.Type.UpSpec:
       type: object
       required:
@@ -1185,6 +1392,23 @@ components:
         - desc_ref
       properties:
         term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
+    Proc.CreateTypeDeclarationRequest:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Proc.Type.SigSpec'
+    Proc.CreateTypeDeclarationResponse:
+      type: object
+      required:
+        - type_id
+        - desc_ref
+      properties:
+        type_id:
           $ref: '#/components/schemas/Any.Identity'
         desc_ref:
           $ref: '#/components/schemas/Any.Desc.RootRef'
@@ -1585,6 +1809,22 @@ components:
           $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.ExprSpec'
+    Proc.Type.DecSnap:
+      type: object
+      required:
+        - type_id
+        - desc_ref
+        - sig_ck
+        - spec
+      properties:
+        type_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ref:
+          $ref: '#/components/schemas/Any.Desc.RootRef'
+        sig_ck:
+          $ref: '#/components/schemas/Any.Contkey'
+        spec:
+          $ref: '#/components/schemas/Proc.Type.SigSpec'
     Proc.Type.DefSnap:
       type: object
       required:
@@ -1655,6 +1895,14 @@ components:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
         cont_expr:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
+    Proc.Type.ModifyTypeDefinitionRequest:
+      type: object
+      required:
+        - type_expr
+      properties:
+        type_expr:
+          $ref: '#/components/schemas/Proc.Type.ExprSpec'
+      description: Request to replace the current immutable Definition expression.
     Proc.Type.OneSpec:
       type: object
     Proc.Type.PlusSpec:
@@ -1666,6 +1914,18 @@ components:
           type: object
           additionalProperties:
             $ref: '#/components/schemas/Proc.Type.ExprSpec'
+    Proc.Type.SigSpec:
+      type: object
+      required:
+        - type_name
+        - vars
+      properties:
+        type_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        vars:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Type.VarSpec'
     Proc.Type.TensorSpec:
       type: object
       required:

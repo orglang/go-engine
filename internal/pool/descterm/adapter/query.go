@@ -44,7 +44,7 @@ WITH RECURSIVE expr_tree AS (
 SELECT expr_ck, sup_expr_ck, kind, spec FROM expr_tree
 `
 
-	insertTermSigNode  = `INSERT INTO pool_term_sigs (sig_ck, kind, spec) VALUES ($1, $2, $3::jsonb) ON CONFLICT (sig_ck) DO NOTHING`
+	insertTermSigNode   = `INSERT INTO pool_term_sigs (sig_ck, kind, spec) VALUES ($1, $2, $3::jsonb) ON CONFLICT (sig_ck) DO NOTHING`
 	selectTermSigLeaves = `SELECT sig_ck, kind, spec FROM pool_term_sigs WHERE sig_ck = ANY($1::bigint[]) AND kind = 2`
-	selectTermSigRoot  = `SELECT sig_ck, kind, spec FROM pool_term_sigs WHERE sig_ck = $1`
+	selectTermSigRoot   = `SELECT sig_ck, kind, spec FROM pool_term_sigs WHERE sig_ck = $1`
 )

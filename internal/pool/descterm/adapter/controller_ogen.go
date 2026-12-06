@@ -33,7 +33,7 @@ func newControllerOgen(api descterm.API, log *slog.Logger) *controllerOgen {
 }
 
 func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *ogenapi.PoolCreateTermDeclarationRequest, params ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclarationResponse, error) {
-	if err := validateOgenRevision(params.Rn); err != nil { return nil, err }
+	if err := validateOgenRevision(int64(params.Rn)); err != nil { return nil, err }
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
@@ -61,7 +61,7 @@ func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *oge
 }
 
 func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogenapi.PoolCreateTermDefinitionRequest, params ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.PoolCreateTermDefinitionResponse, error) {
-	if err := validateOgenRevision(params.Rn); err != nil { return nil, err }
+	if err := validateOgenRevision(int64(params.Rn)); err != nil { return nil, err }
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }

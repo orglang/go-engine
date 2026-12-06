@@ -12,6 +12,7 @@ import (
 )
 
 type API interface {
+ CreateDescription(context.Context, uniqsym.ADT) (descroot.RootRef, error)
  CreateDec(context.Context, descroot.RootRef, typesig.SigSpec) (TypeRef, error)
  RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
  RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
@@ -21,6 +22,7 @@ type API interface {
  RetrieveDecSnapsByIDs(context.Context, []identity.ADT) ([]DecSnap, error)
  CreateDef(context.Context, descroot.RootRef, symbol.ADT, ExprSpec) (TypeRef, error)
  RetrieveDefByID(context.Context, identity.ADT) (DefRec, error)
+ RetrieveDefSnapByID(context.Context, identity.ADT) (DefSnap, error)
  RetrieveDefSpecByID(context.Context, identity.ADT) (DefSpec, error)
 }
 type TypeRepo interface {

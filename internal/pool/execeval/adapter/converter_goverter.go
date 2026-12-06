@@ -10,22 +10,34 @@ import (
 
 // goverter:variables
 // goverter:output:format assign-variable
+// goverter:extend orglang/go-engine/internal/adt/symbol:Convert.*
+// goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
+var (
+	// goverter:map CommPh ChnlPH
+	// goverter:map TermQn TermQN
+	OgenEvalVarToCore func(ogenapi.AnyEvalVarSpec) (core.VarSpec, error)
+)
+
+// goverter:variables
+// goverter:output:format assign-variable
+// goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
+// goverter:extend OgenEvalVarToCore
+var (
+	// goverter:map TermQn TermQN
+	// goverter:map LiabVar LiabVar
+	// goverter:map AssetVars AssetVars
+	OgenEvalSpecToCore func(ogenapi.AnyEvalSpec) (execeval.EvalSpec, error)
+)
+
+// goverter:variables
+// goverter:output:format assign-variable
 // goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/symbol:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Data.*
 // goverter:extend DataToEvalSnap1
-// goverter:extend OgenEvalVarToCore
 var (
-	// goverter:map CommPh ChnlPH
-	// goverter:map TermQn TermQN
-	OgenEvalVarToCore func(ogenapi.AnyEvalVarSpec) (core.VarSpec, error)
-	// goverter:map TermQn TermQN
-	// goverter:map LiabVar LiabVar
-	// goverter:map AssetVars AssetVars
-	OgenEvalSpecToCore func(ogenapi.AnyEvalSpec) (execeval.EvalSpec, error)
-
 	// goverter:map . RootRef
 	DataToEvalRec func(EvalRec) (execeval.EvalRec, error)
 	// goverter:autoMap RootRef

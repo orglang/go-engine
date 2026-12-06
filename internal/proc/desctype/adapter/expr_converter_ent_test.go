@@ -1,8 +1,10 @@
 package adapter
 
 import (
-	"github.com/google/go-cmp/cmp"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -50,7 +52,7 @@ func TestExprRecRoundTrip(t *testing.T) {
 			if err != nil {
 				t.Fatalf("dataToExprRec() error = %v", err)
 			}
-			if diff := cmp.Diff(want, got, cmp.Comparer(func(x, y uniqsym.ADT) bool { return uniqsym.ConvertToString(x) == uniqsym.ConvertToString(y) })); diff != "" {
+			if diff := cmp.Diff(want, got, cmpopts.SortMaps(func(x, y uniqsym.ADT) bool { return uniqsym.ConvertToString(x) < uniqsym.ConvertToString(y) })); diff != "" {
 				t.Fatalf("round trip mismatch (-want +got):\n%s", diff)
 			}
 		})

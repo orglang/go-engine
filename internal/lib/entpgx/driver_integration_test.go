@@ -31,12 +31,12 @@ func TestIntegrationEntPGXUsesCallbackTransaction(t *testing.T) {
 			}
 			t.Cleanup(conn.Release)
 
-			_, err = conn.Exec(ctx, "CREATE TEMP TABLE pool_type_defs (type_id varchar UNIQUE, desc_id varchar NOT NULL, expr_ck bigint) ON COMMIT PRESERVE ROWS")
+			_, err = conn.Exec(ctx, "CREATE TEMP TABLE pool_desc_types (type_id varchar UNIQUE, desc_id varchar NOT NULL, sig_ck bigint, expr_ck bigint) ON COMMIT PRESERVE ROWS")
 			if err != nil {
 				t.Fatalf("create temporary table: %v", err)
 			}
 			t.Cleanup(func() {
-				_, dropErr := conn.Exec(cleanupCtx, "DROP TABLE IF EXISTS pool_type_defs")
+				_, dropErr := conn.Exec(cleanupCtx, "DROP TABLE IF EXISTS pool_desc_types")
 				if dropErr != nil {
 					t.Errorf("drop temporary table: %v", dropErr)
 				}
@@ -80,7 +80,7 @@ func TestIntegrationEntPGXUsesCallbackTransaction(t *testing.T) {
 			}
 
 			var visibleID string
-			err = tx.QueryRow(ctx, "SELECT type_id FROM pool_type_defs WHERE type_id = $1", id).Scan(&visibleID)
+			err = tx.QueryRow(ctx, "SELECT type_id FROM pool_desc_types WHERE type_id = $1", id).Scan(&visibleID)
 			if err != nil {
 				t.Fatalf("read Ent insert through native pgx transaction: %v", err)
 			}
@@ -99,7 +99,7 @@ func TestIntegrationEntPGXUsesCallbackTransaction(t *testing.T) {
 			}
 
 			var count int
-			err = conn.QueryRow(ctx, "SELECT count(*) FROM pool_type_defs WHERE type_id = $1", id).Scan(&count)
+			err = conn.QueryRow(ctx, "SELECT count(*) FROM pool_desc_types WHERE type_id = $1", id).Scan(&count)
 			if err != nil {
 				t.Fatalf("count rows after transaction: %v", err)
 			}

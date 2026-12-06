@@ -137,12 +137,13 @@ func (dto PoolTermDefinitionSpec) Validate() error {
 }
 
 func validatePoolTermDefinitionContinuation(commPh AnySymbol, cont *PoolTermDefinitionSpec) error {
-	return validation.ValidateStruct(&struct {
+	dto := struct {
 		CommPh   AnySymbol
 		ContExpr *PoolTermDefinitionSpec
-	}{commPh, cont},
-		validation.Field(&commPh, validation.Required),
-		validation.Field(&cont, validation.Required),
+	}{CommPh: commPh, ContExpr: cont}
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.CommPh, validation.Required),
+		validation.Field(&dto.ContExpr, validation.Required),
 	)
 }
 
@@ -214,12 +215,13 @@ func (dto PoolTypeExprSpec) Validate() error {
 }
 
 func validatePoolTypeContinuation(procQns []AnyUniqsym, cont *PoolTypeExprSpec) error {
-	return validation.ValidateStruct(&struct {
+	dto := struct {
 		ProcQns  []AnyUniqsym
 		ContExpr *PoolTypeExprSpec
-	}{procQns, cont},
-		validation.Field(&procQns, validation.Required, validation.Length(1, 10), validation.Each(validation.Required)),
-		validation.Field(&cont, validation.Required),
+	}{ProcQns: procQns, ContExpr: cont}
+	return validation.ValidateStruct(&dto,
+		validation.Field(&dto.ProcQns, validation.Required, validation.Length(1, 10), validation.Each(validation.Required)),
+		validation.Field(&dto.ContExpr, validation.Required),
 	)
 }
 

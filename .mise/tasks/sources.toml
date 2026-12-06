@@ -29,7 +29,9 @@ run = [
 description = "Generate source artifacts and format handwritten Go code"
 run = [
   { task = "sources:generate" },
+  "git --no-pager diff -- internal/pool/desctype/adapter/converter_goverter.gen.go internal/pool/execeval/adapter/converter_goverter.gen.go",
   "golangci-lint fmt",
+  "git --no-pager diff -- internal/pool/desctype/adapter/converter_goverter.gen.go internal/pool/execeval/adapter/converter_goverter.gen.go",
 ]
 
 ["sources:gate"]

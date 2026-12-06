@@ -52,7 +52,7 @@ func (dao *daoPgx) GetRec(ctx context.Context, conn tx.Conn, descID identity.ADT
 	stored, err := db.QueryOne[struct {
 		DescRn int64
 		DescNs string
-	}](ctx, conn, getRootRecQuery, descID.String())
+	}](ctx, conn, selectRootRecQuery, descID.String())
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descroot.RootRec{}, descroot.DoesNotExist(descID)
@@ -73,7 +73,7 @@ func (dao *daoPgx) GetRecByNS(ctx context.Context, conn tx.Conn, descNS uniqsym.
 	stored, err := db.QueryOne[struct {
 		DescID string
 		DescRn int64
-	}](ctx, conn, getRootRecByNSQuery, uniqsym.ConvertToString(descNS))
+	}](ctx, conn, selectRootRecByNSQuery, uniqsym.ConvertToString(descNS))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descroot.RootRec{}, fmt.Errorf("%w: namespace %s", descroot.ErrDoesNotExist, uniqsym.ConvertToString(descNS))
@@ -116,7 +116,7 @@ func (dao *daoPgx) GetImportRecByAliasQN(ctx context.Context, conn tx.Conn, alia
 		ImportID       string
 		ImporteeDescID string
 		ImporteeDescRn int64
-	}](ctx, conn, getImportRecByAliasQNQuery, uniqsym.ConvertToString(aliasQN))
+	}](ctx, conn, selectImportRecByAliasQNQuery, uniqsym.ConvertToString(aliasQN))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descimp.Rec{}, fmt.Errorf("%w: %s", descimp.ErrDoesNotExist, uniqsym.ConvertToString(aliasQN))

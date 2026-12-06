@@ -143,7 +143,7 @@ func TestRetrieveDecsByIDsOmitsTermsWithoutDeclaration(t *testing.T) {
 		t.Fatal(err)
 	}
 	termRepo := &testTermRepo{rec: TermRec{TermRef: TermRef{TermID: id}, TermQN: qn}}
-	api := NewService(termRepo, &testDecRepo{err: ErrDecMissing}, &testSigRepo{}, &testDefRepo{}, &testExprRepo{}, nil, nil, nil, testTransactor{})
+	api := NewService(ServiceDeps{TermRepo: termRepo, DecRepo: &testDecRepo{err: ErrDecMissing}, SigRepo: &testSigRepo{}, DefRepo: &testDefRepo{}, ExprRepo: &testExprRepo{}, Transactor: testTransactor{}})
 	got, err := api.RetrieveDecsByIDs(context.Background(), []identity.ADT{id})
 	if err != nil {
 		t.Fatalf("RetrieveDecsByIDs() error = %v", err)

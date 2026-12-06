@@ -19,8 +19,24 @@ type service struct {
 	transactor   tx.Transactor
 }
 
-func NewService(termRepo TermRepo, decRepo DecRepo, sigRepo SigRepo, defRepo DefRepo, exprRepo ExprRepo, descRootRepo descroot.Repo, descImpRepo descimp.Repo, typeRepo desctype.TypeRepo, transactor tx.Transactor) API {
-	return &service{termRepo: termRepo, decRepo: decRepo, sigRepo: sigRepo, defRepo: defRepo, exprRepo: exprRepo, descRootRepo: descRootRepo, descImpRepo: descImpRepo, typeRepo: typeRepo, transactor: transactor}
+type ServiceDeps struct {
+	TermRepo     TermRepo
+	DecRepo      DecRepo
+	SigRepo      SigRepo
+	DefRepo      DefRepo
+	ExprRepo     ExprRepo
+	DescRootRepo descroot.Repo
+	DescImpRepo  descimp.Repo
+	TypeRepo     desctype.TypeRepo
+	Transactor   tx.Transactor
+}
+
+func NewService(deps ServiceDeps) API {
+	return &service{
+		termRepo: deps.TermRepo, decRepo: deps.DecRepo, sigRepo: deps.SigRepo,
+		defRepo: deps.DefRepo, exprRepo: deps.ExprRepo, descRootRepo: deps.DescRootRepo,
+		descImpRepo: deps.DescImpRepo, typeRepo: deps.TypeRepo, transactor: deps.Transactor,
+	}
 }
 
 var _ API = (*service)(nil)

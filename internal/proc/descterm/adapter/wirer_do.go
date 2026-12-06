@@ -63,7 +63,10 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return core.NewService(term, dec, sig, def, expr, root, imports, types, txr), nil
+		return core.NewService(core.ServiceDeps{
+			TermRepo: term, DecRepo: dec, SigRepo: sig, DefRepo: def, ExprRepo: expr,
+			DescRootRepo: root, DescImpRepo: imports, TypeRepo: types, Transactor: txr,
+		}), nil
 	}),
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		controller, err := do.Invoke[*controllerEcho](i)

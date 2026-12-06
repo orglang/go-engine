@@ -8,7 +8,7 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"
-	typedef "orglang/go-engine/internal/proc/typedef/core"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 type EvalRec struct {
@@ -38,8 +38,8 @@ type EvalSnap struct {
 }
 
 type Env struct {
-	TypeDefs  map[uniqsym.ADT]typedef.DefRec
-	TypeExprs map[contkey.ADT]typedef.ExprRec
+	TypeDefs  map[uniqsym.ADT]desctype.DefRec
+	TypeExprs map[contkey.ADT]desctype.ExprRec
 }
 
 func ChnlPH(rec execvar.LinearRec) symbol.ADT { return rec.ChnlPH }

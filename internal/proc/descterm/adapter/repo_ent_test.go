@@ -9,10 +9,8 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/lib/entpgx"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
-	procent "orglang/go-engine/internal/proc/ent"
 )
 
 type queryErrorPgx struct{ queryErr error }
@@ -29,7 +27,7 @@ func (p queryErrorPgx) SendBatch(context.Context, *pgx.Batch) pgx.BatchResults {
 
 func TestGetTermByRefReturnsQueryError(t *testing.T) {
 	queryErr := errors.New("query failed")
-	repo := &repoEnt{client: procent.NewClient(procent.Driver(entpgx.New()))}
+	repo := NewRepoPgx(nil)
 	conn := tx.Conn{Pgx: queryErrorPgx{queryErr: queryErr}}
 	_, err := repo.GetTermByRef(context.Background(), conn, descterm.TermRef{TermID: identity.New()})
 	if !errors.Is(err, queryErr) {

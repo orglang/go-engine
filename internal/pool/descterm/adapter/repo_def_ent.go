@@ -13,7 +13,7 @@ import (
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
-func (r *repoEnt) SaveDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec) error {
+func (r *RepoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec) error {
 	tag, err := conn.Pgx.Exec(ctx, saveDef, int64(rec.ExprCK), rec.TermID.String(), rec.DescID.String())
 	if err != nil {
 		return err
@@ -24,7 +24,7 @@ func (r *repoEnt) SaveDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec
 	return nil
 }
 
-func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DefRec, error) {
+func (r *RepoPgx) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DefRec, error) {
 	if ref.TermID.IsEmpty() {
 		return descterm.DefRec{}, identity.ErrEmpty
 	}
@@ -50,4 +50,4 @@ func (r *repoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.Te
 	return DataToDefRec(row)
 }
 
-var _ descterm.DefRepo = (*repoEnt)(nil)
+var _ descterm.DefRepo = (*RepoPgx)(nil)

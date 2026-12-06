@@ -19,7 +19,13 @@ type controllerOgen struct {
 	log *slog.Logger
 }
 
-var _ = (*controllerOgen)(nil)
+type poolExecutionHandler interface {
+	CreatePoolExecution(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecRootRef, error)
+	StepPoolExecution(context.Context, *ogenapi.PoolStepSpec) error
+	SpawnPoolExecution(context.Context, *ogenapi.PoolStepSpec) (*ogenapi.AnyExecRootRef, error)
+}
+
+var _ poolExecutionHandler = (*controllerOgen)(nil)
 
 func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{api: api, log: log.With(slog.String("name", "controllerOgen"))}
@@ -92,7 +98,7 @@ func decodeOgenRequest[T any](req any) (T, error) {
 
 func rootRefToOgen(ref execroot.RootRef) *ogenapi.AnyExecRootRef {
 	return &ogenapi.AnyExecRootRef{
-		ExecID: ogenapi.AnyIdentity(identityToString(ref.ExecID)),
-		ExecRn: ogenapi.AnySeqnum(seqnumToInt(ref.ExecRN)),
+		ExecID: ogenapi.AnyIdentity(identity.ConvertToString(ref.ExecID)),
+		ExecRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(ref.ExecRN)),
 	}
 }

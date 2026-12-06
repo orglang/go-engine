@@ -13,6 +13,11 @@ import (
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 )
 
+// OgenUniqsymToCore converts the generated Ogen string type into the domain uniqsym.
+func OgenUniqsymToCore(value ogenapi.AnyUniqsym) (uniqsym.ADT, error) {
+	return uniqsym.ConvertFromString(string(value))
+}
+
 func poolStepSpecFromOgen(dto *ogenapi.PoolStepSpec) (execstep.StepSpec, error) {
 	if err := dto.Validate(); err != nil { return execstep.StepSpec{}, err }
 	id, err := identity.ConvertFromString(string(dto.RootRef.ExecID))

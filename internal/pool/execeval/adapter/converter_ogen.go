@@ -47,7 +47,7 @@ func poolTermExprFromOgen(dto *ogenapi.PoolTermExprSpec) (execeval.ExprSpec, err
 	case ogenapi.PoolTermSpawnSpecPoolTermExprSpecSum:
 		v:=sum.PoolTermSpawnSpec
 		termID,e:=identity.ConvertFromString(string(v.ProcTermID)); if e!=nil{return nil,e}
-		refs:=make([]core.RootRef,len(v.ProcExecRefs))
+		refs:=make([]execroot.RootRef,len(v.ProcExecRefs))
 		for i,item:=range v.ProcExecRefs {
 			id,err:=identity.ConvertFromString(string(item.ExecID)); if err!=nil{return nil,fmt.Errorf("proc_exec_refs[%d]: %w",i,err)}
 			refs[i]=core.RootRef{ExecID:id,ExecRN:seqnum.ADT(item.ExecRn)}

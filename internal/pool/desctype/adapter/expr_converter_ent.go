@@ -43,7 +43,7 @@ func dataToExprRef(dto ExprRef) (desctype.ExprRef, error) {
 	case WithKind:
 		return desctype.WithRef{ExprCK: exprCK}, nil
 	default:
-		panic(errExprKindUnexpected(dto.K))
+		return nil, errExprKindUnexpected(dto.K)
 	}
 }
 
@@ -52,7 +52,11 @@ func dataToExprRec(dto ExprRec) (desctype.ExprRec, error) {
 	for _, dto := range dto.States {
 		states[dto.ExprCK] = dto
 	}
-	return statesToExprRec(states, states[dto.ExprCK])
+	root, ok := states[dto.ExprCK]
+	if !ok {
+		return nil, fmt.Errorf("type expression root %d does not exist", dto.ExprCK)
+	}
+	return statesToExprRec(states, root)
 }
 
 func dataFromExprRec(rec desctype.ExprRec) ExprRec {
@@ -76,12 +80,15 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 	case OneKind:
 		return desctype.OneRec{ExprCK: exprCK}, nil
 	case LinkKind:
-		xactQN, err := uniqsym.ConvertFromString(st.Spec.Link)
+		typeQN, err := uniqsym.ConvertFromString(st.Spec.Link)
 		if err != nil {
 			return nil, err
 		}
-		return desctype.LinkRec{ExprCK: exprCK, TypeQN: xactQN}, nil
+		return desctype.LinkRec{ExprCK: exprCK, TypeQN: typeQN}, nil
 	case PlusKind:
+		if st.Spec.Plus == nil {
+			return nil, fmt.Errorf("missing plus expression spec for %d", st.ExprCK)
+		}
 		procQNs, err := uniqsym.ConvertFromStrings(st.Spec.Plus.ProcQNs)
 		if err != nil {
 			return nil, err
@@ -92,6 +99,9 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 		}
 		return desctype.PlusRec{ExprCK: exprCK, ProcQNs: procQNs, ContExpr: contExpr}, nil
 	case WithKind:
+		if st.Spec.With == nil {
+			return nil, fmt.Errorf("missing with expression spec for %d", st.ExprCK)
+		}
 		procQNs, err := uniqsym.ConvertFromStrings(st.Spec.With.ProcQNs)
 		if err != nil {
 			return nil, err
@@ -102,19 +112,25 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 		}
 		return desctype.WithRec{ExprCK: exprCK, ProcQNs: procQNs, ContExpr: contExpr}, nil
 	case UpKind:
+		if st.Spec.Up == nil {
+			return nil, fmt.Errorf("missing up expression spec for %d", st.ExprCK)
+		}
 		contExpr, err := statesToExprRec(states, states[st.Spec.Up.ContExprCK])
 		if err != nil {
 			return nil, err
 		}
 		return desctype.UpRec{ExprCK: exprCK, ContExpr: contExpr}, nil
 	case DownKind:
+		if st.Spec.Down == nil {
+			return nil, fmt.Errorf("missing down expression spec for %d", st.ExprCK)
+		}
 		contExpr, err := statesToExprRec(states, states[st.Spec.Down.ContExprCK])
 		if err != nil {
 			return nil, err
 		}
 		return desctype.DownRec{ExprCK: exprCK, ContExpr: contExpr}, nil
 	default:
-		panic(errExprKindUnexpected(st.K))
+		return nil, errExprKindUnexpected(st.K)
 	}
 }
 
@@ -122,64 +138,25 @@ func statesFromExprRec(supExprCK int64, r desctype.ExprRec, dto *ExprRec) int64 
 	exprCK := contkey.ConvertToInt(r.Key())
 	switch rec := r.(type) {
 	case desctype.OneRec:
-		st := State{ExprCK: exprCK, K: OneKind, SupExprCK: supExprCK}
-		dto.States = append(dto.States, st)
+		dto.States = append(dto.States, State{ExprCK: exprCK, K: OneKind, SupExprCK: supExprCK})
 		return exprCK
 	case desctype.LinkRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         LinkKind,
-			SupExprCK: supExprCK,
-			Spec: ExprSpec{
-				Link: uniqsym.ConvertToString(rec.TypeQN),
-			},
-		}
-		dto.States = append(dto.States, st)
+		dto.States = append(dto.States, State{ExprCK: exprCK, K: LinkKind, SupExprCK: supExprCK, Spec: ExprSpec{Link: uniqsym.ConvertToString(rec.TypeQN)}})
 		return exprCK
 	case desctype.PlusRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         PlusKind,
-			SupExprCK: supExprCK,
-			Spec: ExprSpec{Plus: &Sum{
-				ProcQNs:    uniqsym.ConvertToStrings(rec.ProcQNs),
-				ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto),
-			}},
-		}
+		st := State{ExprCK: exprCK, K: PlusKind, SupExprCK: supExprCK, Spec: ExprSpec{Plus: &Sum{ProcQNs: uniqsym.ConvertToStrings(rec.ProcQNs), ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
 		dto.States = append(dto.States, st)
 		return exprCK
 	case desctype.WithRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         WithKind,
-			SupExprCK: supExprCK,
-			Spec: ExprSpec{With: &Sum{
-				ProcQNs:    uniqsym.ConvertToStrings(rec.ProcQNs),
-				ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto),
-			}},
-		}
+		st := State{ExprCK: exprCK, K: WithKind, SupExprCK: supExprCK, Spec: ExprSpec{With: &Sum{ProcQNs: uniqsym.ConvertToStrings(rec.ProcQNs), ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
 		dto.States = append(dto.States, st)
 		return exprCK
 	case desctype.UpRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         UpKind,
-			SupExprCK: supExprCK,
-			Spec: ExprSpec{Up: &Shift{
-				ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto),
-			}},
-		}
+		st := State{ExprCK: exprCK, K: UpKind, SupExprCK: supExprCK, Spec: ExprSpec{Up: &Shift{ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
 		dto.States = append(dto.States, st)
 		return exprCK
 	case desctype.DownRec:
-		st := State{
-			ExprCK:    exprCK,
-			K:         DownKind,
-			SupExprCK: supExprCK,
-			Spec: ExprSpec{Down: &Shift{
-				ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto),
-			}},
-		}
+		st := State{ExprCK: exprCK, K: DownKind, SupExprCK: supExprCK, Spec: ExprSpec{Down: &Shift{ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
 		dto.States = append(dto.States, st)
 		return exprCK
 	default:

@@ -109,7 +109,7 @@ func (s *service) Take(ctx context.Context,spec execstep.StepSpec)(err error){
  s.log.Debug("step taking succeed",execAttr)
  return nil
 }
-func CollectCtx(chnls iter.Seq[execvar.LinearRec])[]contkey.ADT{return nil}
+func CollectCtx(chnls iter.Seq[execvar.LinearRec])[]contkey.ADT{ids:=make([]contkey.ADT,0);for chnl:=range chnls{ids=append(ids,chnl.ExprCK)};return ids}
 func convertToCtx(chnlBinds iter.Seq[execvar.LinearRec],typeExprs map[contkey.ADT]desctype.ExprRec)desctype.Context{
  assets:=make(map[symbol.ADT]desctype.ExprRec,1);liabs:=make(map[symbol.ADT]desctype.ExprRec,1)
  for bind:=range chnlBinds{if bind.ChnlBS==execvar.LiabSide{liabs[bind.ChnlPH]=typeExprs[bind.ExprCK]}else{assets[bind.ChnlPH]=typeExprs[bind.ExprCK]}}

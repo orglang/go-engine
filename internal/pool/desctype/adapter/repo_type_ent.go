@@ -97,7 +97,7 @@ func (r *RepoEnt) AddType(ctx context.Context, conn tx.Conn, rec desctype.TypeRe
 }
 
 func (r *RepoEnt) GetTypeIDs(ctx context.Context, conn tx.Conn) ([]identity.ADT, error) {
-	rows, err := conn.Pgx.Query(ctx, `SELECT type_id FROM pool_desc_types`)
+	rows, err := conn.Pgx.Query(ctx, `SELECT type_id FROM pool_desc_types WHERE expr_ck IS NOT NULL`)
 	if err != nil {
 		return nil, err
 	}

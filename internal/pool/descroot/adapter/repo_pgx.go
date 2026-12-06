@@ -31,8 +31,10 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec descroot.RootRe
 	_, err := conn.Pgx.Exec(ctx, insertRootRecQuery,
 		rec.DescRef.DescID.String(),
 		int64(rec.DescRef.DescRN),
-		uniqsym.ConvertToString(rec.DescNS),
 	)
+	if err == nil {
+		_, err = conn.Pgx.Exec(ctx, insertRootBindQuery, uniqsym.ConvertToString(rec.DescNS), rec.DescRef.DescID.String())
+	}
 	if err != nil {
 		dao.log.Error("description creation failed", slog.Any("rec", rec), slog.Any("error", err))
 	}
@@ -82,12 +84,18 @@ func (dao *daoPgx) GetRecByNS(ctx context.Context, conn tx.Conn, descNS uniqsym.
 }
 
 func (dao *daoPgx) AddImportRec(ctx context.Context, conn tx.Conn, importerDescID identity.ADT, rec descroot.ImportRec) error {
-	_, err := conn.Pgx.Exec(ctx, insertImportRecQuery,
-		importerDescID.String(),
-		rec.DescRef.DescID.String(),
-		int64(rec.DescRef.DescRN),
+	_, err := conn.Pgx.Exec(ctx, insertImportBindQuery,
 		uniqsym.ConvertToString(rec.AliasQN),
+		rec.DescRef.DescID.String(),
 	)
+	if err == nil {
+		_, err = conn.Pgx.Exec(ctx, insertImportRecQuery,
+			importerDescID.String(),
+			rec.DescRef.DescID.String(),
+			int64(rec.DescRef.DescRN),
+			uniqsym.ConvertToString(rec.AliasQN),
+		)
+	}
 	if err != nil {
 		dao.log.Error("description import creation failed", slog.Any("rec", rec), slog.Any("error", err))
 	}

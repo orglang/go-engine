@@ -16,11 +16,11 @@ import (
 )
 
 func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, spec termsig.SigSpec) (TermRef, error) {
-	typeRefs := make([]qualsym.ADT, 0, len(spec.AssetVars)+1)
+	typeQNs := make([]qualsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
-		typeRefs = append(typeRefs, assetVar.TypeQN)
+		typeQNs = append(typeQNs, assetVar.TypeQN)
 	}
-	typeRefs = append(typeRefs, spec.LiabVar.TypeQN)
+	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
 	var createdTermRef TermRef
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, txConn tx.Conn) error {
 		if err := s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {
@@ -30,7 +30,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err != nil {
 			return err
 		}
-		resolvedTypeQNs, queryTypeQNs, err := s.resolveTypeQNs(txCtx, txConn, descRootRec, typeRefs)
+		resolvedTypeQNs, queryTypeQNs, err := s.resolveTypeQNs(txCtx, txConn, descRootRec, typeQNs)
 		if err != nil {
 			return err
 		}

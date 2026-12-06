@@ -2,7 +2,7 @@ package adapter
 
 import (
 	"context"
-	"encoding/json"
+	"fmt"
 	"log/slog"
 
 	"orglang/go-engine/internal/adt/descroot"
@@ -12,7 +12,6 @@ import (
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
-	webapi "orglang/go-engine/internal/app/web/api"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
@@ -35,127 +34,73 @@ func newControllerOgen(api descterm.API, log *slog.Logger) *controllerOgen {
 }
 
 func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *ogenapi.PoolCreateTermDeclarationRequest, params ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclarationResponse, error) {
+	if err := validateOgenRevision(params.Rn); err != nil { return nil, err }
 	descID, err := identity.ConvertFromString(string(params.DescId))
-	if err != nil {
-		return nil, err
+	if err != nil { return nil, err }
+	if err := req.Validate(); err != nil { return nil, err }
+
+	name, err := symbol.ConvertFromString(string(req.TermName))
+	if err != nil { return nil, err }
+	liability, err := termVarFromOgen(req.LiabVar)
+	if err != nil { return nil, err }
+	assets := make([]termvar.VarSpec, len(req.AssetVars))
+	for i, asset := range req.AssetVars {
+		assets[i], err = termVarFromOgen(asset)
+		if err != nil { return nil, fmt.Errorf("asset_vars[%d]: %w", i, err) }
 	}
-	legacyParams := webapi.CreatePoolTermDeclarationParams{Rn: int64(params.Rn)}
-	if err := legacyParams.Validate(); err != nil {
-		return nil, err
-	}
-	dto, err := decodePoolTermRequest[webapi.PoolCreateTermDeclarationRequest](req)
-	if err != nil {
-		return nil, err
-	}
-	if err := dto.Validate(); err != nil {
-		return nil, err
-	}
-	name, err := symbol.ConvertFromString(dto.TermName)
-	if err != nil {
-		return nil, err
-	}
-	liability, err := termVarFromGenerated(dto.LiabVar)
-	if err != nil {
-		return nil, err
-	}
-	assets := make([]termvar.VarSpec, len(dto.AssetVars))
-	for i, asset := range dto.AssetVars {
-		assets[i], err = termVarFromGenerated(asset)
-		if err != nil {
-			return nil, err
-		}
-	}
+
 	ref := descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
 	termRef, err := h.api.CreateDec(ctx, ref, termsig.SigSpec{TermName: name, LiabVar: liability, AssetVars: assets})
-	if err != nil {
-		return nil, err
-	}
-	return encodePoolTermResponse[ogenapi.PoolCreateTermDeclarationResponse](webapi.PoolCreateTermDeclarationResponse{
-		TermId: identity.ConvertToString(termRef.TermID),
-		DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termRef.DescID), DescRn: seqnum.ConvertToInt(termRef.DescRN)},
-	})
+	if err != nil { return nil, err }
+	return &ogenapi.PoolCreateTermDeclarationResponse{
+		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.TermID)),
+		DescRef: ogenapi.AnyDescRootRef{
+			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.DescID)),
+			DescRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(termRef.DescRN)),
+		},
+	}, nil
 }
 
 func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogenapi.PoolCreateTermDefinitionRequest, params ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.PoolCreateTermDefinitionResponse, error) {
+	if err := validateOgenRevision(params.Rn); err != nil { return nil, err }
 	descID, err := identity.ConvertFromString(string(params.DescId))
-	if err != nil {
-		return nil, err
-	}
-	legacyParams := webapi.CreatePoolTermDefinitionParams{Rn: int64(params.Rn)}
-	if err := legacyParams.Validate(); err != nil {
-		return nil, err
-	}
-	dto, err := decodePoolTermRequest[webapi.PoolCreateTermDefinitionRequest](req)
-	if err != nil {
-		return nil, err
-	}
-	if err := dto.Validate(); err != nil {
-		return nil, err
-	}
-	name, err := symbol.ConvertFromString(dto.TermName)
-	if err != nil {
-		return nil, err
-	}
-	spec, err := DefinitionSpecFromGenerated(dto.Spec)
-	if err != nil {
-		return nil, err
-	}
+	if err != nil { return nil, err }
+	if err := req.Validate(); err != nil { return nil, err }
+
+	name, err := symbol.ConvertFromString(string(req.TermName))
+	if err != nil { return nil, err }
+	spec, err := DefinitionSpecFromOgen(*req.Spec)
+	if err != nil { return nil, err }
 	termRef, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, name, spec)
-	if err != nil {
-		return nil, err
-	}
-	return encodePoolTermResponse[ogenapi.PoolCreateTermDefinitionResponse](webapi.PoolCreateTermDefinitionResponse{
-		TermId: identity.ConvertToString(termRef.TermID),
-		DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termRef.DescID), DescRn: seqnum.ConvertToInt(termRef.DescRN)},
-	})
+	if err != nil { return nil, err }
+	return &ogenapi.PoolCreateTermDefinitionResponse{
+		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.TermID)),
+		DescRef: ogenapi.AnyDescRootRef{
+			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.DescID)),
+			DescRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(termRef.DescRN)),
+		},
+	}, nil
 }
 
 func (h *controllerOgen) GetPoolDefinition(ctx context.Context, params ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error) {
 	termID, err := identity.ConvertFromString(string(params.ID))
-	if err != nil {
-		return nil, err
-	}
+	if err != nil { return nil, err }
 	spec, err := h.api.RetrieveDefSpecByID(ctx, termID)
-	if err != nil {
-		return nil, err
-	}
-	dto, err := DefinitionToGenerated(spec)
-	if err != nil {
-		return nil, err
-	}
-	return encodePoolTermResponse[ogenapi.PoolTermDefinitionSpec](dto)
+	if err != nil { return nil, err }
+	dto, err := DefinitionToOgen(spec)
+	if err != nil { return nil, err }
+	return &dto, nil
 }
 
-func decodePoolTermRequest[T any](req any) (T, error) {
-	var dto T
-	data, err := json.Marshal(req)
-	if err != nil {
-		return dto, err
-	}
-	err = json.Unmarshal(data, &dto)
-	return dto, err
+func validateOgenRevision(rn int64) error {
+	if rn < 1 { return fmt.Errorf("rn must be greater than or equal to 1") }
+	return nil
 }
 
-func encodePoolTermResponse[T any](dto any) (*T, error) {
-	data, err := json.Marshal(dto)
-	if err != nil {
-		return nil, err
-	}
-	var response T
-	if err := json.Unmarshal(data, &response); err != nil {
-		return nil, err
-	}
-	return &response, nil
-}
-
-func termVarFromGenerated(dto webapi.AnyTermVarSpec) (termvar.VarSpec, error) {
-	channel, err := symbol.ConvertFromString(dto.CommPh)
-	if err != nil {
-		return termvar.VarSpec{}, err
-	}
-	typeQN, err := uniqsym.ConvertFromString(dto.TypeQn)
-	if err != nil {
-		return termvar.VarSpec{}, err
-	}
+func termVarFromOgen(dto ogenapi.AnyTermVarSpec) (termvar.VarSpec, error) {
+	channel, err := symbol.ConvertFromString(string(dto.CommPh))
+	if err != nil { return termvar.VarSpec{}, err }
+	typeQN, err := uniqsym.ConvertFromString(string(dto.TypeQn))
+	if err != nil { return termvar.VarSpec{}, err }
 	return termvar.VarSpec{ChnlPH: channel, TypeQN: typeQN}, nil
 }

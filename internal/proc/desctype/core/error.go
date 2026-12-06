@@ -8,6 +8,7 @@ import (
 )
 
 var (
+	ErrAlreadyExists = errors.New("type declaration already exists")
 	ErrTypeMissing = errors.New("type does not exist")
 	ErrDecMissing  = errors.New("type has no Declaration")
 )

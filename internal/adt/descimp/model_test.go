@@ -1,0 +1,40 @@
+package descimp
+
+import (
+	"errors"
+	"testing"
+
+	"orglang/go-engine/internal/adt/descroot"
+	"orglang/go-engine/internal/adt/uniqsym"
+)
+
+func TestNewRec(t *testing.T) {
+	t.Parallel()
+
+	importerNS, err := uniqsym.ConvertFromString("org.consumer")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sourceNS, err := uniqsym.ConvertFromString("org.shared")
+	if err != nil {
+		t.Fatal(err)
+	}
+	importer := descroot.RootRec{DescRef: descroot.New(), DescNS: importerNS}
+	source := descroot.RootRec{DescRef: descroot.New(), DescNS: sourceNS}
+
+	got, err := NewRec(importer, source, Spec{DescNS: sourceNS, AliasName: "common"})
+	if err != nil {
+		t.Fatalf("NewRec() error = %v", err)
+	}
+	if got.RootRef != importer.DescRef || got.DescRef != source.DescRef || got.ImportID.IsEmpty() {
+		t.Fatalf("NewRec() = %#v", got)
+	}
+	if want := importerNS.New("common"); !got.AliasQN.Equal(want) {
+		t.Fatalf("AliasQN = %s, want %s", got.AliasQN, want)
+	}
+
+	_, err = NewRec(importer, importer, Spec{DescNS: importerNS, AliasName: "self"})
+	if !errors.Is(err, ErrSelfReference) {
+		t.Fatalf("self-import error = %v, want %v", err, ErrSelfReference)
+	}
+}

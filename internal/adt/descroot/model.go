@@ -1,4 +1,4 @@
-// Package descroot defines Description aggregate references and imports.
+// Package descroot defines Description aggregate references.
 package descroot
 
 import (
@@ -21,19 +21,6 @@ type RootRec struct {
 	DescNS  uniqsym.ADT
 }
 
-// ImportSpec declares a Description to import by its source namespace and local alias.
-type ImportSpec struct {
-	DescNS    uniqsym.ADT
-	AliasName symbol.ADT
-}
-
-// ImportRec contains the resolved source Description and its fully qualified local alias.
-type ImportRec struct {
-	ImportID identity.ADT
-	DescRef  RootRef
-	AliasQN  uniqsym.ADT
-}
-
 // New creates a reference for a new Description aggregate.
 func New() RootRef {
 	return RootRef{DescID: identity.New(), DescRN: seqnum.New()}
@@ -45,12 +32,4 @@ func TypeQN(descNS uniqsym.ADT, name symbol.ADT) uniqsym.ADT {
 		return uniqsym.New(name)
 	}
 	return descNS.New(name)
-}
-
-// ImportQN qualifies an import alias with the importing Description namespace.
-func ImportQN(descNS uniqsym.ADT, aliasName symbol.ADT) uniqsym.ADT {
-	if descNS == (uniqsym.ADT{}) {
-		return uniqsym.New(aliasName)
-	}
-	return descNS.New(aliasName)
 }

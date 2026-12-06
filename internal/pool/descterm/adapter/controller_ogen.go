@@ -33,11 +33,9 @@ func newControllerOgen(api descterm.API, log *slog.Logger) *controllerOgen {
 }
 
 func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *ogenapi.PoolCreateTermDeclarationRequest, params ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclarationResponse, error) {
-	if err := params.Validate(); err != nil { return nil, err }
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
-	if err := req.ValidateOzzo(); err != nil { return nil, err }
 
 	name, err := symbol.ConvertFromString(string(req.TermName))
 	if err != nil { return nil, err }
@@ -62,11 +60,9 @@ func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *oge
 }
 
 func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogenapi.PoolCreateTermDefinitionRequest, params ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.PoolCreateTermDefinitionResponse, error) {
-	if err := params.Validate(); err != nil { return nil, err }
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
-	if err := req.ValidateOzzo(); err != nil { return nil, err }
 
 	name, err := symbol.ConvertFromString(string(req.TermName))
 	if err != nil { return nil, err }
@@ -84,7 +80,6 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 }
 
 func (h *controllerOgen) GetPoolDefinition(ctx context.Context, params ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error) {
-	if err := params.Validate(); err != nil { return nil, err }
 	termID, err := identity.ConvertFromString(string(params.ID))
 	if err != nil { return nil, err }
 	spec, err := h.api.RetrieveDefSpecByID(ctx, termID)

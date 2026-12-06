@@ -7,26 +7,21 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/desctype/core"
-	"orglang/go-engine/internal/proc/ent"
 )
 
 var Package = do.Package(
-	do.Lazy[*RepoEnt](func(i do.Injector) (*RepoEnt, error) {
-		client, err := do.Invoke[*ent.Client](i)
-		if err != nil {
-			return nil, err
-		}
+	do.Lazy[*RepoPgx](func(i do.Injector) (*RepoPgx, error) {
 		log, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err
 		}
-		return NewRepoEnt(client, log), nil
+		return NewRepoPgx(log), nil
 	}),
-	do.Lazy[core.TypeRepo](func(i do.Injector) (core.TypeRepo, error) { return do.Invoke[*RepoEnt](i) }),
-	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*RepoEnt](i) }),
-	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*RepoEnt](i) }),
-	do.Lazy[core.DefRepo](func(i do.Injector) (core.DefRepo, error) { return do.Invoke[*RepoEnt](i) }),
-	do.Lazy[core.ExprRepo](func(i do.Injector) (core.ExprRepo, error) { return do.Invoke[*RepoEnt](i) }),
+	do.Lazy[core.TypeRepo](func(i do.Injector) (core.TypeRepo, error) { return do.Invoke[*RepoPgx](i) }),
+	do.Lazy[core.DecRepo](func(i do.Injector) (core.DecRepo, error) { return do.Invoke[*RepoPgx](i) }),
+	do.Lazy[core.SigRepo](func(i do.Injector) (core.SigRepo, error) { return do.Invoke[*RepoPgx](i) }),
+	do.Lazy[core.DefRepo](func(i do.Injector) (core.DefRepo, error) { return do.Invoke[*RepoPgx](i) }),
+	do.Lazy[core.ExprRepo](func(i do.Injector) (core.ExprRepo, error) { return do.Invoke[*RepoPgx](i) }),
 	do.Lazy[core.API](func(i do.Injector) (core.API, error) {
 		typ, err := do.Invoke[core.TypeRepo](i)
 		if err != nil {

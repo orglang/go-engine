@@ -16,12 +16,12 @@
 
 В каждом bounded context существует Description aggregate root. Он объединяет:
 
-- ровно один Provider Type;
-- ноль или более Terms, реализующих этот Provider Type.
+- ноль или более Types;
+- ноль или более Terms.
 
-Type и Term — разные доменные сущности первого уровня со своими identity и контрактами. Они принадлежат одному Description aggregate, но не становятся взаимозаменяемыми.
+Type и Term — разные доменные сущности первого уровня со своими identity и контрактами. Они принадлежат одному Description aggregate, но не становятся взаимозаменяемыми. Description может содержать несколько независимых Provider Types и Terms; Terms не обязаны реализовывать один общий Provider Type.
 
-Допустим Description только с Type, без Terms. Description без Type и Description только с Terms недопустимы. Term всегда реализует Provider Type своего Description.
+Каждый Term реализует ровно один Provider Type. Этот Provider Type принадлежит тому же Description, что и Term. Один Provider Type может иметь несколько Terms-реализаций. Description не обязан содержать Terms.
 
 Description не имеет собственного QN и не имеет доменного `kind`. Descriptor registry не определяет отдельный вид Description.
 
@@ -80,8 +80,8 @@ Provider — роль Type, контракт которого реализует
 
 - Каждый Term имеет ровно один Provider Type.
 - Provider Type и реализующие его Terms принадлежат одному Description.
-- Один Provider Type может иметь несколько Terms-реализаций.
-- Description может быть создан с Provider Type до появления первого Term.
+- Один Provider Type может иметь несколько Terms-реализаций; разные Terms одного Description могут реализовывать разные Provider Types.
+- Description может содержать Provider Types до появления Terms-реализаций.
 - Изменение Provider Type допустимо, если все реализующие его Terms корректны в итоговом состоянии.
 - Одна атомарная команда может изменить Provider Type и любое количество его Terms. Инварианты проверяются по итоговой композиции, а не по промежуточным состояниям.
 - Backward compatibility с предыдущим состоянием Provider Type не требуется.

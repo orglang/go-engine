@@ -54,7 +54,7 @@ func (h *controllerEcho) CreatePoolDescription(c *echo.Context) error {
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateDescription(c.Request().Context(), ns)
+	ref, err := h.api.CreateDesc(c.Request().Context(), ns)
 	if err != nil {
 		return err
 	}

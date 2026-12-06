@@ -22,7 +22,7 @@ type defRow struct {
 	ExprCK int64  `db:"expr_ck"`
 }
 
-func (r *RepoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec) error {
+func (r *repoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec) error {
 	tag, err := conn.Pgx.Exec(ctx, `UPDATE proc_desc_types SET expr_ck=$1 WHERE type_id=$2 AND desc_id=$3 AND expr_ck IS NULL`, int64(rec.ExprCK), rec.TypeID.String(), rec.DescID.String())
 	if err != nil {
 		return err
@@ -33,7 +33,7 @@ func (r *RepoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec
 	return nil
 }
 
-func (r *RepoPgx) SetDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec, expected contkey.ADT) error {
+func (r *repoPgx) SetDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec, expected contkey.ADT) error {
 	tag, err := conn.Pgx.Exec(ctx, `UPDATE proc_desc_types SET expr_ck=$1 WHERE type_id=$2 AND desc_id=$3 AND expr_ck=$4`, int64(rec.ExprCK), rec.TypeID.String(), rec.DescID.String(), int64(expected))
 	if err != nil {
 		return err
@@ -44,7 +44,7 @@ func (r *RepoPgx) SetDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec,
 	return nil
 }
 
-func (r *RepoPgx) GetDefByRef(ctx context.Context, conn tx.Conn, ref desctype.TypeRef) (desctype.DefRec, error) {
+func (r *repoPgx) GetDefByRef(ctx context.Context, conn tx.Conn, ref desctype.TypeRef) (desctype.DefRec, error) {
 	if ref.TypeID.IsEmpty() {
 		return desctype.DefRec{}, identity.ErrEmpty
 	}
@@ -84,4 +84,4 @@ WHERE td.type_id=$1 AND td.expr_ck IS NOT NULL
 	return desctype.DefRec{TypeRef: desctype.TypeRef{RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: id}, TypeQN: qn, ExprCK: contkey.ADT(row.ExprCK)}, nil
 }
 
-var _ desctype.DefRepo = (*RepoPgx)(nil)
+var _ desctype.DefRepo = (*repoPgx)(nil)

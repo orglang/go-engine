@@ -4,10 +4,10 @@ import (
 	"fmt"
 
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/adt/termvar"
-	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
+	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 

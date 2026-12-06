@@ -36,6 +36,8 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
           fetch-depth: 0
 
+      # TODO: Remove this actions/cache step once jdx/mise-action supports
+      #       restoring and saving mise task artifacts (jdx/mise-action#770).
       # Keep task-artifact cache keys and restore prefixes consistent across workflows.
       - name: Restore mise task cache
         uses: actions/cache@v4

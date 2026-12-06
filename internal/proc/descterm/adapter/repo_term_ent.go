@@ -49,28 +49,6 @@ func (r *repoEnt) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.T
 	return rec, nil
 }
 
-const selectTermBase = `
-SELECT
-    term.term_id,
-    term.desc_id,
-    root.desc_rn,
-    bind.desc_qn::text AS term_qn,
-    term.sig_ck,
-    term.expr_ck
-FROM proc_desc_terms AS term
-JOIN proc_desc_roots AS root ON root.desc_id = term.desc_id
-JOIN proc_desc_binds AS bind ON bind.desc_id = term.term_id
-    AND bind.kind = 2
-`
-
-const selectTermByID = selectTermBase + `
-WHERE term.term_id = $1
-`
-
-const selectTermByQN = selectTermBase + `
-WHERE bind.desc_qn = $1::ltree
-`
-
 func (r *repoEnt) AddTerm(ctx context.Context, conn tx.Conn, rec descterm.TermRec) error {
 	_, err := conn.Pgx.Exec(ctx, insertTermRec, rec.TermID.String(), rec.DescID.String())
 	if err != nil {

@@ -24,4 +24,20 @@ JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
 JOIN pool_desc_binds AS bind ON bind.desc_id = term.term_id AND bind.kind = 2
 WHERE term.term_id = $1
 `
+	const selectTermBase = `
+SELECT term.term_id, term.desc_id, root.desc_rn, bind.desc_qn::text AS term_qn, term.sig_ck, term.expr_ck
+FROM pool_desc_terms AS term
+JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
+JOIN pool_desc_binds AS bind ON bind.desc_id = term.term_id AND bind.kind = 2
+`
+const selectTermByID = selectTermBase + `WHERE term.term_id = $1`
+const selectTermByQN = selectTermBase + `WHERE bind.desc_qn = $1::ltree`
+	const selectTermExprTree = `
+WITH RECURSIVE expr_tree AS (
+    SELECT top.* FROM pool_term_exprs AS top WHERE top.expr_ck = $1
+    UNION
+    SELECT sub.* FROM pool_term_exprs AS sub JOIN expr_tree AS sup ON sub.sup_expr_ck = sup.expr_ck
+)
+SELECT expr_ck, sup_expr_ck, kind, spec FROM expr_tree
+`
 )

@@ -2,7 +2,6 @@ package adapter
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -26,11 +25,7 @@ func (r *repoPgx) AddExpr(ctx context.Context, conn tx.Conn, spec descterm.ExprS
 	}
 	batch := pgx.Batch{}
 	for _, state := range dto.States {
-		raw, err := json.Marshal(state.Spec)
-		if err != nil {
-			return err
-		}
-		batch.Queue(insertTermExprState, state.ExprCK, state.SupExprCK, state.K, string(raw))
+		batch.Queue(insertTermExprState, state.ExprCK, state.SupExprCK, state.K, state.Spec)
 	}
 	if batch.Len() == 0 {
 		return nil

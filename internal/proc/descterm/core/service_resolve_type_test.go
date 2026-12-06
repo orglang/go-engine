@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"orglang/go-engine/internal/adt/descimp"
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"

@@ -49,10 +49,10 @@ func (r *repoPgx) GetDefByRef(ctx context.Context, conn tx.Conn, ref desctype.Ty
 		return desctype.DefRec{}, identity.ErrEmpty
 	}
 	rows, err := conn.Pgx.Query(ctx, `
-SELECT td.type_id, td.desc_id, dr.desc_rn, db.desc_qn::text AS type_qn, td.expr_ck
+SELECT td.type_id, td.desc_id, dr.desc_rn, db.bind_qn::text AS type_qn, td.expr_ck
 FROM proc_desc_types td
 JOIN proc_desc_roots dr ON dr.desc_id=td.desc_id
-JOIN proc_desc_binds db ON db.desc_id=td.type_id AND db.kind=1
+JOIN proc_desc_binds db ON db.bind_id=td.type_id AND db.kind=1
 WHERE td.type_id=$1 AND td.expr_ck IS NOT NULL
 `, ref.TypeID.String())
 	if err != nil {

@@ -41,32 +41,32 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 		t.Helper()
 		_, err := conn.Exec(t.Context(), "INSERT INTO "+contextName+"_desc_roots (desc_id, desc_rn) VALUES ($1, 1)", id)
 		require.NoError(t, err)
-		_, err = conn.Exec(t.Context(), "INSERT INTO "+contextName+"_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 3)", namespace, id)
+		_, err = conn.Exec(t.Context(), "INSERT INTO "+contextName+"_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 3)", namespace, id)
 		require.NoError(t, err)
 	}
 	insertRoot("proc", procSourceID, descNS)
 	insertRoot("pool", poolSourceID, descNS)
 
 	// Description, Import, Type, and Term QNs share one registry.
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 1)", descNS, xid.New().String())
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 1)", descNS, xid.New().String())
 	requireUniqueViolation(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 2)", descNS, xid.New().String())
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 2)", descNS, xid.New().String())
 	requireUniqueViolation(t, err)
 	sharedTypeTermQN := "org.test.shared_type_term"
-	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 1)", sharedTypeTermQN, poolSourceID)
+	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 1)", sharedTypeTermQN, poolSourceID)
 	require.NoError(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 2)", sharedTypeTermQN, poolSourceID)
+	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 2)", sharedTypeTermQN, poolSourceID)
 	requireUniqueViolation(t, err)
 
 	duplicateProcID := xid.New().String()
 	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_roots (desc_id, desc_rn) VALUES ($1, 1)", duplicateProcID)
 	require.NoError(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 3)", descNS, duplicateProcID)
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 3)", descNS, duplicateProcID)
 	requireUniqueViolation(t, err)
 	duplicatePoolID := xid.New().String()
 	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_roots (desc_id, desc_rn) VALUES ($1, 1)", duplicatePoolID)
 	require.NoError(t, err)
-	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 3)", descNS, duplicatePoolID)
+	_, err = conn.Exec(t.Context(), "INSERT INTO pool_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 3)", descNS, duplicatePoolID)
 	requireUniqueViolation(t, err)
 
 	insertRoot("proc", procImporterID, "org.test.importer")
@@ -104,13 +104,13 @@ func TestIntegrationDescriptionImportConstraints(t *testing.T) {
 	require.Equal(t, secondImportRec, gotSecondImport)
 
 	aliasQN := uniqsym.ConvertToString(importRec.AliasQN)
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 4)", aliasQN, procSourceID)
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 4)", aliasQN, procSourceID)
 	requireUniqueViolation(t, err)
 
 	// Import identity and Description IDs are intentionally not constrained by foreign keys.
 	invalidAlias := "org.test.importer.unchecked"
 	unknownImportID := xid.New().String()
-	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (desc_qn, desc_id, kind) VALUES ($1::ltree, $2, 4)", invalidAlias, unknownImportID)
+	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1::ltree, $2, 4)", invalidAlias, unknownImportID)
 	require.NoError(t, err)
 	_, err = conn.Exec(t.Context(), "INSERT INTO proc_desc_imports (import_id, importer_desc_id, importee_desc_id, importee_desc_rn) VALUES ($1, $2, $3, 1)", unknownImportID, xid.New().String(), xid.New().String())
 	require.NoError(t, err)

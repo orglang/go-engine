@@ -6,8 +6,8 @@ CREATE TABLE pool_desc_roots (
 );
 
 CREATE TABLE pool_desc_binds (
-    desc_qn ltree NOT NULL UNIQUE,
-    desc_id varchar NOT NULL,
+    bind_qn ltree NOT NULL UNIQUE,
+    bind_id varchar NOT NULL,
     kind smallint NOT NULL
 );
 
@@ -18,7 +18,7 @@ CREATE TABLE pool_desc_imports (
     importee_desc_rn bigint NOT NULL
 );
 
-CREATE INDEX pool_desc_qn_gist_idx ON pool_desc_binds USING GIST (desc_qn);
+CREATE INDEX pool_bind_qn_gist_idx ON pool_desc_binds USING GIST (bind_qn);
 
 CREATE TABLE pool_desc_types (
     type_id varchar UNIQUE,
@@ -116,8 +116,8 @@ CREATE TABLE proc_desc_roots (
 );
 
 CREATE TABLE proc_desc_binds (
-    desc_qn ltree NOT NULL UNIQUE,
-    desc_id varchar NOT NULL,
+    bind_qn ltree NOT NULL UNIQUE,
+    bind_id varchar NOT NULL,
     kind smallint NOT NULL
 );
 
@@ -128,7 +128,7 @@ CREATE TABLE proc_desc_imports (
     importee_desc_rn bigint NOT NULL
 );
 
-CREATE INDEX proc_desc_qn_gist_idx ON proc_desc_binds USING GIST (desc_qn);
+CREATE INDEX proc_bind_qn_gist_idx ON proc_desc_binds USING GIST (bind_qn);
 
 CREATE TABLE proc_desc_types (
     type_id varchar UNIQUE,

@@ -26,11 +26,11 @@ type typeRow struct {
 
 func (r *repoPgx) GetTypeByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (desctype.TypeRec, error) {
 	rows, err := conn.Pgx.Query(ctx, `
-SELECT t.type_id, t.desc_id, root.desc_rn, bind.desc_qn::text AS type_qn, t.sig_ck, t.expr_ck
+SELECT t.type_id, t.desc_id, root.desc_rn, bind.bind_qn::text AS type_qn, t.sig_ck, t.expr_ck
 FROM pool_desc_types t
 JOIN pool_desc_roots root ON root.desc_id=t.desc_id
-JOIN pool_desc_binds bind ON bind.desc_id=t.type_id AND bind.kind=1
-WHERE bind.desc_qn=$1::ltree
+JOIN pool_desc_binds bind ON bind.bind_id=t.type_id AND bind.kind=1
+WHERE bind.bind_qn=$1::ltree
 `, uniqsym.ConvertToString(qn))
 	if err != nil {
 		return desctype.TypeRec{}, err
@@ -89,7 +89,7 @@ func (r *repoPgx) AddType(ctx context.Context, conn tx.Conn, rec desctype.TypeRe
 	if err != nil {
 		return err
 	}
-	_, err = conn.Pgx.Exec(ctx, `INSERT INTO pool_desc_binds (desc_qn, desc_id, kind) VALUES ($1,$2,1)`, uniqsym.ConvertToString(rec.TypeQN), rec.TypeID.String())
+	_, err = conn.Pgx.Exec(ctx, `INSERT INTO pool_desc_binds (bind_qn, bind_id, kind) VALUES ($1,$2,1)`, uniqsym.ConvertToString(rec.TypeQN), rec.TypeID.String())
 	if err != nil {
 		return fmt.Errorf("bind type name: %w", err)
 	}

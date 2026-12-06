@@ -3,6 +3,7 @@ package adapter
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"testing"
 
 	"github.com/jackc/pgx/v5"
@@ -27,7 +28,7 @@ func (p queryErrorPgx) SendBatch(context.Context, *pgx.Batch) pgx.BatchResults {
 
 func TestGetTermByRefReturnsQueryError(t *testing.T) {
 	queryErr := errors.New("query failed")
-	repo := NewRepoPgx(nil)
+	repo := NewRepoPgx(slog.Default())
 	conn := tx.Conn{Pgx: queryErrorPgx{queryErr: queryErr}}
 	_, err := repo.GetTermByRef(context.Background(), conn, descterm.TermRef{TermID: identity.New()})
 	if !errors.Is(err, queryErr) {

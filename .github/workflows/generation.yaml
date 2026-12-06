@@ -55,10 +55,8 @@ jobs:
           cache: true
           cache_save_post: true
 
-      - name: Lock dependencies
-        run: |
-          mise run specs:lock
-          mise run binaries:lock
+      - name: Lock specs dependencies
+        run: mise run specs:lock
 
       - name: Install dependencies
         run: mise run deps:install
@@ -72,6 +70,13 @@ jobs:
 
       - name: Prepare sources
         run: mise run sources:prepare
+
+      # Generated Go packages can introduce imports (including Ogen runtime
+      # dependencies), so tidy Go modules only after all source generation.
+      # sources:generate runs "go mod download" first so Goverter can load ./...
+      # before this final go.mod/go.sum normalization step.
+      - name: Lock Go dependencies
+        run: mise run binaries:lock
 
       - name: Commit sources
         run: |

@@ -37,7 +37,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if !ok {
 			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
 		}
-		if liabTypeDef.DescRef.DescID != descRootRef.DescID {
+		if liabTypeDef.DescID != descRootRef.DescID {
 			return fmt.Errorf("provider type definition does not belong to description %v", descRootRef.DescID)
 		}
 		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
@@ -46,7 +46,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			if !ok {
 				return fmt.Errorf("asset type definition does not exist: %v", assetVar.TypeQN)
 			}
-			if typeDef.DescRef.DescID != descRootRef.DescID {
+			if typeDef.DescID != descRootRef.DescID {
 				return fmt.Errorf("asset type definition does not belong to description %v", descRootRef.DescID)
 			}
 			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK.Get()})

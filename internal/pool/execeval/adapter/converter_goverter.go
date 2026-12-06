@@ -16,6 +16,7 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Data.*
 // goverter:extend DataToEvalSnap1
+// goverter:extend OgenEvalVarToCore
 var (
 	// goverter:map CommPh ChnlPH
 	// goverter:map TermQn TermQN
@@ -23,7 +24,6 @@ var (
 	// goverter:map TermQn TermQN
 	// goverter:map LiabVar LiabVar
 	// goverter:map AssetVars AssetVars
-	// goverter:extend OgenEvalVarToCore
 	OgenEvalSpecToCore func(ogenapi.AnyEvalSpec) (execeval.EvalSpec, error)
 
 	// goverter:map . RootRef

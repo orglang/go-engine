@@ -1,6 +1,7 @@
 package adapter
 
 import (
+	"errors"
 	"fmt"
 
 	"orglang/go-engine/internal/adt/descroot"
@@ -49,7 +50,7 @@ func poolTypeQNsToOgen(values []uniqsym.ADT) []ogenapi.AnyUniqsym {
 
 func poolTypeExprFromOgen(dto *ogenapi.PoolTypeExprSpec) (desctype.ExprSpec, error) {
 	if dto == nil {
-		return nil, fmt.Errorf("type expression is required")
+		return nil, errors.New("type expression is required")
 	}
 	sum := dto.OneOf
 	switch sum.Type {

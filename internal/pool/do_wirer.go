@@ -29,15 +29,11 @@ var Package = do.Package(
 	descterm.Package,
 	desctype.Package,
 	do.LazyNamed[descroot.Repo]("pool-descroot", func(i do.Injector) (descroot.Repo, error) {
-		client, err := do.Invoke[*ent.Client](i)
-		if err != nil {
-			return nil, err
-		}
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err
 		}
-		return descrootadapter.NewDaoEnt(client, logger), nil
+		return descrootadapter.NewDaoPgx(logger), nil
 	}),
 )
 

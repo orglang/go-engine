@@ -45,7 +45,7 @@ func (h *controllerOgen) CreatePoolDescription(ctx context.Context, req *ogenapi
 }
 
 func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *ogenapi.PoolCreateTypeDeclarationRequest, params ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.PoolCreateTypeDeclarationResponse, error) {
-	if err := validateOgenTypeRevision(params.Rn); err != nil { return nil, err }
+	if err := validateOgenTypeRevision(int64(params.Rn)); err != nil { return nil, err }
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
@@ -60,7 +60,7 @@ func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *oge
 }
 
 func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogenapi.PoolCreateTypeDefinitionRequest, params ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.PoolCreateTypeDefinitionResponse, error) {
-	if err := validateOgenTypeRevision(params.Rn); err != nil { return nil, err }
+	if err := validateOgenTypeRevision(int64(params.Rn)); err != nil { return nil, err }
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }
@@ -77,7 +77,7 @@ func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogen
 }
 
 func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogenapi.PoolTypeModifyTypeDefinitionRequest, params ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error) {
-	if err := validateOgenTypeRevision(params.Rn); err != nil { return nil, err }
+	if err := validateOgenTypeRevision(int64(params.Rn)); err != nil { return nil, err }
 	id, err := identity.ConvertFromString(string(params.ID))
 	if err != nil { return nil, err }
 	if err := req.Validate(); err != nil { return nil, err }

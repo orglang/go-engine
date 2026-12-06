@@ -14,7 +14,7 @@ import (
  identity "orglang/go-engine/internal/adt/identity/core"
  seqnum "orglang/go-engine/internal/adt/seqnum/core"
  "orglang/go-engine/internal/adt/symbol"
- "orglang/go-engine/internal/adt/typesig/core"
+ typesig "orglang/go-engine/internal/adt/typesig/core"
  "orglang/go-engine/internal/adt/typevar"
  "orglang/go-engine/internal/adt/uniqsym"
  webapi "orglang/go-engine/internal/app/web/api"

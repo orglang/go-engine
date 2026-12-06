@@ -1,6 +1,6 @@
 package adapter
 import (
- "fmt"
+ "strconv"
  "github.com/labstack/echo/v5"
  webapi "orglang/go-engine/internal/app/web/api"
 )
@@ -14,4 +14,4 @@ func RegisterGeneratedRoutes(e *echo.Echo,h GeneratedController) error {
 }
 func poolCreateParams(c *echo.Context)(webapi.CreatePoolTypeDeclarationParams,error){v,err:=parseRevision(c);return webapi.CreatePoolTypeDeclarationParams{Rn:webapi.AnySeqnum(v)},err}
 func poolDefParams(c *echo.Context)(webapi.CreatePoolTypeDefinitionParams,error){v,err:=parseRevision(c);return webapi.CreatePoolTypeDefinitionParams{Rn:webapi.AnySeqnum(v)},err}
-func parseRevision(c *echo.Context)(int64,error){var v int64;_,err:=fmt.Sscan(c.QueryParam("rn"),&v);if err!=nil||v<1{return 0,echo.NewHTTPError(400,"invalid description revision")};return v,nil}
+func parseRevision(c *echo.Context)(int64,error){v,err:=strconv.ParseInt(c.QueryParam("rn"),10,64);if err!=nil||v<1{return 0,echo.NewHTTPError(400,"invalid description revision")};return v,nil}

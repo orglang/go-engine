@@ -1,6 +1,6 @@
 package adapter
 import (
- "fmt"
+ "strconv"
  "github.com/labstack/echo/v5"
  webapi "orglang/go-engine/internal/app/web/api"
 )
@@ -12,4 +12,4 @@ func RegisterGeneratedRoutes(e *echo.Echo,h GeneratedController) error {
  e.GET("/api/v1/processes/types/:id",func(c *echo.Context)error{return h.GetProcessTypeDefinition(c,c.Param("id"),webapi.GetProcessTypeDefinitionParams{})})
  return nil
 }
-func parseRevision(c *echo.Context)(int64,error){var v int64;_,err:=fmt.Sscan(c.QueryParam("rn"),&v);if err!=nil||v<1{return 0,echo.NewHTTPError(400,"invalid description revision")};return v,nil}
+func parseRevision(c *echo.Context)(int64,error){v,err:=strconv.ParseInt(c.QueryParam("rn"),10,64);if err!=nil||v<1{return 0,echo.NewHTTPError(400,"invalid description revision")};return v,nil}

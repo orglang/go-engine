@@ -7,6 +7,10 @@ run = [
   "oapi-codegen -config test/harness/client.gen.yaml openapi/openapi.yaml",
   # Goverter loads ./... and needs the web API package to match the current OpenAPI spec.
   "oapi-codegen -config internal/app/web/api/cfg.yaml openapi/openapi.yaml",
+  # Generate the Ogen transport package from the same TypeSpec-derived contract.
+  "ogen --target internal/app/web/api/ogen -package ogen --clean openapi/openapi.yaml",
+  # Populate checksums for every module in the build list before generators load packages.
+  "go mod download all",
   "goverter gen -global 'skipCopySameType' ./...",
 ]
 
@@ -34,8 +38,8 @@ depends = ["specs:gate"]
 run = [
   # Runtime tests are intentionally out of scope for the source-generation gate.
   { task = "sources:prepare" },
-  "git status --short -- ':(glob)**/*.gen.go' ':(glob)**/ent/**'",
-  "test -z \"$(git status --porcelain -- ':(glob)**/*.gen.go' ':(glob)**/ent/**')\"",
+  "git status --short -- ':(glob)**/*.gen.go' ':(glob)**/ent/**' internal/app/web/api/ogen",
+  "test -z \"$(git status --porcelain -- ':(glob)**/*.gen.go' ':(glob)**/ent/**' internal/app/web/api/ogen)\"",
   "golangci-lint fmt --diff",
   { task = "sources:lint" },
   { task = "sources:analyze" },

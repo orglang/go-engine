@@ -203,6 +203,33 @@ paths:
             schema:
               $ref: '#/components/schemas/Pool.StepSpec'
   /api/v1/pools/types/{id}:
+    patch:
+      operationId: modifyPoolTypeDefinition
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Seqnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.Type.DefSnap'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.Type.ModifyTypeDefinitionRequest'
     get:
       operationId: getPoolTypeDefinition
       description: Get a pool type definition snapshot; omit rn to select the latest revision.
@@ -401,6 +428,33 @@ paths:
             schema:
               $ref: '#/components/schemas/Proc.StepSpec'
   /api/v1/processes/types/{id}:
+    patch:
+      operationId: modifyProcessTypeDefinition
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Seqnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc.Type.DefSnap'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Proc.Type.ModifyTypeDefinitionRequest'
     get:
       operationId: getProcessTypeDefinition
       description: Get a process type definition snapshot; omit rn to select the latest revision.
@@ -1229,6 +1283,14 @@ components:
       properties:
         link:
           $ref: '#/components/schemas/Any.Type.LinkSpec'
+    Pool.Type.ModifyTypeDefinitionRequest:
+      type: object
+      required:
+        - expr
+      properties:
+        expr:
+          $ref: '#/components/schemas/Pool.Type.ExprSpec'
+      description: Request to replace the current immutable Definition expression.
     Pool.Type.OneSpec:
       type: object
     Pool.Type.PlusSpec:
@@ -1833,6 +1895,14 @@ components:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
         cont_expr:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
+    Proc.Type.ModifyTypeDefinitionRequest:
+      type: object
+      required:
+        - type_expr
+      properties:
+        type_expr:
+          $ref: '#/components/schemas/Proc.Type.ExprSpec'
+      description: Request to replace the current immutable Definition expression.
     Proc.Type.OneSpec:
       type: object
     Proc.Type.PlusSpec:

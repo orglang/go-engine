@@ -33,12 +33,15 @@ func (r *RepoEnt) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec
 	return nil
 }
 
-
 func (r *RepoEnt) SetDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec, expected contkey.ADT) error {
- tag,err:=conn.Pgx.Exec(ctx,`UPDATE pool_desc_types SET expr_ck=$1 WHERE type_id=$2 AND desc_id=$3 AND expr_ck=$4`,int64(rec.ExprCK),rec.TypeID.String(),rec.DescID.String(),int64(expected))
- if err!=nil{return err}
- if tag.RowsAffected()!=1{return desctype.ErrDefConcurrentModification}
- return nil
+	tag, err := conn.Pgx.Exec(ctx, `UPDATE pool_desc_types SET expr_ck=$1 WHERE type_id=$2 AND desc_id=$3 AND expr_ck=$4`, int64(rec.ExprCK), rec.TypeID.String(), rec.DescID.String(), int64(expected))
+	if err != nil {
+		return err
+	}
+	if tag.RowsAffected() != 1 {
+		return desctype.ErrDefConcurrentModification
+	}
+	return nil
 }
 
 func (r *RepoEnt) GetDefByRef(ctx context.Context, conn tx.Conn, ref desctype.TypeRef) (desctype.DefRec, error) {

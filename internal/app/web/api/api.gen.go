@@ -412,6 +412,12 @@ type PoolTypeLinkSpec struct {
 	Link AnyTypeLinkSpec `json:"link"`
 }
 
+// PoolTypeModifyTypeDefinitionRequest Request to replace the current immutable Definition expression.
+type PoolTypeModifyTypeDefinitionRequest struct {
+	// Expr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
+	Expr PoolTypeExprSpec `json:"expr"`
+}
+
 // PoolTypeOneSpec defines model for Pool.Type.OneSpec.
 type PoolTypeOneSpec = map[string]any
 
@@ -846,6 +852,12 @@ type ProcTypeLolliSpec struct {
 	ValExpr ProcTypeExprSpec `json:"val_expr"`
 }
 
+// ProcTypeModifyTypeDefinitionRequest Request to replace the current immutable Definition expression.
+type ProcTypeModifyTypeDefinitionRequest struct {
+	// TypeExpr Process type expression specification. Exactly one variant is serialized inline with its kind discriminator.
+	TypeExpr ProcTypeExprSpec `json:"type_expr"`
+}
+
 // ProcTypeOneSpec defines model for Proc.Type.OneSpec.
 type ProcTypeOneSpec = map[string]any
 
@@ -909,6 +921,11 @@ type GetPoolTypeDefinitionParams struct {
 	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
+// ModifyPoolTypeDefinitionParams defines parameters for ModifyPoolTypeDefinition.
+type ModifyPoolTypeDefinitionParams struct {
+	Rn AnySeqnum `form:"rn" json:"rn"`
+}
+
 // GetPoolAssociatedDeclarationParams defines parameters for GetPoolAssociatedDeclaration.
 type GetPoolAssociatedDeclarationParams struct {
 	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
@@ -937,6 +954,11 @@ type GetProcessExecutionParams struct {
 // GetProcessTypeDefinitionParams defines parameters for GetProcessTypeDefinition.
 type GetProcessTypeDefinitionParams struct {
 	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
+}
+
+// ModifyProcessTypeDefinitionParams defines parameters for ModifyProcessTypeDefinition.
+type ModifyProcessTypeDefinitionParams struct {
+	Rn AnySeqnum `form:"rn" json:"rn"`
 }
 
 // GetProcessAssociatedDeclarationParams defines parameters for GetProcessAssociatedDeclaration.
@@ -1001,11 +1023,17 @@ type SpawnPoolExecutionJSONRequestBody = PoolStepSpec
 // StepPoolExecutionJSONRequestBody defines body for StepPoolExecution for application/json ContentType.
 type StepPoolExecutionJSONRequestBody = PoolStepSpec
 
+// ModifyPoolTypeDefinitionJSONRequestBody defines body for ModifyPoolTypeDefinition for application/json ContentType.
+type ModifyPoolTypeDefinitionJSONRequestBody = PoolTypeModifyTypeDefinitionRequest
+
 // ExtendPoolDefinitionJSONRequestBody defines body for ExtendPoolDefinition for application/json ContentType.
 type ExtendPoolDefinitionJSONRequestBody = PoolTermDefinitionSpec
 
 // StepProcessExecutionJSONRequestBody defines body for StepProcessExecution for application/json ContentType.
 type StepProcessExecutionJSONRequestBody = ProcStepSpec
+
+// ModifyProcessTypeDefinitionJSONRequestBody defines body for ModifyProcessTypeDefinition for application/json ContentType.
+type ModifyProcessTypeDefinitionJSONRequestBody = ProcTypeModifyTypeDefinitionRequest
 
 // ExtendProcessDefinitionJSONRequestBody defines body for ExtendProcessDefinition for application/json ContentType.
 type ExtendProcessDefinitionJSONRequestBody = ProcTermDefinitionSpec
@@ -3212,6 +3240,9 @@ type ServerInterface interface {
 	// (GET /api/v1/pools/types/{id})
 	GetPoolTypeDefinition(ctx *echo.Context, id AnyIdentity, params GetPoolTypeDefinitionParams) error
 
+	// (PATCH /api/v1/pools/types/{id})
+	ModifyPoolTypeDefinition(ctx *echo.Context, id AnyIdentity, params ModifyPoolTypeDefinitionParams) error
+
 	// (GET /api/v1/pools/types/{id}/declaration)
 	GetPoolTypeDeclaration(ctx *echo.Context, id AnyIdentity) error
 
@@ -3238,6 +3269,9 @@ type ServerInterface interface {
 
 	// (GET /api/v1/processes/types/{id})
 	GetProcessTypeDefinition(ctx *echo.Context, id AnyIdentity, params GetProcessTypeDefinitionParams) error
+
+	// (PATCH /api/v1/processes/types/{id})
+	ModifyProcessTypeDefinition(ctx *echo.Context, id AnyIdentity, params ModifyProcessTypeDefinitionParams) error
 
 	// (GET /api/v1/processes/types/{id}/declaration)
 	GetProcessTypeDeclaration(ctx *echo.Context, id AnyIdentity) error
@@ -3445,6 +3479,31 @@ func (w *ServerInterfaceWrapper) GetPoolTypeDefinition(ctx *echo.Context) error 
 	return err
 }
 
+// ModifyPoolTypeDefinition converts echo context to params.
+func (w *ServerInterfaceWrapper) ModifyPoolTypeDefinition(ctx *echo.Context) error {
+	var err error
+	// ------------- Path parameter "id" -------------
+	var id AnyIdentity
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", ctx.Param("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: ctx.Request().URL.RawPath == ""})
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter id: %s", err))
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ModifyPoolTypeDefinitionParams
+	// ------------- Required query parameter "rn" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, true, "rn", ctx.QueryParams(), &params.Rn, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter rn: %s", err))
+	}
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.ModifyPoolTypeDefinition(ctx, id, params)
+	return err
+}
+
 // GetPoolTypeDeclaration converts echo context to params.
 func (w *ServerInterfaceWrapper) GetPoolTypeDeclaration(ctx *echo.Context) error {
 	var err error
@@ -3640,6 +3699,31 @@ func (w *ServerInterfaceWrapper) GetProcessTypeDefinition(ctx *echo.Context) err
 
 	// Invoke the callback with all the unmarshaled arguments
 	err = w.Handler.GetProcessTypeDefinition(ctx, id, params)
+	return err
+}
+
+// ModifyProcessTypeDefinition converts echo context to params.
+func (w *ServerInterfaceWrapper) ModifyProcessTypeDefinition(ctx *echo.Context) error {
+	var err error
+	// ------------- Path parameter "id" -------------
+	var id AnyIdentity
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", ctx.Param("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: ctx.Request().URL.RawPath == ""})
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter id: %s", err))
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ModifyProcessTypeDefinitionParams
+	// ------------- Required query parameter "rn" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, true, "rn", ctx.QueryParams(), &params.Rn, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter rn: %s", err))
+	}
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.ModifyProcessTypeDefinition(ctx, id, params)
 	return err
 }
 
@@ -3916,6 +4000,7 @@ func RegisterHandlersWithOptions(router EchoRouter, si ServerInterface, options 
 	router.POST(options.BaseURL+"/api/v1/pools/executions/spawns", wrapper.SpawnPoolExecution, options.OperationMiddlewares["spawnPoolExecution"]...)
 	router.POST(options.BaseURL+"/api/v1/pools/executions/steps", wrapper.StepPoolExecution, options.OperationMiddlewares["stepPoolExecution"]...)
 	router.GET(options.BaseURL+"/api/v1/pools/types/:id", wrapper.GetPoolTypeDefinition, options.OperationMiddlewares["getPoolTypeDefinition"]...)
+	router.PATCH(options.BaseURL+"/api/v1/pools/types/:id", wrapper.ModifyPoolTypeDefinition, options.OperationMiddlewares["modifyPoolTypeDefinition"]...)
 	router.GET(options.BaseURL+"/api/v1/pools/types/:id/declaration", wrapper.GetPoolTypeDeclaration, options.OperationMiddlewares["getPoolTypeDeclaration"]...)
 	router.GET(options.BaseURL+"/api/v1/pools/:id/declaration", wrapper.GetPoolAssociatedDeclaration, options.OperationMiddlewares["getPoolAssociatedDeclaration"]...)
 	router.GET(options.BaseURL+"/api/v1/pools/:id/definition", wrapper.GetPoolDefinition, options.OperationMiddlewares["getPoolDefinition"]...)
@@ -3925,6 +4010,7 @@ func RegisterHandlersWithOptions(router EchoRouter, si ServerInterface, options 
 	router.GET(options.BaseURL+"/api/v1/processes/executions/:id", wrapper.GetProcessExecution, options.OperationMiddlewares["getProcessExecution"]...)
 	router.POST(options.BaseURL+"/api/v1/processes/executions/:id/steps", wrapper.StepProcessExecution, options.OperationMiddlewares["stepProcessExecution"]...)
 	router.GET(options.BaseURL+"/api/v1/processes/types/:id", wrapper.GetProcessTypeDefinition, options.OperationMiddlewares["getProcessTypeDefinition"]...)
+	router.PATCH(options.BaseURL+"/api/v1/processes/types/:id", wrapper.ModifyProcessTypeDefinition, options.OperationMiddlewares["modifyProcessTypeDefinition"]...)
 	router.GET(options.BaseURL+"/api/v1/processes/types/:id/declaration", wrapper.GetProcessTypeDeclaration, options.OperationMiddlewares["getProcessTypeDeclaration"]...)
 	router.GET(options.BaseURL+"/api/v1/processes/:id/declaration", wrapper.GetProcessAssociatedDeclaration, options.OperationMiddlewares["getProcessAssociatedDeclaration"]...)
 	router.GET(options.BaseURL+"/api/v1/processes/:id/definition", wrapper.GetProcessDefinition, options.OperationMiddlewares["getProcessDefinition"]...)

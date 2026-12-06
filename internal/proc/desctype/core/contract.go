@@ -22,7 +22,7 @@ type API interface {
 	RetrieveDecSnapByQN(context.Context, uniqsym.ADT) (DecSnap, error)
 	RetrieveDecSnapsByIDs(context.Context, []identity.ADT) ([]DecSnap, error)
 	CreateDef(context.Context, descroot.RootRef, symbol.ADT, ExprSpec) (TypeRef, error)
- ModifyDef(context.Context, descroot.RootRef, identity.ADT, ExprSpec) (DefSnap, error)
+	ModifyDef(context.Context, descroot.RootRef, identity.ADT, ExprSpec) (DefSnap, error)
 	RetrieveDefByID(context.Context, identity.ADT) (DefRec, error)
 	RetrieveDefSnapByID(context.Context, identity.ADT) (DefSnap, error)
 	RetrieveDefSpecByID(context.Context, identity.ADT) (DefSpec, error)
@@ -42,7 +42,7 @@ type DecRepo interface {
 type DefRepo interface {
 	SaveDef(context.Context, tx.Conn, DefRec) error
 	GetDefByRef(context.Context, tx.Conn, TypeRef) (DefRec, error)
- SetDef(context.Context, tx.Conn, DefRec, contkey.ADT) error
+	SetDef(context.Context, tx.Conn, DefRec, contkey.ADT) error
 }
 type ExprRepo interface {
 	AddExpr(context.Context, tx.Conn, ExprSpec) error

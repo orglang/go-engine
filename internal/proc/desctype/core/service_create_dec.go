@@ -15,17 +15,18 @@ import (
 func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec typesig.SigSpec) (TypeRef, error) {
 	var created TypeRef
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil { return err }
+		next := descroot.RootRef{DescID: rootRef.DescID, DescRN: rootRef.DescRN.Next()}
 		var err error
-		created, err = s.CreateDecInTx(txCtx, conn, rootRef, spec)
+		created, err = s.CreateDecInTx(txCtx, conn, next, spec)
 		return err
 	})
 	if err != nil { return TypeRef{}, err }
 	return created, nil
 }
 
-// CreateDecInTx creates a Type Declaration using the caller's transaction.
-// It deliberately does not advance the Description revision; aggregate creation
-// can therefore persist all initial children at the root's single initial revision.
+// CreateDecInTx creates a Type Declaration using the caller's transaction and
+// the already-established Description revision. It does not touch the root.
 func (s *service) CreateDecInTx(ctx context.Context, conn tx.Conn, rootRef descroot.RootRef, spec typesig.SigSpec) (TypeRef, error) {
 	sigRec, err := typesig.ConvertSpecToRec(spec)
 	if err != nil { return TypeRef{}, err }

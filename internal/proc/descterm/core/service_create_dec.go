@@ -47,6 +47,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err != nil {
 			return err
 		}
+		liabScope := descRoots[spec.LiabVar.TypeQN]
 		liabTypeDef, ok := typeDefsByQN[resolvedTypeQNs[spec.LiabVar.TypeQN]]
 		if !ok {
 			return fmt.Errorf("provider type definition does not exist: %v (resolved QN: %v)", spec.LiabVar.TypeQN, resolvedTypeQNs[spec.LiabVar.TypeQN])

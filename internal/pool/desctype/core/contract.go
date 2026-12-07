@@ -27,6 +27,12 @@ type API interface {
 	RetrieveDefSnapByID(context.Context, identity.ADT) (DefSnap, error)
 	RetrieveDefSpecByID(context.Context, identity.ADT) (DefSpec, error)
 }
+
+// TxAPI exposes Type creation operations for orchestration that already owns a transaction.
+type TxAPI interface {
+	CreateDecInTx(context.Context, tx.Conn, descroot.RootRef, typesig.SigSpec) (TypeRef, error)
+	CreateDefInTx(context.Context, tx.Conn, descroot.RootRef, symbol.ADT, ExprSpec) (TypeRef, error)
+}
 type TypeRepo interface {
 	GetTypeByQN(context.Context, tx.Conn, uniqsym.ADT) (TypeRec, error)
 	GetTypesByQNs(context.Context, tx.Conn, []uniqsym.ADT) (map[uniqsym.ADT]TypeRec, error)

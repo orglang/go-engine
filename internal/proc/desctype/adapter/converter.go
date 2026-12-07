@@ -1,0 +1,192 @@
+package adapter
+
+import (
+	"errors"
+	"fmt"
+	"slices"
+
+	"orglang/go-engine/internal/adt/descroot"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/symbol"
+	typesig "orglang/go-engine/internal/adt/typesig/core"
+	"orglang/go-engine/internal/adt/uniqsym"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
+)
+
+func procDescRefToOgen(ref descroot.RootRef) ogenapi.AnyDescRootRef {
+	return ogenapi.AnyDescRootRef{
+		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ref.DescID)),
+		DescRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(ref.DescRN)),
+	}
+}
+
+func procTypeSigToOgen(sig typesig.SigRec) ogenapi.ProcTypeSigSpec {
+	vars := make([]ogenapi.AnyTypeVarSpec, len(sig.Vars))
+	for i, variable := range sig.Vars {
+		vars[i] = ogenapi.AnyTypeVarSpec{Name: ogenapi.AnySymbol(symbol.ConvertToString(variable.Name))}
+	}
+	return ogenapi.ProcTypeSigSpec{
+		TypeName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)),
+		Vars:     vars,
+	}
+}
+
+func procTypeExprFromOgen(dto *ogenapi.ProcTypeExprSpec) (desctype.ExprSpec, error) {
+	if dto == nil {
+		return nil, errors.New("type expression is required")
+	}
+
+	sum := dto.OneOf
+	switch sum.Type {
+	case ogenapi.ProcTypeOneSpecProcTypeExprSpecSum:
+		return desctype.OneSpec{}, nil
+	case ogenapi.ProcTypeLinkSpecProcTypeExprSpecSum:
+		qn, err := uniqsym.ConvertFromString(string(sum.ProcTypeLinkSpec.Link.TypeQn))
+		if err != nil {
+			return nil, err
+		}
+		return desctype.LinkSpec{TypeQN: qn}, nil
+	case ogenapi.ProcTypeTensorSpecProcTypeExprSpecSum:
+		value, err := procTypeExprFromOgen(sum.ProcTypeTensorSpec.ValExpr)
+		if err != nil {
+			return nil, fmt.Errorf("val_expr: %w", err)
+		}
+		cont, err := procTypeExprFromOgen(sum.ProcTypeTensorSpec.ContExpr)
+		if err != nil {
+			return nil, fmt.Errorf("cont_expr: %w", err)
+		}
+		return desctype.TensorSpec{Val: value, Cont: cont}, nil
+	case ogenapi.ProcTypeLolliSpecProcTypeExprSpecSum:
+		value, err := procTypeExprFromOgen(sum.ProcTypeLolliSpec.ValExpr)
+		if err != nil {
+			return nil, fmt.Errorf("val_expr: %w", err)
+		}
+		cont, err := procTypeExprFromOgen(sum.ProcTypeLolliSpec.ContExpr)
+		if err != nil {
+			return nil, fmt.Errorf("cont_expr: %w", err)
+		}
+		return desctype.LolliSpec{Val: value, Cont: cont}, nil
+	case ogenapi.ProcTypePlusSpecProcTypeExprSpecSum:
+		choices, err := procTypeChoicesFromOgen(sum.ProcTypePlusSpec.Choices)
+		if err != nil {
+			return nil, err
+		}
+		return desctype.PlusSpec{Choices: choices}, nil
+	case ogenapi.ProcTypeWithSpecProcTypeExprSpecSum:
+		choices, err := procTypeChoicesFromOgen(sum.ProcTypeWithSpec.Choices)
+		if err != nil {
+			return nil, err
+		}
+		return desctype.WithSpec{Choices: choices}, nil
+	case ogenapi.ProcTypeUpSpecProcTypeExprSpecSum:
+		cont, err := procTypeExprFromOgen(sum.ProcTypeUpSpec.ContExpr)
+		if err != nil {
+			return nil, fmt.Errorf("cont_expr: %w", err)
+		}
+		return desctype.UpSpec{Cont: cont}, nil
+	case ogenapi.ProcTypeDownSpecProcTypeExprSpecSum:
+		cont, err := procTypeExprFromOgen(sum.ProcTypeDownSpec.ContExpr)
+		if err != nil {
+			return nil, fmt.Errorf("cont_expr: %w", err)
+		}
+		return desctype.DownSpec{Cont: cont}, nil
+	default:
+		return nil, fmt.Errorf("unsupported process type expression kind %q", sum.Type)
+	}
+}
+
+func procTypeChoicesFromOgen(values map[string]ogenapi.ProcTypeExprSpec) (map[uniqsym.ADT]desctype.ExprSpec, error) {
+	labels := make([]string, 0, len(values))
+	for label := range values {
+		labels = append(labels, label)
+	}
+	slices.Sort(labels)
+
+	choices := make(map[uniqsym.ADT]desctype.ExprSpec, len(values))
+	for _, labelText := range labels {
+		label, err := uniqsym.ConvertFromString(labelText)
+		if err != nil {
+			return nil, fmt.Errorf("choice %q: %w", labelText, err)
+		}
+		value := values[labelText]
+		expr, err := procTypeExprFromOgen(&value)
+		if err != nil {
+			return nil, fmt.Errorf("choice %q: %w", labelText, err)
+		}
+		choices[label] = expr
+	}
+	return choices, nil
+}
+
+func procTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.ProcTypeExprSpec, error) {
+	var sum ogenapi.ProcTypeExprSpecSum
+	switch value := spec.(type) {
+	case desctype.OneSpec:
+		sum.SetProcTypeOneSpec(ogenapi.ProcTypeOneSpec{})
+	case desctype.LinkSpec:
+		sum.SetProcTypeLinkSpec(ogenapi.ProcTypeLinkSpec{
+			Link: ogenapi.AnyTypeLinkSpec{TypeQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(value.TypeQN))},
+		})
+	case desctype.TensorSpec:
+		val, err := procTypeExprToOgen(value.Val)
+		if err != nil {
+			return nil, fmt.Errorf("val_expr: %w", err)
+		}
+		cont, err := procTypeExprToOgen(value.Cont)
+		if err != nil {
+			return nil, fmt.Errorf("cont_expr: %w", err)
+		}
+		sum.SetProcTypeTensorSpec(ogenapi.ProcTypeTensorSpec{ValExpr: val, ContExpr: cont})
+	case desctype.LolliSpec:
+		val, err := procTypeExprToOgen(value.Val)
+		if err != nil {
+			return nil, fmt.Errorf("val_expr: %w", err)
+		}
+		cont, err := procTypeExprToOgen(value.Cont)
+		if err != nil {
+			return nil, fmt.Errorf("cont_expr: %w", err)
+		}
+		sum.SetProcTypeLolliSpec(ogenapi.ProcTypeLolliSpec{ValExpr: val, ContExpr: cont})
+	case desctype.PlusSpec:
+		choices, err := procTypeChoicesToOgen(value.Choices)
+		if err != nil {
+			return nil, err
+		}
+		sum.SetProcTypePlusSpec(ogenapi.ProcTypePlusSpec{Choices: choices})
+	case desctype.WithSpec:
+		choices, err := procTypeChoicesToOgen(value.Choices)
+		if err != nil {
+			return nil, err
+		}
+		sum.SetProcTypeWithSpec(ogenapi.ProcTypeWithSpec{Choices: choices})
+	case desctype.UpSpec:
+		cont, err := procTypeExprToOgen(value.Cont)
+		if err != nil {
+			return nil, fmt.Errorf("cont_expr: %w", err)
+		}
+		sum.SetProcTypeUpSpec(ogenapi.ProcTypeUpSpec{ContExpr: cont})
+	case desctype.DownSpec:
+		cont, err := procTypeExprToOgen(value.Cont)
+		if err != nil {
+			return nil, fmt.Errorf("cont_expr: %w", err)
+		}
+		sum.SetProcTypeDownSpec(ogenapi.ProcTypeDownSpec{ContExpr: cont})
+	default:
+		return nil, fmt.Errorf("unsupported process type expression %T", spec)
+	}
+	return &ogenapi.ProcTypeExprSpec{OneOf: sum}, nil
+}
+
+func procTypeChoicesToOgen(values map[uniqsym.ADT]desctype.ExprSpec) (map[string]ogenapi.ProcTypeExprSpec, error) {
+	choices := make(map[string]ogenapi.ProcTypeExprSpec, len(values))
+	for label, spec := range values {
+		expr, err := procTypeExprToOgen(spec)
+		if err != nil {
+			return nil, fmt.Errorf("choice %q: %w", uniqsym.ConvertToString(label), err)
+		}
+		choices[uniqsym.ConvertToString(label)] = *expr
+	}
+	return choices, nil
+}

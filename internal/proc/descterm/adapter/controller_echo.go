@@ -79,6 +79,7 @@ func (h *controllerEcho) CreateProcessTermDeclaration(c *echo.Context, descIDVal
 	case errors.Is(err, core.ErrAlreadyExists):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	case err != nil:
+		h.log.Error("process Term Declaration creation failed", slog.Any("error", err))
 		return err
 	}
 	return c.JSON(http.StatusCreated, webapi.ProcCreateTermDeclarationResponse{TermId: identity.ConvertToString(termRef.TermID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termRef.DescID), DescRn: seqnum.ConvertToInt(termRef.DescRN)}})

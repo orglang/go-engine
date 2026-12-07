@@ -1,0 +1,157 @@
+package adapter
+
+import (
+	"fmt"
+
+	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/symbol"
+	"orglang/go-engine/internal/adt/uniqsym"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
+	commact "orglang/go-engine/internal/proc/commact/core"
+)
+
+func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error) {
+	if dto == nil {
+		return nil, nil
+	}
+
+	ph := func(v ogenapi.AnySymbol) (symbol.ADT, error) {
+		return symbol.ConvertFromString(string(v))
+	}
+	qn := func(v ogenapi.AnyUniqsym) (uniqsym.ADT, error) {
+		return uniqsym.ConvertFromString(string(v))
+	}
+	id := func(v ogenapi.AnyIdentity) (identity.ADT, error) {
+		return identity.ConvertFromString(string(v))
+	}
+
+	switch sum := dto.OneOf; sum.Type {
+	case ogenapi.ProcTermCloseSpecProcTermExprSpecSum:
+		v := sum.ProcTermCloseSpec
+		channel, err := ph(v.CommPh)
+		if err != nil {
+			return nil, fmt.Errorf("close.comm_ph: %w", err)
+		}
+		return commact.CloseSpec{ContChnlPH: channel}, nil
+	case ogenapi.ProcTermWaitSpecProcTermExprSpecSum:
+		v := sum.ProcTermWaitSpec
+		channel, err := ph(v.CommPh)
+		if err != nil {
+			return nil, fmt.Errorf("wait.comm_ph: %w", err)
+		}
+		next, err := processExprFromOgen(v.ContExpr)
+		if err != nil {
+			return nil, fmt.Errorf("wait.cont_expr: %w", err)
+		}
+		return commact.WaitSpec{ContChnlPH: channel, ContExpr: next}, nil
+	case ogenapi.ProcTermSendSpecProcTermExprSpecSum:
+		v := sum.ProcTermSendSpec
+		channel, err := ph(v.CommPh)
+		if err != nil {
+			return nil, fmt.Errorf("send.comm_ph: %w", err)
+		}
+		value, err := ph(v.ValPh)
+		if err != nil {
+			return nil, fmt.Errorf("send.val_ph: %w", err)
+		}
+		return commact.SendSpec{CommChnlPH: channel, ValChnlPH: value}, nil
+	case ogenapi.ProcTermRecvSpecProcTermExprSpecSum:
+		v := sum.ProcTermRecvSpec
+		channel, err := ph(v.CommPh)
+		if err != nil {
+			return nil, fmt.Errorf("recv.comm_ph: %w", err)
+		}
+		bind, err := ph(v.BindPh)
+		if err != nil {
+			return nil, fmt.Errorf("recv.bind_ph: %w", err)
+		}
+		next, err := processExprFromOgen(v.ContExpr)
+		if err != nil {
+			return nil, fmt.Errorf("recv.cont_expr: %w", err)
+		}
+		return commact.RecvSpec{CommChnlPH: channel, NewChnlPH: bind, ContExpr: next}, nil
+	case ogenapi.ProcTermLabSpecProcTermExprSpecSum:
+		v := sum.ProcTermLabSpec
+		channel, err := ph(v.CommPh)
+		if err != nil {
+			return nil, fmt.Errorf("lab.comm_ph: %w", err)
+		}
+		label, err := qn(v.PatternQn)
+		if err != nil {
+			return nil, fmt.Errorf("lab.pattern_qn: %w", err)
+		}
+		return commact.LabSpec{CommChnlPH: channel, ValLabQN: label}, nil
+	case ogenapi.ProcTermCaseSpecProcTermExprSpecSum:
+		v := sum.ProcTermCaseSpec
+		channel, err := ph(v.CommPh)
+		if err != nil {
+			return nil, fmt.Errorf("case.comm_ph: %w", err)
+		}
+		branches := make(map[uniqsym.ADT]commact.ExprSpec, len(v.ContBses))
+		for i, branch := range v.ContBses {
+			label, err := qn(branch.PatternQn)
+			if err != nil {
+				return nil, fmt.Errorf("case.cont_bses[%d].pattern_qn: %w", i, err)
+			}
+			next, err := processExprFromOgen(branch.ContExpr)
+			if err != nil {
+				return nil, fmt.Errorf("case.cont_bses[%d].cont_expr: %w", i, err)
+			}
+			branches[label] = next
+		}
+		return commact.CaseSpec{CommChnlPH: channel, ContExprs: branches}, nil
+	case ogenapi.ProcTermLinkSpecProcTermExprSpecSum:
+		v := sum.ProcTermLinkSpec
+		proc, err := qn(v.ProcQn)
+		if err != nil {
+			return nil, fmt.Errorf("link.proc_qn: %w", err)
+		}
+		x, err := id(v.X)
+		if err != nil {
+			return nil, fmt.Errorf("link.x: %w", err)
+		}
+		ys := make([]identity.ADT, len(v.Ys))
+		for i, value := range v.Ys {
+			ys[i], err = id(value)
+			if err != nil {
+				return nil, fmt.Errorf("link.ys[%d]: %w", i, err)
+			}
+		}
+		return commact.LinkSpec{ProcTermQN: proc, X: x, Ys: ys}, nil
+	case ogenapi.ProcTermFwdSpecProcTermExprSpecSum:
+		v := sum.ProcTermFwdSpec
+		channel, err := ph(v.CommPh)
+		if err != nil {
+			return nil, fmt.Errorf("fwd.comm_ph: %w", err)
+		}
+		next, err := ph(v.ContPh)
+		if err != nil {
+			return nil, fmt.Errorf("fwd.cont_ph: %w", err)
+		}
+		return commact.FwdSpec{CommChnlPH: channel, ContChnlPH: next}, nil
+	case ogenapi.ProcTermCallSpecProcTermExprSpecSum:
+		v := sum.ProcTermCallSpec
+		bind, err := ph(v.BindPh)
+		if err != nil {
+			return nil, fmt.Errorf("call.bind_ph: %w", err)
+		}
+		proc, err := qn(v.ProcQn)
+		if err != nil {
+			return nil, fmt.Errorf("call.proc_qn: %w", err)
+		}
+		values := make([]symbol.ADT, len(v.ValPhs))
+		for i, value := range v.ValPhs {
+			values[i], err = ph(value)
+			if err != nil {
+				return nil, fmt.Errorf("call.val_phs[%d]: %w", i, err)
+			}
+		}
+		next, err := processExprFromOgen(v.ContExpr)
+		if err != nil {
+			return nil, fmt.Errorf("call.cont_expr: %w", err)
+		}
+		return commact.CallSpec{NewChnlPH: bind, ProcTermQN: proc, ValChnlPHs: values, ContExpr: next}, nil
+	default:
+		return nil, fmt.Errorf("unsupported process expression kind %q", sum.Type)
+	}
+}

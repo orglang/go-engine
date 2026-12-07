@@ -758,9 +758,9 @@ type ProcTermLinkSpec struct {
 	// ProcQn API contract scalar for a non-empty, dot-separated unique symbol.
 	ProcQn AnyUniqsym `json:"proc_qn"`
 
-	// X API contract scalar for a non-empty symbol.
-	X  AnySymbol   `json:"x"`
-	Ys []AnySymbol `json:"ys"`
+	// X API contract scalar for an xid identity.
+	X  AnyIdentity   `json:"x"`
+	Ys []AnyIdentity `json:"ys"`
 }
 
 // ProcTermRecvSpec defines model for Proc.Term.RecvSpec.

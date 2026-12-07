@@ -15,8 +15,8 @@ import (
 )
 
 func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
-	id := mustIdentity(t, "0123456789abcdefghij")
-	otherID := mustIdentity(t, "1123456789abcdefghij")
+	id := identity.New()
+	otherID := identity.New()
 	okLabel := mustUniqsym(t, "labels.ok")
 	failLabel := mustUniqsym(t, "labels.fail")
 	processQN := mustUniqsym(t, "process.target")
@@ -95,31 +95,22 @@ func TestOgenProcTermSigToCore(t *testing.T) {
 func TestProcessDecRecToOgen(t *testing.T) {
 	rec := descterm.DecRec{
 		TermRef: descterm.TermRef{
-			RootRef: descroot.RootRef{DescID: mustIdentity(t, "0123456789abcdefghij"), DescRN: seqnum.ADT(7)},
-			TermID:  mustIdentity(t, "1123456789abcdefghij"),
+			RootRef: descroot.RootRef{DescID: identity.New(), DescRN: seqnum.ADT(7)},
+			TermID:  identity.New(),
 		},
 		TermQN: mustUniqsym(t, "payment.term"),
 		SigCK:  contkey.ADT(42),
 	}
 	got := processDecRecToOgen(rec)
-	if got.TermID != ogenapi.AnyIdentity("1123456789abcdefghij") {
+	if got.TermID != ogenapi.AnyIdentity(identity.ConvertToString(rec.TermID)) {
 		t.Fatalf("term id = %q", got.TermID)
 	}
-	if got.DescRef.DescID != ogenapi.AnyIdentity("0123456789abcdefghij") || got.DescRef.DescRn != ogenapi.AnySeqnum(7) {
+	if got.DescRef.DescID != ogenapi.AnyIdentity(identity.ConvertToString(rec.DescID)) || got.DescRef.DescRn != ogenapi.AnySeqnum(7) {
 		t.Fatalf("unexpected description reference: %#v", got.DescRef)
 	}
 	if got.TermQn != ogenapi.AnyUniqsym("payment.term") || got.SigCk != ogenapi.AnyContkey(42) {
 		t.Fatalf("unexpected declaration record fields: %#v", got)
 	}
-}
-
-func mustIdentity(t *testing.T, value string) identity.ADT {
-	t.Helper()
-	got, err := identity.ConvertFromString(value)
-	if err != nil {
-		t.Fatal(err)
-	}
-	return got
 }
 
 func mustUniqsym(t *testing.T, value string) uniqsym.ADT {

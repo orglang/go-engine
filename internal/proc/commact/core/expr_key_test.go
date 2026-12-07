@@ -2,9 +2,10 @@ package core
 
 import (
 	"strings"
-	"testing"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"testing"
+
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
@@ -79,7 +80,7 @@ func TestExprContentKeySerializesEveryVariant(t *testing.T) {
 		{RecvSpec{CommChnlPH: symbol.New("conn"), NewChnlPH: symbol.New("new"), ContExpr: cont}, "recv"},
 		{LabSpec{CommChnlPH: symbol.New("conn"), ValLabQN: uniqsym.New(symbol.New("label")), ContExpr: cont}, "lab"},
 		{CaseSpec{CommChnlPH: symbol.New("conn"), ContExprs: map[uniqsym.ADT]ExprSpec{uniqsym.New(symbol.New("label")): cont}}, "case"},
-		{LinkSpec{ProcTermQN: procTermQN, X: identity.New(), Ys: []identity.ADT{identity.New()}}, "link"},
+		{LinkSpec{ProcTermQN: procTermQN, X: symbol.New("x"), Ys: []symbol.ADT{symbol.New("y")}}, "link"},
 		{FwdSpec{CommChnlPH: symbol.New("conn"), ContChnlPH: symbol.New("next")}, "fwd"},
 		{CallSpec{CommChnlPH: symbol.New("conn"), NewChnlPH: symbol.New("new"), ProcTermQN: procTermQN, ValChnlPHs: []symbol.ADT{symbol.New("value")}, ContExpr: cont}, "call"},
 		{SpawnSpec{CommChnlPH: symbol.New("conn"), ProcTermQN: procTermQN, NewChnlPHs: []symbol.ADT{symbol.New("new")}, ContExpr: cont}, "spawn"},
@@ -96,5 +97,14 @@ func TestExprContentKeySerializesEveryVariant(t *testing.T) {
 		if !strings.Contains(string(data), `"kind":"`+tc.kind+`"`) {
 			t.Fatalf("%s: missing discriminator in %s", tc.kind, data)
 		}
+	}
+}
+
+func TestLinkRecCarriesResolvedIdentities(t *testing.T) {
+	var _ ExprRec = LinkRec{}
+	x, y := identity.New(), identity.New()
+	rec := LinkRec{ProcTermQN: uniqsym.New(symbol.New("process")), X: x, Ys: []identity.ADT{y}}
+	if rec.X != x || len(rec.Ys) != 1 || rec.Ys[0] != y {
+		t.Fatalf("unexpected resolved LinkRec: %#v", rec)
 	}
 }

@@ -54,30 +54,50 @@ func TestProcTypeExprOgenRoundTrip(t *testing.T) {
 			}
 			switch tt.want.(type) {
 			case desctype.OneSpec:
-				if _, ok := spec.(desctype.OneSpec); !ok { t.Fatalf("unexpected expression %T", spec) }
+				if _, ok := spec.(desctype.OneSpec); !ok {
+					t.Fatalf("unexpected expression %T", spec)
+				}
 			case desctype.LinkSpec:
 				got, ok := spec.(desctype.LinkSpec)
-				if !ok || uniqsym.ConvertToString(got.TypeQN) != "domain.type" { t.Fatalf("unexpected link expression: %#v", spec) }
+				if !ok || uniqsym.ConvertToString(got.TypeQN) != "domain.type" {
+					t.Fatalf("unexpected link expression: %#v", spec)
+				}
 			case desctype.TensorSpec:
-				if _, ok := spec.(desctype.TensorSpec); !ok { t.Fatalf("unexpected expression %T", spec) }
+				if _, ok := spec.(desctype.TensorSpec); !ok {
+					t.Fatalf("unexpected expression %T", spec)
+				}
 			case desctype.LolliSpec:
-				if _, ok := spec.(desctype.LolliSpec); !ok { t.Fatalf("unexpected expression %T", spec) }
+				if _, ok := spec.(desctype.LolliSpec); !ok {
+					t.Fatalf("unexpected expression %T", spec)
+				}
 			case desctype.PlusSpec:
 				got, ok := spec.(desctype.PlusSpec)
-				if !ok || len(got.Choices) != 1 { t.Fatalf("unexpected plus expression: %#v", spec) }
+				if !ok || len(got.Choices) != 1 {
+					t.Fatalf("unexpected plus expression: %#v", spec)
+				}
 			case desctype.WithSpec:
 				got, ok := spec.(desctype.WithSpec)
-				if !ok || len(got.Choices) != 1 { t.Fatalf("unexpected with expression: %#v", spec) }
+				if !ok || len(got.Choices) != 1 {
+					t.Fatalf("unexpected with expression: %#v", spec)
+				}
 			case desctype.UpSpec:
-				if _, ok := spec.(desctype.UpSpec); !ok { t.Fatalf("unexpected expression %T", spec) }
+				if _, ok := spec.(desctype.UpSpec); !ok {
+					t.Fatalf("unexpected expression %T", spec)
+				}
 			case desctype.DownSpec:
-				if _, ok := spec.(desctype.DownSpec); !ok { t.Fatalf("unexpected expression %T", spec) }
+				if _, ok := spec.(desctype.DownSpec); !ok {
+					t.Fatalf("unexpected expression %T", spec)
+				}
 			default:
 				t.Fatalf("unexpected expected expression type %T", tt.want)
 			}
 			roundTrip, err := procTypeExprToOgen(spec)
-			if err != nil { t.Fatalf("convert expression to Ogen: %v", err) }
-			if roundTrip.OneOf.Type != tt.dto.OneOf.Type { t.Fatalf("round-trip kind = %q, want %q", roundTrip.OneOf.Type, tt.dto.OneOf.Type) }
+			if err != nil {
+				t.Fatalf("convert expression to Ogen: %v", err)
+			}
+			if roundTrip.OneOf.Type != tt.dto.OneOf.Type {
+				t.Fatalf("round-trip kind = %q, want %q", roundTrip.OneOf.Type, tt.dto.OneOf.Type)
+			}
 		})
 	}
 }

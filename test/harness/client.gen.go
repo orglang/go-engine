@@ -534,21 +534,15 @@ type ProcCreateTypeDefinitionResponse struct {
 type ProcDecSnap struct {
 	// DescRef Description aggregate identity and revision.
 	DescRef AnyDescRootRef `json:"desc_ref"`
-	Spec    ProcDecSpec    `json:"spec"`
+
+	// SigCk API contract scalar for a content key.
+	SigCk AnyContkey `json:"sig_ck"`
 
 	// TermId API contract scalar for an xid identity.
 	TermId AnyIdentity `json:"term_id"`
-}
 
-// ProcDecSpec defines model for Proc.DecSpec.
-type ProcDecSpec struct {
-	AssetVars []AnyTermVarSpec `json:"asset_vars"`
-
-	// LiabVar Communication variable specification used by Term declarations.
-	LiabVar AnyTermVarSpec `json:"liab_var"`
-
-	// TermName API contract scalar for a non-empty symbol.
-	TermName AnySymbol `json:"term_name"`
+	// TermQn API contract scalar for a non-empty, dot-separated unique symbol.
+	TermQn AnyUniqsym `json:"term_qn"`
 }
 
 // ProcExecSnap defines model for Proc.ExecSnap.

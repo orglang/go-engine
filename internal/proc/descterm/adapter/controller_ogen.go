@@ -62,15 +62,15 @@ func (h *controllerOgen) CreateProcessTermDeclaration(ctx context.Context, req *
 	}
 
 	ref, err := h.api.CreateDec(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, termsig.SigSpec{
-		TermName: name,
-		LiabVar: liability,
+		TermName:  name,
+		LiabVar:   liability,
 		AssetVars: assets,
 	})
 	if err != nil {
 		return nil, err
 	}
 	return &ogenapi.ProcCreateTermDeclarationResponse{
-		TermID: ogenapi.AnyIdentity(identity.ConvertToString(ref.TermID)),
+		TermID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TermID)),
 		DescRef: processDescRefToOgen(ref.RootRef),
 	}, nil
 }
@@ -100,7 +100,7 @@ func (h *controllerOgen) CreateProcessTermDefinition(ctx context.Context, req *o
 		return nil, err
 	}
 	return &ogenapi.ProcCreateTermDefinitionResponse{
-		TermID: ogenapi.AnyIdentity(identity.ConvertToString(ref.TermID)),
+		TermID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TermID)),
 		DescRef: processDescRefToOgen(ref.RootRef),
 	}, nil
 }
@@ -159,10 +159,10 @@ func processTermVarFromOgen(dto ogenapi.AnyTermVarSpec) (termvar.VarSpec, error)
 
 func processDecRecToOgen(rec descterm.DecRec) *ogenapi.ProcDecSnap {
 	return &ogenapi.ProcDecSnap{
-		TermID: ogenapi.AnyIdentity(identity.ConvertToString(rec.TermID)),
+		TermID:  ogenapi.AnyIdentity(identity.ConvertToString(rec.TermID)),
 		DescRef: processDescRefToOgen(rec.RootRef),
-		TermQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(rec.TermQN)),
-		SigCk: ogenapi.AnyContkey(rec.SigCK),
+		TermQn:  ogenapi.AnyUniqsym(uniqsym.ConvertToString(rec.TermQN)),
+		SigCk:   ogenapi.AnyContkey(rec.SigCK),
 	}
 }
 

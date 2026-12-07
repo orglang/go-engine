@@ -4,7 +4,11 @@
 package adapter
 
 import (
+	symbol "orglang/go-engine/internal/adt/symbol"
+	core1 "orglang/go-engine/internal/adt/termsig/core"
+	termvar "orglang/go-engine/internal/adt/termvar"
 	uniqsym "orglang/go-engine/internal/adt/uniqsym"
+	ogen "orglang/go-engine/internal/app/web/api/ogen"
 	core "orglang/go-engine/internal/proc/descterm/core"
 )
 
@@ -54,5 +58,25 @@ func init() {
 		coreTermRec.SigCK = dataToOptionContKey(source.SigCK)
 		coreTermRec.ExprCK = dataToOptionContKey(source.ExprCK)
 		return coreTermRec, nil
+	}
+	OgenProcTermSigToCore = func(source ogen.ProcCreateTermDeclarationRequest) (core1.SigSpec, error) {
+		var coreSigSpec core1.SigSpec
+		coreSigSpec.TermName = symbol.ADT(source.TermName)
+		termvarVarSpec, err := OgenTermVarToCore(source.LiabVar)
+		if err != nil {
+			return coreSigSpec, err
+		}
+		coreSigSpec.LiabVar = termvarVarSpec
+		if source.AssetVars != nil {
+			coreSigSpec.AssetVars = make([]termvar.VarSpec, len(source.AssetVars))
+			for i := 0; i < len(source.AssetVars); i++ {
+				termvarVarSpec2, err := OgenTermVarToCore(source.AssetVars[i])
+				if err != nil {
+					return coreSigSpec, err
+				}
+				coreSigSpec.AssetVars[i] = termvarVarSpec2
+			}
+		}
+		return coreSigSpec, nil
 	}
 }

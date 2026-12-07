@@ -10,7 +10,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) resolveTypeQNs(ctx context.Context, conn tx.Conn, root descroot.RootRec, typeQNs []qualsym.ADT) (map[qualsym.ADT]descroot.RootRec, error) {
+func (s *service) resolveDescRoots(ctx context.Context, conn tx.Conn, root descroot.RootRec, typeQNs []qualsym.ADT) (map[qualsym.ADT]descroot.RootRec, error) {
 	resolved := make(map[qualsym.ADT]descroot.RootRec, len(typeQNs))
 	for _, typeQN := range typeQNs {
 		if _, ok := resolved[typeQN]; ok {

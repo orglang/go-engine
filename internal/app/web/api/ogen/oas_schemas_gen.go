@@ -3670,9 +3670,9 @@ func (s *ProcTermLabSpec) SetPatternQn(val AnyUniqsym) {
 
 // Ref: #/components/schemas/Proc.Term.LinkSpec
 type ProcTermLinkSpec struct {
-	ProcQn AnyUniqsym  `json:"proc_qn"`
-	X      AnySymbol   `json:"x"`
-	Ys     []AnySymbol `json:"ys"`
+	ProcQn AnyUniqsym    `json:"proc_qn"`
+	X      AnyIdentity   `json:"x"`
+	Ys     []AnyIdentity `json:"ys"`
 }
 
 // GetProcQn returns the value of ProcQn.
@@ -3681,12 +3681,12 @@ func (s *ProcTermLinkSpec) GetProcQn() AnyUniqsym {
 }
 
 // GetX returns the value of X.
-func (s *ProcTermLinkSpec) GetX() AnySymbol {
+func (s *ProcTermLinkSpec) GetX() AnyIdentity {
 	return s.X
 }
 
 // GetYs returns the value of Ys.
-func (s *ProcTermLinkSpec) GetYs() []AnySymbol {
+func (s *ProcTermLinkSpec) GetYs() []AnyIdentity {
 	return s.Ys
 }
 
@@ -3696,12 +3696,12 @@ func (s *ProcTermLinkSpec) SetProcQn(val AnyUniqsym) {
 }
 
 // SetX sets the value of X.
-func (s *ProcTermLinkSpec) SetX(val AnySymbol) {
+func (s *ProcTermLinkSpec) SetX(val AnyIdentity) {
 	s.X = val
 }
 
 // SetYs sets the value of Ys.
-func (s *ProcTermLinkSpec) SetYs(val []AnySymbol) {
+func (s *ProcTermLinkSpec) SetYs(val []AnyIdentity) {
 	s.Ys = val
 }
 

@@ -1790,11 +1790,11 @@ components:
         proc_qn:
           $ref: '#/components/schemas/Any.Uniqsym'
         x:
-          $ref: '#/components/schemas/Any.Symbol'
+          $ref: '#/components/schemas/Any.Identity'
         ys:
           type: array
           items:
-            $ref: '#/components/schemas/Any.Symbol'
+            $ref: '#/components/schemas/Any.Identity'
     Proc.Term.RecvSpec:
       type: object
       required:

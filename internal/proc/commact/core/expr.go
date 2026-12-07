@@ -59,8 +59,8 @@ func (s CaseSpec) Via() symbol.ADT { return s.CommChnlPH }
 // aka ExprName
 type LinkSpec struct {
 	ProcTermQN uniqsym.ADT
-	X          identity.ADT
-	Ys         []identity.ADT
+	X          symbol.ADT
+	Ys         []symbol.ADT
 }
 
 func (s LinkSpec) Via() symbol.ADT { return "" }
@@ -191,6 +191,17 @@ type FwdRec struct {
 func (r FwdRec) Via() symbol.ADT { return r.CommChnlPH }
 
 func (FwdRec) IsExprRec() {}
+
+// LinkRec stores the concrete identities resolved from a LinkSpec.
+type LinkRec struct {
+	ProcTermQN uniqsym.ADT
+	X          identity.ADT
+	Ys         []identity.ADT
+}
+
+func (r LinkRec) Via() symbol.ADT { return "" }
+
+func (LinkRec) IsExprRec() {}
 
 func CollectEnv(spec ExprSpec) []identity.ADT {
 	return collectEnvRec(spec, []identity.ADT{})

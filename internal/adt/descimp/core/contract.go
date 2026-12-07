@@ -17,4 +17,5 @@ type API interface {
 type Repo interface {
 	AddImportRec(context.Context, tx.Conn, ImportRec) error
 	GetImportRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (ImportRec, error)
+	GetImporteeRootRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (descroot.RootRec, error)
 }

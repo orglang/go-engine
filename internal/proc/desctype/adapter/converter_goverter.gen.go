@@ -23,7 +23,6 @@ func init() {
 		return coreSigSpec, nil
 	}
 }
-
 func ogenAnyTypeVarSpecToTypevarVarSpec(source ogen.AnyTypeVarSpec) typevar.VarSpec {
 	var typevarVarSpec typevar.VarSpec
 	typevarVarSpec.Name = symbol.ADT(source.Name)

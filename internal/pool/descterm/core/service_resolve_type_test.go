@@ -21,6 +21,10 @@ func (resolveDescImpRepo) AddImportRec(context.Context, tx.Conn, descimp.ImportR
 	panic("unexpected AddImportRec")
 }
 
+func (resolveDescImpRepo) GetImportRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (descimp.ImportRec, error) {
+	panic("unexpected GetImportRecByAliasQN")
+}
+
 func (r resolveDescImpRepo) GetImporteeRootRecByAliasQN(_ context.Context, _ tx.Conn, aliasQN uniqsym.ADT) (descroot.RootRec, error) {
 	if aliasQN.Equal(r.aliasQN) {
 		return r.importeeRoot, nil

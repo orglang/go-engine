@@ -52,8 +52,14 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		}
 		liabScope := descRoots[spec.LiabVar.TypeQN]
 		liabTypeDef, ok := typeDefsByQN[descroot.TypeQN(liabScope.DescNS, spec.LiabVar.TypeQN.Name())]
-		if !ok || liabTypeDef.DescID != liabScope.DescRef.DescID || liabTypeDef.ExprCK.IsEmpty() {
-			return fmt.Errorf("provider type definition does not exist or is not imported: %v", spec.LiabVar.TypeQN)
+		if !ok {
+			return fmt.Errorf("provider type definition does not exist: %v (resolved QN: %v)", spec.LiabVar.TypeQN, descroot.TypeQN(liabScope.DescNS, spec.LiabVar.TypeQN.Name()))
+		}
+		if liabTypeDef.DescID != liabScope.DescRef.DescID {
+			return fmt.Errorf("provider type belongs to another Description: %v (type Description: %v, expected: %v)", spec.LiabVar.TypeQN, liabTypeDef.DescID, liabScope.DescRef.DescID)
+		}
+		if liabTypeDef.ExprCK.IsEmpty() {
+			return fmt.Errorf("provider type Definition is missing: %v (type ID: %v)", spec.LiabVar.TypeQN, liabTypeDef.TypeID)
 		}
 		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
 		for _, assetVar := range spec.AssetVars {

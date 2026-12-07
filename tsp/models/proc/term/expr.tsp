@@ -44,6 +44,7 @@ model BranchSpec {
   pattern_qn: Any.Uniqsym;
   cont_expr: ExprSpec;
 }
+/** Link references channels by symbol; runtime resolution produces a LinkRec with concrete identities. */
 model LinkSpec {
   proc_qn: Any.Uniqsym;
   x: Any.Symbol;

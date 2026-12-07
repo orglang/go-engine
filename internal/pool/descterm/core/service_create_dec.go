@@ -31,7 +31,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err != nil {
 			return err
 		}
-		resolvedTypeQNs, err := s.resolveTypeQNs(txCtx, txConn, descRootRec, typeQNs)
+		resolvedTypeQNs, err := s.resolveDescRoots(txCtx, txConn, descRootRec, typeQNs)
 		if err != nil {
 			return err
 		}

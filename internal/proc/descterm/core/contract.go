@@ -21,6 +21,12 @@ type API interface {
 	RetrieveDefSpecByID(context.Context, identity.ADT) (DefSpec, error)
 }
 
+// TxAPI exposes Term creation operations for orchestration that already owns a transaction.
+type TxAPI interface {
+	CreateDecInTx(context.Context, tx.Conn, descroot.RootRef, termsig.SigSpec) (TermRef, error)
+	CreateDefInTx(context.Context, tx.Conn, descroot.RootRef, symbol.ADT, ExprSpec) (TermRef, error)
+}
+
 type TermRepo interface {
 	GetTermByQN(context.Context, tx.Conn, uniqsym.ADT) (TermRec, error)
 	GetTermByRef(context.Context, tx.Conn, TermRef) (TermRec, error)

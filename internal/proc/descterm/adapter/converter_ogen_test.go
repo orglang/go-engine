@@ -83,11 +83,12 @@ func TestOgenProcTermSigToCore(t *testing.T) {
 	if got.TermName != symbol.ADT("Payment") {
 		t.Fatalf("term name = %q, want Payment", got.TermName)
 	}
-	if got.LiabVar != (termvar.VarSpec{ChnlPH: symbol.ADT("request"), TypeQN: mustUniqsym(t, "Payment.Request")}) {
+	wantLiabilityType := mustUniqsym(t, "Payment.Request")
+	if got.LiabVar.ChnlPH != symbol.ADT("request") || !got.LiabVar.TypeQN.Equal(wantLiabilityType) {
 		t.Fatalf("unexpected liability variable: %#v", got.LiabVar)
 	}
-	wantAsset := termvar.VarSpec{ChnlPH: symbol.ADT("response"), TypeQN: mustUniqsym(t, "Payment.Response")}
-	if len(got.AssetVars) != 1 || got.AssetVars[0] != wantAsset {
+	wantAssetType := mustUniqsym(t, "Payment.Response")
+	if len(got.AssetVars) != 1 || got.AssetVars[0].ChnlPH != symbol.ADT("response") || !got.AssetVars[0].TypeQN.Equal(wantAssetType) {
 		t.Fatalf("unexpected asset variables: %#v", got.AssetVars)
 	}
 }

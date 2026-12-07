@@ -4,9 +4,13 @@ import (
 	"reflect"
 	"testing"
 
+	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/termvar"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
@@ -55,5 +59,53 @@ func TestDefinitionSpecFromOgenRejectsUnknownVariant(t *testing.T) {
 	_, err := DefinitionSpecFromOgen(ogenapi.ProcTermDefinitionSpec{})
 	if err == nil {
 		t.Fatal("expected an error for an unset expression variant")
+	}
+}
+
+func TestOgenProcTermSigToCore(t *testing.T) {
+	got, err := OgenProcTermSigToCore(ogenapi.ProcCreateTermDeclarationRequest{
+		TermName: ogenapi.AnySymbol("Payment"),
+		LiabVar: ogenapi.AnyTermVarSpec{
+			CommPh: ogenapi.AnySymbol("request"),
+			TypeQn: ogenapi.AnyUniqsym("Payment.Request"),
+		},
+		AssetVars: []ogenapi.AnyTermVarSpec{{
+			CommPh: ogenapi.AnySymbol("response"),
+			TypeQn: ogenapi.AnyUniqsym("Payment.Response"),
+		}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.TermName != symbol.ADT("Payment") {
+		t.Fatalf("term name = %q, want Payment", got.TermName)
+	}
+	if got.LiabVar != (termvar.VarSpec{ChnlPH: symbol.ADT("request"), TypeQN: uniqsym.ADT("Payment.Request")}) {
+		t.Fatalf("unexpected liability variable: %#v", got.LiabVar)
+	}
+	wantAsset := termvar.VarSpec{ChnlPH: symbol.ADT("response"), TypeQN: uniqsym.ADT("Payment.Response")}
+	if len(got.AssetVars) != 1 || got.AssetVars[0] != wantAsset {
+		t.Fatalf("unexpected asset variables: %#v", got.AssetVars)
+	}
+}
+
+func TestProcessDecRecToOgen(t *testing.T) {
+	rec := descterm.DecRec{
+		TermRef: descterm.TermRef{
+			RootRef: descroot.RootRef{DescID: identity.ADT("0123456789abcdefghij"), DescRN: seqnum.ADT(7)},
+			TermID:  identity.ADT("1123456789abcdefghij"),
+		},
+		TermQN: uniqsym.ADT("payment.term"),
+		SigCK:  contkey.ADT(42),
+	}
+	got := processDecRecToOgen(rec)
+	if got.TermID != ogenapi.AnyIdentity("1123456789abcdefghij") {
+		t.Fatalf("term id = %q", got.TermID)
+	}
+	if got.DescRef.DescID != ogenapi.AnyIdentity("0123456789abcdefghij") || got.DescRef.DescRn != ogenapi.AnySeqnum(7) {
+		t.Fatalf("unexpected description reference: %#v", got.DescRef)
+	}
+	if got.TermQn != ogenapi.AnyUniqsym("payment.term") || got.SigCk != ogenapi.AnyContkey(42) {
+		t.Fatalf("unexpected declaration record fields: %#v", got)
 	}
 }

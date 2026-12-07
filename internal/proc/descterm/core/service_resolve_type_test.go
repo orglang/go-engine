@@ -12,7 +12,10 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-type resolveDescImpRepo struct { aliasQN uniqsym.ADT; importeeRoot descroot.RootRec }
+type resolveDescImpRepo struct {
+	aliasQN uniqsym.ADT
+	importeeRoot descroot.RootRec
+}
 
 func (resolveDescImpRepo) AddImportRec(context.Context, tx.Conn, descimp.ImportRec) error {
 	panic("unexpected AddImportRec")
@@ -55,6 +58,6 @@ func TestResolveTypeQNs(t *testing.T) {
 
 	wantImportedQN := descroot.TypeQN(importeeNS, "Provider")
 	if !descroot.TypeQN(resolved[importedQN].DescNS, importedQN.Name()).Equal(wantImportedQN) || resolved[importedQN].DescRef.DescID != importee.DescRef.DescID {
-		t.Fatalf("imported Type resolution = %#v, want QN %s and Description %s", resolved[importedQN], uniqsym.ConvertToString(wantImportedQN), importeeRef.DescID)
+		t.Fatalf("imported Type resolution = %#v, want QN %s and Description %s", resolved[importedQN], uniqsym.ConvertToString(wantImportedQN), importee.DescRef.DescID)
 	}
 }

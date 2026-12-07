@@ -31,12 +31,12 @@ func TestProcessExprFromOgenNestedWait(t *testing.T) {
 	if wait.ContChnlPH != "next" {
 		t.Fatalf("wait channel = %q, want next", wait.ContChnlPH)
 	}
-	close, ok := wait.ContExpr.(commact.CloseSpec)
+	closeSpec, ok := wait.ContExpr.(commact.CloseSpec)
 	if !ok {
 		t.Fatalf("continuation type = %T, want commact.CloseSpec", wait.ContExpr)
 	}
-	if close.ContChnlPH != "done" {
-		t.Fatalf("close channel = %q, want done", close.ContChnlPH)
+	if closeSpec.ContChnlPH != "done" {
+		t.Fatalf("close channel = %q, want done", closeSpec.ContChnlPH)
 	}
 }
 

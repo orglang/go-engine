@@ -13,16 +13,18 @@ import (
 func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name symbol.ADT, spec ExprSpec) (TypeRef, error) {
 	var created TypeRef
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil { return err }
+		next := descroot.RootRef{DescID: rootRef.DescID, DescRN: rootRef.DescRN.Next()}
 		var err error
-		created, err = s.CreateDefInTx(txCtx, conn, rootRef, name, spec)
+		created, err = s.CreateDefInTx(txCtx, conn, next, name, spec)
 		return err
 	})
 	if err != nil { return TypeRef{}, err }
 	return created, nil
 }
 
-// CreateDefInTx creates a Type Definition using the caller's transaction.
-// The caller is responsible for establishing the root revision boundary.
+// CreateDefInTx creates a Type Definition using the caller's transaction and
+// the already-established Description revision. It does not touch the root.
 func (s *service) CreateDefInTx(ctx context.Context, conn tx.Conn, rootRef descroot.RootRef, name symbol.ADT, spec ExprSpec) (TypeRef, error) {
 	exprRec, err := ConvertSpecToRec(spec)
 	if err != nil { return TypeRef{}, err }

@@ -3,6 +3,7 @@ package adapter
 import (
 	"fmt"
 
+	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -19,7 +20,7 @@ func OgenTermVarToCore(source ogenapi.AnyTermVarSpec) (termvar.VarSpec, error) {
 		return target, err
 	}
 	target.ChnlPH = channel
-	typeQN, err := uniqsym.ConvertFromString(string(source.TypeQn))
+	typeQN, err := qualsym.ConvertFromString(string(source.TypeQn))
 	if err != nil {
 		return target, err
 	}

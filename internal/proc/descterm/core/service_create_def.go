@@ -40,7 +40,7 @@ func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, t
 			if !errors.Is(err, ErrTermMissing) {
 				return err
 			}
-			termRec = TermRec{TermRef: TermRef{RootRef: descRootRec.DescRef, TermID: identity.New()}, TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			termRec = TermRec{RootRef: descRootRec.DescRef, TermID: identity.New(), TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if err = s.termRepo.AddTerm(txCtx, txConn, termRec); err != nil {
 				return err
 			}
@@ -54,7 +54,7 @@ func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, t
 			return err
 		}
 		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.defRepo.SaveDef(txCtx, txConn, DefRec{TermRef: createdTermRef, ExprCK: exprContentKey})
+		return s.defRepo.SaveDef(txCtx, txConn, DefRec{RootRef: createdTermRef.RootRef, TermID: createdTermRef.TermID, ExprCK: exprContentKey})
 	})
 	if err != nil {
 		return TermRef{}, err

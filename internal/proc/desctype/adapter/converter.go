@@ -110,7 +110,8 @@ func procTypeChoicesFromOgen(values map[string]ogenapi.ProcTypeExprSpec) (map[un
 		if err != nil {
 			return nil, fmt.Errorf("choice %q: %w", labelText, err)
 		}
-		expr, err := procTypeExprFromOgen(&values[labelText])
+		value := values[labelText]
+		expr, err := procTypeExprFromOgen(&value)
 		if err != nil {
 			return nil, fmt.Errorf("choice %q: %w", labelText, err)
 		}

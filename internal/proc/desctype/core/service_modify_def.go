@@ -52,10 +52,8 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
 			return e
 		}
 		updated = DefRec{
-			TypeRef: TypeRef{
-				RootRef: descroot.RootRef{DescID: expectedRoot.DescID, DescRN: expectedRoot.DescRN.Next()},
-				TypeID:  id,
-			},
+			RootRef: descroot.RootRef{DescID: expectedRoot.DescID, DescRN: expectedRoot.DescRN.Next()},
+			TypeID: id,
 			TypeQN: current.rec.TypeQN,
 			ExprCK: newCK,
 		}

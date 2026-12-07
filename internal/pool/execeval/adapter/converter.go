@@ -4,9 +4,15 @@ import (
 	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
+	"orglang/go-engine/internal/adt/uniqsym"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 )
+
+func OgenUniqsymToCore(value ogenapi.AnyUniqsym) (uniqsym.ADT, error) {
+	return uniqsym.ConvertFromString(string(value))
+}
 
 func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 	ref, err := execrootadapter.DataToRef(dto.RootRef)

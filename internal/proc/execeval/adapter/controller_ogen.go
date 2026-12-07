@@ -2,6 +2,7 @@ package adapter
 
 import (
 	"context"
+	"errors"
 	"log/slog"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
@@ -28,7 +29,7 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 
 func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcStepSpec, params ogenapi.StepProcessExecutionParams) error {
 	if req == nil {
-		return ogenapi.ErrInvalidValue
+		return errors.New("process execution step request is required")
 	}
 	if err := req.Validate(); err != nil {
 		return err

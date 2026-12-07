@@ -7,3 +7,9 @@ type importRow struct {
 	ImporteeDescID string `db:"importee_desc_id"`
 	ImporteeDescRN int64  `db:"importee_desc_rn"`
 }
+
+type importeeRootRow struct {
+	DescID string `db:"desc_id"`
+	DescRN int64  `db:"desc_rn"`
+	DescNS string `db:"desc_ns"`
+}

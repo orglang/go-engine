@@ -1,6 +1,7 @@
 package adapter
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -298,7 +299,7 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcTermDefinitionSpec) (descterm.ExprSp
 
 func definitionSpecFromOgenPtr(dto *ogenapi.ProcTermDefinitionSpec) (descterm.ExprSpec, error) {
 	if dto == nil {
-		return nil, fmt.Errorf("nested process Definition expression is required")
+		return nil, errors.New("nested process Definition expression is required")
 	}
 	return DefinitionSpecFromOgen(*dto)
 }

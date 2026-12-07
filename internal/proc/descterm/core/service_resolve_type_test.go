@@ -13,7 +13,7 @@ import (
 )
 
 type resolveDescImpRepo struct {
-	aliasQN uniqsym.ADT
+	aliasQN     uniqsym.ADT
 	importeeRoot descroot.RootRec
 }
 

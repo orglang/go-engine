@@ -41,7 +41,7 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
 		return DefSnap{}, err
 	}
 	if current.rec.ExprCK == newCK {
-		return DefSnap{DefRec: current.rec, TypeExpr: current.spec}, nil
+		return DefSnap{RootRef: current.rec.RootRef, TypeID: current.rec.TypeID, TypeQN: current.rec.TypeQN, ExprCK: current.rec.ExprCK, TypeExpr: current.spec}, nil
 	}
 	var updated DefRec
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -62,5 +62,5 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
 	if err != nil {
 		return DefSnap{}, fmt.Errorf("modify Type Definition: %w", err)
 	}
-	return DefSnap{DefRec: updated, TypeExpr: spec}, nil
+	return DefSnap{RootRef: updated.RootRef, TypeID: updated.TypeID, TypeQN: updated.TypeQN, ExprCK: updated.ExprCK, TypeExpr: spec}, nil
 }

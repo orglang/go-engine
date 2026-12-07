@@ -131,10 +131,8 @@ func decRowToRec(row decRow) (desctype.DecRec, error) {
 		return desctype.DecRec{}, desctype.ErrDecMissing
 	}
 	return desctype.DecRec{
-		TypeRef: desctype.TypeRef{
-			RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)},
-			TypeID:  id,
-		},
+		RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)},
+		TypeID: id,
 		TypeQN: qn,
 		SigCK:  contkey.ADT(*row.SigCK),
 	}, nil

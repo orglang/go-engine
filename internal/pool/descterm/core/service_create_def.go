@@ -12,52 +12,39 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, termName symbol.ADT, spec ExprSpec) (TermRef, error) {
-	exprRec, err := ConvertSpecToRec(spec)
-	if err != nil {
-		return TermRef{}, err
-	}
-	exprContentKey := exprRec.ContentKey()
-	var createdTermRef TermRef
-	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, txConn tx.Conn) error {
-		initialDescRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
-		if err != nil {
-			return err
-		}
-		if initialDescRootRec.DescRef.DescRN != descRootRef.DescRN {
-			return descroot.ErrConcurrentModification
-		}
-		if err = s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {
-			return err
-		}
-		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
-		if err != nil {
-			return err
-		}
-		termQN := descRootRec.DescNS.New(termName)
-		termRec, err := s.termRepo.GetTermByQN(txCtx, txConn, termQN)
-		if err != nil {
-			if !errors.Is(err, ErrTermMissing) {
-				return err
-			}
-			termRec = TermRec{RootRef: descRootRec.DescRef, TermID: identity.New(), TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
-			if err = s.termRepo.AddTerm(txCtx, txConn, termRec); err != nil {
-				return err
-			}
-		} else if termRec.DescID != descRootRef.DescID {
-			return fmt.Errorf("%w: %v belongs to another description", ErrTermMissing, termQN)
-		}
-		if !termRec.ExprCK.IsEmpty() {
-			return fmt.Errorf("%w: %v", ErrDefAlreadyExists, termRec.TermID)
-		}
-		if err = s.exprRepo.AddExpr(txCtx, txConn, spec); err != nil {
-			return err
-		}
-		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.defRepo.SaveDef(txCtx, txConn, DefRec{RootRef: createdTermRef.RootRef, TermID: createdTermRef.TermID, ExprCK: exprContentKey})
+func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, termName symbol.ADT, spec ExprSpec) (TermRef, error) {
+	var created TermRef
+	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil { return err }
+		next := descroot.RootRef{DescID: rootRef.DescID, DescRN: rootRef.DescRN.Next()}
+		var err error
+		created, err = s.CreateDefInTx(txCtx, conn, next, termName, spec)
+		return err
 	})
+	if err != nil { return TermRef{}, err }
+	return created, nil
+}
+
+// CreateDefInTx creates a Term Definition without opening a transaction or
+// advancing the Description revision.
+func (s *service) CreateDefInTx(ctx context.Context, conn tx.Conn, rootRef descroot.RootRef, termName symbol.ADT, spec ExprSpec) (TermRef, error) {
+	exprRec, err := ConvertSpecToRec(spec)
+	if err != nil { return TermRef{}, err }
+	initialRoot, err := s.descRootRepo.GetRecByID(ctx, conn, rootRef.DescID)
+	if err != nil { return TermRef{}, err }
+	if initialRoot.DescRef.DescRN != rootRef.DescRN { return TermRef{}, descroot.ErrConcurrentModification }
+	termQN := initialRoot.DescNS.New(termName)
+	termRec, err := s.termRepo.GetTermByQN(ctx, conn, termQN)
 	if err != nil {
-		return TermRef{}, err
+		if !errors.Is(err, ErrTermMissing) { return TermRef{}, err }
+		termRec = TermRec{RootRef: rootRef, TermID: identity.New(), TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+		if err = s.termRepo.AddTerm(ctx, conn, termRec); err != nil { return TermRef{}, err }
+	} else if termRec.DescID != rootRef.DescID {
+		return TermRef{}, fmt.Errorf("%w: %v belongs to another description", ErrTermMissing, termQN)
 	}
-	return createdTermRef, nil
+	if !termRec.ExprCK.IsEmpty() { return TermRef{}, fmt.Errorf("%w: %v", ErrDefAlreadyExists, termRec.TermID) }
+	if err = s.exprRepo.AddExpr(ctx, conn, spec); err != nil { return TermRef{}, err }
+	created := TermRef{RootRef: rootRef, TermID: termRec.TermID}
+	if err := s.defRepo.SaveDef(ctx, conn, DefRec{RootRef: rootRef, TermID: created.TermID, ExprCK: exprRec.ContentKey()}); err != nil { return TermRef{}, err }
+	return created, nil
 }

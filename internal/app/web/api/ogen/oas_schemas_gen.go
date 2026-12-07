@@ -2294,7 +2294,8 @@ func (s *ProcCreateTypeDefinitionResponse) SetDescRef(val AnyDescRootRef) {
 type ProcDecSnap struct {
 	TermID  AnyIdentity    `json:"term_id"`
 	DescRef AnyDescRootRef `json:"desc_ref"`
-	Spec    ProcDecSpec    `json:"spec"`
+	TermQn  AnyUniqsym     `json:"term_qn"`
+	SigCk   AnyContkey     `json:"sig_ck"`
 }
 
 // GetTermID returns the value of TermID.
@@ -2307,9 +2308,14 @@ func (s *ProcDecSnap) GetDescRef() AnyDescRootRef {
 	return s.DescRef
 }
 
-// GetSpec returns the value of Spec.
-func (s *ProcDecSnap) GetSpec() ProcDecSpec {
-	return s.Spec
+// GetTermQn returns the value of TermQn.
+func (s *ProcDecSnap) GetTermQn() AnyUniqsym {
+	return s.TermQn
+}
+
+// GetSigCk returns the value of SigCk.
+func (s *ProcDecSnap) GetSigCk() AnyContkey {
+	return s.SigCk
 }
 
 // SetTermID sets the value of TermID.
@@ -2322,46 +2328,14 @@ func (s *ProcDecSnap) SetDescRef(val AnyDescRootRef) {
 	s.DescRef = val
 }
 
-// SetSpec sets the value of Spec.
-func (s *ProcDecSnap) SetSpec(val ProcDecSpec) {
-	s.Spec = val
+// SetTermQn sets the value of TermQn.
+func (s *ProcDecSnap) SetTermQn(val AnyUniqsym) {
+	s.TermQn = val
 }
 
-// Ref: #/components/schemas/Proc.DecSpec
-type ProcDecSpec struct {
-	TermName  AnySymbol        `json:"term_name"`
-	LiabVar   AnyTermVarSpec   `json:"liab_var"`
-	AssetVars []AnyTermVarSpec `json:"asset_vars"`
-}
-
-// GetTermName returns the value of TermName.
-func (s *ProcDecSpec) GetTermName() AnySymbol {
-	return s.TermName
-}
-
-// GetLiabVar returns the value of LiabVar.
-func (s *ProcDecSpec) GetLiabVar() AnyTermVarSpec {
-	return s.LiabVar
-}
-
-// GetAssetVars returns the value of AssetVars.
-func (s *ProcDecSpec) GetAssetVars() []AnyTermVarSpec {
-	return s.AssetVars
-}
-
-// SetTermName sets the value of TermName.
-func (s *ProcDecSpec) SetTermName(val AnySymbol) {
-	s.TermName = val
-}
-
-// SetLiabVar sets the value of LiabVar.
-func (s *ProcDecSpec) SetLiabVar(val AnyTermVarSpec) {
-	s.LiabVar = val
-}
-
-// SetAssetVars sets the value of AssetVars.
-func (s *ProcDecSpec) SetAssetVars(val []AnyTermVarSpec) {
-	s.AssetVars = val
+// SetSigCk sets the value of SigCk.
+func (s *ProcDecSnap) SetSigCk(val AnyContkey) {
+	s.SigCk = val
 }
 
 // Ref: #/components/schemas/Proc.ExecSnap

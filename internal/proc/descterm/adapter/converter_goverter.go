@@ -8,6 +8,8 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
@@ -16,6 +18,8 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/uniqsym:Convert.*
+// goverter:extend orglang/go-engine/internal/adt/symbol:Convert.*
+// goverter:extend OgenTermVarToCore
 var (
 	// goverter:map . TermRef | dataToDecTermRef
 	// goverter:map SigCK | dataToContKey
@@ -29,6 +33,8 @@ var (
 	// goverter:map SigCK | dataToOptionContKey
 	// goverter:map ExprCK | dataToOptionContKey
 	DataToTermRec func(termRow) (descterm.TermRec, error)
+
+	OgenProcTermSigToCore func(ogenapi.ProcCreateTermDeclarationRequest) (termsig.SigSpec, error)
 )
 
 func dataToDecTermRef(row decRow) (descterm.TermRef, error) {

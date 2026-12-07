@@ -7628,15 +7628,20 @@ func (s *ProcDecSnap) encodeFields(e *jx.Encoder) {
 		s.DescRef.Encode(e)
 	}
 	{
-		e.FieldStart("spec")
-		s.Spec.Encode(e)
+		e.FieldStart("term_qn")
+		s.TermQn.Encode(e)
+	}
+	{
+		e.FieldStart("sig_ck")
+		s.SigCk.Encode(e)
 	}
 }
 
-var jsonFieldsNameOfProcDecSnap = [3]string{
+var jsonFieldsNameOfProcDecSnap = [4]string{
 	0: "term_id",
 	1: "desc_ref",
-	2: "spec",
+	2: "term_qn",
+	3: "sig_ck",
 }
 
 // Decode decodes ProcDecSnap from json.
@@ -7668,15 +7673,25 @@ func (s *ProcDecSnap) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"desc_ref\"")
 			}
-		case "spec":
+		case "term_qn":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				if err := s.Spec.Decode(d); err != nil {
+				if err := s.TermQn.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"spec\"")
+				return errors.Wrap(err, "decode field \"term_qn\"")
+			}
+		case "sig_ck":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.SigCk.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sig_ck\"")
 			}
 		default:
 			return d.Skip()
@@ -7688,7 +7703,7 @@ func (s *ProcDecSnap) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -7730,142 +7745,6 @@ func (s *ProcDecSnap) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *ProcDecSnap) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *ProcDecSpec) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *ProcDecSpec) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("term_name")
-		s.TermName.Encode(e)
-	}
-	{
-		e.FieldStart("liab_var")
-		s.LiabVar.Encode(e)
-	}
-	{
-		e.FieldStart("asset_vars")
-		e.ArrStart()
-		for _, elem := range s.AssetVars {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-}
-
-var jsonFieldsNameOfProcDecSpec = [3]string{
-	0: "term_name",
-	1: "liab_var",
-	2: "asset_vars",
-}
-
-// Decode decodes ProcDecSpec from json.
-func (s *ProcDecSpec) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode ProcDecSpec to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "term_name":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				if err := s.TermName.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"term_name\"")
-			}
-		case "liab_var":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				if err := s.LiabVar.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"liab_var\"")
-			}
-		case "asset_vars":
-			requiredBitSet[0] |= 1 << 2
-			if err := func() error {
-				s.AssetVars = make([]AnyTermVarSpec, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem AnyTermVarSpec
-					if err := elem.Decode(d); err != nil {
-						return err
-					}
-					s.AssetVars = append(s.AssetVars, elem)
-					return nil
-				}); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"asset_vars\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode ProcDecSpec")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000111,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfProcDecSpec) {
-					name = jsonFieldsNameOfProcDecSpec[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *ProcDecSpec) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ProcDecSpec) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

@@ -7,6 +7,7 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/qualsym"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -69,11 +70,11 @@ func TestOgenProcTermSigToCore(t *testing.T) {
 		TermName: ogenapi.AnySymbol("Payment"),
 		LiabVar: ogenapi.AnyTermVarSpec{
 			CommPh: ogenapi.AnySymbol("request"),
-			TypeQn: ogenapi.AnyUniqsym("Payment.Request"),
+			TypeQn: ogenapi.AnyUniqsym("shared.Request"),
 		},
 		AssetVars: []ogenapi.AnyTermVarSpec{{
 			CommPh: ogenapi.AnySymbol("response"),
-			TypeQn: ogenapi.AnyUniqsym("Payment.Response"),
+			TypeQn: ogenapi.AnyUniqsym("shared.Response"),
 		}},
 	})
 	if err != nil {
@@ -82,11 +83,11 @@ func TestOgenProcTermSigToCore(t *testing.T) {
 	if got.TermName != symbol.ADT("Payment") {
 		t.Fatalf("term name = %q, want Payment", got.TermName)
 	}
-	wantLiabilityType := mustUniqsym(t, "Payment.Request")
+	wantLiabilityType := mustQualsym(t, "shared.Request")
 	if got.LiabVar.ChnlPH != symbol.ADT("request") || !got.LiabVar.TypeQN.Equal(wantLiabilityType) {
 		t.Fatalf("unexpected liability variable: %#v", got.LiabVar)
 	}
-	wantAssetType := mustUniqsym(t, "Payment.Response")
+	wantAssetType := mustQualsym(t, "shared.Response")
 	if len(got.AssetVars) != 1 || got.AssetVars[0].ChnlPH != symbol.ADT("response") || !got.AssetVars[0].TypeQN.Equal(wantAssetType) {
 		t.Fatalf("unexpected asset variables: %#v", got.AssetVars)
 	}
@@ -111,6 +112,15 @@ func TestProcessDecRecToOgen(t *testing.T) {
 	if got.TermQn != ogenapi.AnyUniqsym("payment.term") || got.SigCk != ogenapi.AnyContkey(42) {
 		t.Fatalf("unexpected declaration record fields: %#v", got)
 	}
+}
+
+func mustQualsym(t *testing.T, value string) qualsym.ADT {
+	t.Helper()
+	got, err := qualsym.ConvertFromString(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return got
 }
 
 func mustUniqsym(t *testing.T, value string) uniqsym.ADT {

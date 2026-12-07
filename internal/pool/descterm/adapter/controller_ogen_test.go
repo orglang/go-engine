@@ -3,7 +3,7 @@ package adapter
 import (
 	"testing"
 
-	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/qualsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
@@ -16,7 +16,7 @@ func TestTermVarFromOgen(t *testing.T) {
 	if err != nil {
 		t.Fatalf("convert term variable: %v", err)
 	}
-	if got.ChnlPH != "liability" || uniqsym.ConvertToString(got.TypeQN) != "acme.currency" {
+	if got.ChnlPH != "liability" || qualsym.ConvertToString(got.TypeQN) != "acme.currency" {
 		t.Fatalf("unexpected term variable: %#v", got)
 	}
 }

@@ -20,7 +20,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name 
 	}
 	var createdRef TypeRef
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		root, err := s.descRootRepo.GetRec(txCtx, conn, rootRef.DescID)
+		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootRef.DescID)
 		if err != nil {
 			return err
 		}
@@ -49,7 +49,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name 
 			return err
 		}
 		createdRef = TypeRef{RootRef: root.DescRef, TypeID: typeRec.TypeID}
-		return s.defRepo.SaveDef(txCtx, conn, DefRec{TypeRef: createdRef, TypeQN: typeQN, ExprCK: exprRec.Key()})
+		return s.defRepo.SaveDef(txCtx, conn, DefRec{RootRef: createdRef.RootRef, TypeID: createdRef.TypeID, TypeQN: typeQN, ExprCK: exprRec.Key()})
 	})
 	if err != nil {
 		return TypeRef{}, err

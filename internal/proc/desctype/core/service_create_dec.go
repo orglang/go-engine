@@ -23,7 +23,7 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
 	}
 	var createdRef TypeRef
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		root, err := s.descRootRepo.GetRec(txCtx, conn, rootRef.DescID)
+		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootRef.DescID)
 		if err != nil {
 			return err
 		}
@@ -37,7 +37,7 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
 			if !errors.Is(err, ErrTypeMissing) {
 				return err
 			}
-			typeRec = TypeRec{TypeRef: TypeRef{RootRef: root.DescRef, TypeID: identity.New()}, TypeQN: typeQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			typeRec = TypeRec{RootRef: root.DescRef, TypeID: identity.New(), TypeQN: typeQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if err := s.typeRepo.AddType(txCtx, conn, typeRec); err != nil {
 				return err
 			}
@@ -51,7 +51,7 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
 			return err
 		}
 		createdRef = TypeRef{RootRef: root.DescRef, TypeID: typeRec.TypeID}
-		if err := s.decRepo.SaveDec(txCtx, conn, DecRec{TypeRef: createdRef, TypeQN: typeQN, SigCK: sigCK}); err != nil {
+		if err := s.decRepo.SaveDec(txCtx, conn, DecRec{RootRef: createdRef.RootRef, TypeID: createdRef.TypeID, TypeQN: typeQN, SigCK: sigCK}); err != nil {
 			return fmt.Errorf("save Type Declaration: %w", err)
 		}
 		return nil

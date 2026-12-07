@@ -8,6 +8,7 @@ import (
 
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/qualsym"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/termvar"
@@ -113,7 +114,7 @@ func OgenTermVarToCore(source ogenapi.AnyTermVarSpec) (termvar.VarSpec, error) {
 	if err != nil {
 		return termvar.VarSpec{}, err
 	}
-	typeQN, err := uniqsym.ConvertFromString(string(source.TypeQn))
+	typeQN, err := qualsym.ConvertFromString(string(source.TypeQn))
 	if err != nil {
 		return termvar.VarSpec{}, err
 	}

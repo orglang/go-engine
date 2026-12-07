@@ -163,7 +163,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	wantTypeDef := procfixture.NewTypeDefResp(procfixture.WithTypeDefRespRef(procfixture.NewDescRef(procfixture.WithDescRN(3))))
 	require.Empty(t, cmp.Diff(wantTypeDef, gotTypeDef, gotTypeDef.CmpOptions()...))
 
-	providerQN := descNS + ".Provider"
+	providerQN := "Provider"
 	req := harness.ProcCreateTermDeclarationRequest{
 		TermName:  "implementation",
 		LiabVar:   harness.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},

@@ -4,10 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
+
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
+	"orglang/go-engine/internal/adt/qualsym"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -15,7 +17,7 @@ import (
 )
 
 func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, spec termsig.SigSpec) (TermRef, error) {
-	typeQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars)+1)
+	typeQNs := make([]qualsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
 		typeQNs = append(typeQNs, assetVar.TypeQN)
 	}
@@ -25,29 +27,43 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if err := s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {
 			return err
 		}
-		descRootRec, err := s.descRootRepo.GetRec(txCtx, txConn, descRootRef.DescID)
+		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
 		if err != nil {
 			return err
 		}
-		typeDefsByQN, err := s.typeRepo.GetTypesByQNs(txCtx, txConn, typeQNs)
+		descRoots, err := s.resolveDescRoots(txCtx, txConn, descRootRec, typeQNs)
 		if err != nil {
 			return err
 		}
-		liabTypeDef, ok := typeDefsByQN[spec.LiabVar.TypeQN]
-		if !ok || liabTypeDef.ExprCK.IsEmpty() {
-			return fmt.Errorf("provider type definition does not exist: %v", spec.LiabVar.TypeQN)
+		queryTypeQNs := make([]uniqsym.ADT, 0, len(descRoots))
+		resolvedTypeQNs := make(map[qualsym.ADT]uniqsym.ADT, len(descRoots))
+		for _, typeQN := range typeQNs {
+			scope := descRoots[typeQN]
+			resolvedQN := descroot.TypeQN(scope.DescNS, typeQN.Name())
+			queryTypeQNs = append(queryTypeQNs, resolvedQN)
+			resolvedTypeQNs[typeQN] = resolvedQN
 		}
-		if liabTypeDef.DescID != descRootRef.DescID {
-			return fmt.Errorf("provider type definition does not belong to description %v", descRootRef.DescID)
+		typeDefsByQN, err := s.typeRepo.GetTypesByQNs(txCtx, txConn, queryTypeQNs)
+		if err != nil {
+			return err
+		}
+		liabScope := descRoots[spec.LiabVar.TypeQN]
+		liabTypeDef, ok := typeDefsByQN[resolvedTypeQNs[spec.LiabVar.TypeQN]]
+		if !ok {
+			return fmt.Errorf("provider type definition does not exist: %v (resolved QN: %v)", spec.LiabVar.TypeQN, resolvedTypeQNs[spec.LiabVar.TypeQN])
+		}
+		if liabTypeDef.DescID != liabScope.DescRef.DescID {
+			return fmt.Errorf("provider type belongs to another Description: %v (type Description: %v, expected: %v)", spec.LiabVar.TypeQN, liabTypeDef.DescID, liabScope.DescRef.DescID)
+		}
+		if liabTypeDef.ExprCK.IsEmpty() {
+			return fmt.Errorf("provider type Definition is missing: %v (type ID: %v)", spec.LiabVar.TypeQN, liabTypeDef.TypeID)
 		}
 		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
 		for _, assetVar := range spec.AssetVars {
-			typeDef, ok := typeDefsByQN[assetVar.TypeQN]
-			if !ok || typeDef.ExprCK.IsEmpty() {
-				return fmt.Errorf("asset type definition does not exist: %v", assetVar.TypeQN)
-			}
-			if typeDef.DescID != descRootRef.DescID {
-				return fmt.Errorf("asset type definition does not belong to description %v", descRootRef.DescID)
+			scope := descRoots[assetVar.TypeQN]
+			typeDef, ok := typeDefsByQN[resolvedTypeQNs[assetVar.TypeQN]]
+			if !ok || typeDef.DescID != scope.DescRef.DescID || typeDef.ExprCK.IsEmpty() {
+				return fmt.Errorf("asset type definition does not exist or is not imported: %v", assetVar.TypeQN)
 			}
 			assetVars = append(assetVars, termvar.VarRec{TypeID: typeDef.TypeID, ChnlPH: assetVar.ChnlPH, ExprCK: typeDef.ExprCK.Get()})
 		}
@@ -68,7 +84,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			if !errors.Is(err, ErrTermMissing) {
 				return err
 			}
-			termRec = TermRec{TermRef: TermRef{RootRef: descRootRec.DescRef, TermID: identity.New()}, TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			termRec = TermRec{RootRef: descRootRec.DescRef, TermID: identity.New(), TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if err = s.termRepo.AddTerm(txCtx, txConn, termRec); err != nil {
 				return err
 			}
@@ -79,7 +95,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			return fmt.Errorf("%w: %v", ErrAlreadyExists, termRec.TermID)
 		}
 		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.decRepo.SaveDec(txCtx, txConn, DecRec{TermRef: createdTermRef, SigCK: sigCK})
+		return s.decRepo.SaveDec(txCtx, txConn, DecRec{RootRef: createdTermRef.RootRef, TermID: createdTermRef.TermID, SigCK: sigCK})
 	})
 	if err != nil {
 		return TermRef{}, err

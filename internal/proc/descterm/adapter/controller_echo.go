@@ -8,13 +8,14 @@ import (
 
 	"github.com/labstack/echo/v5"
 
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/qualsym"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 	"orglang/go-engine/internal/proc/descterm/core"
 )
@@ -71,11 +72,14 @@ func (h *controllerEcho) CreateProcessTermDeclaration(c *echo.Context, descIDVal
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	case errors.Is(err, descimp.ErrDoesNotExist):
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	case errors.Is(err, descroot.ErrDoesNotExist):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
 	case errors.Is(err, core.ErrAlreadyExists):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	case err != nil:
+		h.log.Error("process Term Declaration creation failed", slog.Any("error", err))
 		return err
 	}
 	return c.JSON(http.StatusCreated, webapi.ProcCreateTermDeclarationResponse{TermId: identity.ConvertToString(termRef.TermID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termRef.DescID), DescRn: seqnum.ConvertToInt(termRef.DescRN)}})
@@ -151,7 +155,7 @@ func termVarFromGenerated(dto webapi.AnyTermVarSpec) (termvar.VarSpec, error) {
 	if err != nil {
 		return termvar.VarSpec{}, err
 	}
-	typeQN, err := uniqsym.ConvertFromString(dto.TypeQn)
+	typeQN, err := qualsym.ConvertFromString(dto.TypeQn)
 	if err != nil {
 		return termvar.VarSpec{}, err
 	}

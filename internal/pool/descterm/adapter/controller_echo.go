@@ -8,13 +8,14 @@ import (
 
 	"github.com/labstack/echo/v5"
 
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/qualsym"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/uniqsym"
 	webapi "orglang/go-engine/internal/app/web/api"
 	"orglang/go-engine/internal/pool/descterm/core"
 )
@@ -70,6 +71,8 @@ func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, descIDValue 
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
+	case errors.Is(err, descimp.ErrDoesNotExist):
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	case errors.Is(err, descroot.ErrDoesNotExist):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
 	case errors.Is(err, core.ErrAlreadyExists):
@@ -138,7 +141,7 @@ func termVarFromGenerated(dto webapi.AnyTermVarSpec) (termvar.VarSpec, error) {
 	if err != nil {
 		return termvar.VarSpec{}, err
 	}
-	typeQN, err := uniqsym.ConvertFromString(dto.TypeQn)
+	typeQN, err := qualsym.ConvertFromString(dto.TypeQn)
 	if err != nil {
 		return termvar.VarSpec{}, err
 	}

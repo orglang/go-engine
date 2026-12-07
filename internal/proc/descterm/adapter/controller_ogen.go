@@ -3,16 +3,12 @@ package adapter
 import (
 	"context"
 	"errors"
-	"fmt"
 	"log/slog"
 
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
-	termsig "orglang/go-engine/internal/adt/termsig/core"
-	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
@@ -45,27 +41,11 @@ func (h *controllerOgen) CreateProcessTermDeclaration(ctx context.Context, req *
 		return nil, err
 	}
 
-	name, err := symbol.ConvertFromString(string(req.TermName))
+	sig, err := OgenProcTermSigToCore(*req)
 	if err != nil {
 		return nil, err
 	}
-	liability, err := processTermVarFromOgen(req.LiabVar)
-	if err != nil {
-		return nil, fmt.Errorf("liab_var: %w", err)
-	}
-	assets := make([]termvar.VarSpec, len(req.AssetVars))
-	for i, asset := range req.AssetVars {
-		assets[i], err = processTermVarFromOgen(asset)
-		if err != nil {
-			return nil, fmt.Errorf("asset_vars[%d]: %w", i, err)
-		}
-	}
-
-	ref, err := h.api.CreateDec(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, termsig.SigSpec{
-		TermName:  name,
-		LiabVar:   liability,
-		AssetVars: assets,
-	})
+	ref, err := h.api.CreateDec(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, sig)
 	if err != nil {
 		return nil, err
 	}
@@ -145,30 +125,3 @@ func (h *controllerOgen) GetProcessDefinition(ctx context.Context, params ogenap
 	return &dto, nil
 }
 
-func processTermVarFromOgen(dto ogenapi.AnyTermVarSpec) (termvar.VarSpec, error) {
-	channel, err := symbol.ConvertFromString(string(dto.CommPh))
-	if err != nil {
-		return termvar.VarSpec{}, err
-	}
-	typeQN, err := uniqsym.ConvertFromString(string(dto.TypeQn))
-	if err != nil {
-		return termvar.VarSpec{}, err
-	}
-	return termvar.VarSpec{ChnlPH: channel, TypeQN: typeQN}, nil
-}
-
-func processDecRecToOgen(rec descterm.DecRec) *ogenapi.ProcDecSnap {
-	return &ogenapi.ProcDecSnap{
-		TermID:  ogenapi.AnyIdentity(identity.ConvertToString(rec.TermID)),
-		DescRef: processDescRefToOgen(rec.RootRef),
-		TermQn:  ogenapi.AnyUniqsym(uniqsym.ConvertToString(rec.TermQN)),
-		SigCk:   ogenapi.AnyContkey(rec.SigCK),
-	}
-}
-
-func processDescRefToOgen(ref descroot.RootRef) ogenapi.AnyDescRootRef {
-	return ogenapi.AnyDescRootRef{
-		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ref.DescID)),
-		DescRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(ref.DescRN)),
-	}
-}

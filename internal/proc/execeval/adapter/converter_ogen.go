@@ -3,7 +3,6 @@ package adapter
 import (
 	"fmt"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
@@ -20,9 +19,6 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 	}
 	qn := func(v ogenapi.AnyUniqsym) (uniqsym.ADT, error) {
 		return uniqsym.ConvertFromString(string(v))
-	}
-	id := func(v ogenapi.AnyIdentity) (identity.ADT, error) {
-		return identity.ConvertFromString(string(v))
 	}
 
 	switch sum := dto.OneOf; sum.Type {
@@ -106,13 +102,13 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 		if err != nil {
 			return nil, fmt.Errorf("link.proc_qn: %w", err)
 		}
-		x, err := id(v.X)
+		x, err := ph(v.X)
 		if err != nil {
 			return nil, fmt.Errorf("link.x: %w", err)
 		}
-		ys := make([]identity.ADT, len(v.Ys))
+		ys := make([]symbol.ADT, len(v.Ys))
 		for i, value := range v.Ys {
-			ys[i], err = id(value)
+			ys[i], err = ph(value)
 			if err != nil {
 				return nil, fmt.Errorf("link.ys[%d]: %w", i, err)
 			}

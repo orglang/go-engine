@@ -115,21 +115,21 @@ func validateNames(spec CreateDescriptionSpec) error {
 	}
 	for name := range typeNames {
 		if _, exists := termNames[name]; exists {
-			return fmt.Errorf("Type and Term names must be unique within a Description: %q", name)
+			return fmt.Errorf("type and term names must be unique within a description: %q", name)
 		}
 	}
 	for _, importSpec := range spec.Imports {
 		if importSpec.AliasName == symbol.Zero {
-			return errors.New("empty Description import alias")
+			return errors.New("empty description import alias")
 		}
 		if _, exists := importNames[importSpec.AliasName]; exists {
-			return fmt.Errorf("duplicate Description import alias %q", importSpec.AliasName)
+			return fmt.Errorf("duplicate description import alias %q", importSpec.AliasName)
 		}
 		if _, exists := typeNames[importSpec.AliasName]; exists {
-			return fmt.Errorf("Description import alias %q collides with a local Type", importSpec.AliasName)
+			return fmt.Errorf("description import alias %q collides with a local Type", importSpec.AliasName)
 		}
 		if _, exists := termNames[importSpec.AliasName]; exists {
-			return fmt.Errorf("Description import alias %q collides with a local Term", importSpec.AliasName)
+			return fmt.Errorf("description import alias %q collides with a local Term", importSpec.AliasName)
 		}
 		importNames[importSpec.AliasName] = struct{}{}
 	}

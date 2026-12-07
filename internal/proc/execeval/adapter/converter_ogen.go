@@ -24,9 +24,6 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 	id := func(v ogenapi.AnyIdentity) (identity.ADT, error) {
 		return identity.ConvertFromString(string(v))
 	}
-	cont := func(v *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error) {
-		return processExprFromOgen(v)
-	}
 
 	switch sum := dto.OneOf; sum.Type {
 	case ogenapi.ProcTermCloseSpecProcTermExprSpecSum:
@@ -42,7 +39,7 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 		if err != nil {
 			return nil, fmt.Errorf("wait.comm_ph: %w", err)
 		}
-		next, err := cont(v.ContExpr)
+		next, err := processExprFromOgen(v.ContExpr)
 		if err != nil {
 			return nil, fmt.Errorf("wait.cont_expr: %w", err)
 		}
@@ -68,7 +65,7 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 		if err != nil {
 			return nil, fmt.Errorf("recv.bind_ph: %w", err)
 		}
-		next, err := cont(v.ContExpr)
+		next, err := processExprFromOgen(v.ContExpr)
 		if err != nil {
 			return nil, fmt.Errorf("recv.cont_expr: %w", err)
 		}
@@ -96,7 +93,7 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 			if err != nil {
 				return nil, fmt.Errorf("case.cont_bses[%d].pattern_qn: %w", i, err)
 			}
-			next, err := cont(branch.ContExpr)
+			next, err := processExprFromOgen(branch.ContExpr)
 			if err != nil {
 				return nil, fmt.Errorf("case.cont_bses[%d].cont_expr: %w", i, err)
 			}
@@ -149,7 +146,7 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 				return nil, fmt.Errorf("call.val_phs[%d]: %w", i, err)
 			}
 		}
-		next, err := cont(v.ContExpr)
+		next, err := processExprFromOgen(v.ContExpr)
 		if err != nil {
 			return nil, fmt.Errorf("call.cont_expr: %w", err)
 		}

@@ -1790,11 +1790,12 @@ components:
         proc_qn:
           $ref: '#/components/schemas/Any.Uniqsym'
         x:
-          $ref: '#/components/schemas/Any.Identity'
+          $ref: '#/components/schemas/Any.Symbol'
         ys:
           type: array
           items:
-            $ref: '#/components/schemas/Any.Identity'
+            $ref: '#/components/schemas/Any.Symbol'
+      description: Link references channels by symbol; runtime resolution produces a LinkRec with concrete identities.
     Proc.Term.RecvSpec:
       type: object
       required:

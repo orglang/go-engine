@@ -3,7 +3,7 @@ package adapter
 import (
 	"testing"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/symbol"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	commact "orglang/go-engine/internal/proc/commact/core"
 )
@@ -40,14 +40,14 @@ func TestProcessExprFromOgenNestedWait(t *testing.T) {
 	}
 }
 
-func TestProcessExprFromOgenLinkUsesIdentityFields(t *testing.T) {
-	x, y := identity.New(), identity.New()
+func TestProcessExprFromOgenLinkUsesSymbolFields(t *testing.T) {
+	x, y := symbol.New("x"), symbol.New("y")
 	input := &ogenapi.ProcTermExprSpec{
 		OneOf: ogenapi.NewProcTermLinkSpecProcTermExprSpecSum(
 			ogenapi.ProcTermLinkSpec{
 				ProcQn: "example.process",
-				X:      ogenapi.AnyIdentity(identity.ConvertToString(x)),
-				Ys:     []ogenapi.AnyIdentity{ogenapi.AnyIdentity(identity.ConvertToString(y))},
+				X:      ogenapi.AnySymbol(x),
+				Ys:     []ogenapi.AnySymbol{ogenapi.AnySymbol(y)},
 			},
 		),
 	}
@@ -65,14 +65,18 @@ func TestProcessExprFromOgenLinkUsesIdentityFields(t *testing.T) {
 	}
 }
 
-func TestProcessExprFromOgenRejectsInvalidLinkIdentity(t *testing.T) {
+func TestProcessExprFromOgenLinkAcceptsSymbolFields(t *testing.T) {
 	input := &ogenapi.ProcTermExprSpec{
 		OneOf: ogenapi.NewProcTermLinkSpecProcTermExprSpecSum(
-			ogenapi.ProcTermLinkSpec{ProcQn: "example.process", X: "not-an-identity"},
+			ogenapi.ProcTermLinkSpec{ProcQn: "example.process", X: "x", Ys: []ogenapi.AnySymbol{"y"}},
 		),
 	}
 
-	if _, err := processExprFromOgen(input); err == nil {
-		t.Fatal("processExprFromOgen() error = nil, want invalid identity error")
+	got, err := processExprFromOgen(input)
+	if err != nil {
+		t.Fatalf("processExprFromOgen() error = %v", err)
+	}
+	if _, ok := got.(commact.LinkSpec); !ok {
+		t.Fatalf("processExprFromOgen() type = %T, want commact.LinkSpec", got)
 	}
 }

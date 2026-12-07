@@ -5,7 +5,6 @@ import (
 	jsonv2 "encoding/json/v2"
 	"fmt"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
@@ -81,9 +80,9 @@ func (s CaseSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 func (s LinkSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 	ys := make([]string, len(s.Ys))
 	for i, id := range s.Ys {
-		ys[i] = identity.ConvertToString(id)
+		ys[i] = string(id)
 	}
-	return marshalTaggedSpec(enc, "link", map[string]any{"proc_term_qn": uniqsym.ConvertToString(s.ProcTermQN), "x": identity.ConvertToString(s.X), "ys": ys})
+	return marshalTaggedSpec(enc, "link", map[string]any{"proc_term_qn": uniqsym.ConvertToString(s.ProcTermQN), "x": string(s.X), "ys": ys})
 }
 func (s FwdSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 	return marshalTaggedSpec(enc, "fwd", map[string]any{"comm_chnl_ph": string(s.CommChnlPH), "cont_chnl_ph": string(s.ContChnlPH)})

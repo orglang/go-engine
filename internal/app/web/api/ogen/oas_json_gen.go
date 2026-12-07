@@ -11231,9 +11231,9 @@ func (s *ProcTermLinkSpec) Decode(d *jx.Decoder) error {
 		case "ys":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				s.Ys = make([]AnyIdentity, 0)
+				s.Ys = make([]AnySymbol, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem AnyIdentity
+					var elem AnySymbol
 					if err := elem.Decode(d); err != nil {
 						return err
 					}

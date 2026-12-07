@@ -67,11 +67,11 @@ func TestGeneratedStepToCoreMapsLinkExpression(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected core link expression, got %T", spec.ProcExpr)
 	}
-	if got := identity.ConvertToString(link.X); got != testExecutionID {
-		t.Errorf("unexpected linked identity: got %q", got)
+	if got := symbol.ConvertToString(link.X); got != testExecutionID {
+		t.Errorf("unexpected linked symbol: got %q", got)
 	}
-	if len(link.Ys) != 1 || identity.ConvertToString(link.Ys[0]) != testExecutionID {
-		t.Errorf("unexpected linked identities: %+v", link.Ys)
+	if len(link.Ys) != 1 || symbol.ConvertToString(link.Ys[0]) != testExecutionID {
+		t.Errorf("unexpected linked symbols: %+v", link.Ys)
 	}
 }
 

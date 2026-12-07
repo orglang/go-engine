@@ -11,28 +11,28 @@ VALUES ($1, $2, 3)
 	`
 	selectRootRecQuery = `
 SELECT
-root.desc_rn,
-bind.bind_qn::text AS desc_ns
+	root.desc_rn,
+	bind.bind_qn::text AS desc_ns
 FROM proc_desc_roots root
 JOIN proc_desc_binds bind
-ON bind.bind_id = root.desc_id
-AND bind.kind = 3
+	ON bind.bind_id = root.desc_id
+	AND bind.kind = 3
 WHERE root.desc_id = $1
 	`
 	selectRootRecByNSQuery = `
 SELECT
-root.desc_id,
-root.desc_rn
+	root.desc_id,
+	root.desc_rn
 FROM proc_desc_roots root
 JOIN proc_desc_binds bind
-ON bind.bind_id = root.desc_id
-AND bind.kind = 3
+	ON bind.bind_id = root.desc_id
+	AND bind.kind = 3
 WHERE bind.bind_qn = $1::ltree
 	`
 	touchRootRefQuery = `
 UPDATE proc_desc_roots
 SET desc_rn = desc_rn + 1
 WHERE desc_id = $1
-AND desc_rn = $2
+	AND desc_rn = $2
 	`
 )

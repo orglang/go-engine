@@ -81,7 +81,7 @@ WHERE td.type_id=$1 AND td.expr_ck IS NOT NULL
 	if err != nil {
 		return desctype.DefRec{}, err
 	}
-	return desctype.DefRec{TypeRef: desctype.TypeRef{RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: id}, TypeQN: qn, ExprCK: contkey.ADT(row.ExprCK)}, nil
+	return desctype.DefRec{RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: id, TypeQN: qn, ExprCK: contkey.ADT(row.ExprCK)}, nil
 }
 
 var _ desctype.DefRepo = (*repoPgx)(nil)

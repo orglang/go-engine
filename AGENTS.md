@@ -22,7 +22,7 @@
 
 - Separate `Ref`, `Spec`, and `Rec` structures; use `Snap` optionally.
 - Reuse common fields through embedding, especially fields from `Ref`.
-- In composite literals, initialize every field promoted through embedded structs directly on the outer literal; do not initialize the embedded struct as a nested value. For example, use `Record{RootRef: root, TypeID: id}` instead of `Record{TypeRef: TypeRef{RootRef: root, TypeID: id}}`. When the promoted values come from an existing embedded value, copy them explicitly (for example, `RootRef: ref.RootRef, TypeID: ref.TypeID`). Apply this to production code and tests; do not hand-edit generated files.
+- Initialize promoted fields directly in struct literals.
 - Place data models in `row.go`.
 
 ### Type conversion

@@ -3668,11 +3668,12 @@ func (s *ProcTermLabSpec) SetPatternQn(val AnyUniqsym) {
 	s.PatternQn = val
 }
 
+// Link references channels by symbol; runtime resolution produces a LinkRec with concrete identities.
 // Ref: #/components/schemas/Proc.Term.LinkSpec
 type ProcTermLinkSpec struct {
-	ProcQn AnyUniqsym    `json:"proc_qn"`
-	X      AnyIdentity   `json:"x"`
-	Ys     []AnyIdentity `json:"ys"`
+	ProcQn AnyUniqsym  `json:"proc_qn"`
+	X      AnySymbol   `json:"x"`
+	Ys     []AnySymbol `json:"ys"`
 }
 
 // GetProcQn returns the value of ProcQn.
@@ -3681,12 +3682,12 @@ func (s *ProcTermLinkSpec) GetProcQn() AnyUniqsym {
 }
 
 // GetX returns the value of X.
-func (s *ProcTermLinkSpec) GetX() AnyIdentity {
+func (s *ProcTermLinkSpec) GetX() AnySymbol {
 	return s.X
 }
 
 // GetYs returns the value of Ys.
-func (s *ProcTermLinkSpec) GetYs() []AnyIdentity {
+func (s *ProcTermLinkSpec) GetYs() []AnySymbol {
 	return s.Ys
 }
 
@@ -3696,12 +3697,12 @@ func (s *ProcTermLinkSpec) SetProcQn(val AnyUniqsym) {
 }
 
 // SetX sets the value of X.
-func (s *ProcTermLinkSpec) SetX(val AnyIdentity) {
+func (s *ProcTermLinkSpec) SetX(val AnySymbol) {
 	s.X = val
 }
 
 // SetYs sets the value of Ys.
-func (s *ProcTermLinkSpec) SetYs(val []AnyIdentity) {
+func (s *ProcTermLinkSpec) SetYs(val []AnySymbol) {
 	s.Ys = val
 }
 

@@ -60,6 +60,17 @@ var Package = do.Package(
 		}
 		return core.NewService(term, dec, sig, def, expr, root, types, txr), nil
 	}),
+	do.Lazy[*controllerOgen](func(i do.Injector) (*controllerOgen, error) {
+		api, err := do.Invoke[core.API](i)
+		if err != nil {
+			return nil, err
+		}
+		log, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
+		return newControllerOgen(api, log), nil
+	}),
 	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
 		controller, err := do.Invoke[*controllerEcho](i)
 		if err != nil {

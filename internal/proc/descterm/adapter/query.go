@@ -13,15 +13,15 @@ ON CONFLICT (expr_ck) DO NOTHING
 UPDATE proc_desc_terms
 SET sig_ck = $1
 WHERE term_id = $2
-AND desc_id = $3
-AND sig_ck IS NULL
+	AND desc_id = $3
+	AND sig_ck IS NULL
 	`
 	saveDef = `
 UPDATE proc_desc_terms
 SET expr_ck = $1
 WHERE term_id = $2
-AND desc_id = $3
-AND expr_ck IS NULL
+	AND desc_id = $3
+	AND expr_ck IS NULL
 	`
 
 	selectDecBase = `
@@ -53,9 +53,9 @@ JOIN proc_desc_binds AS bind ON bind.bind_id = term.term_id AND bind.kind = 2
 
 	selectTermExprTree = `
 WITH RECURSIVE expr_tree AS (
-SELECT top.* FROM proc_term_exprs AS top WHERE top.expr_ck = $1
-UNION
-SELECT sub.* FROM proc_term_exprs AS sub JOIN expr_tree AS sup ON sub.sup_expr_ck = sup.expr_ck
+    SELECT top.* FROM proc_term_exprs AS top WHERE top.expr_ck = $1
+    UNION
+    SELECT sub.* FROM proc_term_exprs AS sub JOIN expr_tree AS sup ON sub.sup_expr_ck = sup.expr_ck
 )
 SELECT expr_ck, sup_expr_ck, kind, spec FROM expr_tree
 `
@@ -69,7 +69,7 @@ ON CONFLICT (sig_ck) DO NOTHING
 SELECT sig_ck, kind, spec
 FROM proc_term_sigs
 WHERE sig_ck = ANY($1::bigint[])
-AND kind = 2
+	AND kind = 2
 	`
 	selectTermSigRoot   = `SELECT sig_ck, kind, spec FROM proc_term_sigs WHERE sig_ck = $1`
 )

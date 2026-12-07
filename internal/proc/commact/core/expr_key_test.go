@@ -2,10 +2,9 @@ package core
 
 import (
 	"strings"
-
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"testing"
 
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )

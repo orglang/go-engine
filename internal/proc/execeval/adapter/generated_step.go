@@ -138,13 +138,13 @@ func generatedProcessExpressionToCore(dto webapi.ProcTermExprSpec) (commact.Expr
 		if err != nil {
 			return nil, err
 		}
-		x, err := identity.ConvertFromString(spec.X)
+		x, err := symbol.ConvertFromString(spec.X)
 		if err != nil {
 			return nil, err
 		}
-		ys := make([]identity.ADT, len(spec.Ys))
+		ys := make([]symbol.ADT, len(spec.Ys))
 		for i, value := range spec.Ys {
-			ys[i], err = identity.ConvertFromString(value)
+			ys[i], err = symbol.ConvertFromString(value)
 			if err != nil {
 				return nil, err
 			}

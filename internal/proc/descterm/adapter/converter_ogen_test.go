@@ -28,8 +28,8 @@ func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 		"recv":  descterm.ExprRecvSpec{CommChnlPH: symbol.ADT("comm"), NewChnlPH: symbol.ADT("new"), ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"lab":   descterm.ExprLabSpec{CommChnlPH: symbol.ADT("comm"), ValLabQN: okLabel, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"case": descterm.ExprCaseSpec{CommChnlPH: symbol.ADT("comm"), ContExprs: map[uniqsym.ADT]descterm.ExprSpec{
-			okLabel:                    descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("ok")},
-			failLabel:                  descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("fail")},
+			okLabel:   descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("ok")},
+			failLabel: descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("fail")},
 		}},
 		"link":    descterm.ExprLinkSpec{ProcTermQN: processQN, X: id, Ys: []identity.ADT{otherID}},
 		"fwd":     descterm.ExprFwdSpec{CommChnlPH: symbol.ADT("comm"), ContChnlPH: symbol.ADT("cont")},

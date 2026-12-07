@@ -33,7 +33,7 @@ func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 		}},
 		"link":    descterm.ExprLinkSpec{ProcTermQN: processQN, X: id, Ys: []identity.ADT{otherID}},
 		"fwd":     descterm.ExprFwdSpec{CommChnlPH: symbol.ADT("comm"), ContChnlPH: symbol.ADT("cont")},
-		"call":    descterm.ExprCallSpec{CommChnlPH: symbol.ADT("comm"), NewChnlPH: symbol.ADT("new"), ProcTermQN: uniqsym.ADT("process.target"), ValChnlPHs: []symbol.ADT{symbol.ADT("value")}, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
+		"call":    descterm.ExprCallSpec{CommChnlPH: symbol.ADT("comm"), NewChnlPH: symbol.ADT("new"), ProcTermQN: processQN, ValChnlPHs: []symbol.ADT{symbol.ADT("value")}, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"spawn":   descterm.ExprSpawnSpec{CommChnlPH: symbol.ADT("comm"), ProcTermQN: uniqsym.ADT("process.target"), NewChnlPHs: []symbol.ADT{symbol.ADT("left"), symbol.ADT("right")}, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"acquire": descterm.ExprAcquireSpec{CommChnlPH: symbol.ADT("comm"), ContExpr: descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("release")}},
 		"accept":  descterm.ExprAcceptSpec{CommChnlPH: symbol.ADT("comm"), ContExpr: descterm.ExprDetachSpec{CommChnlPH: symbol.ADT("detach")}},
@@ -95,8 +95,8 @@ func TestOgenProcTermSigToCore(t *testing.T) {
 func TestProcessDecRecToOgen(t *testing.T) {
 	rec := descterm.DecRec{
 		TermRef: descterm.TermRef{
-			RootRef: descroot.RootRef{DescID: identity.ADT("0123456789abcdefghij"), DescRN: seqnum.ADT(7)},
-			TermID:  identity.ADT("1123456789abcdefghij"),
+			RootRef: descroot.RootRef{DescID: mustIdentity(t, "0123456789abcdefghij"), DescRN: seqnum.ADT(7)},
+			TermID:  mustIdentity(t, "1123456789abcdefghij"),
 		},
 		TermQN: mustUniqsym(t, "payment.term"),
 		SigCK:  contkey.ADT(42),

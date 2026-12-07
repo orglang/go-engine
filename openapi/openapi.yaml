@@ -1465,29 +1465,17 @@ components:
       required:
         - term_id
         - desc_ref
-        - spec
+        - term_qn
+        - sig_ck
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
         desc_ref:
           $ref: '#/components/schemas/Any.Desc.RootRef'
-        spec:
-          $ref: '#/components/schemas/Proc.DecSpec'
-    Proc.DecSpec:
-      type: object
-      required:
-        - term_name
-        - liab_var
-        - asset_vars
-      properties:
-        term_name:
-          $ref: '#/components/schemas/Any.Symbol'
-        liab_var:
-          $ref: '#/components/schemas/Any.Term.VarSpec'
-        asset_vars:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Term.VarSpec'
+        term_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        sig_ck:
+          $ref: '#/components/schemas/Any.Contkey'
     Proc.ExecSnap:
       type: object
       required:

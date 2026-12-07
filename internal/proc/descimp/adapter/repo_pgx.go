@@ -93,6 +93,6 @@ func (dao *importDaoPgx) GetImporteeRootRecByAliasQN(ctx context.Context, conn t
 	}
 	return descroot.RootRec{
 		DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(stored.DescRN)},
-		DescNS: descNS,
+		DescNS:  descNS,
 	}, nil
 }

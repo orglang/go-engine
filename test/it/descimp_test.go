@@ -107,6 +107,7 @@ func createAndCheckDescriptionImport(
 	t.Helper()
 
 	var got descimp.ImportRec
+	var gotImporteeRoot descroot.RootRec
 	err := transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
 		importerRoot, err := rootRepo.GetRecByNS(ctx, conn, importerNS)
 		if err != nil {
@@ -122,8 +123,14 @@ func createAndCheckDescriptionImport(
 			return err
 		}
 		got, err = importRepo.GetImportRecByAliasQN(ctx, conn, rec.AliasQN)
+		if err != nil {
+			return err
+		}
+		gotImporteeRoot, err = importRepo.GetImporteeRootRecByAliasQN(ctx, conn, rec.AliasQN)
 		return err
 	})
 	require.NoError(t, err)
+	require.Equal(t, got.ImporteeRef.DescID, gotImporteeRoot.DescRef.DescID)
+	require.True(t, gotImporteeRoot.DescNS.Equal(sourceNS))
 	return got
 }

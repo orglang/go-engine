@@ -72,6 +72,8 @@ func TestProcTypeExprOgenRoundTrip(t *testing.T) {
 				if _, ok := spec.(desctype.UpSpec); !ok { t.Fatalf("unexpected expression %T", spec) }
 			case desctype.DownSpec:
 				if _, ok := spec.(desctype.DownSpec); !ok { t.Fatalf("unexpected expression %T", spec) }
+			default:
+				t.Fatalf("unexpected expected expression type %T", tt.want)
 			}
 			roundTrip, err := procTypeExprToOgen(spec)
 			if err != nil { t.Fatalf("convert expression to Ogen: %v", err) }

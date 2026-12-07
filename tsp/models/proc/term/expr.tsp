@@ -46,8 +46,8 @@ model BranchSpec {
 }
 model LinkSpec {
   proc_qn: Any.Uniqsym;
-  x: Any.Symbol;
-  ys: Any.Symbol[];
+  x: Any.Identity;
+  ys: Any.Identity[];
 }
 model FwdSpec {
   comm_ph: Any.Symbol;

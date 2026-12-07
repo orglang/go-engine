@@ -95,7 +95,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 				if rec.ExprCK.IsEmpty() {
 					return nil, fmt.Errorf("%w: %v", desctype.ErrDefMissing, qn)
 				}
-				defs[qn] = desctype.DefRec{TypeRef: rec.TypeRef, TypeQN: rec.TypeQN, ExprCK: rec.ExprCK.Get()}
+				defs[qn] = desctype.DefRec{RootRef: rec.RootRef, TypeID: rec.TypeID, TypeQN: rec.TypeQN, ExprCK: rec.ExprCK.Get()}
 			}
 			return defs, nil
 		})

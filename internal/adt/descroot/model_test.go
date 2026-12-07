@@ -3,12 +3,12 @@ package descroot
 import (
 	"testing"
 
-	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
 func TestNew(t *testing.T) {
 	t.Parallel()
+
 	ref := New()
 	if ref.DescID.IsEmpty() || ref.DescRN == 0 {
 		t.Fatalf("New() = %#v, want non-empty identity and revision", ref)
@@ -18,29 +18,14 @@ func TestNew(t *testing.T) {
 func TestTypeQN(t *testing.T) {
 	t.Parallel()
 
-	tests := []struct {
-		name     string
-		descNS   string
-		typeName symbol.ADT
-		want     string
-	}{
-		{name: "namespace and local name", descNS: "org.example", typeName: "Address", want: "org.example.Address"},
-		{name: "root namespace", descNS: "", typeName: "Address", want: "Address"},
+	ns, err := uniqsym.ConvertFromString("org.example")
+	if err != nil {
+		t.Fatal(err)
 	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			var ns uniqsym.ADT
-			var err error
-			if tt.descNS != "" {
-				ns, err = uniqsym.ConvertFromString(tt.descNS)
-				if err != nil {
-					t.Fatalf("ConvertFromString() error = %v", err)
-				}
-			}
-			got := TypeQN(ns, tt.typeName)
-			if value := uniqsym.ConvertToString(got); value != tt.want {
-				t.Fatalf("TypeQN() = %q, want %q", value, tt.want)
-			}
-		})
+	if got := uniqsym.ConvertToString(TypeQN(ns, "Address")); got != "org.example.Address" {
+		t.Fatalf("TypeQN() = %q, want org.example.Address", got)
+	}
+	if got := uniqsym.ConvertToString(TypeQN(uniqsym.ADT{}, "Address")); got != "Address" {
+		t.Fatalf("TypeQN() = %q, want Address", got)
 	}
 }

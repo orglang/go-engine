@@ -1,0 +1,15 @@
+package adapter
+
+type importRow struct {
+	ImporterDescID string `db:"importer_desc_id"`
+	ImporterDescRN int64  `db:"desc_rn"`
+	ImportID       string `db:"import_id"`
+	ImporteeDescID string `db:"importee_desc_id"`
+	ImporteeDescRN int64  `db:"importee_desc_rn"`
+}
+
+type importeeRootRow struct {
+	DescID string `db:"desc_id"`
+	DescRN int64  `db:"desc_rn"`
+	DescNS string `db:"desc_ns"`
+}

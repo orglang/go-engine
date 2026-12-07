@@ -6,7 +6,7 @@ import (
 )
 
 func validTermVar() AnyTermVarSpec {
-	return AnyTermVarSpec{CommPh: "liability", TypeQn: "example.Liability"}
+	return AnyTermVarSpec{CommPh: "liability", TypeQn: "Liability"}
 }
 
 func validTermDeclarationRequest() ProcCreateTermDeclarationRequest {
@@ -14,6 +14,15 @@ func validTermDeclarationRequest() ProcCreateTermDeclarationRequest {
 		TermName:  "Term",
 		LiabVar:   validTermVar(),
 		AssetVars: []AnyTermVarSpec{validTermVar()},
+	}
+}
+
+func TestTermDeclarationAcceptsImportedTypeAlias(t *testing.T) {
+	request := validTermDeclarationRequest()
+	request.LiabVar.TypeQn = "shared.Liability"
+	request.AssetVars[0].TypeQn = "Liability"
+	if err := request.Validate(); err != nil {
+		t.Fatalf("valid local and imported Type names rejected: %v", err)
 	}
 }
 

@@ -3,8 +3,8 @@ package termvar
 import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
 )
 
 // human-readable specification of term variable
@@ -12,8 +12,8 @@ import (
 type VarSpec struct {
 	// channel placeholder (aka variable name)
 	ChnlPH symbol.ADT
-	// type qualified name (aka variable type)
-	TypeQN uniqsym.ADT
+	// Type name, optionally qualified by an imported Description alias.
+	TypeQN qualsym.ADT
 }
 
 // machine-readable record of term variable

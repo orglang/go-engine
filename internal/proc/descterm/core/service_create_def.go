@@ -20,7 +20,7 @@ func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, t
 	exprContentKey := exprRec.ContentKey()
 	var createdTermRef TermRef
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, txConn tx.Conn) error {
-		initialDescRootRec, err := s.descRootRepo.GetRec(txCtx, txConn, descRootRef.DescID)
+		initialDescRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
 		if err != nil {
 			return err
 		}
@@ -30,7 +30,7 @@ func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, t
 		if err = s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {
 			return err
 		}
-		descRootRec, err := s.descRootRepo.GetRec(txCtx, txConn, descRootRef.DescID)
+		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
 		if err != nil {
 			return err
 		}
@@ -40,7 +40,7 @@ func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, t
 			if !errors.Is(err, ErrTermMissing) {
 				return err
 			}
-			termRec = TermRec{TermRef: TermRef{RootRef: descRootRec.DescRef, TermID: identity.New()}, TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			termRec = TermRec{RootRef: descRootRec.DescRef, TermID: identity.New(), TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if err = s.termRepo.AddTerm(txCtx, txConn, termRec); err != nil {
 				return err
 			}
@@ -54,7 +54,7 @@ func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, t
 			return err
 		}
 		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.defRepo.SaveDef(txCtx, txConn, DefRec{TermRef: createdTermRef, ExprCK: exprContentKey})
+		return s.defRepo.SaveDef(txCtx, txConn, DefRec{RootRef: createdTermRef.RootRef, TermID: createdTermRef.TermID, ExprCK: exprContentKey})
 	})
 	if err != nil {
 		return TermRef{}, err

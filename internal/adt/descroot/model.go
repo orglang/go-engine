@@ -1,4 +1,4 @@
-// Package descroot defines the Description aggregate root reference.
+// Package descroot defines Description aggregate references.
 package descroot
 
 import (

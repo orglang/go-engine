@@ -81,7 +81,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			if !errors.Is(err, ErrTermMissing) {
 				return err
 			}
-			termRec = TermRec{TermRef: TermRef{RootRef: descRootRec.DescRef, TermID: identity.New()}, TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			termRec = TermRec{RootRef: descRootRec.DescRef, TermID: identity.New(), TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if err = s.termRepo.AddTerm(txCtx, txConn, termRec); err != nil {
 				return err
 			}
@@ -92,7 +92,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			return fmt.Errorf("%w: %v", ErrAlreadyExists, termRec.TermID)
 		}
 		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.decRepo.SaveDec(txCtx, txConn, DecRec{TermRef: createdTermRef, SigCK: sigCK})
+		return s.decRepo.SaveDec(txCtx, txConn, DecRec{RootRef: createdTermRef.RootRef, TermID: createdTermRef.TermID, SigCK: sigCK})
 	})
 	if err != nil {
 		return TermRef{}, err

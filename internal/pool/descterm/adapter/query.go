@@ -1,12 +1,28 @@
 package adapter
 
 const (
-	insertTermExprState = `INSERT INTO pool_term_exprs (expr_ck, sup_expr_ck, kind, spec) VALUES ($1, $2, $3, $4::jsonb) ON CONFLICT (expr_ck) DO NOTHING`
+	insertTermExprState = `
+		INSERT INTO pool_term_exprs (expr_ck, sup_expr_ck, kind, spec)
+		VALUES ($1, $2, $3, $4::jsonb)
+		ON CONFLICT (expr_ck) DO NOTHING
+	`
 	insertTermRec       = `INSERT INTO pool_desc_terms (term_id, desc_id) VALUES ($1, $2)`
 	insertTermBind      = `INSERT INTO pool_desc_binds (bind_qn, bind_id, kind) VALUES ($1, $2, $3)`
 
-	saveDec = `UPDATE pool_desc_terms SET sig_ck = $1 WHERE term_id = $2 AND desc_id = $3 AND sig_ck IS NULL`
-	saveDef = `UPDATE pool_desc_terms SET expr_ck = $1 WHERE term_id = $2 AND desc_id = $3 AND expr_ck IS NULL`
+	saveDec = `
+		UPDATE pool_desc_terms
+		SET sig_ck = $1
+		WHERE term_id = $2
+			AND desc_id = $3
+			AND sig_ck IS NULL
+	`
+	saveDef = `
+		UPDATE pool_desc_terms
+		SET expr_ck = $1
+		WHERE term_id = $2
+			AND desc_id = $3
+			AND expr_ck IS NULL
+	`
 
 	selectDecBase = `
 SELECT term.term_id, term.desc_id, root.desc_rn, bind.bind_qn::text AS term_qn, term.sig_ck
@@ -44,7 +60,16 @@ WITH RECURSIVE expr_tree AS (
 SELECT expr_ck, sup_expr_ck, kind, spec FROM expr_tree
 `
 
-	insertTermSigNode   = `INSERT INTO pool_term_sigs (sig_ck, kind, spec) VALUES ($1, $2, $3::jsonb) ON CONFLICT (sig_ck) DO NOTHING`
-	selectTermSigLeaves = `SELECT sig_ck, kind, spec FROM pool_term_sigs WHERE sig_ck = ANY($1::bigint[]) AND kind = 2`
+	insertTermSigNode   = `
+		INSERT INTO pool_term_sigs (sig_ck, kind, spec)
+		VALUES ($1, $2, $3::jsonb)
+		ON CONFLICT (sig_ck) DO NOTHING
+	`
+	selectTermSigLeaves = `
+		SELECT sig_ck, kind, spec
+		FROM pool_term_sigs
+		WHERE sig_ck = ANY($1::bigint[])
+			AND kind = 2
+	`
 	selectTermSigRoot   = `SELECT sig_ck, kind, spec FROM pool_term_sigs WHERE sig_ck = $1`
 )

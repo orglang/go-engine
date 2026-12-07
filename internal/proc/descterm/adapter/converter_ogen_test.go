@@ -16,19 +16,22 @@ import (
 )
 
 func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
-	id := identity.ADT("0123456789abcdefghij")
-	otherID := identity.ADT("1123456789abcdefghij")
+	id := mustIdentity(t, "0123456789abcdefghij")
+	otherID := mustIdentity(t, "1123456789abcdefghij")
+	okLabel := mustUniqsym(t, "labels.ok")
+	failLabel := mustUniqsym(t, "labels.fail")
+	processQN := mustUniqsym(t, "process.target")
 	cases := map[string]descterm.ExprSpec{
 		"close": descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")},
 		"wait":  descterm.ExprWaitSpec{ContChnlPH: symbol.ADT("next"), ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"send":  descterm.ExprSendSpec{CommChnlPH: symbol.ADT("comm"), ValChnlPH: symbol.ADT("value")},
 		"recv":  descterm.ExprRecvSpec{CommChnlPH: symbol.ADT("comm"), NewChnlPH: symbol.ADT("new"), ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
-		"lab":   descterm.ExprLabSpec{CommChnlPH: symbol.ADT("comm"), ValLabQN: uniqsym.ADT("labels.ok"), ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
+		"lab":   descterm.ExprLabSpec{CommChnlPH: symbol.ADT("comm"), ValLabQN: okLabel, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"case": descterm.ExprCaseSpec{CommChnlPH: symbol.ADT("comm"), ContExprs: map[uniqsym.ADT]descterm.ExprSpec{
-			uniqsym.ADT("labels.ok"):   descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("ok")},
-			uniqsym.ADT("labels.fail"): descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("fail")},
+			okLabel:                    descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("ok")},
+			failLabel:                  descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("fail")},
 		}},
-		"link":    descterm.ExprLinkSpec{ProcTermQN: uniqsym.ADT("process.target"), X: id, Ys: []identity.ADT{otherID}},
+		"link":    descterm.ExprLinkSpec{ProcTermQN: processQN, X: id, Ys: []identity.ADT{otherID}},
 		"fwd":     descterm.ExprFwdSpec{CommChnlPH: symbol.ADT("comm"), ContChnlPH: symbol.ADT("cont")},
 		"call":    descterm.ExprCallSpec{CommChnlPH: symbol.ADT("comm"), NewChnlPH: symbol.ADT("new"), ProcTermQN: uniqsym.ADT("process.target"), ValChnlPHs: []symbol.ADT{symbol.ADT("value")}, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"spawn":   descterm.ExprSpawnSpec{CommChnlPH: symbol.ADT("comm"), ProcTermQN: uniqsym.ADT("process.target"), NewChnlPHs: []symbol.ADT{symbol.ADT("left"), symbol.ADT("right")}, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
@@ -80,10 +83,10 @@ func TestOgenProcTermSigToCore(t *testing.T) {
 	if got.TermName != symbol.ADT("Payment") {
 		t.Fatalf("term name = %q, want Payment", got.TermName)
 	}
-	if got.LiabVar != (termvar.VarSpec{ChnlPH: symbol.ADT("request"), TypeQN: uniqsym.ADT("Payment.Request")}) {
+	if got.LiabVar != (termvar.VarSpec{ChnlPH: symbol.ADT("request"), TypeQN: mustUniqsym(t, "Payment.Request")}) {
 		t.Fatalf("unexpected liability variable: %#v", got.LiabVar)
 	}
-	wantAsset := termvar.VarSpec{ChnlPH: symbol.ADT("response"), TypeQN: uniqsym.ADT("Payment.Response")}
+	wantAsset := termvar.VarSpec{ChnlPH: symbol.ADT("response"), TypeQN: mustUniqsym(t, "Payment.Response")}
 	if len(got.AssetVars) != 1 || got.AssetVars[0] != wantAsset {
 		t.Fatalf("unexpected asset variables: %#v", got.AssetVars)
 	}
@@ -95,7 +98,7 @@ func TestProcessDecRecToOgen(t *testing.T) {
 			RootRef: descroot.RootRef{DescID: identity.ADT("0123456789abcdefghij"), DescRN: seqnum.ADT(7)},
 			TermID:  identity.ADT("1123456789abcdefghij"),
 		},
-		TermQN: uniqsym.ADT("payment.term"),
+		TermQN: mustUniqsym(t, "payment.term"),
 		SigCK:  contkey.ADT(42),
 	}
 	got := processDecRecToOgen(rec)
@@ -108,4 +111,22 @@ func TestProcessDecRecToOgen(t *testing.T) {
 	if got.TermQn != ogenapi.AnyUniqsym("payment.term") || got.SigCk != ogenapi.AnyContkey(42) {
 		t.Fatalf("unexpected declaration record fields: %#v", got)
 	}
+}
+
+func mustIdentity(t *testing.T, value string) identity.ADT {
+	t.Helper()
+	got, err := identity.ConvertFromString(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return got
+}
+
+func mustUniqsym(t *testing.T, value string) uniqsym.ADT {
+	t.Helper()
+	got, err := uniqsym.ConvertFromString(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return got
 }

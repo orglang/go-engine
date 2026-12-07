@@ -124,4 +124,3 @@ func (h *controllerOgen) GetProcessDefinition(ctx context.Context, params ogenap
 	}
 	return &dto, nil
 }
-

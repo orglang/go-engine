@@ -50,7 +50,7 @@ func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if !reflect.DeepEqual(got, want) {
+			if !processExprSpecsEqual(got, want) {
 				t.Fatalf("round trip mismatch:\n got: %#v\nwant: %#v", got, want)
 			}
 		})
@@ -129,4 +129,28 @@ func mustUniqsym(t *testing.T, value string) uniqsym.ADT {
 		t.Fatal(err)
 	}
 	return got
+}
+
+func processExprSpecsEqual(got, want descterm.ExprSpec) bool {
+	wantCase, isCase := want.(descterm.ExprCaseSpec)
+	if !isCase {
+		return reflect.DeepEqual(got, want)
+	}
+	gotCase, ok := got.(descterm.ExprCaseSpec)
+	if !ok || gotCase.CommChnlPH != wantCase.CommChnlPH || len(gotCase.ContExprs) != len(wantCase.ContExprs) {
+		return false
+	}
+	for wantLabel, wantExpr := range wantCase.ContExprs {
+		found := false
+		for gotLabel, gotExpr := range gotCase.ContExprs {
+			if gotLabel.Equal(wantLabel) && reflect.DeepEqual(gotExpr, wantExpr) {
+				found = true
+				break
+			}
+		}
+		if !found {
+			return false
+		}
+	}
+	return true
 }

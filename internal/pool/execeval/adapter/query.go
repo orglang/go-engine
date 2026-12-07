@@ -1,7 +1,7 @@
 package adapter
 
 const (
-	touchExecRoot  = `
+	touchExecRoot = `
 UPDATE pool_exec_evals
 SET exec_rn = exec_rn + 1
 WHERE exec_id = $1

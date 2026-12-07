@@ -8,7 +8,7 @@ SET
 	act_nr = CASE WHEN $4 THEN $5 ELSE act_nr END
 WHERE comm_id = $1
 	`
-	insertActRec  = `
+	insertActRec = `
 INSERT INTO proc_comm_acts (comm_id, act_nr, exec_id, exec_rn, chnl_id, kind, expr)
 VALUES ($1, $2, $3, $4, $5, $6, $7)
 `

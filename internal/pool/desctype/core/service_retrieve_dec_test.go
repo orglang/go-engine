@@ -75,7 +75,7 @@ func TestRetrieveDecSnapshot(t *testing.T) {
 	}
 	rec := DecRec{
 		RootRef: descroot.RootRef{DescID: descID, DescRN: 3}, TypeID: id,
-		TypeQN:  qn, SigCK: key,
+		TypeQN: qn, SigCK: key,
 	}
 	api := NewService(nil, snapshotTestDecRepo{rec: rec}, snapshotTestSigRepo{rec: sig, key: key}, nil, nil, nil, snapshotTestTransactor{})
 

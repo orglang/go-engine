@@ -6,8 +6,8 @@ INSERT INTO proc_term_exprs (expr_ck, sup_expr_ck, kind, spec)
 VALUES ($1, $2, $3, $4::jsonb)
 ON CONFLICT (expr_ck) DO NOTHING
 	`
-	insertTermRec       = `INSERT INTO proc_desc_terms (term_id, desc_id) VALUES ($1, $2)`
-	insertTermBind      = `INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1, $2, $3)`
+	insertTermRec  = `INSERT INTO proc_desc_terms (term_id, desc_id) VALUES ($1, $2)`
+	insertTermBind = `INSERT INTO proc_desc_binds (bind_qn, bind_id, kind) VALUES ($1, $2, $3)`
 
 	saveDec = `
 UPDATE proc_desc_terms
@@ -60,7 +60,7 @@ WITH RECURSIVE expr_tree AS (
 SELECT expr_ck, sup_expr_ck, kind, spec FROM expr_tree
 `
 
-	insertTermSigNode   = `
+	insertTermSigNode = `
 INSERT INTO proc_term_sigs (sig_ck, kind, spec)
 VALUES ($1, $2, $3::jsonb)
 ON CONFLICT (sig_ck) DO NOTHING
@@ -71,5 +71,5 @@ FROM proc_term_sigs
 WHERE sig_ck = ANY($1::bigint[])
 	AND kind = 2
 	`
-	selectTermSigRoot   = `SELECT sig_ck, kind, spec FROM proc_term_sigs WHERE sig_ck = $1`
+	selectTermSigRoot = `SELECT sig_ck, kind, spec FROM proc_term_sigs WHERE sig_ck = $1`
 )

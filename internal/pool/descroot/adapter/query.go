@@ -1,7 +1,7 @@
 package adapter
 
 const (
-	insertRootRecQuery  = `
+	insertRootRecQuery = `
 INSERT INTO pool_desc_roots (desc_id, desc_rn)
 VALUES ($1, $2)
 	`

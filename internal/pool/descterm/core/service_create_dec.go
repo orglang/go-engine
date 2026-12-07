@@ -36,29 +36,32 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			return err
 		}
 		queryTypeQNs := make([]uniqsym.ADT, 0, len(descRoots))
-		seenTypeQNs := make(map[uniqsym.ADT]struct{}, len(descRoots))
+		resolvedTypeQNs := make(map[qualsym.ADT]uniqsym.ADT, len(descRoots))
 		for _, typeQN := range typeQNs {
 			scope := descRoots[typeQN]
 			resolvedQN := descroot.TypeQN(scope.DescNS, typeQN.Name())
-			if _, ok := seenTypeQNs[resolvedQN]; ok {
-				continue
-			}
-			seenTypeQNs[resolvedQN] = struct{}{}
 			queryTypeQNs = append(queryTypeQNs, resolvedQN)
+			resolvedTypeQNs[typeQN] = resolvedQN
 		}
 		typeDefsByQN, err := s.typeRepo.GetTypesByQNs(txCtx, txConn, queryTypeQNs)
 		if err != nil {
 			return err
 		}
 		liabScope := descRoots[spec.LiabVar.TypeQN]
-		liabTypeDef, ok := typeDefsByQN[descroot.TypeQN(liabScope.DescNS, spec.LiabVar.TypeQN.Name())]
-		if !ok || liabTypeDef.DescID != liabScope.DescRef.DescID || liabTypeDef.ExprCK.IsEmpty() {
-			return fmt.Errorf("provider type definition does not exist or is not imported: %v", spec.LiabVar.TypeQN)
+		liabTypeDef, ok := typeDefsByQN[resolvedTypeQNs[spec.LiabVar.TypeQN]]
+		if !ok {
+			return fmt.Errorf("provider type definition does not exist: %v (resolved QN: %v)", spec.LiabVar.TypeQN, resolvedTypeQNs[spec.LiabVar.TypeQN])
+		}
+		if liabTypeDef.DescID != liabScope.DescRef.DescID {
+			return fmt.Errorf("provider type belongs to another Description: %v (type Description: %v, expected: %v)", spec.LiabVar.TypeQN, liabTypeDef.DescID, liabScope.DescRef.DescID)
+		}
+		if liabTypeDef.ExprCK.IsEmpty() {
+			return fmt.Errorf("provider type Definition is missing: %v (type ID: %v)", spec.LiabVar.TypeQN, liabTypeDef.TypeID)
 		}
 		assetVars := make([]termvar.VarRec, 0, len(spec.AssetVars))
 		for _, assetVar := range spec.AssetVars {
 			scope := descRoots[assetVar.TypeQN]
-			typeDef, ok := typeDefsByQN[descroot.TypeQN(scope.DescNS, assetVar.TypeQN.Name())]
+			typeDef, ok := typeDefsByQN[resolvedTypeQNs[assetVar.TypeQN]]
 			if !ok || typeDef.DescID != scope.DescRef.DescID || typeDef.ExprCK.IsEmpty() {
 				return fmt.Errorf("asset type definition does not exist or is not imported: %v", assetVar.TypeQN)
 			}

@@ -15,7 +15,6 @@ type API interface {
 	CreateDescription(context.Context, uniqsym.ADT) (descroot.RootRef, error)
 	RetrieveTypeIDs(context.Context) ([]identity.ADT, error)
 	CreateDec(context.Context, descroot.RootRef, typesig.SigSpec) (TypeRef, error)
-	CreateDecInTx(context.Context, tx.Conn, descroot.RootRef, typesig.SigSpec) (TypeRef, error)
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
 	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
 	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecRec, error)
@@ -23,7 +22,6 @@ type API interface {
 	RetrieveDecSnapByQN(context.Context, uniqsym.ADT) (DecSnap, error)
 	RetrieveDecSnapsByIDs(context.Context, []identity.ADT) ([]DecSnap, error)
 	CreateDef(context.Context, descroot.RootRef, symbol.ADT, ExprSpec) (TypeRef, error)
-	CreateDefInTx(context.Context, tx.Conn, descroot.RootRef, symbol.ADT, ExprSpec) (TypeRef, error)
 	ModifyDef(context.Context, descroot.RootRef, identity.ADT, ExprSpec) (DefSnap, error)
 	RetrieveDefByID(context.Context, identity.ADT) (DefRec, error)
 	RetrieveDefSnapByID(context.Context, identity.ADT) (DefSnap, error)
@@ -53,4 +51,11 @@ type ExprRepo interface {
 type SigRepo interface {
 	AddSig(context.Context, tx.Conn, contkey.ADT, typesig.SigRec) error
 	GetSigByCK(context.Context, tx.Conn, contkey.ADT) (typesig.SigRec, error)
+}
+
+
+// TxAPI exposes Type creation operations for orchestration that already owns a transaction.
+type TxAPI interface {
+	CreateDecInTx(context.Context, tx.Conn, descroot.RootRef, typesig.SigSpec) (TypeRef, error)
+	CreateDefInTx(context.Context, tx.Conn, descroot.RootRef, symbol.ADT, ExprSpec) (TypeRef, error)
 }

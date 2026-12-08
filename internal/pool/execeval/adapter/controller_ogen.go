@@ -20,15 +20,14 @@ type controllerOgen struct {
 	log *slog.Logger
 }
 
-type poolExecutionHandler interface {
+type PoolExecOgenHandler interface {
 	CreatePoolExecution(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecRootRef, error)
 	StepPoolExecution(context.Context, *ogenapi.PoolStepSpec) error
 	SpawnPoolExecution(context.Context, *ogenapi.PoolStepSpec) (*ogenapi.AnyExecRootRef, error)
 }
 
-type PoolExecutionOgenHandler interface{ poolExecutionHandler }
 
-var _ poolExecutionHandler = (*controllerOgen)(nil)
+var _ PoolExecOgenHandler = (*controllerOgen)(nil)
 
 func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{api: api, log: log.With(slog.String("name", "controllerOgen"))}

@@ -2,6 +2,9 @@ package bootstrap
 
 import (
 	"context"
+	"net/http"
+	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/labstack/echo/v5"
@@ -54,25 +57,26 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		t.Fatalf("resolve Echo server: %v", err)
 	}
 
-	routes := make(map[string]struct{}, len(server.Router().Routes()))
+	routes := make(map[string]struct{})
+	apiRouteCount := 0
 	for _, route := range server.Router().Routes() {
 		routes[route.Method+" "+route.Path] = struct{}{}
+		if strings.HasPrefix(route.Path, "/api/v1/") {
+			apiRouteCount++
+		}
+	}
+
+	if apiRouteCount != 1 {
+		t.Fatalf("registered %d API routes, want one Ogen catch-all route", apiRouteCount)
 	}
 
 	required := []string{
 		"GET /",
-		"GET /api/v1/processes/executions/:id",
-		"POST /api/v1/processes/executions/:id/steps",
-		"POST /api/v1/pools/executions",
-		"GET /api/v1/processes/declarations/:id",
-		"POST /api/v1/procs/descriptions/:descId/term-declarations",
-		"POST /api/v1/pools/descriptions/:descId/term-declarations",
-		"POST /api/v1/procs/descriptions",
-		"POST /api/v1/procs/descriptions/:descId/type-definitions",
-		"POST /api/v1/pools/descriptions",
-		"POST /api/v1/pools/descriptions/:descId/type-definitions",
-		"GET /api/v1/processes/types/:id",
-		"POST /api/v1/descriptions",
+		"GET /ssr/decs/:id",
+		"POST /ssr/types",
+		"GET /ssr/types",
+		"GET /ssr/types/:id",
+		echo.RouteAny + " /api/v1/*",
 	}
 	for _, route := range required {
 		if _, ok := routes[route]; !ok {
@@ -80,21 +84,12 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		}
 	}
 
-	legacy := []string{
-		"GET /api/v1/procs/:id",
-		"POST /api/v1/procs/:id/steps",
-		"POST /api/v1/types",
-		"GET /api/v1/types/:id",
-		"PATCH /api/v1/types/:id",
-	}
-	for _, route := range legacy {
-		if _, ok := routes[route]; ok {
-			t.Errorf("legacy application route %q is still registered", route)
-		}
-	}
+	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/api/v1/processes/executions/00000000000000000000", nil)
+	response := httptest.NewRecorder()
+	server.ServeHTTP(response, request)
 
-	if len(routes) != len(server.Router().Routes()) {
-		t.Fatal("application registered duplicate HTTP routes")
+	if response.Code != http.StatusNotImplemented {
+		t.Fatalf("unimplemented Ogen operation status = %d, want %d", response.Code, http.StatusNotImplemented)
 	}
 
 	if _, err := do.Invoke[app.Lifecycle](application.Container()); err != nil {

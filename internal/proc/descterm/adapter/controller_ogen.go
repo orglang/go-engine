@@ -21,7 +21,7 @@ type processTermHandler interface {
 	GetProcessDefinition(context.Context, ogenapi.GetProcessDefinitionParams) (*ogenapi.ProcTermDefinitionSpec, error)
 }
 
-type ProcessTermOgenHandler interface { processTermHandler }
+type ProcessTermOgenHandler interface{ processTermHandler }
 
 var _ processTermHandler = (*controllerOgen)(nil)
 

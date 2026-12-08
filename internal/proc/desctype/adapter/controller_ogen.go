@@ -23,7 +23,7 @@ type processTypeHandler interface {
 	ModifyProcessTypeDefinition(context.Context, *ogenapi.ProcTypeModifyTypeDefinitionRequest, ogenapi.ModifyProcessTypeDefinitionParams) (*ogenapi.ProcTypeDefSnap, error)
 }
 
-type ProcessTypeOgenHandler interface { processTypeHandler }
+type ProcessTypeOgenHandler interface{ processTypeHandler }
 
 var _ processTypeHandler = (*controllerOgen)(nil)
 

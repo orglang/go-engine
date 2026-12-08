@@ -118,7 +118,9 @@ func TestUnifiedReadAPI(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	if defSpec.TermName != qn.Sym() { t.Fatalf("Definition TermName = %v, want %v", defSpec.TermName, qn.Sym()) }
+	if defSpec.TermName != qn.Sym() {
+		t.Fatalf("Definition TermName = %v, want %v", defSpec.TermName, qn.Sym())
+	}
 	if _, ok := defSpec.Expr.(ExprCloseSpec); !ok {
 		t.Fatalf("Definition Expr = %T", defSpec.Expr)
 	}

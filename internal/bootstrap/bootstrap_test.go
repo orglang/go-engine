@@ -9,6 +9,7 @@ import (
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/app"
+	"orglang/go-engine/internal/app/web"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool"
@@ -34,6 +35,7 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		pool.Package,
 		proc.Package,
 		progadapter.Package,
+		web.Package,
 	)
 	if err != nil {
 		t.Fatalf("compose application: %v", err)

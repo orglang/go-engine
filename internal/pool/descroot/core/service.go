@@ -34,11 +34,27 @@ func (s *service) EditDesc(ctx context.Context, spec EditDescSpec) (descroot.Roo
 		return descroot.RootRef{}, err
 	}
 
-	rootRef := descroot.New()
+	var rootRef descroot.RootRef
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		rootRec := descroot.RootRec{DescRef: rootRef, DescNS: spec.DescNS}
-		if err := s.rootRepo.AddRec(txCtx, conn, rootRec); err != nil {
-			return fmt.Errorf("create Description root: %w", err)
+		rootRec, err := s.rootRepo.GetRecByNS(txCtx, conn, spec.DescNS)
+		if err != nil {
+			if !errors.Is(err, descroot.ErrDoesNotExist) {
+				return fmt.Errorf("retrieve Description root: %w", err)
+			}
+			rootRef = descroot.New()
+			rootRec = descroot.RootRec{DescRef: rootRef, DescNS: spec.DescNS}
+			if err := s.rootRepo.AddRec(txCtx, conn, rootRec); err != nil {
+				return fmt.Errorf("create Description root: %w", err)
+			}
+		} else {
+			rootRef = rootRec.DescRef
+			if hasChanges(spec) {
+				if err := s.rootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
+					return fmt.Errorf("advance Description revision: %w", err)
+				}
+				rootRef.DescRN = rootRef.DescRN.Next()
+				rootRec.DescRef = rootRef
+			}
 		}
 
 		for _, importSpec := range spec.Imports {
@@ -134,4 +150,12 @@ func validateNames(spec EditDescSpec) error {
 		importNames[importSpec.AliasName] = struct{}{}
 	}
 	return nil
+}
+
+func hasChanges(spec EditDescSpec) bool {
+	return len(spec.Imports) != 0 ||
+		len(spec.TypeDeclarations) != 0 ||
+		len(spec.TypeDefinitions) != 0 ||
+		len(spec.TermDeclarations) != 0 ||
+		len(spec.TermDefinitions) != 0
 }

@@ -28,7 +28,7 @@ func (r *repoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec
 		return err
 	}
 	if tag.RowsAffected() != 1 {
-		return fmt.Errorf("%w: %s", desctype.ErrDefAlreadyExists, rec.TypeID)
+		return desctype.ErrTypeMissingByID(rec.TypeID)
 	}
 	return nil
 }

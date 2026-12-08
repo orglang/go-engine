@@ -31,6 +31,6 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return newControllerEcho(api, renderer, logger), nil
+		return newControllerHTTP(api, renderer, logger), nil
 	}),
 )

@@ -94,7 +94,7 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 }
 
 func registerAPIRoutes(server *echo.Echo, handler ogenapi.Handler) error {
-	ogenServer, err := ogenapi.NewServer(handler)
+	ogenServer, err := ogenapi.NewServer(handler, ogenapi.WithErrorHandler(ogenErrorHandler))
 	if err != nil {
 		return err
 	}

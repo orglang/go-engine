@@ -53,3 +53,12 @@ func TestValidateNamesRejectsImportAliasCollision(t *testing.T) {
 		t.Fatal("expected import alias/local Type collision to be rejected")
 	}
 }
+
+func TestHasChanges(t *testing.T) {
+	if hasChanges(EditDescSpec{}) {
+		t.Fatal("empty edit must not advance an existing Description revision")
+	}
+	if !hasChanges(EditDescSpec{TypeDeclarations: []typesig.SigSpec{{TypeName: symbol.New("Channel")}}}) {
+		t.Fatal("edit with a Type Declaration must advance the Description revision")
+	}
+}

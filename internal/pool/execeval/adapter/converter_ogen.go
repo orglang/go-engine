@@ -1,6 +1,7 @@
 package adapter
 
 import (
+	"errors"
 	"fmt"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
@@ -14,6 +15,9 @@ import (
 )
 
 func poolStepSpecFromOgen(dto *ogenapi.PoolStepSpec) (execstep.StepSpec, error) {
+	if dto == nil {
+		return execstep.StepSpec{}, errors.New("pool execution step request is required")
+	}
 	if err := dto.Validate(); err != nil {
 		return execstep.StepSpec{}, err
 	}

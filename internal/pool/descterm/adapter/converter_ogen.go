@@ -101,7 +101,7 @@ func definitionSpecFromOgenPtr(dto *ogenapi.PoolTermDefinitionSpec) (descterm.Ex
 
 // DefinitionToOgen converts a domain definition to the Ogen transport model.
 func DefinitionToOgen(spec descterm.DefSpec) (ogenapi.PoolTermDefinitionSpec, error) {
-	return exprToOgen(spec.Expr)
+	return exprToOgen(spec.TermExpr)
 }
 
 func exprToOgen(spec descterm.ExprSpec) (ogenapi.PoolTermDefinitionSpec, error) {

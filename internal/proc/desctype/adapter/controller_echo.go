@@ -107,7 +107,7 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context, descIDText
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateDef(c.Request().Context(), descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, name, expr)
+	ref, err := h.api.CreateDef(c.Request().Context(), descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, desctype.DefSpec{TypeName: name, TypeExpr: expr})
 	if err != nil {
 		return typeOperationError(err)
 	}

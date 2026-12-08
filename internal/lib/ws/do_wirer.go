@@ -46,7 +46,7 @@ var Package = do.Package(
 			Handler:           handler,
 			ReadHeaderTimeout: 5 * time.Second,
 		}
-		resource := &httpServerResource{server: server, shutdownDone: make(chan struct{})}
+		resource := &httpServerResource{server: server, mux: mux, shutdownDone: make(chan struct{})}
 		if err := lifecycle.Append(app.Hook{OnStart: resource.start, OnStop: resource.Shutdown}); err != nil {
 			return nil, err
 		}
@@ -57,11 +57,6 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		mux, ok := resource.server.Handler.(http.Handler)
-		if !ok {
-			return nil, errors.New("HTTP server handler is not configured")
-		}
-		_ = mux
 		return resource.mux, nil
 	}),
 )

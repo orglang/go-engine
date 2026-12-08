@@ -133,7 +133,7 @@ func processDecRecToOgen(rec descterm.DecRec) *ogenapi.ProcDecSnap {
 func processDescRefToOgen(ref descroot.RootRef) ogenapi.AnyDescRootRef {
 	return ogenapi.AnyDescRootRef{
 		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ref.DescID)),
-		DescRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(ref.DescRN)),
+		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ref.DescRN)),
 	}
 }
 

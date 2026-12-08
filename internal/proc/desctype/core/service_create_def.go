@@ -9,7 +9,6 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
-	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/lib/tx"
 )
 

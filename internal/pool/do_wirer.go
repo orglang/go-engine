@@ -13,7 +13,7 @@ import (
 	"orglang/go-engine/internal/lib/wp"
 	descimpadapter "orglang/go-engine/internal/pool/descimp/adapter"
 	descrootadapter "orglang/go-engine/internal/pool/descroot/adapter"
-	descagg "orglang/go-engine/internal/pool/desc/core"
+	descagg "orglang/go-engine/internal/pool/descroot/core"
 	desctermcore "orglang/go-engine/internal/pool/descterm/core"
 	desctypecore "orglang/go-engine/internal/pool/desctype/core"
 	descterm "orglang/go-engine/internal/pool/descterm/adapter"

@@ -10,14 +10,6 @@ import (
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	"orglang/go-engine/internal/proc/execeval/core"
-	do.Lazy[ProcessExecutionOgenHandler](func(i do.Injector) (ProcessExecutionOgenHandler, error) {
-		controller, err := do.Invoke[*controllerOgen](i)
-		if err != nil {
-			return nil, err
-		}
-		return controller, nil
-	}),
-)
 
 // Package registers the process evaluation repository, service, and HTTP controllers.
 var Package = do.Package(
@@ -84,5 +76,12 @@ var Package = do.Package(
 			return nil, err
 		}
 		return newControllerOgen(api, logger), nil
+	}),
+	do.Lazy[ProcessExecutionOgenHandler](func(i do.Injector) (ProcessExecutionOgenHandler, error) {
+		controller, err := do.Invoke[*controllerOgen](i)
+		if err != nil {
+			return nil, err
+		}
+		return controller, nil
 	}),
 )

@@ -58,7 +58,7 @@ func New(
 	}
 }
 
- // NewFromInjector resolves the bounded-context adapters from the application
+// NewFromInjector resolves the bounded-context adapters from the application
  // container and composes them into the single Ogen handler.
 func NewFromInjector(i do.Injector) (*Handler, error) {
 	program, err := do.Invoke[proga.OgenHandler](i)

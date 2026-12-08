@@ -112,7 +112,7 @@ func (r *httpServerResource) start(ctx context.Context) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	listener, err := net.Listen("tcp", r.server.Addr)
+	listener, err := new(net.ListenConfig).Listen(ctx, "tcp", r.server.Addr)
 	if err != nil {
 		return fmt.Errorf("listen on %s: %w", r.server.Addr, err)
 	}

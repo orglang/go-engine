@@ -66,7 +66,7 @@ func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *oge
 		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.TermID)),
 		DescRef: ogenapi.AnyDescRootRef{
 			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.DescID)),
-			DescRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(termRef.DescRN)),
+			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(termRef.DescRN)),
 		},
 	}, nil
 }
@@ -96,7 +96,7 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.TermID)),
 		DescRef: ogenapi.AnyDescRootRef{
 			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.DescID)),
-			DescRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(termRef.DescRN)),
+			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(termRef.DescRN)),
 		},
 	}, nil
 }

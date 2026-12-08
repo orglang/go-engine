@@ -13,8 +13,8 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, termName symbol.ADT, spec ExprSpec) (TermRef, error) {
-	exprRec, err := ConvertSpecToRec(spec)
+func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec DefSpec) (TermRef, error) {
+	exprRec, err := ConvertSpecToRec(spec.Expr)
 	if err != nil {
 		return TermRef{}, err
 	}
@@ -29,7 +29,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, termN
 			return descroot.ErrConcurrentModification
 		}
 
-		termQN := root.DescNS.New(termName)
+		termQN := root.DescNS.New(spec.TermName)
 		termRec, err := s.termRepo.GetTermByQN(txCtx, conn, termQN)
 		missing := errors.Is(err, ErrTermMissing)
 		if err != nil && !missing {
@@ -60,7 +60,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, termN
 				return err
 			}
 		}
-		if err := s.exprRepo.AddExpr(txCtx, conn, spec); err != nil {
+		if err := s.exprRepo.AddExpr(txCtx, conn, spec.Expr); err != nil {
 			return err
 		}
 		result = TermRef{RootRef: nextRoot, TermID: termRec.TermID}

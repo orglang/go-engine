@@ -15,14 +15,6 @@ import (
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
-	do.Lazy[PoolExecutionOgenHandler](func(i do.Injector) (PoolExecutionOgenHandler, error) {
-		controller, err := do.Invoke[*controllerOgen](i)
-		if err != nil {
-			return nil, err
-		}
-		return controller, nil
-	}),
-)
 
 // Package registers the execution repository, service, broker and
 // inbound controller. Broker subscription and route registration are explicit
@@ -142,6 +134,13 @@ var Package = do.Package(
 			return nil, err
 		}
 		return NewExecRootDaoPgx(logger), nil
+	}),
+	do.Lazy[PoolExecutionOgenHandler](func(i do.Injector) (PoolExecutionOgenHandler, error) {
+		controller, err := do.Invoke[*controllerOgen](i)
+		if err != nil {
+			return nil, err
+		}
+		return controller, nil
 	}),
 )
 

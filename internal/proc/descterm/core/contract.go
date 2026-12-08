@@ -16,7 +16,7 @@ type API interface {
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
 	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
 	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecRec, error)
-	CreateDef(context.Context, descroot.RootRef, symbol.ADT, ExprSpec) (TermRef, error)
+	CreateDef(context.Context, descroot.RootRef, DefSpec) (TermRef, error)
 	RetrieveDefByID(context.Context, identity.ADT) (DefRec, error)
 	RetrieveDefSpecByID(context.Context, identity.ADT) (DefSpec, error)
 }

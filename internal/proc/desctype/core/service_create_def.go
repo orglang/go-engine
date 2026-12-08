@@ -37,7 +37,8 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 		if err != nil && !missing {
 			return err
 		}
-		if missing {
+		switch {
+		case missing:
 			typeRec = TypeRec{
 				RootRef: rootRef,
 				TypeID:  identity.New(),
@@ -45,9 +46,9 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 				SigCK:   option.None[contkey.ADT](),
 				ExprCK:  option.None[contkey.ADT](),
 			}
-		} else if typeRec.DescID != rootRef.DescID {
+		case typeRec.DescID != rootRef.DescID:
 			return fmt.Errorf("%w: %v belongs to another description", ErrTypeMissing, typeQN)
-		} else if !typeRec.ExprCK.IsEmpty() && typeRec.ExprCK.Get() == newCK {
+		case !typeRec.ExprCK.IsEmpty() && typeRec.ExprCK.Get() == newCK:
 			result = TypeRef{RootRef: rootRef, TypeID: typeRec.TypeID}
 			return nil
 		}

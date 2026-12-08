@@ -17,9 +17,9 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/lib/ws"
 	"orglang/go-engine/internal/pool"
-	"orglang/go-engine/internal/pool/execeval/adapter"
+	poolexecevaladapter "orglang/go-engine/internal/pool/execeval/adapter"
 	"orglang/go-engine/internal/proc"
-	"orglang/go-engine/internal/prog/adapter"
+	programadapter "orglang/go-engine/internal/prog/adapter"
 )
 
 // New builds the production application with samber/do. It prepares routes

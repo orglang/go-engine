@@ -7,6 +7,7 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/desctype/core"
+)
 
 var Package = do.Package(
 	do.Lazy[*repoPgx](func(i do.Injector) (*repoPgx, error) {

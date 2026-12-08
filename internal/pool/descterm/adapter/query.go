@@ -23,7 +23,6 @@ WHERE term_id = $2
 	AND desc_id = $3
 	`
 
-
 	selectDecBase = `
 SELECT term.term_id, term.desc_id, root.desc_rn, bind.bind_qn::text AS term_qn, term.sig_ck
 FROM pool_desc_terms AS term

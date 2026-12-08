@@ -78,7 +78,7 @@ var Package = do.Package(
 		}
 		return newControllerOgen(api, logger), nil
 	}),
-	do.Lazy[ProcessExecutionOgenHandler](func(i do.Injector) (ProcessExecutionOgenHandler, error) {
+	do.Lazy[ProcessExecOgenHandler](func(i do.Injector) (ProcessExecOgenHandler, error) {
 		controller, err := do.Invoke[*controllerOgen](i)
 		if err != nil {
 			return nil, err

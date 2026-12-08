@@ -193,7 +193,7 @@ func descRefToGenerated(ref descroot.RootRef) webapi.AnyDescRootRef {
 }
 func typeOperationError(err error) error {
 	switch {
-	case errors.Is(err, descroot.ErrConcurrentModification), errors.Is(err, desctype.ErrAlreadyExists), errors.Is(err, desctype.ErrDefAlreadyExists), errors.Is(err, desctype.ErrDefConcurrentModification):
+	case errors.Is(err, descroot.ErrConcurrentModification), errors.Is(err, desctype.ErrAlreadyExists):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	case errors.Is(err, descroot.ErrDoesNotExist), errors.Is(err, desctype.ErrTypeMissing), errors.Is(err, desctype.ErrDecMissing), errors.Is(err, desctype.ErrDefMissing):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())

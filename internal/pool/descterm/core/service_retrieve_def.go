@@ -24,6 +24,6 @@ func (s *service) RetrieveDefSpecByID(ctx context.Context, id identity.ADT) (Def
 		if err != nil {
 			return DefSpec{}, err
 		}
-		return DefSpec{TermName: defRec.TermQN.Sym(), Expr: exprSpec}, nil
+		return DefSpec{TermName: defRec.TermQN.Sym(), TermExpr: exprSpec}, nil
 	})
 }

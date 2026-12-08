@@ -5,6 +5,8 @@ import (
 	"errors"
 	"net/http"
 
+	"github.com/ogen-go/ogen/ogenerrors"
+
 	"orglang/go-engine/internal/adt/descroot"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
 	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
@@ -23,5 +25,5 @@ func ogenErrorHandler(ctx context.Context, w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	ogenapi.ErrorHandler(nil)(ctx, w, r, err)
+	ogenerrors.DefaultErrorHandler(ctx, w, r, err)
 }

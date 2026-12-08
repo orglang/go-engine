@@ -34,7 +34,8 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 		if err != nil && !missing {
 			return err
 		}
-		if missing {
+		switch {
+		case missing:
 			termRec = TermRec{
 				RootRef: rootRef,
 				TermID:  identity.New(),
@@ -42,9 +43,9 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 				SigCK:   option.None[contkey.ADT](),
 				ExprCK:  option.None[contkey.ADT](),
 			}
-		} else if termRec.DescID != rootRef.DescID {
+		case termRec.DescID != rootRef.DescID:
 			return fmt.Errorf("%w: %v belongs to another description", ErrTermMissing, termQN)
-		} else if !termRec.ExprCK.IsEmpty() && termRec.ExprCK.Get() == newCK {
+		case !termRec.ExprCK.IsEmpty() && termRec.ExprCK.Get() == newCK:
 			result = TermRef{RootRef: rootRef, TermID: termRec.TermID}
 			return nil
 		}

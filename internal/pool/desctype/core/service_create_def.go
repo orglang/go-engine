@@ -67,10 +67,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 		}
 		result = TypeRef{RootRef: nextRoot, TypeID: typeRec.TypeID}
 		defRec := DefRec{RootRef: result.RootRef, TypeID: result.TypeID, TypeQN: typeQN, ExprCK: newCK}
-		if typeRec.ExprCK.IsEmpty() {
-			return s.defRepo.SaveDef(txCtx, conn, defRec)
-		}
-		return s.defRepo.SetDef(txCtx, conn, defRec, typeRec.ExprCK.Get())
+		return s.defRepo.SaveDef(txCtx, conn, defRec)
 	})
 	if err != nil {
 		return TypeRef{}, err

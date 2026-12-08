@@ -10,6 +10,7 @@ import (
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	"orglang/go-engine/internal/proc/execeval/core"
+)
 
 // Package registers the process evaluation repository, service, and HTTP controllers.
 var Package = do.Package(

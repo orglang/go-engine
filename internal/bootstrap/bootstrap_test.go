@@ -2,6 +2,8 @@ package bootstrap
 
 import (
 	"context"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 
 	"github.com/labstack/echo/v5"
@@ -54,47 +56,17 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		t.Fatalf("resolve Echo server: %v", err)
 	}
 
-	routes := make(map[string]struct{}, len(server.Router().Routes()))
-	for _, route := range server.Router().Routes() {
-		routes[route.Method+" "+route.Path] = struct{}{}
+	routes := server.Router().Routes()
+	if len(routes) != 2 {
+		t.Fatalf("registered %d routes, want web home and one Ogen API route: %#v", len(routes), routes)
 	}
 
-	required := []string{
-		"GET /",
-		"GET /api/v1/processes/executions/:id",
-		"POST /api/v1/processes/executions/:id/steps",
-		"POST /api/v1/pools/executions",
-		"GET /api/v1/processes/declarations/:id",
-		"POST /api/v1/procs/descriptions/:descId/term-declarations",
-		"POST /api/v1/pools/descriptions/:descId/term-declarations",
-		"POST /api/v1/procs/descriptions",
-		"POST /api/v1/procs/descriptions/:descId/type-definitions",
-		"POST /api/v1/pools/descriptions",
-		"POST /api/v1/pools/descriptions/:descId/type-definitions",
-		"GET /api/v1/processes/types/:id",
-		"POST /api/v1/descriptions",
-	}
-	for _, route := range required {
-		if _, ok := routes[route]; !ok {
-			t.Errorf("application route %q was not registered", route)
-		}
-	}
+	request := httptest.NewRequest(http.MethodGet, "/api/v1/processes/executions/proc1", nil)
+	response := httptest.NewRecorder()
+	server.ServeHTTP(response, request)
 
-	legacy := []string{
-		"GET /api/v1/procs/:id",
-		"POST /api/v1/procs/:id/steps",
-		"POST /api/v1/types",
-		"GET /api/v1/types/:id",
-		"PATCH /api/v1/types/:id",
-	}
-	for _, route := range legacy {
-		if _, ok := routes[route]; ok {
-			t.Errorf("legacy application route %q is still registered", route)
-		}
-	}
-
-	if len(routes) != len(server.Router().Routes()) {
-		t.Fatal("application registered duplicate HTTP routes")
+	if response.Code != http.StatusNotImplemented {
+		t.Fatalf("unimplemented Ogen operation status = %d, want %d", response.Code, http.StatusNotImplemented)
 	}
 
 	if _, err := do.Invoke[app.Lifecycle](application.Container()); err != nil {

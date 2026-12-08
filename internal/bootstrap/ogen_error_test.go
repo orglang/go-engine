@@ -10,6 +10,8 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
 	procdesctype "orglang/go-engine/internal/proc/desctype/core"
+	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
+	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
 )
 
 func TestOgenErrorHandlerMapsConflicts(t *testing.T) {
@@ -17,7 +19,9 @@ func TestOgenErrorHandlerMapsConflicts(t *testing.T) {
 		name string
 		err  error
 	}{
-		{name: "concurrent modification", err: descroot.ErrConcurrentModification},
+		{name: "concurrent modification", err: errors.Join(errors.New("wrapped"), descroot.ErrConcurrentModification)},
+		{name: "duplicate pool type", err: pooldesctype.ErrAlreadyExists},
+		{name: "duplicate pool term", err: pooldescterm.ErrAlreadyExists},
 		{name: "duplicate process type", err: procdesctype.ErrAlreadyExists},
 		{name: "duplicate process term", err: procdescterm.ErrAlreadyExists},
 	}

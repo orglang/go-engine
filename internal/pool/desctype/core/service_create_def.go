@@ -13,8 +13,8 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name symbol.ADT, spec ExprSpec) (TypeRef, error) {
-	exprRec, err := ConvertSpecToRec(spec)
+func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec DefSpec) (TypeRef, error) {
+	exprRec, err := ConvertSpecToRec(spec.TypeExpr)
 	if err != nil {
 		return TypeRef{}, err
 	}
@@ -32,7 +32,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name 
 			return descroot.ErrConcurrentModification
 		}
 
-		typeQN := descroot.TypeQN(root.DescNS, name)
+		typeQN := descroot.TypeQN(root.DescNS, spec.TypeName)
 		typeRec, err := s.typeRepo.GetTypeByQN(txCtx, conn, typeQN)
 		missing := errors.Is(err, ErrTypeMissing)
 		if err != nil && !missing {
@@ -63,7 +63,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name 
 				return err
 			}
 		}
-		if err := s.exprRepo.AddExpr(txCtx, conn, spec); err != nil {
+		if err := s.exprRepo.AddExpr(txCtx, conn, spec.TypeExpr); err != nil {
 			return err
 		}
 		result = TypeRef{RootRef: nextRoot, TypeID: typeRec.TypeID}

@@ -29,7 +29,7 @@ func NewService(
 
 var _ API = (*service)(nil)
 
-func (s *service) CreateDescription(ctx context.Context, spec CreateDescriptionSpec) (descroot.RootRef, error) {
+func (s *service) EditDesc(ctx context.Context, spec EditDescSpec) (descroot.RootRef, error) {
 	if err := validateNames(spec); err != nil {
 		return descroot.RootRef{}, err
 	}
@@ -84,7 +84,7 @@ func (s *service) CreateDescription(ctx context.Context, spec CreateDescriptionS
 	return rootRef, nil
 }
 
-func validateNames(spec CreateDescriptionSpec) error {
+func validateNames(spec EditDescSpec) error {
 	typeNames := make(map[symbol.ADT]struct{})
 	termNames := make(map[symbol.ADT]struct{})
 	importNames := make(map[symbol.ADT]struct{})

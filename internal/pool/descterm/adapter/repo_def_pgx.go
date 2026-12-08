@@ -7,8 +7,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	identity contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/identity/core"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"

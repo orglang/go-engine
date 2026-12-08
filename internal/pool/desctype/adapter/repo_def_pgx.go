@@ -23,7 +23,7 @@ type defRow struct {
 }
 
 func (r *repoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec) error {
-	tag, err := conn.Pgx.Exec(ctx, `UPDATE pool_desc_types SET expr_ck=$1 WHERE type_id=$2 AND desc_id=$3 AND expr_ck IS NULL`, int64(rec.ExprCK), rec.TypeID.String(), rec.DescID.String())
+	tag, err := conn.Pgx.Exec(ctx, `UPDATE pool_desc_types SET expr_ck=$1 WHERE type_id=$2 AND desc_id=$3`, int64(rec.ExprCK), rec.TypeID.String(), rec.DescID.String())
 	if err != nil {
 		return err
 	}
@@ -33,16 +33,6 @@ func (r *repoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec
 	return nil
 }
 
-func (r *repoPgx) SetDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec, expected contkey.ADT) error {
-	tag, err := conn.Pgx.Exec(ctx, `UPDATE pool_desc_types SET expr_ck=$1 WHERE type_id=$2 AND desc_id=$3 AND expr_ck=$4`, int64(rec.ExprCK), rec.TypeID.String(), rec.DescID.String(), int64(expected))
-	if err != nil {
-		return err
-	}
-	if tag.RowsAffected() != 1 {
-		return desctype.ErrDefConcurrentModification
-	}
-	return nil
-}
 
 func (r *repoPgx) GetDefByRef(ctx context.Context, conn tx.Conn, ref desctype.TypeRef) (desctype.DefRec, error) {
 	if ref.TypeID.IsEmpty() {

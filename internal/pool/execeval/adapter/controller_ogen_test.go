@@ -8,6 +8,7 @@ import (
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
@@ -77,7 +78,7 @@ func TestControllerOgenCreatePoolExecution(t *testing.T) {
 	if got := len(api.runSpec.AssetVars); got != 0 {
 		t.Fatalf("asset vars = %d, want 0", got)
 	}
-	if api.runSpec.TermQN != "pool.term" || api.runSpec.LiabVar.ChnlPH != "liab" {
+	if uniqsym.ConvertToString(api.runSpec.TermQN) != "pool.term" || api.runSpec.LiabVar.ChnlPH != "liab" {
 		t.Fatalf("Run() received unexpected converted spec: %#v", api.runSpec)
 	}
 }

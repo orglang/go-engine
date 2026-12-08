@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/labstack/echo/v5"
@@ -56,9 +57,31 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		t.Fatalf("resolve Echo server: %v", err)
 	}
 
-	routes := server.Router().Routes()
-	if len(routes) != 2 {
-		t.Fatalf("registered %d routes, want web home and one Ogen API route: %#v", len(routes), routes)
+	routes := make(map[string]struct{})
+	apiRouteCount := 0
+	for _, route := range server.Router().Routes() {
+		routes[route.Method+" "+route.Path] = struct{}{}
+		if strings.HasPrefix(route.Path, "/api/v1/") {
+			apiRouteCount++
+		}
+	}
+
+	if apiRouteCount != 1 {
+		t.Fatalf("registered %d API routes, want one Ogen catch-all route", apiRouteCount)
+	}
+
+	required := []string{
+		"GET /",
+		"GET /ssr/decs/:id",
+		"POST /ssr/types",
+		"GET /ssr/types",
+		"GET /ssr/types/:id",
+		echo.RouteAny + " /api/v1/*",
+	}
+	for _, route := range required {
+		if _, ok := routes[route]; !ok {
+			t.Errorf("application route %q was not registered", route)
+		}
 	}
 
 	request := httptest.NewRequest(http.MethodGet, "/api/v1/processes/executions/proc1", nil)

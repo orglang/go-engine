@@ -13,7 +13,7 @@ func (s *service) RetrieveDefByID(ctx context.Context, id identity.ADT) (DefRec,
 	})
 }
 
-// RetrieveDefSpecByID loads the Definition payload for presentation.
+// RetrieveDefSpecByID loads the self-contained Definition specification.
 func (s *service) RetrieveDefSpecByID(ctx context.Context, id identity.ADT) (DefSpec, error) {
 	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, txConn tx.Conn) (DefSpec, error) {
 		defRec, err := s.defRepo.GetDefByRef(txCtx, txConn, TermRef{TermID: id})
@@ -24,6 +24,6 @@ func (s *service) RetrieveDefSpecByID(ctx context.Context, id identity.ADT) (Def
 		if err != nil {
 			return DefSpec{}, err
 		}
-		return DefSpec{Expr: exprSpec}, nil
+		return DefSpec{TermName: defRec.TermQN.Sym(), Expr: exprSpec}, nil
 	})
 }

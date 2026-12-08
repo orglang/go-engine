@@ -24,7 +24,7 @@ func poolSigSpecToOgen(sig typesig.SigRec) ogenapi.PoolTypeSigSpec {
 func descRefToOgen(ref descroot.RootRef) ogenapi.AnyDescRootRef {
 	return ogenapi.AnyDescRootRef{
 		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ref.DescID)),
-		DescRn: ogenapi.AnySeqnum(ref.DescRN),
+		DescRn: ogenapi.AnyRevnum(ref.DescRN),
 	}
 }
 

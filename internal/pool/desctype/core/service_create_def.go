@@ -40,7 +40,8 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name 
 		}
 		if missing {
 			typeRec = TypeRec{
-				TypeRef: TypeRef{RootRef: rootRef, TypeID: identity.New()},
+				RootRef: rootRef,
+				TypeID:  identity.New(),
 				TypeQN:  typeQN,
 				SigCK:   option.None[contkey.ADT](),
 				ExprCK:  option.None[contkey.ADT](),
@@ -66,7 +67,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, name 
 			return err
 		}
 		result = TypeRef{RootRef: nextRoot, TypeID: typeRec.TypeID}
-		defRec := DefRec{TypeRef: result, TypeQN: typeQN, ExprCK: newCK}
+		defRec := DefRec{RootRef: result.RootRef, TypeID: result.TypeID, TypeQN: typeQN, ExprCK: newCK}
 		if typeRec.ExprCK.IsEmpty() {
 			return s.defRepo.SaveDef(txCtx, conn, defRec)
 		}

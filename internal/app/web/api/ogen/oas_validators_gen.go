@@ -26,17 +26,6 @@ func (s *AnyDescRootRef) Validate() error {
 			Error: err,
 		})
 	}
-	if err := func() error {
-		if err := s.DescRn.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "desc_rn",
-			Error: err,
-		})
-	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
@@ -156,17 +145,6 @@ func (s *AnyExecRootRef) Validate() error {
 			Error: err,
 		})
 	}
-	if err := func() error {
-		if err := s.ExecRn.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "exec_rn",
-			Error: err,
-		})
-	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
@@ -189,24 +167,6 @@ func (s AnyIdentity) Validate() error {
 		MaxNumericSet: false,
 	}).Validate(string(alias)); err != nil {
 		return errors.Wrap(err, "string")
-	}
-	return nil
-}
-
-func (s AnySeqnum) Validate() error {
-	alias := (int64)(s)
-	if err := (validate.Int{
-		MinSet:        true,
-		Min:           1,
-		MaxSet:        false,
-		Max:           0,
-		MinExclusive:  false,
-		MaxExclusive:  false,
-		MultipleOfSet: false,
-		MultipleOf:    0,
-		Pattern:       nil,
-	}).Validate(int64(alias)); err != nil {
-		return errors.Wrap(err, "int")
 	}
 	return nil
 }

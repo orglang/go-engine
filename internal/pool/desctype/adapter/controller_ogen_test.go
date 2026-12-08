@@ -96,7 +96,7 @@ func TestControllerOgenCreatePoolTypeDeclarationUsesOgenDTO(t *testing.T) {
 		},
 	}, ogenapi.CreatePoolTypeDeclarationParams{
 		DescId: ogenapi.AnyIdentity(identity.ConvertToString(descID)),
-		Rn:     ogenapi.AnySeqnum(4),
+		Rn:     ogenapi.AnyRevnum(4),
 	})
 	if err != nil {
 		t.Fatalf("CreatePoolTypeDeclaration() error = %v", err)
@@ -104,7 +104,7 @@ func TestControllerOgenCreatePoolTypeDeclarationUsesOgenDTO(t *testing.T) {
 	if string(api.createdSignature.TypeName) != "Currency" || len(api.createdSignature.Vars) != 1 || string(api.createdSignature.Vars[0].Name) != "Amount" {
 		t.Fatalf("CreateDec() signature = %#v", api.createdSignature)
 	}
-	if got.TypeID != ogenapi.AnyIdentity(identity.ConvertToString(typeID)) || got.DescRef.DescRn != ogenapi.AnySeqnum(4) {
+	if got.TypeID != ogenapi.AnyIdentity(identity.ConvertToString(typeID)) || got.DescRef.DescRn != ogenapi.AnyRevnum(4) {
 		t.Fatalf("unexpected declaration response: %#v", got)
 	}
 }
@@ -126,7 +126,7 @@ func TestControllerOgenGetPoolTypeDefinitionUsesOgenDTO(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetPoolTypeDefinition() error = %v", err)
 	}
-	if got.TypeID != ogenapi.AnyIdentity(identity.ConvertToString(typeID)) || got.DescRef.DescRn != ogenapi.AnySeqnum(7) {
+	if got.TypeID != ogenapi.AnyIdentity(identity.ConvertToString(typeID)) || got.DescRef.DescRn != ogenapi.AnyRevnum(7) {
 		t.Fatalf("unexpected definition snapshot: %#v", got)
 	}
 	if got.Expr == nil || got.Expr.OneOf.Type != ogenapi.PoolTypeOneSpecPoolTypeExprSpecSum {
@@ -150,7 +150,6 @@ func TestControllerOgenRejectsNilRequests(t *testing.T) {
 		t.Fatal("ModifyPoolTypeDefinition(nil) error = nil, want error")
 	}
 }
-
 
 func TestPoolTypeExprOgenRoundTrip(t *testing.T) {
 	procQN, err := uniqsym.ConvertFromString("acme.process")
@@ -178,7 +177,7 @@ func TestPoolTypeExprOgenRoundTrip(t *testing.T) {
 				ProcQNs: []uniqsym.ADT{procQN},
 				ContExpr: desctype.DownSpec{
 					ContExpr: desctype.WithSpec{
-						ProcQNs: []uniqsym.ADT{procQN, linkedTypeQN},
+						ProcQNs:  []uniqsym.ADT{procQN, linkedTypeQN},
 						ContExpr: desctype.OneSpec{},
 					},
 				},

@@ -12,7 +12,7 @@ type AnyContkey int64
 // Ref: #/components/schemas/Any.Desc.RootRef
 type AnyDescRootRef struct {
 	DescID AnyIdentity `json:"desc_id"`
-	DescRn AnySeqnum   `json:"desc_rn"`
+	DescRn AnyRevnum   `json:"desc_rn"`
 }
 
 // GetDescID returns the value of DescID.
@@ -21,7 +21,7 @@ func (s *AnyDescRootRef) GetDescID() AnyIdentity {
 }
 
 // GetDescRn returns the value of DescRn.
-func (s *AnyDescRootRef) GetDescRn() AnySeqnum {
+func (s *AnyDescRootRef) GetDescRn() AnyRevnum {
 	return s.DescRn
 }
 
@@ -31,7 +31,7 @@ func (s *AnyDescRootRef) SetDescID(val AnyIdentity) {
 }
 
 // SetDescRn sets the value of DescRn.
-func (s *AnyDescRootRef) SetDescRn(val AnySeqnum) {
+func (s *AnyDescRootRef) SetDescRn(val AnyRevnum) {
 	s.DescRn = val
 }
 
@@ -102,7 +102,7 @@ func (s *AnyEvalVarSpec) SetTermQn(val AnyUniqsym) {
 // Ref: #/components/schemas/Any.Exec.RootRef
 type AnyExecRootRef struct {
 	ExecID AnyIdentity `json:"exec_id"`
-	ExecRn AnySeqnum   `json:"exec_rn"`
+	ExecRn AnyRevnum   `json:"exec_rn"`
 }
 
 // GetExecID returns the value of ExecID.
@@ -111,7 +111,7 @@ func (s *AnyExecRootRef) GetExecID() AnyIdentity {
 }
 
 // GetExecRn returns the value of ExecRn.
-func (s *AnyExecRootRef) GetExecRn() AnySeqnum {
+func (s *AnyExecRootRef) GetExecRn() AnyRevnum {
 	return s.ExecRn
 }
 
@@ -121,13 +121,13 @@ func (s *AnyExecRootRef) SetExecID(val AnyIdentity) {
 }
 
 // SetExecRn sets the value of ExecRn.
-func (s *AnyExecRootRef) SetExecRn(val AnySeqnum) {
+func (s *AnyExecRootRef) SetExecRn(val AnyRevnum) {
 	s.ExecRn = val
 }
 
 type AnyIdentity string
 
-type AnySeqnum int64
+type AnyRevnum int64
 
 type AnySymbol string
 
@@ -208,38 +208,38 @@ func (s CreateDescriptionReq) Read(p []byte) (n int, err error) {
 	return s.Data.Read(p)
 }
 
-// NewOptAnySeqnum returns new OptAnySeqnum with value set to v.
-func NewOptAnySeqnum(v AnySeqnum) OptAnySeqnum {
-	return OptAnySeqnum{
+// NewOptAnyRevnum returns new OptAnyRevnum with value set to v.
+func NewOptAnyRevnum(v AnyRevnum) OptAnyRevnum {
+	return OptAnyRevnum{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptAnySeqnum is optional AnySeqnum.
-type OptAnySeqnum struct {
-	Value AnySeqnum
+// OptAnyRevnum is optional AnyRevnum.
+type OptAnyRevnum struct {
+	Value AnyRevnum
 	Set   bool
 }
 
-// IsSet returns true if OptAnySeqnum was set.
-func (o OptAnySeqnum) IsSet() bool { return o.Set }
+// IsSet returns true if OptAnyRevnum was set.
+func (o OptAnyRevnum) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptAnySeqnum) Reset() {
-	var v AnySeqnum
+func (o *OptAnyRevnum) Reset() {
+	var v AnyRevnum
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptAnySeqnum) SetTo(v AnySeqnum) {
+func (o *OptAnyRevnum) SetTo(v AnyRevnum) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptAnySeqnum) Get() (v AnySeqnum, ok bool) {
+func (o OptAnyRevnum) Get() (v AnyRevnum, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -247,7 +247,7 @@ func (o OptAnySeqnum) Get() (v AnySeqnum, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptAnySeqnum) Or(d AnySeqnum) AnySeqnum {
+func (o OptAnyRevnum) Or(d AnyRevnum) AnyRevnum {
 	if v, ok := o.Get(); ok {
 		return v
 	}

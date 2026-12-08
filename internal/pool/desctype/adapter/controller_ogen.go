@@ -57,9 +57,6 @@ func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *oge
 	if req == nil {
 		return nil, errors.New("pool type declaration request is required")
 	}
-	if err := validatePoolTypeRevision(params.Rn); err != nil {
-		return nil, err
-	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
 		return nil, err
@@ -84,9 +81,6 @@ func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *oge
 func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogenapi.PoolCreateTypeDefinitionRequest, params ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.PoolCreateTypeDefinitionResponse, error) {
 	if req == nil {
 		return nil, errors.New("pool type definition request is required")
-	}
-	if err := validatePoolTypeRevision(params.Rn); err != nil {
-		return nil, err
 	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
@@ -116,9 +110,6 @@ func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogen
 func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogenapi.PoolTypeModifyTypeDefinitionRequest, params ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error) {
 	if req == nil {
 		return nil, errors.New("pool type definition modification request is required")
-	}
-	if err := validatePoolTypeRevision(params.Rn); err != nil {
-		return nil, err
 	}
 	id, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
@@ -181,11 +172,4 @@ func poolTypeDefSnapToOgen(snap desctype.DefSnap) (*ogenapi.PoolTypeDefSnap, err
 		DescRef: descRefToOgen(snap.RootRef),
 		Expr:    expr,
 	}, nil
-}
-
-func validatePoolTypeRevision(rn ogenapi.AnySeqnum) error {
-	if rn < 1 {
-		return errors.New("revision must be positive")
-	}
-	return nil
 }

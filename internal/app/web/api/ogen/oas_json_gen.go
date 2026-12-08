@@ -554,17 +554,17 @@ func (s *AnyIdentity) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes AnySeqnum as json.
-func (s AnySeqnum) Encode(e *jx.Encoder) {
+// Encode encodes AnyRevnum as json.
+func (s AnyRevnum) Encode(e *jx.Encoder) {
 	unwrapped := int64(s)
 
 	e.Int64(unwrapped)
 }
 
-// Decode decodes AnySeqnum from json.
-func (s *AnySeqnum) Decode(d *jx.Decoder) error {
+// Decode decodes AnyRevnum from json.
+func (s *AnyRevnum) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode AnySeqnum to nil")
+		return errors.New("invalid: unable to decode AnyRevnum to nil")
 	}
 	var unwrapped int64
 	if err := func() error {
@@ -577,19 +577,19 @@ func (s *AnySeqnum) Decode(d *jx.Decoder) error {
 	}(); err != nil {
 		return errors.Wrap(err, "alias")
 	}
-	*s = AnySeqnum(unwrapped)
+	*s = AnyRevnum(unwrapped)
 	return nil
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s AnySeqnum) MarshalJSON() ([]byte, error) {
+func (s AnyRevnum) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AnySeqnum) UnmarshalJSON(data []byte) error {
+func (s *AnyRevnum) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -971,18 +971,18 @@ func (s *AnyUniqsym) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes AnySeqnum as json.
-func (o OptAnySeqnum) Encode(e *jx.Encoder) {
+// Encode encodes AnyRevnum as json.
+func (o OptAnyRevnum) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
 	o.Value.Encode(e)
 }
 
-// Decode decodes AnySeqnum from json.
-func (o *OptAnySeqnum) Decode(d *jx.Decoder) error {
+// Decode decodes AnyRevnum from json.
+func (o *OptAnyRevnum) Decode(d *jx.Decoder) error {
 	if o == nil {
-		return errors.New("invalid: unable to decode OptAnySeqnum to nil")
+		return errors.New("invalid: unable to decode OptAnyRevnum to nil")
 	}
 	o.Set = true
 	if err := o.Value.Decode(d); err != nil {
@@ -992,7 +992,7 @@ func (o *OptAnySeqnum) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s OptAnySeqnum) MarshalJSON() ([]byte, error) {
+func (s OptAnyRevnum) MarshalJSON() ([]byte, error) {
 	if !s.Set {
 		return []byte("null"), nil
 	}
@@ -1002,9 +1002,9 @@ func (s OptAnySeqnum) MarshalJSON() ([]byte, error) {
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAnySeqnum) UnmarshalJSON(data []byte) error {
+func (s *OptAnyRevnum) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
-		*s = OptAnySeqnum{}
+		*s = OptAnyRevnum{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)

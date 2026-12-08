@@ -17,7 +17,7 @@ import (
 // CreatePoolTermDeclarationParams is parameters of createPoolTermDeclaration operation.
 type CreatePoolTermDeclarationParams struct {
 	DescId AnyIdentity
-	Rn     AnySeqnum
+	Rn     AnyRevnum
 }
 
 func unpackCreatePoolTermDeclarationParams(packed middleware.Parameters) (params CreatePoolTermDeclarationParams) {
@@ -33,7 +33,7 @@ func unpackCreatePoolTermDeclarationParams(packed middleware.Parameters) (params
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -127,17 +127,9 @@ func decodeCreatePoolTermDeclarationParams(args [1]string, argsEscaped bool, r *
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -157,7 +149,7 @@ func decodeCreatePoolTermDeclarationParams(args [1]string, argsEscaped bool, r *
 // CreatePoolTermDefinitionParams is parameters of createPoolTermDefinition operation.
 type CreatePoolTermDefinitionParams struct {
 	DescId AnyIdentity
-	Rn     AnySeqnum
+	Rn     AnyRevnum
 }
 
 func unpackCreatePoolTermDefinitionParams(packed middleware.Parameters) (params CreatePoolTermDefinitionParams) {
@@ -173,7 +165,7 @@ func unpackCreatePoolTermDefinitionParams(packed middleware.Parameters) (params 
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -267,17 +259,9 @@ func decodeCreatePoolTermDefinitionParams(args [1]string, argsEscaped bool, r *h
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -297,7 +281,7 @@ func decodeCreatePoolTermDefinitionParams(args [1]string, argsEscaped bool, r *h
 // CreatePoolTypeDeclarationParams is parameters of createPoolTypeDeclaration operation.
 type CreatePoolTypeDeclarationParams struct {
 	DescId AnyIdentity
-	Rn     AnySeqnum
+	Rn     AnyRevnum
 }
 
 func unpackCreatePoolTypeDeclarationParams(packed middleware.Parameters) (params CreatePoolTypeDeclarationParams) {
@@ -313,7 +297,7 @@ func unpackCreatePoolTypeDeclarationParams(packed middleware.Parameters) (params
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -407,17 +391,9 @@ func decodeCreatePoolTypeDeclarationParams(args [1]string, argsEscaped bool, r *
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -437,7 +413,7 @@ func decodeCreatePoolTypeDeclarationParams(args [1]string, argsEscaped bool, r *
 // CreatePoolTypeDefinitionParams is parameters of createPoolTypeDefinition operation.
 type CreatePoolTypeDefinitionParams struct {
 	DescId AnyIdentity
-	Rn     AnySeqnum
+	Rn     AnyRevnum
 }
 
 func unpackCreatePoolTypeDefinitionParams(packed middleware.Parameters) (params CreatePoolTypeDefinitionParams) {
@@ -453,7 +429,7 @@ func unpackCreatePoolTypeDefinitionParams(packed middleware.Parameters) (params 
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -547,17 +523,9 @@ func decodeCreatePoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *h
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -577,7 +545,7 @@ func decodeCreatePoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *h
 // CreateProcessTermDeclarationParams is parameters of createProcessTermDeclaration operation.
 type CreateProcessTermDeclarationParams struct {
 	DescId AnyIdentity
-	Rn     AnySeqnum
+	Rn     AnyRevnum
 }
 
 func unpackCreateProcessTermDeclarationParams(packed middleware.Parameters) (params CreateProcessTermDeclarationParams) {
@@ -593,7 +561,7 @@ func unpackCreateProcessTermDeclarationParams(packed middleware.Parameters) (par
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -687,17 +655,9 @@ func decodeCreateProcessTermDeclarationParams(args [1]string, argsEscaped bool, 
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -717,7 +677,7 @@ func decodeCreateProcessTermDeclarationParams(args [1]string, argsEscaped bool, 
 // CreateProcessTermDefinitionParams is parameters of createProcessTermDefinition operation.
 type CreateProcessTermDefinitionParams struct {
 	DescId AnyIdentity
-	Rn     AnySeqnum
+	Rn     AnyRevnum
 }
 
 func unpackCreateProcessTermDefinitionParams(packed middleware.Parameters) (params CreateProcessTermDefinitionParams) {
@@ -733,7 +693,7 @@ func unpackCreateProcessTermDefinitionParams(packed middleware.Parameters) (para
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -827,17 +787,9 @@ func decodeCreateProcessTermDefinitionParams(args [1]string, argsEscaped bool, r
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -857,7 +809,7 @@ func decodeCreateProcessTermDefinitionParams(args [1]string, argsEscaped bool, r
 // CreateProcessTypeDeclarationParams is parameters of createProcessTypeDeclaration operation.
 type CreateProcessTypeDeclarationParams struct {
 	DescId AnyIdentity
-	Rn     AnySeqnum
+	Rn     AnyRevnum
 }
 
 func unpackCreateProcessTypeDeclarationParams(packed middleware.Parameters) (params CreateProcessTypeDeclarationParams) {
@@ -873,7 +825,7 @@ func unpackCreateProcessTypeDeclarationParams(packed middleware.Parameters) (par
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -967,17 +919,9 @@ func decodeCreateProcessTypeDeclarationParams(args [1]string, argsEscaped bool, 
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -997,7 +941,7 @@ func decodeCreateProcessTypeDeclarationParams(args [1]string, argsEscaped bool, 
 // CreateProcessTypeDefinitionParams is parameters of createProcessTypeDefinition operation.
 type CreateProcessTypeDefinitionParams struct {
 	DescId AnyIdentity
-	Rn     AnySeqnum
+	Rn     AnyRevnum
 }
 
 func unpackCreateProcessTypeDefinitionParams(packed middleware.Parameters) (params CreateProcessTypeDefinitionParams) {
@@ -1013,7 +957,7 @@ func unpackCreateProcessTypeDefinitionParams(packed middleware.Parameters) (para
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -1107,17 +1051,9 @@ func decodeCreateProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -1137,7 +1073,7 @@ func decodeCreateProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r
 // ExtendPoolDefinitionParams is parameters of extendPoolDefinition operation.
 type ExtendPoolDefinitionParams struct {
 	ID AnyIdentity
-	Rn AnySeqnum
+	Rn AnyRevnum
 }
 
 func unpackExtendPoolDefinitionParams(packed middleware.Parameters) (params ExtendPoolDefinitionParams) {
@@ -1153,7 +1089,7 @@ func unpackExtendPoolDefinitionParams(packed middleware.Parameters) (params Exte
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -1247,17 +1183,9 @@ func decodeExtendPoolDefinitionParams(args [1]string, argsEscaped bool, r *http.
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -1277,7 +1205,7 @@ func decodeExtendPoolDefinitionParams(args [1]string, argsEscaped bool, r *http.
 // ExtendProcessDefinitionParams is parameters of extendProcessDefinition operation.
 type ExtendProcessDefinitionParams struct {
 	ID AnyIdentity
-	Rn AnySeqnum
+	Rn AnyRevnum
 }
 
 func unpackExtendProcessDefinitionParams(packed middleware.Parameters) (params ExtendProcessDefinitionParams) {
@@ -1293,7 +1221,7 @@ func unpackExtendProcessDefinitionParams(packed middleware.Parameters) (params E
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -1387,17 +1315,9 @@ func decodeExtendProcessDefinitionParams(args [1]string, argsEscaped bool, r *ht
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -1417,7 +1337,7 @@ func decodeExtendProcessDefinitionParams(args [1]string, argsEscaped bool, r *ht
 // GetPoolAssociatedDeclarationParams is parameters of getPoolAssociatedDeclaration operation.
 type GetPoolAssociatedDeclarationParams struct {
 	ID AnyIdentity
-	Rn OptAnySeqnum `json:",omitempty,omitzero"`
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
 }
 
 func unpackGetPoolAssociatedDeclarationParams(packed middleware.Parameters) (params GetPoolAssociatedDeclarationParams) {
@@ -1434,7 +1354,7 @@ func unpackGetPoolAssociatedDeclarationParams(packed middleware.Parameters) (par
 			In:   "query",
 		}
 		if v, ok := packed[key]; ok {
-			params.Rn = v.(OptAnySeqnum)
+			params.Rn = v.(OptAnyRevnum)
 		}
 	}
 	return params
@@ -1512,7 +1432,7 @@ func decodeGetPoolAssociatedDeclarationParams(args [1]string, argsEscaped bool, 
 
 		if err := q.HasParam(cfg); err == nil {
 			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotRnVal AnySeqnum
+				var paramsDotRnVal AnyRevnum
 				if err := func() error {
 					var paramsDotRnValVal int64
 					if err := func() error {
@@ -1531,7 +1451,7 @@ func decodeGetPoolAssociatedDeclarationParams(args [1]string, argsEscaped bool, 
 					}(); err != nil {
 						return err
 					}
-					paramsDotRnVal = AnySeqnum(paramsDotRnValVal)
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
 					return nil
 				}(); err != nil {
 					return err
@@ -1539,21 +1459,6 @@ func decodeGetPoolAssociatedDeclarationParams(args [1]string, argsEscaped bool, 
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if value, ok := params.Rn.Get(); ok {
-					if err := func() error {
-						if err := value.Validate(); err != nil {
-							return err
-						}
-						return nil
-					}(); err != nil {
-						return err
-					}
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		}
@@ -1571,7 +1476,7 @@ func decodeGetPoolAssociatedDeclarationParams(args [1]string, argsEscaped bool, 
 // GetPoolDefinitionParams is parameters of getPoolDefinition operation.
 type GetPoolDefinitionParams struct {
 	ID AnyIdentity
-	Rn OptAnySeqnum `json:",omitempty,omitzero"`
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
 }
 
 func unpackGetPoolDefinitionParams(packed middleware.Parameters) (params GetPoolDefinitionParams) {
@@ -1588,7 +1493,7 @@ func unpackGetPoolDefinitionParams(packed middleware.Parameters) (params GetPool
 			In:   "query",
 		}
 		if v, ok := packed[key]; ok {
-			params.Rn = v.(OptAnySeqnum)
+			params.Rn = v.(OptAnyRevnum)
 		}
 	}
 	return params
@@ -1666,7 +1571,7 @@ func decodeGetPoolDefinitionParams(args [1]string, argsEscaped bool, r *http.Req
 
 		if err := q.HasParam(cfg); err == nil {
 			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotRnVal AnySeqnum
+				var paramsDotRnVal AnyRevnum
 				if err := func() error {
 					var paramsDotRnValVal int64
 					if err := func() error {
@@ -1685,7 +1590,7 @@ func decodeGetPoolDefinitionParams(args [1]string, argsEscaped bool, r *http.Req
 					}(); err != nil {
 						return err
 					}
-					paramsDotRnVal = AnySeqnum(paramsDotRnValVal)
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
 					return nil
 				}(); err != nil {
 					return err
@@ -1693,21 +1598,6 @@ func decodeGetPoolDefinitionParams(args [1]string, argsEscaped bool, r *http.Req
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if value, ok := params.Rn.Get(); ok {
-					if err := func() error {
-						if err := value.Validate(); err != nil {
-							return err
-						}
-						return nil
-					}(); err != nil {
-						return err
-					}
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		}
@@ -1805,7 +1695,7 @@ func decodeGetPoolTypeDeclarationParams(args [1]string, argsEscaped bool, r *htt
 // GetPoolTypeDefinitionParams is parameters of getPoolTypeDefinition operation.
 type GetPoolTypeDefinitionParams struct {
 	ID AnyIdentity
-	Rn OptAnySeqnum `json:",omitempty,omitzero"`
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
 }
 
 func unpackGetPoolTypeDefinitionParams(packed middleware.Parameters) (params GetPoolTypeDefinitionParams) {
@@ -1822,7 +1712,7 @@ func unpackGetPoolTypeDefinitionParams(packed middleware.Parameters) (params Get
 			In:   "query",
 		}
 		if v, ok := packed[key]; ok {
-			params.Rn = v.(OptAnySeqnum)
+			params.Rn = v.(OptAnyRevnum)
 		}
 	}
 	return params
@@ -1900,7 +1790,7 @@ func decodeGetPoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *http
 
 		if err := q.HasParam(cfg); err == nil {
 			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotRnVal AnySeqnum
+				var paramsDotRnVal AnyRevnum
 				if err := func() error {
 					var paramsDotRnValVal int64
 					if err := func() error {
@@ -1919,7 +1809,7 @@ func decodeGetPoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *http
 					}(); err != nil {
 						return err
 					}
-					paramsDotRnVal = AnySeqnum(paramsDotRnValVal)
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
 					return nil
 				}(); err != nil {
 					return err
@@ -1927,21 +1817,6 @@ func decodeGetPoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *http
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if value, ok := params.Rn.Get(); ok {
-					if err := func() error {
-						if err := value.Validate(); err != nil {
-							return err
-						}
-						return nil
-					}(); err != nil {
-						return err
-					}
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		}
@@ -1959,7 +1834,7 @@ func decodeGetPoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *http
 // GetProcessAssociatedDeclarationParams is parameters of getProcessAssociatedDeclaration operation.
 type GetProcessAssociatedDeclarationParams struct {
 	ID AnyIdentity
-	Rn OptAnySeqnum `json:",omitempty,omitzero"`
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
 }
 
 func unpackGetProcessAssociatedDeclarationParams(packed middleware.Parameters) (params GetProcessAssociatedDeclarationParams) {
@@ -1976,7 +1851,7 @@ func unpackGetProcessAssociatedDeclarationParams(packed middleware.Parameters) (
 			In:   "query",
 		}
 		if v, ok := packed[key]; ok {
-			params.Rn = v.(OptAnySeqnum)
+			params.Rn = v.(OptAnyRevnum)
 		}
 	}
 	return params
@@ -2054,7 +1929,7 @@ func decodeGetProcessAssociatedDeclarationParams(args [1]string, argsEscaped boo
 
 		if err := q.HasParam(cfg); err == nil {
 			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotRnVal AnySeqnum
+				var paramsDotRnVal AnyRevnum
 				if err := func() error {
 					var paramsDotRnValVal int64
 					if err := func() error {
@@ -2073,7 +1948,7 @@ func decodeGetProcessAssociatedDeclarationParams(args [1]string, argsEscaped boo
 					}(); err != nil {
 						return err
 					}
-					paramsDotRnVal = AnySeqnum(paramsDotRnValVal)
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
 					return nil
 				}(); err != nil {
 					return err
@@ -2081,21 +1956,6 @@ func decodeGetProcessAssociatedDeclarationParams(args [1]string, argsEscaped boo
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if value, ok := params.Rn.Get(); ok {
-					if err := func() error {
-						if err := value.Validate(); err != nil {
-							return err
-						}
-						return nil
-					}(); err != nil {
-						return err
-					}
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		}
@@ -2113,7 +1973,7 @@ func decodeGetProcessAssociatedDeclarationParams(args [1]string, argsEscaped boo
 // GetProcessDeclarationParams is parameters of getProcessDeclaration operation.
 type GetProcessDeclarationParams struct {
 	ID AnyIdentity
-	Rn OptAnySeqnum `json:",omitempty,omitzero"`
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
 }
 
 func unpackGetProcessDeclarationParams(packed middleware.Parameters) (params GetProcessDeclarationParams) {
@@ -2130,7 +1990,7 @@ func unpackGetProcessDeclarationParams(packed middleware.Parameters) (params Get
 			In:   "query",
 		}
 		if v, ok := packed[key]; ok {
-			params.Rn = v.(OptAnySeqnum)
+			params.Rn = v.(OptAnyRevnum)
 		}
 	}
 	return params
@@ -2208,7 +2068,7 @@ func decodeGetProcessDeclarationParams(args [1]string, argsEscaped bool, r *http
 
 		if err := q.HasParam(cfg); err == nil {
 			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotRnVal AnySeqnum
+				var paramsDotRnVal AnyRevnum
 				if err := func() error {
 					var paramsDotRnValVal int64
 					if err := func() error {
@@ -2227,7 +2087,7 @@ func decodeGetProcessDeclarationParams(args [1]string, argsEscaped bool, r *http
 					}(); err != nil {
 						return err
 					}
-					paramsDotRnVal = AnySeqnum(paramsDotRnValVal)
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
 					return nil
 				}(); err != nil {
 					return err
@@ -2235,21 +2095,6 @@ func decodeGetProcessDeclarationParams(args [1]string, argsEscaped bool, r *http
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if value, ok := params.Rn.Get(); ok {
-					if err := func() error {
-						if err := value.Validate(); err != nil {
-							return err
-						}
-						return nil
-					}(); err != nil {
-						return err
-					}
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		}
@@ -2267,7 +2112,7 @@ func decodeGetProcessDeclarationParams(args [1]string, argsEscaped bool, r *http
 // GetProcessDefinitionParams is parameters of getProcessDefinition operation.
 type GetProcessDefinitionParams struct {
 	ID AnyIdentity
-	Rn OptAnySeqnum `json:",omitempty,omitzero"`
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
 }
 
 func unpackGetProcessDefinitionParams(packed middleware.Parameters) (params GetProcessDefinitionParams) {
@@ -2284,7 +2129,7 @@ func unpackGetProcessDefinitionParams(packed middleware.Parameters) (params GetP
 			In:   "query",
 		}
 		if v, ok := packed[key]; ok {
-			params.Rn = v.(OptAnySeqnum)
+			params.Rn = v.(OptAnyRevnum)
 		}
 	}
 	return params
@@ -2362,7 +2207,7 @@ func decodeGetProcessDefinitionParams(args [1]string, argsEscaped bool, r *http.
 
 		if err := q.HasParam(cfg); err == nil {
 			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotRnVal AnySeqnum
+				var paramsDotRnVal AnyRevnum
 				if err := func() error {
 					var paramsDotRnValVal int64
 					if err := func() error {
@@ -2381,7 +2226,7 @@ func decodeGetProcessDefinitionParams(args [1]string, argsEscaped bool, r *http.
 					}(); err != nil {
 						return err
 					}
-					paramsDotRnVal = AnySeqnum(paramsDotRnValVal)
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
 					return nil
 				}(); err != nil {
 					return err
@@ -2389,21 +2234,6 @@ func decodeGetProcessDefinitionParams(args [1]string, argsEscaped bool, r *http.
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if value, ok := params.Rn.Get(); ok {
-					if err := func() error {
-						if err := value.Validate(); err != nil {
-							return err
-						}
-						return nil
-					}(); err != nil {
-						return err
-					}
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		}
@@ -2421,7 +2251,7 @@ func decodeGetProcessDefinitionParams(args [1]string, argsEscaped bool, r *http.
 // GetProcessExecutionParams is parameters of getProcessExecution operation.
 type GetProcessExecutionParams struct {
 	ID AnyIdentity
-	Rn OptAnySeqnum `json:",omitempty,omitzero"`
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
 }
 
 func unpackGetProcessExecutionParams(packed middleware.Parameters) (params GetProcessExecutionParams) {
@@ -2438,7 +2268,7 @@ func unpackGetProcessExecutionParams(packed middleware.Parameters) (params GetPr
 			In:   "query",
 		}
 		if v, ok := packed[key]; ok {
-			params.Rn = v.(OptAnySeqnum)
+			params.Rn = v.(OptAnyRevnum)
 		}
 	}
 	return params
@@ -2516,7 +2346,7 @@ func decodeGetProcessExecutionParams(args [1]string, argsEscaped bool, r *http.R
 
 		if err := q.HasParam(cfg); err == nil {
 			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotRnVal AnySeqnum
+				var paramsDotRnVal AnyRevnum
 				if err := func() error {
 					var paramsDotRnValVal int64
 					if err := func() error {
@@ -2535,7 +2365,7 @@ func decodeGetProcessExecutionParams(args [1]string, argsEscaped bool, r *http.R
 					}(); err != nil {
 						return err
 					}
-					paramsDotRnVal = AnySeqnum(paramsDotRnValVal)
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
 					return nil
 				}(); err != nil {
 					return err
@@ -2543,21 +2373,6 @@ func decodeGetProcessExecutionParams(args [1]string, argsEscaped bool, r *http.R
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if value, ok := params.Rn.Get(); ok {
-					if err := func() error {
-						if err := value.Validate(); err != nil {
-							return err
-						}
-						return nil
-					}(); err != nil {
-						return err
-					}
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		}
@@ -2655,7 +2470,7 @@ func decodeGetProcessTypeDeclarationParams(args [1]string, argsEscaped bool, r *
 // GetProcessTypeDefinitionParams is parameters of getProcessTypeDefinition operation.
 type GetProcessTypeDefinitionParams struct {
 	ID AnyIdentity
-	Rn OptAnySeqnum `json:",omitempty,omitzero"`
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
 }
 
 func unpackGetProcessTypeDefinitionParams(packed middleware.Parameters) (params GetProcessTypeDefinitionParams) {
@@ -2672,7 +2487,7 @@ func unpackGetProcessTypeDefinitionParams(packed middleware.Parameters) (params 
 			In:   "query",
 		}
 		if v, ok := packed[key]; ok {
-			params.Rn = v.(OptAnySeqnum)
+			params.Rn = v.(OptAnyRevnum)
 		}
 	}
 	return params
@@ -2750,7 +2565,7 @@ func decodeGetProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r *h
 
 		if err := q.HasParam(cfg); err == nil {
 			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotRnVal AnySeqnum
+				var paramsDotRnVal AnyRevnum
 				if err := func() error {
 					var paramsDotRnValVal int64
 					if err := func() error {
@@ -2769,7 +2584,7 @@ func decodeGetProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r *h
 					}(); err != nil {
 						return err
 					}
-					paramsDotRnVal = AnySeqnum(paramsDotRnValVal)
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
 					return nil
 				}(); err != nil {
 					return err
@@ -2777,21 +2592,6 @@ func decodeGetProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r *h
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if value, ok := params.Rn.Get(); ok {
-					if err := func() error {
-						if err := value.Validate(); err != nil {
-							return err
-						}
-						return nil
-					}(); err != nil {
-						return err
-					}
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		}
@@ -2969,7 +2769,7 @@ func decodeListProcessExecutionsParams(args [1]string, argsEscaped bool, r *http
 // ModifyPoolTypeDefinitionParams is parameters of modifyPoolTypeDefinition operation.
 type ModifyPoolTypeDefinitionParams struct {
 	ID AnyIdentity
-	Rn AnySeqnum
+	Rn AnyRevnum
 }
 
 func unpackModifyPoolTypeDefinitionParams(packed middleware.Parameters) (params ModifyPoolTypeDefinitionParams) {
@@ -2985,7 +2785,7 @@ func unpackModifyPoolTypeDefinitionParams(packed middleware.Parameters) (params 
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -3079,17 +2879,9 @@ func decodeModifyPoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *h
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {
@@ -3109,7 +2901,7 @@ func decodeModifyPoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *h
 // ModifyProcessTypeDefinitionParams is parameters of modifyProcessTypeDefinition operation.
 type ModifyProcessTypeDefinitionParams struct {
 	ID AnyIdentity
-	Rn AnySeqnum
+	Rn AnyRevnum
 }
 
 func unpackModifyProcessTypeDefinitionParams(packed middleware.Parameters) (params ModifyProcessTypeDefinitionParams) {
@@ -3125,7 +2917,7 @@ func unpackModifyProcessTypeDefinitionParams(packed middleware.Parameters) (para
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnySeqnum)
+		params.Rn = packed[key].(AnyRevnum)
 	}
 	return params
 }
@@ -3219,17 +3011,9 @@ func decodeModifyProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnySeqnum(paramsDotRnVal)
+				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
-				return err
-			}
-			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
 				return err
 			}
 		} else {

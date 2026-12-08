@@ -35,6 +35,9 @@ func newControllerOgen(api desctype.API, log *slog.Logger) *controllerOgen {
 }
 
 func (h *controllerOgen) CreateProcDescription(ctx context.Context, req *ogenapi.ProcCreateDescriptionRequest) (*ogenapi.ProcCreateDescriptionResponse, error) {
+	if req == nil {
+		return nil, errors.New("process description request is required")
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -50,6 +53,9 @@ func (h *controllerOgen) CreateProcDescription(ctx context.Context, req *ogenapi
 }
 
 func (h *controllerOgen) CreateProcessTypeDeclaration(ctx context.Context, req *ogenapi.ProcCreateTypeDeclarationRequest, params ogenapi.CreateProcessTypeDeclarationParams) (*ogenapi.ProcCreateTypeDeclarationResponse, error) {
+	if req == nil {
+		return nil, errors.New("process type declaration request is required")
+	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
 		return nil, err
@@ -72,6 +78,9 @@ func (h *controllerOgen) CreateProcessTypeDeclaration(ctx context.Context, req *
 }
 
 func (h *controllerOgen) CreateProcessTypeDefinition(ctx context.Context, req *ogenapi.ProcCreateTypeDefinitionRequest, params ogenapi.CreateProcessTypeDefinitionParams) (*ogenapi.ProcCreateTypeDefinitionResponse, error) {
+	if req == nil {
+		return nil, errors.New("process type definition request is required")
+	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
 		return nil, err
@@ -141,6 +150,9 @@ func (h *controllerOgen) GetProcessTypeDefinition(ctx context.Context, params og
 }
 
 func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *ogenapi.ProcTypeModifyTypeDefinitionRequest, params ogenapi.ModifyProcessTypeDefinitionParams) (*ogenapi.ProcTypeDefSnap, error) {
+	if req == nil {
+		return nil, errors.New("process type definition modification request is required")
+	}
 	id, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
 		return nil, err

@@ -11,6 +11,13 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/descterm/core"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
+	do.Lazy[PoolTermOgenHandler](func(i do.Injector) (PoolTermOgenHandler, error) {
+		controller, err := do.Invoke[*controllerOgen](i)
+		if err != nil {
+			return nil, err
+		}
+		return controller, nil
+	}),
 )
 
 var Package = do.Package(

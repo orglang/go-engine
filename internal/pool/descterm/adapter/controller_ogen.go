@@ -21,6 +21,8 @@ type poolTermHandler interface {
 	GetPoolDefinition(context.Context, ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error)
 }
 
+type TermOgenHandler interface { poolTermHandler }
+
 var _ poolTermHandler = (*controllerOgen)(nil)
 
 type controllerOgen struct {

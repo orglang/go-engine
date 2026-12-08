@@ -1,25 +1,20 @@
 package ws
 
-import (
-	"orglang/go-engine/internal/lib/kv"
-)
+import "orglang/go-engine/internal/lib/kv"
 
 func newExchangeCS(loader kv.Loader) (exchangeCS, error) {
 	dto := new(exchangeCS)
-	loadingErr := loader.Load("exchange", dto)
-	if loadingErr != nil {
-		return exchangeCS{}, loadingErr
+	if err := loader.Load("exchange", dto); err != nil {
+		return exchangeCS{}, err
 	}
-	validateErr := dto.Validate()
-	if validateErr != nil {
-		return exchangeCS{}, validateErr
+	if err := dto.Validate(); err != nil {
+		return exchangeCS{}, err
 	}
 	return *dto, nil
 }
 
 type exchangeCS struct {
 	Protocol protocolCS `mapstructure:"protocol"`
-	Server   serverCS   `mapstructure:"server"`
 }
 
 type protocolCS struct {
@@ -27,25 +22,10 @@ type protocolCS struct {
 	HTTP  httpCS        `mapstructure:"http"`
 }
 
-type serverCS struct {
-	Mode serverModeCS `mapstructure:"mode"`
-	Echo echoCS       `mapstructure:"echo"`
-}
-
 type httpCS struct {
 	Port int `mapstructure:"port"`
 }
 
-type echoCS struct{}
-
 type protoModeCS string
 
-const (
-	httpProto protoModeCS = "http"
-)
-
-type serverModeCS string
-
-const (
-	echoServer serverModeCS = "echo"
-)
+const httpProto protoModeCS = "http"

@@ -30,7 +30,7 @@ func OgenTermVarToCore(source ogenapi.AnyTermVarSpec) (termvar.VarSpec, error) {
 
 // DefinitionToGenerated converts a persisted pool Definition to its public TypeSpec DTO.
 func DefinitionToGenerated(def descterm.DefSpec) (webapi.PoolTermDefinitionSpec, error) {
-	return exprToGenerated(def.Expr)
+	return exprToGenerated(def.TermExpr)
 }
 
 func exprToGenerated(spec descterm.ExprSpec) (webapi.PoolTermDefinitionSpec, error) {

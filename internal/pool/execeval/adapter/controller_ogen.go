@@ -79,6 +79,6 @@ func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.Po
 func rootRefToOgen(ref execroot.RootRef) *ogenapi.AnyExecRootRef {
 	return &ogenapi.AnyExecRootRef{
 		ExecID: ogenapi.AnyIdentity(identity.ConvertToString(ref.ExecID)),
-		ExecRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(ref.ExecRN)),
+		ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ref.ExecRN)),
 	}
 }

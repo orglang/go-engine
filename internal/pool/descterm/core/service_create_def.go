@@ -13,7 +13,7 @@ import (
 )
 
 func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec DefSpec) (TermRef, error) {
-	exprRec, err := ConvertSpecToRec(spec.Expr)
+	exprRec, err := ConvertSpecToRec(spec.TermExpr)
 	if err != nil {
 		return TermRef{}, err
 	}
@@ -59,15 +59,12 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 				return err
 			}
 		}
-		if err := s.exprRepo.AddExpr(txCtx, conn, spec.Expr); err != nil {
+		if err := s.exprRepo.AddExpr(txCtx, conn, spec.TermExpr); err != nil {
 			return err
 		}
 		result = TermRef{RootRef: nextRoot, TermID: termRec.TermID}
 		defRec := DefRec{RootRef: result.RootRef, TermID: result.TermID, TermQN: termQN, ExprCK: newCK}
-		if termRec.ExprCK.IsEmpty() {
-			return s.defRepo.SaveDef(txCtx, conn, defRec)
-		}
-		return s.defRepo.SetDef(txCtx, conn, defRec, termRec.ExprCK.Get())
+		return s.defRepo.SaveDef(txCtx, conn, defRec)
 	})
 	if err != nil {
 		return TermRef{}, err

@@ -4,14 +4,11 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
-	"strings"
 	"testing"
 
-	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/app"
-	"orglang/go-engine/internal/app/web"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool"
@@ -21,18 +18,14 @@ import (
 
 type testTransactor struct{}
 
-func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
-	return nil
-}
-
-func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
-	return nil
-}
+func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error { return nil }
+func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error { return nil }
 
 func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
+	mux := http.NewServeMux()
 	infrastructure := do.Package(func(i do.Injector) {
 		do.ProvideValue[tx.Transactor](i, testTransactor{})
-		do.ProvideValue[*echo.Echo](i, echo.New())
+		do.ProvideValue[*http.ServeMux](i, mux)
 	})
 
 	application, err := NewWithPackages(
@@ -41,7 +34,6 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		pool.Package,
 		proc.Package,
 		progadapter.Package,
-		web.Package,
 	)
 	if err != nil {
 		t.Fatalf("compose application: %v", err)
@@ -52,42 +44,28 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		}
 	})
 
-	server, err := do.Invoke[*echo.Echo](application.Container())
-	if err != nil {
-		t.Fatalf("resolve Echo server: %v", err)
-	}
-
-	routes := make(map[string]struct{})
-	apiRouteCount := 0
-	for _, route := range server.Router().Routes() {
-		routes[route.Method+" "+route.Path] = struct{}{}
-		if strings.HasPrefix(route.Path, "/api/v1/") {
-			apiRouteCount++
-		}
-	}
-
-	if apiRouteCount != 1 {
-		t.Fatalf("registered %d API routes, want one Ogen catch-all route", apiRouteCount)
-	}
-
-	required := []string{
-		"GET /",
-		"GET /ssr/decs/:id",
-		"POST /ssr/types",
-		"GET /ssr/types",
-		"GET /ssr/types/:id",
-		echo.RouteAny + " /api/v1/*",
-	}
-	for _, route := range required {
-		if _, ok := routes[route]; !ok {
-			t.Errorf("application route %q was not registered", route)
+	for _, route := range []struct {
+		method string
+		path string
+		want string
+	}{
+		{http.MethodGet, "/", "GET /"},
+		{http.MethodGet, "/ssr/decs/00000000000000000000", "GET /ssr/decs/{id}"},
+		{http.MethodPost, "/ssr/types", "POST /ssr/types"},
+		{http.MethodGet, "/ssr/types", "GET /ssr/types"},
+		{http.MethodGet, "/ssr/types/00000000000000000000", "GET /ssr/types/{id}"},
+		{http.MethodGet, "/api/v1/processes/executions/00000000000000000000", "/api/v1/"},
+	} {
+		request := httptest.NewRequestWithContext(context.Background(), route.method, route.path, nil)
+		_, pattern := mux.Handler(request)
+		if pattern != route.want {
+			t.Errorf("%s %s matched %q, want %q", route.method, route.path, pattern, route.want)
 		}
 	}
 
 	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/api/v1/processes/executions/00000000000000000000", nil)
 	response := httptest.NewRecorder()
-	server.ServeHTTP(response, request)
-
+	mux.ServeHTTP(response, request)
 	if response.Code != http.StatusNotImplemented {
 		t.Fatalf("unimplemented Ogen operation status = %d, want %d", response.Code, http.StatusNotImplemented)
 	}

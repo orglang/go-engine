@@ -54,15 +54,5 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err != nil {
 		return err
 	}
-	typeDefPresenter, err := do.Invoke[desctype.Presenter](i)
-	if err != nil {
-		return err
-	}
-	if err := execeval.RegisterGeneratedRoutes(server, evalController); err != nil {
-		return err
-	}
-	if err := desctype.RegisterGeneratedRoutes(server, typeDefController); err != nil {
-		return err
-	}
-	return desctype.RegisterPresenterRoutes(server, typeDefPresenter)
+	return desctype.RegisterGeneratedRoutes(server, typeDefController)
 }

@@ -11,14 +11,6 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/descterm/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
-	do.Lazy[ProcessTermOgenHandler](func(i do.Injector) (ProcessTermOgenHandler, error) {
-		controller, err := do.Invoke[*controllerOgen](i)
-		if err != nil {
-			return nil, err
-		}
-		return controller, nil
-	}),
-)
 
 var Package = do.Package(
 	do.Lazy[*repoPgx](func(i do.Injector) (*repoPgx, error) {
@@ -114,6 +106,13 @@ var Package = do.Package(
 			return nil, err
 		}
 		return newPresenter(api, log)
+	}),
+	do.Lazy[ProcessTermOgenHandler](func(i do.Injector) (ProcessTermOgenHandler, error) {
+		controller, err := do.Invoke[*controllerOgen](i)
+		if err != nil {
+			return nil, err
+		}
+		return controller, nil
 	}),
 )
 

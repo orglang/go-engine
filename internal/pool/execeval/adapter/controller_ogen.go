@@ -26,6 +26,8 @@ type poolExecutionHandler interface {
 	SpawnPoolExecution(context.Context, *ogenapi.PoolStepSpec) (*ogenapi.AnyExecRootRef, error)
 }
 
+type ExecutionOgenHandler interface { poolExecutionHandler }
+
 var _ poolExecutionHandler = (*controllerOgen)(nil)
 
 func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {

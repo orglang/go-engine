@@ -49,10 +49,10 @@ func New(
 	return &Handler{
 		fallback:                    fallback{},
 		OgenHandler:                 program,
-		PoolExecOgenHandler:    poolExec,
+		PoolExecOgenHandler:       poolExec,
 		PoolTypeOgenHandler:         poolType,
 		PoolTermOgenHandler:         poolTerm,
-		ProcessExecOgenHandler: processExec,
+		ProcessExecOgenHandler:    processExec,
 		ProcessTypeOgenHandler:      processType,
 		ProcessTermOgenHandler:      processTerm,
 	}

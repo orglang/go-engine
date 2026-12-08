@@ -51,7 +51,7 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		path string
 		want string
 	}{
-		{http.MethodGet, "/", "GET /"},
+		{http.MethodGet, "/", "GET /{$}"},
 		{http.MethodGet, "/ssr/decs/00000000000000000000", "GET /ssr/decs/{id}"},
 		{http.MethodPost, "/ssr/types", "POST /ssr/types"},
 		{http.MethodGet, "/ssr/types", "GET /ssr/types"},

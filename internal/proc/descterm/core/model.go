@@ -39,5 +39,5 @@ type DefRec struct {
 // DefSpec is the self-contained Term Definition input.
 type DefSpec struct {
 	TermName symbol.ADT
-	Expr     ExprSpec
+	TermExpr ExprSpec
 }

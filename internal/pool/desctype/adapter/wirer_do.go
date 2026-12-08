@@ -9,6 +9,13 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool/desctype/core"
+	do.Lazy[PoolTypeOgenHandler](func(i do.Injector) (PoolTypeOgenHandler, error) {
+		controller, err := do.Invoke[*controllerOgen](i)
+		if err != nil {
+			return nil, err
+		}
+		return controller, nil
+	}),
 )
 
 var Package = do.Package(

@@ -14,7 +14,7 @@ import (
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
-type processTypeHandler interface {
+type ProcessTypeOgenHandler interface {
 	CreateProcDescription(context.Context, *ogenapi.ProcCreateDescriptionRequest) (*ogenapi.ProcCreateDescriptionResponse, error)
 	CreateProcessTypeDeclaration(context.Context, *ogenapi.ProcCreateTypeDeclarationRequest, ogenapi.CreateProcessTypeDeclarationParams) (*ogenapi.ProcCreateTypeDeclarationResponse, error)
 	CreateProcessTypeDefinition(context.Context, *ogenapi.ProcCreateTypeDefinitionRequest, ogenapi.CreateProcessTypeDefinitionParams) (*ogenapi.ProcCreateTypeDefinitionResponse, error)
@@ -23,9 +23,8 @@ type processTypeHandler interface {
 	ModifyProcessTypeDefinition(context.Context, *ogenapi.ProcTypeModifyTypeDefinitionRequest, ogenapi.ModifyProcessTypeDefinitionParams) (*ogenapi.ProcTypeDefSnap, error)
 }
 
-type ProcessTypeOgenHandler interface{ processTypeHandler }
 
-var _ processTypeHandler = (*controllerOgen)(nil)
+var _ ProcessTypeOgenHandler = (*controllerOgen)(nil)
 
 type controllerOgen struct {
 	api desctype.API

@@ -11,7 +11,7 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	descimpadapter "orglang/go-engine/internal/proc/descimp/adapter"
 	descrootadapter "orglang/go-engine/internal/proc/descroot/adapter"
-	descagg "orglang/go-engine/internal/proc/desc/core"
+	descagg "orglang/go-engine/internal/proc/descroot/core"
 	desctermcore "orglang/go-engine/internal/proc/descterm/core"
 	desctypecore "orglang/go-engine/internal/proc/desctype/core"
 	descterm "orglang/go-engine/internal/proc/descterm/adapter"

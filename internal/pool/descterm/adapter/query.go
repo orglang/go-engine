@@ -21,7 +21,6 @@ UPDATE pool_desc_terms
 SET expr_ck = $1
 WHERE term_id = $2
 	AND desc_id = $3
-	AND expr_ck IS NULL
 	`
 
 	selectDecBase = `

@@ -43,7 +43,7 @@ func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 
 	for name, want := range cases {
 		t.Run(name, func(t *testing.T) {
-			dto, err := DefinitionToOgen(descterm.DefSpec{Expr: want})
+			dto, err := DefinitionToOgen(descterm.DefSpec{TermExpr: want})
 			if err != nil {
 				t.Fatal(err)
 			}

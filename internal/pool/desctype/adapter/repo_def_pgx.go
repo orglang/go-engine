@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+
 	"github.com/jackc/pgx/v5"
+
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
@@ -23,23 +25,12 @@ type defRow struct {
 }
 
 func (r *repoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec) error {
-	tag, err := conn.Pgx.Exec(ctx, `UPDATE pool_desc_types SET expr_ck=$1 WHERE type_id=$2 AND desc_id=$3 AND expr_ck IS NULL`, int64(rec.ExprCK), rec.TypeID.String(), rec.DescID.String())
+	tag, err := conn.Pgx.Exec(ctx, `UPDATE pool_desc_types SET expr_ck=$1 WHERE type_id=$2 AND desc_id=$3`, int64(rec.ExprCK), rec.TypeID.String(), rec.DescID.String())
 	if err != nil {
 		return err
 	}
 	if tag.RowsAffected() != 1 {
-		return fmt.Errorf("%w: %s", desctype.ErrDefAlreadyExists, rec.TypeID)
-	}
-	return nil
-}
-
-func (r *repoPgx) SetDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec, expected contkey.ADT) error {
-	tag, err := conn.Pgx.Exec(ctx, `UPDATE pool_desc_types SET expr_ck=$1 WHERE type_id=$2 AND desc_id=$3 AND expr_ck=$4`, int64(rec.ExprCK), rec.TypeID.String(), rec.DescID.String(), int64(expected))
-	if err != nil {
-		return err
-	}
-	if tag.RowsAffected() != 1 {
-		return desctype.ErrDefConcurrentModification
+		return desctype.ErrTypeMissingByID(rec.TypeID)
 	}
 	return nil
 }

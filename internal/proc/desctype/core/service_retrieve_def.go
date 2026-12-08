@@ -31,5 +31,5 @@ func (s *service) RetrieveDefSpecByID(ctx context.Context, id identity.ADT) (Def
 	if err != nil {
 		return DefSpec{}, err
 	}
-	return DefSpec{TypeExpr: snap.TypeExpr}, nil
+	return DefSpec{TypeName: snap.TypeQN.Sym(), TypeExpr: snap.TypeExpr}, nil
 }

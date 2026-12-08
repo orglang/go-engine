@@ -5,6 +5,7 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
+	"orglang/go-engine/internal/adt/symbol"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
@@ -51,8 +52,9 @@ type DefRec struct {
 	ExprCK contkey.ADT
 }
 
-// DefSpec is the symbolic expression supplied for an existing Type Declaration.
+// DefSpec is the self-contained Type Definition input.
 type DefSpec struct {
+	TypeName symbol.ADT
 	TypeExpr ExprSpec
 }
 

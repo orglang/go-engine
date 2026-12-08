@@ -52,7 +52,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '201':
@@ -82,7 +82,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '201':
@@ -112,7 +112,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '201':
@@ -142,7 +142,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '201':
@@ -224,7 +224,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -253,7 +253,7 @@ paths:
           in: query
           required: false
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -295,7 +295,7 @@ paths:
           in: query
           required: false
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -319,7 +319,7 @@ paths:
           in: query
           required: false
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -342,7 +342,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -392,7 +392,7 @@ paths:
           in: query
           required: false
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -416,7 +416,7 @@ paths:
           in: query
           required: false
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -459,7 +459,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -488,7 +488,7 @@ paths:
           in: query
           required: false
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -530,7 +530,7 @@ paths:
           in: query
           required: false
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -554,7 +554,7 @@ paths:
           in: query
           required: false
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -577,7 +577,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '200':
@@ -646,7 +646,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '201':
@@ -676,7 +676,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '201':
@@ -706,7 +706,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '201':
@@ -736,7 +736,7 @@ paths:
           in: query
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Seqnum'
+            $ref: '#/components/schemas/Any.Revnum'
           explode: false
       responses:
         '201':
@@ -783,7 +783,7 @@ components:
         desc_id:
           $ref: '#/components/schemas/Any.Identity'
         desc_rn:
-          $ref: '#/components/schemas/Any.Seqnum'
+          $ref: '#/components/schemas/Any.Revnum'
       description: Description aggregate identity and revision.
     Any.Eval.VarSpec:
       type: object
@@ -819,7 +819,7 @@ components:
         exec_id:
           $ref: '#/components/schemas/Any.Identity'
         exec_rn:
-          $ref: '#/components/schemas/Any.Seqnum'
+          $ref: '#/components/schemas/Any.Revnum'
       description: Identity and revision of a process or pool execution aggregate.
     Any.Identity:
       type: string
@@ -827,11 +827,10 @@ components:
       maxLength: 20
       pattern: ^[0-9a-v]+$
       description: API contract scalar for an xid identity.
-    Any.Seqnum:
+    Any.Revnum:
       type: integer
       format: int64
-      minimum: 1
-      description: API contract scalar for a positive aggregate revision.
+      description: API contract scalar for a description or execution aggregate revision.
     Any.Symbol:
       type: string
       minLength: 1

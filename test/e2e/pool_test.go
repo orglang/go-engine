@@ -126,7 +126,7 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Context(),
 		gotDesc.DescRef.DescID,
 		&harness.CreatePoolTypeDeclarationParams{Rn: gotDesc.DescRef.DescRN},
-		harness.CreatePoolTypeDeclarationJSONRequestBody{Spec: harness.PoolTypeSigSpec{TypeName: typeName}},
+		harness.CreatePoolTypeDeclarationJSONRequestBody{Spec: harness.PoolTypeSigSpec{TypeName: typeName, Vars: []harness.AnyTypeVarSpec{}}},
 	)
 	if err != nil {
 		t.Fatal(err)

@@ -13,7 +13,7 @@ import (
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
-type processTermHandler interface {
+type ProcessTermOgenHandler interface {
 	CreateProcessTermDeclaration(context.Context, *ogenapi.ProcCreateTermDeclarationRequest, ogenapi.CreateProcessTermDeclarationParams) (*ogenapi.ProcCreateTermDeclarationResponse, error)
 	CreateProcessTermDefinition(context.Context, *ogenapi.ProcCreateTermDefinitionRequest, ogenapi.CreateProcessTermDefinitionParams) (*ogenapi.ProcCreateTermDefinitionResponse, error)
 	GetProcessDeclaration(context.Context, ogenapi.GetProcessDeclarationParams) (*ogenapi.ProcDecSnap, error)
@@ -21,7 +21,7 @@ type processTermHandler interface {
 	GetProcessDefinition(context.Context, ogenapi.GetProcessDefinitionParams) (*ogenapi.ProcTermDefinitionSpec, error)
 }
 
-var _ processTermHandler = (*controllerOgen)(nil)
+var _ ProcessTermOgenHandler = (*controllerOgen)(nil)
 
 type controllerOgen struct {
 	api descterm.API
@@ -33,6 +33,9 @@ func newControllerOgen(api descterm.API, log *slog.Logger) *controllerOgen {
 }
 
 func (h *controllerOgen) CreateProcessTermDeclaration(ctx context.Context, req *ogenapi.ProcCreateTermDeclarationRequest, params ogenapi.CreateProcessTermDeclarationParams) (*ogenapi.ProcCreateTermDeclarationResponse, error) {
+	if req == nil {
+		return nil, errors.New("process term declaration request is required")
+	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
 		return nil, err
@@ -56,6 +59,9 @@ func (h *controllerOgen) CreateProcessTermDeclaration(ctx context.Context, req *
 }
 
 func (h *controllerOgen) CreateProcessTermDefinition(ctx context.Context, req *ogenapi.ProcCreateTermDefinitionRequest, params ogenapi.CreateProcessTermDefinitionParams) (*ogenapi.ProcCreateTermDefinitionResponse, error) {
+	if req == nil {
+		return nil, errors.New("process term definition request is required")
+	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
 		return nil, err
@@ -75,7 +81,7 @@ func (h *controllerOgen) CreateProcessTermDefinition(ctx context.Context, req *o
 	if err != nil {
 		return nil, err
 	}
-	ref, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, name, spec)
+	ref, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, descterm.DefSpec{TermName: name, TermExpr: spec})
 	if err != nil {
 		return nil, err
 	}

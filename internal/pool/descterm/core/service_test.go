@@ -122,8 +122,11 @@ func TestUnifiedReadAPI(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	if _, ok := defSpec.Expr.(ExprReleaseSpec); !ok {
-		t.Fatalf("Definition Expr = %T", defSpec.Expr)
+	if defSpec.TermName != qn.Sym() {
+		t.Fatalf("Definition TermName = %v, want %v", defSpec.TermName, qn.Sym())
+	}
+	if _, ok := defSpec.TermExpr.(ExprReleaseSpec); !ok {
+		t.Fatalf("Definition Expr = %T", defSpec.TermExpr)
 	}
 }
 func TestGetDefByIDReturnsMissingDefinition(t *testing.T) {

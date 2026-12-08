@@ -43,7 +43,7 @@ func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 
 	for name, want := range cases {
 		t.Run(name, func(t *testing.T) {
-			dto, err := DefinitionToOgen(descterm.DefSpec{Expr: want})
+			dto, err := DefinitionToOgen(descterm.DefSpec{TermExpr: want})
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -106,7 +106,7 @@ func TestProcessDecRecToOgen(t *testing.T) {
 	if got.TermID != ogenapi.AnyIdentity(identity.ConvertToString(rec.TermID)) {
 		t.Fatalf("term id = %q", got.TermID)
 	}
-	if got.DescRef.DescID != ogenapi.AnyIdentity(identity.ConvertToString(rec.DescID)) || got.DescRef.DescRn != ogenapi.AnySeqnum(7) {
+	if got.DescRef.DescID != ogenapi.AnyIdentity(identity.ConvertToString(rec.DescID)) || got.DescRef.DescRn != ogenapi.AnyRevnum(7) {
 		t.Fatalf("unexpected description reference: %#v", got.DescRef)
 	}
 	if got.TermQn != ogenapi.AnyUniqsym("payment.term") || got.SigCk != ogenapi.AnyContkey(42) {

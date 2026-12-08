@@ -9,6 +9,8 @@ import (
 
 	"orglang/go-engine/internal/app"
 	"orglang/go-engine/internal/app/web"
+	apihandler "orglang/go-engine/internal/app/web/api/handler"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/kv"
 	"orglang/go-engine/internal/lib/lf"
@@ -17,7 +19,9 @@ import (
 	"orglang/go-engine/internal/pool"
 	poolexecevaladapter "orglang/go-engine/internal/pool/execeval/adapter"
 	"orglang/go-engine/internal/proc"
-	progadapter "orglang/go-engine/internal/prog/adapter"
+	procdesctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
+	procdesctypeadapter "orglang/go-engine/internal/proc/desctype/adapter"
+	programadapter "orglang/go-engine/internal/prog/adapter"
 )
 
 // New builds the production application with samber/do. It prepares routes
@@ -30,7 +34,7 @@ func New() (*app.App, error) {
 		ws.Package,
 		pool.Package,
 		proc.Package,
-		progadapter.Package,
+		programadapter.Package,
 		web.Package,
 	)
 }
@@ -52,24 +56,33 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 		return stopAfterError(application, err)
 	}
 
+	handler, err := apihandler.NewFromInjector(injector)
+	if err != nil {
+		return stopAfterError(application, err)
+	}
+	if err := registerAPIRoutes(server, handler); err != nil {
+		return stopAfterError(application, err)
+	}
+
 	webController, err := do.Invoke[web.Controller](injector)
 	if err != nil {
 		return stopAfterError(application, err)
 	}
 	web.RegisterRoutes(server, webController)
 
-	if err := pool.RegisterRoutes(server, injector); err != nil {
-		return stopAfterError(application, err)
-	}
-	if err := proc.RegisterRoutes(server, injector); err != nil {
-		return stopAfterError(application, err)
-	}
-
-	programController, err := do.Invoke[progadapter.Controller](injector)
+	termPresenter, err := do.Invoke[procdesctermadapter.Presenter](injector)
 	if err != nil {
 		return stopAfterError(application, err)
 	}
-	if err := progadapter.RegisterRoutes(server, programController); err != nil {
+	if err := procdesctermadapter.RegisterPresenterRoutes(server, termPresenter); err != nil {
+		return stopAfterError(application, err)
+	}
+
+	typePresenter, err := do.Invoke[procdesctypeadapter.Presenter](injector)
+	if err != nil {
+		return stopAfterError(application, err)
+	}
+	if err := procdesctypeadapter.RegisterPresenterRoutes(server, typePresenter); err != nil {
 		return stopAfterError(application, err)
 	}
 
@@ -78,6 +91,15 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	}
 
 	return application, nil
+}
+
+func registerAPIRoutes(server *echo.Echo, handler ogenapi.Handler) error {
+	ogenServer, err := ogenapi.NewServer(handler, ogenapi.WithErrorHandler(ogenErrorHandler))
+	if err != nil {
+		return err
+	}
+	server.Any("/api/v1/*", echo.WrapHandler(ogenServer))
+	return nil
 }
 
 func stopAfterError(application *app.App, cause error) (*app.App, error) {

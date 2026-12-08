@@ -74,7 +74,7 @@ op createPoolDescription(
 @extension("x-ogen-operation-group", "Pool")
 op createPoolTypeDeclaration(
   @path descId: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body request: Pool.CreateTypeDeclarationRequest,
 ): Created<Pool.CreateTypeDeclarationResponse>;
 @patch
@@ -82,7 +82,7 @@ op createPoolTypeDeclaration(
 @extension("x-ogen-operation-group", "Pool")
 op modifyPoolTypeDefinition(
   @path id: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body request: Pool.Type.ModifyTypeDefinitionRequest,
 ): Ok<Pool.Type.DefSnap>;
 
@@ -98,7 +98,7 @@ op getPoolTypeDeclaration(@path id: Any.Identity): Ok<Pool.Type.DecSnap>;
 @extension("x-ogen-operation-group", "Pool")
 op createPoolTypeDefinition(
   @path descId: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body request: Pool.CreateTypeDefinitionRequest,
 ): Created<Pool.CreateTypeDefinitionResponse>;
 /** Create the initial Definition for a Term in an existing Pool Description. */
@@ -107,7 +107,7 @@ op createPoolTypeDefinition(
 @extension("x-ogen-operation-group", "Pool")
 op createPoolTermDefinition(
   @path descId: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body request: Pool.CreateTermDefinitionRequest,
 ): Created<Pool.CreateTermDefinitionResponse>;
 /** Add a Term Declaration to an existing Pool Description using its expected revision. */
@@ -116,7 +116,7 @@ op createPoolTermDefinition(
 @extension("x-ogen-operation-group", "Pool")
 op createPoolTermDeclaration(
   @path descId: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body request: Pool.CreateTermDeclarationRequest,
 ): Created<Pool.CreateTermDeclarationResponse>;
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
@@ -125,7 +125,7 @@ op createPoolTermDeclaration(
 @extension("x-ogen-operation-group", "Pool")
 op getPoolTypeDefinition(
   @path id: Any.Identity,
-  @query rn?: Any.Seqnum,
+  @query rn?: Any.Revnum,
 ): Ok<Pool.Type.DefSnap>;
 
 // Process declarations and executions
@@ -135,7 +135,7 @@ op getPoolTypeDefinition(
 @extension("x-ogen-operation-group", "Process")
 op getProcessDeclaration(
   @path id: Any.Identity,
-  @query rn?: Any.Seqnum,
+  @query rn?: Any.Revnum,
 ): Ok<Proc.DecSnap>;
 /** Get the declaration associated with a process. */
 @get
@@ -143,7 +143,7 @@ op getProcessDeclaration(
 @extension("x-ogen-operation-group", "Process")
 op getProcessAssociatedDeclaration(
   @path id: Any.Identity,
-  @query rn?: Any.Seqnum,
+  @query rn?: Any.Revnum,
 ): Ok<Proc.DecSnap>;
 /** List execution identities associated with a process. */
 @get
@@ -156,7 +156,7 @@ op listProcessExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
 @extension("x-ogen-operation-group", "Process")
 op getProcessExecution(
   @path id: Any.Identity,
-  @query rn?: Any.Seqnum,
+  @query rn?: Any.Revnum,
 ): Ok<Proc.ExecSnap>;
 /** Apply one step to a process execution. */
 @post
@@ -181,7 +181,7 @@ op createProcDescription(
 @extension("x-ogen-operation-group", "Process")
 op createProcessTypeDeclaration(
   @path descId: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body request: Proc.CreateTypeDeclarationRequest,
 ): Created<Proc.CreateTypeDeclarationResponse>;
 @patch
@@ -189,7 +189,7 @@ op createProcessTypeDeclaration(
 @extension("x-ogen-operation-group", "Process")
 op modifyProcessTypeDefinition(
   @path id: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body request: Proc.Type.ModifyTypeDefinitionRequest,
 ): Ok<Proc.Type.DefSnap>;
 
@@ -205,7 +205,7 @@ op getProcessTypeDeclaration(@path id: Any.Identity): Ok<Proc.Type.DecSnap>;
 @extension("x-ogen-operation-group", "Process")
 op createProcessTypeDefinition(
   @path descId: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body request: Proc.CreateTypeDefinitionRequest,
 ): Created<Proc.CreateTypeDefinitionResponse>;
 /** Create the initial Definition for a Term in an existing Proc Description. */
@@ -214,7 +214,7 @@ op createProcessTypeDefinition(
 @extension("x-ogen-operation-group", "Process")
 op createProcessTermDefinition(
   @path descId: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body request: Proc.CreateTermDefinitionRequest,
 ): Created<Proc.CreateTermDefinitionResponse>;
 /** Add a Term Declaration to an existing Proc Description using its expected revision. */
@@ -223,7 +223,7 @@ op createProcessTermDefinition(
 @extension("x-ogen-operation-group", "Process")
 op createProcessTermDeclaration(
   @path descId: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body request: Proc.CreateTermDeclarationRequest,
 ): Created<Proc.CreateTermDeclarationResponse>;
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
@@ -232,7 +232,7 @@ op createProcessTermDeclaration(
 @extension("x-ogen-operation-group", "Process")
 op getProcessTypeDefinition(
   @path id: Any.Identity,
-  @query rn?: Any.Seqnum,
+  @query rn?: Any.Revnum,
 ): Ok<Proc.Type.DefSnap>;
 /** Get the current declarative term Definition; rn is reserved and currently ignored. */
 @get
@@ -240,7 +240,7 @@ op getProcessTypeDefinition(
 @extension("x-ogen-operation-group", "Process")
 op getProcessDefinition(
   @path id: Any.Identity,
-  @query rn?: Any.Seqnum,
+  @query rn?: Any.Revnum,
 ): Ok<Proc.Term.DefinitionSpec>;
 /** Extend a process term Definition using the expected Description revision. */
 @patch
@@ -248,7 +248,7 @@ op getProcessDefinition(
 @extension("x-ogen-operation-group", "Process")
 op extendProcessDefinition(
   @path id: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body extension: Proc.Term.DefinitionSpec,
 ): Ok<Any.Desc.RootRef>;
 
@@ -259,7 +259,7 @@ op extendProcessDefinition(
 @extension("x-ogen-operation-group", "Pool")
 op getPoolAssociatedDeclaration(
   @path id: Any.Identity,
-  @query rn?: Any.Seqnum,
+  @query rn?: Any.Revnum,
 ): Ok<Pool.DecSnap>;
 /** Get the current declarative term Definition; rn is reserved and currently ignored. */
 @get
@@ -267,7 +267,7 @@ op getPoolAssociatedDeclaration(
 @extension("x-ogen-operation-group", "Pool")
 op getPoolDefinition(
   @path id: Any.Identity,
-  @query rn?: Any.Seqnum,
+  @query rn?: Any.Revnum,
 ): Ok<Pool.Term.DefinitionSpec>;
 /** Extend a pool term Definition using the expected Description revision. */
 @patch
@@ -275,7 +275,7 @@ op getPoolDefinition(
 @extension("x-ogen-operation-group", "Pool")
 op extendPoolDefinition(
   @path id: Any.Identity,
-  @query rn: Any.Seqnum,
+  @query rn: Any.Revnum,
   @body extension: Pool.Term.DefinitionSpec,
 ): Ok<Any.Desc.RootRef>;
 /** List execution identities associated with a pool. */

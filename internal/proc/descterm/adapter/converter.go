@@ -20,7 +20,7 @@ import (
 
 // DefinitionToGenerated converts a persisted process Definition to its public TypeSpec DTO.
 func DefinitionToGenerated(def descterm.DefSpec) (webapi.ProcTermDefinitionSpec, error) {
-	return exprToGenerated(def.Expr)
+	return exprToGenerated(def.TermExpr)
 }
 
 func exprToGenerated(spec descterm.ExprSpec) (webapi.ProcTermDefinitionSpec, error) {
@@ -133,7 +133,7 @@ func processDecRecToOgen(rec descterm.DecRec) *ogenapi.ProcDecSnap {
 func processDescRefToOgen(ref descroot.RootRef) ogenapi.AnyDescRootRef {
 	return ogenapi.AnyDescRootRef{
 		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ref.DescID)),
-		DescRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(ref.DescRN)),
+		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ref.DescRN)),
 	}
 }
 
@@ -307,7 +307,7 @@ func definitionSpecFromOgenPtr(dto *ogenapi.ProcTermDefinitionSpec) (descterm.Ex
 
 // DefinitionToOgen converts a domain Definition to the Ogen transport model.
 func DefinitionToOgen(spec descterm.DefSpec) (ogenapi.ProcTermDefinitionSpec, error) {
-	return exprToOgen(spec.Expr)
+	return exprToOgen(spec.TermExpr)
 }
 
 func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcTermDefinitionSpec, error) {

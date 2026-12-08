@@ -1,9 +1,11 @@
 package adapter
 
 import (
+	"log/slog"
+
 	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
-	"log/slog"
+
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/desctype/core"
@@ -89,6 +91,13 @@ var Package = do.Package(
 			return nil, err
 		}
 		return newEchoPresenter(api, renderer, log), nil
+	}),
+	do.Lazy[ProcessTypeOgenHandler](func(i do.Injector) (ProcessTypeOgenHandler, error) {
+		controller, err := do.Invoke[*controllerOgen](i)
+		if err != nil {
+			return nil, err
+		}
+		return controller, nil
 	}),
 )
 

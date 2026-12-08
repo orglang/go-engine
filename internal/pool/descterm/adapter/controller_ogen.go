@@ -15,13 +15,13 @@ import (
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
-type poolTermHandler interface {
+type PoolTermOgenHandler interface {
 	CreatePoolTermDeclaration(context.Context, *ogenapi.PoolCreateTermDeclarationRequest, ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclarationResponse, error)
 	CreatePoolTermDefinition(context.Context, *ogenapi.PoolCreateTermDefinitionRequest, ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.PoolCreateTermDefinitionResponse, error)
 	GetPoolDefinition(context.Context, ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error)
 }
 
-var _ poolTermHandler = (*controllerOgen)(nil)
+var _ PoolTermOgenHandler = (*controllerOgen)(nil)
 
 type controllerOgen struct {
 	api descterm.API
@@ -66,7 +66,7 @@ func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *oge
 		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.TermID)),
 		DescRef: ogenapi.AnyDescRootRef{
 			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.DescID)),
-			DescRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(termRef.DescRN)),
+			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(termRef.DescRN)),
 		},
 	}, nil
 }
@@ -88,7 +88,7 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 	if err != nil {
 		return nil, err
 	}
-	termRef, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, name, spec)
+	termRef, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, descterm.DefSpec{TermName: name, TermExpr: spec})
 	if err != nil {
 		return nil, err
 	}
@@ -96,7 +96,7 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.TermID)),
 		DescRef: ogenapi.AnyDescRootRef{
 			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.DescID)),
-			DescRn: ogenapi.AnySeqnum(seqnum.ConvertToInt(termRef.DescRN)),
+			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(termRef.DescRN)),
 		},
 	}, nil
 }

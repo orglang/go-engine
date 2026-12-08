@@ -108,6 +108,13 @@ var Package = do.Package(
 		}
 		return newPresenter(api, log)
 	}),
+	do.Lazy[ProcessTermOgenHandler](func(i do.Injector) (ProcessTermOgenHandler, error) {
+		controller, err := do.Invoke[*controllerOgen](i)
+		if err != nil {
+			return nil, err
+		}
+		return controller, nil
+	}),
 )
 
 func RegisterRoutes(server *echo.Echo, i do.Injector) error {

@@ -12,6 +12,10 @@ import (
 	execstep "orglang/go-engine/internal/proc/execstep/core"
 )
 
+type ProcessExecOgenHandler interface {
+	StepProcessExecution(context.Context, *ogenapi.ProcStepSpec, ogenapi.StepProcessExecutionParams) error
+}
+
 type controllerOgen struct {
 	ogenapi.UnimplementedHandler
 	api execeval.API

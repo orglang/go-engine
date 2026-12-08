@@ -21,8 +21,8 @@ type AnyDescRootRef struct {
 	// DescId API contract scalar for an xid identity.
 	DescId AnyIdentity `json:"desc_id"`
 
-	// DescRn API contract scalar for a positive aggregate revision.
-	DescRn AnySeqnum `json:"desc_rn"`
+	// DescRn API contract scalar for a description or execution aggregate revision.
+	DescRn AnyRevnum `json:"desc_rn"`
 }
 
 // AnyEvalVarSpec defines model for Any.Eval.VarSpec.
@@ -48,15 +48,15 @@ type AnyExecRootRef struct {
 	// ExecId API contract scalar for an xid identity.
 	ExecId AnyIdentity `json:"exec_id"`
 
-	// ExecRn API contract scalar for a positive aggregate revision.
-	ExecRn AnySeqnum `json:"exec_rn"`
+	// ExecRn API contract scalar for a description or execution aggregate revision.
+	ExecRn AnyRevnum `json:"exec_rn"`
 }
 
 // AnyIdentity API contract scalar for an xid identity.
 type AnyIdentity = string
 
-// AnySeqnum API contract scalar for a positive aggregate revision.
-type AnySeqnum = int64
+// AnyRevnum API contract scalar for a description or execution aggregate revision.
+type AnyRevnum = int64
 
 // AnySymbol API contract scalar for a non-empty symbol.
 type AnySymbol = string
@@ -892,102 +892,102 @@ type CreateDescriptionTextBody = string
 
 // CreatePoolTermDeclarationParams defines parameters for CreatePoolTermDeclaration.
 type CreatePoolTermDeclarationParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // CreatePoolTermDefinitionParams defines parameters for CreatePoolTermDefinition.
 type CreatePoolTermDefinitionParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // CreatePoolTypeDeclarationParams defines parameters for CreatePoolTypeDeclaration.
 type CreatePoolTypeDeclarationParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // CreatePoolTypeDefinitionParams defines parameters for CreatePoolTypeDefinition.
 type CreatePoolTypeDefinitionParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // GetPoolTypeDefinitionParams defines parameters for GetPoolTypeDefinition.
 type GetPoolTypeDefinitionParams struct {
-	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnyRevnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // ModifyPoolTypeDefinitionParams defines parameters for ModifyPoolTypeDefinition.
 type ModifyPoolTypeDefinitionParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // GetPoolAssociatedDeclarationParams defines parameters for GetPoolAssociatedDeclaration.
 type GetPoolAssociatedDeclarationParams struct {
-	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnyRevnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // GetPoolDefinitionParams defines parameters for GetPoolDefinition.
 type GetPoolDefinitionParams struct {
-	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnyRevnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // ExtendPoolDefinitionParams defines parameters for ExtendPoolDefinition.
 type ExtendPoolDefinitionParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // GetProcessDeclarationParams defines parameters for GetProcessDeclaration.
 type GetProcessDeclarationParams struct {
-	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnyRevnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // GetProcessExecutionParams defines parameters for GetProcessExecution.
 type GetProcessExecutionParams struct {
-	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnyRevnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // GetProcessTypeDefinitionParams defines parameters for GetProcessTypeDefinition.
 type GetProcessTypeDefinitionParams struct {
-	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnyRevnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // ModifyProcessTypeDefinitionParams defines parameters for ModifyProcessTypeDefinition.
 type ModifyProcessTypeDefinitionParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // GetProcessAssociatedDeclarationParams defines parameters for GetProcessAssociatedDeclaration.
 type GetProcessAssociatedDeclarationParams struct {
-	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnyRevnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // GetProcessDefinitionParams defines parameters for GetProcessDefinition.
 type GetProcessDefinitionParams struct {
-	Rn *AnySeqnum `form:"rn,omitempty" json:"rn,omitempty"`
+	Rn *AnyRevnum `form:"rn,omitempty" json:"rn,omitempty"`
 }
 
 // ExtendProcessDefinitionParams defines parameters for ExtendProcessDefinition.
 type ExtendProcessDefinitionParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // CreateProcessTermDeclarationParams defines parameters for CreateProcessTermDeclaration.
 type CreateProcessTermDeclarationParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // CreateProcessTermDefinitionParams defines parameters for CreateProcessTermDefinition.
 type CreateProcessTermDefinitionParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // CreateProcessTypeDeclarationParams defines parameters for CreateProcessTypeDeclaration.
 type CreateProcessTypeDeclarationParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // CreateProcessTypeDefinitionParams defines parameters for CreateProcessTypeDefinition.
 type CreateProcessTypeDefinitionParams struct {
-	Rn AnySeqnum `form:"rn" json:"rn"`
+	Rn AnyRevnum `form:"rn" json:"rn"`
 }
 
 // CreateDescriptionTextRequestBody defines body for CreateDescription for text/plain ContentType.

@@ -5,7 +5,6 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/symbol"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
@@ -21,7 +20,7 @@ type API interface {
 	RetrieveDecSnapByID(context.Context, identity.ADT) (DecSnap, error)
 	RetrieveDecSnapByQN(context.Context, uniqsym.ADT) (DecSnap, error)
 	RetrieveDecSnapsByIDs(context.Context, []identity.ADT) ([]DecSnap, error)
-	CreateDef(context.Context, descroot.RootRef, symbol.ADT, ExprSpec) (TypeRef, error)
+	CreateDef(context.Context, descroot.RootRef, DefSpec) (TypeRef, error)
 	ModifyDef(context.Context, descroot.RootRef, identity.ADT, ExprSpec) (DefSnap, error)
 	RetrieveDefByID(context.Context, identity.ADT) (DefRec, error)
 	RetrieveDefSnapByID(context.Context, identity.ADT) (DefSnap, error)
@@ -42,7 +41,6 @@ type DecRepo interface {
 type DefRepo interface {
 	SaveDef(context.Context, tx.Conn, DefRec) error
 	GetDefByRef(context.Context, tx.Conn, TypeRef) (DefRec, error)
-	SetDef(context.Context, tx.Conn, DefRec, contkey.ADT) error
 }
 type ExprRepo interface {
 	AddExpr(context.Context, tx.Conn, ExprSpec) error

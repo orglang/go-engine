@@ -9,7 +9,7 @@ import (
 
 	"orglang/go-engine/internal/app"
 	"orglang/go-engine/internal/app/web"
-	apiHandler "orglang/go-engine/internal/app/web/api/handler"
+	apihandler "orglang/go-engine/internal/app/web/api/handler"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/kv"
@@ -56,7 +56,7 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 		return stopAfterError(application, err)
 	}
 
-	handler, err := apiHandler.NewFromInjector(injector)
+	handler, err := apihandler.NewFromInjector(injector)
 	if err != nil {
 		return stopAfterError(application, err)
 	}

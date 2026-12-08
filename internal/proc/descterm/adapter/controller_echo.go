@@ -140,8 +140,6 @@ func (h *controllerEcho) CreateProcessTermDefinition(c *echo.Context, descID str
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
-	case errors.Is(err, core.ErrDefAlreadyExists):
-		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	case errors.Is(err, descroot.ErrDoesNotExist), errors.Is(err, core.ErrTermMissing):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
 	case err != nil:

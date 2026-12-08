@@ -76,7 +76,7 @@ func (p *echoPresenter) PostOne(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
-	defRef, err := p.api.CreateDef(ctx, decRef.RootRef, name, expr)
+	defRef, err := p.api.CreateDef(ctx, decRef.RootRef, desctype.DefSpec{TypeName: name, TypeExpr: expr})
 	if err != nil {
 		return err
 	}

@@ -25,10 +25,10 @@ type fallback struct {
 type Handler struct {
 	fallback
 	proga.OgenHandler
-	poolexeca.PoolExecutionOgenHandler
+	poolexeca.PoolExecOgenHandler
 	pooltypea.PoolTypeOgenHandler
 	poolterma.PoolTermOgenHandler
-	procexeca.ProcessExecutionOgenHandler
+	procexeca.ProcessExecOgenHandler
 	proctypea.ProcessTypeOgenHandler
 	procterma.ProcessTermOgenHandler
 }
@@ -39,20 +39,20 @@ var _ ogenapi.Handler = (*Handler)(nil)
 // without an implementation continue to use ogen's explicit 501 fallback.
 func New(
 	program proga.OgenHandler,
-	poolExecution poolexeca.PoolExecutionOgenHandler,
+	poolExec poolexeca.PoolExecOgenHandler,
 	poolType pooltypea.PoolTypeOgenHandler,
 	poolTerm poolterma.PoolTermOgenHandler,
-	processExecution procexeca.ProcessExecutionOgenHandler,
+	processExec procexeca.ProcessExecOgenHandler,
 	processType proctypea.ProcessTypeOgenHandler,
 	processTerm procterma.ProcessTermOgenHandler,
 ) *Handler {
 	return &Handler{
 		fallback:                    fallback{},
 		OgenHandler:                 program,
-		PoolExecutionOgenHandler:    poolExecution,
+		PoolExecOgenHandler:    poolExec,
 		PoolTypeOgenHandler:         poolType,
 		PoolTermOgenHandler:         poolTerm,
-		ProcessExecutionOgenHandler: processExecution,
+		ProcessExecOgenHandler: processExec,
 		ProcessTypeOgenHandler:      processType,
 		ProcessTermOgenHandler:      processTerm,
 	}
@@ -65,7 +65,7 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	poolExecution, err := do.Invoke[poolexeca.PoolExecutionOgenHandler](i)
+	poolExec, err := do.Invoke[poolexeca.PoolExecOgenHandler](i)
 	if err != nil {
 		return nil, err
 	}
@@ -77,7 +77,7 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	processExecution, err := do.Invoke[procexeca.ProcessExecutionOgenHandler](i)
+	processExec, err := do.Invoke[procexeca.ProcessExecOgenHandler](i)
 	if err != nil {
 		return nil, err
 	}
@@ -89,5 +89,5 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	return New(program, poolExecution, poolType, poolTerm, processExecution, processType, processTerm), nil
+	return New(program, poolExec, poolType, poolTerm, processExec, processType, processTerm), nil
 }

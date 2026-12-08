@@ -7,7 +7,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
+	identity contkey "orglang/go-engine/internal/adt/contkey/core"
+	"orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
@@ -20,6 +21,17 @@ func (r *repoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec
 	}
 	if tag.RowsAffected() == 0 {
 		return fmt.Errorf("term %s was not available for Definition save", rec.TermID)
+	}
+	return nil
+}
+
+func (r *repoPgx) SetDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec, expected contkey.ADT) error {
+	tag, err := conn.Pgx.Exec(ctx, setDef, int64(rec.ExprCK), rec.TermID.String(), rec.DescID.String(), int64(expected))
+	if err != nil {
+		return err
+	}
+	if tag.RowsAffected() != 1 {
+		return descterm.ErrDefConcurrentModification
 	}
 	return nil
 }

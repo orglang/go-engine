@@ -122,12 +122,5 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err != nil {
 		return err
 	}
-	if err := RegisterGeneratedRoutes(server, controller); err != nil {
-		return err
-	}
-	presenter, err := do.Invoke[Presenter](i)
-	if err != nil {
-		return err
-	}
-	return RegisterPresenterRoutes(server, presenter)
+	return RegisterGeneratedRoutes(server, controller)
 }

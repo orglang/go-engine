@@ -9,7 +9,6 @@ import (
 func (dto exchangeCS) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.Protocol, validation.Required),
-		validation.Field(&dto.Server, validation.Required),
 	)
 }
 
@@ -29,15 +28,4 @@ func (dto httpCS) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.Port, validation.Required, validation.Min(MinPort), validation.Max(MaxPort)),
 	)
-}
-
-func (dto serverCS) Validate() error {
-	return validation.ValidateStruct(&dto,
-		validation.Field(&dto.Mode, validation.Required, validation.In(echoServer)),
-		// validation.Field(&dto.Echo, validation.Required.When(dto.Mode == echoMode)),
-	)
-}
-
-func (dto echoCS) Validate() error {
-	return validation.ValidateStruct(&dto)
 }

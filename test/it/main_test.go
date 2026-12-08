@@ -18,7 +18,6 @@ import (
 	"github.com/golang-migrate/migrate/v4/source/iofs"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/labstack/echo/v5"
 	"github.com/rs/xid"
 	"github.com/samber/do/v2"
 	"github.com/spf13/viper"
@@ -275,9 +274,10 @@ func newTestHarness(t *testing.T) *testHarness {
 			"pgx":  map[string]any{"max_conns": 8},
 		},
 	})
+	mux := http.NewServeMux()
 	configPackage := do.Package(func(i do.Injector) {
 		do.ProvideValue[kv.Loader](i, testConfigLoader{config: config})
-		do.ProvideValue[*echo.Echo](i, echo.New())
+		do.ProvideValue[*http.ServeMux](i, mux)
 	})
 	application, err := bootstrap.NewWithPackages(
 		lf.Package,
@@ -299,7 +299,7 @@ func newTestHarness(t *testing.T) *testHarness {
 		}
 	})
 
-	server, err := do.Invoke[*echo.Echo](application.Container())
+	server, err := do.Invoke[*http.ServeMux](application.Container())
 	if err != nil {
 		t.Fatalf("resolve application HTTP handler: %v", err)
 	}

@@ -3,8 +3,8 @@ package bootstrap
 import (
 	"context"
 	"errors"
+	"net/http"
 
-	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/app"
@@ -51,7 +51,7 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 		return stopAfterError(application, err)
 	}
 
-	server, err := do.Invoke[*echo.Echo](injector)
+	server, err := do.Invoke[*http.ServeMux](injector)
 	if err != nil {
 		return stopAfterError(application, err)
 	}
@@ -74,17 +74,13 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	if err != nil {
 		return stopAfterError(application, err)
 	}
-	if err := procdesctermadapter.RegisterPresenterRoutes(server, termPresenter); err != nil {
-		return stopAfterError(application, err)
-	}
+	procdesctermadapter.RegisterPresenterRoutes(server, termPresenter)
 
 	typePresenter, err := do.Invoke[procdesctypeadapter.Presenter](injector)
 	if err != nil {
 		return stopAfterError(application, err)
 	}
-	if err := procdesctypeadapter.RegisterPresenterRoutes(server, typePresenter); err != nil {
-		return stopAfterError(application, err)
-	}
+	procdesctypeadapter.RegisterPresenterRoutes(server, typePresenter)
 
 	if err := poolexecevaladapter.SubscribeBroker(injector); err != nil {
 		return stopAfterError(application, err)
@@ -93,12 +89,12 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	return application, nil
 }
 
-func registerAPIRoutes(server *echo.Echo, handler ogenapi.Handler) error {
+func registerAPIRoutes(server *http.ServeMux, handler ogenapi.Handler) error {
 	ogenServer, err := ogenapi.NewServer(handler, ogenapi.WithErrorHandler(ogenErrorHandler))
 	if err != nil {
 		return err
 	}
-	server.Any("/api/v1/*", echo.WrapHandler(ogenServer))
+	server.Handle("/api/v1/", ogenServer)
 	return nil
 }
 

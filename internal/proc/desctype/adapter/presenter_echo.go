@@ -1,128 +1,145 @@
 package adapter
 
 import (
+	"encoding/json"
 	"log/slog"
 	"net/http"
 	"reflect"
-
-	"github.com/labstack/echo/v5"
-
-	"orglang/go-engine/internal/lib/lf"
-	"orglang/go-engine/internal/lib/te"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
-	webapi "orglang/go-engine/internal/app/web/api"
+	"orglang/go-engine/internal/app/web/api"
+	"orglang/go-engine/internal/lib/lf"
+	"orglang/go-engine/internal/lib/te"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 type Presenter interface {
-	PostOne(*echo.Context) error
-	GetMany(*echo.Context) error
-	GetOne(*echo.Context) error
+	PostOne(http.ResponseWriter, *http.Request)
+	GetMany(http.ResponseWriter, *http.Request)
+	GetOne(http.ResponseWriter, *http.Request)
 }
 
-type echoPresenter struct {
+type httpPresenter struct {
 	api desctype.API
 	ssr te.Renderer
 	log *slog.Logger
 }
 
-func newEchoPresenter(a desctype.API, r te.Renderer, l *slog.Logger) *echoPresenter {
-	name := slog.String("name", reflect.TypeFor[echoPresenter]().Name())
-	return &echoPresenter{a, r, l.With(name)}
+func newHTTPPresenter(a desctype.API, r te.Renderer, l *slog.Logger) *httpPresenter {
+	name := slog.String("name", reflect.TypeFor[httpPresenter]().Name())
+	return &httpPresenter{api: a, ssr: r, log: l.With(name)}
 }
 
-func RegisterPresenterRoutes(e *echo.Echo, p Presenter) error {
-	e.POST("/ssr/types", p.PostOne)
-	e.GET("/ssr/types", p.GetMany)
-	e.GET("/ssr/types/:id", p.GetOne)
-	return nil
+func RegisterPresenterRoutes(mux *http.ServeMux, p Presenter) {
+	mux.HandleFunc("POST /ssr/types", p.PostOne)
+	mux.HandleFunc("GET /ssr/types", p.GetMany)
+	mux.HandleFunc("GET /ssr/types/{id}", p.GetOne)
 }
-func cfgEchoPresenter(e *echo.Echo, p *echoPresenter) error { return RegisterPresenterRoutes(e, p) }
 
-func (p *echoPresenter) PostOne(c *echo.Context) error {
-	var dto webapi.ProcTypeDefSpec
-	if err := c.Bind(&dto); err != nil {
-		p.log.Error("binding failed", slog.Any("dto", reflect.TypeOf(dto)))
-		return err
+func (p *httpPresenter) PostOne(w http.ResponseWriter, r *http.Request) {
+	var dto api.ProcTypeDefSpec
+	if err := json.NewDecoder(r.Body).Decode(&dto); err != nil {
+		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
+		return
 	}
-	ctx := c.Request().Context()
+	ctx := r.Context()
 	p.log.Log(ctx, lf.LevelTrace, "posting started", slog.Any("dto", dto))
 	if err := dto.Validate(); err != nil {
-		p.log.Error("validation failed", slog.Any("dto", dto))
-		return err
+		p.log.Error("validation failed", slog.Any("dto", dto), slog.Any("error", err))
+		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
+		return
 	}
 	name, err := symbol.ConvertFromString(dto.TypeName)
 	if err != nil {
-		p.log.Error("conversion failed", slog.Any("dto", dto))
-		return err
+		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
+		return
 	}
 	descriptionNS, err := uniqsym.ConvertFromString(dto.TypeName)
 	if err != nil {
-		return err
+		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
+		return
 	}
 	descriptionRef, err := p.api.CreateDescription(ctx, descriptionNS)
 	if err != nil {
-		return err
+		p.writeInternalError(w, "create description", err)
+		return
 	}
 	expr, err := exprSpecFromGenerated(dto.TypeExpr)
 	if err != nil {
-		return err
+		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
+		return
 	}
 	decRef, err := p.api.CreateDec(ctx, descriptionRef, typesig.SigSpec{TypeName: name})
 	if err != nil {
-		return err
+		p.writeInternalError(w, "create declaration", err)
+		return
 	}
 	defRef, err := p.api.CreateDef(ctx, decRef.RootRef, desctype.DefSpec{TypeName: name, TypeExpr: expr})
 	if err != nil {
-		return err
+		p.writeInternalError(w, "create definition", err)
+		return
 	}
 	snap, err := p.api.RetrieveDefSnapByID(ctx, defRef.TypeID)
 	if err != nil {
-		return err
+		p.writeInternalError(w, "retrieve definition", err)
+		return
 	}
 	html, err := p.ssr.Render("view-one", ViewFromDefSnap(snap))
 	if err != nil {
-		p.log.Error("rendering failed", slog.Any("snap", snap))
-		return err
+		p.writeInternalError(w, "render definition", err)
+		return
 	}
 	p.log.Log(ctx, lf.LevelTrace, "posting succeed", slog.Any("typeID", snap.TypeID))
-	return c.HTMLBlob(http.StatusOK, html)
+	p.writeHTML(w, html)
 }
 
-func (p *echoPresenter) GetMany(c *echo.Context) error {
-	ids, err := p.api.RetrieveTypeIDs(c.Request().Context())
+func (p *httpPresenter) GetMany(w http.ResponseWriter, r *http.Request) {
+	ids, err := p.api.RetrieveTypeIDs(r.Context())
 	if err != nil {
-		return err
+		p.writeInternalError(w, "retrieve type IDs", err)
+		return
 	}
 	html, err := p.ssr.Render("view-many", ids)
 	if err != nil {
-		p.log.Error("rendering failed", slog.Any("ids", ids))
-		return err
+		p.writeInternalError(w, "render definitions", err)
+		return
 	}
-	return c.HTMLBlob(http.StatusOK, html)
+	p.writeHTML(w, html)
 }
 
-func (p *echoPresenter) GetOne(c *echo.Context) error {
-	id, err := identity.ConvertFromString(c.Param("id"))
+func (p *httpPresenter) GetOne(w http.ResponseWriter, r *http.Request) {
+	rawID := r.PathValue("id")
+	id, err := identity.ConvertFromString(rawID)
 	if err != nil {
-		p.log.Error("conversion failed", slog.String("id", c.Param("id")))
-		return err
+		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
+		return
 	}
-	ctx := c.Request().Context()
+	ctx := r.Context()
 	p.log.Log(ctx, lf.LevelTrace, "getting started", slog.Any("typeID", id))
 	snap, err := p.api.RetrieveDefSnapByID(ctx, id)
 	if err != nil {
-		return err
+		p.writeInternalError(w, "retrieve definition", err)
+		return
 	}
 	html, err := p.ssr.Render("view-one", ViewFromDefSnap(snap))
 	if err != nil {
-		p.log.Error("rendering failed", slog.Any("snap", snap))
-		return err
+		p.writeInternalError(w, "render definition", err)
+		return
 	}
 	p.log.Log(ctx, lf.LevelTrace, "getting succeed", slog.Any("typeID", snap.TypeID))
-	return c.HTMLBlob(http.StatusOK, html)
+	p.writeHTML(w, html)
+}
+
+func (p *httpPresenter) writeHTML(w http.ResponseWriter, html []byte) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(html)
+}
+
+func (p *httpPresenter) writeInternalError(w http.ResponseWriter, operation string, err error) {
+	p.log.Error(operation, slog.Any("error", err))
+	http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 }

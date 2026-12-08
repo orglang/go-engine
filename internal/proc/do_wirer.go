@@ -39,14 +39,9 @@ var Package = do.Package(
 	desctype.Package,
 )
 
-// RegisterRoutes resolves the process HTTP adapters and mounts the currently
-// migrated API and server-rendered routes on the application's Echo server.
-// It is an explicit composition function; it does not start an HTTP listener.
+// RegisterRoutes mounts the remaining legacy generated process API routes on
+// the Echo server. It is retained only for adapters not yet migrated to Ogen.
 func RegisterRoutes(server *echo.Echo, i do.Injector) error {
-	evalController, err := do.Invoke[execeval.GeneratedController](i)
-	if err != nil {
-		return err
-	}
 	if err := descterm.RegisterRoutes(server, i); err != nil {
 		return err
 	}
@@ -54,15 +49,5 @@ func RegisterRoutes(server *echo.Echo, i do.Injector) error {
 	if err != nil {
 		return err
 	}
-	typeDefPresenter, err := do.Invoke[desctype.Presenter](i)
-	if err != nil {
-		return err
-	}
-	if err := execeval.RegisterGeneratedRoutes(server, evalController); err != nil {
-		return err
-	}
-	if err := desctype.RegisterGeneratedRoutes(server, typeDefController); err != nil {
-		return err
-	}
-	return desctype.RegisterPresenterRoutes(server, typeDefPresenter)
+	return desctype.RegisterGeneratedRoutes(server, typeDefController)
 }

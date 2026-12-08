@@ -11,7 +11,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/app"
@@ -34,12 +33,11 @@ func (staticExchangeLoader) Load(key string, dst any) error {
 			Modes: []protoModeCS{httpProto},
 			HTTP:  httpCS{Port: 8080},
 		},
-		Server: serverCS{Mode: echoServer},
 	}
 	return nil
 }
 
-func TestPackageProvidesEchoServerAndStopsBeforeStart(t *testing.T) {
+func TestPackageProvidesHTTPMuxAndStopsBeforeStart(t *testing.T) {
 	application := app.NewApp(
 		lf.Package,
 		do.Package(func(i do.Injector) {
@@ -48,25 +46,24 @@ func TestPackageProvidesEchoServerAndStopsBeforeStart(t *testing.T) {
 		Package,
 	)
 
-	if _, err := do.Invoke[*echo.Echo](application.Container()); err != nil {
-		t.Fatalf("resolve Echo server: %v", err)
+	if _, err := do.Invoke[*http.ServeMux](application.Container()); err != nil {
+		t.Fatalf("resolve HTTP mux: %v", err)
 	}
 	if err := application.Stop(context.Background()); err != nil {
 		t.Fatalf("stop application before start: %v", err)
 	}
 }
 
-func TestNewEchoLogsSuccessfulRequests(t *testing.T) {
+func TestRequestLoggerLogsSuccessfulRequests(t *testing.T) {
 	var logs bytes.Buffer
 	logger := slog.New(slog.NewTextHandler(&logs, nil))
-	server := newEcho(logger)
-	server.GET("/health", func(c *echo.Context) error {
-		return c.NoContent(http.StatusNoContent)
-	})
-
+	handler := requestLogger(logger, http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+	}))
 	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/health", nil)
 	response := httptest.NewRecorder()
-	server.ServeHTTP(response, request)
+
+	handler.ServeHTTP(response, request)
 
 	if response.Code != http.StatusNoContent {
 		t.Fatalf("health status = %d, want %d", response.Code, http.StatusNoContent)
@@ -79,21 +76,21 @@ func TestNewEchoLogsSuccessfulRequests(t *testing.T) {
 	}
 }
 
-func TestEchoServerResourceStartsAndShutsDown(t *testing.T) {
-	server := echo.New()
-	resource := &echoServerResource{
-		server:       server,
-		address:      "127.0.0.1:0",
+func TestHTTPServerResourceStartsAndShutsDown(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+	})
+	resource := &httpServerResource{
+		server:       &http.Server{Addr: "127.0.0.1:0", Handler: mux},
+		mux:          mux,
 		shutdownDone: make(chan struct{}),
 	}
-	server.GET("/health", func(c *echo.Context) error {
-		return c.NoContent(http.StatusNoContent)
-	})
 
 	if err := resource.start(context.Background()); err != nil {
 		t.Fatalf("start server: %v", err)
 	}
-	address := resource.listenerAddr.String()
+	address := resource.listener.Addr().String()
 	client := &http.Client{Timeout: time.Second}
 	request, err := http.NewRequestWithContext(context.Background(), http.MethodGet, "http://"+address+"/health", nil)
 	if err != nil {

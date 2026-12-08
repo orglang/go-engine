@@ -44,22 +44,3 @@ func TestHTTPCSValidate(t *testing.T) {
 	}
 }
 
-func TestServerCSValidate(t *testing.T) {
-	tests := []struct {
-		name    string
-		mode    serverModeCS
-		wantErr bool
-	}{
-		{name: "missing mode", wantErr: true},
-		{name: "unsupported mode", mode: "nethttp", wantErr: true},
-		{name: "valid", mode: echoServer},
-	}
-	for _, test := range tests {
-		t.Run(test.name, func(t *testing.T) {
-			err := (serverCS{Mode: test.mode}).Validate()
-			if (err != nil) != test.wantErr {
-				t.Fatalf("Validate() error = %v, wantErr %v", err, test.wantErr)
-			}
-		})
-	}
-}

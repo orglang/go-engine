@@ -11,8 +11,6 @@ var (
 	ErrAlreadyExists             = errors.New("term declaration already exists")
 	ErrTermMissing               = errors.New("process term does not exist")
 	ErrDefMissing                = errors.New("process term has no Definition")
-	ErrDefAlreadyExists          = errors.New("process term already has a Definition")
-	ErrDefConcurrentModification = errors.New("process term Definition changed concurrently")
 	ErrDecMissing                = errors.New("process term has no Declaration")
 )
 

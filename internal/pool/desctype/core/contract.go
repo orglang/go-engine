@@ -21,7 +21,7 @@ type API interface {
 	RetrieveDecSnapByID(context.Context, identity.ADT) (DecSnap, error)
 	RetrieveDecSnapByQN(context.Context, uniqsym.ADT) (DecSnap, error)
 	RetrieveDecSnapsByIDs(context.Context, []identity.ADT) ([]DecSnap, error)
-	CreateDef(context.Context, descroot.RootRef, symbol.ADT, ExprSpec) (TypeRef, error)
+	CreateDef(context.Context, descroot.RootRef, DefSpec) (TypeRef, error)
 	ModifyDef(context.Context, descroot.RootRef, identity.ADT, ExprSpec) (DefSnap, error)
 	RetrieveDefByID(context.Context, identity.ADT) (DefRec, error)
 	RetrieveDefSnapByID(context.Context, identity.ADT) (DefSnap, error)

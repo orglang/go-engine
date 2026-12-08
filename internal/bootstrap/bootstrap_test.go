@@ -84,7 +84,7 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		}
 	}
 
-	request := httptest.NewRequest(http.MethodGet, "/api/v1/processes/executions/proc1", nil)
+	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/api/v1/processes/executions/proc1", nil)
 	response := httptest.NewRecorder()
 	server.ServeHTTP(response, request)
 

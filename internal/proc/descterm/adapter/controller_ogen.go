@@ -36,9 +36,6 @@ func (h *controllerOgen) CreateProcessTermDeclaration(ctx context.Context, req *
 	if req == nil {
 		return nil, errors.New("process term declaration request is required")
 	}
-	if err := validateProcessTermRevision(params.Rn); err != nil {
-		return nil, err
-	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
 		return nil, err
@@ -64,9 +61,6 @@ func (h *controllerOgen) CreateProcessTermDeclaration(ctx context.Context, req *
 func (h *controllerOgen) CreateProcessTermDefinition(ctx context.Context, req *ogenapi.ProcCreateTermDefinitionRequest, params ogenapi.CreateProcessTermDefinitionParams) (*ogenapi.ProcCreateTermDefinitionResponse, error) {
 	if req == nil {
 		return nil, errors.New("process term definition request is required")
-	}
-	if err := validateProcessTermRevision(params.Rn); err != nil {
-		return nil, err
 	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
@@ -135,11 +129,4 @@ func (h *controllerOgen) GetProcessDefinition(ctx context.Context, params ogenap
 		return nil, err
 	}
 	return &dto, nil
-}
-
-func validateProcessTermRevision(rn ogenapi.AnySeqnum) error {
-	if rn < 1 {
-		return errors.New("revision must be positive")
-	}
-	return nil
 }

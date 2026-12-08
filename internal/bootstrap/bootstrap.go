@@ -58,11 +58,9 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	if err != nil {
 		return stopAfterError(application, err)
 	}
-	ogenServer, err := ogenapi.NewServer(handler)
-	if err != nil {
+	if err := registerAPIRoutes(server, handler); err != nil {
 		return stopAfterError(application, err)
 	}
-	server.Any("/api/v1/*", echo.WrapHandler(ogenServer))
 
 	webController, err := do.Invoke[web.Controller](injector)
 	if err != nil {
@@ -75,6 +73,15 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	}
 
 	return application, nil
+}
+
+func registerAPIRoutes(server *echo.Echo, handler ogenapi.Handler) error {
+	ogenServer, err := ogenapi.NewServer(handler)
+	if err != nil {
+		return err
+	}
+	server.Any("/api/v1/*", echo.WrapHandler(ogenServer))
+	return nil
 }
 
 func stopAfterError(application *app.App, cause error) (*app.App, error) {

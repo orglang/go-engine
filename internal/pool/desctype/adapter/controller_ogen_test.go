@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"log/slog"
+	"reflect"
 	"testing"
 
 	"orglang/go-engine/internal/adt/descroot"
@@ -147,5 +148,63 @@ func TestControllerOgenRejectsNilRequests(t *testing.T) {
 	}
 	if _, err := handler.ModifyPoolTypeDefinition(context.Background(), nil, ogenapi.ModifyPoolTypeDefinitionParams{}); err == nil {
 		t.Fatal("ModifyPoolTypeDefinition(nil) error = nil, want error")
+	}
+}
+
+
+func TestPoolTypeExprOgenRoundTrip(t *testing.T) {
+	procQN, err := uniqsym.ConvertFromString("acme.process")
+	if err != nil {
+		t.Fatalf("convert process QN: %v", err)
+	}
+	linkedTypeQN, err := uniqsym.ConvertFromString("acme.linked")
+	if err != nil {
+		t.Fatalf("convert linked type QN: %v", err)
+	}
+
+	tests := []struct {
+		name string
+		spec desctype.ExprSpec
+	}{
+		{name: "one", spec: desctype.OneSpec{}},
+		{name: "link", spec: desctype.LinkSpec{TypeQN: linkedTypeQN}},
+		{name: "plus", spec: desctype.PlusSpec{ProcQNs: []uniqsym.ADT{procQN}, ContExpr: desctype.OneSpec{}}},
+		{name: "with", spec: desctype.WithSpec{ProcQNs: []uniqsym.ADT{procQN}, ContExpr: desctype.OneSpec{}}},
+		{name: "up", spec: desctype.UpSpec{ContExpr: desctype.OneSpec{}}},
+		{name: "down", spec: desctype.DownSpec{ContExpr: desctype.OneSpec{}}},
+		{
+			name: "nested",
+			spec: desctype.PlusSpec{
+				ProcQNs: []uniqsym.ADT{procQN},
+				ContExpr: desctype.DownSpec{
+					ContExpr: desctype.WithSpec{
+						ProcQNs: []uniqsym.ADT{procQN, linkedTypeQN},
+						ContExpr: desctype.OneSpec{},
+					},
+				},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			dto, err := poolTypeExprToOgen(tt.spec)
+			if err != nil {
+				t.Fatalf("convert core expression to Ogen: %v", err)
+			}
+			got, err := poolTypeExprFromOgen(dto)
+			if err != nil {
+				t.Fatalf("convert Ogen expression to core: %v", err)
+			}
+			if !reflect.DeepEqual(got, tt.spec) {
+				t.Fatalf("round-trip expression = %#v, want %#v", got, tt.spec)
+			}
+		})
+	}
+}
+
+func TestPoolTypeExprFromOgenRejectsNil(t *testing.T) {
+	if _, err := poolTypeExprFromOgen(nil); err == nil {
+		t.Fatal("poolTypeExprFromOgen(nil) error = nil, want error")
 	}
 }

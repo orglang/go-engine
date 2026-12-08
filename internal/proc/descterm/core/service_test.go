@@ -72,7 +72,6 @@ type testDefRepo struct {
 }
 
 func (*testDefRepo) SaveDef(context.Context, tx.Conn, DefRec) error { return nil }
-func (*testDefRepo) SetDef(context.Context, tx.Conn, DefRec, contkey.ADT) error { return nil }
 func (r *testDefRepo) GetDefByRef(context.Context, tx.Conn, TermRef) (DefRec, error) {
 	return r.rec, r.err
 }
@@ -121,7 +120,7 @@ func TestUnifiedReadAPI(t *testing.T) {
 	if defSpec.TermName != qn.Sym() {
 		t.Fatalf("Definition TermName = %v, want %v", defSpec.TermName, qn.Sym())
 	}
-	if _, ok := defSpec.Expr.(ExprCloseSpec); !ok {
+	if _, ok := defSpec.TermExpr.(ExprCloseSpec); !ok {
 		t.Fatalf("Definition Expr = %T", defSpec.Expr)
 	}
 }

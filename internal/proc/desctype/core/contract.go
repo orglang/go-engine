@@ -41,7 +41,6 @@ type DecRepo interface {
 type DefRepo interface {
 	SaveDef(context.Context, tx.Conn, DefRec) error
 	GetDefByRef(context.Context, tx.Conn, TypeRef) (DefRec, error)
-	SetDef(context.Context, tx.Conn, DefRec, contkey.ADT) error
 }
 type ExprRepo interface {
 	AddExpr(context.Context, tx.Conn, ExprSpec) error

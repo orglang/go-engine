@@ -5,48 +5,46 @@ import (
 	"net/http"
 	"reflect"
 
-	"github.com/labstack/echo/v5"
-
 	"orglang/go-engine/internal/lib/te"
-
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
-// Controller is the inbound HTTP port implemented by the Echo adapter.
+// Controller is the inbound HTTP port for the web application.
 type Controller interface {
-	Home(*echo.Context) error
+	Home(http.ResponseWriter, *http.Request)
 }
 
 // RegisterRoutes registers the web application's HTTP routes.
-// Controller construction is owned by the application container.
-func RegisterRoutes(e *echo.Echo, h Controller) {
-	e.GET("/", h.Home)
+func RegisterRoutes(mux *http.ServeMux, h Controller) {
+	mux.HandleFunc("GET /", h.Home)
 }
 
-// Adapter
-type controllerEcho struct {
+type controllerHTTP struct {
 	api desctype.API
 	ssr te.Renderer
 	log *slog.Logger
 }
 
-func newControllerEcho(a desctype.API, r te.Renderer, l *slog.Logger) *controllerEcho {
-	name := slog.String("name", reflect.TypeFor[controllerEcho]().Name())
-	return &controllerEcho{a, r, l.With(name)}
+func newControllerHTTP(a desctype.API, r te.Renderer, l *slog.Logger) *controllerHTTP {
+	name := slog.String("name", reflect.TypeFor[controllerHTTP]().Name())
+	return &controllerHTTP{api: a, ssr: r, log: l.With(name)}
 }
 
-func cfgEchoController(e *echo.Echo, h *controllerEcho) {
-	RegisterRoutes(e, h)
-}
-
-func (h *controllerEcho) Home(c *echo.Context) error {
-	refs, err := h.api.RetrieveTypeIDs(c.Request().Context())
+func (h *controllerHTTP) Home(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	refs, err := h.api.RetrieveTypeIDs(ctx)
 	if err != nil {
-		return err
+		h.log.Error("retrieve type IDs", slog.Any("error", err))
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
 	}
 	html, err := h.ssr.Render("home.html", refs)
 	if err != nil {
-		return err
+		h.log.Error("render home page", slog.Any("error", err))
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
 	}
-	return c.HTMLBlob(http.StatusOK, html)
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(html)
 }

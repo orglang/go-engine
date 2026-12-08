@@ -126,8 +126,6 @@ func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descID string
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
-	case errors.Is(err, core.ErrDefAlreadyExists):
-		return echo.NewHTTPError(http.StatusConflict, err.Error())
 	case errors.Is(err, descroot.ErrDoesNotExist), errors.Is(err, core.ErrTermMissing):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
 	case err != nil:

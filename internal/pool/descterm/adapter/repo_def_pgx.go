@@ -7,7 +7,6 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/tx"
@@ -25,16 +24,6 @@ func (r *repoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec
 	return nil
 }
 
-func (r *repoPgx) SetDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec, expected contkey.ADT) error {
-	tag, err := conn.Pgx.Exec(ctx, setDef, int64(rec.ExprCK), rec.TermID.String(), rec.DescID.String(), int64(expected))
-	if err != nil {
-		return err
-	}
-	if tag.RowsAffected() != 1 {
-		return descterm.ErrDefConcurrentModification
-	}
-	return nil
-}
 
 func (r *repoPgx) GetDefByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DefRec, error) {
 	if ref.TermID.IsEmpty() {

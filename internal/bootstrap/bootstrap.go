@@ -9,15 +9,17 @@ import (
 
 	"orglang/go-engine/internal/app"
 	"orglang/go-engine/internal/app/web"
+	apiHandler "orglang/go-engine/internal/app/web/api/handler"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/kv"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/lib/ws"
 	"orglang/go-engine/internal/pool"
-	poolexecevaladapter "orglang/go-engine/internal/pool/execeval/adapter"
+	"orglang/go-engine/internal/pool/execeval/adapter"
 	"orglang/go-engine/internal/proc"
-	progadapter "orglang/go-engine/internal/prog/adapter"
+	"orglang/go-engine/internal/prog/adapter"
 )
 
 // New builds the production application with samber/do. It prepares routes
@@ -30,7 +32,7 @@ func New() (*app.App, error) {
 		ws.Package,
 		pool.Package,
 		proc.Package,
-		progadapter.Package,
+		programadapter.Package,
 		web.Package,
 	)
 }
@@ -52,26 +54,21 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 		return stopAfterError(application, err)
 	}
 
+	handler, err := apiHandler.NewFromInjector(injector)
+	if err != nil {
+		return stopAfterError(application, err)
+	}
+	ogenServer, err := ogenapi.NewServer(handler)
+	if err != nil {
+		return stopAfterError(application, err)
+	}
+	server.Any("/api/v1/*", echo.WrapHandler(ogenServer))
+
 	webController, err := do.Invoke[web.Controller](injector)
 	if err != nil {
 		return stopAfterError(application, err)
 	}
 	web.RegisterRoutes(server, webController)
-
-	if err := pool.RegisterRoutes(server, injector); err != nil {
-		return stopAfterError(application, err)
-	}
-	if err := proc.RegisterRoutes(server, injector); err != nil {
-		return stopAfterError(application, err)
-	}
-
-	programController, err := do.Invoke[progadapter.Controller](injector)
-	if err != nil {
-		return stopAfterError(application, err)
-	}
-	if err := progadapter.RegisterRoutes(server, programController); err != nil {
-		return stopAfterError(application, err)
-	}
 
 	if err := poolexecevaladapter.SubscribeBroker(injector); err != nil {
 		return stopAfterError(application, err)

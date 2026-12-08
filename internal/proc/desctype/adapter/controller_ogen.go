@@ -56,9 +56,6 @@ func (h *controllerOgen) CreateProcessTypeDeclaration(ctx context.Context, req *
 	if req == nil {
 		return nil, errors.New("process type declaration request is required")
 	}
-	if err := validateProcessTypeRevision(params.Rn); err != nil {
-		return nil, err
-	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
 		return nil, err
@@ -83,9 +80,6 @@ func (h *controllerOgen) CreateProcessTypeDeclaration(ctx context.Context, req *
 func (h *controllerOgen) CreateProcessTypeDefinition(ctx context.Context, req *ogenapi.ProcCreateTypeDefinitionRequest, params ogenapi.CreateProcessTypeDefinitionParams) (*ogenapi.ProcCreateTypeDefinitionResponse, error) {
 	if req == nil {
 		return nil, errors.New("process type definition request is required")
-	}
-	if err := validateProcessTypeRevision(params.Rn); err != nil {
-		return nil, err
 	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
@@ -159,9 +153,6 @@ func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *o
 	if req == nil {
 		return nil, errors.New("process type definition modification request is required")
 	}
-	if err := validateProcessTypeRevision(params.Rn); err != nil {
-		return nil, err
-	}
 	id, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
 		return nil, err
@@ -196,11 +187,4 @@ func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *o
 			TypeExpr: ogenExpr,
 		},
 	}, nil
-}
-
-func validateProcessTypeRevision(rn ogenapi.AnySeqnum) error {
-	if rn < 1 {
-		return errors.New("revision must be positive")
-	}
-	return nil
 }

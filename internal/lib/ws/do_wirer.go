@@ -6,18 +6,17 @@ import (
 	"fmt"
 	"log/slog"
 	"net"
+	"net/http"
+	"runtime/debug"
 	"sync"
 	"time"
 
-	"github.com/labstack/echo/v5"
-	"github.com/labstack/echo/v5/middleware"
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/app"
 	"orglang/go-engine/internal/lib/kv"
 )
 
-// Package registers the Echo HTTP server and its explicit application lifecycle.
 var Package = do.Package(
 	do.Lazy[exchangeCS](func(i do.Injector) (exchangeCS, error) {
 		loader, err := do.Invoke[kv.Loader](i)
@@ -26,7 +25,7 @@ var Package = do.Package(
 		}
 		return newExchangeCS(loader)
 	}),
-	do.Lazy[*echoServerResource](func(i do.Injector) (*echoServerResource, error) {
+	do.Lazy[*httpServerResource](func(i do.Injector) (*httpServerResource, error) {
 		config, err := do.Invoke[exchangeCS](i)
 		if err != nil {
 			return nil, err
@@ -40,135 +39,120 @@ var Package = do.Package(
 			return nil, err
 		}
 
-		server := newEcho(logger)
-		resource := &echoServerResource{
-			server:       server,
-			address:      fmt.Sprintf(":%d", config.Protocol.HTTP.Port),
-			shutdownDone: make(chan struct{}),
+		mux := http.NewServeMux()
+		handler := requestLogger(logger, recoverHTTP(mux, logger))
+		server := &http.Server{
+			Addr:              fmt.Sprintf(":%d", config.Protocol.HTTP.Port),
+			Handler:           handler,
+			ReadHeaderTimeout: 5 * time.Second,
 		}
-		appendErr := lifecycle.Append(app.Hook{
-			OnStart: resource.start,
-			OnStop:  resource.Shutdown,
-		})
-		if appendErr != nil {
-			return nil, appendErr
+		resource := &httpServerResource{server: server, shutdownDone: make(chan struct{})}
+		if err := lifecycle.Append(app.Hook{OnStart: resource.start, OnStop: resource.Shutdown}); err != nil {
+			return nil, err
 		}
 		return resource, nil
 	}),
-	do.Lazy[*echo.Echo](func(i do.Injector) (*echo.Echo, error) {
-		resource, err := do.Invoke[*echoServerResource](i)
+	do.Lazy[*http.ServeMux](func(i do.Injector) (*http.ServeMux, error) {
+		resource, err := do.Invoke[*httpServerResource](i)
 		if err != nil {
 			return nil, err
 		}
-		return resource.server, nil
+		mux, ok := resource.server.Handler.(http.Handler)
+		if !ok {
+			return nil, errors.New("HTTP server handler is not configured")
+		}
+		_ = mux
+		return resource.mux, nil
 	}),
 )
 
-func newEcho(logger *slog.Logger) *echo.Echo {
-	server := echo.New()
-	server.JSONSerializer = jsonSerializer{}
-	log := logger.With(slog.String("name", "echoServer"))
-	server.Logger = log
-	server.Use(middleware.RequestLoggerWithConfig(middleware.RequestLoggerConfig{
-		LogMethod:   true,
-		LogURI:      true,
-		LogStatus:   true,
-		LogLatency:  true,
-		HandleError: true,
-		LogValuesFunc: func(_ *echo.Context, values middleware.RequestLoggerValues) error {
-			attrs := []any{
-				slog.String("method", values.Method),
-				slog.String("uri", values.URI),
-				slog.Int("status", values.Status),
-				slog.Duration("latency", values.Latency),
-			}
-			if values.Error == nil {
-				log.Info("request completed", attrs...)
-			} else {
-				attrs = append(attrs, slog.String("reason", values.Error.Error()))
-				log.Error("request processing failed", attrs...)
-			}
-			return nil
-		},
-	}))
-	// Recover is inside RequestLogger so returned errors can be observed and logged.
-	server.Use(middleware.Recover())
-	return server
+func requestLogger(logger *slog.Logger, next http.Handler) http.Handler {
+	log := logger.With(slog.String("name", "httpServer"))
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		start := time.Now()
+		recorder := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
+		next.ServeHTTP(recorder, r)
+		log.Info("request completed",
+			slog.String("method", r.Method),
+			slog.String("uri", r.URL.RequestURI()),
+			slog.Int("status", recorder.status),
+			slog.Duration("latency", time.Since(start)),
+		)
+	})
 }
 
-type echoServerResource struct {
-	server       *echo.Echo
-	address      string
-	cancel       context.CancelFunc
-	serveDone    chan error
-	listenerAddr net.Addr
+func recoverHTTP(next http.Handler, logger *slog.Logger) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		defer func() {
+			if value := recover(); value != nil {
+				logger.Error("request panic", slog.Any("panic", value), slog.String("stack", string(debug.Stack())))
+				http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+			}
+		}()
+		next.ServeHTTP(w, r)
+	})
+}
 
+type statusRecorder struct {
+	http.ResponseWriter
+	status int
+}
+
+func (w *statusRecorder) WriteHeader(status int) {
+	w.status = status
+	w.ResponseWriter.WriteHeader(status)
+}
+
+type httpServerResource struct {
+	server       *http.Server
+	mux          *http.ServeMux
+	listener     net.Listener
+	serveDone    chan error
 	shutdownOnce sync.Once
 	shutdownDone chan struct{}
 	shutdownErr  error
 }
 
-func (r *echoServerResource) start(ctx context.Context) error {
+func (r *httpServerResource) start(ctx context.Context) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-
-	serveCtx, cancel := context.WithCancel(ctx)
-	ready := make(chan struct{})
-	r.cancel = cancel
-	r.serveDone = make(chan error, 1)
-
-	config := echo.StartConfig{
-		Address:         r.address,
-		HideBanner:      true,
-		HidePort:        true,
-		GracefulTimeout: 10 * time.Second,
-		ListenerAddrFunc: func(addr net.Addr) {
-			r.listenerAddr = addr
-			close(ready)
-		},
+	listener, err := net.Listen("tcp", r.server.Addr)
+	if err != nil {
+		return fmt.Errorf("listen on %s: %w", r.server.Addr, err)
 	}
-
+	r.listener = listener
+	r.serveDone = make(chan error, 1)
 	go func() {
-		err := config.Start(serveCtx, r.server)
+		err := r.server.Serve(listener)
+		if errors.Is(err, http.ErrServerClosed) {
+			err = nil
+		}
 		r.serveDone <- err
 		close(r.serveDone)
 	}()
-
-	select {
-	case <-ready:
-		return nil
-	case err := <-r.serveDone:
-		cancel()
-		if err != nil {
-			return fmt.Errorf("start Echo server on %s: %w", r.address, err)
-		}
-		return errors.New("echo server stopped before becoming ready")
-	case <-ctx.Done():
-		cancel()
-		return ctx.Err()
-	}
+	return nil
 }
 
-// Shutdown cancels Echo's serving context, allowing StartConfig to perform
-// graceful HTTP shutdown, and waits for the serving goroutine to finish.
-func (r *echoServerResource) Shutdown(ctx context.Context) error {
+func (r *httpServerResource) Shutdown(ctx context.Context) error {
 	r.shutdownOnce.Do(func() {
-		if r.cancel != nil {
-			r.cancel()
-		}
 		go func() {
-			var err error
-			if r.serveDone != nil {
-				if serveErr, ok := <-r.serveDone; ok {
-					err = serveErr
+			var errs []error
+			if r.listener != nil {
+				if err := r.server.Shutdown(ctx); err != nil {
+					errs = append(errs, err)
+					_ = r.server.Close()
+				}
+				if r.serveDone != nil {
+					if err := <-r.serveDone; err != nil {
+						errs = append(errs, err)
+					}
 				}
 			}
-			r.shutdownErr = err
+			r.shutdownErr = errors.Join(errs...)
 			close(r.shutdownDone)
 		}()
 	})
-
 	select {
 	case <-r.shutdownDone:
 		return r.shutdownErr

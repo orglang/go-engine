@@ -10,7 +10,7 @@ import (
 )
 
 func TestValidateNamesAllowsInitialDeclarationAndDefinitionPairs(t *testing.T) {
-	spec := CreateDescriptionSpec{
+	spec := EditDescSpec{
 		TypeDeclarations: []typesig.SigSpec{{TypeName: symbol.New("Channel")}},
 		TypeDefinitions:  []TypeDefinitionSpec{{Name: symbol.New("Channel")}},
 		TermDeclarations: []termsig.SigSpec{{TermName: symbol.New("Run")}},
@@ -23,7 +23,7 @@ func TestValidateNamesAllowsInitialDeclarationAndDefinitionPairs(t *testing.T) {
 }
 
 func TestValidateNamesRejectsTypeTermCollision(t *testing.T) {
-	spec := CreateDescriptionSpec{
+	spec := EditDescSpec{
 		TypeDeclarations: []typesig.SigSpec{{TypeName: symbol.New("Shared")}},
 		TermDefinitions:  []TermDefinitionSpec{{Name: symbol.New("Shared")}},
 	}
@@ -33,7 +33,7 @@ func TestValidateNamesRejectsTypeTermCollision(t *testing.T) {
 }
 
 func TestValidateNamesRejectsDuplicateImportAlias(t *testing.T) {
-	spec := CreateDescriptionSpec{
+	spec := EditDescSpec{
 		Imports: []descimp.ImportSpec{
 			{AliasName: symbol.New("Lib")},
 			{AliasName: symbol.New("Lib")},
@@ -45,7 +45,7 @@ func TestValidateNamesRejectsDuplicateImportAlias(t *testing.T) {
 }
 
 func TestValidateNamesRejectsImportAliasCollision(t *testing.T) {
-	spec := CreateDescriptionSpec{
+	spec := EditDescSpec{
 		TypeDeclarations: []typesig.SigSpec{{TypeName: symbol.New("Lib")}},
 		Imports:          []descimp.ImportSpec{{AliasName: symbol.New("Lib")}},
 	}

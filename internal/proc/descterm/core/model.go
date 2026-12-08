@@ -5,6 +5,7 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
+	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
@@ -35,4 +36,8 @@ type DefRec struct {
 	ExprCK contkey.ADT
 }
 
-type DefSpec struct{ Expr ExprSpec }
+// DefSpec is the self-contained Term Definition input.
+type DefSpec struct {
+	TermName symbol.ADT
+	Expr     ExprSpec
+}

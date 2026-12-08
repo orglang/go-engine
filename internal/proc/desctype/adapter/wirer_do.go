@@ -90,7 +90,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return newEchoPresenter(api, renderer, log), nil
+		return newHTTPPresenter(api, renderer, log), nil
 	}),
 	do.Lazy[ProcessTypeOgenHandler](func(i do.Injector) (ProcessTypeOgenHandler, error) {
 		controller, err := do.Invoke[*controllerOgen](i)

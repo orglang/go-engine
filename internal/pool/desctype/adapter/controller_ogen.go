@@ -15,7 +15,7 @@ import (
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 )
 
-type poolTypeHandler interface {
+type PoolTypeOgenHandler interface {
 	CreatePoolDescription(context.Context, *ogenapi.PoolCreateDescriptionRequest) (*ogenapi.PoolCreateDescriptionResponse, error)
 	CreatePoolTypeDeclaration(context.Context, *ogenapi.PoolCreateTypeDeclarationRequest, ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.PoolCreateTypeDeclarationResponse, error)
 	CreatePoolTypeDefinition(context.Context, *ogenapi.PoolCreateTypeDefinitionRequest, ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.PoolCreateTypeDefinitionResponse, error)
@@ -24,7 +24,7 @@ type poolTypeHandler interface {
 	ModifyPoolTypeDefinition(context.Context, *ogenapi.PoolTypeModifyTypeDefinitionRequest, ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error)
 }
 
-var _ poolTypeHandler = (*controllerOgen)(nil)
+var _ PoolTypeOgenHandler = (*controllerOgen)(nil)
 
 type controllerOgen struct {
 	api desctype.API

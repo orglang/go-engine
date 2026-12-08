@@ -98,6 +98,13 @@ var Package = do.Package(
 		}
 		return newControllerEcho(api, log), nil
 	}),
+	do.Lazy[PoolTermOgenHandler](func(i do.Injector) (PoolTermOgenHandler, error) {
+		controller, err := do.Invoke[*controllerOgen](i)
+		if err != nil {
+			return nil, err
+		}
+		return controller, nil
+	}),
 )
 
 func RegisterRoutes(server *echo.Echo, i do.Injector) error {

@@ -15,13 +15,13 @@ import (
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
-type poolTermHandler interface {
+type PoolTermOgenHandler interface {
 	CreatePoolTermDeclaration(context.Context, *ogenapi.PoolCreateTermDeclarationRequest, ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclarationResponse, error)
 	CreatePoolTermDefinition(context.Context, *ogenapi.PoolCreateTermDefinitionRequest, ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.PoolCreateTermDefinitionResponse, error)
 	GetPoolDefinition(context.Context, ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error)
 }
 
-var _ poolTermHandler = (*controllerOgen)(nil)
+var _ PoolTermOgenHandler = (*controllerOgen)(nil)
 
 type controllerOgen struct {
 	api descterm.API

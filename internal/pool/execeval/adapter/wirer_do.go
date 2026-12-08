@@ -136,6 +136,13 @@ var Package = do.Package(
 		}
 		return NewExecRootDaoPgx(logger), nil
 	}),
+	do.Lazy[PoolExecOgenHandler](func(i do.Injector) (PoolExecOgenHandler, error) {
+		controller, err := do.Invoke[*controllerOgen](i)
+		if err != nil {
+			return nil, err
+		}
+		return controller, nil
+	}),
 )
 
 // SubscribeBroker connects the asynchronous broker to the resolved service.

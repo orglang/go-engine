@@ -13,7 +13,7 @@ import (
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
-type processTermHandler interface {
+type ProcessTermOgenHandler interface {
 	CreateProcessTermDeclaration(context.Context, *ogenapi.ProcCreateTermDeclarationRequest, ogenapi.CreateProcessTermDeclarationParams) (*ogenapi.ProcCreateTermDeclarationResponse, error)
 	CreateProcessTermDefinition(context.Context, *ogenapi.ProcCreateTermDefinitionRequest, ogenapi.CreateProcessTermDefinitionParams) (*ogenapi.ProcCreateTermDefinitionResponse, error)
 	GetProcessDeclaration(context.Context, ogenapi.GetProcessDeclarationParams) (*ogenapi.ProcDecSnap, error)
@@ -21,7 +21,7 @@ type processTermHandler interface {
 	GetProcessDefinition(context.Context, ogenapi.GetProcessDefinitionParams) (*ogenapi.ProcTermDefinitionSpec, error)
 }
 
-var _ processTermHandler = (*controllerOgen)(nil)
+var _ ProcessTermOgenHandler = (*controllerOgen)(nil)
 
 type controllerOgen struct {
 	api descterm.API

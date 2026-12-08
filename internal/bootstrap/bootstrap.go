@@ -19,6 +19,8 @@ import (
 	"orglang/go-engine/internal/pool"
 	poolexecevaladapter "orglang/go-engine/internal/pool/execeval/adapter"
 	"orglang/go-engine/internal/proc"
+	procdesctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
+	procdesctypeadapter "orglang/go-engine/internal/proc/desctype/adapter"
 	programadapter "orglang/go-engine/internal/prog/adapter"
 )
 
@@ -67,6 +69,22 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 		return stopAfterError(application, err)
 	}
 	web.RegisterRoutes(server, webController)
+
+	termPresenter, err := do.Invoke[procdesctermadapter.Presenter](injector)
+	if err != nil {
+		return stopAfterError(application, err)
+	}
+	if err := procdesctermadapter.RegisterPresenterRoutes(server, termPresenter); err != nil {
+		return stopAfterError(application, err)
+	}
+
+	typePresenter, err := do.Invoke[procdesctypeadapter.Presenter](injector)
+	if err != nil {
+		return stopAfterError(application, err)
+	}
+	if err := procdesctypeadapter.RegisterPresenterRoutes(server, typePresenter); err != nil {
+		return stopAfterError(application, err)
+	}
 
 	if err := poolexecevaladapter.SubscribeBroker(injector); err != nil {
 		return stopAfterError(application, err)

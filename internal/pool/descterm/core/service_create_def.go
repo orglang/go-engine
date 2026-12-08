@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
@@ -12,52 +13,64 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDef(ctx context.Context, descRootRef descroot.RootRef, termName symbol.ADT, spec ExprSpec) (TermRef, error) {
+func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, termName symbol.ADT, spec ExprSpec) (TermRef, error) {
 	exprRec, err := ConvertSpecToRec(spec)
 	if err != nil {
 		return TermRef{}, err
 	}
-	exprContentKey := exprRec.ContentKey()
-	var createdTermRef TermRef
-	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, txConn tx.Conn) error {
-		initialDescRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
+	newCK := exprRec.ContentKey()
+	var result TermRef
+	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootRef.DescID)
 		if err != nil {
 			return err
 		}
-		if initialDescRootRec.DescRef.DescRN != descRootRef.DescRN {
+		if root.DescRef.DescRN != rootRef.DescRN {
 			return descroot.ErrConcurrentModification
 		}
-		if err = s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {
+
+		termQN := root.DescNS.New(termName)
+		termRec, err := s.termRepo.GetTermByQN(txCtx, conn, termQN)
+		missing := errors.Is(err, ErrTermMissing)
+		if err != nil && !missing {
 			return err
 		}
-		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
-		if err != nil {
-			return err
-		}
-		termQN := descRootRec.DescNS.New(termName)
-		termRec, err := s.termRepo.GetTermByQN(txCtx, txConn, termQN)
-		if err != nil {
-			if !errors.Is(err, ErrTermMissing) {
-				return err
+		if missing {
+			termRec = TermRec{
+				TermRef: TermRef{RootRef: rootRef, TermID: identity.New()},
+				TermQN:  termQN,
+				SigCK:   option.None[contkey.ADT](),
+				ExprCK:  option.None[contkey.ADT](),
 			}
-			termRec = TermRec{RootRef: descRootRec.DescRef, TermID: identity.New(), TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
-			if err = s.termRepo.AddTerm(txCtx, txConn, termRec); err != nil {
-				return err
-			}
-		} else if termRec.DescID != descRootRef.DescID {
+		} else if termRec.DescID != rootRef.DescID {
 			return fmt.Errorf("%w: %v belongs to another description", ErrTermMissing, termQN)
+		} else if !termRec.ExprCK.IsEmpty() && termRec.ExprCK.Get() == newCK {
+			result = TermRef{RootRef: rootRef, TermID: termRec.TermID}
+			return nil
 		}
-		if !termRec.ExprCK.IsEmpty() {
-			return fmt.Errorf("%w: %v", ErrDefAlreadyExists, termRec.TermID)
-		}
-		if err = s.exprRepo.AddExpr(txCtx, txConn, spec); err != nil {
+
+		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
 			return err
 		}
-		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.defRepo.SaveDef(txCtx, txConn, DefRec{RootRef: createdTermRef.RootRef, TermID: createdTermRef.TermID, ExprCK: exprContentKey})
+		nextRoot := descroot.RootRef{DescID: rootRef.DescID, DescRN: rootRef.DescRN.Next()}
+		if missing {
+			termRec.RootRef = nextRoot
+			if err := s.termRepo.AddTerm(txCtx, conn, termRec); err != nil {
+				return err
+			}
+		}
+		if err := s.exprRepo.AddExpr(txCtx, conn, spec); err != nil {
+			return err
+		}
+		result = TermRef{RootRef: nextRoot, TermID: termRec.TermID}
+		defRec := DefRec{TermRef: result, TermQN: termQN, ExprCK: newCK}
+		if termRec.ExprCK.IsEmpty() {
+			return s.defRepo.SaveDef(txCtx, conn, defRec)
+		}
+		return s.defRepo.SetDef(txCtx, conn, defRec, termRec.ExprCK.Get())
 	})
 	if err != nil {
 		return TermRef{}, err
 	}
-	return createdTermRef, nil
+	return result, nil
 }

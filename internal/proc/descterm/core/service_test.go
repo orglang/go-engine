@@ -3,13 +3,14 @@ package core
 import (
 	"context"
 	"errors"
+	"testing"
+
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
-	"testing"
 )
 
 type testTransactor struct{}
@@ -117,8 +118,11 @@ func TestUnifiedReadAPI(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	if _, ok := defSpec.Expr.(ExprCloseSpec); !ok {
-		t.Fatalf("Definition Expr = %T", defSpec.Expr)
+	if defSpec.TermName != qn.Sym() {
+		t.Fatalf("Definition TermName = %v, want %v", defSpec.TermName, qn.Sym())
+	}
+	if _, ok := defSpec.TermExpr.(ExprCloseSpec); !ok {
+		t.Fatalf("Definition Expr = %T", defSpec.TermExpr)
 	}
 }
 func TestGetDefByIDReturnsMissingDefinition(t *testing.T) {

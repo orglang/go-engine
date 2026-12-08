@@ -8,7 +8,7 @@ import (
 )
 
 func TestDefinitionToGeneratedPreservesNestedContinuation(t *testing.T) {
-	dto, err := DefinitionToGenerated(descterm.DefSpec{Expr: descterm.ExprAcquireSpec{
+	dto, err := DefinitionToGenerated(descterm.DefSpec{TermExpr: descterm.ExprAcquireSpec{
 		CommChnlPH: symbol.ADT("request"),
 		ContExpr:   descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("release")},
 	}})

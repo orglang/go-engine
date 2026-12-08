@@ -99,7 +99,7 @@ func (h *controllerOgen) CreateProcessTypeDefinition(ctx context.Context, req *o
 	if err != nil {
 		return nil, err
 	}
-	ref, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, name, expr)
+	ref, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, desctype.DefSpec{TypeName: name, TypeExpr: expr})
 	if err != nil {
 		return nil, err
 	}

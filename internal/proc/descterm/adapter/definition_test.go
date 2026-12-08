@@ -8,7 +8,7 @@ import (
 )
 
 func TestDefinitionToGeneratedPreservesNestedContinuation(t *testing.T) {
-	dto, err := DefinitionToGenerated(descterm.DefSpec{Expr: descterm.ExprWaitSpec{
+	dto, err := DefinitionToGenerated(descterm.DefSpec{TermExpr: descterm.ExprWaitSpec{
 		ContChnlPH: symbol.ADT("next"),
 		ContExpr:   descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")},
 	}})

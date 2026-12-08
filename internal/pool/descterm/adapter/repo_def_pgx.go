@@ -19,7 +19,7 @@ func (r *repoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec descterm.DefRec
 		return err
 	}
 	if tag.RowsAffected() == 0 {
-		return fmt.Errorf("term %s was not available for Definition save", rec.TermID)
+		return descterm.ErrTermMissingByID(rec.TermID)
 	}
 	return nil
 }

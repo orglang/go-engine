@@ -57,7 +57,7 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
 			TypeQN:  current.rec.TypeQN,
 			ExprCK:  newCK,
 		}
-		return s.defRepo.SetDef(txCtx, conn, updated, current.rec.ExprCK)
+		return s.defRepo.SaveDef(txCtx, conn, updated)
 	})
 	if err != nil {
 		return DefSnap{}, fmt.Errorf("modify Type Definition: %w", err)

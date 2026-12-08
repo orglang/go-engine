@@ -47,14 +47,14 @@ func New(
 	processTerm procterma.ProcessTermOgenHandler,
 ) *Handler {
 	return &Handler{
-		fallback:                   fallback{},
-		OgenHandler:                program,
-		PoolExecutionOgenHandler:   poolExecution,
-		PoolTypeOgenHandler:        poolType,
-		PoolTermOgenHandler:        poolTerm,
+		fallback:                    fallback{},
+		OgenHandler:                 program,
+		PoolExecutionOgenHandler:    poolExecution,
+		PoolTypeOgenHandler:         poolType,
+		PoolTermOgenHandler:         poolTerm,
 		ProcessExecutionOgenHandler: processExecution,
-		ProcessTypeOgenHandler:    processType,
-		ProcessTermOgenHandler:    processTerm,
+		ProcessTypeOgenHandler:     processType,
+		ProcessTermOgenHandler:     processTerm,
 	}
 }
 

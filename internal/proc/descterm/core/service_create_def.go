@@ -49,7 +49,6 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 			result = TermRef{RootRef: rootRef, TermID: termRec.TermID}
 			return nil
 		default:
-			break
 		}
 
 		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {

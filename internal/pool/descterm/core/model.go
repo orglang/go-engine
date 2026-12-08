@@ -6,60 +6,38 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 	"orglang/go-engine/internal/adt/symbol"
-	typesig "orglang/go-engine/internal/adt/typesig/core"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-// TypeRef identifies a logical Type in a particular Description.
-type TypeRef struct {
+type TermRef struct {
 	descroot.RootRef
-	TypeID identity.ADT
+	TermID identity.ADT
 }
 
-// TypeRec is the persisted association between a logical Type and its
-// independently immutable Declaration and Definition content.
-type TypeRec struct {
-	TypeRef
-	TypeQN uniqsym.ADT
+type TermRec struct {
+	TermRef
+	TermQN uniqsym.ADT
 	SigCK  option.ADT[contkey.ADT]
 	ExprCK option.ADT[contkey.ADT]
 }
 
-// DecRec is the declaration record. Its signature is stored separately by SigCK.
 type DecRec struct {
-	TypeRef
-	TypeQN uniqsym.ADT
+	TermRef
+	TermQN uniqsym.ADT
 	SigCK  contkey.ADT
 }
 
-// DecSpec is the symbolic Type Declaration input.
-type DecSpec struct {
-	Sig typesig.SigSpec
-}
+type DecSpec struct{ Sig termsig.SigSpec }
 
-// DecSnap is a declaration together with its resolved, immutable signature.
-type DecSnap struct {
-	DecRec
-	Sig typesig.SigRec
-}
-
-// ExprSpec is the Type Definition expression input.
-
-// DefRec is a Type Definition record; ExprCK identifies its immutable expression.
 type DefRec struct {
-	TypeRef
-	TypeQN uniqsym.ADT
+	TermRef
+	TermQN uniqsym.ADT
 	ExprCK contkey.ADT
 }
 
-// DefSpec is the self-contained Type Definition input.
+// DefSpec is the self-contained Term Definition input.
 type DefSpec struct {
-	TypeName symbol.ADT
-	TypeExpr ExprSpec
-}
-
-// DefSnap combines the definition identity with its symbolic expression.
-type DefSnap struct {
-	DefRec
-	TypeExpr ExprSpec
+	TermName symbol.ADT
+	Expr     ExprSpec
 }

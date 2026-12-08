@@ -173,4 +173,3 @@ func poolTypeDefSnapToOgen(snap desctype.DefSnap) (*ogenapi.PoolTypeDefSnap, err
 		Expr:    expr,
 	}, nil
 }
-

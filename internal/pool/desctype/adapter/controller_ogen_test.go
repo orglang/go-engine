@@ -151,7 +151,6 @@ func TestControllerOgenRejectsNilRequests(t *testing.T) {
 	}
 }
 
-
 func TestPoolTypeExprOgenRoundTrip(t *testing.T) {
 	procQN, err := uniqsym.ConvertFromString("acme.process")
 	if err != nil {
@@ -178,7 +177,7 @@ func TestPoolTypeExprOgenRoundTrip(t *testing.T) {
 				ProcQNs: []uniqsym.ADT{procQN},
 				ContExpr: desctype.DownSpec{
 					ContExpr: desctype.WithSpec{
-						ProcQNs: []uniqsym.ADT{procQN, linkedTypeQN},
+						ProcQNs:  []uniqsym.ADT{procQN, linkedTypeQN},
 						ContExpr: desctype.OneSpec{},
 					},
 				},

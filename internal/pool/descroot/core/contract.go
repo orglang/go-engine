@@ -15,10 +15,10 @@ import (
 )
 
 type API interface {
-	CreateDescription(context.Context, CreateDescriptionSpec) (descroot.RootRef, error)
+	EditDesc(context.Context, EditDescSpec) (descroot.RootRef, error)
 }
 
-type CreateDescriptionSpec struct {
+type EditDescSpec struct {
 	DescNS           uniqsym.ADT
 	Imports          []descimp.ImportSpec
 	TypeDeclarations []typesig.SigSpec

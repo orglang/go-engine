@@ -10,8 +10,6 @@ var (
 	ErrAlreadyExists             = errors.New("term declaration already exists")
 	ErrTermMissing               = errors.New("pool term does not exist")
 	ErrDefMissing                = errors.New("pool term has no Definition")
-	ErrDefAlreadyExists          = errors.New("pool term already has a Definition")
-	ErrDefConcurrentModification = errors.New("pool term Definition changed concurrently")
 	ErrDecMissing                = errors.New("pool term has no Declaration")
 )
 

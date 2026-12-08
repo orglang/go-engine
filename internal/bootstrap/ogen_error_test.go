@@ -29,7 +29,8 @@ func TestOgenErrorHandlerMapsConflicts(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			response := httptest.NewRecorder()
-			ogenErrorHandler(context.Background(), response, httptest.NewRequest(http.MethodPost, "/", nil), tt.err)
+			request := httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/", nil)
+			ogenErrorHandler(context.Background(), response, request, tt.err)
 			if response.Code != http.StatusConflict {
 				t.Fatalf("status = %d, want %d", response.Code, http.StatusConflict)
 			}
@@ -39,7 +40,8 @@ func TestOgenErrorHandlerMapsConflicts(t *testing.T) {
 
 func TestOgenErrorHandlerUsesDefaultForUnknownErrors(t *testing.T) {
 	response := httptest.NewRecorder()
-	ogenErrorHandler(context.Background(), response, httptest.NewRequest(http.MethodGet, "/", nil), errors.New("unexpected"))
+	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/", nil)
+	ogenErrorHandler(context.Background(), response, request, errors.New("unexpected"))
 	if response.Code != http.StatusInternalServerError {
 		t.Fatalf("status = %d, want %d", response.Code, http.StatusInternalServerError)
 	}

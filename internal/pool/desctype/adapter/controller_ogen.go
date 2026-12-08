@@ -57,9 +57,6 @@ func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *oge
 	if req == nil {
 		return nil, errors.New("pool type declaration request is required")
 	}
-	if err := validatePoolTypeRevision(params.Rn); err != nil {
-		return nil, err
-	}
 	descID, err := identity.ConvertFromString(string(params.DescId))
 	if err != nil {
 		return nil, err
@@ -183,9 +180,3 @@ func poolTypeDefSnapToOgen(snap desctype.DefSnap) (*ogenapi.PoolTypeDefSnap, err
 	}, nil
 }
 
-func validatePoolTypeRevision(rn ogenapi.AnySeqnum) error {
-	if rn < 1 {
-		return errors.New("revision must be positive")
-	}
-	return nil
-}

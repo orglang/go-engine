@@ -18,7 +18,7 @@ scalar Uniqsym extends string;
 @pattern("^[0-9a-v]+$")
 scalar Identity extends string;
 
-/** API contract scalar for an aggregate revision number. */
+/** API contract scalar for a description or execution aggregate revision. */
 scalar Revnum extends int64;
 
 /** API contract scalar for a content key. */

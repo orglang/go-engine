@@ -16,7 +16,7 @@ type Controller interface {
 
 // RegisterRoutes registers the web application's HTTP routes.
 func RegisterRoutes(mux *http.ServeMux, h Controller) {
-	mux.HandleFunc("GET /", h.Home)
+	mux.HandleFunc("GET /{$}", h.Home)
 }
 
 type controllerHTTP struct {

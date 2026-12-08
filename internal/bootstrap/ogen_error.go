@@ -12,7 +12,6 @@ import (
 	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
 	procdesctype "orglang/go-engine/internal/proc/desctype/core"
-	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 )
 
 func ogenErrorHandler(ctx context.Context, w http.ResponseWriter, r *http.Request, err error) {

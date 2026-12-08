@@ -37,7 +37,6 @@ type SigRepo interface {
 }
 type DefRepo interface {
 	SaveDef(context.Context, tx.Conn, DefRec) error
-	SetDef(context.Context, tx.Conn, DefRec, contkey.ADT) error
 	GetDefByRef(context.Context, tx.Conn, TermRef) (DefRec, error)
 }
 type ExprRepo interface {

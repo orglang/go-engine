@@ -37,7 +37,8 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, termN
 		}
 		if missing {
 			termRec = TermRec{
-				TermRef: TermRef{RootRef: rootRef, TermID: identity.New()},
+				RootRef: rootRef,
+				TermID:  identity.New(),
 				TermQN:  termQN,
 				SigCK:   option.None[contkey.ADT](),
 				ExprCK:  option.None[contkey.ADT](),
@@ -63,7 +64,7 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, termN
 			return err
 		}
 		result = TermRef{RootRef: nextRoot, TermID: termRec.TermID}
-		defRec := DefRec{TermRef: result, TermQN: termQN, ExprCK: newCK}
+		defRec := DefRec{RootRef: result.RootRef, TermID: result.TermID, TermQN: termQN, ExprCK: newCK}
 		if termRec.ExprCK.IsEmpty() {
 			return s.defRepo.SaveDef(txCtx, conn, defRec)
 		}

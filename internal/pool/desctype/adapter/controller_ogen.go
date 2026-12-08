@@ -24,7 +24,7 @@ type poolTypeHandler interface {
 	ModifyPoolTypeDefinition(context.Context, *ogenapi.PoolTypeModifyTypeDefinitionRequest, ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error)
 }
 
-type TypeOgenHandler interface { poolTypeHandler }
+type PoolTypeOgenHandler interface { poolTypeHandler }
 
 var _ poolTypeHandler = (*controllerOgen)(nil)
 

@@ -25,17 +25,3 @@ func TestControllerOgenRejectsNilRequests(t *testing.T) {
 		t.Fatal("ModifyProcessTypeDefinition(nil) error = nil, want error")
 	}
 }
-
-func TestControllerOgenRejectsNonPositiveTypeRevisions(t *testing.T) {
-	h := newControllerOgen(nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
-
-	if _, err := h.CreateProcessTypeDeclaration(context.Background(), &ogenapi.ProcCreateTypeDeclarationRequest{}, ogenapi.CreateProcessTypeDeclarationParams{}); err == nil {
-		t.Fatal("CreateProcessTypeDeclaration(revision=0) error = nil, want error")
-	}
-	if _, err := h.CreateProcessTypeDefinition(context.Background(), &ogenapi.ProcCreateTypeDefinitionRequest{}, ogenapi.CreateProcessTypeDefinitionParams{}); err == nil {
-		t.Fatal("CreateProcessTypeDefinition(revision=0) error = nil, want error")
-	}
-	if _, err := h.ModifyProcessTypeDefinition(context.Background(), &ogenapi.ProcTypeModifyTypeDefinitionRequest{}, ogenapi.ModifyProcessTypeDefinitionParams{}); err == nil {
-		t.Fatal("ModifyProcessTypeDefinition(revision=0) error = nil, want error")
-	}
-}

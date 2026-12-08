@@ -51,6 +51,8 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 		case !typeRec.ExprCK.IsEmpty() && typeRec.ExprCK.Get() == newCK:
 			result = TypeRef{RootRef: rootRef, TypeID: typeRec.TypeID}
 			return nil
+		default:
+			break
 		}
 
 		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {

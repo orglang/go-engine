@@ -43,8 +43,8 @@ func TestRegisterRoutes(t *testing.T) {
 	RegisterRoutes(mux, testController{})
 	request := httptest.NewRequest(http.MethodGet, "/", nil)
 	_, pattern := mux.Handler(request)
-	if pattern != "GET /" {
-		t.Fatalf("matched route %q, want GET /", pattern)
+	if pattern != "GET /{$}" {
+		t.Fatalf("matched route %q, want GET /{$}", pattern)
 	}
 	response := httptest.NewRecorder()
 	mux.ServeHTTP(response, request)

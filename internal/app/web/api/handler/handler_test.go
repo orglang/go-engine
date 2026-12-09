@@ -31,7 +31,7 @@ func TestHandlerDelegatesToProgramAdapter(t *testing.T) {
 func TestHandlerUsesFallbackForUnimplementedOperation(t *testing.T) {
 	h := New(&programHandlerStub{}, nil, nil, nil, nil, nil, nil)
 
-	if _, err := h.GetProcessExecution(context.Background(), ogenapi.GetProcessExecutionParams{}); err == nil {
-		t.Fatal("GetProcessExecution() unexpectedly succeeded without an adapter")
+	if _, err := h.ListProcessExecutions(context.Background(), ogenapi.ListProcessExecutionsParams{}); err == nil {
+		t.Fatal("ListProcessExecutions() unexpectedly succeeded without an adapter")
 	}
 }

@@ -7,12 +7,14 @@ import (
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"
 )
 
 type ProcessExecOgenHandler interface {
+	GetProcessExecution(context.Context, ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecSnap, error)
 	StepProcessExecution(context.Context, *ogenapi.ProcStepSpec, ogenapi.StepProcessExecutionParams) error
 }
 
@@ -29,6 +31,25 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 		api: api,
 		log: log.With(slog.String("name", "controllerOgen")),
 	}
+}
+
+func (h *controllerOgen) GetProcessExecution(_ context.Context, params ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecSnap, error) {
+	execID, err := identity.ConvertFromString(string(params.ID))
+	if err != nil {
+		h.log.Error("process execution identity conversion failed", slog.Any("id", params.ID), slog.Any("error", err))
+		return nil, err
+	}
+
+	ref := execroot.RootRef{ExecID: execID}
+	if params.Rn.Set {
+		ref.ExecRN = seqnum.ConvertFromInt(int64(params.Rn.Value))
+	}
+	snap, err := h.api.RetrieveSnap(ref)
+	if err != nil {
+		h.log.Error("process execution retrieval failed", slog.Any("ref", ref), slog.Any("error", err))
+		return nil, err
+	}
+	return EvalSnapToOgen(snap), nil
 }
 
 func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcStepSpec, params ogenapi.StepProcessExecutionParams) error {

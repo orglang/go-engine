@@ -7,10 +7,10 @@ import (
 )
 
 var (
-	ErrAlreadyExists             = errors.New("type declaration already exists")
-	ErrTypeMissing               = errors.New("type does not exist")
-	ErrDecMissing                = errors.New("type has no Declaration")
-	ErrDefMissing                = errors.New("type has no Definition")
+	ErrAlreadyExists = errors.New("type declaration already exists")
+	ErrTypeMissing   = errors.New("type does not exist")
+	ErrDecMissing    = errors.New("type has no Declaration")
+	ErrDefMissing    = errors.New("type has no Definition")
 )
 
 func ErrTypeMissingByID(id identity.ADT) error { return fmt.Errorf("%w: %s", ErrTypeMissing, id) }

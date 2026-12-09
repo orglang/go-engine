@@ -3,12 +3,23 @@ package adapter
 import (
 	"fmt"
 
+	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	commact "orglang/go-engine/internal/proc/commact/core"
+	execeval "orglang/go-engine/internal/proc/execeval/core"
 )
 
+func EvalSnapToOgen(snap execeval.EvalSnap) *ogenapi.ProcExecSnap {
+	return &ogenapi.ProcExecSnap{
+		RootRef: ogenapi.AnyExecRootRef{
+			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(snap.RootRef.ExecID)),
+			ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(snap.RootRef.ExecRN)),
+		},
+	}
+}
 func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error) {
 	if dto == nil {
 		return nil, nil

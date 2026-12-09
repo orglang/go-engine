@@ -8,10 +8,10 @@ import (
 	"testing"
 
 	"orglang/go-engine/internal/adt/descroot"
-	procdescterm "orglang/go-engine/internal/proc/descterm/core"
-	procdesctype "orglang/go-engine/internal/proc/desctype/core"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
 	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
+	procdescterm "orglang/go-engine/internal/proc/descterm/core"
+	procdesctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 func TestOgenErrorHandlerMapsConflicts(t *testing.T) {

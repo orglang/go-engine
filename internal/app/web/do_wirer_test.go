@@ -16,8 +16,12 @@ import (
 
 type testTransactor struct{}
 
-func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error { return nil }
-func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error { return nil }
+func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
+	return nil
+}
+func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
+	return nil
+}
 
 func TestPackageProvidesHTTPAdapters(t *testing.T) {
 	injector := do.New(
@@ -36,7 +40,9 @@ func TestPackageProvidesHTTPAdapters(t *testing.T) {
 
 type testController struct{}
 
-func (testController) Home(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusNoContent) }
+func (testController) Home(w http.ResponseWriter, _ *http.Request) {
+	w.WriteHeader(http.StatusNoContent)
+}
 
 func TestRegisterRoutes(t *testing.T) {
 	mux := http.NewServeMux()

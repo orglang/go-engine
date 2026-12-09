@@ -7,10 +7,10 @@ import (
 )
 
 var (
-	ErrAlreadyExists             = errors.New("term declaration already exists")
-	ErrTermMissing               = errors.New("pool term does not exist")
-	ErrDefMissing                = errors.New("pool term has no Definition")
-	ErrDecMissing                = errors.New("pool term has no Declaration")
+	ErrAlreadyExists = errors.New("term declaration already exists")
+	ErrTermMissing   = errors.New("pool term does not exist")
+	ErrDefMissing    = errors.New("pool term has no Definition")
+	ErrDecMissing    = errors.New("pool term has no Declaration")
 )
 
 func ErrTermMissingByID(id identity.ADT) error { return fmt.Errorf("%w: %v", ErrTermMissing, id) }

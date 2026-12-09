@@ -21,15 +21,15 @@ type Presenter interface {
 }
 
 type presenter struct {
-	api core.API
+	api      core.API
 	renderer te.Renderer
-	log *slog.Logger
+	log      *slog.Logger
 }
 
 type TermRefView struct {
 	TermID identity.ADT `json:"TermID"`
 	DescID identity.ADT `json:"DescID"`
-	DescRN seqnum.ADT `json:"DescRN"`
+	DescRN seqnum.ADT   `json:"DescRN"`
 }
 
 type DecSnapView struct {

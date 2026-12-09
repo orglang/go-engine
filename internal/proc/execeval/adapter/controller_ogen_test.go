@@ -15,9 +15,9 @@ import (
 )
 
 type processExecAPIStub struct {
-	ref execroot.RootRef
+	ref  execroot.RootRef
 	snap execeval.EvalSnap
-	err error
+	err  error
 }
 
 func (s *processExecAPIStub) Take(context.Context, execstep.StepSpec) error { return nil }

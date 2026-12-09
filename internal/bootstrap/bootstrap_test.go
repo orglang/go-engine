@@ -19,8 +19,12 @@ import (
 
 type testTransactor struct{}
 
-func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error { return nil }
-func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error { return nil }
+func (testTransactor) ExplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
+	return nil
+}
+func (testTransactor) ImplicitTx(context.Context, func(context.Context, tx.Conn) error) error {
+	return nil
+}
 
 func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 	mux := http.NewServeMux()
@@ -48,8 +52,8 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 
 	for _, route := range []struct {
 		method string
-		path string
-		want string
+		path   string
+		want   string
 	}{
 		{http.MethodGet, "/", "GET /{$}"},
 		{http.MethodGet, "/ssr/decs/00000000000000000000", "GET /ssr/decs/{id}"},

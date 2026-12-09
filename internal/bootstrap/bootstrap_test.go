@@ -72,8 +72,8 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/api/v1/processes/executions/00000000000000000000", nil)
 	response := httptest.NewRecorder()
 	mux.ServeHTTP(response, request)
-	if response.Code != http.StatusNotImplemented {
-		t.Fatalf("unimplemented Ogen operation status = %d, want %d", response.Code, http.StatusNotImplemented)
+	if response.Code != http.StatusOK {
+		t.Fatalf("implemented Ogen operation status = %d, want %d", response.Code, http.StatusOK)
 	}
 
 	if _, err := do.Invoke[app.Lifecycle](application.Container()); err != nil {

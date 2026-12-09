@@ -8,7 +8,6 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
-	termsig "orglang/go-engine/internal/adt/termsig/core"
 )
 
 type TermRef struct {

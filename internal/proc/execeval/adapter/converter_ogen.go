@@ -8,8 +8,8 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
-	execeval "orglang/go-engine/internal/proc/execeval/core"
 	commact "orglang/go-engine/internal/proc/commact/core"
+	execeval "orglang/go-engine/internal/proc/execeval/core"
 )
 
 func EvalSnapToOgen(snap execeval.EvalSnap) *ogenapi.ProcExecSnap {

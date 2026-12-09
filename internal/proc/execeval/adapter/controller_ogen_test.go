@@ -3,6 +3,8 @@ package adapter
 import (
 	"context"
 	"errors"
+	"io"
+	"log/slog"
 	"testing"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
@@ -67,7 +69,7 @@ func TestGetProcessExecutionReturnsRetrievalError(t *testing.T) {
 	wantErr := errors.New("retrieve failed")
 	h := newControllerOgen(&processExecAPIStub{err: wantErr}, testLogger())
 
-	_, err := h.GetProcessExecution(context.Background(), ogenapi.GetProcessExecutionParams{ID: ogenapi.AnyIdentity("invalid-id")})
+	_, err := h.GetProcessExecution(context.Background(), ogenapi.GetProcessExecutionParams{ID: idString(identity.New())})
 	if !errors.Is(err, wantErr) {
 		t.Fatalf("GetProcessExecution() error = %v, want %v", err, wantErr)
 	}
@@ -75,4 +77,8 @@ func TestGetProcessExecutionReturnsRetrievalError(t *testing.T) {
 
 func idString(id identity.ADT) ogenapi.AnyIdentity {
 	return ogenapi.AnyIdentity(identity.ConvertToString(id))
+}
+
+func testLogger() *slog.Logger {
+	return slog.New(slog.NewTextHandler(io.Discard, nil))
 }

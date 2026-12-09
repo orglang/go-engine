@@ -43,8 +43,8 @@ func TestGetProcessExecution(t *testing.T) {
 	if api.ref.ExecID != id {
 		t.Fatalf("retrieved ref ID = %v, want %v", api.ref.ExecID, id)
 	}
-	if got.RootRef.ExecId != ogenapi.AnyIdentity(identity.ConvertToString(id)) {
-		t.Fatalf("response root ID = %q, want %q", got.RootRef.ExecId, identity.ConvertToString(id))
+	if got.RootRef.ExecID != ogenapi.AnyIdentity(identity.ConvertToString(id)) {
+		t.Fatalf("response root ID = %q, want %q", got.RootRef.ExecID, identity.ConvertToString(id))
 	}
 }
 

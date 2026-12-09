@@ -13,6 +13,7 @@ import (
 type API interface {
 	CreateDec(context.Context, descroot.RootRef, termsig.SigSpec) (TermRef, error)
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
+	RetrieveDecSnapByID(context.Context, identity.ADT) (DecSnap, error)
 	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
 	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecRec, error)
 	CreateDef(context.Context, descroot.RootRef, DefSpec) (TermRef, error)

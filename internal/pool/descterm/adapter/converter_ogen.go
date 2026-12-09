@@ -3,11 +3,39 @@ package adapter
 import (
 	"fmt"
 
+	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
+	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
+
+func poolDecSnapToOgen(snap descterm.DecSnap) *ogenapi.PoolDecSnap {
+	toVar := func(v termvar.VarRec) ogenapi.AnyTermVarSpec {
+		return ogenapi.AnyTermVarSpec{
+			CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.ChnlPH)),
+			TypeQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(snap.TypeQNs[v.TypeID])),
+		}
+	}
+	assets := make([]ogenapi.AnyTermVarSpec, len(snap.Sig.ValExprs))
+	for i, value := range snap.Sig.ValExprs {
+		assets[i] = toVar(value)
+	}
+	return &ogenapi.PoolDecSnap{
+		TermID: ogenapi.AnyIdentity(identity.ConvertToString(snap.TermID)),
+		DescRef: ogenapi.AnyDescRootRef{
+			DescID: ogenapi.AnyIdentity(identity.ConvertToString(snap.DescID)),
+			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(snap.DescRN)),
+		},
+		Spec: ogenapi.PoolDecSpec{
+			TermName: ogenapi.AnySymbol(symbol.ConvertToString(snap.Sig.TermName)),
+			LiabVar: toVar(snap.Sig.ContExpr),
+			AssetVars: assets,
+		},
+	}
+}
 
 // DefinitionSpecFromOgen converts the Ogen transport model directly to the domain model.
 func DefinitionSpecFromOgen(dto ogenapi.PoolTermDefinitionSpec) (descterm.ExprSpec, error) {

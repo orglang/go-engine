@@ -36,6 +36,13 @@ type DefRec struct {
 	ExprCK contkey.ADT
 }
 
+// DecSnap is a declaration together with its resolved immutable signature and type names.
+type DecSnap struct {
+	DecRec
+	Sig termsig.SigRec
+	TypeQNs map[identity.ADT]uniqsym.ADT
+}
+
 // DefSpec is the self-contained Term Definition input.
 type DefSpec struct {
 	TermName symbol.ADT

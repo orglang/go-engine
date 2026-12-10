@@ -110,6 +110,13 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 		if spec.DescNS == (uniqsym.ADT{}) { return false, errors.New("imported Description namespace is empty") }
 		if _, ok := seen[alias]; ok { return false, fmt.Errorf("duplicate import alias %q", alias) }
 		seen[alias] = struct{}{}
+		aliasQN := namespace.New(spec.AliasName)
+		if _, err := s.typeRepo.GetTypeByQN(ctx, conn, aliasQN); err == nil {
+			return false, fmt.Errorf("import alias %q conflicts with a local Type", alias)
+		} else if !errors.Is(err, desctype.ErrTypeMissing) { return false, err }
+		if _, err := s.termRepo.GetTermByQN(ctx, conn, aliasQN); err == nil {
+			return false, fmt.Errorf("import alias %q conflicts with a local Term", alias)
+		} else if !errors.Is(err, descterm.ErrTermMissing) { return false, err }
 		importee, err := s.rootRepo.GetRecByNS(ctx, conn, spec.DescNS)
 		if err != nil { return false, fmt.Errorf("resolve imported Description %s: %w", uniqsym.ConvertToString(spec.DescNS), err) }
 		if importee.RootPtr.DescID == root.RootPtr.DescID { return false, errors.New("a Description cannot import itself") }
@@ -118,7 +125,7 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 		if len(nested) != 0 { return false, errors.New("transitive and cyclic Description imports are not supported") }
 		target = append(target, descimp.VarRec{
 			ImportID: identity.New(), ImporterPtr: root.RootPtr, ImporteePtr: importee.RootPtr,
-			DescNS: importee.DescNS, AliasQN: namespace.New(spec.AliasName),
+			DescNS: importee.DescNS, AliasQN: aliasQN,
 		})
 	}
 	current, err := s.importRepo.GetVarRecsByImporter(ctx, conn, root.RootPtr)

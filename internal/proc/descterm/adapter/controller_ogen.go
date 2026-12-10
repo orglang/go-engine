@@ -19,7 +19,7 @@ type ProcessTermOgenHandler interface {
 	GetProcessDeclaration(context.Context, ogenapi.GetProcessDeclarationParams) (*ogenapi.ProcDecSnap, error)
 	GetProcessAssociatedDeclaration(context.Context, ogenapi.GetProcessAssociatedDeclarationParams) (*ogenapi.ProcDecSnap, error)
 	GetProcessDefinition(context.Context, ogenapi.GetProcessDefinitionParams) (*ogenapi.ProcTermDefinitionSpec, error)
-	ExtendProcessDefinition(context.Context, *ogenapi.ProcTermDefinitionSpec, ogenapi.ExtendProcessDefinitionParams) (*ogenapi.AnyDescRootRef, error)
+	ExtendProcessDefinition(context.Context, *ogenapi.ProcTermDefinitionSpec, ogenapi.ExtendProcessDefinitionParams) (*ogenapi.AnyDescRootPtr, error)
 }
 
 var _ ProcessTermOgenHandler = (*controllerOgen)(nil)
@@ -133,7 +133,7 @@ func (h *controllerOgen) GetProcessDefinition(ctx context.Context, params ogenap
 }
 
 // ExtendProcessDefinition replaces a term Definition using the caller's expected Description revision.
-func (h *controllerOgen) ExtendProcessDefinition(ctx context.Context, req *ogenapi.ProcTermDefinitionSpec, params ogenapi.ExtendProcessDefinitionParams) (*ogenapi.AnyDescRootRef, error) {
+func (h *controllerOgen) ExtendProcessDefinition(ctx context.Context, req *ogenapi.ProcTermDefinitionSpec, params ogenapi.ExtendProcessDefinitionParams) (*ogenapi.AnyDescRootPtr, error) {
 	if req == nil {
 		return nil, errors.New("process term definition extension is required")
 	}
@@ -152,13 +152,13 @@ func (h *controllerOgen) ExtendProcessDefinition(ctx context.Context, req *ogena
 	if err != nil {
 		return nil, err
 	}
-	ref, err := h.api.CreateDef(ctx, descroot.RootRef{
+	ptr, err := h.api.CreateDef(ctx, descroot.RootPtr{
 		DescID: defRec.DescID,
 		DescRN: seqnum.ADT(params.Rn),
 	}, descterm.DefSpec{TermName: defRec.TermQN.Sym(), TermExpr: expr})
 	if err != nil {
 		return nil, err
 	}
-	result := processDescRefToOgen(ref.RootRef)
+	result := processDescPtrToOgen(ptr.RootPtr)
 	return &result, nil
 }

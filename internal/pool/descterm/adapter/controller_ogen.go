@@ -71,15 +71,15 @@ func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *oge
 	}
 
 	rootPtr := descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
-	termRef, err := h.api.CreateDec(ctx, rootPtr, termsig.SigSpec{TermName: name, LiabVar: liability, AssetVars: assets})
+	termPtr, err := h.api.CreateDec(ctx, rootPtr, termsig.SigSpec{TermName: name, LiabVar: liability, AssetVars: assets})
 	if err != nil {
 		return nil, err
 	}
 	return &ogenapi.PoolCreateTermDeclarationResponse{
-		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.TermID)),
+		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termPtr.TermID)),
 		DescRef: ogenapi.AnyDescRootRef{
-			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.DescID)),
-			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(termRef.DescRN)),
+			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termPtr.DescID)),
+			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(termPtr.DescRN)),
 		},
 	}, nil
 }
@@ -101,15 +101,15 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 	if err != nil {
 		return nil, err
 	}
-	termRef, err := h.api.CreateDef(ctx, descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, descterm.DefSpec{TermName: name, TermExpr: spec})
+	termPtr, err := h.api.CreateDef(ctx, descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, descterm.DefSpec{TermName: name, TermExpr: spec})
 	if err != nil {
 		return nil, err
 	}
 	return &ogenapi.PoolCreateTermDefinitionResponse{
-		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.TermID)),
+		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termPtr.TermID)),
 		DescRef: ogenapi.AnyDescRootRef{
-			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termRef.DescID)),
-			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(termRef.DescRN)),
+			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termPtr.DescID)),
+			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(termPtr.DescRN)),
 		},
 	}, nil
 }

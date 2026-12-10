@@ -2,8 +2,8 @@ package diagnostic
 
 import (
 	"context"
-	"errors"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"sync"
@@ -107,7 +107,9 @@ func TestMiddlewareWritesRFC9457ProblemWithDiagnostics(t *testing.T) {
 
 func contains(value, part string) bool {
 	for i := 0; i+len(part) <= len(value); i++ {
-		if value[i:i+len(part)] == part { return true }
+		if value[i:i+len(part)] == part {
+			return true
+		}
 	}
 	return false
 }

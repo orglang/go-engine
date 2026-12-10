@@ -106,7 +106,7 @@ The term definition subresource is consistent for processes and pools:
   fragment and returns the updated `Any.Desc.RootPtr`.
 - `GET /api/v1/pools/{id}/definition` returns `Pool.Term.ExprSpec`.
 - `PATCH /api/v1/pools/{id}/definition` accepts a `Pool.Term.ExprSpec`
-  fragment and returns the updated `Any.Desc.RootRef`.
+  fragment and returns the updated `Any.Desc.RootPtr`.
 
 Both GET operations accept the optional `rn` revision query. Both PATCH
 operations apply the supplied expression as an additive extension to the

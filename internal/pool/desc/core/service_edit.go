@@ -107,6 +107,7 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 	for _, spec := range specs {
 		alias := string(spec.AliasName)
 		if alias == "" { return false, errors.New("import alias is empty") }
+		if spec.DescNS == (uniqsym.ADT{}) { return false, errors.New("imported Description namespace is empty") }
 		if _, ok := seen[alias]; ok { return false, fmt.Errorf("duplicate import alias %q", alias) }
 		seen[alias] = struct{}{}
 		importee, err := s.rootRepo.GetRecByNS(ctx, conn, spec.DescNS)
@@ -179,10 +180,10 @@ func (s *service) editType(ctx context.Context, conn tx.Conn, root descroot.Root
 func typeSpecName(spec TypeSpec) (symbol.ADT, bool) {
 	if spec.Decl != nil && spec.Def != nil {
 		if spec.Decl.TypeName != spec.Def.TypeName { return symbol.Zero, false }
-		return spec.Decl.TypeName, true
+		return spec.Decl.TypeName, spec.Decl.TypeName != symbol.Zero
 	}
-	if spec.Decl != nil { return spec.Decl.TypeName, true }
-	if spec.Def != nil { return spec.Def.TypeName, true }
+	if spec.Decl != nil { return spec.Decl.TypeName, spec.Decl.TypeName != symbol.Zero }
+	if spec.Def != nil { return spec.Def.TypeName, spec.Def.TypeName != symbol.Zero }
 	return symbol.Zero, false
 }
 
@@ -227,10 +228,10 @@ func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.Root
 func termSpecName(spec TermSpec) (symbol.ADT, bool) {
 	if spec.Decl != nil && spec.Def != nil {
 		if spec.Decl.TermName != spec.Def.TermName { return symbol.Zero, false }
-		return spec.Decl.TermName, true
+		return spec.Decl.TermName, spec.Decl.TermName != symbol.Zero
 	}
-	if spec.Decl != nil { return spec.Decl.TermName, true }
-	if spec.Def != nil { return spec.Def.TermName, true }
+	if spec.Decl != nil { return spec.Decl.TermName, spec.Decl.TermName != symbol.Zero }
+	if spec.Def != nil { return spec.Def.TermName, spec.Def.TermName != symbol.Zero }
 	return symbol.Zero, false
 }
 

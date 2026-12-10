@@ -9,21 +9,21 @@ model CreateDescriptionRequest {
   desc_ns: Any.Uniqsym;
 }
 model CreateDescriptionResponse {
-  desc_ref: Any.Desc.RootRef;
+  desc_ptr: Any.Desc.RootPtr;
 }
 model CreateTypeDeclarationRequest {
   spec: Type.SigSpec;
 }
 model CreateTypeDeclarationResponse {
   type_id: Any.Identity;
-  desc_ref: Any.Desc.RootRef;
+  desc_ptr: Any.Desc.RootPtr;
 }
 model CreateTypeDefinitionRequest {
   spec: Type.DefSpec;
 }
 model CreateTypeDefinitionResponse {
   type_id: Any.Identity;
-  desc_ref: Any.Desc.RootRef;
+  desc_ptr: Any.Desc.RootPtr;
 }
 model CreateTermDeclarationRequest {
   term_name: Any.Symbol;
@@ -32,7 +32,7 @@ model CreateTermDeclarationRequest {
 }
 model CreateTermDeclarationResponse {
   term_id: Any.Identity;
-  desc_ref: Any.Desc.RootRef;
+  desc_ptr: Any.Desc.RootPtr;
 }
 // A term can be created through either a declaration or a definition, in either order.
 model CreateTermDefinitionRequest {
@@ -41,5 +41,5 @@ model CreateTermDefinitionRequest {
 }
 model CreateTermDefinitionResponse {
   term_id: Any.Identity;
-  desc_ref: Any.Desc.RootRef;
+  desc_ptr: Any.Desc.RootPtr;
 }

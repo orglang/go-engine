@@ -10,7 +10,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootPtr, id identity.ADT, spec ExprSpec) (DefSnap, error) {
+func (s *service) ModifyDef(ctx context.Context, expectedRootPtr descroot.RootPtr, id identity.ADT, spec ExprSpec) (DefSnap, error) {
 	exprRec, err := ConvertSpecToRec(spec)
 	if err != nil {
 		return DefSnap{}, err
@@ -24,11 +24,11 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootPtr, 
 		spec ExprSpec
 	}
 	current, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (currentState, error) {
-		rec, e := s.defRepo.GetDefByRef(txCtx, conn, TypeRef{RootPtr: expectedRoot, TypeID: id})
+		rec, e := s.defRepo.GetDefByRef(txCtx, conn, TypeRef{RootPtr: expectedRootPtr, TypeID: id})
 		if e != nil {
 			return currentState{}, e
 		}
-		if rec.DescRN != expectedRoot.DescRN {
+		if rec.DescRN != expectedRootPtr.DescRN {
 			return currentState{}, descroot.ErrConcurrentModification
 		}
 		old, e := s.exprRepo.GetExprByCK(txCtx, conn, rec.ExprCK)
@@ -45,14 +45,14 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootPtr, 
 	}
 	var updated DefRec
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if e := s.descRootRepo.TouchRef(txCtx, conn, expectedRoot); e != nil {
+		if e := s.descRootRepo.TouchRef(txCtx, conn, expectedRootPtr); e != nil {
 			return e
 		}
 		if e := s.exprRepo.AddExpr(txCtx, conn, spec); e != nil {
 			return e
 		}
 		updated = DefRec{
-			RootPtr: descroot.RootPtr{DescID: expectedRoot.DescID, DescRN: expectedRoot.DescRN.Next()},
+			RootPtr: descroot.RootPtr{DescID: expectedRootPtr.DescID, DescRN: expectedRootPtr.DescRN.Next()},
 			TypeID:  id,
 			TypeQN:  current.rec.TypeQN,
 			ExprCK:  newCK,

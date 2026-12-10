@@ -267,9 +267,9 @@ func newTestHarness(t *testing.T) *testHarness {
 	config.Set("exchange", map[string]any{
 		"protocol": map[string]any{
 			"modes": []string{"http"},
-			"http":  map[string]any{"diagnostic_mode": true},
 		},
 	})
+	config.Set("diagnostic", map[string]any{"level": "debug"})
 	config.Set("storage", map[string]any{
 		"protocol": map[string]any{
 			"mode":     "postgres",

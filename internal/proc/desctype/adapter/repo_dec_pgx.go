@@ -25,7 +25,7 @@ type decRow struct {
 }
 
 func (r *repoPgx) SaveDec(ctx context.Context, conn tx.Conn, rec desctype.DecRec) error {
-	tag, err := conn.Pgx.Exec(ctx, `UPDATE proc_desc_types SET sig_ck=$1 WHERE type_id=$2 AND desc_id=$3 AND sig_ck IS NULL`, int64(rec.SigCK), rec.TypeID.String(), rec.DescID.String())
+	tag, err := conn.Pgx.Exec(ctx, `UPDATE proc_desc_types SET sig_ck=$1 WHERE type_id=$2 AND desc_id=$3 `, int64(rec.SigCK), rec.TypeID.String(), rec.DescID.String())
 	if err != nil {
 		return err
 	}

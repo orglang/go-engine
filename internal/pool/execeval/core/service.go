@@ -16,11 +16,12 @@ import (
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 
+	procdescterm "orglang/go-engine/internal/proc/descterm/core"
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
 
 type API interface {
-	Run(context.Context, EvalSpec) (execroot.RootRef, error) // aka Create
+	Run(context.Context, EvalSpec) (execroot.RootRef, error)
 	Take(context.Context, execstep.StepSpec) error
 	Spawn(context.Context, execstep.StepSpec) (execroot.RootRef, error)
 	ListExecutions(context.Context, identity.ADT) ([]execroot.RootRef, error)
@@ -38,6 +39,7 @@ type service struct {
 	commRepo       execcomm.Repo
 	exprRepo       desctype.ExprRepo
 	procEvalRepo   procexeceval.Repo
+	procTermRepo   procdescterm.TermRepo
 	termRepo       descterm.TermRepo
 	decRepo        descterm.DecRepo
 	sigRepo        descterm.SigRepo
@@ -46,10 +48,7 @@ type service struct {
 	log            *slog.Logger
 }
 
-// for compilation purposes
-func newAPI() API {
-	return new(service)
-}
+func newAPI() API { return new(service) }
 
 type ServiceDeps struct {
 	ExecEvalRepo   Repo
@@ -58,6 +57,7 @@ type ServiceDeps struct {
 	ExecCommRepo   execcomm.Repo
 	ExprRepo       desctype.ExprRepo
 	ProcEvalRepo   procexeceval.Repo
+	ProcTermRepo   procdescterm.TermRepo
 	TermRepo       descterm.TermRepo
 	DecRepo        descterm.DecRepo
 	SigRepo        descterm.SigRepo
@@ -69,9 +69,18 @@ type ServiceDeps struct {
 func NewService(deps ServiceDeps) API {
 	name := slog.String("name", reflect.TypeFor[service]().Name())
 	return &service{
-		deps.ExecEvalRepo, deps.ExecEvalBroker, deps.ExecVarRepo,
-		deps.ExecCommRepo, deps.ExprRepo, deps.ProcEvalRepo, deps.TermRepo, deps.DecRepo, deps.SigRepo,
-		deps.ExecRootRepo,
-		deps.Transactor, deps.Logger.With(name),
+		execEvalRepo:   deps.ExecEvalRepo,
+		execEvalBroker: deps.ExecEvalBroker,
+		execVarRepo:    deps.ExecVarRepo,
+		commRepo:       deps.ExecCommRepo,
+		exprRepo:       deps.ExprRepo,
+		procEvalRepo:   deps.ProcEvalRepo,
+		procTermRepo:   deps.ProcTermRepo,
+		termRepo:       deps.TermRepo,
+		decRepo:        deps.DecRepo,
+		sigRepo:        deps.SigRepo,
+		execRootRepo:   deps.ExecRootRepo,
+		transactor:     deps.Transactor,
+		log:            deps.Logger.With(name),
 	}
 }

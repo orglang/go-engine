@@ -26,6 +26,7 @@ import (
 type API interface {
 	Take(context.Context, execstep.StepSpec) error
 	RetrieveSnap(context.Context, execroot.RootRef) (EvalSnap, error)
+	ListExecutions(context.Context, identity.ADT) ([]execroot.RootRef, error)
 }
 type service struct {
 	execEvalRepo Repo

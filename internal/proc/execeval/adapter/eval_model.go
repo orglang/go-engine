@@ -8,7 +8,8 @@ import (
 type EvalRec struct {
 	ExecID   string `db:"exec_id"`
 	ExecRN   int64  `db:"exec_rn"`
-	LiabMode int16  `db:"liab_mode"`
+	TermQN   string
+	LiabMode int16 `db:"liab_mode"`
 }
 
 type EvalMod struct {

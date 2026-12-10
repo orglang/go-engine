@@ -14,9 +14,10 @@ func TestRequestRecorderCapturesNestedSpansAndErrors(t *testing.T) {
 	ctx, recorder := StartRequest(context.Background(), "GET /resource")
 	childCtx, end := StartSpan(ctx, "load resource")
 	grandchildCtx, endGrandchild := StartSpan(childCtx, "read row")
-	RecordError(grandchildCtx, errors.New("resource missing"))
-	endGrandchild(nil)
-	end(nil)
+	cause := errors.New("resource missing")
+	RecordError(grandchildCtx, cause)
+	endGrandchild(cause)
+	end(cause)
 
 	spans := recorder.Snapshot()
 	if len(spans) != 3 {
@@ -56,7 +57,7 @@ func TestRequestRecorderIsIsolatedAcrossConcurrentRequests(t *testing.T) {
 			ctx, recorder := StartRequest(context.Background(), "request")
 			child, end := StartSpan(ctx, "operation")
 			RecordError(child, errors.New(string(rune('a'+i))))
-			end()
+			end(nil)
 			spans := recorder.Snapshot()
 			if len(spans) != 2 || spans[0].Error != spans[1].Error {
 				t.Errorf("request %d received another request's diagnostics: %#v", i, spans)
@@ -72,7 +73,7 @@ func TestSnapshotRespectsSerializedSizeLimit(t *testing.T) {
 	for i := 0; i < maxSpans+8; i++ {
 		child, end := StartSpan(ctx, "large operation")
 		SetAttribute(child, "payload", string(make([]byte, 4096)))
-		end()
+		end(nil)
 	}
 	data, err := json.Marshal(recorder.Snapshot())
 	if err != nil {

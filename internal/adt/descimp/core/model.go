@@ -8,8 +8,8 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-// ImportRef identifies an import owned by a Description.
-type ImportRef struct {
+// ImportPtr identifies an import owned by a Description.
+type ImportPtr struct {
 	descroot.RootPtr
 	ImportID identity.ADT
 }
@@ -23,7 +23,7 @@ type ImportSpec struct {
 // ImportRec contains the import identity, resolved importee Description, and local alias.
 type ImportRec struct {
 	ImportID    identity.ADT
-	ImporterRef descroot.RootPtr
-	ImporteeRef descroot.RootPtr
+	ImporterPtr descroot.RootPtr
+	ImporteePtr descroot.RootPtr
 	AliasQN     uniqsym.ADT
 }

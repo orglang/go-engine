@@ -56,50 +56,6 @@ func (dao *importDaoPgx) GetVarRecByAliasQN(ctx context.Context, conn tx.Conn, a
 	return convertVarRecRow(stored, aliasQN)
 }
 
-func (dao *importDaoPgx) GetVarRecsByImporter(ctx context.Context, conn tx.Conn, importer descroot.RootPtr) ([]descimp.VarRec, error) {
-	rows, err := conn.Pgx.Query(ctx, selectVarRecsByImporterQuery, importer.DescID.String())
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	stored, err := pgx.CollectRows(rows, pgx.RowToStructByName[varRecRow])
-	if err != nil {
-		return nil, err
-	}
-	result := make([]descimp.VarRec, 0, len(stored))
-	for _, row := range stored {
-		aliasQN, err := uniqsym.ConvertFromString(row.AliasQN)
-		if err != nil {
-			return nil, fmt.Errorf("invalid stored import alias: %w", err)
-		}
-		rec, err := convertVarRecRow(importRow{
-			ImporterDescID: row.ImporterDescID, ImporterDescRN: row.ImporterDescRN,
-			ImportID: row.ImportID, ImporteeDescID: row.ImporteeDescID,
-			ImporteeDescRN: row.ImporteeDescRN, ImporteeDescNS: row.ImporteeDescNS,
-		}, aliasQN)
-		if err != nil {
-			return nil, err
-		}
-		result = append(result, rec)
-	}
-	return result, nil
-}
-
-func (dao *importDaoPgx) ReplaceVarRecs(ctx context.Context, conn tx.Conn, importer descroot.RootPtr, recs []descimp.VarRec) error {
-	if _, err := conn.Pgx.Exec(ctx, replaceVarRecsByImporterQuery, importer.DescID.String()); err != nil {
-		return err
-	}
-	for _, rec := range recs {
-		if rec.ImporterPtr.DescID != importer.DescID {
-			return fmt.Errorf("import belongs to a different importer Description")
-		}
-		if err := dao.insertVarRec(ctx, conn, rec); err != nil {
-			return fmt.Errorf("replace Description import %s: %w", rec.AliasQN, err)
-		}
-	}
-	return nil
-}
-
 func convertVarRecRow(stored importRow, aliasQN uniqsym.ADT) (descimp.VarRec, error) {
 	importID, err := identity.ConvertFromString(stored.ImportID)
 	if err != nil {

@@ -12,6 +12,7 @@ import (
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/termsig"
+	"orglang/go-engine/internal/adt/typevar"
 	"orglang/go-engine/internal/adt/typesig"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -96,6 +97,14 @@ func TestEditDescriptionAggregate(t *testing.T) {
 		return nil
 	})
 	require.NoError(t, err)
+	procUpdatedSpec := procAggregateUpdatedSpec()
+	procUpdated, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procRenamedNS, DescRN: procRenamed.DescRN}, procUpdatedSpec)
+	require.NoError(t, err)
+	require.Equal(t, procRenamed.DescID, procUpdated.DescID)
+	require.Equal(t, procRenamed.DescRN.Next(), procUpdated.DescRN)
+	procUpdatedNoop, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procRenamedNS, DescRN: procUpdated.DescRN}, procUpdatedSpec)
+	require.NoError(t, err)
+	require.Equal(t, procUpdated, procUpdatedNoop)
 
 	poolTypes := pooldesctypeadapter.NewrepoPgx(logger)
 	poolTerms := pooldesctermadapter.NewRepoPgx(logger)
@@ -145,6 +154,14 @@ func TestEditDescriptionAggregate(t *testing.T) {
 		return nil
 	})
 	require.NoError(t, err)
+	poolUpdatedSpec := poolAggregateUpdatedSpec()
+	poolUpdated, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolRenamedNS, DescRN: poolRenamed.DescRN}, poolUpdatedSpec)
+	require.NoError(t, err)
+	require.Equal(t, poolRenamed.DescID, poolUpdated.DescID)
+	require.Equal(t, poolRenamed.DescRN.Next(), poolUpdated.DescRN)
+	poolUpdatedNoop, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolRenamedNS, DescRN: poolUpdated.DescRN}, poolUpdatedSpec)
+	require.NoError(t, err)
+	require.Equal(t, poolUpdated, poolUpdatedNoop)
 }
 
 func procAggregateSpec() procdesc.DescSpec {
@@ -169,6 +186,32 @@ func poolAggregateSpec() pooldesc.DescSpec {
 		Terms: []pooldesc.TermSpec{{
 			Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}},
 			Def: &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}},
+		}},
+	}}
+}
+
+func procAggregateUpdatedSpec() procdesc.DescSpec {
+	return procdesc.DescSpec{Def: &procdesc.DefSpec{
+		Types: []procdesc.TypeSpec{{
+			Decl: &typesig.SigSpec{TypeName: symbol.New("T"), Vars: []typevar.VarSpec{{Name: symbol.New("A")}}},
+			Def: &procdesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: procdesctype.DownSpec{Cont: procdesctype.OneSpec{}}},
+		}},
+		Terms: []procdesc.TermSpec{{
+			Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("y")}},
+			Def: &procdescterm.DefSpec{TermName: symbol.New("run"), TermExpr: procdescterm.ExprDetachSpec{CommChnlPH: symbol.New("y")}},
+		}},
+	}}
+}
+
+func poolAggregateUpdatedSpec() pooldesc.DescSpec {
+	return pooldesc.DescSpec{Def: &pooldesc.DefSpec{
+		Types: []pooldesc.TypeSpec{{
+			Decl: &typesig.SigSpec{TypeName: symbol.New("T"), Vars: []typevar.VarSpec{{Name: symbol.New("A")}}},
+			Def: &pooldesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: pooldesctype.DownSpec{Cont: pooldesctype.OneSpec{}}},
+		}},
+		Terms: []pooldesc.TermSpec{{
+			Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("y")}},
+			Def: &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprDetachSpec{CommChnlPH: symbol.New("y")}},
 		}},
 	}}
 }

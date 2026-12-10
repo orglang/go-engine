@@ -12,7 +12,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootPtr, spec typesig.SigSpec) (TypeRef, error) {
+func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (TypeRef, error) {
 	sigRec, err := typesig.ConvertSpecToRec(spec)
 	if err != nil {
 		return TypeRef{}, err
@@ -23,14 +23,14 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootPtr, spec 
 	}
 	var createdRef TypeRef
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootRef.DescID)
+		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootPtr.DescID)
 		if err != nil {
 			return err
 		}
-		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
+		if err := s.descRootRepo.TouchRef(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
-		root.DescRef.DescRN = rootRef.DescRN.Next()
+		root.DescRef.DescRN = rootPtr.DescRN.Next()
 		typeQN := descroot.TypeQN(root.DescNS, sigRec.TypeName)
 		typeRec, err := s.typeRepo.GetTypeByQN(txCtx, conn, typeQN)
 		if err != nil {

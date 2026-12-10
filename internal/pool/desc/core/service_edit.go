@@ -72,7 +72,7 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 		}
 		if created {
 			if !targetNS.Equal(root.DescNS) {
-				if err := s.rootRepo.UpdateDescNS(ctx, conn, root.RootPtr, targetNS); err != nil { return descroot.RootPtr{}, err }
+				if err := s.rootRepo.UpdateDescNS(ctx, conn, root.RootPtr, root.DescNS, targetNS); err != nil { return descroot.RootPtr{}, err }
 			}
 			return root.RootPtr, nil
 		}
@@ -200,7 +200,7 @@ func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.Root
 	}
 	changed := missing
 	if spec.Decl != nil {
-		sigRec, err := s.resolveTermSig(ctx, conn, root, *spec.Decl)
+		sigRec, err := s.resolveTermSig(ctx, conn, root, namespace, *spec.Decl)
 		if err != nil { return false, err }
 		ck, _, err := termsig.ContentKey(sigRec.TermName, sigRec.ValExprs, sigRec.ContExpr)
 		if err != nil { return false, err }
@@ -234,11 +234,11 @@ func termSpecName(spec TermSpec) (symbol.ADT, bool) {
 	return symbol.Zero, false
 }
 
-func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroot.RootRec, spec termsig.SigSpec) (termsig.SigRec, error) {
+func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, spec termsig.SigSpec) (termsig.SigRec, error) {
 	resolve := func(ref qualsym.ADT) (termvar.VarRec, error) {
 		scope := root
 		if qualifier := ref.Qualifier(); qualifier != symbol.Zero {
-			alias := root.DescNS.New(qualifier)
+			alias := namespace.New(qualifier)
 			importee, err := s.importRepo.GetImporteeRootRecByAliasQN(ctx, conn, alias)
 			if err != nil { return termvar.VarRec{}, err }
 			scope = importee

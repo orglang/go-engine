@@ -11,24 +11,24 @@ import (
 )
 
 type API interface {
-	CreateDec(context.Context, rootPtr descroot.RootPtr, termsig.SigSpec) (TermRef, error)
+	CreateDec(context.Context, rootPtr descroot.RootPtr, termsig.SigSpec) (TermPtr, error)
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
 	RetrieveDecSnapByID(context.Context, identity.ADT) (DecSnap, error)
 	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
 	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecRec, error)
-	CreateDef(context.Context, rootPtr descroot.RootPtr, DefSpec) (TermRef, error)
+	CreateDef(context.Context, rootPtr descroot.RootPtr, DefSpec) (TermPtr, error)
 	RetrieveDefByID(context.Context, identity.ADT) (DefRec, error)
 	RetrieveDefSpecByID(context.Context, identity.ADT) (DefSpec, error)
 }
 
 type TermRepo interface {
 	GetTermByQN(context.Context, tx.Conn, uniqsym.ADT) (TermRec, error)
-	GetTermByRef(context.Context, tx.Conn, TermRef) (TermRec, error)
+	GetTermByPtr(context.Context, tx.Conn, TermPtr) (TermRec, error)
 	AddTerm(context.Context, tx.Conn, TermRec) error
 }
 type DecRepo interface {
 	SaveDec(context.Context, tx.Conn, DecRec) error
-	GetDecByRef(context.Context, tx.Conn, TermRef) (DecRec, error)
+	GetDecByPtr(context.Context, tx.Conn, TermPtr) (DecRec, error)
 	GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec, error)
 	GetDecsByIDs(context.Context, tx.Conn, []identity.ADT) ([]DecRec, error)
 }
@@ -38,7 +38,7 @@ type SigRepo interface {
 }
 type DefRepo interface {
 	SaveDef(context.Context, tx.Conn, DefRec) error
-	GetDefByRef(context.Context, tx.Conn, TermRef) (DefRec, error)
+	GetDefByPtr(context.Context, tx.Conn, TermPtr) (DefRec, error)
 }
 type ExprRepo interface {
 	AddExpr(context.Context, tx.Conn, ExprSpec) error

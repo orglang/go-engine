@@ -5,6 +5,19 @@ const (
 INSERT INTO proc_exec_evals (exec_id, exec_rn, liab_mode)
 VALUES ($1, $2, $3)
 	`
+	insertImplBind = `
+INSERT INTO proc_impl_binds (impl_qn, impl_id, kind)
+VALUES ($1, $2, 0)
+	`
+	selectExecRefsByTermID = `
+SELECT exec.exec_id, exec.exec_rn
+FROM proc_desc_binds AS term
+JOIN proc_impl_binds AS impl ON impl.impl_qn = term.bind_qn
+JOIN proc_exec_evals AS exec ON exec.exec_id = impl.impl_id
+WHERE term.bind_id = $1
+  AND term.kind = 2
+ORDER BY exec.exec_id
+	`
 	insertLinearVar = `
 INSERT INTO proc_linear_vars (exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side)
 VALUES ($1, $2, $3, $4, $5, $6, $7)

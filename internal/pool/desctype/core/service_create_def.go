@@ -12,16 +12,16 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec DefSpec) (TypeRef, error) {
+func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec DefSpec) (TypePtr, error) {
 	exprRec, err := ConvertSpecToRec(spec.TypeExpr)
 	if err != nil {
-		return TypeRef{}, err
+		return TypePtr{}, err
 	}
 	if exprRec == nil {
-		return TypeRef{}, errors.New("type Definition expression is empty")
+		return TypePtr{}, errors.New("type Definition expression is empty")
 	}
 	newCK := exprRec.Key()
-	var result TypeRef
+	var result TypePtr
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootPtr.DescID)
 		if err != nil {
@@ -49,12 +49,12 @@ func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		case typeRec.DescID != rootPtr.DescID:
 			return fmt.Errorf("%w: %v belongs to another description", ErrTypeMissing, typeQN)
 		case !typeRec.ExprCK.IsEmpty() && typeRec.ExprCK.Get() == newCK:
-			result = TypeRef{RootPtr: rootPtr, TypeID: typeRec.TypeID}
+			result = TypePtr{RootPtr: rootPtr, TypeID: typeRec.TypeID}
 			return nil
 		default:
 		}
 
-		if err := s.descRootRepo.TouchRef(txCtx, conn, rootPtr); err != nil {
+		if err := s.descRootRepo.TouchPtr(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
 		nextRootPtr := descroot.RootPtr{DescID: rootPtr.DescID, DescRN: rootPtr.DescRN.Next()}
@@ -67,12 +67,12 @@ func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		if err := s.exprRepo.AddExpr(txCtx, conn, spec.TypeExpr); err != nil {
 			return err
 		}
-		result = TypeRef{RootPtr: nextRootPtr, TypeID: typeRec.TypeID}
+		result = TypePtr{RootPtr: nextRootPtr, TypeID: typeRec.TypeID}
 		defRec := DefRec{RootPtr: result.RootPtr, TypeID: result.TypeID, TypeQN: typeQN, ExprCK: newCK}
 		return s.defRepo.SaveDef(txCtx, conn, defRec)
 	})
 	if err != nil {
-		return TypeRef{}, err
+		return TypePtr{}, err
 	}
 	return result, nil
 }

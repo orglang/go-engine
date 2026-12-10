@@ -8,20 +8,20 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-// ImportPtr identifies an import owned by a Description.
-type ImportPtr struct {
+// VarPtr identifies an import owned by a Description.
+type VarPtr struct {
 	descroot.RootPtr
 	ImportID identity.ADT
 }
 
-// ImportSpec declares a importee Description namespace and its local alias.
-type ImportSpec struct {
+// VarSpec declares a importee Description namespace and its local alias.
+type VarSpec struct {
 	DescNS    uniqsym.ADT
 	AliasName symbol.ADT
 }
 
-// ImportRec contains the import identity, resolved importee Description, and local alias.
-type ImportRec struct {
+// VarRec contains the import identity, resolved importee Description, and local alias.
+type VarRec struct {
 	ImportID    identity.ADT
 	ImporterPtr descroot.RootPtr
 	ImporteePtr descroot.RootPtr

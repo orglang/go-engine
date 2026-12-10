@@ -43,8 +43,8 @@ func newImportRec(importer, importee descroot.RootRec, spec ImportSpec) (ImportR
 
 	return ImportRec{
 		ImportID:    identity.New(),
-		ImporterRef: importer.RootPtr,
-		ImporteeRef: importee.RootPtr,
+		ImporterPtr: importer.RootPtr,
+		ImporteePtr: importee.RootPtr,
 		AliasQN:     aliasQN,
 	}, nil
 }

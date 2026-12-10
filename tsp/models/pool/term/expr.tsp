@@ -51,6 +51,6 @@ model DetachSpec {
 }
 model SpawnSpec {
   proc_term_id: Any.Identity;
-  proc_desc_ref: Any.Desc.RootRef;
-  proc_exec_refs: Any.Exec.RootRef[];
+  proc_desc_ptr: Any.Desc.RootPtr;
+  proc_exec_refs: Any.Exec.RootPtr[];
 }

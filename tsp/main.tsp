@@ -53,6 +53,40 @@ model NoContent {
   @statusCode statusCode: 204;
 }
 
+model DiagnosticEvent {
+  name: string;
+  time: utcDateTime;
+  attributes?: Record<string>;
+}
+
+model DiagnosticSpan {
+  name: string;
+  startedAt: utcDateTime;
+  duration: int64;
+  attributes?: Record<string>;
+  events?: DiagnosticEvent[];
+  error?: string;
+  parentIndex?: int32;
+}
+
+/** RFC 9457 Problem Details with an optional request-scoped diagnostic trace. */
+model ProblemDetails {
+  type?: string;
+  title: string;
+  status: int32;
+  detail?: string;
+  instance?: string;
+  diagnostics?: DiagnosticSpan[];
+}
+
+model ProblemDetailsResponse {
+  @statusCode statusCode: 400 | 401 | 403 | 404 | 409 | 422 | 500;
+  @header contentType: "application/problem+json";
+  @body body: ProblemDetails;
+}
+
+alias ApiResponse<T> = T | ProblemDetailsResponse;
+
 // Descriptions
 /** Submit description source text for parsing and registration. */
 @post

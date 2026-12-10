@@ -82,7 +82,7 @@ func (h *controllerEcho) CreateProcessTermDeclaration(c *echo.Context, descIDVal
 		h.log.Error("process Term Declaration creation failed", slog.Any("error", err))
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.ProcCreateTermDeclarationResponse{TermId: identity.ConvertToString(termPtr.TermID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termPtr.DescID), DescRn: seqnum.ConvertToInt(termPtr.DescRN)}})
+	return c.JSON(http.StatusCreated, webapi.ProcCreateTermDeclarationResponse{TermId: identity.ConvertToString(termPtr.TermID), DescPtr: webapi.AnyDescRootPtr{DescId: identity.ConvertToString(termPtr.DescID), DescRn: seqnum.ConvertToInt(termPtr.DescRN)}})
 }
 
 func (h *controllerEcho) GetProcessDeclaration(c *echo.Context, id string, _ webapi.GetProcessDeclarationParams) error {
@@ -94,7 +94,7 @@ func (h *controllerEcho) GetProcessDeclaration(c *echo.Context, id string, _ web
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusOK, webapi.AnyDescRootRef{DescId: identity.ConvertToString(dec.DescID), DescRn: seqnum.ConvertToInt(dec.DescRN)})
+	return c.JSON(http.StatusOK, webapi.AnyDescRootPtr{DescId: identity.ConvertToString(dec.DescID), DescRn: seqnum.ConvertToInt(dec.DescRN)})
 }
 
 func (h *controllerEcho) GetProcessDefinition(c *echo.Context, id string, _ webapi.GetProcessDefinitionParams) error {
@@ -145,7 +145,7 @@ func (h *controllerEcho) CreateProcessTermDefinition(c *echo.Context, descID str
 	case err != nil:
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.ProcCreateTermDefinitionResponse{TermId: identity.ConvertToString(termPtr.TermID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termPtr.DescID), DescRn: seqnum.ConvertToInt(termPtr.DescRN)}})
+	return c.JSON(http.StatusCreated, webapi.ProcCreateTermDefinitionResponse{TermId: identity.ConvertToString(termPtr.TermID), DescPtr: webapi.AnyDescRootPtr{DescId: identity.ConvertToString(termPtr.DescID), DescRn: seqnum.ConvertToInt(termPtr.DescRN)}})
 }
 
 func termVarFromGenerated(dto webapi.AnyTermVarSpec) (termvar.VarSpec, error) {

@@ -81,6 +81,13 @@ func StartRequest(ctx context.Context, name string) (context.Context, *Recorder)
 	return context.WithValue(ctx, recorderKey{}, recorder), recorder
 }
 
+func StartSpan(ctx context.Context, name string) (context.Context, func()) {
+	recorder := RecorderFromContext(ctx)
+	if recorder == nil { return ctx, func() {} }
+	ctx, span := recorder.provider.Tracer("orglang/go-engine").Start(ctx, name)
+	return ctx, span.End
+}
+
 func RecorderFromContext(ctx context.Context) *Recorder {
 	recorder, _ := ctx.Value(recorderKey{}).(*Recorder)
 	return recorder
@@ -119,6 +126,11 @@ func RecordError(ctx context.Context, err error) {
 	span := oteltrace.SpanFromContext(ctx)
 	span.RecordError(err)
 	span.SetStatus(codes.Error, err.Error())
+	if recorder := RecorderFromContext(ctx); recorder != nil {
+		recorder.mu.Lock()
+		if recorder.root.Error == "" { recorder.root.Error = err.Error() }
+		recorder.mu.Unlock()
+	}
 }
 
 type Problem struct {

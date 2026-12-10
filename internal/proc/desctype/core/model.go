@@ -10,8 +10,8 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-// TypeRef identifies a logical Type in a particular Description.
-type TypeRef struct {
+// TypePtr identifies a logical Type in a particular Description.
+type TypePtr struct {
 	descroot.RootPtr
 	TypeID identity.ADT
 }
@@ -19,7 +19,7 @@ type TypeRef struct {
 // TypeRec is the persisted association between a logical Type and its
 // independently immutable Declaration and Definition content.
 type TypeRec struct {
-	TypeRef
+	TypePtr
 	TypeQN uniqsym.ADT
 	SigCK  option.ADT[contkey.ADT]
 	ExprCK option.ADT[contkey.ADT]
@@ -27,7 +27,7 @@ type TypeRec struct {
 
 // DecRec is the declaration record. Its signature is stored separately by SigCK.
 type DecRec struct {
-	TypeRef
+	TypePtr
 	TypeQN uniqsym.ADT
 	SigCK  contkey.ADT
 }
@@ -47,7 +47,7 @@ type DecSnap struct {
 
 // DefRec is a Type Definition record; ExprCK identifies its immutable expression.
 type DefRec struct {
-	TypeRef
+	TypePtr
 	TypeQN uniqsym.ADT
 	ExprCK contkey.ADT
 }

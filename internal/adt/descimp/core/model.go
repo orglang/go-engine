@@ -14,7 +14,7 @@ type VarPtr struct {
 	ImportID identity.ADT
 }
 
-// VarSpec declares a importee Description namespace and its local alias.
+// VarSpec declares an importee Description namespace and its local alias.
 type VarSpec struct {
 	DescNS    uniqsym.ADT
 	AliasName symbol.ADT

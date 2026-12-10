@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up mise
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5
         with:
           auto_update: true
           # Keep mise-action's default key: custom keys have no restore-key fallback.

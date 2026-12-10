@@ -14,6 +14,7 @@ import (
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/app"
+	"orglang/go-engine/internal/lib/diagnostic"
 	"orglang/go-engine/internal/lib/kv"
 )
 
@@ -40,7 +41,7 @@ var Package = do.Package(
 		}
 
 		mux := http.NewServeMux()
-		handler := requestLogger(logger, recoverHTTP(mux, logger))
+		handler := requestLogger(logger, diagnostic.Middleware(config.Protocol.HTTP.DiagnosticMode, recoverHTTP(mux, logger)))
 		server := &http.Server{
 			Addr:              fmt.Sprintf(":%d", config.Protocol.HTTP.Port),
 			Handler:           handler,

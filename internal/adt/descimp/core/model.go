@@ -15,10 +15,7 @@ type VarPtr struct {
 }
 
 // VarSpec declares an importee Description namespace and its local alias.
-type VarSpec struct {
-	DescNS    uniqsym.ADT
-	AliasName symbol.ADT
-}
+type VarSpec = descroot.VarSpec
 
 // VarRec contains the import identity, resolved importee Description, and local alias.
 type VarRec struct {

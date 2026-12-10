@@ -29,6 +29,11 @@ JOIN pool_desc_binds bind
 	AND bind.kind = 3
 WHERE bind.bind_qn = $1::ltree
 	`
+	updateRootNamespaceQuery = `
+UPDATE pool_desc_binds
+SET bind_qn = $1::ltree
+WHERE bind_id = $2 AND kind = 3
+	`
 	touchRootRefQuery = `
 UPDATE pool_desc_roots
 SET desc_rn = desc_rn + 1

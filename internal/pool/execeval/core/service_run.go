@@ -27,7 +27,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 		if termErr != nil {
 			return termErr
 		}
-		termDec, err = s.decRepo.GetDecByRef(txCtx, conn, term.TermRef)
+		termDec, err = s.decRepo.GetDecByPtr(txCtx, conn, term.TermPtr)
 		if err != nil {
 			return err
 		}

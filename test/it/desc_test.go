@@ -51,8 +51,9 @@ func TestEditDescriptionAggregate(t *testing.T) {
 
 	procTypes := procdesctypeadapter.NewrepoPgx(logger)
 	procTerms := procdesctermadapter.NewRepoPgx(logger)
+	procImports := procdescimp.NewDaoPgx(logger)
 	procAPI := procdesc.NewService(procdesc.ServiceDeps{
-		RootRepo: procdescroot.NewDaoPgx(logger), ImportRepo: procdescimp.NewDaoPgx(logger),
+		RootRepo: procdescroot.NewDaoPgx(logger), ImportRepo: procImports,
 		TypeRepo: procTypes, TypeDecRepo: procTypes, TypeSigRepo: procTypes, TypeDefRepo: procTypes, TypeExprRepo: procTypes,
 		TermRepo: procTerms, TermDecRepo: procTerms, TermSigRepo: procTerms, TermDefRepo: procTerms, TermExprRepo: procTerms,
 		Transactor: transactor,
@@ -105,11 +106,36 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	procUpdatedNoop, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procRenamedNS, DescRN: procUpdated.DescRN}, procUpdatedSpec)
 	require.NoError(t, err)
 	require.Equal(t, procUpdated, procUpdatedNoop)
+	procImporterNS, err := uniqsym.ConvertFromString("org.test.proc_aggregate_importer")
+	require.NoError(t, err)
+	procImporter, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procImporterNS}, procdesc.DescSpec{
+		Decl: &descroot.DeclSpec{Imports: []descroot.VarSpec{{DescNS: procRenamedNS, AliasName: symbol.New("shared")}}},
+		Def: &procdesc.DefSpec{Terms: []procdesc.TermSpec{{
+			Decl: &termsig.SigSpec{TermName: symbol.New("use"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")).Qualify(symbol.New("shared")), ChnlPH: symbol.New("x")}},
+		}}},
+	})
+	require.NoError(t, err)
+	procFinalNS, err := uniqsym.ConvertFromString("org.test.proc_aggregate_final")
+	require.NoError(t, err)
+	procFinal, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procRenamedNS, DescRN: procUpdated.DescRN}, procdesc.DescSpec{
+		Decl: &descroot.DeclSpec{DescNS: procFinalNS},
+	})
+	require.NoError(t, err)
+	var procImportee descroot.RootRec
+	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		procImportee, readErr = procImports.GetImporteeRootRecByAliasQN(ctx, conn, procImporterNS.New(symbol.New("shared")))
+		return readErr
+	})
+	require.NoError(t, err)
+	require.Equal(t, procFinal.DescID, procImportee.RootPtr.DescID)
+	require.True(t, procFinalNS.Equal(procImportee.DescNS))
 
 	poolTypes := pooldesctypeadapter.NewrepoPgx(logger)
 	poolTerms := pooldesctermadapter.NewRepoPgx(logger)
+	poolImports := pooldescimp.NewDaoPgx(logger)
 	poolAPI := pooldesc.NewService(pooldesc.ServiceDeps{
-		RootRepo: pooldescroot.NewDaoPgx(logger), ImportRepo: pooldescimp.NewDaoPgx(logger),
+		RootRepo: pooldescroot.NewDaoPgx(logger), ImportRepo: poolImports,
 		TypeRepo: poolTypes, TypeDecRepo: poolTypes, TypeSigRepo: poolTypes, TypeDefRepo: poolTypes, TypeExprRepo: poolTypes,
 		TermRepo: poolTerms, TermDecRepo: poolTerms, TermSigRepo: poolTerms, TermDefRepo: poolTerms, TermExprRepo: poolTerms,
 		Transactor: transactor,
@@ -162,6 +188,30 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	poolUpdatedNoop, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolRenamedNS, DescRN: poolUpdated.DescRN}, poolUpdatedSpec)
 	require.NoError(t, err)
 	require.Equal(t, poolUpdated, poolUpdatedNoop)
+	poolImporterNS, err := uniqsym.ConvertFromString("org.test.pool_aggregate_importer")
+	require.NoError(t, err)
+	poolImporter, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolImporterNS}, pooldesc.DescSpec{
+		Decl: &descroot.DeclSpec{Imports: []descroot.VarSpec{{DescNS: poolRenamedNS, AliasName: symbol.New("shared")}}},
+		Def: &pooldesc.DefSpec{Terms: []pooldesc.TermSpec{{
+			Decl: &termsig.SigSpec{TermName: symbol.New("use"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")).Qualify(symbol.New("shared")), ChnlPH: symbol.New("x")}},
+		}}},
+	})
+	require.NoError(t, err)
+	poolFinalNS, err := uniqsym.ConvertFromString("org.test.pool_aggregate_final")
+	require.NoError(t, err)
+	poolFinal, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolRenamedNS, DescRN: poolUpdated.DescRN}, pooldesc.DescSpec{
+		Decl: &descroot.DeclSpec{DescNS: poolFinalNS},
+	})
+	require.NoError(t, err)
+	var poolImportee descroot.RootRec
+	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		poolImportee, readErr = poolImports.GetImporteeRootRecByAliasQN(ctx, conn, poolImporterNS.New(symbol.New("shared")))
+		return readErr
+	})
+	require.NoError(t, err)
+	require.Equal(t, poolFinal.DescID, poolImportee.RootPtr.DescID)
+	require.True(t, poolFinalNS.Equal(poolImportee.DescNS))
 }
 
 func procAggregateSpec() procdesc.DescSpec {

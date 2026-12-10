@@ -25,5 +25,6 @@ type VarRec struct {
 	ImportID    identity.ADT
 	ImporterPtr descroot.RootPtr
 	ImporteePtr descroot.RootPtr
+	DescNS     uniqsym.ADT
 	AliasQN     uniqsym.ADT
 }

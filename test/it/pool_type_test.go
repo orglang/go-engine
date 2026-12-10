@@ -27,8 +27,8 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 
 	got, err := harness.DecodeJSON[pool.DescResp](createdDesc)
 	require.NoError(t, err)
-	require.NotEmpty(t, got.DescRef.DescID)
-	want := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescRef(pool.WithDescRN(1))))
+	require.NotEmpty(t, got.DescPtr.DescID)
+	want := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescPtr(pool.WithDescRN(1))))
 	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 }
 
@@ -50,11 +50,11 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	require.Equal(t, http.StatusCreated, createdTypeDec.StatusCode)
 	typeDec, err := harness.DecodeJSON[struct {
 		TypeID  string       `json:"type_id"`
-		DescRef pool.DescRef `json:"desc_ref"`
+		DescPtr pool.DescPtr `json:"desc_ptr"`
 	}](createdTypeDec)
 	require.NoError(t, err)
 	require.NotEmpty(t, typeDec.TypeID)
-	require.Empty(t, cmp.Diff(int64(2), typeDec.DescRef.DescRN))
+	require.Empty(t, cmp.Diff(int64(2), typeDec.DescPtr.DescRN))
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	gotTypeDec, err := client.GetPoolTypeDeclaration(t.Context(), typeDec.TypeID)
@@ -76,15 +76,15 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdTypeDef, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: typeDec.DescRef.DescRN}, typeDefReq)
+	createdTypeDef, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: typeDec.DescPtr.DescRN}, typeDefReq)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
 
 	got, err := harness.DecodeJSON[pool.TypeDefResp](createdTypeDef)
 	require.NoError(t, err)
 	require.NotEmpty(t, got.TypeID)
-	require.NotEmpty(t, got.DescRef.DescID)
-	want := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(3))))
+	require.NotEmpty(t, got.DescPtr.DescID)
+	want := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescPtr(pool.WithDescRN(3))))
 	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 
 	staleResp, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefReq)
@@ -107,10 +107,10 @@ func createPoolDescription(t *testing.T, client *harness.Client, descNS string) 
 
 	got, err := harness.DecodeJSON[pool.DescResp](createdDesc)
 	require.NoError(t, err)
-	require.NotEmpty(t, got.DescRef.DescID)
-	want := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescRef(pool.WithDescRN(1))))
+	require.NotEmpty(t, got.DescPtr.DescID)
+	want := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescPtr(pool.WithDescRN(1))))
 	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
-	return got.DescRef.DescID, got.DescRef.DescRN
+	return got.DescPtr.DescID, got.DescPtr.DescRN
 }
 
 type typeDeclarationSnapshot struct {

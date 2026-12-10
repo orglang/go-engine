@@ -69,12 +69,12 @@ JOIN proc_desc_binds alias
 	ON alias.bind_id = imp.import_id AND alias.kind = 4
 WHERE imp.importer_desc_id = $1
 ORDER BY alias.bind_qn
-	`,
+	`
 	replaceVarRecsByImporterQuery = `
 WITH deleted AS (
 	DELETE FROM proc_desc_imports WHERE importer_desc_id = $1 RETURNING import_id
 )
 DELETE FROM proc_desc_binds
 WHERE kind = 4 AND bind_id IN (SELECT import_id FROM deleted)
-	`,
+	`
 )

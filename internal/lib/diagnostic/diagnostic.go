@@ -34,18 +34,22 @@ type Span struct {
 	Attributes map[string]string `json:"attributes,omitempty"`
 	Events []Event `json:"events,omitempty"`
 	Error string `json:"error,omitempty"`
+	ParentIndex *int `json:"parentIndex,omitempty"`
 }
 
 type recorderKey struct{}
 
 type Recorder struct {
 	mu sync.Mutex
-	spans []Span
+	spans []recordedSpan
 	root Span
 	provider *sdktrace.TracerProvider
 	rootSpan oteltrace.Span
+	rootID string
 	ended bool
 }
+
+type recordedSpan struct { span Span; spanID string; parentID string }
 
 type spanExporter struct { recorder *Recorder }
 
@@ -67,7 +71,7 @@ func (e spanExporter) ExportSpans(_ context.Context, spans []sdktrace.ReadOnlySp
 			item.Events = append(item.Events, Event{Name:event.Name, Time:event.Time, Attributes:attributes})
 		}
 		if source.Status().Code == codes.Error { item.Error = source.Status().Description }
-		e.recorder.spans = append(e.recorder.spans, item)
+		e.recorder.spans = append(e.recorder.spans, recordedSpan{span:item, spanID:source.SpanContext().SpanID().String(), parentID:source.Parent().SpanID().String()})
 	}
 	return nil
 }
@@ -78,6 +82,7 @@ func StartRequest(ctx context.Context, name string) (context.Context, *Recorder)
 	provider := sdktrace.NewTracerProvider(sdktrace.WithSyncer(spanExporter{recorder:recorder}))
 	recorder.provider = provider
 	ctx, recorder.rootSpan = provider.Tracer("orglang/go-engine").Start(ctx, name)
+	recorder.rootID = recorder.rootSpan.SpanContext().SpanID().String()
 	return context.WithValue(ctx, recorderKey{}, recorder), recorder
 }
 
@@ -112,7 +117,17 @@ func (r *Recorder) Snapshot() []Span {
 	root := r.root
 	root.Attributes = map[string]string{"kind":"http.request"}
 	result = append(result, root)
-	result = append(result, r.spans...)
+	indices := map[string]int{r.rootID: 0}
+	for _, recorded := range r.spans {
+		indices[recorded.spanID] = len(result)
+		result = append(result, recorded.span)
+	}
+	for i, recorded := range r.spans {
+		if parent, ok := indices[recorded.parentID]; ok {
+			parentIndex := parent
+			result[i+1].ParentIndex = &parentIndex
+		}
+	}
 	for len(result) > 1 {
 		data, err := json.Marshal(result)
 		if err == nil && len(data) <= maxSerializedBytes { break }

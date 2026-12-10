@@ -5,6 +5,10 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"encoding/json"
+	"strings"
+
+	"orglang/go-engine/internal/lib/diagnostic"
 	"testing"
 
 	"orglang/go-engine/internal/adt/descroot"
@@ -34,6 +38,9 @@ func TestOgenErrorHandlerMapsConflicts(t *testing.T) {
 			if response.Code != http.StatusConflict {
 				t.Fatalf("status = %d, want %d", response.Code, http.StatusConflict)
 			}
+			if got := response.Header().Get("Content-Type"); got != "application/problem+json" {
+				t.Fatalf("content type = %q, want application/problem+json", got)
+			}
 		})
 	}
 }
@@ -44,5 +51,18 @@ func TestOgenErrorHandlerUsesDefaultForUnknownErrors(t *testing.T) {
 	ogenErrorHandler(context.Background(), response, request, errors.New("unexpected"))
 	if response.Code != http.StatusInternalServerError {
 		t.Fatalf("status = %d, want %d", response.Code, http.StatusInternalServerError)
+	}
+	if got := response.Header().Get("Content-Type"); got != "application/problem+json" {
+		t.Fatalf("content type = %q, want application/problem+json", got)
+	}
+	var problem diagnostic.Problem
+	if err := json.Unmarshal(response.Body.Bytes(), &problem); err != nil {
+		t.Fatalf("decode problem response: %v", err)
+	}
+	if problem.Status != http.StatusInternalServerError || problem.Title != "Internal Server Error" {
+		t.Fatalf("problem fields = %#v", problem)
+	}
+	if strings.Contains(response.Body.String(), `"diagnostics"`) {
+		t.Fatalf("diagnostics leaked when diagnostic mode is disabled: %s", response.Body.String())
 	}
 }

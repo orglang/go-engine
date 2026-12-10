@@ -2,16 +2,15 @@ package bootstrap
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"net/http/httptest"
-	"encoding/json"
 	"strings"
-
-	"orglang/go-engine/internal/lib/diagnostic"
 	"testing"
 
 	"orglang/go-engine/internal/adt/descroot"
+	"orglang/go-engine/internal/lib/diagnostic"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
 	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"

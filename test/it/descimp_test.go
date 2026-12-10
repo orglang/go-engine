@@ -11,6 +11,7 @@ import (
 	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/symbol"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
 	"orglang/go-engine/internal/lib/tx"
@@ -62,7 +63,21 @@ func TestDescriptionImports(t *testing.T) {
 		t, transactor, procRootRepo, procImportRepo, procImportAPI,
 		procImporterNS, descNS, "shared",
 	)
-	require.Equal(t, procSourceRef, procImport.ImporteePtr)
+	require.Equal(t, procSourceRef.DescID, procImport.ImporteePtr.DescID)
+	require.Equal(t, seqnum.Zero, procImport.ImporteePtr.DescRN)
+	// Live imports resolve the current revision instead of pinning the revision at creation.
+	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		return procRootRepo.TouchPtr(ctx, conn, procSourceRef)
+	})
+	require.NoError(t, err)
+	var liveProcImportee descroot.RootRec
+	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		liveProcImportee, readErr = procImportRepo.GetImporteeRootRecByAliasQN(ctx, conn, procImport.AliasQN)
+		return readErr
+	})
+	require.NoError(t, err)
+	require.Equal(t, procSourceRef.DescRN.Next(), liveProcImportee.RootPtr.DescRN)
 	require.Equal(t, procImporterPtr.DescID, procImport.ImporterPtr.DescID)
 
 	// Multiple aliases may refer to the same source Description.
@@ -91,7 +106,8 @@ func TestDescriptionImports(t *testing.T) {
 		t, transactor, poolRootRepo, poolImportRepo, poolImportAPI,
 		poolImporterNS, descNS, "shared",
 	)
-	require.Equal(t, poolSourceRef, poolImport.ImporteePtr)
+	require.Equal(t, poolSourceRef.DescID, poolImport.ImporteePtr.DescID)
+	require.Equal(t, seqnum.Zero, poolImport.ImporteePtr.DescRN)
 	require.Equal(t, poolImporterPtr.DescID, poolImport.ImporterPtr.DescID)
 }
 

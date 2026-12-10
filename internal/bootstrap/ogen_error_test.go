@@ -44,7 +44,7 @@ func TestOgenErrorHandlerMapsMissingResources(t *testing.T) {
 		name string
 		err  error
 	}{
-		{name: "description", err: descroot.DoesNotExist(identity.New())},
+		{name: "description", err: descroot.ErrDoesNotExist},
 		{name: "pool term", err: pooldescterm.ErrTermMissing},
 		{name: "pool term definition", err: pooldescterm.ErrDefMissing},
 		{name: "pool term declaration", err: pooldescterm.ErrDecMissing},

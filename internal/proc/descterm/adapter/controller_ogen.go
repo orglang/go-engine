@@ -54,7 +54,7 @@ func (h *controllerOgen) CreateProcessTermDeclaration(ctx context.Context, req *
 	}
 	return &ogenapi.ProcCreateTermDeclarationResponse{
 		TermID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TermID)),
-		DescRef: processDescRefToOgen(ref.RootPtr),
+		DescPtr: processDescRefToOgen(ref.RootPtr),
 	}, nil
 }
 
@@ -87,7 +87,7 @@ func (h *controllerOgen) CreateProcessTermDefinition(ctx context.Context, req *o
 	}
 	return &ogenapi.ProcCreateTermDefinitionResponse{
 		TermID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TermID)),
-		DescRef: processDescRefToOgen(ref.RootPtr),
+		DescPtr: processDescRefToOgen(ref.RootPtr),
 	}, nil
 }
 

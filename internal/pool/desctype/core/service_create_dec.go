@@ -12,7 +12,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec typesig.SigSpec) (TypeRef, error) {
+func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootPtr, spec typesig.SigSpec) (TypeRef, error) {
 	sigRec, err := typesig.ConvertSpecToRec(spec)
 	if err != nil {
 		return TypeRef{}, err
@@ -30,14 +30,14 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
 		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
 			return err
 		}
-		root.DescRef = descroot.RootRef{DescID: root.DescRef.DescID, DescRN: rootRef.DescRN.Next()}
+		root.DescRef = descroot.RootPtr{DescID: root.DescRef.DescID, DescRN: rootRef.DescRN.Next()}
 		typeQN := descroot.TypeQN(root.DescNS, sigRec.TypeName)
 		typeRec, err := s.typeRepo.GetTypeByQN(txCtx, conn, typeQN)
 		if err != nil {
 			if !errors.Is(err, ErrTypeMissing) {
 				return err
 			}
-			typeRec = TypeRec{RootRef: root.DescRef, TypeID: identity.New(), TypeQN: typeQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			typeRec = TypeRec{RootPtr: root.DescRef, TypeID: identity.New(), TypeQN: typeQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if err := s.typeRepo.AddType(txCtx, conn, typeRec); err != nil {
 				return err
 			}
@@ -50,8 +50,8 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
 		if err := s.sigRepo.AddSig(txCtx, conn, sigCK, sigRec); err != nil {
 			return err
 		}
-		createdRef = TypeRef{RootRef: root.DescRef, TypeID: typeRec.TypeID}
-		if err := s.decRepo.SaveDec(txCtx, conn, DecRec{RootRef: createdRef.RootRef, TypeID: createdRef.TypeID, TypeQN: typeQN, SigCK: sigCK}); err != nil {
+		createdRef = TypeRef{RootPtr: root.DescRef, TypeID: typeRec.TypeID}
+		if err := s.decRepo.SaveDec(txCtx, conn, DecRec{RootPtr: createdRef.RootPtr, TypeID: createdRef.TypeID, TypeQN: typeQN, SigCK: sigCK}); err != nil {
 			return fmt.Errorf("save Type Declaration: %w", err)
 		}
 		return nil

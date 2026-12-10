@@ -11,7 +11,7 @@ import (
 )
 
 type TermRef struct {
-	descroot.RootRef
+	descroot.RootPtr
 	TermID identity.ADT
 }
 

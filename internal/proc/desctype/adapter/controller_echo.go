@@ -78,11 +78,11 @@ func (h *controllerEcho) CreateProcessTypeDeclaration(c *echo.Context, descIDTex
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateDec(c.Request().Context(), descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, sig)
+	ref, err := h.api.CreateDec(c.Request().Context(), descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, sig)
 	if err != nil {
 		return typeOperationError(err)
 	}
-	return c.JSON(http.StatusCreated, webapi.ProcCreateTypeDeclarationResponse{TypeId: identity.ConvertToString(ref.TypeID), DescRef: descRefToGenerated(ref.RootRef)})
+	return c.JSON(http.StatusCreated, webapi.ProcCreateTypeDeclarationResponse{TypeId: identity.ConvertToString(ref.TypeID), DescRef: descRefToGenerated(ref.RootPtr)})
 }
 func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context, descIDText string, params webapi.CreateProcessTypeDefinitionParams) error {
 	descID, err := identity.ConvertFromString(descIDText)
@@ -107,11 +107,11 @@ func (h *controllerEcho) CreateProcessTypeDefinition(c *echo.Context, descIDText
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	ref, err := h.api.CreateDef(c.Request().Context(), descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, desctype.DefSpec{TypeName: name, TypeExpr: expr})
+	ref, err := h.api.CreateDef(c.Request().Context(), descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, desctype.DefSpec{TypeName: name, TypeExpr: expr})
 	if err != nil {
 		return typeOperationError(err)
 	}
-	return c.JSON(http.StatusCreated, webapi.ProcCreateTypeDefinitionResponse{TypeId: identity.ConvertToString(ref.TypeID), DescRef: descRefToGenerated(ref.RootRef)})
+	return c.JSON(http.StatusCreated, webapi.ProcCreateTypeDefinitionResponse{TypeId: identity.ConvertToString(ref.TypeID), DescRef: descRefToGenerated(ref.RootPtr)})
 }
 func (h *controllerEcho) ModifyProcessTypeDefinition(c *echo.Context, idText string, params webapi.ModifyProcessTypeDefinitionParams) error {
 	id, err := identity.ConvertFromString(idText)
@@ -136,12 +136,12 @@ func (h *controllerEcho) ModifyProcessTypeDefinition(c *echo.Context, idText str
 	if err != nil {
 		return typeOperationError(err)
 	}
-	snap, err := h.api.ModifyDef(c.Request().Context(), descroot.RootRef{DescID: current.DescID, DescRN: seqnum.ADT(params.Rn)}, id, expr)
+	snap, err := h.api.ModifyDef(c.Request().Context(), descroot.RootPtr{DescID: current.DescID, DescRN: seqnum.ADT(params.Rn)}, id, expr)
 	if err != nil {
 		return typeOperationError(err)
 	}
 	spec := webapi.ProcTypeDefSpec{TypeName: symbol.ConvertToString(snap.TypeQN.Sym()), TypeExpr: exprSpecToGenerated(snap.TypeExpr)}
-	return c.JSON(http.StatusOK, webapi.ProcTypeDefSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootRef), Spec: spec})
+	return c.JSON(http.StatusOK, webapi.ProcTypeDefSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootPtr), Spec: spec})
 }
 func (h *controllerEcho) GetProcessTypeDeclaration(c *echo.Context, idText string) error {
 	id, err := identity.ConvertFromString(idText)
@@ -152,7 +152,7 @@ func (h *controllerEcho) GetProcessTypeDeclaration(c *echo.Context, idText strin
 	if err != nil {
 		return typeOperationError(err)
 	}
-	return c.JSON(http.StatusOK, webapi.ProcTypeDecSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootRef), SigCk: contkey.ConvertToInt(snap.SigCK), Spec: procSigSpecToGenerated(snap.Sig)})
+	return c.JSON(http.StatusOK, webapi.ProcTypeDecSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootPtr), SigCk: contkey.ConvertToInt(snap.SigCK), Spec: procSigSpecToGenerated(snap.Sig)})
 }
 func (h *controllerEcho) GetProcessTypeDefinition(c *echo.Context, idText string, _ webapi.GetProcessTypeDefinitionParams) error {
 	id, err := identity.ConvertFromString(idText)
@@ -164,7 +164,7 @@ func (h *controllerEcho) GetProcessTypeDefinition(c *echo.Context, idText string
 		return typeOperationError(err)
 	}
 	spec := webapi.ProcTypeDefSpec{TypeName: symbol.ConvertToString(snap.TypeQN.Sym()), TypeExpr: exprSpecToGenerated(snap.TypeExpr)}
-	return c.JSON(http.StatusOK, webapi.ProcTypeDefSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootRef), Spec: spec})
+	return c.JSON(http.StatusOK, webapi.ProcTypeDefSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootPtr), Spec: spec})
 }
 func procSigSpecFromGenerated(dto webapi.ProcTypeSigSpec) (typesig.SigSpec, error) {
 	name, err := symbol.ConvertFromString(dto.TypeName)
@@ -188,7 +188,7 @@ func procSigSpecToGenerated(sig typesig.SigRec) webapi.ProcTypeSigSpec {
 	}
 	return webapi.ProcTypeSigSpec{TypeName: symbol.ConvertToString(sig.TypeName), Vars: vars}
 }
-func descRefToGenerated(ref descroot.RootRef) webapi.AnyDescRootRef {
+func descRefToGenerated(ref descroot.RootPtr) webapi.AnyDescRootRef {
 	return webapi.AnyDescRootRef{DescId: identity.ConvertToString(ref.DescID), DescRn: seqnum.ConvertToInt(ref.DescRN)}
 }
 func typeOperationError(err error) error {

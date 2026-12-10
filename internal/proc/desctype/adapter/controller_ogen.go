@@ -67,13 +67,13 @@ func (h *controllerOgen) CreateProcessTypeDeclaration(ctx context.Context, req *
 	if err != nil {
 		return nil, err
 	}
-	ref, err := h.api.CreateDec(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, sig)
+	ref, err := h.api.CreateDec(ctx, descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, sig)
 	if err != nil {
 		return nil, err
 	}
 	return &ogenapi.ProcCreateTypeDeclarationResponse{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
-		DescRef: procDescRefToOgen(ref.RootRef),
+		DescRef: procDescRefToOgen(ref.RootPtr),
 	}, nil
 }
 
@@ -99,13 +99,13 @@ func (h *controllerOgen) CreateProcessTypeDefinition(ctx context.Context, req *o
 	if err != nil {
 		return nil, err
 	}
-	ref, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, desctype.DefSpec{TypeName: name, TypeExpr: expr})
+	ref, err := h.api.CreateDef(ctx, descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, desctype.DefSpec{TypeName: name, TypeExpr: expr})
 	if err != nil {
 		return nil, err
 	}
 	return &ogenapi.ProcCreateTypeDefinitionResponse{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
-		DescRef: procDescRefToOgen(ref.RootRef),
+		DescRef: procDescRefToOgen(ref.RootPtr),
 	}, nil
 }
 
@@ -120,7 +120,7 @@ func (h *controllerOgen) GetProcessTypeDeclaration(ctx context.Context, params o
 	}
 	return &ogenapi.ProcTypeDecSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
-		DescRef: procDescRefToOgen(snap.RootRef),
+		DescRef: procDescRefToOgen(snap.RootPtr),
 		SigCk:   ogenapi.AnyContkey(snap.SigCK),
 		Spec:    procTypeSigToOgen(snap.Sig),
 	}, nil
@@ -141,7 +141,7 @@ func (h *controllerOgen) GetProcessTypeDefinition(ctx context.Context, params og
 	}
 	return &ogenapi.ProcTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
-		DescRef: procDescRefToOgen(snap.RootRef),
+		DescRef: procDescRefToOgen(snap.RootPtr),
 		Spec: &ogenapi.ProcTypeDefSpec{
 			TypeName: ogenapi.AnySymbol(symbol.ConvertToString(snap.TypeQN.Sym())),
 			TypeExpr: expr,
@@ -168,7 +168,7 @@ func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *o
 	if err != nil {
 		return nil, err
 	}
-	snap, err := h.api.ModifyDef(ctx, descroot.RootRef{
+	snap, err := h.api.ModifyDef(ctx, descroot.RootPtr{
 		DescID: current.DescID,
 		DescRN: seqnum.ADT(params.Rn),
 	}, id, expr)
@@ -181,7 +181,7 @@ func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *o
 	}
 	return &ogenapi.ProcTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
-		DescRef: procDescRefToOgen(snap.RootRef),
+		DescRef: procDescRefToOgen(snap.RootPtr),
 		Spec: &ogenapi.ProcTypeDefSpec{
 			TypeName: ogenapi.AnySymbol(symbol.ConvertToString(snap.TypeQN.Sym())),
 			TypeExpr: ogenExpr,

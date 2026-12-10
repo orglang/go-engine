@@ -124,13 +124,13 @@ func OgenTermVarToCore(source ogenapi.AnyTermVarSpec) (termvar.VarSpec, error) {
 func processDecRecToOgen(rec descterm.DecRec) *ogenapi.ProcDecSnap {
 	return &ogenapi.ProcDecSnap{
 		TermID:  ogenapi.AnyIdentity(identity.ConvertToString(rec.TermID)),
-		DescRef: processDescRefToOgen(rec.RootRef),
+		DescRef: processDescRefToOgen(rec.RootPtr),
 		TermQn:  ogenapi.AnyUniqsym(uniqsym.ConvertToString(rec.TermQN)),
 		SigCk:   ogenapi.AnyContkey(rec.SigCK),
 	}
 }
 
-func processDescRefToOgen(ref descroot.RootRef) ogenapi.AnyDescRootRef {
+func processDescRefToOgen(ref descroot.RootPtr) ogenapi.AnyDescRootRef {
 	return ogenapi.AnyDescRootRef{
 		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ref.DescID)),
 		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ref.DescRN)),

@@ -36,7 +36,7 @@ func (s *service) RetrieveDecSnapByID(ctx context.Context, id identity.ADT) (Dec
 		if err != nil {
 			return DecSnap{}, err
 		}
-		return DecSnap{RootRef: rec.RootRef, TypeID: rec.TypeID, TypeQN: rec.TypeQN, SigCK: rec.SigCK, Sig: sig}, nil
+		return DecSnap{RootPtr: rec.RootPtr, TypeID: rec.TypeID, TypeQN: rec.TypeQN, SigCK: rec.SigCK, Sig: sig}, nil
 	})
 }
 
@@ -50,7 +50,7 @@ func (s *service) RetrieveDecSnapByQN(ctx context.Context, qn uniqsym.ADT) (DecS
 		if err != nil {
 			return DecSnap{}, err
 		}
-		return DecSnap{RootRef: rec.RootRef, TypeID: rec.TypeID, TypeQN: rec.TypeQN, SigCK: rec.SigCK, Sig: sig}, nil
+		return DecSnap{RootPtr: rec.RootPtr, TypeID: rec.TypeID, TypeQN: rec.TypeQN, SigCK: rec.SigCK, Sig: sig}, nil
 	})
 }
 
@@ -66,7 +66,7 @@ func (s *service) RetrieveDecSnapsByIDs(ctx context.Context, ids []identity.ADT)
 			if err != nil {
 				return nil, err
 			}
-			snaps = append(snaps, DecSnap{RootRef: rec.RootRef, TypeID: rec.TypeID, TypeQN: rec.TypeQN, SigCK: rec.SigCK, Sig: sig})
+			snaps = append(snaps, DecSnap{RootPtr: rec.RootPtr, TypeID: rec.TypeID, TypeQN: rec.TypeQN, SigCK: rec.SigCK, Sig: sig})
 		}
 		return snaps, nil
 	})

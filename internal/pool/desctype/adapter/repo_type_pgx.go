@@ -56,7 +56,7 @@ WHERE bind.bind_qn=$1::ltree
 	if err != nil {
 		return desctype.TypeRec{}, err
 	}
-	rec := desctype.TypeRec{RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: id, TypeQN: typeQN}
+	rec := desctype.TypeRec{RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: id, TypeQN: typeQN}
 	if row.SigCK != nil {
 		rec.SigCK = option.Some(contkey.ADT(*row.SigCK))
 	} else {
@@ -101,7 +101,7 @@ WHERE t.type_id=$1
 	if err != nil {
 		return desctype.TypeRec{}, err
 	}
-	rec := desctype.TypeRec{RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: typeID, TypeQN: typeQN}
+	rec := desctype.TypeRec{RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: typeID, TypeQN: typeQN}
 	if row.SigCK != nil {
 		rec.SigCK = option.Some(contkey.ADT(*row.SigCK))
 	} else {

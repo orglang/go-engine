@@ -68,13 +68,13 @@ func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *oge
 	if err != nil {
 		return nil, err
 	}
-	ref, err := h.api.CreateDec(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, sig)
+	ref, err := h.api.CreateDec(ctx, descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, sig)
 	if err != nil {
 		return nil, err
 	}
 	return &ogenapi.PoolCreateTypeDeclarationResponse{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
-		DescRef: descRefToOgen(ref.RootRef),
+		DescRef: descRefToOgen(ref.RootPtr),
 	}, nil
 }
 
@@ -97,13 +97,13 @@ func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogen
 	if err != nil {
 		return nil, err
 	}
-	ref, err := h.api.CreateDef(ctx, descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, desctype.DefSpec{TypeName: name, TypeExpr: expr})
+	ref, err := h.api.CreateDef(ctx, descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}, desctype.DefSpec{TypeName: name, TypeExpr: expr})
 	if err != nil {
 		return nil, err
 	}
 	return &ogenapi.PoolCreateTypeDefinitionResponse{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
-		DescRef: descRefToOgen(ref.RootRef),
+		DescRef: descRefToOgen(ref.RootPtr),
 	}, nil
 }
 
@@ -126,7 +126,7 @@ func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogen
 	if err != nil {
 		return nil, err
 	}
-	snap, err := h.api.ModifyDef(ctx, descroot.RootRef{DescID: current.DescID, DescRN: seqnum.ADT(params.Rn)}, id, expr)
+	snap, err := h.api.ModifyDef(ctx, descroot.RootPtr{DescID: current.DescID, DescRN: seqnum.ADT(params.Rn)}, id, expr)
 	if err != nil {
 		return nil, err
 	}
@@ -144,7 +144,7 @@ func (h *controllerOgen) GetPoolTypeDeclaration(ctx context.Context, params ogen
 	}
 	return &ogenapi.PoolTypeDecSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
-		DescRef: descRefToOgen(snap.RootRef),
+		DescRef: descRefToOgen(snap.RootPtr),
 		SigCk:   ogenapi.AnyContkey(contkey.ConvertToInt(snap.SigCK)),
 		Spec:    poolSigSpecToOgen(snap.Sig),
 	}, nil
@@ -169,7 +169,7 @@ func poolTypeDefSnapToOgen(snap desctype.DefSnap) (*ogenapi.PoolTypeDefSnap, err
 	}
 	return &ogenapi.PoolTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
-		DescRef: descRefToOgen(snap.RootRef),
+		DescRef: descRefToOgen(snap.RootPtr),
 		Expr:    expr,
 	}, nil
 }

@@ -96,7 +96,7 @@ func TestOgenProcTermSigToCore(t *testing.T) {
 func TestProcessDecRecToOgen(t *testing.T) {
 	rec := descterm.DecRec{
 		TermRef: descterm.TermRef{
-			RootRef: descroot.RootRef{DescID: identity.New(), DescRN: seqnum.ADT(7)},
+			RootPtr: descroot.RootPtr{DescID: identity.New(), DescRN: seqnum.ADT(7)},
 			TermID:  identity.New(),
 		},
 		TermQN: mustUniqsym(t, "payment.term"),

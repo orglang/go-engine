@@ -12,7 +12,7 @@ import (
 
 // TypeRef identifies a logical Type in a particular Description.
 type TypeRef struct {
-	descroot.RootRef
+	descroot.RootPtr
 	TypeID identity.ADT
 }
 

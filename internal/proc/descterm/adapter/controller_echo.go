@@ -67,7 +67,7 @@ func (h *controllerEcho) CreateProcessTermDeclaration(c *echo.Context, descIDVal
 			return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 		}
 	}
-	ref := descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
+	ref := descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
 	termRef, err := h.api.CreateDec(c.Request().Context(), ref, termsig.SigSpec{TermName: termName, LiabVar: liab, AssetVars: assets})
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
@@ -136,7 +136,7 @@ func (h *controllerEcho) CreateProcessTermDefinition(c *echo.Context, descID str
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	termRef, err := h.api.CreateDef(c.Request().Context(), descroot.RootRef{DescID: descIdentity, DescRN: seqnum.ADT(params.Rn)}, core.DefSpec{TermName: termName, TermExpr: spec})
+	termRef, err := h.api.CreateDef(c.Request().Context(), descroot.RootPtr{DescID: descIdentity, DescRN: seqnum.ADT(params.Rn)}, core.DefSpec{TermName: termName, TermExpr: spec})
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())

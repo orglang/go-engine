@@ -22,7 +22,7 @@ func (s *service) RetrieveDefSnapByID(ctx context.Context, id identity.ADT) (Def
 		if err != nil {
 			return DefSnap{}, err
 		}
-		return DefSnap{RootRef: rec.RootRef, TypeID: rec.TypeID, TypeQN: rec.TypeQN, ExprCK: rec.ExprCK, TypeExpr: expr}, nil
+		return DefSnap{RootPtr: rec.RootPtr, TypeID: rec.TypeID, TypeQN: rec.TypeQN, ExprCK: rec.ExprCK, TypeExpr: expr}, nil
 	})
 }
 

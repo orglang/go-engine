@@ -16,7 +16,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, spec termsig.SigSpec) (TermRef, error) {
+func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootPtr, spec termsig.SigSpec) (TermRef, error) {
 	typeQNs := make([]qualsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
 		typeQNs = append(typeQNs, assetVar.TypeQN)
@@ -84,7 +84,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 			if !errors.Is(err, ErrTermMissing) {
 				return err
 			}
-			termRec = TermRec{RootRef: descRootRec.DescRef, TermID: identity.New(), TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			termRec = TermRec{RootPtr: descRootRec.DescRef, TermID: identity.New(), TermQN: termQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if err = s.termRepo.AddTerm(txCtx, txConn, termRec); err != nil {
 				return err
 			}
@@ -94,8 +94,8 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootRef, s
 		if !termRec.SigCK.IsEmpty() {
 			return fmt.Errorf("%w: %v", ErrAlreadyExists, termRec.TermID)
 		}
-		createdTermRef = TermRef{RootRef: descRootRec.DescRef, TermID: termRec.TermID}
-		return s.decRepo.SaveDec(txCtx, txConn, DecRec{RootRef: createdTermRef.RootRef, TermID: createdTermRef.TermID, SigCK: sigCK})
+		createdTermRef = TermRef{RootPtr: descRootRec.DescRef, TermID: termRec.TermID}
+		return s.decRepo.SaveDec(txCtx, txConn, DecRec{RootPtr: createdTermRef.RootPtr, TermID: createdTermRef.TermID, SigCK: sigCK})
 	})
 	if err != nil {
 		return TermRef{}, err

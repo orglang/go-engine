@@ -57,7 +57,7 @@ func (dao *daoPgx) GetRecByID(ctx context.Context, conn tx.Conn, descID identity
 		return descroot.RootRec{}, fmt.Errorf("invalid stored description namespace: %w", err)
 	}
 	return descroot.RootRec{
-		DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},
+		DescRef: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},
 		DescNS:  descNS,
 	}, nil
 }
@@ -78,12 +78,12 @@ func (dao *daoPgx) GetRecByNS(ctx context.Context, conn tx.Conn, descNS uniqsym.
 		return descroot.RootRec{}, fmt.Errorf("invalid stored description identity: %w", err)
 	}
 	return descroot.RootRec{
-		DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},
+		DescRef: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},
 		DescNS:  descNS,
 	}, nil
 }
 
-func (dao *daoPgx) TouchRef(ctx context.Context, conn tx.Conn, ref descroot.RootRef) error {
+func (dao *daoPgx) TouchRef(ctx context.Context, conn tx.Conn, ref descroot.RootPtr) error {
 	tag, err := conn.Pgx.Exec(ctx, touchRootRefQuery, ref.DescID.String(), int64(ref.DescRN))
 	if err != nil {
 		dao.log.Error("query execution failed", slog.Any("ref", ref), slog.Any("error", err))

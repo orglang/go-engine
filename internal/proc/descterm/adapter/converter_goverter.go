@@ -47,7 +47,7 @@ func dataToDecTermRef(row decRow) (descterm.TermRef, error) {
 		return descterm.TermRef{}, err
 	}
 	return descterm.TermRef{
-		RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
+		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
 		TermID:  termID,
 	}, nil
 }
@@ -62,7 +62,7 @@ func dataToDefTermRef(row defRow) (descterm.TermRef, error) {
 		return descterm.TermRef{}, err
 	}
 	return descterm.TermRef{
-		RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
+		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
 		TermID:  termID,
 	}, nil
 }
@@ -77,7 +77,7 @@ func dataToTermTermRef(row termRow) (descterm.TermRef, error) {
 		return descterm.TermRef{}, err
 	}
 	return descterm.TermRef{
-		RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
+		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
 		TermID:  termID,
 	}, nil
 }

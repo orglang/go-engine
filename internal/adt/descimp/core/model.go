@@ -10,7 +10,7 @@ import (
 
 // ImportRef identifies an import owned by a Description.
 type ImportRef struct {
-	descroot.RootRef
+	descroot.RootPtr
 	ImportID identity.ADT
 }
 
@@ -23,7 +23,7 @@ type ImportSpec struct {
 // ImportRec contains the import identity, resolved importee Description, and local alias.
 type ImportRec struct {
 	ImportID    identity.ADT
-	ImporterRef descroot.RootRef
-	ImporteeRef descroot.RootRef
+	ImporterRef descroot.RootPtr
+	ImporteeRef descroot.RootPtr
 	AliasQN     uniqsym.ADT
 }

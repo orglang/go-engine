@@ -8,22 +8,22 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-// RootRef identifies a Description aggregate at a specific OCC revision.
+// RootPtr identifies a Description aggregate at a specific OCC revision.
 // The reference also guards changes to its namespace and owned Type Definitions.
-type RootRef struct {
+type RootPtr struct {
 	DescID identity.ADT
 	DescRN seqnum.ADT
 }
 
 // RootRec contains the persisted Description root reference and its namespace.
 type RootRec struct {
-	DescRef RootRef
+	DescRef RootPtr
 	DescNS  uniqsym.ADT
 }
 
 // New creates a reference for a new Description aggregate.
-func New() RootRef {
-	return RootRef{DescID: identity.New(), DescRN: seqnum.New()}
+func New() RootPtr {
+	return RootPtr{DescID: identity.New(), DescRN: seqnum.New()}
 }
 
 // TypeQN qualifies a local Type Definition name with its Description namespace.

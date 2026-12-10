@@ -10,7 +10,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, id identity.ADT, spec ExprSpec) (DefSnap, error) {
+func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootPtr, id identity.ADT, spec ExprSpec) (DefSnap, error) {
 	exprRec, err := ConvertSpecToRec(spec)
 	if err != nil {
 		return DefSnap{}, err
@@ -24,7 +24,7 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
 		spec ExprSpec
 	}
 	current, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (currentState, error) {
-		rec, e := s.defRepo.GetDefByRef(txCtx, conn, TypeRef{RootRef: expectedRoot, TypeID: id})
+		rec, e := s.defRepo.GetDefByRef(txCtx, conn, TypeRef{RootPtr: expectedRoot, TypeID: id})
 		if e != nil {
 			return currentState{}, e
 		}
@@ -41,7 +41,7 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
 		return DefSnap{}, err
 	}
 	if current.rec.ExprCK == newCK {
-		return DefSnap{RootRef: current.rec.RootRef, TypeID: current.rec.TypeID, TypeQN: current.rec.TypeQN, ExprCK: current.rec.ExprCK, TypeExpr: current.spec}, nil
+		return DefSnap{RootPtr: current.rec.RootPtr, TypeID: current.rec.TypeID, TypeQN: current.rec.TypeQN, ExprCK: current.rec.ExprCK, TypeExpr: current.spec}, nil
 	}
 	var updated DefRec
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -52,7 +52,7 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
 			return e
 		}
 		updated = DefRec{
-			RootRef: descroot.RootRef{DescID: expectedRoot.DescID, DescRN: expectedRoot.DescRN.Next()},
+			RootPtr: descroot.RootPtr{DescID: expectedRoot.DescID, DescRN: expectedRoot.DescRN.Next()},
 			TypeID:  id,
 			TypeQN:  current.rec.TypeQN,
 			ExprCK:  newCK,
@@ -62,5 +62,5 @@ func (s *service) ModifyDef(ctx context.Context, expectedRoot descroot.RootRef, 
 	if err != nil {
 		return DefSnap{}, fmt.Errorf("modify Type Definition: %w", err)
 	}
-	return DefSnap{RootRef: updated.RootRef, TypeID: updated.TypeID, TypeQN: updated.TypeQN, ExprCK: updated.ExprCK, TypeExpr: spec}, nil
+	return DefSnap{RootPtr: updated.RootPtr, TypeID: updated.TypeID, TypeQN: updated.TypeQN, ExprCK: updated.ExprCK, TypeExpr: spec}, nil
 }

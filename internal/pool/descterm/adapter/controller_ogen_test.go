@@ -50,7 +50,7 @@ func TestPoolDecSnapToOgen(t *testing.T) {
 	assetQN, _ := uniqsym.ConvertFromString("acme.currency")
 	liabilityQN, _ := uniqsym.ConvertFromString("acme.account")
 	snap := descterm.DecSnap{
-		DecRec: descterm.DecRec{TermRef: descterm.TermRef{RootRef: descroot.RootRef{DescID: descID}, TermID: termID}},
+		DecRec: descterm.DecRec{TermRef: descterm.TermRef{RootPtr: descroot.RootPtr{DescID: descID}, TermID: termID}},
 		Sig: termsig.SigRec{
 			TermName: termName,
 			ValExprs: []termvar.VarRec{{TypeID: assetTypeID, ChnlPH: assetPH}},

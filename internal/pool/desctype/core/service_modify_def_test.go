@@ -9,7 +9,7 @@ import (
 )
 
 func TestModifyDefRejectsEmptyExpression(t *testing.T) {
-	_, err := (&service{}).ModifyDef(context.Background(), descroot.RootRef{}, identity.New(), nil)
+	_, err := (&service{}).ModifyDef(context.Background(), descroot.RootPtr{}, identity.New(), nil)
 	if err == nil {
 		t.Fatal("expected empty Type Definition expression to be rejected")
 	}

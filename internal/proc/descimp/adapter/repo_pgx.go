@@ -69,8 +69,8 @@ func (dao *importDaoPgx) GetImportRecByAliasQN(ctx context.Context, conn tx.Conn
 	}
 	return descimp.ImportRec{
 		ImportID:    importID,
-		ImporterRef: descroot.RootRef{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRN)},
-		ImporteeRef: descroot.RootRef{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRN)},
+		ImporterRef: descroot.RootPtr{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRN)},
+		ImporteeRef: descroot.RootPtr{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRN)},
 		AliasQN:     aliasQN,
 	}, nil
 }
@@ -92,7 +92,7 @@ func (dao *importDaoPgx) GetImporteeRootRecByAliasQN(ctx context.Context, conn t
 		return descroot.RootRec{}, fmt.Errorf("invalid stored imported Description namespace: %w", err)
 	}
 	return descroot.RootRec{
-		DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(stored.DescRN)},
+		DescRef: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRN)},
 		DescNS:  descNS,
 	}, nil
 }

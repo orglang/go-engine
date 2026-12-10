@@ -12,7 +12,6 @@ import (
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/termsig"
-	"orglang/go-engine/internal/adt/typevar"
 	"orglang/go-engine/internal/adt/typesig"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -84,11 +83,6 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, poolPtr, poolNoop)
 
-	_ = typevar.VarSpec{}
-	_ = procdesctype.TypeRec{}
-	_ = procdescterm.TermRec{}
-	_ = pooldesctype.TypeRec{}
-	_ = pooldescterm.TermRec{}
 }
 
 func procAggregateSpec() procdesc.DescSpec {

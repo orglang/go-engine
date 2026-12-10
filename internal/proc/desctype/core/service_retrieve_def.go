@@ -8,13 +8,13 @@ import (
 
 func (s *service) RetrieveDefByID(ctx context.Context, id identity.ADT) (DefRec, error) {
 	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (DefRec, error) {
-		return s.defRepo.GetDefByRef(txCtx, conn, TypeRef{TypeID: id})
+		return s.defRepo.GetDefByPtr(txCtx, conn, TypePtr{TypeID: id})
 	})
 }
 
 func (s *service) RetrieveDefSnapByID(ctx context.Context, id identity.ADT) (DefSnap, error) {
 	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (DefSnap, error) {
-		rec, err := s.defRepo.GetDefByRef(txCtx, conn, TypeRef{TypeID: id})
+		rec, err := s.defRepo.GetDefByPtr(txCtx, conn, TypePtr{TypeID: id})
 		if err != nil {
 			return DefSnap{}, err
 		}

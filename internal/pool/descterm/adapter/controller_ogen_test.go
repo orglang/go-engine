@@ -10,8 +10,8 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/termvar"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
+	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
@@ -66,7 +66,7 @@ func TestPoolDecSnapToOgen(t *testing.T) {
 	assetQN, _ := uniqsym.ConvertFromString("acme.currency")
 	liabilityQN, _ := uniqsym.ConvertFromString("acme.account")
 	snap := descterm.DecSnap{
-		DecRec: descterm.DecRec{TermRef: descterm.TermRef{RootRef: descroot.RootRef{DescID: descID}, TermID: termID}},
+		DecRec: descterm.DecRec{TermPtr: descterm.TermPtr{RootPtr: descroot.RootPtr{DescID: descID}, TermID: termID}},
 		Sig: termsig.SigRec{
 			TermName: termName,
 			ValExprs: []termvar.VarRec{{TypeID: assetTypeID, ChnlPH: assetPH}},

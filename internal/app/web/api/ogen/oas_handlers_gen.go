@@ -2056,7 +2056,7 @@ func (s *Server) handleExtendPoolDefinitionRequest(args [1]string, argsEscaped b
 		}
 	}()
 
-	var response *AnyDescRootRef
+	var response *AnyDescRootPtr
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -2082,7 +2082,7 @@ func (s *Server) handleExtendPoolDefinitionRequest(args [1]string, argsEscaped b
 		type (
 			Request  = *PoolTermDefinitionSpec
 			Params   = ExtendPoolDefinitionParams
-			Response = *AnyDescRootRef
+			Response = *AnyDescRootPtr
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -2222,7 +2222,7 @@ func (s *Server) handleExtendProcessDefinitionRequest(args [1]string, argsEscape
 		}
 	}()
 
-	var response *AnyDescRootRef
+	var response *AnyDescRootPtr
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -2248,7 +2248,7 @@ func (s *Server) handleExtendProcessDefinitionRequest(args [1]string, argsEscape
 		type (
 			Request  = *ProcTermDefinitionSpec
 			Params   = ExtendProcessDefinitionParams
-			Response = *AnyDescRootRef
+			Response = *AnyDescRootPtr
 		)
 		response, err = middleware.HookMiddleware[
 			Request,

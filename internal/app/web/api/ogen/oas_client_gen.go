@@ -78,7 +78,7 @@ type PoolInvoker interface {
 	// Extend a pool term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/pools/{id}/definition
-	ExtendPoolDefinition(ctx context.Context, request *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (*AnyDescRootRef, error)
+	ExtendPoolDefinition(ctx context.Context, request *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
 	// GetPoolAssociatedDeclaration invokes getPoolAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a pool.
@@ -166,7 +166,7 @@ type ProcessInvoker interface {
 	// Extend a process term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/processes/{id}/definition
-	ExtendProcessDefinition(ctx context.Context, request *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (*AnyDescRootRef, error)
+	ExtendProcessDefinition(ctx context.Context, request *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
 	// GetProcessAssociatedDeclaration invokes getProcessAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a process.
@@ -1617,12 +1617,12 @@ func (c *Client) sendCreateProcessTypeDefinition(ctx context.Context, request *P
 // Extend a pool term Definition using the expected Description revision.
 //
 // PATCH /api/v1/pools/{id}/definition
-func (c *Client) ExtendPoolDefinition(ctx context.Context, request *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (*AnyDescRootRef, error) {
+func (c *Client) ExtendPoolDefinition(ctx context.Context, request *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error) {
 	res, err := c.sendExtendPoolDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendExtendPoolDefinition(ctx context.Context, request *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (res *AnyDescRootRef, err error) {
+func (c *Client) sendExtendPoolDefinition(ctx context.Context, request *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (res *AnyDescRootPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("extendPoolDefinition"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
@@ -1743,12 +1743,12 @@ func (c *Client) sendExtendPoolDefinition(ctx context.Context, request *PoolTerm
 // Extend a process term Definition using the expected Description revision.
 //
 // PATCH /api/v1/processes/{id}/definition
-func (c *Client) ExtendProcessDefinition(ctx context.Context, request *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (*AnyDescRootRef, error) {
+func (c *Client) ExtendProcessDefinition(ctx context.Context, request *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error) {
 	res, err := c.sendExtendProcessDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendExtendProcessDefinition(ctx context.Context, request *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (res *AnyDescRootRef, err error) {
+func (c *Client) sendExtendProcessDefinition(ctx context.Context, request *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (res *AnyDescRootPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("extendProcessDefinition"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),

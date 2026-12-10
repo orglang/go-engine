@@ -250,7 +250,7 @@ op extendProcessDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
   @body extension: Proc.Term.DefinitionSpec,
-): Ok<Any.Desc.RootRef>;
+): Ok<Any.Desc.RootPtr>;
 
 // Pool declarations and executions
 /** Get the declaration associated with a pool. */
@@ -277,7 +277,7 @@ op extendPoolDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
   @body extension: Pool.Term.DefinitionSpec,
-): Ok<Any.Desc.RootRef>;
+): Ok<Any.Desc.RootPtr>;
 /** List execution identities associated with a pool. */
 @get
 @route("/pools/{id}/executions")

@@ -159,7 +159,7 @@ func encodeCreateProcessTypeDefinitionResponse(response *ProcCreateTypeDefinitio
 	return nil
 }
 
-func encodeExtendPoolDefinitionResponse(response *AnyDescRootRef, w http.ResponseWriter, span trace.Span) error {
+func encodeExtendPoolDefinitionResponse(response *AnyDescRootPtr, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -172,7 +172,7 @@ func encodeExtendPoolDefinitionResponse(response *AnyDescRootRef, w http.Respons
 	return nil
 }
 
-func encodeExtendProcessDefinitionResponse(response *AnyDescRootRef, w http.ResponseWriter, span trace.Span) error {
+func encodeExtendProcessDefinitionResponse(response *AnyDescRootPtr, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 

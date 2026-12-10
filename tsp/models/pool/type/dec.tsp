@@ -8,7 +8,7 @@ model SigSpec {
 }
 model DecSnap {
   type_id: Any.Identity;
-  desc_ref: Any.Desc.RootRef;
+  desc_ptr: Any.Desc.RootPtr;
   sig_ck: Any.Contkey;
   spec: SigSpec;
 }

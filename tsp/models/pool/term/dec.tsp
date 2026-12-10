@@ -12,6 +12,6 @@ model DecSpec {
 
 model DecSnap {
   term_id: Any.Identity;
-  desc_ref: Any.Desc.RootRef;
+  desc_ptr: Any.Desc.RootPtr;
   spec: DecSpec;
 }

@@ -126,7 +126,7 @@ func (UnimplementedHandler) CreateProcessTypeDefinition(ctx context.Context, req
 // Extend a pool term Definition using the expected Description revision.
 //
 // PATCH /api/v1/pools/{id}/definition
-func (UnimplementedHandler) ExtendPoolDefinition(ctx context.Context, req *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (r *AnyDescRootRef, _ error) {
+func (UnimplementedHandler) ExtendPoolDefinition(ctx context.Context, req *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (r *AnyDescRootPtr, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -135,7 +135,7 @@ func (UnimplementedHandler) ExtendPoolDefinition(ctx context.Context, req *PoolT
 // Extend a process term Definition using the expected Description revision.
 //
 // PATCH /api/v1/processes/{id}/definition
-func (UnimplementedHandler) ExtendProcessDefinition(ctx context.Context, req *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (r *AnyDescRootRef, _ error) {
+func (UnimplementedHandler) ExtendProcessDefinition(ctx context.Context, req *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (r *AnyDescRootPtr, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

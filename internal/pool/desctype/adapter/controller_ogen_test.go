@@ -20,19 +20,19 @@ type poolTypeAPISpy struct {
 	desctype.API
 	createdNamespace uniqsym.ADT
 	createdSignature typesig.SigSpec
-	createdTypeRef   desctype.TypeRef
+	createdTypePtr   desctype.TypePtr
 	definitionSnap   desctype.DefSnap
 }
 
-func (s *poolTypeAPISpy) CreateDesc(_ context.Context, namespace uniqsym.ADT) (descroot.RootRef, error) {
+func (s *poolTypeAPISpy) CreateDesc(_ context.Context, namespace uniqsym.ADT) (descroot.RootPtr, error) {
 	s.createdNamespace = namespace
-	return s.createdTypeRef.RootRef, nil
+	return s.createdTypePtr.RootPtr, nil
 }
 
-func (s *poolTypeAPISpy) CreateDec(_ context.Context, ref descroot.RootRef, spec typesig.SigSpec) (desctype.TypeRef, error) {
+func (s *poolTypeAPISpy) CreateDec(_ context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (desctype.TypePtr, error) {
 	s.createdSignature = spec
-	s.createdTypeRef.RootRef = ref
-	return s.createdTypeRef, nil
+	s.createdTypePtr.RootPtr = rootPtr
+	return s.createdTypePtr, nil
 }
 
 func (s *poolTypeAPISpy) RetrieveDefSnapByID(context.Context, identity.ADT) (desctype.DefSnap, error) {
@@ -63,7 +63,7 @@ func TestOgenTypeSigToCore(t *testing.T) {
 }
 
 func TestControllerOgenCreatePoolDescriptionUsesOgenDTO(t *testing.T) {
-	api := &poolTypeAPISpy{createdTypeRef: desctype.TypeRef{RootRef: descroot.RootRef{DescID: identity.New(), DescRN: seqnum.ADT(1)}}}
+	api := &poolTypeAPISpy{createdTypePtr: desctype.TypePtr{RootPtr: descroot.RootPtr{DescID: identity.New(), DescRN: seqnum.ADT(1)}}}
 	handler := newPoolTypeController(api)
 
 	got, err := handler.CreatePoolDescription(context.Background(), &ogenapi.PoolCreateDescriptionRequest{
@@ -75,16 +75,16 @@ func TestControllerOgenCreatePoolDescriptionUsesOgenDTO(t *testing.T) {
 	if uniqsym.ConvertToString(api.createdNamespace) != "acme.finance" {
 		t.Fatalf("CreateDesc() namespace = %q", uniqsym.ConvertToString(api.createdNamespace))
 	}
-	if got.DescRef.DescID != ogenapi.AnyIdentity(identity.ConvertToString(api.createdTypeRef.DescID)) {
-		t.Fatalf("unexpected description reference: %#v", got.DescRef)
+	if got.DescPtr.DescID != ogenapi.AnyIdentity(identity.ConvertToString(api.createdTypePtr.DescID)) {
+		t.Fatalf("unexpected description reference: %#v", got.DescPtr)
 	}
 }
 
 func TestControllerOgenCreatePoolTypeDeclarationUsesOgenDTO(t *testing.T) {
 	descID := identity.New()
 	typeID := identity.New()
-	rootRef := descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(4)}
-	api := &poolTypeAPISpy{createdTypeRef: desctype.TypeRef{RootRef: rootRef, TypeID: typeID}}
+	rootPtr := descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(4)}
+	api := &poolTypeAPISpy{createdTypePtr: desctype.TypePtr{RootPtr: rootPtr, TypeID: typeID}}
 	handler := newPoolTypeController(api)
 
 	got, err := handler.CreatePoolTypeDeclaration(context.Background(), &ogenapi.PoolCreateTypeDeclarationRequest{
@@ -104,17 +104,17 @@ func TestControllerOgenCreatePoolTypeDeclarationUsesOgenDTO(t *testing.T) {
 	if string(api.createdSignature.TypeName) != "Currency" || len(api.createdSignature.Vars) != 1 || string(api.createdSignature.Vars[0].Name) != "Amount" {
 		t.Fatalf("CreateDec() signature = %#v", api.createdSignature)
 	}
-	if got.TypeID != ogenapi.AnyIdentity(identity.ConvertToString(typeID)) || got.DescRef.DescRn != ogenapi.AnyRevnum(4) {
+	if got.TypeID != ogenapi.AnyIdentity(identity.ConvertToString(typeID)) || got.DescPtr.DescRn != ogenapi.AnyRevnum(4) {
 		t.Fatalf("unexpected declaration response: %#v", got)
 	}
 }
 
 func TestControllerOgenGetPoolTypeDefinitionUsesOgenDTO(t *testing.T) {
 	typeID := identity.New()
-	rootRef := descroot.RootRef{DescID: identity.New(), DescRN: seqnum.ADT(7)}
+	rootPtr := descroot.RootPtr{DescID: identity.New(), DescRN: seqnum.ADT(7)}
 	api := &poolTypeAPISpy{definitionSnap: desctype.DefSnap{
 		DefRec: desctype.DefRec{
-			TypeRef: desctype.TypeRef{RootRef: rootRef, TypeID: typeID},
+			TypePtr: desctype.TypePtr{RootPtr: rootPtr, TypeID: typeID},
 		},
 		TypeExpr: desctype.OneSpec{},
 	}}
@@ -126,7 +126,7 @@ func TestControllerOgenGetPoolTypeDefinitionUsesOgenDTO(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetPoolTypeDefinition() error = %v", err)
 	}
-	if got.TypeID != ogenapi.AnyIdentity(identity.ConvertToString(typeID)) || got.DescRef.DescRn != ogenapi.AnyRevnum(7) {
+	if got.TypeID != ogenapi.AnyIdentity(identity.ConvertToString(typeID)) || got.DescPtr.DescRn != ogenapi.AnyRevnum(7) {
 		t.Fatalf("unexpected definition snapshot: %#v", got)
 	}
 	if got.Expr == nil || got.Expr.OneOf.Type != ogenapi.PoolTypeOneSpecPoolTypeExprSpecSum {

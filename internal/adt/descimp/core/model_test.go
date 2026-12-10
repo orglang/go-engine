@@ -19,14 +19,14 @@ func TestNewImportRec(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	importer := descroot.RootRec{DescRef: descroot.New(), DescNS: importerNS}
-	importee := descroot.RootRec{DescRef: descroot.New(), DescNS: importeeNS}
+	importer := descroot.RootRec{RootPtr: descroot.New(), DescNS: importerNS}
+	importee := descroot.RootRec{RootPtr: descroot.New(), DescNS: importeeNS}
 
 	got, err := newImportRec(importer, importee, ImportSpec{DescNS: importeeNS, AliasName: "common"})
 	if err != nil {
 		t.Fatalf("newImportRec() error = %v", err)
 	}
-	if got.ImporterRef != importer.DescRef || got.ImporteeRef != importee.DescRef || got.ImportID.IsEmpty() {
+	if got.ImporterPtr != importer.RootPtr || got.ImporteePtr != importee.RootPtr || got.ImportID.IsEmpty() {
 		t.Fatalf("newImportRec() = %#v", got)
 	}
 	if want := importerNS.New("common"); !got.AliasQN.Equal(want) {

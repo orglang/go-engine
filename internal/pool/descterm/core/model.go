@@ -10,20 +10,20 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-type TermRef struct {
-	descroot.RootRef
+type TermPtr struct {
+	descroot.RootPtr
 	TermID identity.ADT
 }
 
 type TermRec struct {
-	TermRef
+	TermPtr
 	TermQN uniqsym.ADT
 	SigCK  option.ADT[contkey.ADT]
 	ExprCK option.ADT[contkey.ADT]
 }
 
 type DecRec struct {
-	TermRef
+	TermPtr
 	TermQN uniqsym.ADT
 	SigCK  contkey.ADT
 }
@@ -31,7 +31,7 @@ type DecRec struct {
 type DecSpec struct{ Sig termsig.SigSpec }
 
 type DefRec struct {
-	TermRef
+	TermPtr
 	TermQN uniqsym.ADT
 	ExprCK contkey.ADT
 }
@@ -39,7 +39,7 @@ type DefRec struct {
 // DecSnap is a declaration together with its resolved immutable signature and type names.
 type DecSnap struct {
 	DecRec
-	Sig termsig.SigRec
+	Sig     termsig.SigRec
 	TypeQNs map[identity.ADT]uniqsym.ADT
 }
 

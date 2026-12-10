@@ -35,8 +35,8 @@ func (r *repoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec
 	return nil
 }
 
-func (r *repoPgx) GetDefByRef(ctx context.Context, conn tx.Conn, ref desctype.TypeRef) (desctype.DefRec, error) {
-	if ref.TypeID.IsEmpty() {
+func (r *repoPgx) GetDefByPtr(ctx context.Context, conn tx.Conn, ptr desctype.TypePtr) (desctype.DefRec, error) {
+	if ptr.TypeID.IsEmpty() {
 		return desctype.DefRec{}, identity.ErrEmpty
 	}
 	rows, err := conn.Pgx.Query(ctx, `
@@ -45,7 +45,7 @@ FROM proc_desc_types td
 JOIN proc_desc_roots dr ON dr.desc_id=td.desc_id
 JOIN proc_desc_binds db ON db.bind_id=td.type_id AND db.kind=1
 WHERE td.type_id=$1 AND td.expr_ck IS NOT NULL
-`, ref.TypeID.String())
+`, ptr.TypeID.String())
 	if err != nil {
 		return desctype.DefRec{}, err
 	}
@@ -53,7 +53,7 @@ WHERE td.type_id=$1 AND td.expr_ck IS NOT NULL
 	row, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[defRow])
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
-			return desctype.DefRec{}, fmt.Errorf("%w: %s", desctype.ErrDefMissing, ref.TypeID)
+			return desctype.DefRec{}, fmt.Errorf("%w: %s", desctype.ErrDefMissing, ptr.TypeID)
 		}
 		return desctype.DefRec{}, err
 	}
@@ -65,14 +65,14 @@ WHERE td.type_id=$1 AND td.expr_ck IS NOT NULL
 	if err != nil {
 		return desctype.DefRec{}, err
 	}
-	if !ref.DescID.IsEmpty() && descID != ref.DescID {
-		return desctype.DefRec{}, fmt.Errorf("%w: %s", desctype.ErrDefMissing, ref.TypeID)
+	if !ptr.DescID.IsEmpty() && descID != ptr.DescID {
+		return desctype.DefRec{}, fmt.Errorf("%w: %s", desctype.ErrDefMissing, ptr.TypeID)
 	}
 	qn, err := uniqsym.ConvertFromString(row.TypeQN)
 	if err != nil {
 		return desctype.DefRec{}, err
 	}
-	return desctype.DefRec{RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: id, TypeQN: qn, ExprCK: contkey.ADT(row.ExprCK)}, nil
+	return desctype.DefRec{RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: id, TypeQN: qn, ExprCK: contkey.ADT(row.ExprCK)}, nil
 }
 
 var _ desctype.DefRepo = (*repoPgx)(nil)

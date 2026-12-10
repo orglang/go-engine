@@ -36,9 +36,9 @@ func (dao *importDaoPgx) AddImportRec(ctx context.Context, conn tx.Conn, rec des
 	if err == nil {
 		_, err = conn.Pgx.Exec(ctx, insertImportRecQuery,
 			rec.ImportID.String(),
-			rec.ImporterRef.DescID.String(),
-			rec.ImporteeRef.DescID.String(),
-			int64(rec.ImporteeRef.DescRN),
+			rec.ImporterPtr.DescID.String(),
+			rec.ImporteePtr.DescID.String(),
+			int64(rec.ImporteePtr.DescRN),
 		)
 	}
 	if err != nil {
@@ -69,8 +69,8 @@ func (dao *importDaoPgx) GetImportRecByAliasQN(ctx context.Context, conn tx.Conn
 	}
 	return descimp.ImportRec{
 		ImportID:    importID,
-		ImporterRef: descroot.RootRef{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRN)},
-		ImporteeRef: descroot.RootRef{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRN)},
+		ImporterPtr: descroot.RootPtr{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRN)},
+		ImporteePtr: descroot.RootPtr{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRN)},
 		AliasQN:     aliasQN,
 	}, nil
 }
@@ -92,7 +92,7 @@ func (dao *importDaoPgx) GetImporteeRootRecByAliasQN(ctx context.Context, conn t
 		return descroot.RootRec{}, fmt.Errorf("invalid stored imported Description namespace: %w", err)
 	}
 	return descroot.RootRec{
-		DescRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(stored.DescRN)},
+		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRN)},
 		DescNS:  descNS,
 	}, nil
 }

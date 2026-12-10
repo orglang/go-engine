@@ -5,7 +5,7 @@ namespace OrgLang.Proc;
 
 model DecSnap {
   term_id: Any.Identity;
-  desc_ref: Any.Desc.RootRef;
+  desc_ptr: Any.Desc.RootPtr;
   term_qn: Any.Uniqsym;
   sig_ck: Any.Contkey;
 }

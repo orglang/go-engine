@@ -350,7 +350,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.Desc.RootRef'
+                $ref: '#/components/schemas/Any.Desc.RootPtr'
       requestBody:
         required: true
         content:
@@ -585,7 +585,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.Desc.RootRef'
+                $ref: '#/components/schemas/Any.Desc.RootPtr'
       requestBody:
         required: true
         content:
@@ -757,13 +757,13 @@ components:
     Any.Comm.VarRec:
       type: object
       required:
-        - desc_ref
+        - desc_ptr
         - type_id
         - comm_ph
         - expr_ck
       properties:
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
         type_id:
           $ref: '#/components/schemas/Any.Identity'
         comm_ph:
@@ -774,7 +774,7 @@ components:
       type: integer
       format: int64
       description: API contract scalar for a content key.
-    Any.Desc.RootRef:
+    Any.Desc.RootPtr:
       type: object
       required:
         - desc_id
@@ -879,10 +879,10 @@ components:
     Pool.CreateDescriptionResponse:
       type: object
       required:
-        - desc_ref
+        - desc_ptr
       properties:
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Pool.CreateTermDeclarationRequest:
       type: object
       required:
@@ -902,12 +902,12 @@ components:
       type: object
       required:
         - term_id
-        - desc_ref
+        - desc_ptr
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Pool.CreateTermDefinitionRequest:
       type: object
       required:
@@ -922,12 +922,12 @@ components:
       type: object
       required:
         - term_id
-        - desc_ref
+        - desc_ptr
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Pool.CreateTypeDeclarationRequest:
       type: object
       required:
@@ -939,12 +939,12 @@ components:
       type: object
       required:
         - type_id
-        - desc_ref
+        - desc_ptr
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Pool.CreateTypeDefinitionRequest:
       type: object
       required:
@@ -956,23 +956,23 @@ components:
       type: object
       required:
         - type_id
-        - desc_ref
+        - desc_ptr
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Pool.DecSnap:
       type: object
       required:
         - term_id
-        - desc_ref
+        - desc_ptr
         - spec
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
         spec:
           $ref: '#/components/schemas/Pool.DecSpec'
     Pool.DecSpec:
@@ -1230,13 +1230,13 @@ components:
       type: object
       required:
         - proc_term_id
-        - proc_desc_ref
+        - proc_desc_ptr
         - proc_exec_refs
       properties:
         proc_term_id:
           $ref: '#/components/schemas/Any.Identity'
-        proc_desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        proc_desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
         proc_exec_refs:
           type: array
           items:
@@ -1245,14 +1245,14 @@ components:
       type: object
       required:
         - type_id
-        - desc_ref
+        - desc_ptr
         - sig_ck
         - spec
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
         sig_ck:
           $ref: '#/components/schemas/Any.Contkey'
         spec:
@@ -1261,13 +1261,13 @@ components:
       type: object
       required:
         - type_id
-        - desc_ref
+        - desc_ptr
         - expr
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
         expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
     Pool.Type.DefSpec:
@@ -1376,10 +1376,10 @@ components:
     Proc.CreateDescriptionResponse:
       type: object
       required:
-        - desc_ref
+        - desc_ptr
       properties:
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Proc.CreateTermDeclarationRequest:
       type: object
       required:
@@ -1399,12 +1399,12 @@ components:
       type: object
       required:
         - term_id
-        - desc_ref
+        - desc_ptr
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Proc.CreateTermDefinitionRequest:
       type: object
       required:
@@ -1419,12 +1419,12 @@ components:
       type: object
       required:
         - term_id
-        - desc_ref
+        - desc_ptr
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Proc.CreateTypeDeclarationRequest:
       type: object
       required:
@@ -1436,12 +1436,12 @@ components:
       type: object
       required:
         - type_id
-        - desc_ref
+        - desc_ptr
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Proc.CreateTypeDefinitionRequest:
       type: object
       required:
@@ -1453,24 +1453,24 @@ components:
       type: object
       required:
         - type_id
-        - desc_ref
+        - desc_ptr
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Proc.DecSnap:
       type: object
       required:
         - term_id
-        - desc_ref
+        - desc_ptr
         - term_qn
         - sig_ck
       properties:
         term_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
         term_qn:
           $ref: '#/components/schemas/Any.Uniqsym'
         sig_ck:
@@ -1832,14 +1832,14 @@ components:
       type: object
       required:
         - type_id
-        - desc_ref
+        - desc_ptr
         - sig_ck
         - spec
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
         sig_ck:
           $ref: '#/components/schemas/Any.Contkey'
         spec:
@@ -1848,13 +1848,13 @@ components:
       type: object
       required:
         - type_id
-        - desc_ref
+        - desc_ptr
         - spec
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
-        desc_ref:
-          $ref: '#/components/schemas/Any.Desc.RootRef'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
         spec:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
     Proc.Type.DefSpec:

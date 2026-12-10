@@ -29,7 +29,7 @@ func (s *service) Create(ctx context.Context, conn tx.Conn, importer descroot.Ro
 }
 
 func newImportRec(importer, importee descroot.RootRec, spec ImportSpec) (ImportRec, error) {
-	if importee.DescRef.DescID == importer.DescRef.DescID {
+	if importee.RootPtr.DescID == importer.RootPtr.DescID {
 		return ImportRec{}, ErrSelfReference
 	}
 	if !importee.DescNS.Equal(spec.DescNS) {
@@ -43,8 +43,8 @@ func newImportRec(importer, importee descroot.RootRec, spec ImportSpec) (ImportR
 
 	return ImportRec{
 		ImportID:    identity.New(),
-		ImporterRef: importer.DescRef,
-		ImporteeRef: importee.DescRef,
+		ImporterPtr: importer.RootPtr,
+		ImporteePtr: importee.RootPtr,
 		AliasQN:     aliasQN,
 	}, nil
 }

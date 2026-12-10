@@ -10,13 +10,13 @@ import (
 
 func (s *service) RetrieveDecByID(ctx context.Context, id identity.ADT) (DecRec, error) {
 	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, txConn tx.Conn) (DecRec, error) {
-		return s.decRepo.GetDecByRef(txCtx, txConn, TermRef{TermID: id})
+		return s.decRepo.GetDecByPtr(txCtx, txConn, TermPtr{TermID: id})
 	})
 }
 
 func (s *service) RetrieveDecSnapByID(ctx context.Context, id identity.ADT) (DecSnap, error) {
 	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (DecSnap, error) {
-		rec, err := s.decRepo.GetDecByRef(txCtx, conn, TermRef{TermID: id})
+		rec, err := s.decRepo.GetDecByPtr(txCtx, conn, TermPtr{TermID: id})
 		if err != nil {
 			return DecSnap{}, err
 		}

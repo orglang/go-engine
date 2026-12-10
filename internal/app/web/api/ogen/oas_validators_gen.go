@@ -9,7 +9,7 @@ import (
 	"github.com/ogen-go/ogen/validate"
 )
 
-func (s *AnyDescRootRef) Validate() error {
+func (s *AnyDescRootPtr) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -321,13 +321,13 @@ func (s *PoolCreateDescriptionResponse) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -417,13 +417,13 @@ func (s *PoolCreateTermDeclarationResponse) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -493,13 +493,13 @@ func (s *PoolCreateTermDefinitionResponse) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -550,13 +550,13 @@ func (s *PoolCreateTypeDeclarationResponse) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -615,13 +615,13 @@ func (s *PoolCreateTypeDefinitionResponse) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -649,13 +649,13 @@ func (s *PoolDecSnap) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -1596,13 +1596,13 @@ func (s *PoolTermSpawnSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.ProcDescRef.Validate(); err != nil {
+		if err := s.ProcDescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "proc_desc_ref",
+			Name:  "proc_desc_ptr",
 			Error: err,
 		})
 	}
@@ -1658,13 +1658,13 @@ func (s *PoolTypeDecSnap) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -1703,13 +1703,13 @@ func (s *PoolTypeDefSnap) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -2152,13 +2152,13 @@ func (s *ProcCreateDescriptionResponse) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -2248,13 +2248,13 @@ func (s *ProcCreateTermDeclarationResponse) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -2324,13 +2324,13 @@ func (s *ProcCreateTermDefinitionResponse) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -2381,13 +2381,13 @@ func (s *ProcCreateTypeDeclarationResponse) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -2446,13 +2446,13 @@ func (s *ProcCreateTypeDefinitionResponse) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -2480,13 +2480,13 @@ func (s *ProcDecSnap) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -3870,13 +3870,13 @@ func (s *ProcTypeDecSnap) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}
@@ -3915,13 +3915,13 @@ func (s *ProcTypeDefSnap) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.DescRef.Validate(); err != nil {
+		if err := s.DescPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "desc_ref",
+			Name:  "desc_ptr",
 			Error: err,
 		})
 	}

@@ -103,7 +103,7 @@ func (dto AnyExecRootRef) Validate() error {
 	)
 }
 
-func (dto AnyDescRootRef) Validate() error {
+func (dto AnyDescRootPtr) Validate() error {
 	return validation.ValidateStruct(&dto,
 		validation.Field(&dto.DescId, identityadapter.Required...),
 		validation.Field(&dto.DescRn, seqnumadapter.Required...),

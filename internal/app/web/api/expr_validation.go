@@ -88,13 +88,13 @@ func (dto PoolTermExprSpec) Validate() error {
 		}
 		err = validation.ValidateStruct(&spec,
 			validation.Field(&spec.ProcTermId, identityadapter.Required...),
-			validation.Field(&spec.ProcDescRef, validation.Required),
+			validation.Field(&spec.ProcDescPtr, validation.Required),
 			validation.Field(&spec.ProcExecRefs, validation.Length(1, 10), validation.Each(validation.Required)),
 		)
 		if err != nil {
 			return err
 		}
-		if err := spec.ProcDescRef.Validate(); err != nil {
+		if err := spec.ProcDescPtr.Validate(); err != nil {
 			return err
 		}
 		for i, ref := range spec.ProcExecRefs {

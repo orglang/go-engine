@@ -35,7 +35,7 @@ func (r *repoPgx) SaveDef(ctx context.Context, conn tx.Conn, rec desctype.DefRec
 	return nil
 }
 
-func (r *repoPgx) GetDefByRef(ctx context.Context, conn tx.Conn, ref desctype.TypeRef) (desctype.DefRec, error) {
+func (r *repoPgx) GetDefByPtr(ctx context.Context, conn tx.Conn, ref desctype.TypePtr) (desctype.DefRec, error) {
 	if ref.TypeID.IsEmpty() {
 		return desctype.DefRec{}, identity.ErrEmpty
 	}
@@ -72,7 +72,7 @@ WHERE td.type_id=$1 AND td.expr_ck IS NOT NULL
 	if err != nil {
 		return desctype.DefRec{}, err
 	}
-	return desctype.DefRec{RootRef: descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: id, TypeQN: qn, ExprCK: contkey.ADT(row.ExprCK)}, nil
+	return desctype.DefRec{RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(row.DescRN)}, TypeID: id, TypeQN: qn, ExprCK: contkey.ADT(row.ExprCK)}, nil
 }
 
 var _ desctype.DefRepo = (*repoPgx)(nil)

@@ -49,7 +49,7 @@ func TestDescriptionImports(t *testing.T) {
 	procDescAPI := procdesctype.NewService(nil, nil, nil, nil, nil, procRootRepo, transactor)
 	procSourceRef, err := procDescAPI.CreateDescription(t.Context(), descNS)
 	require.NoError(t, err)
-	procImporterRef, err := procDescAPI.CreateDescription(t.Context(), procImporterNS)
+	procImporterPtr, err := procDescAPI.CreateDescription(t.Context(), procImporterNS)
 	require.NoError(t, err)
 
 	// A Description namespace is unique within its context.
@@ -62,8 +62,8 @@ func TestDescriptionImports(t *testing.T) {
 		t, transactor, procRootRepo, procImportRepo, procImportAPI,
 		procImporterNS, descNS, "shared",
 	)
-	require.Equal(t, procSourceRef, procImport.ImporteeRef)
-	require.Equal(t, procImporterRef.DescID, procImport.ImporterRef.DescID)
+	require.Equal(t, procSourceRef, procImport.ImporteePtr)
+	require.Equal(t, procImporterPtr.DescID, procImport.ImporterPtr.DescID)
 
 	// Multiple aliases may refer to the same source Description.
 	secondProcImport := createAndCheckDescriptionImport(
@@ -71,13 +71,13 @@ func TestDescriptionImports(t *testing.T) {
 		procImporterNS, descNS, "shared_again",
 	)
 	require.NotEqual(t, procImport.ImportID, secondProcImport.ImportID)
-	require.Equal(t, procImport.ImporteeRef, secondProcImport.ImporteeRef)
+	require.Equal(t, procImport.ImporteePtr, secondProcImport.ImporteePtr)
 
 	poolRootRepo := pooldescroot.NewDaoPgx(slog.Default())
 	poolDescAPI := pooldesctype.NewService(nil, nil, nil, nil, nil, poolRootRepo, transactor)
 	poolSourceRef, err := poolDescAPI.CreateDesc(t.Context(), descNS)
 	require.NoError(t, err)
-	poolImporterRef, err := poolDescAPI.CreateDesc(t.Context(), poolImporterNS)
+	poolImporterPtr, err := poolDescAPI.CreateDesc(t.Context(), poolImporterNS)
 	require.NoError(t, err)
 
 	// The same namespace may be used in the other bounded context.
@@ -91,8 +91,8 @@ func TestDescriptionImports(t *testing.T) {
 		t, transactor, poolRootRepo, poolImportRepo, poolImportAPI,
 		poolImporterNS, descNS, "shared",
 	)
-	require.Equal(t, poolSourceRef, poolImport.ImporteeRef)
-	require.Equal(t, poolImporterRef.DescID, poolImport.ImporterRef.DescID)
+	require.Equal(t, poolSourceRef, poolImport.ImporteePtr)
+	require.Equal(t, poolImporterPtr.DescID, poolImport.ImporterPtr.DescID)
 }
 
 func createAndCheckDescriptionImport(
@@ -130,7 +130,7 @@ func createAndCheckDescriptionImport(
 		return err
 	})
 	require.NoError(t, err)
-	require.Equal(t, got.ImporteeRef.DescID, gotImporteeRoot.DescRef.DescID)
+	require.Equal(t, got.ImporteePtr.DescID, gotImporteeRoot.RootPtr.DescID)
 	require.True(t, gotImporteeRoot.DescNS.Equal(sourceNS))
 	return got
 }

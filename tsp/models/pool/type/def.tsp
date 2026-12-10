@@ -8,7 +8,7 @@ model DefSpec {
 }
 model DefSnap {
   type_id: Any.Identity;
-  desc_ref: Any.Desc.RootRef;
+  desc_ptr: Any.Desc.RootPtr;
   expr: ExprSpec;
 }
 

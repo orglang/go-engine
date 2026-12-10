@@ -66,8 +66,8 @@ func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, descIDValue 
 			return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 		}
 	}
-	ref := descroot.RootRef{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
-	termRef, err := h.api.CreateDec(c.Request().Context(), ref, termsig.SigSpec{TermName: termName, LiabVar: liab, AssetVars: assets})
+	rootPtr := descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
+	termPtr, err := h.api.CreateDec(c.Request().Context(), rootPtr, termsig.SigSpec{TermName: termName, LiabVar: liab, AssetVars: assets})
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
@@ -80,7 +80,7 @@ func (h *controllerEcho) CreatePoolTermDeclaration(c *echo.Context, descIDValue 
 	case err != nil:
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.PoolCreateTermDeclarationResponse{TermId: identity.ConvertToString(termRef.TermID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termRef.DescID), DescRn: seqnum.ConvertToInt(termRef.DescRN)}})
+	return c.JSON(http.StatusCreated, webapi.PoolCreateTermDeclarationResponse{TermId: identity.ConvertToString(termPtr.TermID), DescPtr: webapi.AnyDescRootPtr{DescId: identity.ConvertToString(termPtr.DescID), DescRn: seqnum.ConvertToInt(termPtr.DescRN)}})
 }
 
 func (h *controllerEcho) GetPoolDefinition(c *echo.Context, id string, _ webapi.GetPoolDefinitionParams) error {
@@ -122,7 +122,7 @@ func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descID string
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	termRef, err := h.api.CreateDef(c.Request().Context(), descroot.RootRef{DescID: descIdentity, DescRN: seqnum.ADT(params.Rn)}, core.DefSpec{TermName: termName, TermExpr: spec})
+	termPtr, err := h.api.CreateDef(c.Request().Context(), descroot.RootPtr{DescID: descIdentity, DescRN: seqnum.ADT(params.Rn)}, core.DefSpec{TermName: termName, TermExpr: spec})
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):
 		return echo.NewHTTPError(http.StatusConflict, err.Error())
@@ -131,7 +131,7 @@ func (h *controllerEcho) CreatePoolTermDefinition(c *echo.Context, descID string
 	case err != nil:
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.PoolCreateTermDefinitionResponse{TermId: identity.ConvertToString(termRef.TermID), DescRef: webapi.AnyDescRootRef{DescId: identity.ConvertToString(termRef.DescID), DescRn: seqnum.ConvertToInt(termRef.DescRN)}})
+	return c.JSON(http.StatusCreated, webapi.PoolCreateTermDefinitionResponse{TermId: identity.ConvertToString(termPtr.TermID), DescPtr: webapi.AnyDescRootPtr{DescId: identity.ConvertToString(termPtr.DescID), DescRn: seqnum.ConvertToInt(termPtr.DescRN)}})
 }
 
 func termVarFromGenerated(dto webapi.AnyTermVarSpec) (termvar.VarSpec, error) {

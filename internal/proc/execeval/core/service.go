@@ -66,11 +66,11 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 		typeQNs := make([]uniqsym.ADT, 0, len(decIDs))
 		_, getErr2 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (struct{}, error) {
 			for _, id := range decIDs {
-				term, e := s.termRepo.GetTermByRef(txCtx, conn, descterm.TermRef{TermID: id})
+				term, e := s.termRepo.GetTermByPtr(txCtx, conn, descterm.TermPtr{TermID: id})
 				if e != nil {
 					return struct{}{}, e
 				}
-				if _, e = s.decRepo.GetDecByRef(txCtx, conn, term.TermRef); e != nil {
+				if _, e = s.decRepo.GetDecByPtr(txCtx, conn, term.TermPtr); e != nil {
 					return struct{}{}, e
 				}
 				typeQNs = append(typeQNs, term.TermQN)
@@ -95,7 +95,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 				if rec.ExprCK.IsEmpty() {
 					return nil, fmt.Errorf("%w: %v", desctype.ErrDefMissing, qn)
 				}
-				defs[qn] = desctype.DefRec{RootRef: rec.RootRef, TypeID: rec.TypeID, TypeQN: rec.TypeQN, ExprCK: rec.ExprCK.Get()}
+				defs[qn] = desctype.DefRec{TypePtr: rec.TypePtr, TypeQN: rec.TypeQN, ExprCK: rec.ExprCK.Get()}
 			}
 			return defs, nil
 		})

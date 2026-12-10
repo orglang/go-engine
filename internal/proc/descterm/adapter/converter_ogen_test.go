@@ -95,8 +95,8 @@ func TestOgenProcTermSigToCore(t *testing.T) {
 
 func TestProcessDecRecToOgen(t *testing.T) {
 	rec := descterm.DecRec{
-		TermRef: descterm.TermRef{
-			RootRef: descroot.RootRef{DescID: identity.New(), DescRN: seqnum.ADT(7)},
+		TermPtr: descterm.TermPtr{
+			RootPtr: descroot.RootPtr{DescID: identity.New(), DescRN: seqnum.ADT(7)},
 			TermID:  identity.New(),
 		},
 		TermQN: mustUniqsym(t, "payment.term"),
@@ -106,8 +106,8 @@ func TestProcessDecRecToOgen(t *testing.T) {
 	if got.TermID != ogenapi.AnyIdentity(identity.ConvertToString(rec.TermID)) {
 		t.Fatalf("term id = %q", got.TermID)
 	}
-	if got.DescRef.DescID != ogenapi.AnyIdentity(identity.ConvertToString(rec.DescID)) || got.DescRef.DescRn != ogenapi.AnyRevnum(7) {
-		t.Fatalf("unexpected description reference: %#v", got.DescRef)
+	if got.DescPtr.DescID != ogenapi.AnyIdentity(identity.ConvertToString(rec.DescID)) || got.DescPtr.DescRn != ogenapi.AnyRevnum(7) {
+		t.Fatalf("unexpected description reference: %#v", got.DescPtr)
 	}
 	if got.TermQn != ogenapi.AnyUniqsym("payment.term") || got.SigCk != ogenapi.AnyContkey(42) {
 		t.Fatalf("unexpected declaration record fields: %#v", got)

@@ -12,36 +12,36 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec typesig.SigSpec) (TypeRef, error) {
+func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (TypePtr, error) {
 	sigRec, err := typesig.ConvertSpecToRec(spec)
 	if err != nil {
-		return TypeRef{}, err
+		return TypePtr{}, err
 	}
 	sigCK, _, err := typesig.ContentKey(sigRec.TypeName, sigRec.Vars)
 	if err != nil {
-		return TypeRef{}, err
+		return TypePtr{}, err
 	}
-	var createdRef TypeRef
+	var createdPtr TypePtr
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootRef.DescID)
+		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootPtr.DescID)
 		if err != nil {
 			return err
 		}
-		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
+		if err := s.descRootRepo.TouchPtr(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
-		root.DescRef.DescRN = rootRef.DescRN.Next()
+		root.RootPtr.DescRN = rootPtr.DescRN.Next()
 		typeQN := descroot.TypeQN(root.DescNS, sigRec.TypeName)
 		typeRec, err := s.typeRepo.GetTypeByQN(txCtx, conn, typeQN)
 		if err != nil {
 			if !errors.Is(err, ErrTypeMissing) {
 				return err
 			}
-			typeRec = TypeRec{RootRef: root.DescRef, TypeID: identity.New(), TypeQN: typeQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			typeRec = TypeRec{RootPtr: root.RootPtr, TypeID: identity.New(), TypeQN: typeQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if err := s.typeRepo.AddType(txCtx, conn, typeRec); err != nil {
 				return err
 			}
-		} else if typeRec.DescID != root.DescRef.DescID {
+		} else if typeRec.DescID != root.RootPtr.DescID {
 			return fmt.Errorf("%w: %v belongs to another description", ErrTypeMissing, typeQN)
 		}
 		if !typeRec.SigCK.IsEmpty() {
@@ -50,14 +50,14 @@ func (s *service) CreateDec(ctx context.Context, rootRef descroot.RootRef, spec 
 		if err := s.sigRepo.AddSig(txCtx, conn, sigCK, sigRec); err != nil {
 			return err
 		}
-		createdRef = TypeRef{RootRef: root.DescRef, TypeID: typeRec.TypeID}
-		if err := s.decRepo.SaveDec(txCtx, conn, DecRec{RootRef: createdRef.RootRef, TypeID: createdRef.TypeID, TypeQN: typeQN, SigCK: sigCK}); err != nil {
+		createdPtr = TypePtr{RootPtr: root.RootPtr, TypeID: typeRec.TypeID}
+		if err := s.decRepo.SaveDec(txCtx, conn, DecRec{RootPtr: createdPtr.RootPtr, TypeID: createdPtr.TypeID, TypeQN: typeQN, SigCK: sigCK}); err != nil {
 			return fmt.Errorf("save Type Declaration: %w", err)
 		}
 		return nil
 	})
 	if err != nil {
-		return TypeRef{}, err
+		return TypePtr{}, err
 	}
-	return createdRef, nil
+	return createdPtr, nil
 }

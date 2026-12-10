@@ -12,22 +12,22 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec DefSpec) (TypeRef, error) {
+func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec DefSpec) (TypePtr, error) {
 	exprRec, err := ConvertSpecToRec(spec.TypeExpr)
 	if err != nil {
-		return TypeRef{}, err
+		return TypePtr{}, err
 	}
 	if exprRec == nil {
-		return TypeRef{}, errors.New("type Definition expression is empty")
+		return TypePtr{}, errors.New("type Definition expression is empty")
 	}
 	newCK := exprRec.Key()
-	var result TypeRef
+	var result TypePtr
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootRef.DescID)
+		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootPtr.DescID)
 		if err != nil {
 			return err
 		}
-		if root.DescRef.DescRN != rootRef.DescRN {
+		if root.RootPtr.DescRN != rootPtr.DescRN {
 			return descroot.ErrConcurrentModification
 		}
 
@@ -40,26 +40,26 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 		switch {
 		case missing:
 			typeRec = TypeRec{
-				RootRef: rootRef,
+				RootPtr: rootPtr,
 				TypeID:  identity.New(),
 				TypeQN:  typeQN,
 				SigCK:   option.None[contkey.ADT](),
 				ExprCK:  option.None[contkey.ADT](),
 			}
-		case typeRec.DescID != rootRef.DescID:
+		case typeRec.DescID != rootPtr.DescID:
 			return fmt.Errorf("%w: %v belongs to another description", ErrTypeMissing, typeQN)
 		case !typeRec.ExprCK.IsEmpty() && typeRec.ExprCK.Get() == newCK:
-			result = TypeRef{RootRef: rootRef, TypeID: typeRec.TypeID}
+			result = TypePtr{RootPtr: rootPtr, TypeID: typeRec.TypeID}
 			return nil
 		default:
 		}
 
-		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
+		if err := s.descRootRepo.TouchPtr(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
-		nextRoot := descroot.RootRef{DescID: rootRef.DescID, DescRN: rootRef.DescRN.Next()}
+		nextRootPtr := descroot.RootPtr{DescID: rootPtr.DescID, DescRN: rootPtr.DescRN.Next()}
 		if missing {
-			typeRec.RootRef = nextRoot
+			typeRec.RootPtr = nextRootPtr
 			if err := s.typeRepo.AddType(txCtx, conn, typeRec); err != nil {
 				return err
 			}
@@ -67,12 +67,12 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 		if err := s.exprRepo.AddExpr(txCtx, conn, spec.TypeExpr); err != nil {
 			return err
 		}
-		result = TypeRef{RootRef: nextRoot, TypeID: typeRec.TypeID}
-		defRec := DefRec{RootRef: result.RootRef, TypeID: result.TypeID, TypeQN: typeQN, ExprCK: newCK}
+		result = TypePtr{RootPtr: nextRootPtr, TypeID: typeRec.TypeID}
+		defRec := DefRec{RootPtr: result.RootPtr, TypeID: result.TypeID, TypeQN: typeQN, ExprCK: newCK}
 		return s.defRepo.SaveDef(txCtx, conn, defRec)
 	})
 	if err != nil {
-		return TypeRef{}, err
+		return TypePtr{}, err
 	}
 	return result, nil
 }

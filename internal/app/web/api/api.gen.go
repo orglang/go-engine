@@ -16,8 +16,8 @@ import (
 // AnyContkey API contract scalar for a content key.
 type AnyContkey = int64
 
-// AnyDescRootRef Description aggregate identity and revision.
-type AnyDescRootRef struct {
+// AnyDescRootPtr Description aggregate identity and revision.
+type AnyDescRootPtr struct {
 	// DescId API contract scalar for an xid identity.
 	DescId AnyIdentity `json:"desc_id"`
 
@@ -93,8 +93,8 @@ type PoolCreateDescriptionRequest struct {
 
 // PoolCreateDescriptionResponse defines model for Pool.CreateDescriptionResponse.
 type PoolCreateDescriptionResponse struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 }
 
 // PoolCreateTermDeclarationRequest defines model for Pool.CreateTermDeclarationRequest.
@@ -110,8 +110,8 @@ type PoolCreateTermDeclarationRequest struct {
 
 // PoolCreateTermDeclarationResponse defines model for Pool.CreateTermDeclarationResponse.
 type PoolCreateTermDeclarationResponse struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// TermId API contract scalar for an xid identity.
 	TermId AnyIdentity `json:"term_id"`
@@ -128,8 +128,8 @@ type PoolCreateTermDefinitionRequest struct {
 
 // PoolCreateTermDefinitionResponse defines model for Pool.CreateTermDefinitionResponse.
 type PoolCreateTermDefinitionResponse struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// TermId API contract scalar for an xid identity.
 	TermId AnyIdentity `json:"term_id"`
@@ -142,8 +142,8 @@ type PoolCreateTypeDeclarationRequest struct {
 
 // PoolCreateTypeDeclarationResponse defines model for Pool.CreateTypeDeclarationResponse.
 type PoolCreateTypeDeclarationResponse struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// TypeId API contract scalar for an xid identity.
 	TypeId AnyIdentity `json:"type_id"`
@@ -156,8 +156,8 @@ type PoolCreateTypeDefinitionRequest struct {
 
 // PoolCreateTypeDefinitionResponse defines model for Pool.CreateTypeDefinitionResponse.
 type PoolCreateTypeDefinitionResponse struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// TypeId API contract scalar for an xid identity.
 	TypeId AnyIdentity `json:"type_id"`
@@ -165,8 +165,8 @@ type PoolCreateTypeDefinitionResponse struct {
 
 // PoolDecSnap defines model for Pool.DecSnap.
 type PoolDecSnap struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 	Spec    PoolDecSpec    `json:"spec"`
 
 	// TermId API contract scalar for an xid identity.
@@ -354,8 +354,8 @@ type PoolTermReleaseSpec struct {
 
 // PoolTermSpawnSpec defines model for Pool.Term.SpawnSpec.
 type PoolTermSpawnSpec struct {
-	// ProcDescRef Description aggregate identity and revision.
-	ProcDescRef  AnyDescRootRef   `json:"proc_desc_ref"`
+	// ProcDescPtr Description aggregate identity and revision.
+	ProcDescPtr  AnyDescRootPtr   `json:"proc_desc_ptr"`
 	ProcExecRefs []AnyExecRootRef `json:"proc_exec_refs"`
 
 	// ProcTermId API contract scalar for an xid identity.
@@ -364,8 +364,8 @@ type PoolTermSpawnSpec struct {
 
 // PoolTypeDecSnap defines model for Pool.Type.DecSnap.
 type PoolTypeDecSnap struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// SigCk API contract scalar for a content key.
 	SigCk AnyContkey      `json:"sig_ck"`
@@ -377,8 +377,8 @@ type PoolTypeDecSnap struct {
 
 // PoolTypeDefSnap defines model for Pool.Type.DefSnap.
 type PoolTypeDefSnap struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// Expr Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
 	Expr PoolTypeExprSpec `json:"expr"`
@@ -456,8 +456,8 @@ type ProcCreateDescriptionRequest struct {
 
 // ProcCreateDescriptionResponse defines model for Proc.CreateDescriptionResponse.
 type ProcCreateDescriptionResponse struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 }
 
 // ProcCreateTermDeclarationRequest defines model for Proc.CreateTermDeclarationRequest.
@@ -473,8 +473,8 @@ type ProcCreateTermDeclarationRequest struct {
 
 // ProcCreateTermDeclarationResponse defines model for Proc.CreateTermDeclarationResponse.
 type ProcCreateTermDeclarationResponse struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// TermId API contract scalar for an xid identity.
 	TermId AnyIdentity `json:"term_id"`
@@ -491,8 +491,8 @@ type ProcCreateTermDefinitionRequest struct {
 
 // ProcCreateTermDefinitionResponse defines model for Proc.CreateTermDefinitionResponse.
 type ProcCreateTermDefinitionResponse struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// TermId API contract scalar for an xid identity.
 	TermId AnyIdentity `json:"term_id"`
@@ -505,8 +505,8 @@ type ProcCreateTypeDeclarationRequest struct {
 
 // ProcCreateTypeDeclarationResponse defines model for Proc.CreateTypeDeclarationResponse.
 type ProcCreateTypeDeclarationResponse struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// TypeId API contract scalar for an xid identity.
 	TypeId AnyIdentity `json:"type_id"`
@@ -519,8 +519,8 @@ type ProcCreateTypeDefinitionRequest struct {
 
 // ProcCreateTypeDefinitionResponse defines model for Proc.CreateTypeDefinitionResponse.
 type ProcCreateTypeDefinitionResponse struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// TypeId API contract scalar for an xid identity.
 	TypeId AnyIdentity `json:"type_id"`
@@ -528,8 +528,8 @@ type ProcCreateTypeDefinitionResponse struct {
 
 // ProcDecSnap defines model for Proc.DecSnap.
 type ProcDecSnap struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// SigCk API contract scalar for a content key.
 	SigCk AnyContkey `json:"sig_ck"`
@@ -791,8 +791,8 @@ type ProcTermWaitSpec struct {
 
 // ProcTypeDecSnap defines model for Proc.Type.DecSnap.
 type ProcTypeDecSnap struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 
 	// SigCk API contract scalar for a content key.
 	SigCk AnyContkey      `json:"sig_ck"`
@@ -804,8 +804,8 @@ type ProcTypeDecSnap struct {
 
 // ProcTypeDefSnap defines model for Proc.Type.DefSnap.
 type ProcTypeDefSnap struct {
-	// DescRef Description aggregate identity and revision.
-	DescRef AnyDescRootRef  `json:"desc_ref"`
+	// DescPtr Description aggregate identity and revision.
+	DescPtr AnyDescRootPtr  `json:"desc_ptr"`
 	Spec    ProcTypeDefSpec `json:"spec"`
 
 	// TypeId API contract scalar for an xid identity.

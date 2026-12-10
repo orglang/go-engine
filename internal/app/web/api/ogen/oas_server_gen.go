@@ -58,7 +58,7 @@ type PoolHandler interface {
 	// Extend a pool term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/pools/{id}/definition
-	ExtendPoolDefinition(ctx context.Context, req *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (*AnyDescRootRef, error)
+	ExtendPoolDefinition(ctx context.Context, req *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
 	// GetPoolAssociatedDeclaration implements getPoolAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a pool.
@@ -146,7 +146,7 @@ type ProcessHandler interface {
 	// Extend a process term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/processes/{id}/definition
-	ExtendProcessDefinition(ctx context.Context, req *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (*AnyDescRootRef, error)
+	ExtendProcessDefinition(ctx context.Context, req *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
 	// GetProcessAssociatedDeclaration implements getProcessAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a process.

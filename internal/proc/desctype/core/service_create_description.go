@@ -7,13 +7,13 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDescription(ctx context.Context, descNS uniqsym.ADT) (descroot.RootRef, error) {
-	ref := descroot.New()
+func (s *service) CreateDescription(ctx context.Context, descNS uniqsym.ADT) (descroot.RootPtr, error) {
+	rootPtr := descroot.New()
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		return s.descRootRepo.AddRec(txCtx, conn, descroot.RootRec{DescRef: ref, DescNS: descNS})
+		return s.descRootRepo.AddRec(txCtx, conn, descroot.RootRec{RootPtr: rootPtr, DescNS: descNS})
 	})
 	if err != nil {
-		return descroot.RootRef{}, err
+		return descroot.RootPtr{}, err
 	}
-	return ref, nil
+	return rootPtr, nil
 }

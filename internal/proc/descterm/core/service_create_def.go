@@ -12,19 +12,19 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec DefSpec) (TermRef, error) {
+func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec DefSpec) (TermPtr, error) {
 	exprRec, err := ConvertSpecToRec(spec.TermExpr)
 	if err != nil {
-		return TermRef{}, err
+		return TermPtr{}, err
 	}
 	newCK := exprRec.ContentKey()
-	var result TermRef
+	var result TermPtr
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootRef.DescID)
+		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootPtr.DescID)
 		if err != nil {
 			return err
 		}
-		if root.DescRef.DescRN != rootRef.DescRN {
+		if root.RootPtr.DescRN != rootPtr.DescRN {
 			return descroot.ErrConcurrentModification
 		}
 
@@ -37,26 +37,26 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 		switch {
 		case missing:
 			termRec = TermRec{
-				RootRef: rootRef,
+				RootPtr: rootPtr,
 				TermID:  identity.New(),
 				TermQN:  termQN,
 				SigCK:   option.None[contkey.ADT](),
 				ExprCK:  option.None[contkey.ADT](),
 			}
-		case termRec.DescID != rootRef.DescID:
+		case termRec.DescID != rootPtr.DescID:
 			return fmt.Errorf("%w: %v belongs to another description", ErrTermMissing, termQN)
 		case !termRec.ExprCK.IsEmpty() && termRec.ExprCK.Get() == newCK:
-			result = TermRef{RootRef: rootRef, TermID: termRec.TermID}
+			result = TermPtr{RootPtr: rootPtr, TermID: termRec.TermID}
 			return nil
 		default:
 		}
 
-		if err := s.descRootRepo.TouchRef(txCtx, conn, rootRef); err != nil {
+		if err := s.descRootRepo.TouchPtr(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
-		nextRoot := descroot.RootRef{DescID: rootRef.DescID, DescRN: rootRef.DescRN.Next()}
+		nextRootPtr := descroot.RootPtr{DescID: rootPtr.DescID, DescRN: rootPtr.DescRN.Next()}
 		if missing {
-			termRec.RootRef = nextRoot
+			termRec.RootPtr = nextRootPtr
 			if err := s.termRepo.AddTerm(txCtx, conn, termRec); err != nil {
 				return err
 			}
@@ -64,12 +64,12 @@ func (s *service) CreateDef(ctx context.Context, rootRef descroot.RootRef, spec 
 		if err := s.exprRepo.AddExpr(txCtx, conn, spec.TermExpr); err != nil {
 			return err
 		}
-		result = TermRef{RootRef: nextRoot, TermID: termRec.TermID}
-		defRec := DefRec{RootRef: result.RootRef, TermID: result.TermID, TermQN: termQN, ExprCK: newCK}
+		result = TermPtr{RootPtr: nextRootPtr, TermID: termRec.TermID}
+		defRec := DefRec{RootPtr: result.RootPtr, TermID: result.TermID, TermQN: termQN, ExprCK: newCK}
 		return s.defRepo.SaveDef(txCtx, conn, defRec)
 	})
 	if err != nil {
-		return TermRef{}, err
+		return TermPtr{}, err
 	}
 	return result, nil
 }

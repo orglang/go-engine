@@ -26,7 +26,7 @@ func (r *repoPgx) SaveDec(ctx context.Context, conn tx.Conn, rec descterm.DecRec
 	return nil
 }
 
-func (r *repoPgx) GetDecByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.DecRec, error) {
+func (r *repoPgx) GetDecByPtr(ctx context.Context, conn tx.Conn, ref descterm.TermPtr) (descterm.DecRec, error) {
 	if ref.TermID.IsEmpty() {
 		return descterm.DecRec{}, identity.ErrEmpty
 	}

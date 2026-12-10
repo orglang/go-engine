@@ -28,7 +28,7 @@ func (r *repoPgx) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT)
 	return DataToTermRec(row)
 }
 
-func (r *repoPgx) GetTermByRef(ctx context.Context, conn tx.Conn, ref descterm.TermRef) (descterm.TermRec, error) {
+func (r *repoPgx) GetTermByPtr(ctx context.Context, conn tx.Conn, ref descterm.TermPtr) (descterm.TermRec, error) {
 	if ref.TermID.IsEmpty() {
 		return descterm.TermRec{}, identity.ErrEmpty
 	}

@@ -3,7 +3,6 @@ package diagnostic
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"net/http"
 	"sync"
@@ -193,7 +192,6 @@ func WriteProblem(w http.ResponseWriter, r *http.Request, status int, detail str
 	_ = json.NewEncoder(w).Encode(problem)
 }
 
-var ErrDiagnosticLimit = errors.New("diagnostic output limit reached")
 
 func Middleware(enabled bool, next http.Handler) http.Handler {
 	if !enabled { return next }

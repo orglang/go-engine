@@ -70,8 +70,8 @@ func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *oge
 		}
 	}
 
-	ref := descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
-	termRef, err := h.api.CreateDec(ctx, ref, termsig.SigSpec{TermName: name, LiabVar: liability, AssetVars: assets})
+	rootPtr := descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
+	termRef, err := h.api.CreateDec(ctx, rootPtr, termsig.SigSpec{TermName: name, LiabVar: liability, AssetVars: assets})
 	if err != nil {
 		return nil, err
 	}

@@ -9,6 +9,7 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
+	"orglang/go-engine/internal/lib/diagnostic"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"
 )
@@ -33,7 +34,7 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	}
 }
 
-func (h *controllerOgen) GetProcessExecution(_ context.Context, params ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecSnap, error) {
+func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecSnap, error) {\n\tctx, end := diagnostic.StartSpan(ctx, "process.execution.get")\n\tdefer end()
 	execID, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
 		h.log.Error("process execution identity conversion failed", slog.Any("id", params.ID), slog.Any("error", err))
@@ -52,7 +53,7 @@ func (h *controllerOgen) GetProcessExecution(_ context.Context, params ogenapi.G
 	return EvalSnapToOgen(snap), nil
 }
 
-func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcStepSpec, params ogenapi.StepProcessExecutionParams) error {
+func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcStepSpec, params ogenapi.StepProcessExecutionParams) error {\n\tctx, end := diagnostic.StartSpan(ctx, "process.execution.step")\n\tdefer end()
 	if req == nil {
 		return errors.New("process execution step request is required")
 	}

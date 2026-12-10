@@ -46,6 +46,8 @@ func ogenErrorHandler(ctx context.Context, w http.ResponseWriter, r *http.Reques
 		errors.Is(err, descimp.ErrSelfReference),
 		errors.Is(err, descimp.ErrImporteeNamespaceMismatch):
 		status = http.StatusBadRequest
+	default:
+		status = ogenerrors.ErrorCode(err)
 	}
 
 	diagnostic.WriteProblem(w, r, status, err.Error())

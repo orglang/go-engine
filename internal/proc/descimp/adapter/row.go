@@ -6,6 +6,7 @@ type importRow struct {
 	ImportID       string `db:"import_id"`
 	ImporteeDescID string `db:"importee_desc_id"`
 	ImporteeDescRN int64  `db:"importee_desc_rn"`
+	ImporteeDescNS string `db:"importee_desc_ns"`
 }
 
 type importeeRootRow struct {

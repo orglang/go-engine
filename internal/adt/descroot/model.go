@@ -15,7 +15,7 @@ type RootRef struct {
 }
 
 // RootPtr identifies a Description aggregate by its stable internal identity at a specific OCC revision.
-// The reference also guards changes to its namespace and owned Type Definitions.
+// The revision guards changes to the aggregate's declaration and definition contents.
 type RootPtr struct {
 	DescID identity.ADT
 	DescRN seqnum.ADT

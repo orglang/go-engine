@@ -8,7 +8,13 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-// RootPtr identifies a Description aggregate at a specific OCC revision.
+// RootRef identifies a Description by namespace and carries the caller's expected OCC revision.
+type RootRef struct {
+	DescNS uniqsym.ADT
+	DescRN seqnum.ADT
+}
+
+// RootPtr identifies a Description aggregate by its stable internal identity at a specific OCC revision.
 // The reference also guards changes to its namespace and owned Type Definitions.
 type RootPtr struct {
 	DescID identity.ADT

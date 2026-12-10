@@ -115,6 +115,7 @@ func TestEditDescriptionAggregate(t *testing.T) {
 		}}},
 	})
 	require.NoError(t, err)
+	require.Equal(t, int64(1), int64(procImporter.DescRN))
 	procFinalNS, err := uniqsym.ConvertFromString("org.test.proc_aggregate_final")
 	require.NoError(t, err)
 	procFinal, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procRenamedNS, DescRN: procUpdated.DescRN}, procdesc.DescSpec{
@@ -197,6 +198,7 @@ func TestEditDescriptionAggregate(t *testing.T) {
 		}}},
 	})
 	require.NoError(t, err)
+	require.Equal(t, int64(1), int64(poolImporter.DescRN))
 	poolFinalNS, err := uniqsym.ConvertFromString("org.test.pool_aggregate_final")
 	require.NoError(t, err)
 	poolFinal, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolRenamedNS, DescRN: poolUpdated.DescRN}, pooldesc.DescSpec{

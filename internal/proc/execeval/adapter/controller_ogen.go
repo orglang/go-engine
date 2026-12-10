@@ -16,6 +16,7 @@ import (
 type ProcessExecOgenHandler interface {
 	GetProcessExecution(context.Context, ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecSnap, error)
 	StepProcessExecution(context.Context, *ogenapi.ProcStepSpec, ogenapi.StepProcessExecutionParams) error
+	ListProcessExecutions(context.Context, ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootRef, error)
 }
 
 type controllerOgen struct {
@@ -39,7 +40,6 @@ func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi
 		h.log.Error("process execution identity conversion failed", slog.Any("id", params.ID), slog.Any("error", err))
 		return nil, err
 	}
-
 	ref := execroot.RootRef{ExecID: execID}
 	if params.Rn.Set {
 		ref.ExecRN = seqnum.ConvertFromInt(int64(params.Rn.Value))
@@ -59,7 +59,6 @@ func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.
 	if err := req.Validate(); err != nil {
 		return err
 	}
-
 	execID, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
 		return err
@@ -77,4 +76,24 @@ func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.
 		return err
 	}
 	return nil
+}
+
+func (h *controllerOgen) ListProcessExecutions(ctx context.Context, params ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootRef, error) {
+	termID, err := identity.ConvertFromString(string(params.ID))
+	if err != nil {
+		return nil, err
+	}
+	refs, err := h.api.ListExecutions(ctx, termID)
+	if err != nil {
+		h.log.ErrorContext(ctx, "process execution listing failed", slog.Any("term_id", termID), slog.Any("error", err))
+		return nil, err
+	}
+	result := make([]ogenapi.AnyExecRootRef, len(refs))
+	for i, ref := range refs {
+		result[i] = ogenapi.AnyExecRootRef{
+			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(ref.ExecID)),
+			ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ref.ExecRN)),
+		}
+	}
+	return result, nil
 }

@@ -156,3 +156,12 @@ Creating a Type Definition requires the expected Description revision in the
 required `rn` query parameter. The operation applies the Type Definition only
 if that revision is still current; a stale revision is rejected with
 `409 Conflict`.
+
+
+## Error responses
+
+Every API operation includes the reusable `ProblemDetailsResponse` alternative.
+Errors use RFC 9457 Problem Details and the `application/problem+json` media
+type. The `diagnostics` extension is omitted unless application configuration
+explicitly enables HTTP diagnostic mode. Its span `parentIndex` refers to an
+entry in the same diagnostics array; trace and span IDs are not public fields.

@@ -26,12 +26,12 @@ func (p queryErrorPgx) SendBatch(context.Context, *pgx.Batch) pgx.BatchResults {
 	panic("unexpected SendBatch")
 }
 
-func TestGetTermByRefReturnsQueryError(t *testing.T) {
+func TestGetTermByPtrReturnsQueryError(t *testing.T) {
 	queryErr := errors.New("query failed")
 	repo := NewRepoPgx(slog.Default())
 	conn := tx.Conn{Pgx: queryErrorPgx{queryErr: queryErr}}
-	_, err := repo.GetTermByRef(context.Background(), conn, descterm.TermRef{TermID: identity.New()})
+	_, err := repo.GetTermByPtr(context.Background(), conn, descterm.TermPtr{TermID: identity.New()})
 	if !errors.Is(err, queryErr) {
-		t.Fatalf("GetTermByRef() error = %v, want %v", err, queryErr)
+		t.Fatalf("GetTermByPtr() error = %v, want %v", err, queryErr)
 	}
 }

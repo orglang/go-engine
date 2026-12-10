@@ -61,6 +61,9 @@ func TestOgenErrorHandlerUsesDefaultForUnknownErrors(t *testing.T) {
 	if problem.Status != http.StatusInternalServerError || problem.Title != "Internal Server Error" {
 		t.Fatalf("problem fields = %#v", problem)
 	}
+	if problem.Detail != "unexpected" {
+		t.Fatalf("problem detail = %q, want %q", problem.Detail, "unexpected")
+	}
 	if strings.Contains(response.Body.String(), `"diagnostics"`) {
 		t.Fatalf("diagnostics leaked when diagnostic mode is disabled: %s", response.Body.String())
 	}

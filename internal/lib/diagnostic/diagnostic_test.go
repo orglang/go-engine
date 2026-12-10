@@ -33,6 +33,8 @@ func TestRequestRecorderCapturesNestedSpansAndErrors(t *testing.T) {
 			childIndex = i
 		case "read row":
 			grandchildIndex = i
+		default:
+			t.Fatalf("unexpected span name %q", spans[i].Name)
 		}
 	}
 	if spans[0].Error != "resource missing" || spans[childIndex].Error != "resource missing" {
@@ -86,11 +88,11 @@ func TestSnapshotRespectsSerializedSizeLimit(t *testing.T) {
 }
 
 func TestMiddlewareWritesRFC9457ProblemWithDiagnostics(t *testing.T) {
-	handler := Middleware(true, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	handler := Middleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		RecordError(r.Context(), errors.New("failed operation"))
 		WriteProblem(w, r, http.StatusInternalServerError, "")
 	}))
-	request := httptest.NewRequest(http.MethodGet, "/resource", nil)
+	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/resource", nil)
 	response := httptest.NewRecorder()
 	handler.ServeHTTP(response, request)
 

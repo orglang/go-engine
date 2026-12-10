@@ -3,6 +3,7 @@ exchange:
     modes: [http]
     http:
       port: 8080
+      diagnostic_mode: false
 storage:
   protocol:
     mode: postgres

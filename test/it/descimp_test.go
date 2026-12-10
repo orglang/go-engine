@@ -103,26 +103,26 @@ func createAndCheckDescriptionImport(
 	importAPI descimp.API,
 	importerNS, sourceNS uniqsym.ADT,
 	alias string,
-) descimp.ImportRec {
+) descimp.VarRec {
 	t.Helper()
 
-	var got descimp.ImportRec
+	var got descimp.VarRec
 	var gotImporteeRoot descroot.RootRec
 	err := transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
 		importerRoot, err := rootRepo.GetRecByNS(ctx, conn, importerNS)
 		if err != nil {
 			return err
 		}
-		rec, err := importAPI.Create(ctx, conn, importerRoot, descimp.ImportSpec{
+		rec, err := importAPI.Create(ctx, conn, importerRoot, descimp.VarSpec{
 			DescNS: sourceNS, AliasName: symbol.New(alias),
 		})
 		if err != nil {
 			return err
 		}
-		if err := importRepo.AddImportRec(ctx, conn, rec); err != nil {
+		if err := importRepo.AddVarRec(ctx, conn, rec); err != nil {
 			return err
 		}
-		got, err = importRepo.GetImportRecByAliasQN(ctx, conn, rec.AliasQN)
+		got, err = importRepo.GetVarRecByAliasQN(ctx, conn, rec.AliasQN)
 		if err != nil {
 			return err
 		}

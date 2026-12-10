@@ -25,7 +25,7 @@ func poolDecSnapToOgen(snap descterm.DecSnap) *ogenapi.PoolDecSnap {
 	}
 	return &ogenapi.PoolDecSnap{
 		TermID: ogenapi.AnyIdentity(identity.ConvertToString(snap.TermID)),
-		DescRef: ogenapi.AnyDescRootRef{
+		DescPtr: ogenapi.AnyDescRootPtr{
 			DescID: ogenapi.AnyIdentity(identity.ConvertToString(snap.DescID)),
 			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(snap.DescRN)),
 		},

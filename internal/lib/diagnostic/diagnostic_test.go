@@ -12,18 +12,35 @@ import (
 func TestRequestRecorderCapturesNestedSpansAndErrors(t *testing.T) {
 	ctx, recorder := StartRequest(context.Background(), "GET /resource")
 	childCtx, end := StartSpan(ctx, "load resource")
-	RecordError(childCtx, errors.New("resource missing"))
+	grandchildCtx, endGrandchild := StartSpan(childCtx, "read row")
+	RecordError(grandchildCtx, errors.New("resource missing"))
+	endGrandchild()
 	end()
 
 	spans := recorder.Snapshot()
-	if len(spans) != 2 {
-		t.Fatalf("span count = %d, want root and child", len(spans))
+	if len(spans) != 3 {
+		t.Fatalf("span count = %d, want root, child and grandchild", len(spans))
 	}
-	if spans[0].Name != "GET /resource" || spans[1].Name != "load resource" {
-		t.Fatalf("span hierarchy = %#v", spans)
+	if spans[0].Name != "GET /resource" {
+		t.Fatalf("root span = %#v", spans[0])
 	}
-	if spans[0].Error != "resource missing" || spans[1].Error != "resource missing" {
+	var childIndex, grandchildIndex int
+	for i := range spans {
+		switch spans[i].Name {
+		case "load resource":
+			childIndex = i
+		case "read row":
+			grandchildIndex = i
+		}
+	}
+	if spans[0].Error != "resource missing" || spans[childIndex].Error != "resource missing" {
 		t.Fatalf("error details missing from spans: %#v", spans)
+	}
+	if spans[childIndex].ParentIndex == nil || *spans[childIndex].ParentIndex != 0 {
+		t.Fatalf("child parent = %#v, want root index 0", spans[childIndex].ParentIndex)
+	}
+	if spans[grandchildIndex].ParentIndex == nil || *spans[grandchildIndex].ParentIndex != childIndex {
+		t.Fatalf("grandchild parent = %#v, want child index %d", spans[grandchildIndex].ParentIndex, childIndex)
 	}
 	recorder.End(context.Background())
 }

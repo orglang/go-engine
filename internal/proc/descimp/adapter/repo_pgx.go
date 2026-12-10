@@ -67,10 +67,15 @@ func (dao *importDaoPgx) GetVarRecByAliasQN(ctx context.Context, conn tx.Conn, a
 	if err != nil {
 		return descimp.VarRec{}, fmt.Errorf("invalid importing Description identity: %w", err)
 	}
+	importeeNS, err := uniqsym.ConvertFromString(stored.ImporteeDescNS)
+	if err != nil {
+		return descimp.VarRec{}, fmt.Errorf("invalid stored imported Description namespace: %w", err)
+	}
 	return descimp.VarRec{
 		ImportID:    importID,
 		ImporterPtr: descroot.RootPtr{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRN)},
 		ImporteePtr: descroot.RootPtr{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRN)},
+		DescNS:     importeeNS,
 		AliasQN:     aliasQN,
 	}, nil
 }

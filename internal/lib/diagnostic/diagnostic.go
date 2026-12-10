@@ -36,6 +36,23 @@ type Span struct {
 	ParentIndex *int              `json:"parentIndex,omitempty"`
 }
 
+type Level string
+
+const (
+	LevelOff   Level = "off"
+	LevelInfo  Level = "info"
+	LevelDebug Level = "debug"
+)
+
+func (level Level) Valid() bool {
+	switch level {
+	case LevelOff, LevelInfo, LevelDebug:
+		return true
+	default:
+		return false
+	}
+}
+
 type recorderKey struct{}
 
 type Recorder struct {
@@ -45,6 +62,7 @@ type Recorder struct {
 	provider *sdktrace.TracerProvider
 	rootSpan oteltrace.Span
 	rootID   string
+	level    Level
 	ended    bool
 }
 
@@ -110,7 +128,12 @@ func (spanExporter) Shutdown(context.Context) error {
 }
 
 func StartRequest(ctx context.Context, name string) (context.Context, *Recorder) {
+	return StartRequestWithLevel(ctx, name, LevelDebug)
+}
+
+func StartRequestWithLevel(ctx context.Context, name string, level Level) (context.Context, *Recorder) {
 	recorder := &Recorder{
+		level: level,
 		root: Span{
 			Name:      truncate(name, 1024),
 			StartedAt: time.Now(),
@@ -125,7 +148,7 @@ func StartRequest(ctx context.Context, name string) (context.Context, *Recorder)
 
 func StartSpan(ctx context.Context, name string) (context.Context, func(error)) {
 	recorder := RecorderFromContext(ctx)
-	if recorder == nil {
+	if recorder == nil || recorder.level != LevelDebug {
 		return ctx, func(error) {}
 	}
 
@@ -229,7 +252,7 @@ func RecordError(ctx context.Context, err error) {
 		if recorder.root.Error == "" {
 			recorder.root.Error = truncate(err.Error(), 4096)
 		}
-		if len(recorder.root.Events) < maxEventsPerSpan {
+		if recorder.level == LevelDebug && len(recorder.root.Events) < maxEventsPerSpan {
 			recorder.root.Events = append(recorder.root.Events, Event{
 				Name: "exception",
 				Time: time.Now(),
@@ -269,13 +292,22 @@ func WriteProblem(w http.ResponseWriter, r *http.Request, status int, detail str
 }
 
 func Middleware(next http.Handler) http.Handler {
+	return MiddlewareWithLevel(LevelDebug, next)
+}
+
+func MiddlewareWithLevel(level Level, next http.Handler) http.Handler {
+	if level == LevelOff {
+		return next
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		ctx, recorder := StartRequest(r.Context(), fmt.Sprintf("%s %s", r.Method, r.URL.Path))
+		ctx, recorder := StartRequestWithLevel(r.Context(), fmt.Sprintf("%s %s", r.Method, r.URL.Path), level)
 		defer recorder.End(ctx)
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})
 }
 
 func SetAttribute(ctx context.Context, key, value string) {
-	oteltrace.SpanFromContext(ctx).SetAttributes(attribute.String(key, value))
+	if recorder := RecorderFromContext(ctx); recorder != nil && recorder.level == LevelDebug {
+		oteltrace.SpanFromContext(ctx).SetAttributes(attribute.String(key, value))
+	}
 }

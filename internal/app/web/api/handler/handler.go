@@ -1,6 +1,8 @@
 package handler
 
 import (
+	"context"
+
 	"github.com/samber/do/v2"
 
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
@@ -56,6 +58,17 @@ func New(
 		ProcessTypeOgenHandler: processType,
 		ProcessTermOgenHandler: processTerm,
 	}
+}
+
+// ListProcessExecutions explicitly resolves the method shared by the generated
+// fallback and the Process execution adapter. A nil adapter must retain the
+// generated 501 response rather than dispatching through a nil embedded
+// interface.
+func (h *Handler) ListProcessExecutions(ctx context.Context, params ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootRef, error) {
+	if h.ProcessExecOgenHandler == nil {
+		return h.fallback.ListProcessExecutions(ctx, params)
+	}
+	return h.ProcessExecOgenHandler.ListProcessExecutions(ctx, params)
 }
 
 // NewFromInjector resolves the bounded-context adapters from the application

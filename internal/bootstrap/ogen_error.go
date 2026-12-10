@@ -9,6 +9,7 @@ import (
 
 	"orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
+	"orglang/go-engine/internal/lib/diagnostic"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
 	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
@@ -16,13 +17,17 @@ import (
 )
 
 func ogenErrorHandler(ctx context.Context, w http.ResponseWriter, r *http.Request, err error) {
+	r = r.WithContext(ctx)
+	diagnostic.RecordError(ctx, err)
+
+	status := ogenerrors.ErrorCode(err)
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification),
 		errors.Is(err, pooldescterm.ErrAlreadyExists),
 		errors.Is(err, pooldesctype.ErrAlreadyExists),
 		errors.Is(err, procdescterm.ErrAlreadyExists),
 		errors.Is(err, procdesctype.ErrAlreadyExists):
-		http.Error(w, http.StatusText(http.StatusConflict), http.StatusConflict)
+		status = http.StatusConflict
 	case errors.Is(err, descroot.ErrDoesNotExist),
 		errors.Is(err, pooldescterm.ErrTermMissing),
 		errors.Is(err, pooldescterm.ErrDefMissing),
@@ -36,12 +41,12 @@ func ogenErrorHandler(ctx context.Context, w http.ResponseWriter, r *http.Reques
 		errors.Is(err, procdesctype.ErrTypeMissing),
 		errors.Is(err, procdesctype.ErrDefMissing),
 		errors.Is(err, procdesctype.ErrDecMissing):
-		http.Error(w, http.StatusText(http.StatusNotFound), http.StatusNotFound)
+		status = http.StatusNotFound
 	case errors.Is(err, descimp.ErrDoesNotExist),
 		errors.Is(err, descimp.ErrSelfReference),
 		errors.Is(err, descimp.ErrImporteeNamespaceMismatch):
-		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
-	default:
-		ogenerrors.DefaultErrorHandler(ctx, w, r, err)
+		status = http.StatusBadRequest
 	}
+
+	diagnostic.WriteProblem(w, r, status, err.Error())
 }

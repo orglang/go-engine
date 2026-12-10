@@ -16,7 +16,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootPtr, spec termsig.SigSpec) (TermRef, error) {
+func (s *service) CreateDec(ctx context.Context, descRootPtr descroot.RootPtr, spec termsig.SigSpec) (TermRef, error) {
 	typeQNs := make([]qualsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
 		typeQNs = append(typeQNs, assetVar.TypeQN)
@@ -24,10 +24,10 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootPtr, s
 	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
 	var createdTermRef TermRef
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, txConn tx.Conn) error {
-		if err := s.descRootRepo.TouchRef(txCtx, txConn, descRootRef); err != nil {
+		if err := s.descRootRepo.TouchRef(txCtx, txConn, descRootPtr); err != nil {
 			return err
 		}
-		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootRef.DescID)
+		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootPtr.DescID)
 		if err != nil {
 			return err
 		}
@@ -88,7 +88,7 @@ func (s *service) CreateDec(ctx context.Context, descRootRef descroot.RootPtr, s
 			if err = s.termRepo.AddTerm(txCtx, txConn, termRec); err != nil {
 				return err
 			}
-		} else if termRec.DescID != descRootRef.DescID {
+		} else if termRec.DescID != descRootPtr.DescID {
 			return fmt.Errorf("%w: %v belongs to another description", ErrTermMissing, termQN)
 		}
 		if !termRec.SigCK.IsEmpty() {

@@ -22,7 +22,7 @@ type processExecAPIStub struct {
 
 func (s *processExecAPIStub) Take(context.Context, execstep.StepSpec) error { return nil }
 
-func (s *processExecAPIStub) RetrieveSnap(ref execroot.RootRef) (execeval.EvalSnap, error) {
+func (s *processExecAPIStub) RetrieveSnap(_ context.Context, ref execroot.RootRef) (execeval.EvalSnap, error) {
 	s.ref = ref
 	return s.snap, s.err
 }

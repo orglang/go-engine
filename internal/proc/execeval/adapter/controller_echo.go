@@ -42,7 +42,7 @@ func (h *controllerEcho) GetProcessExecution(c *echo.Context, id string, params 
 	if params.Rn != nil {
 		ref.ExecRN = seqnum.ConvertFromInt(*params.Rn)
 	}
-	snap, err := h.api.RetrieveSnap(ref)
+	snap, err := h.api.RetrieveSnap(c.Request().Context(), ref)
 	if err != nil {
 		return err
 	}

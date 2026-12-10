@@ -13,6 +13,7 @@ import (
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
@@ -41,27 +42,31 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	return nil
 }
 
-func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnap, error) {
+func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnapRec, error) {
 	refAttr := slog.Any("ref", ref)
-	chnlRows, err := conn.Pgx.Query(ctx, selectChnls, ref.ExecID.String())
+	rows, err := conn.Pgx.Query(ctx, selectSnapByRef, ref.ExecID.String(), int64(ref.ExecRN))
 	if err != nil {
 		dao.log.Error("query execution failed", refAttr)
-		return execeval.EvalSnap{}, err
+		return execeval.EvalSnapRec{}, err
 	}
-	defer chnlRows.Close()
-	chnlDtos, err := pgx.CollectRows(chnlRows, pgx.RowToStructByName[execvaradapter.VarRec])
+	defer rows.Close()
+	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[EvalSnap])
 	if err != nil {
-		dao.log.Error("row scanning failed", refAttr, slog.Any("t", reflect.TypeOf(chnlDtos)))
-		return execeval.EvalSnap{}, err
+		dao.log.Error("snapshot scanning failed", refAttr, slog.Any("error", err))
+		return execeval.EvalSnapRec{}, err
 	}
-	chnls, err := execvaradapter.DataToLinearRecs(chnlDtos)
+	linearVars, err := execvaradapter.DataToLinearRecs(dto.LinearVars)
 	if err != nil {
-		dao.log.Error("model conversion failed", refAttr)
-		return execeval.EvalSnap{}, err
+		dao.log.Error("snapshot conversion failed", refAttr, slog.Any("error", err))
+		return execeval.EvalSnapRec{}, err
 	}
-	dao.log.Debug("snap selection succeed", refAttr)
-	return execeval.EvalSnap{
-		LinearVars: execvar.IndexBy(execeval.ChnlPH, chnls),
+	execID, err := identity.ConvertFromString(dto.ExecID)
+	if err != nil {
+		return execeval.EvalSnapRec{}, err
+	}
+	return execeval.EvalSnapRec{
+		RootRef:    execroot.RootRef{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
+		LinearVars: linearVars,
 	}, nil
 }
 
@@ -74,30 +79,21 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 		dao.log.Error("conversion failed")
 		return err
 	}
-	// binds
-	bindReq := pgx.Batch{}
-	for _, dto := range dto.LinearVars {
-		args := pgx.NamedArgs{
-			"impl_id":  dto.ExecID,
-			"chnl_ph":  dto.ChnlPH,
-			"chnl_id":  dto.ChnlID,
-			"state_id": dto.ExprCK,
-		}
-		bindReq.Queue(insertBind, args)
+	// Append channel state to the process execution's versioned variables.
+	varReq := pgx.Batch{}
+	for _, variable := range dto.LinearVars {
+		varReq.Queue(insertLinearVar, variable.ExecID, variable.ExecRN, variable.CommID, variable.ChnlID, variable.ChnlPH, variable.ExprCK, variable.ChnlBS)
 	}
-	if bindReq.Len() > 0 {
-		bindRes := conn.Pgx.SendBatch(ctx, &bindReq)
+	if varReq.Len() > 0 {
+		varRes := conn.Pgx.SendBatch(ctx, &varReq)
 		defer func() {
-			err = errors.Join(err, bindRes.Close())
+			err = errors.Join(err, varRes.Close())
 		}()
-		for _, dto := range dto.LinearVars {
-			_, err = bindRes.Exec()
-			if err != nil {
-				dao.log.Error("execution failed", slog.Any("dto", dto))
+		for _, variable := range dto.LinearVars {
+			if _, err = varRes.Exec(); err != nil {
+				dao.log.Error("execution-variable insertion failed", slog.Any("dto", variable))
+				return err
 			}
-		}
-		if err != nil {
-			return err
 		}
 	}
 	// execs

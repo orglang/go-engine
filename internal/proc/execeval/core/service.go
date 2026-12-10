@@ -25,7 +25,7 @@ import (
 
 type API interface {
 	Take(context.Context, execstep.StepSpec) error
-	RetrieveSnap(execroot.RootRef) (EvalSnap, error)
+	RetrieveSnap(context.Context, execroot.RootRef) (EvalSnap, error)
 }
 type service struct {
 	execEvalRepo Repo
@@ -43,7 +43,18 @@ func NewService(execEvalRepo Repo, commRepo execcomm.Repo, termRepo descterm.Ter
 	name := slog.String("name", reflect.TypeFor[service]().Name())
 	return &service{execEvalRepo: execEvalRepo, commRepo: commRepo, termRepo: termRepo, decRepo: decRepo, typeRepo: typeRepo, exprRepo: exprRepo, transactor: transactor, log: log.With(name)}
 }
-func (s *service) RetrieveSnap(ref execroot.RootRef) (EvalSnap, error) { return EvalSnap{}, nil }
+func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootRef) (EvalSnap, error) {
+	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalSnapRec, error) {
+		return s.execEvalRepo.GetSnapByRef(txCtx, conn, ref)
+	})
+	if err != nil {
+		return EvalSnap{}, err
+	}
+	return EvalSnap{
+		RootRef:    rec.RootRef,
+		LinearVars: execvar.IndexBy(ChnlPH, rec.LinearVars),
+	}, nil
+}
 func ErrMissingChnl(want symbol.ADT) error                             { return fmt.Errorf("channel missing in cfg: %v", want) }
 
 func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) {

@@ -58,7 +58,7 @@ func (h *controllerEcho) CreatePoolDescription(c *echo.Context) error {
 	if err != nil {
 		return err
 	}
-	return c.JSON(http.StatusCreated, webapi.PoolCreateDescriptionResponse{DescRef: descRefToGenerated(ref)})
+	return c.JSON(http.StatusCreated, webapi.PoolCreateDescriptionResponse{DescPtr: descRefToGenerated(ref)})
 }
 
 func (h *controllerEcho) CreatePoolTypeDeclaration(c *echo.Context, descIDText string, params webapi.CreatePoolTypeDeclarationParams) error {
@@ -84,7 +84,7 @@ func (h *controllerEcho) CreatePoolTypeDeclaration(c *echo.Context, descIDText s
 	if err != nil {
 		return typeOperationError(err)
 	}
-	return c.JSON(http.StatusCreated, webapi.PoolCreateTypeDeclarationResponse{TypeId: identity.ConvertToString(ref.TypeID), DescRef: descRefToGenerated(ref.RootPtr)})
+	return c.JSON(http.StatusCreated, webapi.PoolCreateTypeDeclarationResponse{TypeId: identity.ConvertToString(ref.TypeID), DescPtr: descRefToGenerated(ref.RootPtr)})
 }
 
 func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context, descIDText string, params webapi.CreatePoolTypeDefinitionParams) error {
@@ -114,7 +114,7 @@ func (h *controllerEcho) CreatePoolTypeDefinition(c *echo.Context, descIDText st
 	if err != nil {
 		return typeOperationError(err)
 	}
-	return c.JSON(http.StatusCreated, webapi.PoolCreateTypeDefinitionResponse{TypeId: identity.ConvertToString(ref.TypeID), DescRef: descRefToGenerated(ref.RootPtr)})
+	return c.JSON(http.StatusCreated, webapi.PoolCreateTypeDefinitionResponse{TypeId: identity.ConvertToString(ref.TypeID), DescPtr: descRefToGenerated(ref.RootPtr)})
 }
 
 func (h *controllerEcho) ModifyPoolTypeDefinition(c *echo.Context, idText string, params webapi.ModifyPoolTypeDefinitionParams) error {
@@ -144,7 +144,7 @@ func (h *controllerEcho) ModifyPoolTypeDefinition(c *echo.Context, idText string
 	if err != nil {
 		return typeOperationError(err)
 	}
-	return c.JSON(http.StatusOK, webapi.PoolTypeDefSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootPtr), Expr: poolTypeExprToGenerated(snap.TypeExpr)})
+	return c.JSON(http.StatusOK, webapi.PoolTypeDefSnap{TypeId: identity.ConvertToString(snap.TypeID), DescPtr: descRefToGenerated(snap.RootPtr), Expr: poolTypeExprToGenerated(snap.TypeExpr)})
 }
 
 func (h *controllerEcho) GetPoolTypeDeclaration(c *echo.Context, idText string) error {
@@ -156,7 +156,7 @@ func (h *controllerEcho) GetPoolTypeDeclaration(c *echo.Context, idText string) 
 	if err != nil {
 		return typeOperationError(err)
 	}
-	return c.JSON(http.StatusOK, webapi.PoolTypeDecSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootPtr), SigCk: contkey.ConvertToInt(snap.SigCK), Spec: poolSigSpecToGenerated(snap.Sig)})
+	return c.JSON(http.StatusOK, webapi.PoolTypeDecSnap{TypeId: identity.ConvertToString(snap.TypeID), DescPtr: descRefToGenerated(snap.RootPtr), SigCk: contkey.ConvertToInt(snap.SigCK), Spec: poolSigSpecToGenerated(snap.Sig)})
 }
 
 func (h *controllerEcho) GetPoolTypeDefinition(c *echo.Context, idText string, _ webapi.GetPoolTypeDefinitionParams) error {
@@ -168,7 +168,7 @@ func (h *controllerEcho) GetPoolTypeDefinition(c *echo.Context, idText string, _
 	if err != nil {
 		return typeOperationError(err)
 	}
-	return c.JSON(http.StatusOK, webapi.PoolTypeDefSnap{TypeId: identity.ConvertToString(snap.TypeID), DescRef: descRefToGenerated(snap.RootPtr), Expr: poolTypeExprToGenerated(snap.TypeExpr)})
+	return c.JSON(http.StatusOK, webapi.PoolTypeDefSnap{TypeId: identity.ConvertToString(snap.TypeID), DescPtr: descRefToGenerated(snap.RootPtr), Expr: poolTypeExprToGenerated(snap.TypeExpr)})
 }
 
 func poolSigSpecFromGenerated(dto webapi.PoolTypeSigSpec) (typesig.SigSpec, error) {
@@ -193,8 +193,8 @@ func poolSigSpecToGenerated(sig typesig.SigRec) webapi.PoolTypeSigSpec {
 	}
 	return webapi.PoolTypeSigSpec{TypeName: symbol.ConvertToString(sig.TypeName), Vars: vars}
 }
-func descRefToGenerated(rootPtr descroot.RootPtr) webapi.AnyDescRootRef {
-	return webapi.AnyDescRootRef{DescId: identity.ConvertToString(rootPtr.DescID), DescRn: seqnum.ConvertToInt(rootPtr.DescRN)}
+func descRefToGenerated(rootPtr descroot.RootPtr) webapi.AnyDescRootPtr {
+	return webapi.AnyDescRootPtr{DescId: identity.ConvertToString(rootPtr.DescID), DescRn: seqnum.ConvertToInt(rootPtr.DescRN)}
 }
 func typeOperationError(err error) error {
 	switch {

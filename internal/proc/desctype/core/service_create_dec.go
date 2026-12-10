@@ -12,22 +12,22 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (TypeRef, error) {
+func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (TypePtr, error) {
 	sigRec, err := typesig.ConvertSpecToRec(spec)
 	if err != nil {
-		return TypeRef{}, err
+		return TypePtr{}, err
 	}
 	sigCK, _, err := typesig.ContentKey(sigRec.TypeName, sigRec.Vars)
 	if err != nil {
-		return TypeRef{}, err
+		return TypePtr{}, err
 	}
-	var createdRef TypeRef
+	var createdPtr TypePtr
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		root, err := s.descRootRepo.GetRecByID(txCtx, conn, rootPtr.DescID)
 		if err != nil {
 			return err
 		}
-		if err := s.descRootRepo.TouchRef(txCtx, conn, rootPtr); err != nil {
+		if err := s.descRootRepo.TouchPtr(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
 		root.RootPtr.DescRN = rootPtr.DescRN.Next()
@@ -50,14 +50,14 @@ func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		if err := s.sigRepo.AddSig(txCtx, conn, sigCK, sigRec); err != nil {
 			return err
 		}
-		createdRef = TypeRef{RootPtr: root.RootPtr, TypeID: typeRec.TypeID}
-		if err := s.decRepo.SaveDec(txCtx, conn, DecRec{RootPtr: createdRef.RootPtr, TypeID: createdRef.TypeID, TypeQN: typeQN, SigCK: sigCK}); err != nil {
+		createdPtr = TypePtr{RootPtr: root.RootPtr, TypeID: typeRec.TypeID}
+		if err := s.decRepo.SaveDec(txCtx, conn, DecRec{RootPtr: createdPtr.RootPtr, TypeID: createdPtr.TypeID, TypeQN: typeQN, SigCK: sigCK}); err != nil {
 			return fmt.Errorf("save Type Declaration: %w", err)
 		}
 		return nil
 	})
 	if err != nil {
-		return TypeRef{}, err
+		return TypePtr{}, err
 	}
-	return createdRef, nil
+	return createdPtr, nil
 }

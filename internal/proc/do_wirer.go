@@ -8,6 +8,10 @@ import (
 
 	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
+	desccore "orglang/go-engine/internal/proc/desc/core"
+	desctypecore "orglang/go-engine/internal/proc/desctype/core"
+	desctermcore "orglang/go-engine/internal/proc/descterm/core"
+	"orglang/go-engine/internal/lib/tx"
 	descimpadapter "orglang/go-engine/internal/proc/descimp/adapter"
 	descrootadapter "orglang/go-engine/internal/proc/descroot/adapter"
 	descterm "orglang/go-engine/internal/proc/descterm/adapter"

@@ -131,6 +131,31 @@ func TestDescriptionImports(t *testing.T) {
 	require.Equal(t, seqnum.One, poolImport.ImporteePtr.DescRN)
 	require.True(t, poolImport.DescNS.Equal(descNS))
 	require.Equal(t, poolImporterPtr.DescID, poolImport.ImporterPtr.DescID)
+
+	secondPoolImport := createAndCheckDescriptionImport(
+		t, transactor, poolRootRepo, poolImportRepo, poolImportAPI,
+		poolImporterNS, descNS, "shared_again",
+	)
+	require.NotEqual(t, poolImport.ImportID, secondPoolImport.ImportID)
+	var poolVars []descimp.VarRec
+	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		poolVars, readErr = poolImportRepo.GetVarRecsByImporter(ctx, conn, poolImporterPtr)
+		return readErr
+	})
+	require.NoError(t, err)
+	require.Len(t, poolVars, 2)
+	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		return poolImportRepo.ReplaceVarRecs(ctx, conn, poolImporterPtr, []descimp.VarRec{poolImport})
+	})
+	require.NoError(t, err)
+	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		poolVars, readErr = poolImportRepo.GetVarRecsByImporter(ctx, conn, poolImporterPtr)
+		return readErr
+	})
+	require.NoError(t, err)
+	require.Len(t, poolVars, 1)
 }
 
 func createAndCheckDescriptionImport(

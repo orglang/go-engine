@@ -53,7 +53,7 @@ func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi
 		h.log.Error("process execution retrieval failed", slog.Any("ref", ref), slog.Any("error", err))
 		return nil, err
 	}
-	return EvalSnapToOgen(snap), nil
+	return &ogenapi.GetProcessExecutionOk{Body: EvalSnapToOgen(snap)}, nil
 }
 
 func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcStepSpec, params ogenapi.StepProcessExecutionParams) (result ogenapi.StepProcessExecutionRes, err error) {

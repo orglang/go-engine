@@ -16,7 +16,6 @@ import (
 	typesig "orglang/go-engine/internal/adt/typesig/core"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/proc/desctype/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	"orglang/go-engine/internal/lib/tx"
@@ -264,4 +263,3 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 	return termsig.NewSigRec(spec.TermName, values, liab)
 }
 
-var _ = core.ErrTypeMissing

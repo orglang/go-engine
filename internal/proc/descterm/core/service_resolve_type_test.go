@@ -17,12 +17,12 @@ type resolveDescImpRepo struct {
 	importeeRoot descroot.RootRec
 }
 
-func (resolveDescImpRepo) AddImportRec(context.Context, tx.Conn, descimp.ImportRec) error {
-	panic("unexpected AddImportRec")
+func (resolveDescImpRepo) AddVarRec(context.Context, tx.Conn, descimp.VarRec) error {
+	panic("unexpected AddVarRec")
 }
 
-func (resolveDescImpRepo) GetImportRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (descimp.ImportRec, error) {
-	panic("unexpected GetImportRecByAliasQN")
+func (resolveDescImpRepo) GetVarRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (descimp.VarRec, error) {
+	panic("unexpected GetVarRecByAliasQN")
 }
 
 func (r resolveDescImpRepo) GetImporteeRootRecByAliasQN(_ context.Context, _ tx.Conn, aliasQN uniqsym.ADT) (descroot.RootRec, error) {

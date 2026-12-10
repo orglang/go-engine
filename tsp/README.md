@@ -160,10 +160,12 @@ if that revision is still current; a stale revision is rejected with
 
 ## Error responses
 
-Every API operation includes the reusable `ProblemDetailsResponse` alternative.
-Errors use RFC 9457 Problem Details and the `application/problem+json` media
-type. The `diagnostics` extension is omitted unless application configuration
-explicitly enables HTTP diagnostic mode. Its span `parentIndex` refers to an
-entry in the same diagnostics array; trace and span IDs are not public fields.
+Runtime HTTP errors use RFC 9457 Problem Details and the
+`application/problem+json` media type. `ProblemDetailsResponse` documents the
+shared error payload shape. The `diagnostics` extension is omitted unless
+application configuration explicitly enables HTTP diagnostic mode. Its span
+`parentIndex` refers to an entry in the same diagnostics array; trace and span
+IDs are not public fields.
 
-RFC 9457 errors are emitted by the shared Ogen error handler, preserving the existing successful-response handler signatures.
+Errors are emitted by the shared Ogen error handler, preserving the existing
+successful-response handler signatures.

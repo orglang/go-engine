@@ -16,15 +16,15 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, descRootPtr descroot.RootPtr, spec termsig.SigSpec) (TermRef, error) {
+func (s *service) CreateDec(ctx context.Context, descRootPtr descroot.RootPtr, spec termsig.SigSpec) (TermPtr, error) {
 	typeQNs := make([]qualsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
 		typeQNs = append(typeQNs, assetVar.TypeQN)
 	}
 	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
-	var createdTermRef TermRef
+	var createdTermPtr TermPtr
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, txConn tx.Conn) error {
-		if err := s.descRootRepo.TouchRef(txCtx, txConn, descRootPtr); err != nil {
+		if err := s.descRootRepo.TouchPtr(txCtx, txConn, descRootPtr); err != nil {
 			return err
 		}
 		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootPtr.DescID)
@@ -94,11 +94,11 @@ func (s *service) CreateDec(ctx context.Context, descRootPtr descroot.RootPtr, s
 		if !termRec.SigCK.IsEmpty() {
 			return fmt.Errorf("%w: %v", ErrAlreadyExists, termRec.TermID)
 		}
-		createdTermRef = TermRef{RootPtr: descRootRec.RootPtr, TermID: termRec.TermID}
-		return s.decRepo.SaveDec(txCtx, txConn, DecRec{RootPtr: createdTermRef.RootPtr, TermID: createdTermRef.TermID, SigCK: sigCK})
+		createdTermPtr = TermPtr{RootPtr: descRootRec.RootPtr, TermID: termRec.TermID}
+		return s.decRepo.SaveDec(txCtx, txConn, DecRec{RootPtr: createdTermPtr.RootPtr, TermID: createdTermPtr.TermID, SigCK: sigCK})
 	})
 	if err != nil {
-		return TermRef{}, err
+		return TermPtr{}, err
 	}
-	return createdTermRef, nil
+	return createdTermPtr, nil
 }

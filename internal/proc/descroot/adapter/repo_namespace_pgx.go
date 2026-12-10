@@ -14,7 +14,7 @@ func (dao *daoPgx) UpdateDescNS(ctx context.Context, conn tx.Conn, root descroot
 	if err != nil {
 		return err
 	}
-	if tag.RowsAffected() != 1 {
+	if tag.RowsAffected() == 0 {
 		return fmt.Errorf("%w: Description %s", descroot.ErrDoesNotExist, root.DescID)
 	}
 	return nil

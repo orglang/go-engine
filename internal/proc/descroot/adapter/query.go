@@ -30,9 +30,17 @@ JOIN proc_desc_binds bind
 WHERE bind.bind_qn = $1::ltree
 	`
 	updateRootNamespaceQuery = `
-UPDATE proc_desc_binds
-SET bind_qn = $1::ltree
-WHERE bind_id = $2 AND kind = 3
+UPDATE proc_desc_binds bind
+SET bind_qn = CASE
+	WHEN bind.bind_qn = $1::ltree THEN $2::ltree
+	ELSE $2::ltree || subpath(bind.bind_qn, nlevel($1::ltree))
+END
+WHERE bind.bind_id IN (
+	SELECT desc_id FROM proc_desc_roots WHERE desc_id = $3
+	UNION SELECT type_id FROM proc_desc_types WHERE desc_id = $3
+	UNION SELECT term_id FROM proc_desc_terms WHERE desc_id = $3
+	UNION SELECT import_id FROM proc_desc_imports WHERE importer_desc_id = $3
+)
 	`
 	touchRootRefQuery = `
 UPDATE proc_desc_roots

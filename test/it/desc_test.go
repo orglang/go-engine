@@ -16,6 +16,7 @@ import (
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
+	"orglang/go-engine/internal/lib/tx"
 	pooldescroot "orglang/go-engine/internal/pool/descroot/adapter"
 	pooldescimp "orglang/go-engine/internal/pool/descimp/adapter"
 	pooldesctypeadapter "orglang/go-engine/internal/pool/desctype/adapter"

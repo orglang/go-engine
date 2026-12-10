@@ -26,7 +26,7 @@ func TestNewVarRec(t *testing.T) {
 	if err != nil {
 		t.Fatalf("newVarRec() error = %v", err)
 	}
-	if got.ImporterPtr != importer.RootPtr || got.ImporteePtr != importee.RootPtr || got.ImportID.IsEmpty() {
+	if got.ImporterPtr != importer.RootPtr || got.ImporteePtr != importee.RootPtr || got.ImportID.IsEmpty() || !got.DescNS.Equal(importeeNS) {
 		t.Fatalf("newVarRec() = %#v", got)
 	}
 	if want := importerNS.New("common"); !got.AliasQN.Equal(want) {

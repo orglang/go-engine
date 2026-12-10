@@ -28,13 +28,13 @@ func NewDaoPgx(log *slog.Logger) descimp.Repo {
 	return &importDaoPgx{log: log.With(name)}
 }
 
-func (dao *importDaoPgx) AddImportRec(ctx context.Context, conn tx.Conn, rec descimp.ImportRec) error {
+func (dao *importDaoPgx) AddVarRec(ctx context.Context, conn tx.Conn, rec descimp.VarRec) error {
 	_, err := conn.Pgx.Exec(ctx, insertImportBindQuery,
 		uniqsym.ConvertToString(rec.AliasQN),
 		rec.ImportID.String(),
 	)
 	if err == nil {
-		_, err = conn.Pgx.Exec(ctx, insertImportRecQuery,
+		_, err = conn.Pgx.Exec(ctx, insertVarRecQuery,
 			rec.ImportID.String(),
 			rec.ImporterPtr.DescID.String(),
 			rec.ImporteePtr.DescID.String(),
@@ -47,27 +47,27 @@ func (dao *importDaoPgx) AddImportRec(ctx context.Context, conn tx.Conn, rec des
 	return err
 }
 
-func (dao *importDaoPgx) GetImportRecByAliasQN(ctx context.Context, conn tx.Conn, aliasQN uniqsym.ADT) (descimp.ImportRec, error) {
-	stored, err := db.QueryOne[importRow](ctx, conn, selectImportRecByAliasQNQuery, uniqsym.ConvertToString(aliasQN))
+func (dao *importDaoPgx) GetVarRecByAliasQN(ctx context.Context, conn tx.Conn, aliasQN uniqsym.ADT) (descimp.VarRec, error) {
+	stored, err := db.QueryOne[importRow](ctx, conn, selectVarRecByAliasQNQuery, uniqsym.ConvertToString(aliasQN))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
-			return descimp.ImportRec{}, fmt.Errorf("%w: %s", descimp.ErrDoesNotExist, uniqsym.ConvertToString(aliasQN))
+			return descimp.VarRec{}, fmt.Errorf("%w: %s", descimp.ErrDoesNotExist, uniqsym.ConvertToString(aliasQN))
 		}
-		return descimp.ImportRec{}, err
+		return descimp.VarRec{}, err
 	}
 	importID, err := identity.ConvertFromString(stored.ImportID)
 	if err != nil {
-		return descimp.ImportRec{}, fmt.Errorf("invalid stored import identity: %w", err)
+		return descimp.VarRec{}, fmt.Errorf("invalid stored import identity: %w", err)
 	}
 	importeeDescID, err := identity.ConvertFromString(stored.ImporteeDescID)
 	if err != nil {
-		return descimp.ImportRec{}, fmt.Errorf("invalid stored imported Description identity: %w", err)
+		return descimp.VarRec{}, fmt.Errorf("invalid stored imported Description identity: %w", err)
 	}
 	importerDescID, err := identity.ConvertFromString(stored.ImporterDescID)
 	if err != nil {
-		return descimp.ImportRec{}, fmt.Errorf("invalid importing Description identity: %w", err)
+		return descimp.VarRec{}, fmt.Errorf("invalid importing Description identity: %w", err)
 	}
-	return descimp.ImportRec{
+	return descimp.VarRec{
 		ImportID:    importID,
 		ImporterPtr: descroot.RootPtr{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRN)},
 		ImporteePtr: descroot.RootPtr{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRN)},

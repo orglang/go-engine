@@ -63,9 +63,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 	execRef := spec.RootRef
 	exprSpec := spec.ProcExpr
 	for exprSpec != nil {
-		evalSnap, getErr1 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalSnap, error) {
-			return s.execEvalRepo.GetSnapByRef(txCtx, conn, execRef)
-		})
+		evalSnap, getErr1 := s.RetrieveSnap(ctx, execRef)
 		if getErr1 != nil {
 			s.log.Error("step taking failed", execAttr)
 			return getErr1

@@ -82,7 +82,10 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 	// Append channel state to the process execution's versioned variables.
 	varReq := pgx.Batch{}
 	for _, variable := range dto.LinearVars {
-		varReq.Queue(insertLinearVar, variable.ExecID, variable.ExecRN, variable.CommID, variable.ChnlID, variable.ChnlPH, variable.ExprCK, variable.ChnlBS)
+		if !variable.ExecRN.Valid {
+			return fmt.Errorf("execution variable revision missing for execution %q", variable.ExecID.String)
+		}
+		varReq.Queue(insertLinearVar, variable.ExecID, variable.ExecRN.Int64+1, variable.CommID, variable.ChnlID, variable.ChnlPH, variable.ExprCK, variable.ChnlBS)
 	}
 	if varReq.Len() > 0 {
 		varRes := conn.Pgx.SendBatch(ctx, &varReq)

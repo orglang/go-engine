@@ -11,6 +11,8 @@ import (
 
 	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
@@ -105,4 +107,29 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 	}
 	dao.log.Log(ctx, lf.LevelTrace, "getting succeed", slog.Any("dtos", dtos))
 	return DataToSnapMap(dtos)
+}
+
+func (dao *daoPgx) ListRefsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootRef, error) {
+	rows, err := conn.Pgx.Query(ctx, selectExecRefsByTermID, termID.String())
+	if err != nil {
+		dao.log.ErrorContext(ctx, "execution reference query failed", slog.Any("term_id", termID), slog.Any("error", err))
+		return nil, err
+	}
+	defer rows.Close()
+
+	dtos, err := pgx.CollectRows(rows, pgx.RowToStructByName[execRootRefRow])
+	if err != nil {
+		dao.log.ErrorContext(ctx, "execution reference scan failed", slog.Any("term_id", termID), slog.Any("error", err))
+		return nil, err
+	}
+
+	refs := make([]execroot.RootRef, 0, len(dtos))
+	for _, dto := range dtos {
+		execID, convertErr := identity.ConvertFromString(dto.ExecID)
+		if convertErr != nil {
+			return nil, convertErr
+		}
+		refs = append(refs, execroot.RootRef{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
+	}
+	return refs, nil
 }

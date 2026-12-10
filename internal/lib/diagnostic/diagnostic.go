@@ -57,6 +57,7 @@ func (e spanExporter) ExportSpans(_ context.Context, spans []sdktrace.ReadOnlySp
 	e.recorder.mu.Lock()
 	defer e.recorder.mu.Unlock()
 	for _, source := range spans {
+		if source.SpanContext().SpanID().String() == e.recorder.rootID { continue }
 		if len(e.recorder.spans) >= maxSpans { break }
 		item := Span{
 			Name: source.Name(), StartedAt: source.StartTime(),

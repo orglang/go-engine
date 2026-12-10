@@ -274,13 +274,13 @@ type PoolCreateDescriptionResponse struct {
 	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *PoolCreateDescriptionResponse) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolCreateDescriptionResponse) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *PoolCreateDescriptionResponse) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolCreateDescriptionResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -332,8 +332,8 @@ func (s *PoolCreateTermDeclarationResponse) GetTermID() AnyIdentity {
 	return s.TermID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *PoolCreateTermDeclarationResponse) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolCreateTermDeclarationResponse) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -342,8 +342,8 @@ func (s *PoolCreateTermDeclarationResponse) SetTermID(val AnyIdentity) {
 	s.TermID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *PoolCreateTermDeclarationResponse) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolCreateTermDeclarationResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -384,8 +384,8 @@ func (s *PoolCreateTermDefinitionResponse) GetTermID() AnyIdentity {
 	return s.TermID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *PoolCreateTermDefinitionResponse) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolCreateTermDefinitionResponse) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -394,8 +394,8 @@ func (s *PoolCreateTermDefinitionResponse) SetTermID(val AnyIdentity) {
 	s.TermID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *PoolCreateTermDefinitionResponse) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolCreateTermDefinitionResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -425,8 +425,8 @@ func (s *PoolCreateTypeDeclarationResponse) GetTypeID() AnyIdentity {
 	return s.TypeID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *PoolCreateTypeDeclarationResponse) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolCreateTypeDeclarationResponse) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -435,8 +435,8 @@ func (s *PoolCreateTypeDeclarationResponse) SetTypeID(val AnyIdentity) {
 	s.TypeID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *PoolCreateTypeDeclarationResponse) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolCreateTypeDeclarationResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -466,8 +466,8 @@ func (s *PoolCreateTypeDefinitionResponse) GetTypeID() AnyIdentity {
 	return s.TypeID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *PoolCreateTypeDefinitionResponse) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolCreateTypeDefinitionResponse) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -476,8 +476,8 @@ func (s *PoolCreateTypeDefinitionResponse) SetTypeID(val AnyIdentity) {
 	s.TypeID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *PoolCreateTypeDefinitionResponse) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolCreateTypeDefinitionResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -493,8 +493,8 @@ func (s *PoolDecSnap) GetTermID() AnyIdentity {
 	return s.TermID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *PoolDecSnap) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolDecSnap) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -508,8 +508,8 @@ func (s *PoolDecSnap) SetTermID(val AnyIdentity) {
 	s.TermID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *PoolDecSnap) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolDecSnap) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -1578,7 +1578,7 @@ func (s *PoolTermReleaseSpec) SetCommPh(val AnySymbol) {
 // Ref: #/components/schemas/Pool.Term.SpawnSpec
 type PoolTermSpawnSpec struct {
 	ProcTermID   AnyIdentity      `json:"proc_term_id"`
-	ProcDescRef  AnyDescRootPtr   `json:"proc_desc_ref"`
+	ProcDescPtr  AnyDescRootPtr   `json:"proc_desc_ptr"`
 	ProcExecRefs []AnyExecRootRef `json:"proc_exec_refs"`
 }
 
@@ -1587,9 +1587,9 @@ func (s *PoolTermSpawnSpec) GetProcTermID() AnyIdentity {
 	return s.ProcTermID
 }
 
-// GetProcDescRef returns the value of ProcDescRef.
-func (s *PoolTermSpawnSpec) GetProcDescRef() AnyDescRootPtr {
-	return s.ProcDescRef
+// GetProcDescPtr returns the value of ProcDescPtr.
+func (s *PoolTermSpawnSpec) GetProcDescPtr() AnyDescRootPtr {
+	return s.ProcDescPtr
 }
 
 // GetProcExecRefs returns the value of ProcExecRefs.
@@ -1602,9 +1602,9 @@ func (s *PoolTermSpawnSpec) SetProcTermID(val AnyIdentity) {
 	s.ProcTermID = val
 }
 
-// SetProcDescRef sets the value of ProcDescRef.
-func (s *PoolTermSpawnSpec) SetProcDescRef(val AnyDescRootPtr) {
-	s.ProcDescRef = val
+// SetProcDescPtr sets the value of ProcDescPtr.
+func (s *PoolTermSpawnSpec) SetProcDescPtr(val AnyDescRootPtr) {
+	s.ProcDescPtr = val
 }
 
 // SetProcExecRefs sets the value of ProcExecRefs.
@@ -1625,8 +1625,8 @@ func (s *PoolTypeDecSnap) GetTypeID() AnyIdentity {
 	return s.TypeID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *PoolTypeDecSnap) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolTypeDecSnap) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -1645,8 +1645,8 @@ func (s *PoolTypeDecSnap) SetTypeID(val AnyIdentity) {
 	s.TypeID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *PoolTypeDecSnap) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolTypeDecSnap) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -1672,8 +1672,8 @@ func (s *PoolTypeDefSnap) GetTypeID() AnyIdentity {
 	return s.TypeID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *PoolTypeDefSnap) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolTypeDefSnap) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -1687,8 +1687,8 @@ func (s *PoolTypeDefSnap) SetTypeID(val AnyIdentity) {
 	s.TypeID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *PoolTypeDefSnap) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolTypeDefSnap) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -2083,13 +2083,13 @@ type ProcCreateDescriptionResponse struct {
 	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *ProcCreateDescriptionResponse) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *ProcCreateDescriptionResponse) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *ProcCreateDescriptionResponse) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *ProcCreateDescriptionResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -2141,8 +2141,8 @@ func (s *ProcCreateTermDeclarationResponse) GetTermID() AnyIdentity {
 	return s.TermID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *ProcCreateTermDeclarationResponse) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *ProcCreateTermDeclarationResponse) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -2151,8 +2151,8 @@ func (s *ProcCreateTermDeclarationResponse) SetTermID(val AnyIdentity) {
 	s.TermID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *ProcCreateTermDeclarationResponse) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *ProcCreateTermDeclarationResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -2193,8 +2193,8 @@ func (s *ProcCreateTermDefinitionResponse) GetTermID() AnyIdentity {
 	return s.TermID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *ProcCreateTermDefinitionResponse) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *ProcCreateTermDefinitionResponse) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -2203,8 +2203,8 @@ func (s *ProcCreateTermDefinitionResponse) SetTermID(val AnyIdentity) {
 	s.TermID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *ProcCreateTermDefinitionResponse) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *ProcCreateTermDefinitionResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -2234,8 +2234,8 @@ func (s *ProcCreateTypeDeclarationResponse) GetTypeID() AnyIdentity {
 	return s.TypeID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *ProcCreateTypeDeclarationResponse) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *ProcCreateTypeDeclarationResponse) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -2244,8 +2244,8 @@ func (s *ProcCreateTypeDeclarationResponse) SetTypeID(val AnyIdentity) {
 	s.TypeID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *ProcCreateTypeDeclarationResponse) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *ProcCreateTypeDeclarationResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -2275,8 +2275,8 @@ func (s *ProcCreateTypeDefinitionResponse) GetTypeID() AnyIdentity {
 	return s.TypeID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *ProcCreateTypeDefinitionResponse) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *ProcCreateTypeDefinitionResponse) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -2285,8 +2285,8 @@ func (s *ProcCreateTypeDefinitionResponse) SetTypeID(val AnyIdentity) {
 	s.TypeID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *ProcCreateTypeDefinitionResponse) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *ProcCreateTypeDefinitionResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -2303,8 +2303,8 @@ func (s *ProcDecSnap) GetTermID() AnyIdentity {
 	return s.TermID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *ProcDecSnap) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *ProcDecSnap) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -2323,8 +2323,8 @@ func (s *ProcDecSnap) SetTermID(val AnyIdentity) {
 	s.TermID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *ProcDecSnap) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *ProcDecSnap) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -3808,8 +3808,8 @@ func (s *ProcTypeDecSnap) GetTypeID() AnyIdentity {
 	return s.TypeID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *ProcTypeDecSnap) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *ProcTypeDecSnap) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -3828,8 +3828,8 @@ func (s *ProcTypeDecSnap) SetTypeID(val AnyIdentity) {
 	s.TypeID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *ProcTypeDecSnap) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *ProcTypeDecSnap) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
@@ -3855,8 +3855,8 @@ func (s *ProcTypeDefSnap) GetTypeID() AnyIdentity {
 	return s.TypeID
 }
 
-// GetDescRef returns the value of DescPtr.
-func (s *ProcTypeDefSnap) GetDescRef() AnyDescRootPtr {
+// GetDescPtr returns the value of DescPtr.
+func (s *ProcTypeDefSnap) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
@@ -3870,8 +3870,8 @@ func (s *ProcTypeDefSnap) SetTypeID(val AnyIdentity) {
 	s.TypeID = val
 }
 
-// SetDescRef sets the value of DescPtr.
-func (s *ProcTypeDefSnap) SetDescRef(val AnyDescRootPtr) {
+// SetDescPtr sets the value of DescPtr.
+func (s *ProcTypeDefSnap) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 

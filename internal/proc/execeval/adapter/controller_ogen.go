@@ -15,8 +15,8 @@ import (
 )
 
 type ProcessExecOgenHandler interface {
-	GetProcessExecution(context.Context, ogenapi.GetProcessExecutionParams) (ogenapi.GetProcessExecutionRes, error)
-	StepProcessExecution(context.Context, *ogenapi.ProcStepSpec, ogenapi.StepProcessExecutionParams) (ogenapi.StepProcessExecutionRes, error)
+	GetProcessExecution(context.Context, ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecSnap, error)
+	StepProcessExecution(context.Context, *ogenapi.ProcStepSpec, ogenapi.StepProcessExecutionParams) error
 }
 
 type controllerOgen struct {
@@ -34,7 +34,7 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	}
 }
 
-func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi.GetProcessExecutionParams) (result ogenapi.GetProcessExecutionRes, err error) {
+func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi.GetProcessExecutionParams) (result *ogenapi.ProcExecSnap, err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "process.execution.get")
 	defer func() { end(err) }()
 	diagnostic.SetAttribute(ctx, "execution.id", string(params.ID))
@@ -53,10 +53,10 @@ func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi
 		h.log.Error("process execution retrieval failed", slog.Any("ref", ref), slog.Any("error", err))
 		return nil, err
 	}
-	return &ogenapi.GetProcessExecutionOk{Body: EvalSnapToOgen(snap)}, nil
+	return EvalSnapToOgen(snap), nil
 }
 
-func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcStepSpec, params ogenapi.StepProcessExecutionParams) (result ogenapi.StepProcessExecutionRes, err error) {
+func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcStepSpec, params ogenapi.StepProcessExecutionParams) (err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "process.execution.step")
 	defer func() { end(err) }()
 	diagnostic.SetAttribute(ctx, "execution.id", string(params.ID))
@@ -83,5 +83,5 @@ func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.
 		h.log.ErrorContext(ctx, "process execution step failed", slog.Any("exec_id", params.ID), slog.Any("error", err))
 		return err
 	}
-	return &ogenapi.StepProcessExecutionOkNoBody{}, nil
+	return nil
 }

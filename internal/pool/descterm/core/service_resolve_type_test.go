@@ -44,8 +44,8 @@ func TestResolveDescRoots(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	root := descroot.RootRec{DescRef: descroot.New(), DescNS: consumerNS}
-	importee := descroot.RootRec{DescRef: descroot.New(), DescNS: importeeNS}
+	root := descroot.RootRec{RootPtr: descroot.New(), DescNS: consumerNS}
+	importee := descroot.RootRec{RootPtr: descroot.New(), DescNS: importeeNS}
 	aliasQN := consumerNS.New("shared")
 	svc := service{descImpRepo: resolveDescImpRepo{aliasQN: aliasQN, importeeRoot: importee}}
 
@@ -55,11 +55,11 @@ func TestResolveDescRoots(t *testing.T) {
 	if err != nil {
 		t.Fatalf("resolveDescRoots() error = %v", err)
 	}
-	if resolved[localRef].DescRef.DescID != root.DescRef.DescID || !resolved[localRef].DescNS.Equal(consumerNS) {
+	if resolved[localRef].RootPtr.DescID != root.RootPtr.DescID || !resolved[localRef].DescNS.Equal(consumerNS) {
 		t.Fatalf("local Description root = %#v", resolved[localRef])
 	}
 
-	if resolved[importedQN].DescRef.DescID != importee.DescRef.DescID || !resolved[importedQN].DescNS.Equal(importeeNS) {
+	if resolved[importedQN].RootPtr.DescID != importee.RootPtr.DescID || !resolved[importedQN].DescNS.Equal(importeeNS) {
 		t.Fatalf("imported Description root = %#v", resolved[importedQN])
 	}
 }

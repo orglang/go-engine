@@ -45,6 +45,7 @@ func newVarRec(importer, importee descroot.RootRec, spec VarSpec) (VarRec, error
 		ImportID:    identity.New(),
 		ImporterPtr: importer.RootPtr,
 		ImporteePtr: importee.RootPtr,
+		DescNS:     importee.DescNS,
 		AliasQN:     aliasQN,
 	}, nil
 }

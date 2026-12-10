@@ -9,11 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
-	"go.opentelemetry.io/otel/sdk/trace"
-	"go.opentelemetry.io/otel/trace"
+	sdktrace "go.opentelemetry.io/otel/sdk/trace"
+	oteltrace "go.opentelemetry.io/otel/trace"
 )
 
 const (
@@ -43,13 +42,14 @@ type Recorder struct {
 	mu sync.Mutex
 	spans []Span
 	root Span
-	provider *trace.TracerProvider
+	provider *sdktrace.TracerProvider
+	rootSpan oteltrace.Span
 	ended bool
 }
 
 type spanExporter struct { recorder *Recorder }
 
-func (e spanExporter) ExportSpans(_ context.Context, spans []trace.ReadOnlySpan) error {
+func (e spanExporter) ExportSpans(_ context.Context, spans []sdktrace.ReadOnlySpan) error {
 	e.recorder.mu.Lock()
 	defer e.recorder.mu.Unlock()
 	for _, source := range spans {
@@ -75,9 +75,9 @@ func (spanExporter) Shutdown(context.Context) error { return nil }
 
 func StartRequest(ctx context.Context, name string) (context.Context, *Recorder) {
 	recorder := &Recorder{root: Span{Name:name, StartedAt:time.Now()}}
-	provider := trace.NewTracerProvider(trace.WithSyncer(spanExporter{recorder:recorder}))
+	provider := sdktrace.NewTracerProvider(sdktrace.WithSyncer(spanExporter{recorder:recorder}))
 	recorder.provider = provider
-	ctx = oteltrace.ContextWithSpan(ctx, provider.Tracer("orglang/go-engine").Start(ctx, name).Span)
+	ctx, recorder.rootSpan = provider.Tracer("orglang/go-engine").Start(ctx, name)
 	return context.WithValue(ctx, recorderKey{}, recorder), recorder
 }
 
@@ -93,6 +93,7 @@ func (r *Recorder) End(ctx context.Context) {
 	r.ended = true
 	r.root.Duration = time.Since(r.root.StartedAt)
 	r.mu.Unlock()
+	r.rootSpan.End()
 	_ = r.provider.Shutdown(ctx)
 }
 

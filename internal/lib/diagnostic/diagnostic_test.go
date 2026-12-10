@@ -16,7 +16,7 @@ func TestRequestRecorderCapturesNestedSpansAndErrors(t *testing.T) {
 	grandchildCtx, endGrandchild := StartSpan(childCtx, "read row")
 	cause := errors.New("resource missing")
 	RecordError(grandchildCtx, cause)
-	endGrandchild(cause)
+	endGrandchild(nil)
 	end(cause)
 
 	spans := recorder.Snapshot()

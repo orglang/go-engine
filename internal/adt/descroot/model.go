@@ -21,6 +21,18 @@ type RootPtr struct {
 	DescRN seqnum.ADT
 }
 
+// VarSpec declares an imported Description namespace and its local qualifier.
+type VarSpec struct {
+	DescNS    uniqsym.ADT
+	AliasName symbol.ADT
+}
+
+// DeclSpec describes the Description namespace and its imports.
+type DeclSpec struct {
+	DescNS  uniqsym.ADT
+	Imports []VarSpec
+}
+
 // RootRec contains the persisted Description root reference and its namespace.
 type RootRec struct {
 	RootPtr RootPtr

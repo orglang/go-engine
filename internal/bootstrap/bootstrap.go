@@ -95,10 +95,11 @@ func registerAPIRoutes(server *http.ServeMux, handler ogenapi.Handler, diagnosti
 	if err != nil {
 		return err
 	}
+	var route http.Handler = ogenServer
 	if diagnosticEnabled {
-		ogenServer = diagnostic.Middleware(ogenServer)
+		route = diagnostic.Middleware(route)
 	}
-	server.Handle("/api/v1/", ogenServer)
+	server.Handle("/api/v1/", route)
 	return nil
 }
 

@@ -29,11 +29,11 @@ func NewDaoPgx(log *slog.Logger) descroot.Repo {
 
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec descroot.RootRec) error {
 	_, err := conn.Pgx.Exec(ctx, insertRootRecQuery,
-		rec.DescRef.DescID.String(),
-		int64(rec.DescRef.DescRN),
+		rec.RootPtr.DescID.String(),
+		int64(rec.RootPtr.DescRN),
 	)
 	if err == nil {
-		_, err = conn.Pgx.Exec(ctx, insertRootBindQuery, uniqsym.ConvertToString(rec.DescNS), rec.DescRef.DescID.String())
+		_, err = conn.Pgx.Exec(ctx, insertRootBindQuery, uniqsym.ConvertToString(rec.DescNS), rec.RootPtr.DescID.String())
 	}
 	if err != nil {
 		dao.log.Error("description creation failed", slog.Any("rec", rec), slog.Any("error", err))
@@ -57,7 +57,7 @@ func (dao *daoPgx) GetRecByID(ctx context.Context, conn tx.Conn, descID identity
 		return descroot.RootRec{}, fmt.Errorf("invalid stored description namespace: %w", err)
 	}
 	return descroot.RootRec{
-		DescRef: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},
+		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},
 		DescNS:  descNS,
 	}, nil
 }
@@ -78,7 +78,7 @@ func (dao *daoPgx) GetRecByNS(ctx context.Context, conn tx.Conn, descNS uniqsym.
 		return descroot.RootRec{}, fmt.Errorf("invalid stored description identity: %w", err)
 	}
 	return descroot.RootRec{
-		DescRef: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},
+		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRn)},
 		DescNS:  descNS,
 	}, nil
 }

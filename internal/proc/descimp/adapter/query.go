@@ -20,10 +20,16 @@ SELECT
 	importer.desc_rn,
 	imp.import_id,
 	imp.importee_desc_id,
-	imp.importee_desc_rn
+	imp.importee_desc_rn,
+	importee_bind.bind_qn::text AS importee_desc_ns
 FROM proc_desc_imports imp
 JOIN proc_desc_roots importer
 	ON importer.desc_id = imp.importer_desc_id
+JOIN proc_desc_roots importee_root
+	ON importee_root.desc_id = imp.importee_desc_id
+JOIN proc_desc_binds importee_bind
+	ON importee_bind.bind_id = importee_root.desc_id
+	AND importee_bind.kind = 3
 JOIN proc_desc_binds bind
 	ON bind.bind_id = imp.import_id
 	AND bind.kind = 4

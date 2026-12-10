@@ -18,6 +18,8 @@ type poolExecutionAPISpy struct {
 	runCalls   int
 	takeCalls  int
 	spawnCalls int
+	listCalls  int
+	listRefs   []execroot.RootRef
 	runSpec    execeval.EvalSpec
 	takeSpec   execstep.StepSpec
 	spawnSpec  execstep.StepSpec
@@ -39,6 +41,11 @@ func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execstep.StepSpec) (
 	s.spawnCalls++
 	s.spawnSpec = spec
 	return execroot.New(), nil
+}
+
+func (s *poolExecutionAPISpy) ListExecutions(_ context.Context, termID identity.ADT) ([]execroot.RootRef, error) {
+	s.listCalls++
+	return s.listRefs, nil
 }
 
 func newPoolStepRequest() (*ogenapi.PoolStepSpec, identity.ADT) {
@@ -177,5 +184,41 @@ func TestControllerOgenSpawnPoolExecutionRejectsNilRequest(t *testing.T) {
 	}
 	if api.spawnCalls != 0 {
 		t.Fatalf("Spawn() calls = %d, want 0", api.spawnCalls)
+	}
+}
+
+func TestControllerOgenListPoolExecutions(t *testing.T) {
+	execID := identity.New()
+	termID := identity.New()
+	api := &poolExecutionAPISpy{
+		listRefs: []execroot.RootRef{{ExecID: execID, ExecRN: 7}},
+	}
+	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
+	handler := newControllerOgen(api, logger)
+
+	refs, err := handler.ListPoolExecutions(context.Background(), ogenapi.ListPoolExecutionsParams{
+		ID: ogenapi.AnyIdentity(identity.ConvertToString(termID)),
+	})
+	if err != nil {
+		t.Fatalf("ListPoolExecutions() error = %v", err)
+	}
+	if api.listCalls != 1 {
+		t.Fatalf("ListExecutions() calls = %d, want 1", api.listCalls)
+	}
+	if len(refs) != 1 || string(refs[0].ExecID) != identity.ConvertToString(execID) || int64(refs[0].ExecRn) != 7 {
+		t.Fatalf("ListPoolExecutions() = %#v, want execution %q at revision 7", refs, execID)
+	}
+}
+
+func TestControllerOgenListPoolExecutionsRejectsInvalidIdentity(t *testing.T) {
+	api := &poolExecutionAPISpy{}
+	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
+	handler := newControllerOgen(api, logger)
+
+	if _, err := handler.ListPoolExecutions(context.Background(), ogenapi.ListPoolExecutionsParams{ID: "invalid"}); err == nil {
+		t.Fatal("ListPoolExecutions() error = nil, want identity conversion error")
+	}
+	if api.listCalls != 0 {
+		t.Fatalf("ListExecutions() calls = %d, want 0", api.listCalls)
 	}
 }

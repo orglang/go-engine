@@ -24,6 +24,7 @@ type PoolExecOgenHandler interface {
 	CreatePoolExecution(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecRootRef, error)
 	StepPoolExecution(context.Context, *ogenapi.PoolStepSpec) error
 	SpawnPoolExecution(context.Context, *ogenapi.PoolStepSpec) (*ogenapi.AnyExecRootRef, error)
+	ListPoolExecutions(context.Context, ogenapi.ListPoolExecutionsParams) ([]ogenapi.AnyExecRootRef, error)
 }
 
 var _ PoolExecOgenHandler = (*controllerOgen)(nil)
@@ -81,4 +82,21 @@ func rootRefToOgen(ref execroot.RootRef) *ogenapi.AnyExecRootRef {
 		ExecID: ogenapi.AnyIdentity(identity.ConvertToString(ref.ExecID)),
 		ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ref.ExecRN)),
 	}
+}
+
+func (h *controllerOgen) ListPoolExecutions(ctx context.Context, params ogenapi.ListPoolExecutionsParams) ([]ogenapi.AnyExecRootRef, error) {
+	termID, err := identity.ConvertFromString(string(params.ID))
+	if err != nil {
+		return nil, err
+	}
+	refs, err := h.api.ListExecutions(ctx, termID)
+	if err != nil {
+		h.log.ErrorContext(ctx, "pool execution listing failed", slog.Any("term_id", termID), slog.Any("error", err))
+		return nil, err
+	}
+	result := make([]ogenapi.AnyExecRootRef, len(refs))
+	for i, ref := range refs {
+		result[i] = *rootRefToOgen(ref)
+	}
+	return result, nil
 }

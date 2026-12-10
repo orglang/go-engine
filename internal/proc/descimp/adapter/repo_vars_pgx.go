@@ -15,13 +15,13 @@ import (
 )
 
 type varRecRow struct {
-	ImportID string
-	ImporterDescID string
-	ImporterDescRN int64
-	ImporteeDescID string
-	ImporteeDescRN int64
-	ImporteeDescNS string
-	AliasQN string
+	ImportID string `db:"import_id"`
+	ImporterDescID string `db:"importer_desc_id"`
+	ImporterDescRN int64 `db:"importer_desc_rn"`
+	ImporteeDescID string `db:"importee_desc_id"`
+	ImporteeDescRN int64 `db:"importee_desc_rn"`
+	ImporteeDescNS string `db:"importee_desc_ns"`
+	AliasQN string `db:"alias_qn"`
 }
 
 func (dao *importDaoPgx) GetVarRecsByImporter(ctx context.Context, conn tx.Conn, importer descroot.RootPtr) ([]descimp.VarRec, error) {

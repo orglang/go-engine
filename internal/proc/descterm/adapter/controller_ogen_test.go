@@ -18,4 +18,7 @@ func TestControllerOgenRejectsNilRequests(t *testing.T) {
 	if _, err := h.CreateProcessTermDefinition(context.Background(), nil, ogenapi.CreateProcessTermDefinitionParams{}); err == nil {
 		t.Fatal("CreateProcessTermDefinition(nil) error = nil, want error")
 	}
+	if _, err := h.ExtendProcessDefinition(context.Background(), nil, ogenapi.ExtendProcessDefinitionParams{}); err == nil {
+		t.Fatal("ExtendProcessDefinition(nil) error = nil, want error")
+	}
 }

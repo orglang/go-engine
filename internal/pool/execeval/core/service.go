@@ -22,6 +22,7 @@ type API interface {
 	Run(context.Context, EvalSpec) (execroot.RootRef, error) // aka Create
 	Take(context.Context, execstep.StepSpec) error
 	Spawn(context.Context, execstep.StepSpec) (execroot.RootRef, error)
+	ListExecutions(context.Context, identity.ADT) ([]execroot.RootRef, error)
 }
 
 type Broker interface {

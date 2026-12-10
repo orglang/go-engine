@@ -13,14 +13,14 @@ import (
 type API interface {
 	CreateDesc(context.Context, uniqsym.ADT) (descroot.RootPtr, error)
 	RetrieveTypeIDs(context.Context) ([]identity.ADT, error)
-	CreateDec(context.Context, rootPtr descroot.RootPtr, typesig.SigSpec) (TypeRef, error)
+	CreateDec(context.Context, rootPtr descroot.RootPtr, typesig.SigSpec) (TypePtr, error)
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)
 	RetrieveDecByQN(context.Context, uniqsym.ADT) (DecRec, error)
 	RetrieveDecsByIDs(context.Context, []identity.ADT) ([]DecRec, error)
 	RetrieveDecSnapByID(context.Context, identity.ADT) (DecSnap, error)
 	RetrieveDecSnapByQN(context.Context, uniqsym.ADT) (DecSnap, error)
 	RetrieveDecSnapsByIDs(context.Context, []identity.ADT) ([]DecSnap, error)
-	CreateDef(context.Context, rootPtr descroot.RootPtr, DefSpec) (TypeRef, error)
+	CreateDef(context.Context, rootPtr descroot.RootPtr, DefSpec) (TypePtr, error)
 	ModifyDef(context.Context, expectedRootPtr descroot.RootPtr, identity.ADT, ExprSpec) (DefSnap, error)
 	RetrieveDefByID(context.Context, identity.ADT) (DefRec, error)
 	RetrieveDefSnapByID(context.Context, identity.ADT) (DefSnap, error)
@@ -41,7 +41,7 @@ type DecRepo interface {
 }
 type DefRepo interface {
 	SaveDef(context.Context, tx.Conn, DefRec) error
-	GetDefByRef(context.Context, tx.Conn, TypeRef) (DefRec, error)
+	GetDefByPtr(context.Context, tx.Conn, TypePtr) (DefRec, error)
 }
 type ExprRepo interface {
 	AddExpr(context.Context, tx.Conn, ExprSpec) error

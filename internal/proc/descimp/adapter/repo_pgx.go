@@ -92,7 +92,7 @@ func (dao *importDaoPgx) GetImporteeRootRecByAliasQN(ctx context.Context, conn t
 		return descroot.RootRec{}, fmt.Errorf("invalid stored imported Description namespace: %w", err)
 	}
 	return descroot.RootRec{
-		DescRef: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRN)},
+		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRN)},
 		DescNS:  descNS,
 	}, nil
 }

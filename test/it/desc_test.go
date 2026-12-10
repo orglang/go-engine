@@ -173,7 +173,7 @@ func procAggregateSpec() procdesc.DescSpec {
 		},
 		Terms: []procdesc.TermSpec{
 			{Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}, Def: &procdescterm.DefSpec{TermName: symbol.New("run"), TermExpr: procdescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}},
-			{Decl: &termsig.SigSpec{TermName: symbol.New("DeclarationOnly"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}},
+			{Decl: &termsig.SigSpec{TermName: symbol.New("TermDeclarationOnly"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}},
 			{Def: &procdescterm.DefSpec{TermName: symbol.New("DefinitionOnly"), TermExpr: procdescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}},
 		},
 	}}

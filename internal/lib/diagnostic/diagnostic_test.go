@@ -3,6 +3,7 @@ package diagnostic
 import (
 	"context"
 	"errors"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"sync"
@@ -64,6 +65,23 @@ func TestRequestRecorderIsIsolatedAcrossConcurrentRequests(t *testing.T) {
 		}(i)
 	}
 	wait.Wait()
+}
+
+func TestSnapshotRespectsSerializedSizeLimit(t *testing.T) {
+	ctx, recorder := StartRequest(context.Background(), "GET /bounded")
+	for i := 0; i < maxSpans+8; i++ {
+		child, end := StartSpan(ctx, "large operation")
+		SetAttribute(child, "payload", string(make([]byte, 4096)))
+		end()
+	}
+	data, err := json.Marshal(recorder.Snapshot())
+	if err != nil {
+		t.Fatalf("marshal snapshot: %v", err)
+	}
+	if len(data) > maxSerializedBytes {
+		t.Fatalf("diagnostic size = %d, limit = %d", len(data), maxSerializedBytes)
+	}
+	recorder.End(context.Background())
 }
 
 func TestMiddlewareWritesRFC9457ProblemWithDiagnostics(t *testing.T) {

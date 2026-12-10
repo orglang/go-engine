@@ -140,7 +140,10 @@ func StartSpan(ctx context.Context, name string) (context.Context, func(error)) 
 }
 
 func RecorderFromContext(ctx context.Context) *Recorder {
-	recorder, _ := ctx.Value(recorderKey{}).(*Recorder)
+	recorder, ok := ctx.Value(recorderKey{}).(*Recorder)
+	if !ok {
+		return nil
+	}
 	return recorder
 }
 
@@ -265,13 +268,10 @@ func WriteProblem(w http.ResponseWriter, r *http.Request, status int, detail str
 	_ = json.NewEncoder(w).Encode(problem)
 }
 
-func Middleware(enabled bool, next http.Handler) http.Handler {
-	if !enabled {
-		return next
-	}
+func Middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ctx, recorder := StartRequest(r.Context(), fmt.Sprintf("%s %s", r.Method, r.URL.Path))
-		defer recorder.End(context.Background())
+		defer recorder.End(ctx)
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})
 }

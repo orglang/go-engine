@@ -13,6 +13,7 @@ import (
 
 type EvalRec struct {
 	RootRef  execroot.RootRef
+	TermQN   uniqsym.ADT
 	LiabMode execvar.Mode
 }
 
@@ -31,7 +32,11 @@ type takeResult struct {
 	Communication execcomm.CommMod
 }
 
-// aka Configuration
+type EvalSnapRec struct {
+	RootRef    execroot.RootRef
+	LinearVars []execvar.LinearRec
+}
+
 type EvalSnap struct {
 	RootRef    execroot.RootRef
 	LinearVars map[symbol.ADT]execvar.LinearRec

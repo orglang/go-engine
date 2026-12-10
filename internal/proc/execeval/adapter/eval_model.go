@@ -8,10 +8,18 @@ import (
 type EvalRec struct {
 	ExecID   string `db:"exec_id"`
 	ExecRN   int64  `db:"exec_rn"`
-	LiabMode int16  `db:"liab_mode"`
+	TermQN   string
+	LiabMode int16 `db:"liab_mode"`
 }
 
 type EvalMod struct {
 	ExecRefs   []execrootadapter.RootRef
 	LinearVars []execvaradapter.VarRec
+}
+
+type EvalSnap struct {
+	ExecID     string                  `db:"exec_id"`
+	ExecRN     int64                   `db:"exec_rn"`
+	LiabMode   int16                   `db:"liab_mode"`
+	LinearVars []execvaradapter.VarRec `db:"linear_vars"`
 }

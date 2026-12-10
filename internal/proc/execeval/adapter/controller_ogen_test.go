@@ -15,16 +15,51 @@ import (
 )
 
 type processExecAPIStub struct {
-	ref  execroot.RootRef
-	snap execeval.EvalSnap
-	err  error
+	ref       execroot.RootRef
+	snap      execeval.EvalSnap
+	err       error
+	listRefs  []execroot.RootRef
+	listCalls int
 }
 
 func (s *processExecAPIStub) Take(context.Context, execstep.StepSpec) error { return nil }
 
-func (s *processExecAPIStub) RetrieveSnap(ref execroot.RootRef) (execeval.EvalSnap, error) {
+func (s *processExecAPIStub) ListExecutions(context.Context, identity.ADT) ([]execroot.RootRef, error) {
+	s.listCalls++
+	return s.listRefs, nil
+}
+
+func (s *processExecAPIStub) RetrieveSnap(_ context.Context, ref execroot.RootRef) (execeval.EvalSnap, error) {
 	s.ref = ref
 	return s.snap, s.err
+}
+
+func TestListProcessExecutions(t *testing.T) {
+	termID, execID := identity.New(), identity.New()
+	api := &processExecAPIStub{listRefs: []execroot.RootRef{{ExecID: execID, ExecRN: 9}}}
+	h := newControllerOgen(api, testLogger())
+
+	got, err := h.ListProcessExecutions(context.Background(), ogenapi.ListProcessExecutionsParams{ID: idString(termID)})
+	if err != nil {
+		t.Fatalf("ListProcessExecutions() error = %v", err)
+	}
+	if api.listCalls != 1 {
+		t.Fatalf("ListExecutions() calls = %d, want 1", api.listCalls)
+	}
+	if len(got) != 1 || string(got[0].ExecID) != identity.ConvertToString(execID) || int64(got[0].ExecRn) != 9 {
+		t.Fatalf("ListProcessExecutions() = %#v, want execution %q at revision 9", got, execID)
+	}
+}
+
+func TestListProcessExecutionsRejectsInvalidIdentity(t *testing.T) {
+	api := &processExecAPIStub{}
+	h := newControllerOgen(api, testLogger())
+	if _, err := h.ListProcessExecutions(context.Background(), ogenapi.ListProcessExecutionsParams{ID: "invalid"}); err == nil {
+		t.Fatal("ListProcessExecutions() error = nil, want identity conversion error")
+	}
+	if api.listCalls != 0 {
+		t.Fatalf("ListExecutions() calls = %d, want 0", api.listCalls)
+	}
 }
 
 func TestGetProcessExecution(t *testing.T) {

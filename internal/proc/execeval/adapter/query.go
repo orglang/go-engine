@@ -5,40 +5,47 @@ const (
 INSERT INTO proc_exec_evals (exec_id, exec_rn, liab_mode)
 VALUES ($1, $2, $3)
 	`
-	insertBind = `
-INSERT INTO proc_binds (
-    impl_id, chnl_ph, chnl_id, state_id, impl_rn
-) VALUES (
-    @impl_id, @chnl_ph, @chnl_id, @state_id, @impl_rn
-)
-`
+	insertImplBind = `
+INSERT INTO proc_impl_binds (impl_qn, impl_id, kind)
+VALUES ($1, $2, 0)
+	`
+	selectExecRefsByTermID = `
+SELECT exec.exec_id, exec.exec_rn
+FROM proc_desc_binds AS term
+JOIN proc_impl_binds AS impl ON impl.impl_qn = term.bind_qn
+JOIN proc_exec_evals AS exec ON exec.exec_id = impl.impl_id
+WHERE term.bind_id = $1
+  AND term.kind = 2
+ORDER BY exec.exec_id
+	`
+	insertLinearVar = `
+INSERT INTO proc_linear_vars (exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side)
+VALUES ($1, $2, $3, $4, $5, $6, $7)
+	`
 	updateExec = `
 UPDATE proc_exec_evals
 SET exec_rn = @exec_rn + 1
 WHERE exec_id = @exec_id
     AND exec_rn = @exec_rn
-`
-	selectChnls = `
-WITH bnds AS NOT MATERIALIZED (
-    SELECT DISTINCT ON (chnl_ph)
-        *
-    FROM proc_bnds
-    WHERE proc_id = 'proc1'
-    ORDER BY chnl_ph, abs(rev) DESC
-), liabs AS NOT MATERIALIZED (
-    SELECT DISTINCT ON (proc_id)
-        *
-    FROM pool_liabs
-    WHERE proc_id = 'proc1'
-    ORDER BY proc_id, abs(rev) DESC
-)
+	`
+	selectSnapByRef = `
 SELECT
-    bnd.*,
-    prvd.desc_id
-FROM bnds bnd
-LEFT JOIN liabs liab
-    ON liab.proc_id = bnd.proc_id
-LEFT JOIN pool_exec_evals prvd
-    ON prvd.desc_id = liab.desc_id
-`
+    exec.exec_id,
+    CASE WHEN $2 = 0 THEN exec.exec_rn ELSE $2 END AS exec_rn,
+    exec.liab_mode,
+    (
+        SELECT array_agg(row(latest.*))
+        FROM (
+            SELECT DISTINCT ON (chnl_ph)
+                exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side
+            FROM proc_linear_vars
+            WHERE exec_id = exec.exec_id
+              AND exec_rn <= CASE WHEN $2 = 0 THEN exec.exec_rn ELSE $2 END
+            ORDER BY chnl_ph, exec_rn DESC
+        ) latest
+    ) AS linear_vars
+FROM proc_exec_evals exec
+WHERE exec.exec_id = $1
+  AND ($2 = 0 OR $2 <= exec.exec_rn)
+	`
 )

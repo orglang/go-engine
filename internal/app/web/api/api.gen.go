@@ -354,8 +354,8 @@ type PoolTermReleaseSpec struct {
 
 // PoolTermSpawnSpec defines model for Pool.Term.SpawnSpec.
 type PoolTermSpawnSpec struct {
-	// ProcDescRef Description aggregate identity and revision.
-	ProcDescRef  AnyDescRootPtr   `json:"proc_desc_ref"`
+	// ProcDescPtr Description aggregate identity and revision.
+	ProcDescPtr  AnyDescRootPtr   `json:"proc_desc_ptr"`
 	ProcExecRefs []AnyExecRootRef `json:"proc_exec_refs"`
 
 	// ProcTermId API contract scalar for an xid identity.

@@ -55,7 +55,7 @@ func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootRef) (EvalS
 		LinearVars: execvar.IndexBy(ChnlPH, rec.LinearVars),
 	}, nil
 }
-func ErrMissingChnl(want symbol.ADT) error                             { return fmt.Errorf("channel missing in cfg: %v", want) }
+func ErrMissingChnl(want symbol.ADT) error { return fmt.Errorf("channel missing in cfg: %v", want) }
 
 func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) {
 	execAttr := slog.Any("proc", spec.RootRef)

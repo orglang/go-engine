@@ -80,11 +80,26 @@ model ProblemDetails {
 }
 
 model ProblemDetailsResponse {
-  @statusCode statusCode: 400 | 401 | 403 | 404 | 405 | 406 | 408 | 409 | 413 | 415 | 422 | 429 | 500 | 501 | 502 | 503;
+  @statusCode statusCode:
+    | 400
+    | 401
+    | 403
+    | 404
+    | 405
+    | 406
+    | 408
+    | 409
+    | 413
+    | 415
+    | 422
+    | 429
+    | 500
+    | 501
+    | 502
+    | 503;
   @header contentType: "application/problem+json";
   @body body: ProblemDetails;
 }
-
 
 // Descriptions
 /** Submit description source text for parsing and registration. */

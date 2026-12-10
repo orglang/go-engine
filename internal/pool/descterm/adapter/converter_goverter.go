@@ -18,60 +18,60 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 var (
-	// goverter:map . TermRef | dataToDecTermRef
+	// goverter:map . TermPtr | dataToDecTermRef
 	// goverter:map SigCK | dataToContKey
 	DataToDecRec func(decRow) (descterm.DecRec, error)
 
-	// goverter:map . TermRef | dataToDefTermRef
+	// goverter:map . TermPtr | dataToDefTermRef
 	// goverter:map ExprCK | dataToContKey
 	DataToDefRec func(defRow) (descterm.DefRec, error)
 
-	// goverter:map . TermRef | dataToTermTermRef
+	// goverter:map . TermPtr | dataToTermTermRef
 	// goverter:map SigCK | dataToOptionContKey
 	// goverter:map ExprCK | dataToOptionContKey
 	DataToTermRec func(termRow) (descterm.TermRec, error)
 )
 
-func dataToDecTermRef(row decRow) (descterm.TermRef, error) {
+func dataToDecTermRef(row decRow) (descterm.TermPtr, error) {
 	termID, err := identity.ConvertFromString(row.TermID)
 	if err != nil {
-		return descterm.TermRef{}, err
+		return descterm.TermPtr{}, err
 	}
 	descID, err := identity.ConvertFromString(row.DescID)
 	if err != nil {
-		return descterm.TermRef{}, err
+		return descterm.TermPtr{}, err
 	}
-	return descterm.TermRef{
+	return descterm.TermPtr{
 		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
 		TermID:  termID,
 	}, nil
 }
 
-func dataToDefTermRef(row defRow) (descterm.TermRef, error) {
+func dataToDefTermRef(row defRow) (descterm.TermPtr, error) {
 	termID, err := identity.ConvertFromString(row.TermID)
 	if err != nil {
-		return descterm.TermRef{}, err
+		return descterm.TermPtr{}, err
 	}
 	descID, err := identity.ConvertFromString(row.DescID)
 	if err != nil {
-		return descterm.TermRef{}, err
+		return descterm.TermPtr{}, err
 	}
-	return descterm.TermRef{
+	return descterm.TermPtr{
 		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
 		TermID:  termID,
 	}, nil
 }
 
-func dataToTermTermRef(row termRow) (descterm.TermRef, error) {
+func dataToTermTermRef(row termRow) (descterm.TermPtr, error) {
 	termID, err := identity.ConvertFromString(row.TermID)
 	if err != nil {
-		return descterm.TermRef{}, err
+		return descterm.TermPtr{}, err
 	}
 	descID, err := identity.ConvertFromString(row.DescID)
 	if err != nil {
-		return descterm.TermRef{}, err
+		return descterm.TermPtr{}, err
 	}
-	return descterm.TermRef{
+	return descterm.TermPtr{
 		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ConvertFromInt(row.DescRN)},
 		TermID:  termID,
 	}, nil

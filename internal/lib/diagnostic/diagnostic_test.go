@@ -27,7 +27,7 @@ func TestRequestRecorderCapturesNestedSpansAndErrors(t *testing.T) {
 		t.Fatalf("root span = %#v", spans[0])
 	}
 	var childIndex, grandchildIndex int
-	for i := range spans {
+	for i := 1; i < len(spans); i++ {
 		switch spans[i].Name {
 		case "load resource":
 			childIndex = i

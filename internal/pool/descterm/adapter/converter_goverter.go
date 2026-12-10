@@ -18,21 +18,21 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 var (
-	// goverter:map . TermPtr | dataToDecTermRef
+	// goverter:map . TermPtr | dataToDecTermPtr
 	// goverter:map SigCK | dataToContKey
 	DataToDecRec func(decRow) (descterm.DecRec, error)
 
-	// goverter:map . TermPtr | dataToDefTermRef
+	// goverter:map . TermPtr | dataToDefTermPtr
 	// goverter:map ExprCK | dataToContKey
 	DataToDefRec func(defRow) (descterm.DefRec, error)
 
-	// goverter:map . TermPtr | dataToTermTermRef
+	// goverter:map . TermPtr | dataToTermTermPtr
 	// goverter:map SigCK | dataToOptionContKey
 	// goverter:map ExprCK | dataToOptionContKey
 	DataToTermRec func(termRow) (descterm.TermRec, error)
 )
 
-func dataToDecTermRef(row decRow) (descterm.TermPtr, error) {
+func dataToDecTermPtr(row decRow) (descterm.TermPtr, error) {
 	termID, err := identity.ConvertFromString(row.TermID)
 	if err != nil {
 		return descterm.TermPtr{}, err
@@ -47,7 +47,7 @@ func dataToDecTermRef(row decRow) (descterm.TermPtr, error) {
 	}, nil
 }
 
-func dataToDefTermRef(row defRow) (descterm.TermPtr, error) {
+func dataToDefTermPtr(row defRow) (descterm.TermPtr, error) {
 	termID, err := identity.ConvertFromString(row.TermID)
 	if err != nil {
 		return descterm.TermPtr{}, err
@@ -62,7 +62,7 @@ func dataToDefTermRef(row defRow) (descterm.TermPtr, error) {
 	}, nil
 }
 
-func dataToTermTermRef(row termRow) (descterm.TermPtr, error) {
+func dataToTermTermPtr(row termRow) (descterm.TermPtr, error) {
 	termID, err := identity.ConvertFromString(row.TermID)
 	if err != nil {
 		return descterm.TermPtr{}, err

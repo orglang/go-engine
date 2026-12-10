@@ -33,7 +33,7 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	}
 }
 
-func (h *controllerOgen) GetProcessExecution(_ context.Context, params ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecSnap, error) {
+func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecSnap, error) {
 	execID, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
 		h.log.Error("process execution identity conversion failed", slog.Any("id", params.ID), slog.Any("error", err))
@@ -44,7 +44,7 @@ func (h *controllerOgen) GetProcessExecution(_ context.Context, params ogenapi.G
 	if params.Rn.Set {
 		ref.ExecRN = seqnum.ConvertFromInt(int64(params.Rn.Value))
 	}
-	snap, err := h.api.RetrieveSnap(ref)
+	snap, err := h.api.RetrieveSnap(ctx, ref)
 	if err != nil {
 		h.log.Error("process execution retrieval failed", slog.Any("ref", ref), slog.Any("error", err))
 		return nil, err

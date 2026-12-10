@@ -32,6 +32,11 @@ type takeResult struct {
 }
 
 // aka Configuration
+type EvalSnapRec struct {
+	RootRef    execroot.RootRef
+	LinearVars []execvar.LinearRec
+}
+
 type EvalSnap struct {
 	RootRef    execroot.RootRef
 	LinearVars map[symbol.ADT]execvar.LinearRec

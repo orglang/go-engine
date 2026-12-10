@@ -89,6 +89,26 @@ func TestDescriptionImports(t *testing.T) {
 	require.NotEqual(t, procImport.ImportID, secondProcImport.ImportID)
 	require.Equal(t, procImport.ImporteePtr, secondProcImport.ImporteePtr)
 
+	var procVars []descimp.VarRec
+	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		procVars, readErr = procImportRepo.GetVarRecsByImporter(ctx, conn, procImporterPtr)
+		return readErr
+	})
+	require.NoError(t, err)
+	require.Len(t, procVars, 2)
+	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		return procImportRepo.ReplaceVarRecs(ctx, conn, procImporterPtr, []descimp.VarRec{procImport})
+	})
+	require.NoError(t, err)
+	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		procVars, readErr = procImportRepo.GetVarRecsByImporter(ctx, conn, procImporterPtr)
+		return readErr
+	})
+	require.NoError(t, err)
+	require.Len(t, procVars, 1)
+
 	poolRootRepo := pooldescroot.NewDaoPgx(slog.Default())
 	poolDescAPI := pooldesctype.NewService(nil, nil, nil, nil, nil, poolRootRepo, transactor)
 	poolSourceRef, err := poolDescAPI.CreateDesc(t.Context(), descNS)

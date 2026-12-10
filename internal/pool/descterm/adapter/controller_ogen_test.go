@@ -1,6 +1,9 @@
 package adapter
 
 import (
+	"context"
+	"io"
+	"log/slog"
 	"testing"
 
 	"orglang/go-engine/internal/adt/descroot"
@@ -13,6 +16,19 @@ import (
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
+
+func TestControllerOgenRejectsNilRequests(t *testing.T) {
+	h := newControllerOgen(nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	if _, err := h.CreatePoolTermDeclaration(context.Background(), nil, ogenapi.CreatePoolTermDeclarationParams{}); err == nil {
+		t.Fatal("CreatePoolTermDeclaration(nil) error = nil, want error")
+	}
+	if _, err := h.CreatePoolTermDefinition(context.Background(), nil, ogenapi.CreatePoolTermDefinitionParams{}); err == nil {
+		t.Fatal("CreatePoolTermDefinition(nil) error = nil, want error")
+	}
+	if _, err := h.ExtendPoolDefinition(context.Background(), nil, ogenapi.ExtendPoolDefinitionParams{}); err == nil {
+		t.Fatal("ExtendPoolDefinition(nil) error = nil, want error")
+	}
+}
 
 func TestTermVarFromOgen(t *testing.T) {
 	got, err := OgenTermVarToCore(ogenapi.AnyTermVarSpec{

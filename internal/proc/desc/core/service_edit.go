@@ -99,7 +99,12 @@ func (s *service) resolveRoot(ctx context.Context, conn tx.Conn, ref descroot.Ro
 		if err := s.rootRepo.AddRec(ctx, conn, root); err != nil { return descroot.RootRec{}, false, err }
 		return root, true, nil
 	}
-	if err != nil { return descroot.RootRec{}, false, descroot.ErrConcurrentModification }
+	if err != nil {
+		if errors.Is(err, descroot.ErrDoesNotExist) {
+			return descroot.RootRec{}, false, descroot.ErrConcurrentModification
+		}
+		return descroot.RootRec{}, false, err
+	}
 	if err := root.ValidateRef(ref); err != nil { return descroot.RootRec{}, false, err }
 	return root, false, nil
 }

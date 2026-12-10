@@ -11,6 +11,7 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Data.*
 var (
 	// goverter:map . RootRef | dataToRootRef
+	// goverter:ignore TermQN
 	DataToEvalRec func(EvalRec) (execeval.EvalRec, error)
 	// goverter:autoMap RootRef
 	// goverter:ignore TermQN

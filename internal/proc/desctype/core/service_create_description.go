@@ -8,12 +8,12 @@ import (
 )
 
 func (s *service) CreateDescription(ctx context.Context, descNS uniqsym.ADT) (descroot.RootPtr, error) {
-	ref := descroot.New()
+	rootPtr := descroot.New()
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		return s.descRootRepo.AddRec(txCtx, conn, descroot.RootRec{DescRef: ref, DescNS: descNS})
+		return s.descRootRepo.AddRec(txCtx, conn, descroot.RootRec{DescRef: rootPtr, DescNS: descNS})
 	})
 	if err != nil {
 		return descroot.RootPtr{}, err
 	}
-	return ref, nil
+	return rootPtr, nil
 }

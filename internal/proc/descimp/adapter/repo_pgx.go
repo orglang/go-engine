@@ -38,7 +38,7 @@ func (dao *importDaoPgx) AddVarRec(ctx context.Context, conn tx.Conn, rec descim
 			rec.ImportID.String(),
 			rec.ImporterPtr.DescID.String(),
 			rec.ImporteePtr.DescID.String(),
-			int64(rec.ImporteePtr.DescRN),
+			int64(0),
 		)
 	}
 	if err != nil {

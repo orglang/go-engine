@@ -22,9 +22,14 @@ import (
 )
 
 func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescSpec) (descroot.RootPtr, error) {
+	if err := spec.Validate(); err != nil {
+		return descroot.RootPtr{}, err
+	}
 	return tx.Explicit(ctx, s.transactor, func(ctx context.Context, conn tx.Conn) (descroot.RootPtr, error) {
 		root, created, err := s.resolveRoot(ctx, conn, ref)
-		if err != nil { return descroot.RootPtr{}, err }
+		if err != nil {
+			return descroot.RootPtr{}, err
+		}
 
 		targetNS := root.DescNS
 		if spec.Decl != nil && spec.Decl.DescNS != (uniqsym.ADT{}) {
@@ -38,47 +43,45 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 				return descroot.RootPtr{}, err
 			}
 			if !created {
-				if err := s.rootRepo.TouchPtr(ctx, conn, root.RootPtr); err != nil { return descroot.RootPtr{}, err }
+				if err := s.rootRepo.TouchPtr(ctx, conn, root.RootPtr); err != nil {
+					return descroot.RootPtr{}, err
+				}
 				root.RootPtr.DescRN = root.RootPtr.DescRN.Next()
 			}
-			if err := s.rootRepo.UpdateDescNS(ctx, conn, root.RootPtr, root.DescNS, targetNS); err != nil { return descroot.RootPtr{}, err }
+			if err := s.rootRepo.UpdateDescNS(ctx, conn, root.RootPtr, root.DescNS, targetNS); err != nil {
+				return descroot.RootPtr{}, err
+			}
 			root.DescNS = targetNS
 		}
 
 		changed := created || namespaceChanged
 		if spec.Decl != nil && spec.Decl.Imports != nil {
-			if len(spec.Decl.Imports) == 0 { return descroot.RootPtr{}, errors.New("an explicit empty import list is not allowed") }
 			changedImports, err := s.replaceImports(ctx, conn, root, targetNS, spec.Decl.Imports)
-			if err != nil { return descroot.RootPtr{}, err }
+			if err != nil {
+				return descroot.RootPtr{}, err
+			}
 			changed = changed || changedImports
 		}
 		if spec.Def != nil {
-			if spec.Def.Types != nil && len(spec.Def.Types) == 0 { return descroot.RootPtr{}, errors.New("an explicit empty Type collection is not allowed") }
-			if spec.Def.Terms != nil && len(spec.Def.Terms) == 0 { return descroot.RootPtr{}, errors.New("an explicit empty Term collection is not allowed") }
-			seen := make(map[string]struct{}, len(spec.Def.Types)+len(spec.Def.Terms))
 			for _, item := range spec.Def.Types {
-				name, ok := typeSpecName(item)
-				if !ok { return descroot.RootPtr{}, errors.New("Type Declaration and Definition names must match") }
-				key := string(name)
-				if _, exists := seen[key]; exists { return descroot.RootPtr{}, fmt.Errorf("duplicate local Type or Term name %q", key) }
-				seen[key] = struct{}{}
 				mutated, err := s.editType(ctx, conn, root, targetNS, item)
-				if err != nil { return descroot.RootPtr{}, err }
+				if err != nil {
+					return descroot.RootPtr{}, err
+				}
 				changed = changed || mutated
 			}
 			for _, item := range spec.Def.Terms {
-				name, ok := termSpecName(item)
-				if !ok { return descroot.RootPtr{}, errors.New("Term Declaration and Definition names must match") }
-				key := string(name)
-				if _, exists := seen[key]; exists { return descroot.RootPtr{}, fmt.Errorf("duplicate local Type or Term name %q", key) }
-				seen[key] = struct{}{}
 				mutated, err := s.editTerm(ctx, conn, root, targetNS, item)
-				if err != nil { return descroot.RootPtr{}, err }
+				if err != nil {
+					return descroot.RootPtr{}, err
+				}
 				changed = changed || mutated
 			}
 		}
 		if !created && changed && !namespaceChanged {
-			if err := s.rootRepo.TouchPtr(ctx, conn, root.RootPtr); err != nil { return descroot.RootPtr{}, err }
+			if err := s.rootRepo.TouchPtr(ctx, conn, root.RootPtr); err != nil {
+				return descroot.RootPtr{}, err
+			}
 			root.RootPtr.DescRN = root.RootPtr.DescRN.Next()
 		}
 		return root.RootPtr, nil

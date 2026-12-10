@@ -21,10 +21,10 @@ func poolSigSpecToOgen(sig typesig.SigRec) ogenapi.PoolTypeSigSpec {
 	return ogenapi.PoolTypeSigSpec{TypeName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)), Vars: vars}
 }
 
-func descRefToOgen(ref descroot.RootPtr) ogenapi.AnyDescRootRef {
+func descRefToOgen(rootPtr descroot.RootPtr) ogenapi.AnyDescRootRef {
 	return ogenapi.AnyDescRootRef{
-		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ref.DescID)),
-		DescRn: ogenapi.AnyRevnum(ref.DescRN),
+		DescID: ogenapi.AnyIdentity(identity.ConvertToString(rootPtr.DescID)),
+		DescRn: ogenapi.AnyRevnum(rootPtr.DescRN),
 	}
 }
 

@@ -30,7 +30,7 @@ type testTermRepo struct {
 func (r *testTermRepo) GetTermByQN(context.Context, tx.Conn, uniqsym.ADT) (TermRec, error) {
 	return r.rec, r.err
 }
-func (r *testTermRepo) GetTermByRef(context.Context, tx.Conn, TermRef) (TermRec, error) {
+func (r *testTermRepo) GetTermByPtr(context.Context, tx.Conn, TermPtr) (TermRec, error) {
 	return r.rec, r.err
 }
 func (*testTermRepo) AddTerm(context.Context, tx.Conn, TermRec) error { return nil }
@@ -41,7 +41,7 @@ type testDecRepo struct {
 }
 
 func (r *testDecRepo) SaveDec(context.Context, tx.Conn, DecRec) error { return nil }
-func (r *testDecRepo) GetDecByRef(context.Context, tx.Conn, TermRef) (DecRec, error) {
+func (r *testDecRepo) GetDecByPtr(context.Context, tx.Conn, TermPtr) (DecRec, error) {
 	return r.rec, r.err
 }
 func (r *testDecRepo) GetDecByQN(context.Context, tx.Conn, uniqsym.ADT) (DecRec, error) {
@@ -77,7 +77,7 @@ type testDefRepo struct {
 }
 
 func (*testDefRepo) SaveDef(context.Context, tx.Conn, DefRec) error { return nil }
-func (r *testDefRepo) GetDefByRef(context.Context, tx.Conn, TermRef) (DefRec, error) {
+func (r *testDefRepo) GetDefByPtr(context.Context, tx.Conn, TermPtr) (DefRec, error) {
 	return r.rec, r.err
 }
 

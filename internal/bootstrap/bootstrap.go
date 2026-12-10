@@ -3,6 +3,7 @@ package bootstrap
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 
 	"github.com/samber/do/v2"
@@ -12,6 +13,7 @@ import (
 	apihandler "orglang/go-engine/internal/app/web/api/handler"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/internal/lib/db"
+	"orglang/go-engine/internal/lib/diagnostic"
 	"orglang/go-engine/internal/lib/kv"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
@@ -60,7 +62,11 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	if err != nil {
 		return stopAfterError(application, err)
 	}
-	if err := registerAPIRoutes(server, handler); err != nil {
+	routeMiddleware, err := diagnosticMiddleware(injector)
+	if err != nil {
+		return stopAfterError(application, err)
+	}
+	if err := registerAPIRoutes(server, handler, routeMiddleware); err != nil {
 		return stopAfterError(application, err)
 	}
 
@@ -89,15 +95,39 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	return application, nil
 }
 
-func registerAPIRoutes(server *http.ServeMux, handler ogenapi.Handler) error {
+func registerAPIRoutes(server *http.ServeMux, handler ogenapi.Handler, middleware func(http.Handler) http.Handler) error {
 	ogenServer, err := ogenapi.NewServer(handler, ogenapi.WithErrorHandler(ogenErrorHandler))
 	if err != nil {
 		return err
 	}
-	server.Handle("/api/v1/", ogenServer)
+	server.Handle("/api/v1/", middleware(ogenServer))
 	return nil
 }
 
 func stopAfterError(application *app.App, cause error) (*app.App, error) {
 	return nil, errors.Join(cause, application.Stop(context.Background()))
+}
+
+type diagnosticConfig struct {
+	Level diagnostic.Level `mapstructure:"level"`
+}
+
+func diagnosticMiddleware(injector do.Injector) (func(http.Handler) http.Handler, error) {
+	loader, err := do.Invoke[kv.Loader](injector)
+	if err != nil {
+		return nil, fmt.Errorf("resolve diagnostic configuration loader: %w", err)
+	}
+	var config diagnosticConfig
+	if err := loader.Load("diagnostic", &config); err != nil {
+		return nil, fmt.Errorf("load diagnostic configuration: %w", err)
+	}
+	if config.Level == "" {
+		config.Level = diagnostic.LevelOff
+	}
+	if !config.Level.Valid() {
+		return nil, fmt.Errorf("diagnostic.level: unsupported value %q (want off, info, or debug)", config.Level)
+	}
+	return func(next http.Handler) http.Handler {
+		return diagnostic.MiddlewareWithLevel(config.Level, next)
+	}, nil
 }

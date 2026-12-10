@@ -10,12 +10,17 @@ import (
 
 	"orglang/go-engine/internal/app"
 	"orglang/go-engine/internal/app/web"
+	"orglang/go-engine/internal/lib/kv"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/pool"
 	"orglang/go-engine/internal/proc"
 	progadapter "orglang/go-engine/internal/prog/adapter"
 )
+
+type testConfigLoader struct{}
+
+func (testConfigLoader) Load(string, any) error { return nil }
 
 type testTransactor struct{}
 
@@ -30,6 +35,7 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 	mux := http.NewServeMux()
 	infrastructure := do.Package(func(i do.Injector) {
 		do.ProvideValue[tx.Transactor](i, testTransactor{})
+		do.ProvideValue[kv.Loader](i, testConfigLoader{})
 		do.ProvideValue[*http.ServeMux](i, mux)
 	})
 

@@ -869,6 +869,49 @@ components:
       maxLength: 512
       pattern: ^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$
       description: API contract scalar for a non-empty, dot-separated unique symbol.
+    DiagnosticEvent:
+      type: object
+      required:
+        - name
+        - time
+      properties:
+        name:
+          type: string
+        time:
+          type: string
+          format: date-time
+        attributes:
+          type: object
+          additionalProperties:
+            type: string
+    DiagnosticSpan:
+      type: object
+      required:
+        - name
+        - startedAt
+        - duration
+      properties:
+        name:
+          type: string
+        startedAt:
+          type: string
+          format: date-time
+        duration:
+          type: integer
+          format: int64
+        attributes:
+          type: object
+          additionalProperties:
+            type: string
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/DiagnosticEvent'
+        error:
+          type: string
+        parentIndex:
+          type: integer
+          format: int32
     Pool.CreateDescriptionRequest:
       type: object
       required:
@@ -1366,6 +1409,35 @@ components:
             $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Type.ExprSpec'
+    ProblemDetails:
+      type: object
+      required:
+        - title
+        - status
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+          format: int32
+        detail:
+          type: string
+        instance:
+          type: string
+        diagnostics:
+          type: array
+          items:
+            $ref: '#/components/schemas/DiagnosticSpan'
+      description: RFC 9457 Problem Details with an optional request-scoped diagnostic trace.
+    ProblemDetailsResponse:
+      type: object
+      required:
+        - body
+      properties:
+        body:
+          $ref: '#/components/schemas/ProblemDetails'
     Proc.CreateDescriptionRequest:
       type: object
       required:

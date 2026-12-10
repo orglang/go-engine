@@ -77,7 +77,7 @@ func (p *httpPresenter) PostOne(w http.ResponseWriter, r *http.Request) {
 		p.writeInternalError(w, "create declaration", err)
 		return
 	}
-	defRef, err := p.api.CreateDef(ctx, decRef.RootRef, desctype.DefSpec{TypeName: name, TypeExpr: expr})
+	defRef, err := p.api.CreateDef(ctx, decRef.RootPtr, desctype.DefSpec{TypeName: name, TypeExpr: expr})
 	if err != nil {
 		p.writeInternalError(w, "create definition", err)
 		return

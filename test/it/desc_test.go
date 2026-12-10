@@ -166,27 +166,31 @@ func TestEditDescriptionAggregate(t *testing.T) {
 
 func procAggregateSpec() procdesc.DescSpec {
 	return procdesc.DescSpec{Def: &procdesc.DefSpec{
-		Types: []procdesc.TypeSpec{{
-			Decl: &typesig.SigSpec{TypeName: symbol.New("T")},
-			Def: &procdesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: procdesctype.OneSpec{}},
-		}},
-		Terms: []procdesc.TermSpec{{
-			Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}},
-			Def: &procdescterm.DefSpec{TermName: symbol.New("run"), TermExpr: procdescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}},
-		}},
+		Types: []procdesc.TypeSpec{
+			{Decl: &typesig.SigSpec{TypeName: symbol.New("T")}, Def: &procdesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: procdesctype.OneSpec{}}},
+			{Decl: &typesig.SigSpec{TypeName: symbol.New("DeclaredOnly")}},
+			{Def: &procdesctype.DefSpec{TypeName: symbol.New("DefinedOnly"), TypeExpr: procdesctype.OneSpec{}}},
+		},
+		Terms: []procdesc.TermSpec{
+			{Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}, Def: &procdescterm.DefSpec{TermName: symbol.New("run"), TermExpr: procdescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}},
+			{Decl: &termsig.SigSpec{TermName: symbol.New("DeclarationOnly"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}},
+			{Def: &procdescterm.DefSpec{TermName: symbol.New("DefinitionOnly"), TermExpr: procdescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}},
+		},
 	}}
 }
 
 func poolAggregateSpec() pooldesc.DescSpec {
 	return pooldesc.DescSpec{Def: &pooldesc.DefSpec{
-		Types: []pooldesc.TypeSpec{{
-			Decl: &typesig.SigSpec{TypeName: symbol.New("T")},
-			Def: &pooldesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: pooldesctype.OneSpec{}},
-		}},
-		Terms: []pooldesc.TermSpec{{
-			Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}},
-			Def: &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}},
-		}},
+		Types: []pooldesc.TypeSpec{
+			{Decl: &typesig.SigSpec{TypeName: symbol.New("T")}, Def: &pooldesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: pooldesctype.OneSpec{}}},
+			{Decl: &typesig.SigSpec{TypeName: symbol.New("DeclaredOnly")}},
+			{Def: &pooldesctype.DefSpec{TypeName: symbol.New("DefinedOnly"), TypeExpr: pooldesctype.OneSpec{}}},
+		},
+		Terms: []pooldesc.TermSpec{
+			{Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}, Def: &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}},
+			{Decl: &termsig.SigSpec{TermName: symbol.New("DeclarationOnly"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}},
+			{Def: &pooldescterm.DefSpec{TermName: symbol.New("DefinitionOnly"), TermExpr: pooldescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}},
+		},
 	}}
 }
 

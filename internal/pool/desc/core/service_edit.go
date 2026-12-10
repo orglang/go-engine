@@ -142,6 +142,7 @@ func sameImports(a, b []descimp.VarRec) bool {
 func (s *service) editType(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, spec TypeSpec) (bool, error) {
 	name, ok := typeSpecName(spec)
 	if !ok { return false, errors.New("Type edit has neither Declaration nor Definition") }
+	if err := s.ensureNameDoesNotShadowAlias(ctx, conn, root, name); err != nil { return false, err }
 	qn := descroot.TypeQN(namespace, name)
 	if _, err := s.termRepo.GetTermByQN(ctx, conn, qn); err == nil { return false, fmt.Errorf("Type and Term names must be unique: %s", uniqsym.ConvertToString(qn)) } else if !errors.Is(err, descterm.ErrTermMissing) { return false, err }
 	rec, err := s.typeRepo.GetTypeByQN(ctx, conn, qn)
@@ -190,6 +191,7 @@ func typeSpecName(spec TypeSpec) (symbol.ADT, bool) {
 func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, spec TermSpec) (bool, error) {
 	name, ok := termSpecName(spec)
 	if !ok { return false, errors.New("Term edit has neither Declaration nor Definition") }
+	if err := s.ensureNameDoesNotShadowAlias(ctx, conn, root, name); err != nil { return false, err }
 	qn := namespace.New(name)
 	if _, err := s.typeRepo.GetTypeByQN(ctx, conn, qn); err == nil { return false, fmt.Errorf("Type and Term names must be unique: %s", uniqsym.ConvertToString(qn)) } else if !errors.Is(err, desctype.ErrTypeMissing) { return false, err }
 	rec, err := s.termRepo.GetTermByQN(ctx, conn, qn)
@@ -265,3 +267,14 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 	return termsig.NewSigRec(spec.TermName, values, liab)
 }
 
+
+func (s *service) ensureNameDoesNotShadowAlias(ctx context.Context, conn tx.Conn, root descroot.RootRec, name symbol.ADT) error {
+	imports, err := s.importRepo.GetVarRecsByImporter(ctx, conn, root.RootPtr)
+	if err != nil { return err }
+	for _, item := range imports {
+		if item.AliasQN.Sym() == name {
+			return fmt.Errorf("local Type or Term name %q conflicts with an import alias", name)
+		}
+	}
+	return nil
+}

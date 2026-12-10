@@ -13,15 +13,14 @@ import (
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 )
 
-// Adapter
 type daoPgx struct{ log *slog.Logger }
 
-// for compilation purposes
 func newRepo() execeval.Repo { return new(daoPgx) }
 
 func NewDaoPgx(log *slog.Logger) execeval.Repo {
@@ -31,10 +30,15 @@ func NewDaoPgx(log *slog.Logger) execeval.Repo {
 
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRec) error {
 	dto := DataFromEvalRec(rec)
+	dto.TermQN = uniqsym.ConvertToString(rec.TermQN)
 	refAttr := slog.Any("ref", rec.RootRef)
 	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.ExecID, dto.ExecRN, dto.LiabMode)
 	if err != nil {
 		dao.log.Error("query execution failed", refAttr)
+		return err
+	}
+	if _, err := conn.Pgx.Exec(ctx, insertImplBind, dto.TermQN, dto.ExecID); err != nil {
+		dao.log.Error("implementation binding insertion failed", refAttr, slog.String("sql", insertImplBind), slog.Any("error", err))
 		return err
 	}
 	dao.log.Log(ctx, lf.LevelTrace, "insertion succeed", slog.Any("dto", dto))
@@ -78,7 +82,6 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 		dao.log.Error("conversion failed")
 		return err
 	}
-	// Append channel state to the process execution's versioned variables.
 	varReq := pgx.Batch{}
 	for _, variable := range dto.LinearVars {
 		if !variable.ExecRN.Valid {
@@ -88,9 +91,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 	}
 	if varReq.Len() > 0 {
 		varRes := conn.Pgx.SendBatch(ctx, &varReq)
-		defer func() {
-			err = errors.Join(err, varRes.Close())
-		}()
+		defer func() { err = errors.Join(err, varRes.Close()) }()
 		for _, variable := range dto.LinearVars {
 			if _, err = varRes.Exec(); err != nil {
 				dao.log.Error("execution-variable insertion failed", slog.Any("dto", variable))
@@ -98,19 +99,13 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 			}
 		}
 	}
-	// execs
 	execReq := pgx.Batch{}
 	for _, dto := range dto.ExecRefs {
-		args := pgx.NamedArgs{
-			"exec_id": dto.ExecID,
-			"exec_rn": dto.ExecRN,
-		}
+		args := pgx.NamedArgs{"exec_id": dto.ExecID, "exec_rn": dto.ExecRN}
 		execReq.Queue(updateExec, args)
 	}
 	execRes := conn.Pgx.SendBatch(ctx, &execReq)
-	defer func() {
-		err = errors.Join(err, execRes.Close())
-	}()
+	defer func() { err = errors.Join(err, execRes.Close()) }()
 	for _, dto := range dto.ExecRefs {
 		ct, execErr := execRes.Exec()
 		if execErr != nil {
@@ -125,6 +120,31 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 	dao.log.Debug("update succeed")
 	return nil
 }
+
+func (dao *daoPgx) ListRefsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootRef, error) {
+	rows, err := conn.Pgx.Query(ctx, selectExecRefsByTermID, termID.String())
+	if err != nil {
+		dao.log.ErrorContext(ctx, "execution reference query failed", slog.Any("term_id", termID), slog.Any("error", err))
+		return nil, err
+	}
+	defer rows.Close()
+	dtos, err := pgx.CollectRows(rows, pgx.RowToStructByName[execRootRefRow])
+	if err != nil {
+		dao.log.ErrorContext(ctx, "execution reference scan failed", slog.Any("term_id", termID), slog.Any("error", err))
+		return nil, err
+	}
+	refs := make([]execroot.RootRef, 0, len(dtos))
+	for _, dto := range dtos {
+		execID, convertErr := identity.ConvertFromString(dto.ExecID)
+		if convertErr != nil {
+			return nil, convertErr
+		}
+		refs = append(refs, execroot.RootRef{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
+	}
+	return refs, nil
+}
+
+var _ execeval.Repo = (*daoPgx)(nil)
 
 func errOptimisticUpdate(got seqnum.ADT) error {
 	return fmt.Errorf("entity concurrent modification: got revision %v", got)

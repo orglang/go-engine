@@ -188,8 +188,8 @@ func procSigSpecToGenerated(sig typesig.SigRec) webapi.ProcTypeSigSpec {
 	}
 	return webapi.ProcTypeSigSpec{TypeName: symbol.ConvertToString(sig.TypeName), Vars: vars}
 }
-func descRefToGenerated(ref descroot.RootPtr) webapi.AnyDescRootRef {
-	return webapi.AnyDescRootRef{DescId: identity.ConvertToString(ref.DescID), DescRn: seqnum.ConvertToInt(ref.DescRN)}
+func descRefToGenerated(rootPtr descroot.RootPtr) webapi.AnyDescRootRef {
+	return webapi.AnyDescRootRef{DescId: identity.ConvertToString(rootPtr.DescID), DescRn: seqnum.ConvertToInt(rootPtr.DescRN)}
 }
 func typeOperationError(err error) error {
 	switch {

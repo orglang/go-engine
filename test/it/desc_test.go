@@ -64,6 +64,37 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	procNoop, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procNS, DescRN: procPtr.DescRN}, procSpec)
 	require.NoError(t, err)
 	require.Equal(t, procPtr, procNoop)
+	var procTypeBefore procdesctype.TypeRec
+	var procTermBefore procdescterm.TermRec
+	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		procTypeBefore, readErr = procTypes.GetTypeByQN(ctx, conn, descroot.TypeQN(procNS, symbol.New("T")))
+		if readErr != nil { return readErr }
+		procTermBefore, readErr = procTerms.GetTermByQN(ctx, conn, procNS.New(symbol.New("run")))
+		return readErr
+	})
+	require.NoError(t, err)
+	procRenamedNS, err := uniqsym.ConvertFromString("org.test.proc_aggregate_renamed")
+	require.NoError(t, err)
+	procRenamed, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procNS, DescRN: procPtr.DescRN}, procdesc.DescSpec{
+		Decl: &descroot.DeclSpec{DescNS: procRenamedNS},
+	})
+	require.NoError(t, err)
+	require.Equal(t, procPtr.DescID, procRenamed.DescID)
+	require.Equal(t, procPtr.DescRN.Next(), procRenamed.DescRN)
+	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		var typeAfter procdesctype.TypeRec
+		var termAfter procdescterm.TermRec
+		typeAfter, readErr = procTypes.GetTypeByQN(ctx, conn, descroot.TypeQN(procRenamedNS, symbol.New("T")))
+		if readErr != nil { return readErr }
+		termAfter, readErr = procTerms.GetTermByQN(ctx, conn, procRenamedNS.New(symbol.New("run")))
+		if readErr != nil { return readErr }
+		require.Equal(t, procTypeBefore.TypeID, typeAfter.TypeID)
+		require.Equal(t, procTermBefore.TermID, termAfter.TermID)
+		return nil
+	})
+	require.NoError(t, err)
 
 	poolTypes := pooldesctypeadapter.NewrepoPgx(logger)
 	poolTerms := pooldesctermadapter.NewRepoPgx(logger)
@@ -82,7 +113,37 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	poolNoop, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolNS, DescRN: poolPtr.DescRN}, poolSpec)
 	require.NoError(t, err)
 	require.Equal(t, poolPtr, poolNoop)
-
+	var poolTypeBefore pooldesctype.TypeRec
+	var poolTermBefore pooldescterm.TermRec
+	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		poolTypeBefore, readErr = poolTypes.GetTypeByQN(ctx, conn, descroot.TypeQN(poolNS, symbol.New("T")))
+		if readErr != nil { return readErr }
+		poolTermBefore, readErr = poolTerms.GetTermByQN(ctx, conn, poolNS.New(symbol.New("run")))
+		return readErr
+	})
+	require.NoError(t, err)
+	poolRenamedNS, err := uniqsym.ConvertFromString("org.test.pool_aggregate_renamed")
+	require.NoError(t, err)
+	poolRenamed, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolNS, DescRN: poolPtr.DescRN}, pooldesc.DescSpec{
+		Decl: &descroot.DeclSpec{DescNS: poolRenamedNS},
+	})
+	require.NoError(t, err)
+	require.Equal(t, poolPtr.DescID, poolRenamed.DescID)
+	require.Equal(t, poolPtr.DescRN.Next(), poolRenamed.DescRN)
+	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
+		var readErr error
+		var typeAfter pooldesctype.TypeRec
+		var termAfter pooldescterm.TermRec
+		typeAfter, readErr = poolTypes.GetTypeByQN(ctx, conn, descroot.TypeQN(poolRenamedNS, symbol.New("T")))
+		if readErr != nil { return readErr }
+		termAfter, readErr = poolTerms.GetTermByQN(ctx, conn, poolRenamedNS.New(symbol.New("run")))
+		if readErr != nil { return readErr }
+		require.Equal(t, poolTypeBefore.TypeID, typeAfter.TypeID)
+		require.Equal(t, poolTermBefore.TermID, termAfter.TermID)
+		return nil
+	})
+	require.NoError(t, err)
 }
 
 func procAggregateSpec() procdesc.DescSpec {

@@ -61,7 +61,11 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	if err != nil {
 		return stopAfterError(application, err)
 	}
-	if err := registerAPIRoutes(server, handler, diagnosticMode(injector)); err != nil {
+	routeMiddleware := func(next http.Handler) http.Handler { return next }
+	if diagnosticMode(injector) {
+		routeMiddleware = diagnostic.Middleware
+	}
+	if err := registerAPIRoutes(server, handler, routeMiddleware); err != nil {
 		return stopAfterError(application, err)
 	}
 
@@ -90,16 +94,12 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	return application, nil
 }
 
-func registerAPIRoutes(server *http.ServeMux, handler ogenapi.Handler, diagnosticEnabled bool) error {
+func registerAPIRoutes(server *http.ServeMux, handler ogenapi.Handler, middleware func(http.Handler) http.Handler) error {
 	ogenServer, err := ogenapi.NewServer(handler, ogenapi.WithErrorHandler(ogenErrorHandler))
 	if err != nil {
 		return err
 	}
-	var route http.Handler = ogenServer
-	if diagnosticEnabled {
-		route = diagnostic.Middleware(route)
-	}
-	server.Handle("/api/v1/", route)
+	server.Handle("/api/v1/", middleware(ogenServer))
 	return nil
 }
 

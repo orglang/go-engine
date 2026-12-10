@@ -4,8 +4,6 @@ import (
 	"context"
 	"errors"
 	"net/http"
-	"net/http/httptest"
-	"strings"
 
 	"orglang/go-engine/internal/lib/diagnostic"
 
@@ -30,10 +28,6 @@ func ogenErrorHandler(ctx context.Context, w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	// Delegate status and public detail selection to ogen, then normalize its
-	// response into RFC 9457 without changing the existing status mapping.
-	response := httptest.NewRecorder()
-	ogenerrors.DefaultErrorHandler(ctx, response, r, err)
-	detail := strings.TrimSpace(response.Body.String())
-	diagnostic.WriteProblem(w, r, response.Code, detail)
+	// Keep ogen's status mapping while writing the error directly as RFC 9457.
+	diagnostic.WriteProblem(w, r, ogenerrors.ErrorCode(err), err.Error())
 }

@@ -15,8 +15,8 @@ import (
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
-func procDescRefToOgen(rootPtr descroot.RootPtr) ogenapi.AnyDescRootRef {
-	return ogenapi.AnyDescRootRef{
+func procDescRefToOgen(rootPtr descroot.RootPtr) ogenapi.AnyDescRootPtr {
+	return ogenapi.AnyDescRootPtr{
 		DescID: ogenapi.AnyIdentity(identity.ConvertToString(rootPtr.DescID)),
 		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(rootPtr.DescRN)),
 	}

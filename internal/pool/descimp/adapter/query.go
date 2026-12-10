@@ -70,7 +70,9 @@ JOIN pool_desc_binds alias
 WHERE imp.importer_desc_id = $1
 ORDER BY alias.bind_qn
 	`
-	replaceVarRecsByImporterQuery = `
+)
+
+const replaceVarRecsByImporterQuery = `
 WITH deleted AS (
 	DELETE FROM pool_desc_imports WHERE importer_desc_id = $1 RETURNING import_id
 )

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"orglang/go-engine/internal/adt/descimp/core"
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/diagnostic"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"

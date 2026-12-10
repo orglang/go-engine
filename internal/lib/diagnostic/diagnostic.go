@@ -77,7 +77,7 @@ func (e spanExporter) ExportSpans(_ context.Context, spans []sdktrace.ReadOnlySp
 			Attributes: make(map[string]string),
 		}
 		for _, attr := range source.Attributes() {
-			item.Attributes[string(attr.Key)] = truncate(attr.Value.Emit(), 1024)
+			item.Attributes[string(attr.Key)] = truncate(attr.Value.String(), 1024)
 		}
 		for _, event := range source.Events() {
 			if len(item.Events) >= maxEventsPerSpan {
@@ -85,7 +85,7 @@ func (e spanExporter) ExportSpans(_ context.Context, spans []sdktrace.ReadOnlySp
 			}
 			attributes := make(map[string]string)
 			for _, attr := range event.Attributes {
-				attributes[string(attr.Key)] = truncate(attr.Value.Emit(), 1024)
+				attributes[string(attr.Key)] = truncate(attr.Value.String(), 1024)
 			}
 			item.Events = append(item.Events, Event{
 				Name:       event.Name,

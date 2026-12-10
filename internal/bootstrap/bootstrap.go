@@ -12,6 +12,7 @@ import (
 	apihandler "orglang/go-engine/internal/app/web/api/handler"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/internal/lib/db"
+	"orglang/go-engine/internal/lib/diagnostic"
 	"orglang/go-engine/internal/lib/kv"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
@@ -60,7 +61,7 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	if err != nil {
 		return stopAfterError(application, err)
 	}
-	if err := registerAPIRoutes(server, handler); err != nil {
+	if err := registerAPIRoutes(server, handler, diagnosticMode(injector)); err != nil {
 		return stopAfterError(application, err)
 	}
 
@@ -89,15 +90,35 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	return application, nil
 }
 
-func registerAPIRoutes(server *http.ServeMux, handler ogenapi.Handler) error {
+func registerAPIRoutes(server *http.ServeMux, handler ogenapi.Handler, diagnosticEnabled bool) error {
 	ogenServer, err := ogenapi.NewServer(handler, ogenapi.WithErrorHandler(ogenErrorHandler))
 	if err != nil {
 		return err
 	}
-	server.Handle("/api/v1/", ogenServer)
+	server.Handle("/api/v1/", diagnostic.Middleware(diagnosticEnabled, ogenServer))
 	return nil
 }
 
 func stopAfterError(application *app.App, cause error) (*app.App, error) {
 	return nil, errors.Join(cause, application.Stop(context.Background()))
+}
+
+type diagnosticConfig struct {
+	Protocol struct {
+		HTTP struct {
+			DiagnosticMode bool `mapstructure:"diagnostic_mode"`
+		} `mapstructure:"http"`
+	} `mapstructure:"protocol"`
+}
+
+func diagnosticMode(injector do.Injector) bool {
+	loader, err := do.Invoke[kv.Loader](injector)
+	if err != nil {
+		return false
+	}
+	var config diagnosticConfig
+	if err := loader.Load("exchange", &config); err != nil {
+		return false
+	}
+	return config.Protocol.HTTP.DiagnosticMode
 }

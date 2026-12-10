@@ -30,18 +30,18 @@ func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		if err := s.descRootRepo.TouchRef(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
-		root.DescRef.DescRN = rootPtr.DescRN.Next()
+		root.RootPtr.DescRN = rootPtr.DescRN.Next()
 		typeQN := descroot.TypeQN(root.DescNS, sigRec.TypeName)
 		typeRec, err := s.typeRepo.GetTypeByQN(txCtx, conn, typeQN)
 		if err != nil {
 			if !errors.Is(err, ErrTypeMissing) {
 				return err
 			}
-			typeRec = TypeRec{RootPtr: root.DescRef, TypeID: identity.New(), TypeQN: typeQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			typeRec = TypeRec{RootPtr: root.RootPtr, TypeID: identity.New(), TypeQN: typeQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if err := s.typeRepo.AddType(txCtx, conn, typeRec); err != nil {
 				return err
 			}
-		} else if typeRec.DescID != root.DescRef.DescID {
+		} else if typeRec.DescID != root.RootPtr.DescID {
 			return fmt.Errorf("%w: %v belongs to another description", ErrTypeMissing, typeQN)
 		}
 		if !typeRec.SigCK.IsEmpty() {
@@ -50,7 +50,7 @@ func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		if err := s.sigRepo.AddSig(txCtx, conn, sigCK, sigRec); err != nil {
 			return err
 		}
-		createdRef = TypeRef{RootPtr: root.DescRef, TypeID: typeRec.TypeID}
+		createdRef = TypeRef{RootPtr: root.RootPtr, TypeID: typeRec.TypeID}
 		if err := s.decRepo.SaveDec(txCtx, conn, DecRec{RootPtr: createdRef.RootPtr, TypeID: createdRef.TypeID, TypeQN: typeQN, SigCK: sigCK}); err != nil {
 			return fmt.Errorf("save Type Declaration: %w", err)
 		}

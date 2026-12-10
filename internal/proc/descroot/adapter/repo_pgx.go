@@ -83,14 +83,14 @@ func (dao *daoPgx) GetRecByNS(ctx context.Context, conn tx.Conn, descNS uniqsym.
 	}, nil
 }
 
-func (dao *daoPgx) TouchRef(ctx context.Context, conn tx.Conn, ref descroot.RootPtr) error {
-	tag, err := conn.Pgx.Exec(ctx, touchRootRefQuery, ref.DescID.String(), int64(ref.DescRN))
+func (dao *daoPgx) TouchRef(ctx context.Context, conn tx.Conn, rootPtr descroot.RootPtr) error {
+	tag, err := conn.Pgx.Exec(ctx, touchRootRefQuery, rootPtr.DescID.String(), int64(rootPtr.DescRN))
 	if err != nil {
-		dao.log.Error("query execution failed", slog.Any("ref", ref), slog.Any("error", err))
+		dao.log.Error("query execution failed", slog.Any("rootPtr", rootPtr), slog.Any("error", err))
 		return err
 	}
 	if tag.RowsAffected() == 0 {
-		return fmt.Errorf("%w: %v", descroot.ErrConcurrentModification, ref)
+		return fmt.Errorf("%w: %v", descroot.ErrConcurrentModification, rootPtr)
 	}
 	return nil
 }

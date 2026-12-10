@@ -17,7 +17,7 @@ type RootPtr struct {
 
 // RootRec contains the persisted Description root reference and its namespace.
 type RootRec struct {
-	DescRef RootPtr
+	RootPtr RootPtr
 	DescNS  uniqsym.ADT
 }
 

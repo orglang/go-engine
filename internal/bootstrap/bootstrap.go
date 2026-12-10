@@ -3,6 +3,7 @@ package bootstrap
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 
 	"github.com/samber/do/v2"
@@ -61,9 +62,9 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 	if err != nil {
 		return stopAfterError(application, err)
 	}
-	routeMiddleware := func(next http.Handler) http.Handler { return next }
-	if diagnosticMode(injector) {
-		routeMiddleware = diagnostic.Middleware
+	routeMiddleware, err := diagnosticMiddleware(injector)
+	if err != nil {
+		return stopAfterError(application, err)
 	}
 	if err := registerAPIRoutes(server, handler, routeMiddleware); err != nil {
 		return stopAfterError(application, err)
@@ -108,25 +109,25 @@ func stopAfterError(application *app.App, cause error) (*app.App, error) {
 }
 
 type diagnosticConfig struct {
-	Protocol diagnosticProtocolConfig `mapstructure:"protocol"`
+	Level diagnostic.Level `mapstructure:"level"`
 }
 
-type diagnosticProtocolConfig struct {
-	HTTP diagnosticHTTPConfig `mapstructure:"http"`
-}
-
-type diagnosticHTTPConfig struct {
-	DiagnosticMode bool `mapstructure:"diagnostic_mode"`
-}
-
-func diagnosticMode(injector do.Injector) bool {
+func diagnosticMiddleware(injector do.Injector) (func(http.Handler) http.Handler, error) {
 	loader, err := do.Invoke[kv.Loader](injector)
 	if err != nil {
-		return false
+		return nil, fmt.Errorf("resolve diagnostic configuration loader: %w", err)
 	}
 	var config diagnosticConfig
-	if err := loader.Load("exchange", &config); err != nil {
-		return false
+	if err := loader.Load("diagnostic", &config); err != nil {
+		return nil, fmt.Errorf("load diagnostic configuration: %w", err)
 	}
-	return config.Protocol.HTTP.DiagnosticMode
+	if config.Level == "" {
+		config.Level = diagnostic.LevelOff
+	}
+	if !config.Level.Valid() {
+		return nil, fmt.Errorf("diagnostic.level: unsupported value %q (want off, info, or debug)", config.Level)
+	}
+	return func(next http.Handler) http.Handler {
+		return diagnostic.MiddlewareWithLevel(config.Level, next)
+	}, nil
 }

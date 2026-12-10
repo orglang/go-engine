@@ -113,10 +113,10 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if gotDesc.DescRef.DescID == "" {
+	if gotDesc.DescPtr.DescID == "" {
 		t.Fatal("create pool description: empty desc_id")
 	}
-	wantDesc := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescRef(pool.WithDescRN(1))))
+	wantDesc := pool.NewDescResp(pool.WithDescRespPtr(pool.NewDescPtr(pool.WithDescRN(1))))
 	if diff := cmp.Diff(wantDesc, gotDesc, gotDesc.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool description mismatch (-want +got):\n%s", diff)
 	}
@@ -124,8 +124,8 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDecl, err := s.api.CreatePoolTypeDeclaration(
 		t.Context(),
-		gotDesc.DescRef.DescID,
-		&harness.CreatePoolTypeDeclarationParams{Rn: gotDesc.DescRef.DescRN},
+		gotDesc.DescPtr.DescID,
+		&harness.CreatePoolTypeDeclarationParams{Rn: gotDesc.DescPtr.DescRN},
 		harness.CreatePoolTypeDeclarationJSONRequestBody{Spec: harness.PoolTypeSigSpec{TypeName: typeName, Vars: []harness.AnyTypeVarSpec{}}},
 	)
 	if err != nil {
@@ -141,8 +141,8 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
-		gotDesc.DescRef.DescID,
-		&harness.CreatePoolTypeDefinitionParams{Rn: gotDesc.DescRef.DescRN + 1},
+		gotDesc.DescPtr.DescID,
+		&harness.CreatePoolTypeDefinitionParams{Rn: gotDesc.DescPtr.DescRN + 1},
 		harness.CreatePoolTypeDefinitionJSONRequestBody{Spec: genSpec},
 	)
 	if err != nil {
@@ -155,10 +155,10 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if gotTypeDef.TypeID == "" || gotTypeDef.DescRef.DescID == "" {
+	if gotTypeDef.TypeID == "" || gotTypeDef.DescPtr.DescID == "" {
 		t.Fatal("create pool type definition: empty generated identifier")
 	}
-	wantTypeDef := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescRef(pool.WithDescRN(3))))
+	wantTypeDef := pool.NewTypeDefResp(pool.WithTypeDefRespPtr(pool.NewDescPtr(pool.WithDescRN(3))))
 	if diff := cmp.Diff(wantTypeDef, gotTypeDef, gotTypeDef.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool type definition mismatch (-want +got):\n%s", diff)
 	}
@@ -169,8 +169,8 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDecl, err := s.api.CreatePoolTermDeclaration(
 		t.Context(),
-		gotDesc.DescRef.DescID,
-		&harness.CreatePoolTermDeclarationParams{Rn: gotTypeDef.DescRef.DescRN},
+		gotDesc.DescPtr.DescID,
+		&harness.CreatePoolTermDeclarationParams{Rn: gotTypeDef.DescPtr.DescRN},
 		harness.CreatePoolTermDeclarationJSONRequestBody{
 			TermName: termName,
 			LiabVar:  harness.AnyTermVarSpec{CommPh: liabPH, TypeQn: typeName},
@@ -189,10 +189,10 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if gotDecl.TermID == "" || gotDecl.DescRef.DescID == "" {
+	if gotDecl.TermID == "" || gotDecl.DescPtr.DescID == "" {
 		t.Fatal("create pool declaration: empty generated identifier")
 	}
-	wantDecl := pool.NewTermDeclResp(pool.WithTermDeclRespRef(pool.NewDescRef(pool.WithDescRN(4))))
+	wantDecl := pool.NewTermDeclResp(pool.WithTermDeclRespPtr(pool.NewDescPtr(pool.WithDescRN(4))))
 	if diff := cmp.Diff(wantDecl, gotDecl, gotDecl.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool declaration mismatch (-want +got):\n%s", diff)
 	}

@@ -166,4 +166,4 @@ type. The `diagnostics` extension is omitted unless application configuration
 explicitly enables HTTP diagnostic mode. Its span `parentIndex` refers to an
 entry in the same diagnostics array; trace and span IDs are not public fields.
 
-Successful operation responses are wrapped in the operation-specific Ogen response type; RFC 9457 errors share the `ProblemDetailsResponse` alternative.
+RFC 9457 errors are emitted by the shared Ogen error handler, preserving the existing successful-response handler signatures.

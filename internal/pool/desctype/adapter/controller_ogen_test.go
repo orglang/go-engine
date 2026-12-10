@@ -20,19 +20,19 @@ type poolTypeAPISpy struct {
 	desctype.API
 	createdNamespace uniqsym.ADT
 	createdSignature typesig.SigSpec
-	createdTypeRef   desctype.TypeRef
+	createdTypePtr   desctype.TypePtr
 	definitionSnap   desctype.DefSnap
 }
 
 func (s *poolTypeAPISpy) CreateDesc(_ context.Context, namespace uniqsym.ADT) (descroot.RootPtr, error) {
 	s.createdNamespace = namespace
-	return s.createdTypeRef.RootPtr, nil
+	return s.createdTypePtr.RootPtr, nil
 }
 
-func (s *poolTypeAPISpy) CreateDec(_ context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (desctype.TypeRef, error) {
+func (s *poolTypeAPISpy) CreateDec(_ context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (desctype.TypePtr, error) {
 	s.createdSignature = spec
-	s.createdTypeRef.RootPtr = ref
-	return s.createdTypeRef, nil
+	s.createdTypePtr.RootPtr = ref
+	return s.createdTypePtr, nil
 }
 
 func (s *poolTypeAPISpy) RetrieveDefSnapByID(context.Context, identity.ADT) (desctype.DefSnap, error) {
@@ -63,7 +63,7 @@ func TestOgenTypeSigToCore(t *testing.T) {
 }
 
 func TestControllerOgenCreatePoolDescriptionUsesOgenDTO(t *testing.T) {
-	api := &poolTypeAPISpy{createdTypeRef: desctype.TypeRef{RootPtr: descroot.RootPtr{DescID: identity.New(), DescRN: seqnum.ADT(1)}}}
+	api := &poolTypeAPISpy{createdTypePtr: desctype.TypePtr{RootPtr: descroot.RootPtr{DescID: identity.New(), DescRN: seqnum.ADT(1)}}}
 	handler := newPoolTypeController(api)
 
 	got, err := handler.CreatePoolDescription(context.Background(), &ogenapi.PoolCreateDescriptionRequest{
@@ -75,7 +75,7 @@ func TestControllerOgenCreatePoolDescriptionUsesOgenDTO(t *testing.T) {
 	if uniqsym.ConvertToString(api.createdNamespace) != "acme.finance" {
 		t.Fatalf("CreateDesc() namespace = %q", uniqsym.ConvertToString(api.createdNamespace))
 	}
-	if got.DescRef.DescID != ogenapi.AnyIdentity(identity.ConvertToString(api.createdTypeRef.DescID)) {
+	if got.DescRef.DescID != ogenapi.AnyIdentity(identity.ConvertToString(api.createdTypePtr.DescID)) {
 		t.Fatalf("unexpected description reference: %#v", got.DescRef)
 	}
 }
@@ -84,7 +84,7 @@ func TestControllerOgenCreatePoolTypeDeclarationUsesOgenDTO(t *testing.T) {
 	descID := identity.New()
 	typeID := identity.New()
 	rootPtr := descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(4)}
-	api := &poolTypeAPISpy{createdTypeRef: desctype.TypeRef{RootPtr: rootPtr, TypeID: typeID}}
+	api := &poolTypeAPISpy{createdTypePtr: desctype.TypePtr{RootPtr: rootPtr, TypeID: typeID}}
 	handler := newPoolTypeController(api)
 
 	got, err := handler.CreatePoolTypeDeclaration(context.Background(), &ogenapi.PoolCreateTypeDeclarationRequest{
@@ -114,7 +114,7 @@ func TestControllerOgenGetPoolTypeDefinitionUsesOgenDTO(t *testing.T) {
 	rootPtr := descroot.RootPtr{DescID: identity.New(), DescRN: seqnum.ADT(7)}
 	api := &poolTypeAPISpy{definitionSnap: desctype.DefSnap{
 		DefRec: desctype.DefRec{
-			TypeRef: desctype.TypeRef{RootPtr: rootPtr, TypeID: typeID},
+			TypePtr: desctype.TypePtr{RootPtr: rootPtr, TypeID: typeID},
 		},
 		TypeExpr: desctype.OneSpec{},
 	}}

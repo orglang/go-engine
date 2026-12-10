@@ -19,6 +19,7 @@ import (
 )
 
 func ogenErrorHandler(ctx context.Context, w http.ResponseWriter, r *http.Request, err error) {
+	r = r.WithContext(ctx)
 	diagnostic.RecordError(ctx, err)
 	if errors.Is(err, descroot.ErrConcurrentModification) ||
 		errors.Is(err, pooldescterm.ErrAlreadyExists) ||

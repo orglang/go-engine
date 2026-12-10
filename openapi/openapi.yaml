@@ -1230,12 +1230,12 @@ components:
       type: object
       required:
         - proc_term_id
-        - proc_desc_ref
+        - proc_desc_ptr
         - proc_exec_refs
       properties:
         proc_term_id:
           $ref: '#/components/schemas/Any.Identity'
-        proc_desc_ref:
+        proc_desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
         proc_exec_refs:
           type: array

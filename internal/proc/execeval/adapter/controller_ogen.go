@@ -34,7 +34,7 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	}
 }
 
-func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi.GetProcessExecutionParams) (result *ogenapi.ProcExecSnap, err error) {
+func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi.GetProcessExecutionParams) (result ogenapi.GetProcessExecutionRes, err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "process.execution.get")
 	defer func() { end(err) }()
 	diagnostic.SetAttribute(ctx, "execution.id", string(params.ID))

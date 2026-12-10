@@ -25,6 +25,14 @@ func (resolveDescImpRepo) GetVarRecByAliasQN(context.Context, tx.Conn, uniqsym.A
 	panic("unexpected GetVarRecByAliasQN")
 }
 
+func (resolveDescImpRepo) GetVarRecsByImporter(context.Context, tx.Conn, descroot.RootPtr) ([]descimp.VarRec, error) {
+	panic("unexpected GetVarRecsByImporter")
+}
+
+func (resolveDescImpRepo) ReplaceVarRecs(context.Context, tx.Conn, descroot.RootPtr, []descimp.VarRec) error {
+	panic("unexpected ReplaceVarRecs")
+}
+
 func (r resolveDescImpRepo) GetImporteeRootRecByAliasQN(_ context.Context, _ tx.Conn, aliasQN uniqsym.ADT) (descroot.RootRec, error) {
 	if aliasQN.Equal(r.aliasQN) {
 		return r.importeeRoot, nil

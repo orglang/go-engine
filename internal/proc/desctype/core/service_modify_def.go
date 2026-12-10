@@ -24,7 +24,7 @@ func (s *service) ModifyDef(ctx context.Context, expectedRootPtr descroot.RootPt
 		spec ExprSpec
 	}
 	current, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (currentState, error) {
-		rec, e := s.defRepo.GetDefByRef(txCtx, conn, TypeRef{RootPtr: expectedRootPtr, TypeID: id})
+		rec, e := s.defRepo.GetDefByPtr(txCtx, conn, TypePtr{RootPtr: expectedRootPtr, TypeID: id})
 		if e != nil {
 			return currentState{}, e
 		}
@@ -45,7 +45,7 @@ func (s *service) ModifyDef(ctx context.Context, expectedRootPtr descroot.RootPt
 	}
 	var updated DefRec
 	err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if e := s.descRootRepo.TouchRef(txCtx, conn, expectedRootPtr); e != nil {
+		if e := s.descRootRepo.TouchPtr(txCtx, conn, expectedRootPtr); e != nil {
 			return e
 		}
 		if e := s.exprRepo.AddExpr(txCtx, conn, spec); e != nil {

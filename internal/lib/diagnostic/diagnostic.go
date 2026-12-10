@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	maxSpans = 64
+	maxSpans = 63
 	maxEventsPerSpan = 32
 	maxSerializedBytes = 64 << 10
 )
@@ -87,11 +87,19 @@ func StartRequest(ctx context.Context, name string) (context.Context, *Recorder)
 	return context.WithValue(ctx, recorderKey{}, recorder), recorder
 }
 
-func StartSpan(ctx context.Context, name string) (context.Context, func()) {
+func StartSpan(ctx context.Context, name string) (context.Context, func(error)) {
 	recorder := RecorderFromContext(ctx)
-	if recorder == nil { return ctx, func() {} }
+	if recorder == nil {
+		return ctx, func(error) {}
+	}
 	ctx, span := recorder.provider.Tracer("orglang/go-engine").Start(ctx, name)
-	return ctx, span.End
+	return ctx, func(err error) {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, err.Error())
+		}
+		span.End()
+	}
 }
 
 func RecorderFromContext(ctx context.Context) *Recorder {

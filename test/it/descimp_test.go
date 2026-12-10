@@ -64,7 +64,7 @@ func TestDescriptionImports(t *testing.T) {
 		procImporterNS, descNS, "shared",
 	)
 	require.Equal(t, procSourceRef.DescID, procImport.ImporteePtr.DescID)
-	require.Equal(t, seqnum.Zero, procImport.ImporteePtr.DescRN)
+	require.Equal(t, seqnum.One, procImport.ImporteePtr.DescRN)
 	require.True(t, procImport.DescNS.Equal(descNS))
 	// Live imports resolve the current revision instead of pinning the revision at creation.
 	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
@@ -108,7 +108,7 @@ func TestDescriptionImports(t *testing.T) {
 		poolImporterNS, descNS, "shared",
 	)
 	require.Equal(t, poolSourceRef.DescID, poolImport.ImporteePtr.DescID)
-	require.Equal(t, seqnum.Zero, poolImport.ImporteePtr.DescRN)
+	require.Equal(t, seqnum.One, poolImport.ImporteePtr.DescRN)
 	require.True(t, poolImport.DescNS.Equal(descNS))
 	require.Equal(t, poolImporterPtr.DescID, poolImport.ImporterPtr.DescID)
 }

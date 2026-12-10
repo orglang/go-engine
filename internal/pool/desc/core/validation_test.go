@@ -7,7 +7,7 @@ import (
 
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/typesig"
+	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
@@ -24,7 +24,7 @@ func TestDescSpecValidate(t *testing.T) {
 
 	spec := DescSpec{Def: &DefSpec{
 		Types: []TypeSpec{{Decl: &typesig.SigSpec{TypeName: symbol.New("same")}}},
-		Terms: []TermSpec{{Def: &descterm.DefSpec{TermName: symbol.New("same"), TermExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}}},
+		Terms: []TermSpec{{Def: &descterm.DefSpec{TermName: symbol.New("same"), TermExpr: descterm.ExprReleaseSpec{CommChnlPH: symbol.New("x")}}}},
 	}}
 	require.Error(t, spec.Validate())
 }

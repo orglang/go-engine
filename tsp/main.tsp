@@ -85,14 +85,14 @@ model ProblemDetailsResponse {
   @body body: ProblemDetails;
 }
 
-alias ApiResponse<T> = T | ProblemDetailsResponse;
+alias T = T | ProblemDetailsResponse;
 
 // Descriptions
 /** Submit description source text for parsing and registration. */
 @post
 @route("/descriptions")
 @extension("x-ogen-operation-group", "Program")
-op createDescription(@body source: string): ApiResponse<CreatedNoBody>;
+op createDescription(@body source: string): CreatedNoBody;
 
 // Pool Descriptions
 /** Create a Pool Description independently from its Type Definition. */
@@ -101,7 +101,7 @@ op createDescription(@body source: string): ApiResponse<CreatedNoBody>;
 @extension("x-ogen-operation-group", "Pool")
 op createPoolDescription(
   @body request: Pool.CreateDescriptionRequest,
-): ApiResponse<Created<Pool.CreateDescriptionResponse>>;
+): Created<Pool.CreateDescriptionResponse>;
 /** Add a Type Declaration to an existing Pool Description using its expected revision. */
 @post
 @route("/pools/descriptions/{descId}/type-declarations")
@@ -110,7 +110,7 @@ op createPoolTypeDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
   @body request: Pool.CreateTypeDeclarationRequest,
-): ApiResponse<Created<Pool.CreateTypeDeclarationResponse>>;
+): Created<Pool.CreateTypeDeclarationResponse>;
 @patch
 @route("/pools/types/{id}")
 @extension("x-ogen-operation-group", "Pool")
@@ -118,13 +118,13 @@ op modifyPoolTypeDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
   @body request: Pool.Type.ModifyTypeDefinitionRequest,
-): ApiResponse<Ok<Pool.Type.DefSnap>>;
+): Ok<Pool.Type.DefSnap>;
 
 /** Get a Pool Type Declaration and its signature by logical Type identity. */
 @get
 @route("/pools/types/{id}/declaration")
 @extension("x-ogen-operation-group", "Pool")
-op getPoolTypeDeclaration(@path id: Any.Identity): ApiResponse<Ok<Pool.Type.DecSnap>>;
+op getPoolTypeDeclaration(@path id: Any.Identity): Ok<Pool.Type.DecSnap>;
 
 /** Add a Type Definition to an existing Pool Description using its expected revision. */
 @post
@@ -134,7 +134,7 @@ op createPoolTypeDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
   @body request: Pool.CreateTypeDefinitionRequest,
-): ApiResponse<Created<Pool.CreateTypeDefinitionResponse>>;
+): Created<Pool.CreateTypeDefinitionResponse>;
 /** Create the initial Definition for a Term in an existing Pool Description. */
 @post
 @route("/pools/descriptions/{descId}/term-definitions")
@@ -143,7 +143,7 @@ op createPoolTermDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
   @body request: Pool.CreateTermDefinitionRequest,
-): ApiResponse<Created<Pool.CreateTermDefinitionResponse>>;
+): Created<Pool.CreateTermDefinitionResponse>;
 /** Add a Term Declaration to an existing Pool Description using its expected revision. */
 @post
 @route("/pools/descriptions/{descId}/term-declarations")
@@ -152,7 +152,7 @@ op createPoolTermDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
   @body request: Pool.CreateTermDeclarationRequest,
-): ApiResponse<Created<Pool.CreateTermDeclarationResponse>>;
+): Created<Pool.CreateTermDeclarationResponse>;
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/pools/types/{id}")
@@ -160,7 +160,7 @@ op createPoolTermDeclaration(
 op getPoolTypeDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): ApiResponse<Ok<Pool.Type.DefSnap>>;
+): Ok<Pool.Type.DefSnap>;
 
 // Process declarations and executions
 /** Get a process declaration by identity and revision. */
@@ -170,7 +170,7 @@ op getPoolTypeDefinition(
 op getProcessDeclaration(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): ApiResponse<Ok<Proc.DecSnap>>;
+): Ok<Proc.DecSnap>;
 /** Get the declaration associated with a process. */
 @get
 @route("/processes/{id}/declaration")
@@ -178,12 +178,12 @@ op getProcessDeclaration(
 op getProcessAssociatedDeclaration(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): ApiResponse<Ok<Proc.DecSnap>>;
+): Ok<Proc.DecSnap>;
 /** List execution identities associated with a process. */
 @get
 @route("/processes/{id}/executions")
 @extension("x-ogen-operation-group", "Process")
-op listProcessExecutions(@path id: Any.Identity): ApiResponse<Ok<Any.Exec.RootRef[]>>;
+op listProcessExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
 /** Get a process execution; omit rn to select the latest available revision. */
 @get
 @route("/processes/executions/{id}")
@@ -191,7 +191,7 @@ op listProcessExecutions(@path id: Any.Identity): ApiResponse<Ok<Any.Exec.RootRe
 op getProcessExecution(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): ApiResponse<Ok<Proc.ExecSnap>>;
+): Ok<Proc.ExecSnap>;
 /** Apply one step to a process execution. */
 @post
 @route("/processes/executions/{id}/steps")
@@ -199,7 +199,7 @@ op getProcessExecution(
 op stepProcessExecution(
   @path id: Any.Identity,
   @body spec: Proc.StepSpec,
-): ApiResponse<OkNoBody>;
+): OkNoBody;
 
 // Process Descriptions
 /** Create a Proc Description independently from its Type Definition. */
@@ -208,7 +208,7 @@ op stepProcessExecution(
 @extension("x-ogen-operation-group", "Process")
 op createProcDescription(
   @body request: Proc.CreateDescriptionRequest,
-): ApiResponse<Created<Proc.CreateDescriptionResponse>>;
+): Created<Proc.CreateDescriptionResponse>;
 /** Add a Type Declaration to an existing Proc Description using its expected revision. */
 @post
 @route("/procs/descriptions/{descId}/type-declarations")
@@ -217,7 +217,7 @@ op createProcessTypeDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
   @body request: Proc.CreateTypeDeclarationRequest,
-): ApiResponse<Created<Proc.CreateTypeDeclarationResponse>>;
+): Created<Proc.CreateTypeDeclarationResponse>;
 @patch
 @route("/processes/types/{id}")
 @extension("x-ogen-operation-group", "Process")
@@ -225,13 +225,13 @@ op modifyProcessTypeDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
   @body request: Proc.Type.ModifyTypeDefinitionRequest,
-): ApiResponse<Ok<Proc.Type.DefSnap>>;
+): Ok<Proc.Type.DefSnap>;
 
 /** Get a Proc Type Declaration and its signature by logical Type identity. */
 @get
 @route("/processes/types/{id}/declaration")
 @extension("x-ogen-operation-group", "Process")
-op getProcessTypeDeclaration(@path id: Any.Identity): ApiResponse<Ok<Proc.Type.DecSnap>>;
+op getProcessTypeDeclaration(@path id: Any.Identity): Ok<Proc.Type.DecSnap>;
 
 /** Add a Type Definition to an existing Proc Description using its expected revision. */
 @post
@@ -241,7 +241,7 @@ op createProcessTypeDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
   @body request: Proc.CreateTypeDefinitionRequest,
-): ApiResponse<Created<Proc.CreateTypeDefinitionResponse>>;
+): Created<Proc.CreateTypeDefinitionResponse>;
 /** Create the initial Definition for a Term in an existing Proc Description. */
 @post
 @route("/procs/descriptions/{descId}/term-definitions")
@@ -250,7 +250,7 @@ op createProcessTermDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
   @body request: Proc.CreateTermDefinitionRequest,
-): ApiResponse<Created<Proc.CreateTermDefinitionResponse>>;
+): Created<Proc.CreateTermDefinitionResponse>;
 /** Add a Term Declaration to an existing Proc Description using its expected revision. */
 @post
 @route("/procs/descriptions/{descId}/term-declarations")
@@ -259,7 +259,7 @@ op createProcessTermDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
   @body request: Proc.CreateTermDeclarationRequest,
-): ApiResponse<Created<Proc.CreateTermDeclarationResponse>>;
+): Created<Proc.CreateTermDeclarationResponse>;
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/processes/types/{id}")
@@ -267,7 +267,7 @@ op createProcessTermDeclaration(
 op getProcessTypeDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): ApiResponse<Ok<Proc.Type.DefSnap>>;
+): Ok<Proc.Type.DefSnap>;
 /** Get the current declarative term Definition; rn is reserved and currently ignored. */
 @get
 @route("/processes/{id}/definition")
@@ -275,7 +275,7 @@ op getProcessTypeDefinition(
 op getProcessDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): ApiResponse<Ok<Proc.Term.DefinitionSpec>>;
+): Ok<Proc.Term.DefinitionSpec>;
 /** Extend a process term Definition using the expected Description revision. */
 @patch
 @route("/processes/{id}/definition")
@@ -284,7 +284,7 @@ op extendProcessDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
   @body extension: Proc.Term.DefinitionSpec,
-): ApiResponse<Ok<Any.Desc.RootPtr>>;
+): Ok<Any.Desc.RootPtr>;
 
 // Pool declarations and executions
 /** Get the declaration associated with a pool. */
@@ -294,7 +294,7 @@ op extendProcessDefinition(
 op getPoolAssociatedDeclaration(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): ApiResponse<Ok<Pool.DecSnap>>;
+): Ok<Pool.DecSnap>;
 /** Get the current declarative term Definition; rn is reserved and currently ignored. */
 @get
 @route("/pools/{id}/definition")
@@ -302,7 +302,7 @@ op getPoolAssociatedDeclaration(
 op getPoolDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): ApiResponse<Ok<Pool.Term.DefinitionSpec>>;
+): Ok<Pool.Term.DefinitionSpec>;
 /** Extend a pool term Definition using the expected Description revision. */
 @patch
 @route("/pools/{id}/definition")
@@ -311,24 +311,24 @@ op extendPoolDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
   @body extension: Pool.Term.DefinitionSpec,
-): ApiResponse<Ok<Any.Desc.RootPtr>>;
+): Ok<Any.Desc.RootPtr>;
 /** List execution identities associated with a pool. */
 @get
 @route("/pools/{id}/executions")
 @extension("x-ogen-operation-group", "Pool")
-op listPoolExecutions(@path id: Any.Identity): ApiResponse<Ok<Any.Exec.RootRef[]>>;
+op listPoolExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
 /** Create a pool execution and return its identity. */
 @post
 @route("/pools/executions")
 @extension("x-ogen-operation-group", "Pool")
-op createPoolExecution(@body spec: Any.EvalSpec): ApiResponse<Created<Any.Exec.RootRef>>;
+op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.Exec.RootRef>;
 /** Apply a batch of steps to pool executions. */
 @post
 @route("/pools/executions/steps")
 @extension("x-ogen-operation-group", "Pool")
-op stepPoolExecution(@body spec: Pool.StepSpec): ApiResponse<NoContent>;
+op stepPoolExecution(@body spec: Pool.StepSpec): NoContent;
 /** Spawn a child execution from a pool execution and return its identity. */
 @post
 @route("/pools/executions/spawns")
 @extension("x-ogen-operation-group", "Pool")
-op spawnPoolExecution(@body spec: Pool.StepSpec): ApiResponse<Created<Any.Exec.RootRef>>;
+op spawnPoolExecution(@body spec: Pool.StepSpec): Created<Any.Exec.RootRef>;

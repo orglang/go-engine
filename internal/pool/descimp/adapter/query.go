@@ -5,7 +5,7 @@ const (
 INSERT INTO pool_desc_binds (bind_qn, bind_id, kind)
 VALUES ($1, $2, 4)
 	`
-	insertImportRecQuery = `
+	insertVarRecQuery = `
 INSERT INTO pool_desc_imports (
 	import_id,
 	importer_desc_id,
@@ -14,7 +14,7 @@ INSERT INTO pool_desc_imports (
 )
 VALUES ($1, $2, $3, $4)
 	`
-	selectImportRecByAliasQNQuery = `
+	selectVarRecByAliasQNQuery = `
 SELECT
 	imp.importer_desc_id,
 	importer.desc_rn,

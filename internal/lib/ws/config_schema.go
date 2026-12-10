@@ -24,6 +24,7 @@ type protocolCS struct {
 
 type httpCS struct {
 	Port int `mapstructure:"port"`
+	DiagnosticMode bool `mapstructure:"diagnostic_mode"`
 }
 
 type protoModeCS string

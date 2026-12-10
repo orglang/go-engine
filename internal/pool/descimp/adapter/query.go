@@ -79,4 +79,3 @@ WITH deleted AS (
 DELETE FROM pool_desc_binds
 WHERE kind = 4 AND bind_id IN (SELECT import_id FROM deleted)
 	`
-)

@@ -95,7 +95,10 @@ func registerAPIRoutes(server *http.ServeMux, handler ogenapi.Handler, diagnosti
 	if err != nil {
 		return err
 	}
-	server.Handle("/api/v1/", diagnostic.Middleware(diagnosticEnabled, ogenServer))
+	if diagnosticEnabled {
+		ogenServer = diagnostic.Middleware(ogenServer)
+	}
+	server.Handle("/api/v1/", ogenServer)
 	return nil
 }
 
@@ -104,11 +107,15 @@ func stopAfterError(application *app.App, cause error) (*app.App, error) {
 }
 
 type diagnosticConfig struct {
-	Protocol struct {
-		HTTP struct {
-			DiagnosticMode bool `mapstructure:"diagnostic_mode"`
-		} `mapstructure:"http"`
-	} `mapstructure:"protocol"`
+	Protocol diagnosticProtocolConfig `mapstructure:"protocol"`
+}
+
+type diagnosticProtocolConfig struct {
+	HTTP diagnosticHTTPConfig `mapstructure:"http"`
+}
+
+type diagnosticHTTPConfig struct {
+	DiagnosticMode bool `mapstructure:"diagnostic_mode"`
 }
 
 func diagnosticMode(injector do.Injector) bool {

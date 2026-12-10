@@ -42,6 +42,7 @@ jobs:
         with:
           # Keep mise-action's default key: custom keys have no restore-key fallback.
           cache: true
+          cache_tasks: true
           cache_save_post: true
 
       - name: Lock specs dependencies

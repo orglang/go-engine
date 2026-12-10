@@ -111,7 +111,7 @@ func poolTermExprFromOgen(dto *ogenapi.PoolTermExprSpec) (execeval.ExprSpec, err
 			}
 			refs[i] = execroot.RootRef{ExecID: id, ExecRN: seqnum.ADT(item.ExecRn)}
 		}
-		return execeval.SpawnSpec2{ProcTermID: termID, ProcTermRN: seqnum.ADT(v.ProcDescRef.DescRn), ProcExecRefs: refs}, nil
+		return execeval.SpawnSpec2{ProcTermID: termID, ProcTermRN: seqnum.ADT(v.ProcDescPtr.DescRn), ProcExecRefs: refs}, nil
 	default:
 		return nil, fmt.Errorf("unsupported pool expression kind %q", sum.Type)
 	}

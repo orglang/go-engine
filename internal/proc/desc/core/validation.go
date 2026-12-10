@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 
-	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
@@ -79,5 +78,3 @@ func addUniqueName(names map[string]struct{}, name symbol.ADT) error {
 	return nil
 }
 
-// Keep the declaration model dependency explicit in this validation boundary.
-var _ = descroot.VarSpec{}

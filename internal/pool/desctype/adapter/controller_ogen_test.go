@@ -31,7 +31,7 @@ func (s *poolTypeAPISpy) CreateDesc(_ context.Context, namespace uniqsym.ADT) (d
 
 func (s *poolTypeAPISpy) CreateDec(_ context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (desctype.TypePtr, error) {
 	s.createdSignature = spec
-	s.createdTypePtr.RootPtr = ref
+	s.createdTypePtr.RootPtr = rootPtr
 	return s.createdTypePtr, nil
 }
 

@@ -21,7 +21,7 @@ type PoolTermOgenHandler interface {
 	CreatePoolTermDeclaration(context.Context, *ogenapi.PoolCreateTermDeclarationRequest, ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclarationResponse, error)
 	CreatePoolTermDefinition(context.Context, *ogenapi.PoolCreateTermDefinitionRequest, ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.PoolCreateTermDefinitionResponse, error)
 	GetPoolDefinition(context.Context, ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error)
-	ExtendPoolDefinition(context.Context, *ogenapi.PoolTermDefinitionSpec, ogenapi.ExtendPoolDefinitionParams) (*ogenapi.AnyDescRootRef, error)
+	ExtendPoolDefinition(context.Context, *ogenapi.PoolTermDefinitionSpec, ogenapi.ExtendPoolDefinitionParams) (*ogenapi.AnyDescRootPtr, error)
 }
 
 var _ PoolTermOgenHandler = (*controllerOgen)(nil)
@@ -142,7 +142,7 @@ func (h *controllerOgen) GetPoolDefinition(ctx context.Context, params ogenapi.G
 }
 
 // ExtendPoolDefinition replaces a term Definition using the caller's expected Description revision.
-func (h *controllerOgen) ExtendPoolDefinition(ctx context.Context, req *ogenapi.PoolTermDefinitionSpec, params ogenapi.ExtendPoolDefinitionParams) (*ogenapi.AnyDescRootRef, error) {
+func (h *controllerOgen) ExtendPoolDefinition(ctx context.Context, req *ogenapi.PoolTermDefinitionSpec, params ogenapi.ExtendPoolDefinitionParams) (*ogenapi.AnyDescRootPtr, error) {
 	if req == nil {
 		return nil, errors.New("pool term definition extension is required")
 	}
@@ -161,15 +161,15 @@ func (h *controllerOgen) ExtendPoolDefinition(ctx context.Context, req *ogenapi.
 	if err != nil {
 		return nil, err
 	}
-	ref, err := h.api.CreateDef(ctx, descroot.RootRef{
+	ptr, err := h.api.CreateDef(ctx, descroot.RootPtr{
 		DescID: defRec.DescID,
 		DescRN: seqnum.ADT(params.Rn),
 	}, descterm.DefSpec{TermName: defRec.TermQN.Sym(), TermExpr: expr})
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.AnyDescRootRef{
-		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ref.DescID)),
-		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ref.DescRN)),
+	return &ogenapi.AnyDescRootPtr{
+		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ptr.DescID)),
+		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.DescRN)),
 	}, nil
 }

@@ -43,9 +43,23 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 				changedImports, err := s.replaceImports(ctx, conn, root, targetNS, spec.Decl.Imports)
 				if err != nil { return descroot.RootPtr{}, err }
 				changed = changed || changedImports
+			} else if !targetNS.Equal(root.DescNS) {
+				current, err := s.importRepo.GetVarRecsByImporter(ctx, conn, root.RootPtr)
+				if err != nil { return descroot.RootPtr{}, err }
+				preserved := make([]descroot.VarSpec, 0, len(current))
+				for _, item := range current {
+					preserved = append(preserved, descroot.VarSpec{DescNS: item.DescNS, AliasName: item.AliasQN.Sym()})
+				}
+				if len(preserved) > 0 {
+					changedImports, err := s.replaceImports(ctx, conn, root, targetNS, preserved)
+					if err != nil { return descroot.RootPtr{}, err }
+					changed = changed || changedImports
+				}
 			}
 		}
 		if spec.Def != nil {
+			if spec.Def.Types != nil && len(spec.Def.Types) == 0 { return descroot.RootPtr{}, errors.New("an explicit empty Type collection is not allowed") }
+			if spec.Def.Terms != nil && len(spec.Def.Terms) == 0 { return descroot.RootPtr{}, errors.New("an explicit empty Term collection is not allowed") }
 			for _, item := range spec.Def.Types {
 				mutated, err := s.editType(ctx, conn, root, targetNS, item)
 				if err != nil { return descroot.RootPtr{}, err }

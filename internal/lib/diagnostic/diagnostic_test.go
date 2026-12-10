@@ -49,6 +49,59 @@ func TestRequestRecorderCapturesNestedSpansAndErrors(t *testing.T) {
 	recorder.End(context.Background())
 }
 
+func TestDiagnosticLevelsControlCapturedDetails(t *testing.T) {
+	tests := []struct {
+		name       string
+		level      Level
+		wantSpans  int
+		wantEvents int
+		wantAttr   bool
+	}{
+		{name: "info", level: LevelInfo, wantSpans: 1},
+		{name: "debug", level: LevelDebug, wantSpans: 2, wantEvents: 1, wantAttr: true},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			ctx, recorder := StartRequestWithLevel(context.Background(), "GET /resource", test.level)
+			child, end := StartSpan(ctx, "load resource")
+			SetAttribute(child, "execution.id", "abc")
+			RecordError(child, errors.New("operation failed"))
+			end(nil)
+
+			spans := recorder.Snapshot()
+			if len(spans) != test.wantSpans {
+				t.Fatalf("span count = %d, want %d", len(spans), test.wantSpans)
+			}
+			if spans[0].Error != "operation failed" {
+				t.Fatalf("root error = %q", spans[0].Error)
+			}
+			if len(spans[0].Events) != test.wantEvents {
+				t.Fatalf("root event count = %d, want %d", len(spans[0].Events), test.wantEvents)
+			}
+			if test.wantAttr && spans[1].Attributes["execution.id"] != "abc" {
+				t.Fatalf("debug span attributes = %#v", spans[1].Attributes)
+			}
+			recorder.End(context.Background())
+		})
+	}
+}
+
+func TestDiagnosticLevelValidation(t *testing.T) {
+	for _, test := range []struct {
+		level Level
+		valid bool
+	}{
+		{level: LevelOff, valid: true},
+		{level: LevelInfo, valid: true},
+		{level: LevelDebug, valid: true},
+		{level: "trace", valid: false},
+	} {
+		if got := test.level.Valid(); got != test.valid {
+			t.Errorf("Level(%q).Valid() = %v, want %v", test.level, got, test.valid)
+		}
+	}
+}
+
 func TestRequestRecorderIsIsolatedAcrossConcurrentRequests(t *testing.T) {
 	const requests = 16
 	var wait sync.WaitGroup

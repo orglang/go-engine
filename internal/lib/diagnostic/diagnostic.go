@@ -63,14 +63,14 @@ func (e spanExporter) ExportSpans(_ context.Context, spans []sdktrace.ReadOnlySp
 			Duration: source.EndTime().Sub(source.StartTime()),
 			Attributes: make(map[string]string),
 		}
-		for _, attr := range source.Attributes() { item.Attributes[string(attr.Key)] = attr.Value.Emit() }
+		for _, attr := range source.Attributes() { item.Attributes[string(attr.Key)] = truncate(attr.Value.Emit(), 1024) }
 		for _, event := range source.Events() {
 			if len(item.Events) >= maxEventsPerSpan { break }
 			attributes := make(map[string]string)
-			for _, attr := range event.Attributes { attributes[string(attr.Key)] = attr.Value.Emit() }
+			for _, attr := range event.Attributes { attributes[string(attr.Key)] = truncate(attr.Value.Emit(), 1024) }
 			item.Events = append(item.Events, Event{Name:event.Name, Time:event.Time, Attributes:attributes})
 		}
-		if source.Status().Code == codes.Error { item.Error = source.Status().Description }
+		if source.Status().Code == codes.Error { item.Error = truncate(source.Status().Description, 4096) }
 		e.recorder.spans = append(e.recorder.spans, recordedSpan{span:item, spanID:source.SpanContext().SpanID().String(), parentID:source.Parent().SpanID().String()})
 	}
 	return nil
@@ -133,7 +133,18 @@ func (r *Recorder) Snapshot() []Span {
 		if err == nil && len(data) <= maxSerializedBytes { break }
 		result = result[:len(result)-1]
 	}
+	for i := range result {
+		if result[i].ParentIndex != nil && *result[i].ParentIndex >= len(result) {
+			result[i].ParentIndex = nil
+		}
+	}
 	return result
+}
+
+func truncate(value string, limit int) string {
+	if len(value) <= limit { return value }
+	for limit > 0 && value[limit]&0xc0 == 0x80 { limit-- }
+	return value[:limit]
 }
 
 func RecordError(ctx context.Context, err error) {
@@ -143,7 +154,7 @@ func RecordError(ctx context.Context, err error) {
 	span.SetStatus(codes.Error, err.Error())
 	if recorder := RecorderFromContext(ctx); recorder != nil {
 		recorder.mu.Lock()
-		if recorder.root.Error == "" { recorder.root.Error = err.Error() }
+		if recorder.root.Error == "" { recorder.root.Error = truncate(err.Error(), 4096) }
 		recorder.mu.Unlock()
 	}
 }

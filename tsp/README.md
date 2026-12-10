@@ -53,7 +53,7 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
 - `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
 - `OrgLang.Any.Exec` — shared execution aggregate root identity and revision (`RootRef`)
-- `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootRef`)
+- `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`)
 - `OrgLang.Any.Type` — shared type-link specification
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
@@ -103,7 +103,7 @@ The term definition subresource is consistent for processes and pools:
 
 - `GET /api/v1/processes/{id}/definition` returns `Proc.Term.ExprSpec`.
 - `PATCH /api/v1/processes/{id}/definition` accepts a `Proc.Term.ExprSpec`
-  fragment and returns the updated `Any.Desc.RootRef`.
+  fragment and returns the updated `Any.Desc.RootPtr`.
 - `GET /api/v1/pools/{id}/definition` returns `Pool.Term.ExprSpec`.
 - `PATCH /api/v1/pools/{id}/definition` accepts a `Pool.Term.ExprSpec`
   fragment and returns the updated `Any.Desc.RootRef`.
@@ -138,7 +138,7 @@ in this contract.
 POST operations that create a resource return `201 Created` with the created
 entity ID together with its owning Description reference rather than an
 entity-specific reference type. Description and execution creation return their
-aggregate `RootRef`. Description submission is command-style and returns `201` without
+aggregate `RootPtr` for Descriptions and `RootRef` for Executions. Description submission is command-style and returns `201` without
 a body. PATCH extension operations return `200 OK` with the new reference.
 Read operations return the requested snapshot, expression, or reference collection.
 Command-style operations that do not create a distinct resource return an

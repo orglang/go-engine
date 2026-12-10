@@ -49,7 +49,7 @@ func (h *controllerOgen) CreateProcDescription(ctx context.Context, req *ogenapi
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.ProcCreateDescriptionResponse{DescPtr: procDescRefToOgen(ref)}, nil
+	return &ogenapi.ProcCreateDescriptionResponse{DescPtr: procDescPtrToOgen(ref)}, nil
 }
 
 func (h *controllerOgen) CreateProcessTypeDeclaration(ctx context.Context, req *ogenapi.ProcCreateTypeDeclarationRequest, params ogenapi.CreateProcessTypeDeclarationParams) (*ogenapi.ProcCreateTypeDeclarationResponse, error) {
@@ -73,7 +73,7 @@ func (h *controllerOgen) CreateProcessTypeDeclaration(ctx context.Context, req *
 	}
 	return &ogenapi.ProcCreateTypeDeclarationResponse{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
-		DescPtr: procDescRefToOgen(ref.RootPtr),
+		DescPtr: procDescPtrToOgen(ref.RootPtr),
 	}, nil
 }
 
@@ -105,7 +105,7 @@ func (h *controllerOgen) CreateProcessTypeDefinition(ctx context.Context, req *o
 	}
 	return &ogenapi.ProcCreateTypeDefinitionResponse{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
-		DescPtr: procDescRefToOgen(ref.RootPtr),
+		DescPtr: procDescPtrToOgen(ref.RootPtr),
 	}, nil
 }
 
@@ -120,7 +120,7 @@ func (h *controllerOgen) GetProcessTypeDeclaration(ctx context.Context, params o
 	}
 	return &ogenapi.ProcTypeDecSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
-		DescPtr: procDescRefToOgen(snap.RootPtr),
+		DescPtr: procDescPtrToOgen(snap.RootPtr),
 		SigCk:   ogenapi.AnyContkey(snap.SigCK),
 		Spec:    procTypeSigToOgen(snap.Sig),
 	}, nil
@@ -141,7 +141,7 @@ func (h *controllerOgen) GetProcessTypeDefinition(ctx context.Context, params og
 	}
 	return &ogenapi.ProcTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
-		DescPtr: procDescRefToOgen(snap.RootPtr),
+		DescPtr: procDescPtrToOgen(snap.RootPtr),
 		Spec: &ogenapi.ProcTypeDefSpec{
 			TypeName: ogenapi.AnySymbol(symbol.ConvertToString(snap.TypeQN.Sym())),
 			TypeExpr: expr,
@@ -181,7 +181,7 @@ func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *o
 	}
 	return &ogenapi.ProcTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
-		DescPtr: procDescRefToOgen(snap.RootPtr),
+		DescPtr: procDescPtrToOgen(snap.RootPtr),
 		Spec: &ogenapi.ProcTypeDefSpec{
 			TypeName: ogenapi.AnySymbol(symbol.ConvertToString(snap.TypeQN.Sym())),
 			TypeExpr: ogenExpr,

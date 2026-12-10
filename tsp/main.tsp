@@ -85,7 +85,6 @@ model ProblemDetailsResponse {
   @body body: ProblemDetails;
 }
 
-alias T = T | ProblemDetailsResponse;
 
 // Descriptions
 /** Submit description source text for parsing and registration. */

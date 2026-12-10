@@ -10,7 +10,7 @@ import (
 func (s *service) CreateDesc(ctx context.Context, descNS uniqsym.ADT) (descroot.RootPtr, error) {
 	rootPtr := descroot.New()
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		return s.descRootRepo.AddRec(txCtx, conn, descroot.RootRec{DescRef: rootPtr, DescNS: descNS})
+		return s.descRootRepo.AddRec(txCtx, conn, descroot.RootRec{RootPtr: rootPtr, DescNS: descNS})
 	})
 	if err != nil {
 		return descroot.RootPtr{}, err

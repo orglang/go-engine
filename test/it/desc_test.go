@@ -207,7 +207,7 @@ func poolAggregateUpdatedSpec() pooldesc.DescSpec {
 	return pooldesc.DescSpec{Def: &pooldesc.DefSpec{
 		Types: []pooldesc.TypeSpec{{
 			Decl: &typesig.SigSpec{TypeName: symbol.New("T"), Vars: []typevar.VarSpec{{Name: symbol.New("A")}}},
-			Def: &pooldesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: pooldesctype.DownSpec{Cont: pooldesctype.OneSpec{}}},
+			Def: &pooldesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: pooldesctype.DownSpec{ContExpr: pooldesctype.OneSpec{}}},
 		}},
 		Terms: []pooldesc.TermSpec{{
 			Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("y")}},

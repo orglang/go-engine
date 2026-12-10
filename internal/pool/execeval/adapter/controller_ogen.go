@@ -33,7 +33,9 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{api: api, log: log.With(slog.String("name", "controllerOgen"))}
 }
 
-func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.AnyEvalSpec) (result *ogenapi.AnyExecRootRef, err error) {\n\tctx, end := diagnostic.StartSpan(ctx, "pool.execution.create")\n\tdefer func() { end(err) }()
+func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.AnyEvalSpec) (result *ogenapi.AnyExecRootRef, err error) {
+	ctx, end := diagnostic.StartSpan(ctx, "pool.execution.create")
+	defer func() { end(err) }()
 	if req == nil {
 		return nil, errors.New("pool execution request is required")
 	}
@@ -51,7 +53,9 @@ func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.A
 	return rootRefToOgen(ref), nil
 }
 
-func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.PoolStepSpec) (err error) {\n\tctx, end := diagnostic.StartSpan(ctx, "pool.execution.step")\n\tdefer func() { end(err) }()
+func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.PoolStepSpec) (err error) {
+	ctx, end := diagnostic.StartSpan(ctx, "pool.execution.step")
+	defer func() { end(err) }()
 	if req == nil {
 		return errors.New("pool execution step request is required")
 	}
@@ -62,7 +66,9 @@ func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.Poo
 	return h.api.Take(ctx, spec)
 }
 
-func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.PoolStepSpec) (result *ogenapi.AnyExecRootRef, err error) {\n\tctx, end := diagnostic.StartSpan(ctx, "pool.execution.spawn")\n\tdefer func() { end(err) }()
+func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.PoolStepSpec) (result *ogenapi.AnyExecRootRef, err error) {
+	ctx, end := diagnostic.StartSpan(ctx, "pool.execution.spawn")
+	defer func() { end(err) }()
 	if req == nil {
 		return nil, errors.New("pool execution spawn request is required")
 	}

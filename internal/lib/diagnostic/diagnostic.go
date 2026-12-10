@@ -79,7 +79,7 @@ func (e spanExporter) ExportSpans(_ context.Context, spans []sdktrace.ReadOnlySp
 func (spanExporter) Shutdown(context.Context) error { return nil }
 
 func StartRequest(ctx context.Context, name string) (context.Context, *Recorder) {
-	recorder := &Recorder{root: Span{Name:name, StartedAt:time.Now()}}
+	recorder := &Recorder{root: Span{Name:truncate(name, 1024), StartedAt:time.Now()}}
 	provider := sdktrace.NewTracerProvider(sdktrace.WithSyncer(spanExporter{recorder:recorder}))
 	recorder.provider = provider
 	ctx, recorder.rootSpan = provider.Tracer("orglang/go-engine").Start(ctx, name)
@@ -164,6 +164,9 @@ func RecordError(ctx context.Context, err error) {
 	if recorder := RecorderFromContext(ctx); recorder != nil {
 		recorder.mu.Lock()
 		if recorder.root.Error == "" { recorder.root.Error = truncate(err.Error(), 4096) }
+		if len(recorder.root.Events) < maxEventsPerSpan {
+			recorder.root.Events = append(recorder.root.Events, Event{Name: "exception", Time: time.Now(), Attributes: map[string]string{"message": truncate(err.Error(), 1024)}})
+		}
 		recorder.mu.Unlock()
 	}
 }

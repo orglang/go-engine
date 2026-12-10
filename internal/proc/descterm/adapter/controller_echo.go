@@ -67,7 +67,7 @@ func (h *controllerEcho) CreateProcessTermDeclaration(c *echo.Context, descIDVal
 			return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 		}
 	}
-	ref := descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
+	rootPtr := descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(params.Rn)}
 	termRef, err := h.api.CreateDec(c.Request().Context(), ref, termsig.SigSpec{TermName: termName, LiabVar: liab, AssetVars: assets})
 	switch {
 	case errors.Is(err, descroot.ErrConcurrentModification):

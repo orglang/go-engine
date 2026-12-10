@@ -20,7 +20,7 @@ SELECT
 	importer.desc_rn,
 	imp.import_id,
 	imp.importee_desc_id,
-	imp.importee_desc_rn,
+	importee_root.desc_rn AS importee_desc_rn,
 	importee_bind.bind_qn::text AS importee_desc_ns
 FROM pool_desc_imports imp
 JOIN pool_desc_roots importer

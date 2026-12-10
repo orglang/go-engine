@@ -573,7 +573,7 @@ func decodeCreateProcessTypeDefinitionResponse(resp *http.Response) (res *ProcCr
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeExtendPoolDefinitionResponse(resp *http.Response) (res *AnyDescRootRef, _ error) {
+func decodeExtendPoolDefinitionResponse(resp *http.Response) (res *AnyDescRootPtr, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -589,7 +589,7 @@ func decodeExtendPoolDefinitionResponse(resp *http.Response) (res *AnyDescRootRe
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response AnyDescRootRef
+			var response AnyDescRootPtr
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -623,7 +623,7 @@ func decodeExtendPoolDefinitionResponse(resp *http.Response) (res *AnyDescRootRe
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeExtendProcessDefinitionResponse(resp *http.Response) (res *AnyDescRootRef, _ error) {
+func decodeExtendProcessDefinitionResponse(resp *http.Response) (res *AnyDescRootPtr, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -639,7 +639,7 @@ func decodeExtendProcessDefinitionResponse(resp *http.Response) (res *AnyDescRoo
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response AnyDescRootRef
+			var response AnyDescRootPtr
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err

@@ -774,7 +774,7 @@ components:
       type: integer
       format: int64
       description: API contract scalar for a content key.
-    Any.Desc.RootRef:
+    Any.Desc.RootPtr:
       type: object
       required:
         - desc_id

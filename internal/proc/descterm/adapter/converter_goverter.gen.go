@@ -15,11 +15,11 @@ import (
 func init() {
 	DataToDecRec = func(source decRow) (core.DecRec, error) {
 		var coreDecRec core.DecRec
-		coreTermRef, err := dataToDecTermRef(source)
+		coreTermPtr, err := dataToDecTermPtr(source)
 		if err != nil {
 			return coreDecRec, err
 		}
-		coreDecRec.TermRef = coreTermRef
+		coreDecRec.TermPtr = coreTermPtr
 		uniqsymADT, err := uniqsym.ConvertFromString(source.TermQN)
 		if err != nil {
 			return coreDecRec, err
@@ -30,11 +30,11 @@ func init() {
 	}
 	DataToDefRec = func(source defRow) (core.DefRec, error) {
 		var coreDefRec core.DefRec
-		coreTermRef, err := dataToDefTermRef(source)
+		coreTermPtr, err := dataToDefTermPtr(source)
 		if err != nil {
 			return coreDefRec, err
 		}
-		coreDefRec.TermRef = coreTermRef
+		coreDefRec.TermPtr = coreTermPtr
 		uniqsymADT, err := uniqsym.ConvertFromString(source.TermQN)
 		if err != nil {
 			return coreDefRec, err
@@ -45,11 +45,11 @@ func init() {
 	}
 	DataToTermRec = func(source termRow) (core.TermRec, error) {
 		var coreTermRec core.TermRec
-		coreTermRef, err := dataToTermTermRef(source)
+		coreTermPtr, err := dataToTermTermPtr(source)
 		if err != nil {
 			return coreTermRec, err
 		}
-		coreTermRec.TermRef = coreTermRef
+		coreTermRec.TermPtr = coreTermPtr
 		uniqsymADT, err := uniqsym.ConvertFromString(source.TermQN)
 		if err != nil {
 			return coreTermRec, err

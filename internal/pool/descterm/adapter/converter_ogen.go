@@ -30,8 +30,8 @@ func poolDecSnapToOgen(snap descterm.DecSnap) *ogenapi.PoolDecSnap {
 			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(snap.DescRN)),
 		},
 		Spec: ogenapi.PoolDecSpec{
-			TermName: ogenapi.AnySymbol(symbol.ConvertToString(snap.Sig.TermName)),
-			LiabVar: toVar(snap.Sig.ContExpr),
+			TermName:  ogenapi.AnySymbol(symbol.ConvertToString(snap.Sig.TermName)),
+			LiabVar:   toVar(snap.Sig.ContExpr),
 			AssetVars: assets,
 		},
 	}

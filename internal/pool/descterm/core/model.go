@@ -39,7 +39,7 @@ type DefRec struct {
 // DecSnap is a declaration together with its resolved immutable signature and type names.
 type DecSnap struct {
 	DecRec
-	Sig termsig.SigRec
+	Sig     termsig.SigRec
 	TypeQNs map[identity.ADT]uniqsym.ADT
 }
 

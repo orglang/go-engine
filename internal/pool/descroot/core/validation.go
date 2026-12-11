@@ -28,14 +28,14 @@ func (spec DescSpec) Validate() error {
 	names := make(map[string]struct{}, len(spec.Def.Types)+len(spec.Def.Terms))
 	for _, item := range spec.Def.Types {
 		name, ok := validationTypeName(item)
-		if !ok || name == symbol.Zero { return errors.New("Type edit requires matching non-empty Declaration and Definition names") }
-		if item.Def != nil && item.Def.TypeExpr == nil { return errors.New("Type Definition expression is empty") }
+		if !ok || name == symbol.Zero { return errors.New("type edit requires matching non-empty declaration and definition names") }
+		if item.Def != nil && item.Def.TypeExpr == nil { return errors.New("type definition expression is empty") }
 		if err := addUniqueName(names, name); err != nil { return err }
 	}
 	for _, item := range spec.Def.Terms {
 		name, ok := validationTermName(item)
-		if !ok || name == symbol.Zero { return errors.New("Term edit requires matching non-empty Declaration and Definition names") }
-		if item.Def != nil && item.Def.TermExpr == nil { return errors.New("Term Definition expression is empty") }
+		if !ok || name == symbol.Zero { return errors.New("term edit requires matching non-empty declaration and definition names") }
+		if item.Def != nil && item.Def.TermExpr == nil { return errors.New("term definition expression is empty") }
 		if err := addUniqueName(names, name); err != nil { return err }
 	}
 	return nil

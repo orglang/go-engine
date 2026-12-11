@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"orglang/go-engine/internal/adt/descroot"
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
@@ -109,7 +110,7 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	procImporterNS, err := uniqsym.ConvertFromString("org.test.proc_aggregate_importer")
 	require.NoError(t, err)
 	procImporter, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procImporterNS}, procdesc.DescSpec{
-		Decl: &descroot.DeclSpec{Imports: []descroot.VarSpec{{DescNS: procRenamedNS, AliasName: symbol.New("shared")}}},
+		Decl: &descroot.DeclSpec{Imports: []descimp.VarSpec{{DescNS: procRenamedNS, AliasName: symbol.New("shared")}}},
 		Def: &procdesc.DefSpec{Terms: []procdesc.TermSpec{{
 			Decl: &termsig.SigSpec{TermName: symbol.New("use"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")).Qualify(symbol.New("shared")), ChnlPH: symbol.New("x")}},
 		}}},
@@ -192,7 +193,7 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	poolImporterNS, err := uniqsym.ConvertFromString("org.test.pool_aggregate_importer")
 	require.NoError(t, err)
 	poolImporter, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolImporterNS}, pooldesc.DescSpec{
-		Decl: &descroot.DeclSpec{Imports: []descroot.VarSpec{{DescNS: poolRenamedNS, AliasName: symbol.New("shared")}}},
+		Imports: []descimp.VarSpec{{DescNS: poolRenamedNS, AliasName: symbol.New("shared")}},
 		Def: &pooldesc.DefSpec{Terms: []pooldesc.TermSpec{{
 			Decl: &termsig.SigSpec{TermName: symbol.New("use"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")).Qualify(symbol.New("shared")), ChnlPH: symbol.New("x")}},
 		}}},

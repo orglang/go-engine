@@ -128,4 +128,8 @@ func testDescriptionImports(
 	importerRef.DescRN = updated.DescRN
 	_, err = edit(importerRef, []descimp.VarSpec{{DescNS: missingNS, AliasName: symbol.New("missing")}})
 	require.Error(t, err)
+
+	unchanged, err = edit(importerRef, replacement)
+	require.NoError(t, err)
+	require.Equal(t, updated.DescRN, unchanged.DescRN)
 }

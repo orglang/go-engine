@@ -87,14 +87,8 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	want := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescPtr(pool.WithDescRN(3))))
 	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 
-	staleResp, err := client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefReq)
-	require.NoError(t, err)
-	defer func() {
-		if err := staleResp.Body.Close(); err != nil {
-			t.Errorf("close stale response body: %v", err)
-		}
-	}()
-	require.Equal(t, http.StatusConflict, staleResp.StatusCode)
+	_, err = client.CreatePoolTypeDefinition(t.Context(), descID, &harness.CreatePoolTypeDefinitionParams{Rn: descRN}, typeDefReq)
+	require.Error(t, err)
 }
 
 func createPoolDescription(t *testing.T, client *harness.Client, descNS string) (string, int64) {

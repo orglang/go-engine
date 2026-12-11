@@ -44,7 +44,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 
 	// A Definition belongs to an existing logical Type and therefore follows its Declaration.
 	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
-	createdTypeDec, err := client.CreatePoolTypeDeclaration(t.Context(), descID, ogen.CreatePoolTypeDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: descRN}, ogen.PoolCreateTypeDeclarationRequest{
+	createdTypeDec, err := client.CreatePoolTypeDeclaration(t.Context(), ogen.CreatePoolTypeDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: descRN}, ogen.PoolCreateTypeDeclarationRequest{
 		Spec: ogen.PoolTypeSigSpec{TypeName: "Provider", Vars: []ogen.AnyTypeVarSpec{{Name: "B"}, {Name: "A"}}},
 	})
 	require.NoError(t, err)
@@ -77,7 +77,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdTypeDef, err := client.CreatePoolTypeDefinition(t.Context(), descID, ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: typeDec.DescPtr.DescRN}, typeDefReq)
+	createdTypeDef, err := client.CreatePoolTypeDefinition(t.Context(), ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: typeDec.DescPtr.DescRN}, typeDefReq)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
 
@@ -88,7 +88,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	want := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescPtr(pool.WithDescRN(3))))
 	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 
-	_, err = client.CreatePoolTypeDefinition(t.Context(), descID, ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: descRN}, typeDefReq)
+	_, err = client.CreatePoolTypeDefinition(t.Context(), ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: descRN}, typeDefReq)
 	require.Error(t, err)
 }
 

@@ -19,7 +19,7 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 			return res, fmt.Errorf("pool type expression %q requires a link", expr.Kind)
 		}
 		linkSpec := PoolTypeLinkSpec{
-			Link: AnyTypeLinkSpec{TypeQn: expr.Link.TypeQn},
+			Link: AnyTypeLinkSpec{TypeQn: AnyUniqsym(expr.Link.TypeQn)},
 		}
 		SetPoolTypeLinkSpec(&res, linkSpec)
 	case "up", "down":
@@ -31,7 +31,7 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 			return res, err
 		}
 		if expr.Kind == "up" {
-			SetPoolTypeUpSpec(&res, PoolTypeUpSpec{ContExpr: cont})
+			SetPoolTypeUpSpec(&res, PoolTypeUpSpec{ContExpr: &cont})
 		} else {
 			SetPoolTypeDownSpec(&res, PoolTypeDownSpec{ContExpr: cont})
 		}
@@ -43,14 +43,16 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 		if err != nil {
 			return res, err
 		}
+		procQns := make([]AnyUniqsym, len(expr.ProcQns))
+		for i, qn := range expr.ProcQns { procQns[i] = AnyUniqsym(qn) }
 		if expr.Kind == "with" {
 			SetPoolTypeWithSpec(&res, PoolTypeWithSpec{
-				ProcQns:  expr.ProcQns,
+				ProcQns:  procQns,
 				ContExpr: cont,
 			})
 		} else {
 			SetPoolTypePlusSpec(&res, PoolTypePlusSpec{
-				ProcQns:  expr.ProcQns,
+				ProcQns:  procQns,
 				ContExpr: cont,
 			})
 		}

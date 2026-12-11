@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"fmt"
+	"errors"
 	"io"
 	"net/http"
 
@@ -48,7 +48,7 @@ func DecodeJSON[T any](resp *Response) (v T, err error) {
 func errorsJoin(a, b error) error {
 	if a == nil { return b }
 	if b == nil { return a }
-	return fmt.Errorf("%v; %w", a, b)
+	return errors.Join(a, b)
 }
 
 type (
@@ -72,6 +72,7 @@ type (
 	PoolTypeDownSpec = ogen.PoolTypeDownSpec
 	PoolTypeLinkSpec = ogen.PoolTypeLinkSpec
 	PoolTypeOneSpec = ogen.PoolTypeOneSpec
+	PoolTypePlusSpec = ogen.PoolTypePlusSpec
 	ProcTypeExprSpec = ogen.ProcTypeExprSpec
 	ProcTypeDefSpec = ogen.ProcTypeDefSpec
 	ProcTypeSigSpec = ogen.ProcTypeSigSpec

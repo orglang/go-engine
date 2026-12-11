@@ -14,7 +14,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (dao *importDaoPgx) GetVarRecsByImporter(ctx context.Context, conn tx.Conn, importer descroot.RootPtr) ([]descimp.VarRec, error) {
+func (dao *importDaoPgx) GetVarRecsByImporterPtr(ctx context.Context, conn tx.Conn, importer descroot.RootPtr) ([]descimp.VarRec, error) {
 	rows, err := conn.Pgx.Query(ctx, selectVarRecsByImporterQuery, importer.DescID.String())
 	if err != nil {
 		return nil, err

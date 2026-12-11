@@ -149,76 +149,76 @@ func (c *Client) CreateProcessTermDeclaration(ctx context.Context, id string, p 
 	return response(http.StatusCreated, v), nil
 }
 
-func SetPoolTermAcquireSpec(dst *PoolTermExprSpec, v PoolTermAcquireSpec) error {
-	var sum ogen.PoolTermExprSpecSum
-	sum.SetPoolTermAcquireSpec(v)
+func Setogen.PoolTermAcquireSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermAcquireSpec) error {
+	var sum ogen.ogen.PoolTermExprSpecSum
+	sum.Setogen.PoolTermAcquireSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func SetPoolTermHireSpec(dst *PoolTermExprSpec, v PoolTermHireSpec) error {
-	var sum ogen.PoolTermExprSpecSum
-	sum.SetPoolTermHireSpec(v)
+func Setogen.PoolTermHireSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermHireSpec) error {
+	var sum ogen.ogen.PoolTermExprSpecSum
+	sum.Setogen.PoolTermHireSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func SetPoolTermReleaseSpec(dst *PoolTermExprSpec, v PoolTermReleaseSpec) error {
-	var sum ogen.PoolTermExprSpecSum
-	sum.SetPoolTermReleaseSpec(v)
+func Setogen.PoolTermReleaseSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermReleaseSpec) error {
+	var sum ogen.ogen.PoolTermExprSpecSum
+	sum.Setogen.PoolTermReleaseSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func SetPoolTermAcceptSpec(dst *PoolTermExprSpec, v PoolTermAcceptSpec) error {
-	var sum ogen.PoolTermExprSpecSum
-	sum.SetPoolTermAcceptSpec(v)
+func Setogen.PoolTermAcceptSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermAcceptSpec) error {
+	var sum ogen.ogen.PoolTermExprSpecSum
+	sum.Setogen.PoolTermAcceptSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func SetPoolTermApplySpec(dst *PoolTermExprSpec, v PoolTermApplySpec) error {
-	var sum ogen.PoolTermExprSpecSum
-	sum.SetPoolTermApplySpec(v)
+func Setogen.PoolTermApplySpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermApplySpec) error {
+	var sum ogen.ogen.PoolTermExprSpecSum
+	sum.Setogen.PoolTermApplySpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func SetPoolTermDetachSpec(dst *PoolTermExprSpec, v PoolTermDetachSpec) error {
-	var sum ogen.PoolTermExprSpecSum
-	sum.SetPoolTermDetachSpec(v)
+func Setogen.PoolTermDetachSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermDetachSpec) error {
+	var sum ogen.ogen.PoolTermExprSpecSum
+	sum.Setogen.PoolTermDetachSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func SetProcTypeOneSpec(dst *ProcTypeExprSpec, v ProcTypeOneSpec) error {
-	var sum ogen.ProcTypeExprSpecSum
-	sum.SetProcTypeOneSpec(v)
+func Setogen.ProcTypeOneSpec(dst *ogen.ProcTypeExprSpec, v ogen.ProcTypeOneSpec) error {
+	var sum ogen.ogen.ProcTypeExprSpecSum
+	sum.Setogen.ProcTypeOneSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
 
-func SetPoolTypeOneSpec(dst *PoolTypeExprSpec, v PoolTypeOneSpec) {
-	var sum ogen.PoolTypeExprSpecSum
-	sum.SetPoolTypeOneSpec(v)
+func Setogen.PoolTypeOneSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeOneSpec) {
+	var sum ogen.ogen.PoolTypeExprSpecSum
+	sum.Setogen.PoolTypeOneSpec(v)
 	dst.SetOneOf(sum)
 }
-func SetPoolTypeLinkSpec(dst *PoolTypeExprSpec, v PoolTypeLinkSpec) {
-	var sum ogen.PoolTypeExprSpecSum
-	sum.SetPoolTypeLinkSpec(v)
+func Setogen.PoolTypeLinkSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeLinkSpec) {
+	var sum ogen.ogen.PoolTypeExprSpecSum
+	sum.Setogen.PoolTypeLinkSpec(v)
 	dst.SetOneOf(sum)
 }
-func SetPoolTypeUpSpec(dst *PoolTypeExprSpec, v PoolTypeUpSpec) {
-	var sum ogen.PoolTypeExprSpecSum
-	sum.SetPoolTypeUpSpec(v)
+func Setogen.PoolTypeUpSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeUpSpec) {
+	var sum ogen.ogen.PoolTypeExprSpecSum
+	sum.Setogen.PoolTypeUpSpec(v)
 	dst.SetOneOf(sum)
 }
-func SetPoolTypeDownSpec(dst *PoolTypeExprSpec, v PoolTypeDownSpec) {
-	var sum ogen.PoolTypeExprSpecSum
-	sum.SetPoolTypeDownSpec(v)
+func Setogen.PoolTypeDownSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeDownSpec) {
+	var sum ogen.ogen.PoolTypeExprSpecSum
+	sum.Setogen.PoolTypeDownSpec(v)
 	dst.SetOneOf(sum)
 }
-func SetPoolTypeWithSpec(dst *PoolTypeExprSpec, v PoolTypeWithSpec) {
-	var sum ogen.PoolTypeExprSpecSum
-	sum.SetPoolTypeWithSpec(v)
+func Setogen.PoolTypeWithSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeWithSpec) {
+	var sum ogen.ogen.PoolTypeExprSpecSum
+	sum.Setogen.PoolTypeWithSpec(v)
 	dst.SetOneOf(sum)
 }
-func SetPoolTypePlusSpec(dst *PoolTypeExprSpec, v PoolTypePlusSpec) {
-	var sum ogen.PoolTypeExprSpecSum
-	sum.SetPoolTypePlusSpec(v)
+func Setogen.PoolTypePlusSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypePlusSpec) {
+	var sum ogen.ogen.PoolTypeExprSpecSum
+	sum.Setogen.PoolTypePlusSpec(v)
 	dst.SetOneOf(sum)
 }

@@ -16,8 +16,8 @@ func TestDescSpecValidate(t *testing.T) {
 	require.NoError(t, (DescSpec{}).Validate())
 
 	require.Error(t, (DescSpec{Imports: []descimp.VarSpec{}}).Validate())
-	require.Error(t, (DescSpec{Def: &DefSpec{Types: []TypeSpec{}}).Validate())
-	require.Error(t, (DescSpec{Imports: []core.VarSpec{
+	require.Error(t, (DescSpec{Def: &DefSpec{Types: []TypeSpec{}}}).Validate())
+	require.Error(t, (DescSpec{Imports: []descimp.VarSpec{
 		{DescNS: uniqNamespace("org.test.shared"), AliasName: symbol.New("shared")},
 		{DescNS: uniqNamespace("org.test.other"), AliasName: symbol.New("shared")},
 	}}}).Validate())

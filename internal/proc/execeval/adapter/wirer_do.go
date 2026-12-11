@@ -12,7 +12,7 @@ import (
 	"orglang/go-engine/internal/proc/execeval/core"
 )
 
-// Package registers the process evaluation repository, service, and HTTP controllers.
+// Package registers the process evaluation repository, service, and Ogen handler.
 var Package = do.Package(
 	do.Lazy[core.Repo](func(i do.Injector) (core.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)

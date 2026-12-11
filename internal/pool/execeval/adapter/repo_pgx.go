@@ -47,10 +47,6 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	return nil
 }
 
-func (dao *daoPgx) ModifyRec(context.Context, tx.Conn, execeval.EvalMod) error {
-	panic("unimplemented")
-}
-
 func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnap2, error) {
 	refAttr := slog.Any("ref", ref)
 	rows, err := conn.Pgx.Query(ctx, selectSnapByRef,

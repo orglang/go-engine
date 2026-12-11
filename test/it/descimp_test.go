@@ -1,6 +1,7 @@
 package it
 
 import (
+	"context"
 	"log/slog"
 	"testing"
 
@@ -87,9 +88,9 @@ func testDescriptionImports(
 	importerNS, err := uniqsym.ConvertFromString("org.test." + xid.New().String())
 	require.NoError(t, err)
 
-	source, err := edit(descroot.RootRef{DescNS: sourceNS}, nil)
+	_, err = edit(descroot.RootRef{DescNS: sourceNS}, nil)
 	require.NoError(t, err)
-	otherSource, err := edit(descroot.RootRef{DescNS: otherSourceNS}, nil)
+	_, err = edit(descroot.RootRef{DescNS: otherSourceNS}, nil)
 	require.NoError(t, err)
 	importer, err := edit(descroot.RootRef{DescNS: importerNS}, nil)
 	require.NoError(t, err)

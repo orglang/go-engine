@@ -3,6 +3,7 @@ package adapter
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"reflect"
 
@@ -64,7 +65,10 @@ func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.
 	defer rows.Close()
 	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[EvalSnap2])
 	if err != nil {
-		dao.log.Error("rows scanning failed", refAttr, slog.Any("dto", dto))
+		dao.log.Error("rows scanning failed", refAttr, slog.Any("error", err))
+		if errors.Is(err, pgx.ErrNoRows) {
+			return execeval.EvalSnap2{}, fmt.Errorf("%w: %v", execeval.ErrExecutionMissing, ref)
+		}
 		return execeval.EvalSnap2{}, err
 	}
 	rec, err := DataToEvalSnap2(dto)

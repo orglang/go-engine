@@ -20,7 +20,7 @@ func TestDescSpecValidate(t *testing.T) {
 	require.Error(t, (DescSpec{Imports: []descimp.VarSpec{
 		{DescNS: uniqNamespace("org.test.shared"), AliasName: symbol.New("shared")},
 		{DescNS: uniqNamespace("org.test.other"), AliasName: symbol.New("shared")},
-	}}}).Validate())
+	}}).Validate())
 
 	spec := DescSpec{Def: &DefSpec{
 		Types: []TypeSpec{{Decl: &typesig.SigSpec{TypeName: symbol.New("same")}}},
@@ -31,6 +31,8 @@ func TestDescSpecValidate(t *testing.T) {
 
 func uniqNamespace(value string) uniqsym.ADT {
 	ns, err := uniqsym.ConvertFromString(value)
-	if err != nil { panic(err) }
+	if err != nil {
+		panic(err)
+	}
 	return ns
 }

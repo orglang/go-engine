@@ -11,9 +11,9 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/termsig"
+	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/typevar"
-	"orglang/go-engine/internal/adt/typesig"
+	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/termvar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
@@ -239,9 +239,9 @@ func poolAggregateSpec() pooldesc.DescSpec {
 			{Def: &pooldesctype.DefSpec{TypeName: symbol.New("DefinedOnly"), TypeExpr: pooldesctype.OneSpec{}}},
 		},
 		Terms: []pooldesc.TermSpec{
-			{Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}, Def: &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}},
+			{Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}, Def: &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprReleaseSpec{CommChnlPH: symbol.New("x")}}},
 			{Decl: &termsig.SigSpec{TermName: symbol.New("DeclarationOnly"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}},
-			{Def: &pooldescterm.DefSpec{TermName: symbol.New("DefinitionOnly"), TermExpr: pooldescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}},
+			{Def: &pooldescterm.DefSpec{TermName: symbol.New("DefinitionOnly"), TermExpr: pooldescterm.ExprReleaseSpec{CommChnlPH: symbol.New("x")}}},
 		},
 	}}
 }

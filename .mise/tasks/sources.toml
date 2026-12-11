@@ -5,8 +5,6 @@ run = [
   # Generate the shared test client first: Goverter loads ./... and needs
   # this package to exist even on a clean checkout.
   "oapi-codegen -config test/harness/client.gen.yaml openapi/openapi.yaml",
-  # Goverter loads ./... and needs the web API package to match the current OpenAPI spec.
-  "oapi-codegen -config internal/app/web/api/cfg.yaml openapi/openapi.yaml",
   # Generate the Ogen transport package from the same TypeSpec-derived contract.
   "ogen --target internal/app/web/api/ogen -package ogen --clean openapi/openapi.yaml",
   # Populate checksums for every module in the build list before generators load packages.

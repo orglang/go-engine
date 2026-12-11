@@ -205,7 +205,8 @@ func (s *suite) waitClose(t *testing.T) {
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolStepSpec{
 		RootRef: ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
 		PoolExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-			return harness.SetPoolTermAcquireSpec(expr, ogen.PoolTermAcquireSpec{
+			var sum ogen.PoolTermExprSpecSum
+			sum.SetPoolTermAcquireSpec(ogen.PoolTermAcquireSpec{
 				CommPh: ogen.AnySymbol(assetPH),
 				ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
 					return harness.SetPoolTermHireSpec(expr, ogen.PoolTermHireSpec{
@@ -217,6 +218,8 @@ func (s *suite) waitClose(t *testing.T) {
 					})
 				}),
 			})
+			expr.SetOneOf(sum)
+			return nil
 		}),
 	})
 	if err != nil {
@@ -226,7 +229,8 @@ func (s *suite) waitClose(t *testing.T) {
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolStepSpec{
 		RootRef: ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
 		PoolExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-			return harness.SetPoolTermAcceptSpec(expr, ogen.PoolTermAcceptSpec{
+			var sum ogen.PoolTermExprSpecSum
+			sum.SetPoolTermAcceptSpec(ogen.PoolTermAcceptSpec{
 				CommPh: ogen.AnySymbol(liabPH),
 				ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
 					return harness.SetPoolTermApplySpec(expr, ogen.PoolTermApplySpec{
@@ -238,6 +242,8 @@ func (s *suite) waitClose(t *testing.T) {
 					})
 				}),
 			})
+			expr.SetOneOf(sum)
+			return nil
 		}),
 	})
 	if err != nil {

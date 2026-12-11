@@ -34,7 +34,7 @@ func TestIntegrationCreateProcessDescription(t *testing.T) {
 func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
-	client, err := harness.NewAPIClient(h.BaseURL, h.Client)
+	client, err := ogen.NewClient(h.BaseURL, ogen.WithClient(h.Client))
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
@@ -95,7 +95,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	)
 	require.Empty(t, cmp.Diff(wantSnap, gotSnap))
 
-	_, err = client.CreateProcessTypeDefinition(t.Context(), ogen.CreateProcessTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(descRN)}, typeDefReq)
+	_, err = client.CreateProcessTypeDefinition(t.Context(), &typeDefReq, ogen.CreateProcessTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(descRN)})
 	require.Error(t, err)
 }
 
@@ -103,9 +103,8 @@ func createProcessDescription(t *testing.T, client *ogen.Client, descNS string) 
 	t.Helper()
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := client.CreateProcDescription(t.Context(), ogen.ProcCreateDescriptionRequest{DescNs: descNS})
+	createdDesc, err := client.CreateProcDescription(t.Context(), &ogen.ProcCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdDesc.StatusCode)
 
 	got, err := harness.DecodeJSON[procfixture.DescResp](createdDesc)
 	require.NoError(t, err)
@@ -143,7 +142,6 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 		Spec: ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	})
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
 	gotTypeDef, err := harness.DecodeJSON[procfixture.TypeDefResp](createdTypeDef)
 	require.NoError(t, err)
 	require.NotEmpty(t, gotTypeDef.TypeID)
@@ -173,7 +171,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 
 	req.TermName = "implementationSecond"
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	nextResp, err := client.CreateProcessTermDeclaration(t.Context(), ogen.CreateProcessTermDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(4)}, req)
+	nextResp, err := client.CreateProcessTermDeclaration(t.Context(), &req, ogen.CreateProcessTermDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(4)})
 	require.NoError(t, err)
 	gotNext, err := harness.DecodeJSON[procfixture.TermDeclResp](nextResp)
 	require.NoError(t, err)

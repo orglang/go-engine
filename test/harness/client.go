@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 
@@ -55,6 +56,7 @@ type (
 	AnyEvalVarSpec = ogen.AnyEvalVarSpec
 	AnyTermVarSpec = ogen.AnyTermVarSpec
 	AnyTypeVarSpec = ogen.AnyTypeVarSpec
+	AnyTypeLinkSpec = ogen.AnyTypeLinkSpec
 	PoolTermExprSpec = ogen.PoolTermExprSpec
 	PoolTermAcquireSpec = ogen.PoolTermAcquireSpec
 	PoolTermHireSpec = ogen.PoolTermHireSpec

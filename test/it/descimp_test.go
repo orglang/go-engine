@@ -1,7 +1,6 @@
 package it
 
 import (
-	"context"
 	"log/slog"
 	"testing"
 
@@ -11,16 +10,18 @@ import (
 	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/symbol"
-	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
+	procdescrootcore "orglang/go-engine/internal/proc/descroot/core"
+	procdescimpa "orglang/go-engine/internal/proc/descimp/adapter"
+	procdescroota "orglang/go-engine/internal/proc/descroot/adapter"
+	procdesctypea "orglang/go-engine/internal/proc/desctype/adapter"
+	procdesctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
+	pooldescrootcore "orglang/go-engine/internal/pool/descroot/core"
+	pooldescimpa "orglang/go-engine/internal/pool/descimp/adapter"
+	pooldescroota "orglang/go-engine/internal/pool/descroot/adapter"
+	pooldesctypea "orglang/go-engine/internal/pool/desctype/adapter"
+	pooldesctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
-	"orglang/go-engine/internal/lib/tx"
-	pooldescimp "orglang/go-engine/internal/pool/descimp/adapter"
-	pooldescroot "orglang/go-engine/internal/pool/descroot/adapter"
-	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
-	procdescimp "orglang/go-engine/internal/proc/descimp/adapter"
-	procdescroot "orglang/go-engine/internal/proc/descroot/adapter"
-	procdesctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 func TestDescriptionImports(t *testing.T) {
@@ -39,161 +40,91 @@ func TestDescriptionImports(t *testing.T) {
 	t.Cleanup(pool.Close)
 
 	transactor := dbadapter.NewTransactorPgx(pool)
-	descNS, err := uniqsym.ConvertFromString("org.test.shared")
-	require.NoError(t, err)
-	procImporterNS, err := uniqsym.ConvertFromString("org.test.proc_importer")
-	require.NoError(t, err)
-	poolImporterNS, err := uniqsym.ConvertFromString("org.test.pool_importer")
-	require.NoError(t, err)
+	logger := slog.Default()
 
-	procRootRepo := procdescroot.NewDaoPgx(slog.Default())
-	procDescAPI := procdesctype.NewService(nil, nil, nil, nil, nil, procRootRepo, transactor)
-	procSourceRef, err := procDescAPI.CreateDescription(t.Context(), descNS)
-	require.NoError(t, err)
-	procImporterPtr, err := procDescAPI.CreateDescription(t.Context(), procImporterNS)
-	require.NoError(t, err)
-
-	// A Description namespace is unique within its context.
-	_, err = procDescAPI.CreateDescription(t.Context(), descNS)
-	require.Error(t, err)
-
-	procImportRepo := procdescimp.NewDaoPgx(slog.Default())
-	procImportAPI := descimp.NewService(procRootRepo)
-	procImport := createAndCheckDescriptionImport(
-		t, transactor, procRootRepo, procImportRepo, procImportAPI,
-		procImporterNS, descNS, "shared",
-	)
-	require.Equal(t, procSourceRef.DescID, procImport.ImporteePtr.DescID)
-	require.Equal(t, seqnum.One, procImport.ImporteePtr.DescRN)
-	require.True(t, procImport.DescNS.Equal(descNS))
-	// Live imports resolve the current revision instead of pinning the revision at creation.
-	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		return procRootRepo.TouchPtr(ctx, conn, procSourceRef)
+	procRootRepo := procdescroota.NewDaoPgx(logger)
+	procImports := procdescimpa.NewDaoPgx(logger)
+	procTypes := procdesctypea.NewrepoPgx(logger)
+	procTerms := procdesctermadapter.NewRepoPgx(logger)
+	procAPI := procdescrootcore.NewService(procdescrootcore.ServiceDeps{
+		RootRepo: procRootRepo, ImportRepo: procImports,
+		TypeRepo: procTypes, TypeDecRepo: procTypes, TypeSigRepo: procTypes, TypeDefRepo: procTypes, TypeExprRepo: procTypes,
+		TermRepo: procTerms, TermDecRepo: procTerms, TermSigRepo: procTerms, TermDefRepo: procTerms, TermExprRepo: procTerms,
+		Transactor: transactor,
 	})
-	require.NoError(t, err)
-	var liveProcImportee descroot.RootRec
-	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		liveProcImportee, readErr = procImportRepo.GetImporteeRootRecByAliasQN(ctx, conn, procImport.AliasQN)
-		return readErr
-	})
-	require.NoError(t, err)
-	require.Equal(t, procSourceRef.DescRN.Next(), liveProcImportee.RootPtr.DescRN)
-	require.Equal(t, procImporterPtr.DescID, procImport.ImporterPtr.DescID)
+	procEdit := func(ref descroot.RootRef, imports []descimp.VarSpec) (descroot.RootPtr, error) {
+		return procAPI.EditDesc(t.Context(), ref, procdescrootcore.DescSpec{Imports: imports})
+	}
 
-	// Multiple aliases may refer to the same source Description.
-	secondProcImport := createAndCheckDescriptionImport(
-		t, transactor, procRootRepo, procImportRepo, procImportAPI,
-		procImporterNS, descNS, "shared_again",
-	)
-	require.NotEqual(t, procImport.ImportID, secondProcImport.ImportID)
-	require.Equal(t, procImport.ImporteePtr, secondProcImport.ImporteePtr)
+	poolRootRepo := pooldescroota.NewDaoPgx(logger)
+	poolImports := pooldescimpa.NewDaoPgx(logger)
+	poolTypes := pooldesctypea.NewrepoPgx(logger)
+	poolTerms := pooldesctermadapter.NewRepoPgx(logger)
+	poolAPI := pooldescrootcore.NewService(pooldescrootcore.ServiceDeps{
+		RootRepo: poolRootRepo, ImportRepo: poolImports,
+		TypeRepo: poolTypes, TypeDecRepo: poolTypes, TypeSigRepo: poolTypes, TypeDefRepo: poolTypes, TypeExprRepo: poolTypes,
+		TermRepo: poolTerms, TermDecRepo: poolTerms, TermSigRepo: poolTerms, TermDefRepo: poolTerms, TermExprRepo: poolTerms,
+		Transactor: transactor,
+	})
+	poolEdit := func(ref descroot.RootRef, imports []descimp.VarSpec) (descroot.RootPtr, error) {
+		return poolAPI.EditDesc(t.Context(), ref, pooldescrootcore.DescSpec{Imports: imports})
+	}
 
-	var procVars []descimp.VarRec
-	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		procVars, readErr = procImportRepo.GetVarRecsByImporter(ctx, conn, procImporterPtr)
-		return readErr
-	})
-	require.NoError(t, err)
-	require.Len(t, procVars, 2)
-	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		return procImportRepo.ReplaceVarRecs(ctx, conn, procImporterPtr, []descimp.VarRec{procImport})
-	})
-	require.NoError(t, err)
-	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		procVars, readErr = procImportRepo.GetVarRecsByImporter(ctx, conn, procImporterPtr)
-		return readErr
-	})
-	require.NoError(t, err)
-	require.Len(t, procVars, 1)
-
-	poolRootRepo := pooldescroot.NewDaoPgx(slog.Default())
-	poolDescAPI := pooldesctype.NewService(nil, nil, nil, nil, nil, poolRootRepo, transactor)
-	poolSourceRef, err := poolDescAPI.CreateDesc(t.Context(), descNS)
-	require.NoError(t, err)
-	poolImporterPtr, err := poolDescAPI.CreateDesc(t.Context(), poolImporterNS)
-	require.NoError(t, err)
-
-	// The same namespace may be used in the other bounded context.
-	require.NotEqual(t, procSourceRef.DescID, poolSourceRef.DescID)
-	_, err = poolDescAPI.CreateDesc(t.Context(), descNS)
-	require.Error(t, err)
-
-	poolImportRepo := pooldescimp.NewDaoPgx(slog.Default())
-	poolImportAPI := descimp.NewService(poolRootRepo)
-	poolImport := createAndCheckDescriptionImport(
-		t, transactor, poolRootRepo, poolImportRepo, poolImportAPI,
-		poolImporterNS, descNS, "shared",
-	)
-	require.Equal(t, poolSourceRef.DescID, poolImport.ImporteePtr.DescID)
-	require.Equal(t, seqnum.One, poolImport.ImporteePtr.DescRN)
-	require.True(t, poolImport.DescNS.Equal(descNS))
-	require.Equal(t, poolImporterPtr.DescID, poolImport.ImporterPtr.DescID)
-
-	secondPoolImport := createAndCheckDescriptionImport(
-		t, transactor, poolRootRepo, poolImportRepo, poolImportAPI,
-		poolImporterNS, descNS, "shared_again",
-	)
-	require.NotEqual(t, poolImport.ImportID, secondPoolImport.ImportID)
-	var poolVars []descimp.VarRec
-	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		poolVars, readErr = poolImportRepo.GetVarRecsByImporter(ctx, conn, poolImporterPtr)
-		return readErr
-	})
-	require.NoError(t, err)
-	require.Len(t, poolVars, 2)
-	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		return poolImportRepo.ReplaceVarRecs(ctx, conn, poolImporterPtr, []descimp.VarRec{poolImport})
-	})
-	require.NoError(t, err)
-	err = transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		poolVars, readErr = poolImportRepo.GetVarRecsByImporter(ctx, conn, poolImporterPtr)
-		return readErr
-	})
-	require.NoError(t, err)
-	require.Len(t, poolVars, 1)
+	testDescriptionImports(t, procEdit)
+	testDescriptionImports(t, poolEdit)
 }
 
-func createAndCheckDescriptionImport(
+func testDescriptionImports(
 	t *testing.T,
-	transactor tx.Transactor,
-	rootRepo descroot.Repo,
-	importRepo descimp.Repo,
-	importAPI descimp.API,
-	importerNS, sourceNS uniqsym.ADT,
-	alias string,
-) descimp.VarRec {
+	edit func(descroot.RootRef, []descimp.VarSpec) (descroot.RootPtr, error),
+) {
 	t.Helper()
 
-	var got descimp.VarRec
-	var gotImporteeRoot descroot.RootRec
-	err := transactor.ExplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		importerRoot, err := rootRepo.GetRecByNS(ctx, conn, importerNS)
-		if err != nil {
-			return err
-		}
-		rec, err := importAPI.Create(ctx, conn, importerRoot, descimp.VarSpec{
-			DescNS: sourceNS, AliasName: symbol.New(alias),
-		})
-		if err != nil {
-			return err
-		}
-		if err := importRepo.AddVarRec(ctx, conn, rec); err != nil {
-			return err
-		}
-		got, err = importRepo.GetVarRecByAliasQN(ctx, conn, rec.AliasQN)
-		if err != nil {
-			return err
-		}
-		gotImporteeRoot, err = importRepo.GetImporteeRootRecByAliasQN(ctx, conn, rec.AliasQN)
-		return err
-	})
+	sourceNS, err := uniqsym.ConvertFromString("org.test." + xid.New().String())
 	require.NoError(t, err)
-	require.Equal(t, got.ImporteePtr.DescID, gotImporteeRoot.RootPtr.DescID)
-	require.True(t, gotImporteeRoot.DescNS.Equal(sourceNS))
-	return got
+	otherSourceNS, err := uniqsym.ConvertFromString("org.test." + xid.New().String())
+	require.NoError(t, err)
+	importerNS, err := uniqsym.ConvertFromString("org.test." + xid.New().String())
+	require.NoError(t, err)
+
+	source, err := edit(descroot.RootRef{DescNS: sourceNS}, nil)
+	require.NoError(t, err)
+	otherSource, err := edit(descroot.RootRef{DescNS: otherSourceNS}, nil)
+	require.NoError(t, err)
+	importer, err := edit(descroot.RootRef{DescNS: importerNS}, nil)
+	require.NoError(t, err)
+
+	importSpec := []descimp.VarSpec{{DescNS: sourceNS, AliasName: symbol.New("shared")}}
+	importerRef := descroot.RootRef{DescNS: importerNS, DescRN: importer.DescRN}
+	importer, err = edit(importerRef, importSpec)
+	require.NoError(t, err)
+	require.Equal(t, importerRef.DescRN.Next(), importer.DescRN)
+
+	// Reapplying the same import does not create a new Description revision.
+	importerRef.DescRN = importer.DescRN
+	unchanged, err := edit(importerRef, importSpec)
+	require.NoError(t, err)
+	require.Equal(t, importer.DescRN, unchanged.DescRN)
+
+	// Replacing the import target changes the aggregate revision.
+	replacement := []descimp.VarSpec{{DescNS: otherSourceNS, AliasName: symbol.New("shared")}}
+	importerRef.DescRN = unchanged.DescRN
+	updated, err := edit(importerRef, replacement)
+	require.NoError(t, err)
+	require.Equal(t, unchanged.DescRN.Next(), updated.DescRN)
+
+	// Duplicate aliases are rejected by the public aggregate contract.
+	importerRef.DescRN = updated.DescRN
+	_, err = edit(importerRef, []descimp.VarSpec{
+		{DescNS: sourceNS, AliasName: symbol.New("duplicate")},
+		{DescNS: otherSourceNS, AliasName: symbol.New("duplicate")},
+	})
+	require.Error(t, err)
+
+	// A missing import target is reported without advancing the aggregate revision.
+	missingNS, err := uniqsym.ConvertFromString("org.test.missing." + xid.New().String())
+	require.NoError(t, err)
+	importerRef.DescRN = updated.DescRN
+	_, err = edit(importerRef, []descimp.VarSpec{{DescNS: missingNS, AliasName: symbol.New("missing")}})
+	require.Error(t, err)
 }

@@ -3,7 +3,6 @@ package e2e
 import (
 	"database/sql"
 	"fmt"
-	"net/http"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -25,7 +24,7 @@ func TestPool(t *testing.T) {
 }
 
 type suite struct {
-	api *harness.Client
+	api *ogen.Client
 	db  *sql.DB
 }
 
@@ -40,7 +39,7 @@ func (s *suite) beforeAll(t *testing.T) {
 		}
 	})
 	s.db = db
-	s.api, err = harness.NewAPIClient("http://localhost:8080", nil)
+	s.api, err = ogen.NewClient("http://localhost:8080")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -103,7 +102,7 @@ func (s *suite) waitClose(t *testing.T) {
 		Expr:     &genExpr,
 	}
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := s.api.CreatePoolDescription(t.Context(), ogen.PoolCreateDescriptionRequest{DescNs: ogen.AnyUniqsym(descNS)})
+	createdDesc, err := s.api.CreatePoolDescription(t.Context(), &ogen.PoolCreateDescriptionRequest{DescNs: ogen.AnyUniqsym(descNS)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,8 +121,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDecl, err := s.api.CreatePoolTypeDeclaration(
 		t.Context(),
-		ogen.CreatePoolTypeDeclarationParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: ogen.AnyRevnum(gotDesc.DescPtr.DescRN)},
-		ogen.PoolCreateTypeDeclarationRequest{Spec: ogen.PoolTypeSigSpec{TypeName: ogen.AnySymbol(typeName), Vars: []ogen.AnyTypeVarSpec{}}},
+		&ogen.PoolCreateTypeDeclarationRequest{Spec: ogen.PoolTypeSigSpec{TypeName: ogen.AnySymbol(typeName), Vars: []ogen.AnyTypeVarSpec{}}},
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -132,8 +130,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
-		ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: ogen.AnyRevnum(gotDesc.DescPtr.DescRN + 1)},
-		ogen.PoolCreateTypeDefinitionRequest{Spec: &genSpec},
+		&ogen.PoolCreateTypeDefinitionRequest{Spec: &genSpec},
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -156,8 +153,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDecl, err := s.api.CreatePoolTermDeclaration(
 		t.Context(),
-		ogen.CreatePoolTermDeclarationParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: ogen.AnyRevnum(gotTypeDef.DescPtr.DescRN)},
-		ogen.PoolCreateTermDeclarationRequest{
+		&ogen.PoolCreateTermDeclarationRequest{
 			TermName: ogen.AnySymbol(termName),
 			LiabVar:  ogen.AnyTermVarSpec{CommPh: ogen.AnySymbol(liabPH), TypeQn: ogen.AnyUniqsym(typeName)},
 			AssetVars: []ogen.AnyTermVarSpec{
@@ -181,7 +177,7 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdExec, err := s.api.CreatePoolExecution(t.Context(), ogen.AnyEvalSpec{
+	createdExec, err := s.api.CreatePoolExecution(t.Context(), &ogen.AnyEvalSpec{
 		TermQn:  ogen.AnyUniqsym(termQN),
 		LiabVar: ogen.AnyEvalVarSpec{CommPh: ogen.AnySymbol(liabPH), TermQn: ogen.AnyUniqsym(execQN)},
 		AssetVars: []ogen.AnyEvalVarSpec{
@@ -232,7 +228,7 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatalf("step pool execution: status %d", stepResp.StatusCode)
 	}
 
-	stepResp, err = s.api.StepPoolExecution(t.Context(), ogen.PoolStepSpec{
+	stepResp, err = s.api.StepPoolExecution(t.Context(), &ogen.PoolStepSpec{
 		RootRef: ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
 		PoolExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
 			return harness.SetPoolTermAcceptSpec(expr, ogen.PoolTermAcceptSpec{

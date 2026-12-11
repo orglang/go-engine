@@ -21,7 +21,7 @@ func TestIntegrationCreateProcessDescription(t *testing.T) {
 
 	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := client.CreateProcDescription(t.Context(), &ogen.ProcCreateDescriptionRequest{DescNs: descNS})
+	createdDesc, err := client.CreateProcDescription(t.Context(), &ogen.ProcCreateDescriptionRequest{DescNs: ogen.AnyUniqsym(descNS)})
 	require.NoError(t, err)
 
 	got, err := harness.DecodeJSON[procfixture.DescResp](createdDesc)
@@ -70,7 +70,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	exprSum.SetProcTypeOneSpec(ogen.ProcTypeOneSpec{})
 	expr.SetOneOf(exprSum)
 	typeDefReq := ogen.ProcCreateTypeDefinitionRequest{
-		Spec: ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
+		Spec: &ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: &expr},
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
@@ -105,7 +105,7 @@ func createProcessDescription(t *testing.T, client *ogen.Client, descNS string) 
 	t.Helper()
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := client.CreateProcDescription(t.Context(), &ogen.ProcCreateDescriptionRequest{DescNs: descNS})
+	createdDesc, err := client.CreateProcDescription(t.Context(), &ogen.ProcCreateDescriptionRequest{DescNs: ogen.AnyUniqsym(descNS)})
 	require.NoError(t, err)
 
 	got, err := harness.DecodeJSON[procfixture.DescResp](createdDesc)

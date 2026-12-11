@@ -10,6 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	procfixture "orglang/go-engine/test/fixture/proc"
+	"orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/test/harness"
 )
 
@@ -21,7 +22,7 @@ func TestIntegrationCreateProcessDescription(t *testing.T) {
 
 	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := client.CreateProcDescription(t.Context(), harness.ProcCreateDescriptionRequest{DescNs: descNS})
+	createdDesc, err := client.CreateProcDescription(t.Context(), ogen.ProcCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDesc.StatusCode)
 
@@ -42,8 +43,8 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	descID, descRN := createProcessDescription(t, client, descNS)
 
 	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
-	createdTypeDec, err := client.CreateProcessTypeDeclaration(t.Context(), descID, &harness.CreateProcessTypeDeclarationParams{Rn: descRN}, harness.CreateProcessTypeDeclarationJSONRequestBody{
-		Spec: harness.ProcTypeSigSpec{TypeName: "Provider", Vars: []harness.AnyTypeVarSpec{{Name: "B"}, {Name: "A"}}},
+	createdTypeDec, err := client.CreateProcessTypeDeclaration(t.Context(), descID, ogen.CreateProcessTypeDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: descRN}, ogen.ProcCreateTypeDeclarationRequest{
+		Spec: ogen.ProcTypeSigSpec{TypeName: "Provider", Vars: []ogen.AnyTypeVarSpec{{Name: "B"}, {Name: "A"}}},
 	})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDec.StatusCode)
@@ -68,14 +69,14 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	}
 	require.Empty(t, cmp.Diff(wantSpec, decSnap.Spec))
 
-	var expr harness.ProcTypeExprSpec
-	require.NoError(t, harness.SetProcTypeOneSpec(&expr, harness.ProcTypeOneSpec{}))
-	typeDefReq := harness.CreateProcessTypeDefinitionJSONRequestBody{
-		Spec: harness.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
+	var expr ogen.ProcTypeExprSpec
+	require.NoError(t, harness.SetProcTypeOneSpec(&expr, ogen.ProcTypeOneSpec{}))
+	typeDefReq := ogen.ProcCreateTypeDefinitionRequest{
+		Spec: ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdTypeDef, err := client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: typeDec.DescPtr.DescRN}, typeDefReq)
+	createdTypeDef, err := client.CreateProcessTypeDefinition(t.Context(), descID, ogen.CreateProcessTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: typeDec.DescPtr.DescRN}, typeDefReq)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
 
@@ -100,7 +101,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	)
 	require.Empty(t, cmp.Diff(wantSnap, gotSnap))
 
-	_, err = client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: descRN}, typeDefReq)
+	_, err = client.CreateProcessTypeDefinition(t.Context(), descID, ogen.CreateProcessTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: descRN}, typeDefReq)
 	require.Error(t, err)
 }
 
@@ -108,7 +109,7 @@ func createProcessDescription(t *testing.T, client *harness.Client, descNS strin
 	t.Helper()
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := client.CreateProcDescription(t.Context(), harness.ProcCreateDescriptionRequest{DescNs: descNS})
+	createdDesc, err := client.CreateProcDescription(t.Context(), ogen.ProcCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDesc.StatusCode)
 
@@ -131,8 +132,8 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 
 	// A Type Declaration must exist before its Definition and before Terms can reference it.
 	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
-	createdTypeDec, err := client.CreateProcessTypeDeclaration(t.Context(), descID, &harness.CreateProcessTypeDeclarationParams{Rn: 1}, harness.CreateProcessTypeDeclarationJSONRequestBody{
-		Spec: harness.ProcTypeSigSpec{TypeName: "Provider", Vars: []harness.AnyTypeVarSpec{}},
+	createdTypeDec, err := client.CreateProcessTypeDeclaration(t.Context(), descID, ogen.CreateProcessTypeDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: 1}, ogen.ProcCreateTypeDeclarationRequest{
+		Spec: ogen.ProcTypeSigSpec{TypeName: "Provider", Vars: []ogen.AnyTypeVarSpec{}},
 	})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDec.StatusCode)
@@ -142,11 +143,11 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	}](createdTypeDec)
 	require.NoError(t, err)
 
-	var expr harness.ProcTypeExprSpec
-	require.NoError(t, harness.SetProcTypeOneSpec(&expr, harness.ProcTypeOneSpec{}))
+	var expr ogen.ProcTypeExprSpec
+	require.NoError(t, harness.SetProcTypeOneSpec(&expr, ogen.ProcTypeOneSpec{}))
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdTypeDef, err := client.CreateProcessTypeDefinition(t.Context(), descID, &harness.CreateProcessTypeDefinitionParams{Rn: typeDec.DescPtr.DescRN}, harness.CreateProcessTypeDefinitionJSONRequestBody{
-		Spec: harness.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
+	createdTypeDef, err := client.CreateProcessTypeDefinition(t.Context(), descID, ogen.CreateProcessTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: typeDec.DescPtr.DescRN}, ogen.ProcCreateTypeDefinitionRequest{
+		Spec: ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdTypeDef.StatusCode)
@@ -160,11 +161,11 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	providerQN := "Provider"
 	req := harness.ProcCreateTermDeclarationRequest{
 		TermName:  "implementation",
-		LiabVar:   harness.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
-		AssetVars: []harness.AnyTermVarSpec{},
+		LiabVar:   ogen.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
+		AssetVars: []ogen.AnyTermVarSpec{},
 	}
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDecl, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 3}, req)
+	createdDecl, err := client.CreateProcessTermDeclaration(t.Context(), descID, ogen.CreateProcessTermDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: 3}, req)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, createdDecl.StatusCode)
 
@@ -175,12 +176,12 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	wantDecl := procfixture.NewTermDeclResp(procfixture.WithTermDeclRespRef(procfixture.NewDescPtr(procfixture.WithDescRN(4))))
 	require.Empty(t, cmp.Diff(wantDecl, gotDecl, gotDecl.CmpOptions()...))
 
-	_, err = client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 4}, req)
+	_, err = client.CreateProcessTermDeclaration(t.Context(), descID, ogen.CreateProcessTermDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: 4}, req)
 	require.Error(t, err)
 
 	req.TermName = "implementationSecond"
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	nextResp, err := client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 4}, req)
+	nextResp, err := client.CreateProcessTermDeclaration(t.Context(), descID, ogen.CreateProcessTermDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: 4}, req)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusCreated, nextResp.StatusCode)
 	gotNext, err := harness.DecodeJSON[procfixture.TermDeclResp](nextResp)
@@ -188,6 +189,6 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	wantNext := procfixture.NewTermDeclResp(procfixture.WithTermDeclRespRef(procfixture.NewDescPtr(procfixture.WithDescRN(5))))
 	require.Empty(t, cmp.Diff(wantNext, gotNext, gotNext.CmpOptions()...))
 
-	_, err = client.CreateProcessTermDeclaration(t.Context(), descID, &harness.CreateProcessTermDeclarationParams{Rn: 4}, req)
+	_, err = client.CreateProcessTermDeclaration(t.Context(), descID, ogen.CreateProcessTermDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: 4}, req)
 	require.Error(t, err)
 }

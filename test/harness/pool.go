@@ -7,7 +7,7 @@ import (
 )
 
 // NewPoolTypeExprSpec converts an independent pool fixture expression into
-// the generated API client's union request model.
+// the generated Ogen client's union request model.
 func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 	var res PoolTypeExprSpec
 

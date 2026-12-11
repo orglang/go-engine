@@ -226,14 +226,14 @@ func (s *suite) waitClose(t *testing.T) {
 	stepResp, err := s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
 		RootRef: harness.AnyExecRootRef{ExecId: gotExec.ExecID, ExecRn: gotExec.ExecRN},
 		PoolExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-			return expr.FromPoolTermAcquireSpec(harness.PoolTermAcquireSpec{
+			return harness.SetPoolTermAcquireSpec(expr, harness.PoolTermAcquireSpec{
 				CommPh: assetPH,
 				ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-					return expr.FromPoolTermHireSpec(harness.PoolTermHireSpec{
+					return harness.SetPoolTermHireSpec(expr, harness.PoolTermHireSpec{
 						CommPh: assetPH,
 						ProcQn: closerQN,
 						ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-							return expr.FromPoolTermReleaseSpec(harness.PoolTermReleaseSpec{CommPh: assetPH})
+							return harness.SetPoolTermReleaseSpec(expr, harness.PoolTermReleaseSpec{CommPh: assetPH})
 						}),
 					})
 				}),
@@ -255,14 +255,14 @@ func (s *suite) waitClose(t *testing.T) {
 	stepResp, err = s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
 		RootRef: harness.AnyExecRootRef{ExecId: gotExec.ExecID, ExecRn: gotExec.ExecRN},
 		PoolExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-			return expr.FromPoolTermAcceptSpec(harness.PoolTermAcceptSpec{
+			return harness.SetPoolTermAcceptSpec(expr, harness.PoolTermAcceptSpec{
 				CommPh: liabPH,
 				ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-					return expr.FromPoolTermApplySpec(harness.PoolTermApplySpec{
+					return harness.SetPoolTermApplySpec(expr, harness.PoolTermApplySpec{
 						CommPh: liabPH,
 						ProcQn: closerQN,
 						ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-							return expr.FromPoolTermDetachSpec(harness.PoolTermDetachSpec{CommPh: liabPH})
+							return harness.SetPoolTermDetachSpec(expr, harness.PoolTermDetachSpec{CommPh: liabPH})
 						}),
 					})
 				}),

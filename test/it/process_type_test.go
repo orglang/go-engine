@@ -143,7 +143,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	expr.SetOneOf(exprSum)
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := client.CreateProcessTypeDefinition(t.Context(), &ogen.ProcCreateTypeDefinitionRequest{
-		Spec: ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
+		Spec: &ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: &expr},
 	}, ogen.CreateProcessTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(typeDec.DescPtr.DescRN)})
 	require.NoError(t, err)
 	gotTypeDef, err := harness.DecodeJSON[procfixture.TypeDefResp](createdTypeDef)
@@ -156,7 +156,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	providerQN := "Provider"
 	req := ogen.ProcCreateTermDeclarationRequest{
 		TermName:  "implementation",
-		LiabVar:   ogen.AnyTermVarSpec{CommPh: "liability", TypeQn: providerQN},
+		LiabVar:   ogen.AnyTermVarSpec{CommPh: "liability", TypeQn: ogen.AnyUniqsym(providerQN)},
 		AssetVars: []ogen.AnyTermVarSpec{},
 	}
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.

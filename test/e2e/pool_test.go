@@ -59,15 +59,6 @@ func (s *suite) beforeEach(t *testing.T) {
 	}
 }
 
-func poolTermExpr(t *testing.T, setVariant func(*ogen.PoolTermExprSpec) error) *ogen.PoolTermExprSpec {
-	t.Helper()
-
-	var expr ogen.PoolTermExprSpec
-	if err := setVariant(&expr); err != nil {
-		t.Fatal(err)
-	}
-	return &expr
-}
 
 func (s *suite) waitClose(t *testing.T) {
 	s.beforeEach(t)
@@ -202,61 +193,61 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatalf("create pool execution mismatch (-want +got):\n%s", diff)
 	}
 
+	var releaseSum ogen.PoolTermExprSpecSum
+	releaseSum.SetPoolTermReleaseSpec(ogen.PoolTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
+	var releaseExpr ogen.PoolTermExprSpec
+	releaseExpr.SetOneOf(releaseSum)
+
+	var hireSum ogen.PoolTermExprSpecSum
+	hireSum.SetPoolTermHireSpec(ogen.PoolTermHireSpec{
+		CommPh:   ogen.AnySymbol(assetPH),
+		ProcQn:   ogen.AnyUniqsym(closerQN),
+		ContExpr: &releaseExpr,
+	})
+	var hireExpr ogen.PoolTermExprSpec
+	hireExpr.SetOneOf(hireSum)
+
+	var acquireSum ogen.PoolTermExprSpecSum
+	acquireSum.SetPoolTermAcquireSpec(ogen.PoolTermAcquireSpec{
+		CommPh:   ogen.AnySymbol(assetPH),
+		ContExpr: &hireExpr,
+	})
+	var acquireExpr ogen.PoolTermExprSpec
+	acquireExpr.SetOneOf(acquireSum)
+
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolStepSpec{
-		RootRef: ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
-		PoolExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-			var sum ogen.PoolTermExprSpecSum
-			sum.SetPoolTermAcquireSpec(ogen.PoolTermAcquireSpec{
-				CommPh: ogen.AnySymbol(assetPH),
-				ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-					var sum ogen.PoolTermExprSpecSum
-				sum.SetPoolTermHireSpec(ogen.PoolTermHireSpec{
-						CommPh: ogen.AnySymbol(assetPH),
-						ProcQn: ogen.AnyUniqsym(closerQN),
-						ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-							var sum ogen.PoolTermExprSpecSum
-				sum.SetPoolTermReleaseSpec(ogen.PoolTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
-				expr.SetOneOf(sum)
-				return nil
-						}),
-					})
-				expr.SetOneOf(sum)
-				return nil
-				}),
-			})
-			expr.SetOneOf(sum)
-			return nil
-		}),
+		RootRef:  ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
+		PoolExpr: &acquireExpr,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 
+	var detachSum ogen.PoolTermExprSpecSum
+	detachSum.SetPoolTermDetachSpec(ogen.PoolTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})
+	var detachExpr ogen.PoolTermExprSpec
+	detachExpr.SetOneOf(detachSum)
+
+	var applySum ogen.PoolTermExprSpecSum
+	applySum.SetPoolTermApplySpec(ogen.PoolTermApplySpec{
+		CommPh:   ogen.AnySymbol(liabPH),
+		ProcQn:   ogen.AnyUniqsym(closerQN),
+		ContExpr: &detachExpr,
+	})
+	var applyExpr ogen.PoolTermExprSpec
+	applyExpr.SetOneOf(applySum)
+
+	var acceptSum ogen.PoolTermExprSpecSum
+	acceptSum.SetPoolTermAcceptSpec(ogen.PoolTermAcceptSpec{
+		CommPh:   ogen.AnySymbol(liabPH),
+		ContExpr: &applyExpr,
+	})
+	var acceptExpr ogen.PoolTermExprSpec
+	acceptExpr.SetOneOf(acceptSum)
+
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolStepSpec{
-		RootRef: ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
-		PoolExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-			var sum ogen.PoolTermExprSpecSum
-			sum.SetPoolTermAcceptSpec(ogen.PoolTermAcceptSpec{
-				CommPh: ogen.AnySymbol(liabPH),
-				ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-					var sum ogen.PoolTermExprSpecSum
-				sum.SetPoolTermApplySpec(ogen.PoolTermApplySpec{
-						CommPh: ogen.AnySymbol(liabPH),
-						ProcQn: ogen.AnyUniqsym(closerQN),
-						ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-							var sum ogen.PoolTermExprSpecSum
-				sum.SetPoolTermDetachSpec(ogen.PoolTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})
-				expr.SetOneOf(sum)
-				return nil
-						}),
-					})
-				expr.SetOneOf(sum)
-				return nil
-				}),
-			})
-			expr.SetOneOf(sum)
-			return nil
-		}),
+		RootRef:  ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
+		PoolExpr: &acceptExpr,
 	})
 	if err != nil {
 		t.Fatal(err)

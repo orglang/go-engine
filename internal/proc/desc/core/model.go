@@ -1,6 +1,7 @@
 package core
 
 import (
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	descroot "orglang/go-engine/internal/adt/descroot"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
@@ -11,6 +12,7 @@ import (
 // DescSpec independently describes the declaration and definition layers.
 type DescSpec struct {
 	Decl *descroot.DeclSpec
+	Imports []descimp.VarSpec
 	Def  *DefSpec
 }
 

@@ -34,6 +34,9 @@ import (
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
+// TestEditDescriptionAggregate exercises the public core APIs against PostgreSQL.
+// The Description edit API is not exposed by the HTTP handler yet, so newTestHarness
+// cannot exercise this boundary without testing the handler's unimplemented fallback.
 func TestEditDescriptionAggregate(t *testing.T) {
 	t.Parallel()
 

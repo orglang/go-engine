@@ -11,8 +11,8 @@ import (
 // Validate checks the structural invariants of a Description edit specification.
 // State-dependent references and ownership are validated by EditDesc.
 func (spec DescSpec) Validate() error {
-	if spec.Decl != nil && spec.Decl.Imports != nil {
-		if len(spec.Decl.Imports) == 0 {
+	if spec.Imports != nil {
+		if len(spec.Imports) == 0 {
 			return errors.New("an explicit empty import list is not allowed")
 		}
 		aliases := make(map[string]struct{}, len(spec.Decl.Imports))

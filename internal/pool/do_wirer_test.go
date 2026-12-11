@@ -56,15 +56,15 @@ func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 	}
 }
 
-func TestPackageProvidesUnifiedDescriptorTermController(t *testing.T) {
+func TestPackageProvidesOgenHandlers(t *testing.T) {
 	injector := newTestInjector()
-	if _, err := do.Invoke[desctermadapter.GeneratedController](injector); err != nil {
+	if _, err := do.Invoke[desctermadapter.PoolTermOgenHandler](injector); err != nil {
 		t.Fatalf("resolve descriptor-term controller: %v", err)
 	}
-	if _, err := do.Invoke[desctypeadapter.GeneratedController](injector); err != nil {
+	if _, err := do.Invoke[desctypeadapter.PoolTypeOgenHandler](injector); err != nil {
 		t.Fatalf("resolve type-definition controller: %v", err)
 	}
-	if _, err := do.Invoke[execevaladapter.Controller](injector); err != nil {
+	if _, err := do.Invoke[execevaladapter.PoolExecOgenHandler](injector); err != nil {
 		t.Fatalf("resolve execution-evaluation controller: %v", err)
 	}
 }

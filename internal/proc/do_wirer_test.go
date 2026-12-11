@@ -52,21 +52,21 @@ func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 	}
 }
 
-func TestPackageProvidesUnifiedDescriptorTermHTTPAdapters(t *testing.T) {
+func TestPackageProvidesOgenHandlersAndPresenters(t *testing.T) {
 	injector := newTestInjector()
-	if _, err := do.Invoke[desctermadapter.GeneratedController](injector); err != nil {
+	if _, err := do.Invoke[desctermadapter.ProcessTermOgenHandler](injector); err != nil {
 		t.Fatalf("resolve descriptor-term controller: %v", err)
 	}
 	if _, err := do.Invoke[desctermadapter.Presenter](injector); err != nil {
 		t.Fatalf("resolve descriptor-term presenter: %v", err)
 	}
-	if _, err := do.Invoke[desctypeadapter.GeneratedController](injector); err != nil {
+	if _, err := do.Invoke[desctypeadapter.ProcessTypeOgenHandler](injector); err != nil {
 		t.Fatalf("resolve type-definition controller: %v", err)
 	}
 	if _, err := do.Invoke[desctypeadapter.Presenter](injector); err != nil {
 		t.Fatalf("resolve type-definition presenter: %v", err)
 	}
-	if _, err := do.Invoke[execevaladapter.GeneratedController](injector); err != nil {
+	if _, err := do.Invoke[execevaladapter.ProcessExecOgenHandler](injector); err != nil {
 		t.Fatalf("resolve execution-evaluation controller: %v", err)
 	}
 }

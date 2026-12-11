@@ -3,7 +3,6 @@ package adapter
 import (
 	"log/slog"
 
-	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/adt/descroot"
@@ -66,17 +65,6 @@ var Package = do.Package(
 		}
 		return newControllerOgen(api, log), nil
 	}),
-	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
-		api, err := do.Invoke[core.API](i)
-		if err != nil {
-			return nil, err
-		}
-		log, err := do.Invoke[*slog.Logger](i)
-		if err != nil {
-			return nil, err
-		}
-		return newControllerEcho(api, log), nil
-	}),
 	do.Lazy[PoolTypeOgenHandler](func(i do.Injector) (PoolTypeOgenHandler, error) {
 		controller, err := do.Invoke[*controllerOgen](i)
 		if err != nil {
@@ -85,11 +73,3 @@ var Package = do.Package(
 		return controller, nil
 	}),
 )
-
-func RegisterRoutes(server *echo.Echo, i do.Injector) error {
-	h, err := do.Invoke[GeneratedController](i)
-	if err != nil {
-		return err
-	}
-	return RegisterGeneratedRoutes(server, h)
-}

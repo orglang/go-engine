@@ -1,31 +1,33 @@
 package harness
 
 import (
+	"encoding/json"
 	"fmt"
 
+	"orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/test/fixture/pool"
 )
 
 // NewPoolTypeExprSpec converts an independent pool fixture expression into
-// the generated API client's union request model.
-func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
-	var res PoolTypeExprSpec
+// the generated Ogen client's union request model.
+func NewPoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error) {
+	var res ogen.PoolTypeExprSpec
 
 	switch expr.Kind {
 	case "one":
-		if err := res.FromPoolTypeOneSpec(PoolTypeOneSpec{}); err != nil {
-			return res, err
-		}
+		var sum ogen.PoolTypeExprSpecSum
+		sum.SetPoolTypeOneSpec(ogen.PoolTypeOneSpec{})
+		res.SetOneOf(sum)
 	case "link":
 		if expr.Link == nil {
 			return res, fmt.Errorf("pool type expression %q requires a link", expr.Kind)
 		}
-		linkSpec := PoolTypeLinkSpec{
-			Link: AnyTypeLinkSpec{TypeQn: expr.Link.TypeQn},
+		linkSpec := ogen.PoolTypeLinkSpec{
+			Link: ogen.AnyTypeLinkSpec{TypeQn: ogen.AnyUniqsym(expr.Link.TypeQn)},
 		}
-		if err := res.FromPoolTypeLinkSpec(linkSpec); err != nil {
-			return res, err
-		}
+		var sum ogen.PoolTypeExprSpecSum
+		sum.SetPoolTypeLinkSpec(linkSpec)
+		res.SetOneOf(sum)
 	case "up", "down":
 		if expr.ContExpr == nil {
 			return res, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
@@ -34,14 +36,13 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 		if err != nil {
 			return res, err
 		}
+		var sum ogen.PoolTypeExprSpecSum
 		if expr.Kind == "up" {
-			err = res.FromPoolTypeUpSpec(PoolTypeUpSpec{ContExpr: cont})
+			sum.SetPoolTypeUpSpec(ogen.PoolTypeUpSpec{ContExpr: &cont})
 		} else {
-			err = res.FromPoolTypeDownSpec(PoolTypeDownSpec{ContExpr: cont})
+			sum.SetPoolTypeDownSpec(ogen.PoolTypeDownSpec{ContExpr: &cont})
 		}
-		if err != nil {
-			return res, err
-		}
+		res.SetOneOf(sum)
 	case "with", "plus":
 		if expr.ContExpr == nil {
 			return res, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
@@ -50,23 +51,36 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 		if err != nil {
 			return res, err
 		}
+		procQns := make([]ogen.AnyUniqsym, len(expr.ProcQns))
+		for i, qn := range expr.ProcQns {
+			procQns[i] = ogen.AnyUniqsym(qn)
+		}
+		var sum ogen.PoolTypeExprSpecSum
 		if expr.Kind == "with" {
-			err = res.FromPoolTypeWithSpec(PoolTypeWithSpec{
-				ProcQns:  expr.ProcQns,
-				ContExpr: cont,
+			sum.SetPoolTypeWithSpec(ogen.PoolTypeWithSpec{
+				ProcQns:  procQns,
+				ContExpr: &cont,
 			})
 		} else {
-			err = res.FromPoolTypePlusSpec(PoolTypePlusSpec{
-				ProcQns:  expr.ProcQns,
-				ContExpr: cont,
+			sum.SetPoolTypePlusSpec(ogen.PoolTypePlusSpec{
+				ProcQns:  procQns,
+				ContExpr: &cont,
 			})
 		}
-		if err != nil {
-			return res, err
-		}
+		res.SetOneOf(sum)
 	default:
 		return res, fmt.Errorf("unknown pool type expression kind %q", expr.Kind)
 	}
 
 	return res, nil
+}
+
+func DecodeJSON[T any](data any) (T, error) {
+	var value T
+	b, err := json.Marshal(data)
+	if err != nil {
+		return value, err
+	}
+	err = json.Unmarshal(b, &value)
+	return value, err
 }

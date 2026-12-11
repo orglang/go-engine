@@ -4,25 +4,26 @@ import (
 	"testing"
 
 	"orglang/go-engine/internal/adt/symbol"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
-func TestDefinitionToGeneratedPreservesNestedContinuation(t *testing.T) {
-	dto, err := DefinitionToGenerated(descterm.DefSpec{TermExpr: descterm.ExprWaitSpec{
+func TestDefinitionToOgenPreservesNestedContinuation(t *testing.T) {
+	dto, err := DefinitionToOgen(descterm.DefSpec{TermExpr: descterm.ExprWaitSpec{
 		ContChnlPH: symbol.ADT("next"),
 		ContExpr:   descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")},
 	}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got, err := dto.Discriminator(); err != nil || got != "wait" {
-		t.Fatalf("unexpected root variant: got %q, err %v", got, err)
+	if got := dto.OneOf.Type; got != ogenapi.ProcTermDefWaitSpecProcTermDefinitionSpecSum {
+		t.Fatalf("unexpected root variant: got %q", got)
 	}
-	wait, err := dto.AsProcTermDefWaitSpec()
-	if err != nil {
-		t.Fatal(err)
+	cont := dto.OneOf.ProcTermDefWaitSpec.ContExpr
+	if cont == nil {
+		t.Fatal("missing wait continuation")
 	}
-	if got, err := wait.ContExpr.Discriminator(); err != nil || got != "close" {
-		t.Fatalf("unexpected continuation variant: got %q, err %v", got, err)
+	if got := cont.OneOf.Type; got != ogenapi.ProcTermDefCloseSpecProcTermDefinitionSpecSum {
+		t.Fatalf("unexpected continuation variant: got %q", got)
 	}
 }

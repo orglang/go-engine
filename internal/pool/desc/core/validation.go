@@ -15,8 +15,8 @@ func (spec DescSpec) Validate() error {
 		if len(spec.Imports) == 0 {
 			return errors.New("an explicit empty import list is not allowed")
 		}
-		aliases := make(map[string]struct{}, len(spec.Decl.Imports))
-		for _, item := range spec.Decl.Imports {
+		aliases := make(map[string]struct{}, len(spec.Imports))
+		for _, item := range spec.Imports {
 			if item.DescNS == (uniqsym.ADT{}) {
 				return errors.New("imported Description namespace is empty")
 			}

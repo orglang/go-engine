@@ -235,8 +235,9 @@ func (s *testSuite) dropDatabase(ctx context.Context, name string) error {
 }
 
 type testHarness struct {
-	Client  *http.Client
-	BaseURL string
+	Client      *http.Client
+	BaseURL     string
+	DatabaseURL string
 }
 
 type testConfigLoader struct {
@@ -316,7 +317,8 @@ func newTestHarness(t *testing.T) *testHarness {
 
 	httpServer := httptest.NewTestServer(t, server)
 	return &testHarness{
-		Client:  httpServer.Client(),
-		BaseURL: "http://engine.test",
-	}
+		Client:      httpServer.Client(),
+		BaseURL:     "http://engine.test",
+		DatabaseURL: databaseURL,
+}
 }

@@ -65,8 +65,8 @@ func (c *Client) CreatePoolDescription(ctx context.Context, req ogen.PoolCreateD
 	}
 	return response(http.StatusCreated, v), nil
 }
-func (c *Client) CreatePoolTypeDeclaration(ctx context.Context, id string, p ogen.CreatePoolTypeDeclarationParams, req ogen.PoolCreateTypeDeclarationRequest) (*Response, error) {
-	v, err := c.client.CreatePoolTypeDeclaration(ctx, &req, ogen.CreatePoolTypeDeclarationParams{DescId: ogen.AnyIdentity(id), Rn: p.Rn})
+func (c *Client) CreatePoolTypeDeclaration(ctx context.Context, p ogen.CreatePoolTypeDeclarationParams, req ogen.PoolCreateTypeDeclarationRequest) (*Response, error) {
+	v, err := c.client.CreatePoolTypeDeclaration(ctx, &req, p)
 	if err != nil {
 		return nil, err
 	}
@@ -79,15 +79,15 @@ func (c *Client) GetPoolTypeDeclaration(ctx context.Context, id string) (*Respon
 	}
 	return response(http.StatusOK, v), nil
 }
-func (c *Client) CreatePoolTypeDefinition(ctx context.Context, id string, p ogen.CreatePoolTypeDefinitionParams, req ogen.PoolCreateTypeDefinitionRequest) (*Response, error) {
-	v, err := c.client.CreatePoolTypeDefinition(ctx, &req, ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(id), Rn: p.Rn})
+func (c *Client) CreatePoolTypeDefinition(ctx context.Context, p ogen.CreatePoolTypeDefinitionParams, req ogen.PoolCreateTypeDefinitionRequest) (*Response, error) {
+	v, err := c.client.CreatePoolTypeDefinition(ctx, &req, p)
 	if err != nil {
 		return nil, err
 	}
 	return response(http.StatusCreated, v), nil
 }
-func (c *Client) CreatePoolTermDeclaration(ctx context.Context, id string, p ogen.CreatePoolTermDeclarationParams, req ogen.PoolCreateTermDeclarationRequest) (*Response, error) {
-	v, err := c.client.CreatePoolTermDeclaration(ctx, &req, ogen.CreatePoolTermDeclarationParams{DescId: ogen.AnyIdentity(id), Rn: p.Rn})
+func (c *Client) CreatePoolTermDeclaration(ctx context.Context, p ogen.CreatePoolTermDeclarationParams, req ogen.PoolCreateTermDeclarationRequest) (*Response, error) {
+	v, err := c.client.CreatePoolTermDeclaration(ctx, &req, p)
 	if err != nil {
 		return nil, err
 	}
@@ -113,8 +113,8 @@ func (c *Client) CreateProcDescription(ctx context.Context, req ogen.ProcCreateD
 	}
 	return response(http.StatusCreated, v), nil
 }
-func (c *Client) CreateProcessTypeDeclaration(ctx context.Context, id string, p ogen.CreateProcessTypeDeclarationParams, req ogen.ProcCreateTypeDeclarationRequest) (*Response, error) {
-	v, err := c.client.CreateProcessTypeDeclaration(ctx, &req, ogen.CreateProcessTypeDeclarationParams{DescId: ogen.AnyIdentity(id), Rn: p.Rn})
+func (c *Client) CreateProcessTypeDeclaration(ctx context.Context, p ogen.CreateProcessTypeDeclarationParams, req ogen.ProcCreateTypeDeclarationRequest) (*Response, error) {
+	v, err := c.client.CreateProcessTypeDeclaration(ctx, &req, p)
 	if err != nil {
 		return nil, err
 	}
@@ -127,8 +127,8 @@ func (c *Client) GetProcessTypeDeclaration(ctx context.Context, id string) (*Res
 	}
 	return response(http.StatusOK, v), nil
 }
-func (c *Client) CreateProcessTypeDefinition(ctx context.Context, id string, p ogen.CreateProcessTypeDefinitionParams, req ogen.ProcCreateTypeDefinitionRequest) (*Response, error) {
-	v, err := c.client.CreateProcessTypeDefinition(ctx, &req, ogen.CreateProcessTypeDefinitionParams{DescId: ogen.AnyIdentity(id), Rn: p.Rn})
+func (c *Client) CreateProcessTypeDefinition(ctx context.Context, p ogen.CreateProcessTypeDefinitionParams, req ogen.ProcCreateTypeDefinitionRequest) (*Response, error) {
+	v, err := c.client.CreateProcessTypeDefinition(ctx, &req, p)
 	if err != nil {
 		return nil, err
 	}
@@ -141,84 +141,84 @@ func (c *Client) GetProcessTypeDefinition(ctx context.Context, id string) (*Resp
 	}
 	return response(http.StatusOK, v), nil
 }
-func (c *Client) CreateProcessTermDeclaration(ctx context.Context, id string, p ogen.CreateProcessTermDeclarationParams, req ogen.ProcCreateTermDeclarationRequest) (*Response, error) {
-	v, err := c.client.CreateProcessTermDeclaration(ctx, &req, ogen.CreateProcessTermDeclarationParams{DescId: ogen.AnyIdentity(id), Rn: p.Rn})
+func (c *Client) CreateProcessTermDeclaration(ctx context.Context, p ogen.CreateProcessTermDeclarationParams, req ogen.ProcCreateTermDeclarationRequest) (*Response, error) {
+	v, err := c.client.CreateProcessTermDeclaration(ctx, &req, p)
 	if err != nil {
 		return nil, err
 	}
 	return response(http.StatusCreated, v), nil
 }
 
-func Setogen.PoolTermAcquireSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermAcquireSpec) error {
-	var sum ogen.ogen.PoolTermExprSpecSum
-	sum.Setogen.PoolTermAcquireSpec(v)
+func SetPoolTermAcquireSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermAcquireSpec) error {
+	var sum ogen.PoolTermExprSpecSum
+	sum.SetPoolTermAcquireSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func Setogen.PoolTermHireSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermHireSpec) error {
-	var sum ogen.ogen.PoolTermExprSpecSum
-	sum.Setogen.PoolTermHireSpec(v)
+func SetPoolTermHireSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermHireSpec) error {
+	var sum ogen.PoolTermExprSpecSum
+	sum.SetPoolTermHireSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func Setogen.PoolTermReleaseSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermReleaseSpec) error {
-	var sum ogen.ogen.PoolTermExprSpecSum
-	sum.Setogen.PoolTermReleaseSpec(v)
+func SetPoolTermReleaseSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermReleaseSpec) error {
+	var sum ogen.PoolTermExprSpecSum
+	sum.SetPoolTermReleaseSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func Setogen.PoolTermAcceptSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermAcceptSpec) error {
-	var sum ogen.ogen.PoolTermExprSpecSum
-	sum.Setogen.PoolTermAcceptSpec(v)
+func SetPoolTermAcceptSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermAcceptSpec) error {
+	var sum ogen.PoolTermExprSpecSum
+	sum.SetPoolTermAcceptSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func Setogen.PoolTermApplySpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermApplySpec) error {
-	var sum ogen.ogen.PoolTermExprSpecSum
-	sum.Setogen.PoolTermApplySpec(v)
+func SetPoolTermApplySpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermApplySpec) error {
+	var sum ogen.PoolTermExprSpecSum
+	sum.SetPoolTermApplySpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func Setogen.PoolTermDetachSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermDetachSpec) error {
-	var sum ogen.ogen.PoolTermExprSpecSum
-	sum.Setogen.PoolTermDetachSpec(v)
+func SetPoolTermDetachSpec(dst *ogen.PoolTermExprSpec, v ogen.PoolTermDetachSpec) error {
+	var sum ogen.PoolTermExprSpecSum
+	sum.SetPoolTermDetachSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
-func Setogen.ProcTypeOneSpec(dst *ogen.ProcTypeExprSpec, v ogen.ProcTypeOneSpec) error {
-	var sum ogen.ogen.ProcTypeExprSpecSum
-	sum.Setogen.ProcTypeOneSpec(v)
+func SetProcTypeOneSpec(dst *ogen.ProcTypeExprSpec, v ogen.ProcTypeOneSpec) error {
+	var sum ogen.ProcTypeExprSpecSum
+	sum.SetProcTypeOneSpec(v)
 	dst.SetOneOf(sum)
 	return nil
 }
 
-func Setogen.PoolTypeOneSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeOneSpec) {
-	var sum ogen.ogen.PoolTypeExprSpecSum
-	sum.Setogen.PoolTypeOneSpec(v)
+func SetPoolTypeOneSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeOneSpec) {
+	var sum ogen.PoolTypeExprSpecSum
+	sum.SetPoolTypeOneSpec(v)
 	dst.SetOneOf(sum)
 }
-func Setogen.PoolTypeLinkSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeLinkSpec) {
-	var sum ogen.ogen.PoolTypeExprSpecSum
-	sum.Setogen.PoolTypeLinkSpec(v)
+func SetPoolTypeLinkSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeLinkSpec) {
+	var sum ogen.PoolTypeExprSpecSum
+	sum.SetPoolTypeLinkSpec(v)
 	dst.SetOneOf(sum)
 }
-func Setogen.PoolTypeUpSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeUpSpec) {
-	var sum ogen.ogen.PoolTypeExprSpecSum
-	sum.Setogen.PoolTypeUpSpec(v)
+func SetPoolTypeUpSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeUpSpec) {
+	var sum ogen.PoolTypeExprSpecSum
+	sum.SetPoolTypeUpSpec(v)
 	dst.SetOneOf(sum)
 }
-func Setogen.PoolTypeDownSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeDownSpec) {
-	var sum ogen.ogen.PoolTypeExprSpecSum
-	sum.Setogen.PoolTypeDownSpec(v)
+func SetPoolTypeDownSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeDownSpec) {
+	var sum ogen.PoolTypeExprSpecSum
+	sum.SetPoolTypeDownSpec(v)
 	dst.SetOneOf(sum)
 }
-func Setogen.PoolTypeWithSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeWithSpec) {
-	var sum ogen.ogen.PoolTypeExprSpecSum
-	sum.Setogen.PoolTypeWithSpec(v)
+func SetPoolTypeWithSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypeWithSpec) {
+	var sum ogen.PoolTypeExprSpecSum
+	sum.SetPoolTypeWithSpec(v)
 	dst.SetOneOf(sum)
 }
-func Setogen.PoolTypePlusSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypePlusSpec) {
-	var sum ogen.ogen.PoolTypeExprSpecSum
-	sum.Setogen.PoolTypePlusSpec(v)
+func SetPoolTypePlusSpec(dst *ogen.PoolTypeExprSpec, v ogen.PoolTypePlusSpec) {
+	var sum ogen.PoolTypeExprSpecSum
+	sum.SetPoolTypePlusSpec(v)
 	dst.SetOneOf(sum)
 }

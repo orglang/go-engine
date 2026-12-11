@@ -67,14 +67,6 @@ var Package = do.Package(
 			DescRootRepo: root, DescImpRepo: imports, TypeRepo: types, Transactor: txr,
 		}), nil
 	}),
-	// Register the generated HTTP contract separately from the concrete Echo handler.
-	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
-		controller, err := do.Invoke[*controllerEcho](i)
-		if err != nil {
-			return nil, err
-		}
-		return controller, nil
-	}),
 	do.Lazy[*controllerOgen](func(i do.Injector) (*controllerOgen, error) {
 		api, err := do.Invoke[core.API](i)
 		if err != nil {

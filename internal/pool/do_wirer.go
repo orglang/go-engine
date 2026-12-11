@@ -3,7 +3,6 @@ package pool
 import (
 	"log/slog"
 
-	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
 	descimp "orglang/go-engine/internal/adt/descimp/core"
@@ -41,22 +40,3 @@ var Package = do.Package(
 	}),
 )
 
-func RegisterRoutes(server *echo.Echo, i do.Injector) error {
-	evalController, err := do.Invoke[execeval.Controller](i)
-	if err != nil {
-		return err
-	}
-	if err := execeval.RegisterRoutes(server, evalController); err != nil {
-		return err
-	}
-
-	typeController, err := do.Invoke[desctype.GeneratedController](i)
-	if err != nil {
-		return err
-	}
-	if err := desctype.RegisterGeneratedRoutes(server, typeController); err != nil {
-		return err
-	}
-
-	return descterm.RegisterRoutes(server, i)
-}

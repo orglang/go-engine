@@ -4,9 +4,7 @@ import (
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
-	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
 // OgenTermVarToCore converts an Ogen term variable into its domain representation.

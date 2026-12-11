@@ -8,6 +8,7 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
+	descrootcore "orglang/go-engine/internal/proc/descroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 	"orglang/go-engine/internal/adt/qualsym"
@@ -21,7 +22,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescSpec) (descroot.RootPtr, error) {
+func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec descrootcore.DescSpec) (descroot.RootPtr, error) {
 	if err := spec.Validate(); err != nil {
 		return descroot.RootPtr{}, err
 	}
@@ -154,7 +155,7 @@ func sameImports(a, b []descimp.VarRec) bool {
 	return true
 }
 
-func (s *service) editType(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, spec TypeSpec) (bool, error) {
+func (s *service) editType(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, spec descrootcore.TypeSpec) (bool, error) {
 	name, ok := typeSpecName(spec)
 	if !ok { return false, errors.New("Type edit has neither Declaration nor Definition") }
 	if err := s.ensureNameDoesNotShadowAlias(ctx, conn, root, name); err != nil { return false, err }
@@ -193,7 +194,7 @@ func (s *service) editType(ctx context.Context, conn tx.Conn, root descroot.Root
 	return changed, nil
 }
 
-func typeSpecName(spec TypeSpec) (symbol.ADT, bool) {
+func typeSpecName(spec descrootcore.TypeSpec) (symbol.ADT, bool) {
 	if spec.Decl != nil && spec.Def != nil {
 		if spec.Decl.TypeName != spec.Def.TypeName { return symbol.Zero, false }
 		return spec.Decl.TypeName, spec.Decl.TypeName != symbol.Zero
@@ -203,7 +204,7 @@ func typeSpecName(spec TypeSpec) (symbol.ADT, bool) {
 	return symbol.Zero, false
 }
 
-func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, spec TermSpec) (bool, error) {
+func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, spec descrootcore.TermSpec) (bool, error) {
 	name, ok := termSpecName(spec)
 	if !ok { return false, errors.New("Term edit has neither Declaration nor Definition") }
 	if err := s.ensureNameDoesNotShadowAlias(ctx, conn, root, name); err != nil { return false, err }
@@ -242,7 +243,7 @@ func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.Root
 	return changed, nil
 }
 
-func termSpecName(spec TermSpec) (symbol.ADT, bool) {
+func termSpecName(spec descrootcore.TermSpec) (symbol.ADT, bool) {
 	if spec.Decl != nil && spec.Def != nil {
 		if spec.Decl.TermName != spec.Def.TermName { return symbol.Zero, false }
 		return spec.Decl.TermName, spec.Decl.TermName != symbol.Zero

@@ -10,6 +10,7 @@ import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
+	execeval "orglang/go-engine/internal/pool/execeval/core"
 )
 
 type execRootDaoPgx struct{ log *slog.Logger }
@@ -29,7 +30,7 @@ func (dao *execRootDaoPgx) TouchRef(ctx context.Context, conn tx.Conn, ref execr
 	}
 	if tag.RowsAffected() == 0 {
 		dao.log.Error("touching failed", refAttr)
-		return fmt.Errorf("concurrent modification: %v", ref)
+		return fmt.Errorf("%w: %v", execeval.ErrConcurrentModification, ref)
 	}
 	dao.log.Log(ctx, lf.LevelTrace, "touching succeed", refAttr)
 	return nil

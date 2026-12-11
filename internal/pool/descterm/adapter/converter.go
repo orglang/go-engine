@@ -22,4 +22,3 @@ func OgenTermVarToCore(source ogenapi.AnyTermVarSpec) (termvar.VarSpec, error) {
 	target.TypeQN = typeQN
 	return target, nil
 }
-

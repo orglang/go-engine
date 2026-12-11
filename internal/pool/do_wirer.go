@@ -39,4 +39,3 @@ var Package = do.Package(
 		return descrootadapter.NewDaoPgx(logger), nil
 	}),
 )
-

@@ -86,4 +86,3 @@ var Package = do.Package(
 		return controller, nil
 	}),
 )
-

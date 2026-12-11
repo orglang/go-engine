@@ -7,7 +7,7 @@ import (
 
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/typesig"
+	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )

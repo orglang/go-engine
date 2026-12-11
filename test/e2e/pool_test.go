@@ -59,14 +59,14 @@ func (s *suite) beforeEach(t *testing.T) {
 	}
 }
 
-func poolTermExpr(t *testing.T, setVariant func(*harness.PoolTermExprSpec) error) harness.PoolTermExprSpec {
+func poolTermExpr(t *testing.T, setVariant func(*harness.PoolTermExprSpec) error) *harness.PoolTermExprSpec {
 	t.Helper()
 
 	var expr harness.PoolTermExprSpec
 	if err := setVariant(&expr); err != nil {
 		t.Fatal(err)
 	}
-	return expr
+	return &expr
 }
 
 func (s *suite) waitClose(t *testing.T) {
@@ -199,7 +199,7 @@ func (s *suite) waitClose(t *testing.T) {
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdExec, err := s.api.CreatePoolExecution(t.Context(), harness.CreatePoolExecutionJSONRequestBody{
-		TermQn:  termQN,
+		TermQn:  harness.AnyUniqsym(termQN),
 		LiabVar: harness.AnyEvalVarSpec{CommPh: harness.AnySymbol(liabPH), TermQn: harness.AnyUniqsym(execQN)},
 		AssetVars: []harness.AnyEvalVarSpec{
 			{CommPh: harness.AnySymbol(assetPH), TermQn: harness.AnyUniqsym(execQN)},
@@ -233,7 +233,7 @@ func (s *suite) waitClose(t *testing.T) {
 						CommPh: harness.AnySymbol(assetPH),
 						ProcQn: harness.AnyUniqsym(closerQN),
 						ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-							return harness.SetPoolTermReleaseSpec(expr, harness.PoolTermReleaseSpec{CommPh: assetPH})
+							return harness.SetPoolTermReleaseSpec(expr, harness.PoolTermReleaseSpec{CommPh: harness.AnySymbol(assetPH)})
 						}),
 					})
 				}),
@@ -262,7 +262,7 @@ func (s *suite) waitClose(t *testing.T) {
 						CommPh: harness.AnySymbol(liabPH),
 						ProcQn: harness.AnyUniqsym(closerQN),
 						ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-							return harness.SetPoolTermDetachSpec(expr, harness.PoolTermDetachSpec{CommPh: liabPH})
+							return harness.SetPoolTermDetachSpec(expr, harness.PoolTermDetachSpec{CommPh: harness.AnySymbol(liabPH)})
 						}),
 					})
 				}),

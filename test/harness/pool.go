@@ -13,9 +13,7 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 
 	switch expr.Kind {
 	case "one":
-		if err := res.FromPoolTypeOneSpec(PoolTypeOneSpec{}); err != nil {
-			return res, err
-		}
+		SetPoolTypeOneSpec(&res, PoolTypeOneSpec{})
 	case "link":
 		if expr.Link == nil {
 			return res, fmt.Errorf("pool type expression %q requires a link", expr.Kind)
@@ -23,9 +21,7 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 		linkSpec := PoolTypeLinkSpec{
 			Link: AnyTypeLinkSpec{TypeQn: expr.Link.TypeQn},
 		}
-		if err := res.FromPoolTypeLinkSpec(linkSpec); err != nil {
-			return res, err
-		}
+		SetPoolTypeLinkSpec(&res, linkSpec)
 	case "up", "down":
 		if expr.ContExpr == nil {
 			return res, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
@@ -35,12 +31,9 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 			return res, err
 		}
 		if expr.Kind == "up" {
-			err = res.FromPoolTypeUpSpec(PoolTypeUpSpec{ContExpr: cont})
+			SetPoolTypeUpSpec(&res, PoolTypeUpSpec{ContExpr: cont})
 		} else {
-			err = res.FromPoolTypeDownSpec(PoolTypeDownSpec{ContExpr: cont})
-		}
-		if err != nil {
-			return res, err
+			SetPoolTypeDownSpec(&res, PoolTypeDownSpec{ContExpr: cont})
 		}
 	case "with", "plus":
 		if expr.ContExpr == nil {
@@ -51,18 +44,15 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 			return res, err
 		}
 		if expr.Kind == "with" {
-			err = res.FromPoolTypeWithSpec(PoolTypeWithSpec{
+			SetPoolTypeWithSpec(&res, PoolTypeWithSpec{
 				ProcQns:  expr.ProcQns,
 				ContExpr: cont,
 			})
 		} else {
-			err = res.FromPoolTypePlusSpec(PoolTypePlusSpec{
+			SetPoolTypePlusSpec(&res, PoolTypePlusSpec{
 				ProcQns:  expr.ProcQns,
 				ContExpr: cont,
 			})
-		}
-		if err != nil {
-			return res, err
 		}
 	default:
 		return res, fmt.Errorf("unknown pool type expression kind %q", expr.Kind)

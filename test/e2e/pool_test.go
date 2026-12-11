@@ -59,7 +59,6 @@ func (s *suite) beforeEach(t *testing.T) {
 	}
 }
 
-
 func (s *suite) waitClose(t *testing.T) {
 	s.beforeEach(t)
 	closerQN, waiterQN := "closer-proc-qn", "waiter-proc-qn"

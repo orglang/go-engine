@@ -84,4 +84,3 @@ func DecodeJSON[T any](data any) (T, error) {
 	err = json.Unmarshal(b, &value)
 	return value, err
 }
-

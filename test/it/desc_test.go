@@ -14,7 +14,7 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
-	typevar "orglang/go-engine/internal/adt/typevar"
+	"orglang/go-engine/internal/adt/typevar"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"

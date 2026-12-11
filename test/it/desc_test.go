@@ -73,6 +73,13 @@ func TestEditDescriptionAggregate(t *testing.T) {
 
 	testProcDescriptionAggregate(t, procAPI)
 	testPoolDescriptionAggregate(t, poolAPI)
+
+	exerciseDescriptionImports(t, func(ref descroot.RootRef, imports []descimp.VarSpec) (descroot.RootPtr, error) {
+		return procAPI.EditDesc(t.Context(), ref, procdescrootcore.DescSpec{Imports: imports})
+	})
+	exerciseDescriptionImports(t, func(ref descroot.RootRef, imports []descimp.VarSpec) (descroot.RootPtr, error) {
+		return poolAPI.EditDesc(t.Context(), ref, pooldescrootcore.DescSpec{Imports: imports})
+	})
 }
 
 func testProcDescriptionAggregate(t *testing.T, api procdescrootcore.API) {
@@ -227,4 +234,55 @@ func poolAggregateUpdatedSpec() pooldescrootcore.DescSpec {
 			Def: &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprDetachSpec{CommChnlPH: symbol.New("y")}},
 		}},
 	}}
+}
+
+func exerciseDescriptionImports(
+	t *testing.T,
+	edit func(descroot.RootRef, []descimp.VarSpec) (descroot.RootPtr, error),
+) {
+	t.Helper()
+
+	sourceNS, err := uniqsym.ConvertFromString("org.test." + xid.New().String())
+	require.NoError(t, err)
+	otherSourceNS, err := uniqsym.ConvertFromString("org.test." + xid.New().String())
+	require.NoError(t, err)
+	importerNS, err := uniqsym.ConvertFromString("org.test." + xid.New().String())
+	require.NoError(t, err)
+
+	_, err = edit(descroot.RootRef{DescNS: sourceNS}, nil)
+	require.NoError(t, err)
+	_, err = edit(descroot.RootRef{DescNS: otherSourceNS}, nil)
+	require.NoError(t, err)
+	importer, err := edit(descroot.RootRef{DescNS: importerNS}, nil)
+	require.NoError(t, err)
+
+	importSpec := []descimp.VarSpec{{DescNS: sourceNS, AliasName: symbol.New("shared")}}
+	importerRef := descroot.RootRef{DescNS: importerNS, DescRN: importer.DescRN}
+	importer, err = edit(importerRef, importSpec)
+	require.NoError(t, err)
+	require.Equal(t, importerRef.DescRN.Next(), importer.DescRN)
+
+	// Reapplying the same import does not create a new Description revision.
+	importerRef.DescRN = importer.DescRN
+	unchanged, err := edit(importerRef, importSpec)
+	require.NoError(t, err)
+	require.Equal(t, importer.DescRN, unchanged.DescRN)
+
+	// Replacing the import target changes the aggregate revision.
+	replacement := []descimp.VarSpec{{DescNS: otherSourceNS, AliasName: symbol.New("shared")}}
+	importerRef.DescRN = unchanged.DescRN
+	updated, err := edit(importerRef, replacement)
+	require.NoError(t, err)
+	require.Equal(t, unchanged.DescRN.Next(), updated.DescRN)
+
+	// A missing import target is reported without advancing the aggregate revision.
+	missingNS, err := uniqsym.ConvertFromString("org.test.missing." + xid.New().String())
+	require.NoError(t, err)
+	importerRef.DescRN = updated.DescRN
+	_, err = edit(importerRef, []descimp.VarSpec{{DescNS: missingNS, AliasName: symbol.New("missing")}})
+	require.Error(t, err)
+
+	unchanged, err = edit(importerRef, replacement)
+	require.NoError(t, err)
+	require.Equal(t, updated.DescRN, unchanged.DescRN)
 }

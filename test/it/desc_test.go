@@ -1,7 +1,6 @@
 package it
 
 import (
-	"context"
 	"log/slog"
 	"testing"
 
@@ -35,20 +34,11 @@ import (
 )
 
 // TestEditDescriptionAggregate exercises the public core APIs against PostgreSQL.
-// The Description edit API is not exposed by the HTTP handler yet, so newTestHarness
-// cannot exercise this boundary without testing the handler's unimplemented fallback.
 func TestEditDescriptionAggregate(t *testing.T) {
 	t.Parallel()
 
-	database := "it_" + xid.New().String()
-	require.NoError(t, suite.createDatabase(t.Context(), database))
-	t.Cleanup(func() {
-		ctx, cancel := context.WithTimeout(context.Background(), cleanupTimeout)
-		defer cancel()
-		require.NoError(t, suite.dropDatabase(ctx, database))
-	})
-
-	pool, err := openPool(t.Context(), suite.databaseURL(database))
+	h := newTestHarness(t)
+	pool, err := openPool(t.Context(), h.DatabaseURL)
 	require.NoError(t, err)
 	t.Cleanup(pool.Close)
 

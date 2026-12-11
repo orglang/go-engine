@@ -117,7 +117,7 @@ func createProcessDescription(t *testing.T, client *ogen.Client, descNS string) 
 func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
-	client, err := harness.NewAPIClient(h.BaseURL, h.Client)
+	client, err := ogen.NewClient(h.BaseURL, ogen.WithClient(h.Client))
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())

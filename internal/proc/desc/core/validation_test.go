@@ -17,7 +17,7 @@ func TestDescSpecValidate(t *testing.T) {
 	require.NoError(t, (descrootcore.DescSpec{}).Validate())
 
 	require.Error(t, (descrootcore.DescSpec{Imports: []descimp.VarSpec{}}).Validate())
-	require.Error(t, (descrootcore.DescSpec{Def: &descrootcore.descrootcore.DefSpec{Types: []descrootcore.descrootcore.TypeSpec{}}}).Validate())
+	require.Error(t, (descrootcore.DescSpec{Def: &descrootcore.DefSpec{Types: []descrootcore.TypeSpec{}}}).Validate())
 	require.Error(t, (descrootcore.DescSpec{Imports: []descimp.VarSpec{
 		{DescNS: uniqNamespace("org.test.shared"), AliasName: symbol.New("shared")},
 		{DescNS: uniqNamespace("org.test.other"), AliasName: symbol.New("shared")},
@@ -25,7 +25,7 @@ func TestDescSpecValidate(t *testing.T) {
 
 	spec := descrootcore.DescSpec{Def: &descrootcore.DefSpec{
 		Types: []descrootcore.TypeSpec{{Decl: &typesig.SigSpec{TypeName: symbol.New("same")}}},
-		Terms: []descrootcore.descrootcore.TermSpec{{Def: &descterm.descrootcore.DefSpec{TermName: symbol.New("same"), TermExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}}},
+		Terms: []descrootcore.TermSpec{{Def: &descterm.DefSpec{TermName: symbol.New("same"), TermExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}}},
 	}}
 	require.Error(t, spec.Validate())
 }

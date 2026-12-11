@@ -209,13 +209,19 @@ func (s *suite) waitClose(t *testing.T) {
 			sum.SetPoolTermAcquireSpec(ogen.PoolTermAcquireSpec{
 				CommPh: ogen.AnySymbol(assetPH),
 				ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-					return harness.SetPoolTermHireSpec(expr, ogen.PoolTermHireSpec{
+					var sum ogen.PoolTermExprSpecSum
+				sum.SetPoolTermHireSpec(ogen.PoolTermHireSpec{
 						CommPh: ogen.AnySymbol(assetPH),
 						ProcQn: ogen.AnyUniqsym(closerQN),
 						ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-							return harness.SetPoolTermReleaseSpec(expr, ogen.PoolTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
+							var sum ogen.PoolTermExprSpecSum
+				sum.SetPoolTermReleaseSpec(ogen.PoolTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
+				expr.SetOneOf(sum)
+				return nil
 						}),
 					})
+				expr.SetOneOf(sum)
+				return nil
 				}),
 			})
 			expr.SetOneOf(sum)
@@ -233,13 +239,19 @@ func (s *suite) waitClose(t *testing.T) {
 			sum.SetPoolTermAcceptSpec(ogen.PoolTermAcceptSpec{
 				CommPh: ogen.AnySymbol(liabPH),
 				ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-					return harness.SetPoolTermApplySpec(expr, ogen.PoolTermApplySpec{
+					var sum ogen.PoolTermExprSpecSum
+				sum.SetPoolTermApplySpec(ogen.PoolTermApplySpec{
 						CommPh: ogen.AnySymbol(liabPH),
 						ProcQn: ogen.AnyUniqsym(closerQN),
 						ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
-							return harness.SetPoolTermDetachSpec(expr, ogen.PoolTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})
+							var sum ogen.PoolTermExprSpecSum
+				sum.SetPoolTermDetachSpec(ogen.PoolTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})
+				expr.SetOneOf(sum)
+				return nil
 						}),
 					})
+				expr.SetOneOf(sum)
+				return nil
 				}),
 			})
 			expr.SetOneOf(sum)

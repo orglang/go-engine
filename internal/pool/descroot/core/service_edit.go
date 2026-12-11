@@ -38,7 +38,7 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 		namespaceChanged := !targetNS.Equal(root.DescNS)
 		if namespaceChanged {
 			if _, err := s.rootRepo.GetRecByNS(ctx, conn, targetNS); err == nil {
-				return descroot.RootPtr{}, fmt.Errorf("Description namespace already exists: %s", uniqsym.ConvertToString(targetNS))
+				return descroot.RootPtr{}, fmt.Errorf("description namespace already exists: %s", uniqsym.ConvertToString(targetNS))
 			} else if !errors.Is(err, descroot.ErrDoesNotExist) {
 				return descroot.RootPtr{}, err
 			}
@@ -89,7 +89,7 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 }
 
 func (s *service) resolveRoot(ctx context.Context, conn tx.Conn, ref descroot.RootRef) (descroot.RootRec, bool, error) {
-	if ref.DescNS == (uniqsym.ADT{}) { return descroot.RootRec{}, false, errors.New("Description namespace is empty") }
+	if ref.DescNS == (uniqsym.ADT{}) { return descroot.RootRec{}, false, errors.New("description namespace is empty") }
 	root, err := s.rootRepo.GetRecByNS(ctx, conn, ref.DescNS)
 	if ref.DescRN == 0 {
 		if err == nil { return descroot.RootRec{}, false, descroot.ErrConcurrentModification }
@@ -115,7 +115,7 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 	for _, spec := range specs {
 		alias := string(spec.AliasName)
 		if alias == "" { return false, errors.New("import alias is empty") }
-		if spec.DescNS == (uniqsym.ADT{}) { return false, errors.New("imported Description namespace is empty") }
+		if spec.DescNS == (uniqsym.ADT{}) { return false, errors.New("imported description namespace is empty") }
 		if _, ok := seen[alias]; ok { return false, fmt.Errorf("duplicate import alias %q", alias) }
 		seen[alias] = struct{}{}
 		aliasQN := namespace.New(spec.AliasName)
@@ -156,10 +156,10 @@ func sameImports(a, b []descimp.VarRec) bool {
 
 func (s *service) editType(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, spec TypeSpec) (bool, error) {
 	name, ok := typeSpecName(spec)
-	if !ok { return false, errors.New("Type edit has neither Declaration nor Definition") }
+	if !ok { return false, errors.New("type edit has neither declaration nor definition") }
 	if err := s.ensureNameDoesNotShadowAlias(ctx, conn, root, name); err != nil { return false, err }
 	qn := descroot.TypeQN(namespace, name)
-	if _, err := s.termRepo.GetTermByQN(ctx, conn, qn); err == nil { return false, fmt.Errorf("Type and Term names must be unique: %s", uniqsym.ConvertToString(qn)) } else if !errors.Is(err, descterm.ErrTermMissing) { return false, err }
+	if _, err := s.termRepo.GetTermByQN(ctx, conn, qn); err == nil { return false, fmt.Errorf("type and term names must be unique: %s", uniqsym.ConvertToString(qn)) } else if !errors.Is(err, descterm.ErrTermMissing) { return false, err }
 	rec, err := s.typeRepo.GetTypeByQN(ctx, conn, qn)
 	missing := errors.Is(err, desctype.ErrTypeMissing)
 	if err != nil && !missing { return false, err }
@@ -182,7 +182,7 @@ func (s *service) editType(ctx context.Context, conn tx.Conn, root descroot.Root
 	if spec.Def != nil {
 		exprRec, err := desctype.ConvertSpecToRec(spec.Def.TypeExpr)
 		if err != nil { return false, err }
-		if exprRec == nil { return false, errors.New("Type Definition expression is empty") }
+		if exprRec == nil { return false, errors.New("type definition expression is empty") }
 		ck := exprRec.Key()
 		if rec.ExprCK.IsEmpty() || rec.ExprCK.Get() != ck {
 			if err := s.typeExprRepo.AddExpr(ctx, conn, spec.Def.TypeExpr); err != nil { return false, err }
@@ -205,10 +205,10 @@ func typeSpecName(spec TypeSpec) (symbol.ADT, bool) {
 
 func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, spec TermSpec) (bool, error) {
 	name, ok := termSpecName(spec)
-	if !ok { return false, errors.New("Term edit has neither Declaration nor Definition") }
+	if !ok { return false, errors.New("term edit has neither declaration nor definition") }
 	if err := s.ensureNameDoesNotShadowAlias(ctx, conn, root, name); err != nil { return false, err }
 	qn := namespace.New(name)
-	if _, err := s.typeRepo.GetTypeByQN(ctx, conn, qn); err == nil { return false, fmt.Errorf("Type and Term names must be unique: %s", uniqsym.ConvertToString(qn)) } else if !errors.Is(err, desctype.ErrTypeMissing) { return false, err }
+	if _, err := s.typeRepo.GetTypeByQN(ctx, conn, qn); err == nil { return false, fmt.Errorf("type and term names must be unique: %s", uniqsym.ConvertToString(qn)) } else if !errors.Is(err, desctype.ErrTypeMissing) { return false, err }
 	rec, err := s.termRepo.GetTermByQN(ctx, conn, qn)
 	missing := errors.Is(err, descterm.ErrTermMissing)
 	if err != nil && !missing { return false, err }
@@ -231,7 +231,7 @@ func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.Root
 	if spec.Def != nil {
 		exprRec, err := descterm.ConvertSpecToRec(spec.Def.TermExpr)
 		if err != nil { return false, err }
-		if exprRec == nil { return false, errors.New("Term Definition expression is empty") }
+		if exprRec == nil { return false, errors.New("term definition expression is empty") }
 		ck := exprRec.ContentKey()
 		if rec.ExprCK.IsEmpty() || rec.ExprCK.Get() != ck {
 			if err := s.termExprRepo.AddExpr(ctx, conn, spec.Def.TermExpr); err != nil { return false, err }
@@ -265,7 +265,7 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 		typeQN := descroot.TypeQN(scope.DescNS, ref.Name())
 		typeRec, err := s.typeRepo.GetTypeByQN(ctx, conn, typeQN)
 		if err != nil || typeRec.DescID != scope.RootPtr.DescID || typeRec.ExprCK.IsEmpty() {
-			return termvar.VarRec{}, fmt.Errorf("Type Definition does not exist or is not imported: %s", uniqsym.ConvertToString(typeQN))
+			return termvar.VarRec{}, fmt.Errorf("type definition does not exist or is not imported: %s", uniqsym.ConvertToString(typeQN))
 		}
 		return termvar.VarRec{TypeID: typeRec.TypeID, ChnlPH: symbol.Zero, ExprCK: typeRec.ExprCK.Get()}, nil
 	}

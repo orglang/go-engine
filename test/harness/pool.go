@@ -33,7 +33,7 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 		if expr.Kind == "up" {
 			SetPoolTypeUpSpec(&res, PoolTypeUpSpec{ContExpr: &cont})
 		} else {
-			SetPoolTypeDownSpec(&res, PoolTypeDownSpec{ContExpr: cont})
+			SetPoolTypeDownSpec(&res, PoolTypeDownSpec{ContExpr: &cont})
 		}
 	case "with", "plus":
 		if expr.ContExpr == nil {
@@ -44,16 +44,18 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (PoolTypeExprSpec, error) {
 			return res, err
 		}
 		procQns := make([]AnyUniqsym, len(expr.ProcQns))
-		for i, qn := range expr.ProcQns { procQns[i] = AnyUniqsym(qn) }
+		for i, qn := range expr.ProcQns {
+			procQns[i] = AnyUniqsym(qn)
+		}
 		if expr.Kind == "with" {
 			SetPoolTypeWithSpec(&res, PoolTypeWithSpec{
 				ProcQns:  procQns,
-				ContExpr: cont,
+				ContExpr: &cont,
 			})
 		} else {
 			SetPoolTypePlusSpec(&res, PoolTypePlusSpec{
 				ProcQns:  procQns,
-				ContExpr: cont,
+				ContExpr: &cont,
 			})
 		}
 	default:

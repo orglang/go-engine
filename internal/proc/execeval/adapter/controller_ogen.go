@@ -21,12 +21,11 @@ type ProcessExecOgenHandler interface {
 }
 
 type controllerOgen struct {
-	ogenapi.UnimplementedHandler
 	api execeval.API
 	log *slog.Logger
 }
 
-var _ ogenapi.ProcessHandler = (*controllerOgen)(nil)
+var _ ProcessExecOgenHandler = (*controllerOgen)(nil)
 
 func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{

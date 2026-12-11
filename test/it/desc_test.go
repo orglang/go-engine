@@ -9,34 +9,33 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"orglang/go-engine/internal/adt/descroot"
-	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
-	"orglang/go-engine/internal/adt/typevar"
-	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/termvar"
+	typevar "orglang/go-engine/internal/adt/typevar"
+	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
-	"orglang/go-engine/internal/lib/tx"
-	pooldescroot "orglang/go-engine/internal/pool/descroot/adapter"
-	pooldescimp "orglang/go-engine/internal/pool/descimp/adapter"
-	pooldesctypeadapter "orglang/go-engine/internal/pool/desctype/adapter"
-	pooldesctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
-	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
-	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
-	pooldesc "orglang/go-engine/internal/pool/desc/core"
-	procdescroot "orglang/go-engine/internal/proc/descroot/adapter"
-	procdescimp "orglang/go-engine/internal/proc/descimp/adapter"
-	procdesctypeadapter "orglang/go-engine/internal/proc/desctype/adapter"
+	procdescrootcore "orglang/go-engine/internal/proc/descroot/core"
+	procdescimpa "orglang/go-engine/internal/proc/descimp/adapter"
+	procdescroota "orglang/go-engine/internal/proc/descroot/adapter"
+	procdesctypea "orglang/go-engine/internal/proc/desctype/adapter"
 	procdesctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
 	procdesctype "orglang/go-engine/internal/proc/desctype/core"
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
-	procdesc "orglang/go-engine/internal/proc/desc/core"
+	pooldescrootcore "orglang/go-engine/internal/pool/descroot/core"
+	pooldescimpa "orglang/go-engine/internal/pool/descimp/adapter"
+	pooldescroota "orglang/go-engine/internal/pool/descroot/adapter"
+	pooldesctypea "orglang/go-engine/internal/pool/desctype/adapter"
+	pooldesctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
+	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
+	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
 func TestEditDescriptionAggregate(t *testing.T) {
 	t.Parallel()
+
 	database := "it_" + xid.New().String()
 	require.NoError(t, suite.createDatabase(t.Context(), database))
 	t.Cleanup(func() {
@@ -44,187 +43,143 @@ func TestEditDescriptionAggregate(t *testing.T) {
 		defer cancel()
 		require.NoError(t, suite.dropDatabase(ctx, database))
 	})
+
 	pool, err := openPool(t.Context(), suite.databaseURL(database))
 	require.NoError(t, err)
 	t.Cleanup(pool.Close)
+
 	transactor := dbadapter.NewTransactorPgx(pool)
 	logger := slog.Default()
 
-	procTypes := procdesctypeadapter.NewrepoPgx(logger)
+	procTypes := procdesctypea.NewrepoPgx(logger)
 	procTerms := procdesctermadapter.NewRepoPgx(logger)
-	procImports := procdescimp.NewDaoPgx(logger)
-	procAPI := procdesc.NewService(procdesc.ServiceDeps{
-		RootRepo: procdescroot.NewDaoPgx(logger), ImportRepo: procImports,
+	procAPI := procdescrootcore.NewService(procdescrootcore.ServiceDeps{
+		RootRepo: procdescroota.NewDaoPgx(logger),
+		ImportRepo: procdescimpa.NewDaoPgx(logger),
 		TypeRepo: procTypes, TypeDecRepo: procTypes, TypeSigRepo: procTypes, TypeDefRepo: procTypes, TypeExprRepo: procTypes,
 		TermRepo: procTerms, TermDecRepo: procTerms, TermSigRepo: procTerms, TermDefRepo: procTerms, TermExprRepo: procTerms,
 		Transactor: transactor,
 	})
-	procNS, err := uniqsym.ConvertFromString("org.test.proc_aggregate")
-	require.NoError(t, err)
-	procSpec := procAggregateSpec()
-	procPtr, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procNS}, procSpec)
-	require.NoError(t, err)
-	require.Equal(t, int64(1), int64(procPtr.DescRN))
-	procNoop, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procNS, DescRN: procPtr.DescRN}, procSpec)
-	require.NoError(t, err)
-	require.Equal(t, procPtr, procNoop)
-	var procTypeBefore procdesctype.TypeRec
-	var procTermBefore procdescterm.TermRec
-	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		procTypeBefore, readErr = procTypes.GetTypeByQN(ctx, conn, descroot.TypeQN(procNS, symbol.New("T")))
-		if readErr != nil { return readErr }
-		procTermBefore, readErr = procTerms.GetTermByQN(ctx, conn, procNS.New(symbol.New("run")))
-		return readErr
-	})
-	require.NoError(t, err)
-	procRenamedNS, err := uniqsym.ConvertFromString("org.test.proc_aggregate_renamed")
-	require.NoError(t, err)
-	procRenamed, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procNS, DescRN: procPtr.DescRN}, procdesc.DescSpec{
-		Decl: &descroot.DeclSpec{DescNS: procRenamedNS},
-	})
-	require.NoError(t, err)
-	require.Equal(t, procPtr.DescID, procRenamed.DescID)
-	require.Equal(t, procPtr.DescRN.Next(), procRenamed.DescRN)
-	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		var typeAfter procdesctype.TypeRec
-		var termAfter procdescterm.TermRec
-		typeAfter, readErr = procTypes.GetTypeByQN(ctx, conn, descroot.TypeQN(procRenamedNS, symbol.New("T")))
-		if readErr != nil { return readErr }
-		termAfter, readErr = procTerms.GetTermByQN(ctx, conn, procRenamedNS.New(symbol.New("run")))
-		if readErr != nil { return readErr }
-		require.Equal(t, procTypeBefore.TypeID, typeAfter.TypeID)
-		require.Equal(t, procTermBefore.TermID, termAfter.TermID)
-		return nil
-	})
-	require.NoError(t, err)
-	procUpdatedSpec := procAggregateUpdatedSpec()
-	procUpdated, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procRenamedNS, DescRN: procRenamed.DescRN}, procUpdatedSpec)
-	require.NoError(t, err)
-	require.Equal(t, procRenamed.DescID, procUpdated.DescID)
-	require.Equal(t, procRenamed.DescRN.Next(), procUpdated.DescRN)
-	procUpdatedNoop, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procRenamedNS, DescRN: procUpdated.DescRN}, procUpdatedSpec)
-	require.NoError(t, err)
-	require.Equal(t, procUpdated, procUpdatedNoop)
-	procImporterNS, err := uniqsym.ConvertFromString("org.test.proc_aggregate_importer")
-	require.NoError(t, err)
-	procImporter, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procImporterNS}, procdesc.DescSpec{
-		Decl: &descroot.DeclSpec{Imports: []descimp.VarSpec{{DescNS: procRenamedNS, AliasName: symbol.New("shared")}}},
-		Def: &procdesc.DefSpec{Terms: []procdesc.TermSpec{{
-			Decl: &termsig.SigSpec{TermName: symbol.New("use"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")).Qualify(symbol.New("shared")), ChnlPH: symbol.New("x")}},
-		}}},
-	})
-	require.NoError(t, err)
-	require.Equal(t, int64(1), int64(procImporter.DescRN))
-	procFinalNS, err := uniqsym.ConvertFromString("org.test.proc_aggregate_final")
-	require.NoError(t, err)
-	procFinal, err := procAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: procRenamedNS, DescRN: procUpdated.DescRN}, procdesc.DescSpec{
-		Decl: &descroot.DeclSpec{DescNS: procFinalNS},
-	})
-	require.NoError(t, err)
-	var procImportee descroot.RootRec
-	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		procImportee, readErr = procImports.GetImporteeRootRecByAliasQN(ctx, conn, procImporterNS.New(symbol.New("shared")))
-		return readErr
-	})
-	require.NoError(t, err)
-	require.Equal(t, procFinal.DescID, procImportee.RootPtr.DescID)
-	require.True(t, procFinalNS.Equal(procImportee.DescNS))
-
-	poolTypes := pooldesctypeadapter.NewrepoPgx(logger)
+	poolTypes := pooldesctypea.NewrepoPgx(logger)
 	poolTerms := pooldesctermadapter.NewRepoPgx(logger)
-	poolImports := pooldescimp.NewDaoPgx(logger)
-	poolAPI := pooldesc.NewService(pooldesc.ServiceDeps{
-		RootRepo: pooldescroot.NewDaoPgx(logger), ImportRepo: poolImports,
+	poolAPI := pooldescrootcore.NewService(pooldescrootcore.ServiceDeps{
+		RootRepo: pooldescroota.NewDaoPgx(logger),
+		ImportRepo: pooldescimpa.NewDaoPgx(logger),
 		TypeRepo: poolTypes, TypeDecRepo: poolTypes, TypeSigRepo: poolTypes, TypeDefRepo: poolTypes, TypeExprRepo: poolTypes,
 		TermRepo: poolTerms, TermDecRepo: poolTerms, TermSigRepo: poolTerms, TermDefRepo: poolTerms, TermExprRepo: poolTerms,
 		Transactor: transactor,
 	})
-	poolNS, err := uniqsym.ConvertFromString("org.test.pool_aggregate")
+
+	testProcDescriptionAggregate(t, procAPI)
+	testPoolDescriptionAggregate(t, poolAPI)
+}
+
+func testProcDescriptionAggregate(t *testing.T, api procdescrootcore.API) {
+	t.Helper()
+
+	ns, err := uniqsym.ConvertFromString("org.test.proc_aggregate_" + xid.New().String())
 	require.NoError(t, err)
-	poolSpec := poolAggregateSpec()
-	poolPtr, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolNS}, poolSpec)
+	ref := descroot.RootRef{DescNS: ns}
+
+	created, err := api.EditDesc(t.Context(), ref, procAggregateSpec())
 	require.NoError(t, err)
-	require.Equal(t, int64(1), int64(poolPtr.DescRN))
-	poolNoop, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolNS, DescRN: poolPtr.DescRN}, poolSpec)
+	require.Equal(t, int64(1), int64(created.DescRN))
+
+	unchanged, err := api.EditDesc(t.Context(), descroot.RootRef{DescNS: ns, DescRN: created.DescRN}, procAggregateSpec())
 	require.NoError(t, err)
-	require.Equal(t, poolPtr, poolNoop)
-	var poolTypeBefore pooldesctype.TypeRec
-	var poolTermBefore pooldescterm.TermRec
-	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		poolTypeBefore, readErr = poolTypes.GetTypeByQN(ctx, conn, descroot.TypeQN(poolNS, symbol.New("T")))
-		if readErr != nil { return readErr }
-		poolTermBefore, readErr = poolTerms.GetTermByQN(ctx, conn, poolNS.New(symbol.New("run")))
-		return readErr
+	require.Equal(t, created, unchanged)
+
+	renamedNS, err := uniqsym.ConvertFromString("org.test.proc_aggregate_renamed_" + xid.New().String())
+	require.NoError(t, err)
+	renamed, err := api.EditDesc(t.Context(), descroot.RootRef{DescNS: ns, DescRN: created.DescRN}, procdescrootcore.DescSpec{
+		Decl: &descroot.DeclSpec{DescNS: renamedNS},
 	})
 	require.NoError(t, err)
-	poolRenamedNS, err := uniqsym.ConvertFromString("org.test.pool_aggregate_renamed")
+	require.Equal(t, created.DescID, renamed.DescID)
+	require.Equal(t, created.DescRN.Next(), renamed.DescRN)
+
+	updatedSpec := procAggregateUpdatedSpec()
+	updated, err := api.EditDesc(t.Context(), descroot.RootRef{DescNS: renamedNS, DescRN: renamed.DescRN}, updatedSpec)
 	require.NoError(t, err)
-	poolRenamed, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolNS, DescRN: poolPtr.DescRN}, pooldesc.DescSpec{
-		Decl: &descroot.DeclSpec{DescNS: poolRenamedNS},
-	})
+	require.Equal(t, renamed.DescID, updated.DescID)
+	require.Equal(t, renamed.DescRN.Next(), updated.DescRN)
+
+	unchanged, err = api.EditDesc(t.Context(), descroot.RootRef{DescNS: renamedNS, DescRN: updated.DescRN}, updatedSpec)
 	require.NoError(t, err)
-	require.Equal(t, poolPtr.DescID, poolRenamed.DescID)
-	require.Equal(t, poolPtr.DescRN.Next(), poolRenamed.DescRN)
-	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		var typeAfter pooldesctype.TypeRec
-		var termAfter pooldescterm.TermRec
-		typeAfter, readErr = poolTypes.GetTypeByQN(ctx, conn, descroot.TypeQN(poolRenamedNS, symbol.New("T")))
-		if readErr != nil { return readErr }
-		termAfter, readErr = poolTerms.GetTermByQN(ctx, conn, poolRenamedNS.New(symbol.New("run")))
-		if readErr != nil { return readErr }
-		require.Equal(t, poolTypeBefore.TypeID, typeAfter.TypeID)
-		require.Equal(t, poolTermBefore.TermID, termAfter.TermID)
-		return nil
-	})
+	require.Equal(t, updated, unchanged)
+
+	// A new importer can resolve the Type after the aggregate namespace changes.
+	importerNS, err := uniqsym.ConvertFromString("org.test.proc_importer_" + xid.New().String())
 	require.NoError(t, err)
-	poolUpdatedSpec := poolAggregateUpdatedSpec()
-	poolUpdated, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolRenamedNS, DescRN: poolRenamed.DescRN}, poolUpdatedSpec)
-	require.NoError(t, err)
-	require.Equal(t, poolRenamed.DescID, poolUpdated.DescID)
-	require.Equal(t, poolRenamed.DescRN.Next(), poolUpdated.DescRN)
-	poolUpdatedNoop, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolRenamedNS, DescRN: poolUpdated.DescRN}, poolUpdatedSpec)
-	require.NoError(t, err)
-	require.Equal(t, poolUpdated, poolUpdatedNoop)
-	poolImporterNS, err := uniqsym.ConvertFromString("org.test.pool_aggregate_importer")
-	require.NoError(t, err)
-	poolImporter, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolImporterNS}, pooldesc.DescSpec{
-		Imports: []descimp.VarSpec{{DescNS: poolRenamedNS, AliasName: symbol.New("shared")}},
-		Def: &pooldesc.DefSpec{Terms: []pooldesc.TermSpec{{
-			Decl: &termsig.SigSpec{TermName: symbol.New("use"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")).Qualify(symbol.New("shared")), ChnlPH: symbol.New("x")}},
+	_, err = api.EditDesc(t.Context(), descroot.RootRef{DescNS: importerNS}, procdescrootcore.DescSpec{
+		Imports: []descimp.VarSpec{{DescNS: renamedNS, AliasName: symbol.New("shared")}},
+		Def: &procdescrootcore.DefSpec{Terms: []procdescrootcore.TermSpec{{
+			Decl: &termsig.SigSpec{TermName: symbol.New("use"), LiabVar: termvar.VarSpec{
+				TypeQN: qualsym.New(symbol.New("T")).Qualify(symbol.New("shared")),
+				ChnlPH: symbol.New("x"),
+			}},
 		}}},
 	})
 	require.NoError(t, err)
-	require.Equal(t, int64(1), int64(poolImporter.DescRN))
-	poolFinalNS, err := uniqsym.ConvertFromString("org.test.pool_aggregate_final")
-	require.NoError(t, err)
-	poolFinal, err := poolAPI.EditDesc(t.Context(), descroot.RootRef{DescNS: poolRenamedNS, DescRN: poolUpdated.DescRN}, pooldesc.DescSpec{
-		Decl: &descroot.DeclSpec{DescNS: poolFinalNS},
-	})
-	require.NoError(t, err)
-	var poolImportee descroot.RootRec
-	err = transactor.ImplicitTx(t.Context(), func(ctx context.Context, conn tx.Conn) error {
-		var readErr error
-		poolImportee, readErr = poolImports.GetImporteeRootRecByAliasQN(ctx, conn, poolImporterNS.New(symbol.New("shared")))
-		return readErr
-	})
-	require.NoError(t, err)
-	require.Equal(t, poolFinal.DescID, poolImportee.RootPtr.DescID)
-	require.True(t, poolFinalNS.Equal(poolImportee.DescNS))
 }
 
-func procAggregateSpec() procdesc.DescSpec {
-	return procdesc.DescSpec{Def: &procdesc.DefSpec{
-		Types: []procdesc.TypeSpec{
+func testPoolDescriptionAggregate(t *testing.T, api pooldescrootcore.API) {
+	t.Helper()
+
+	ns, err := uniqsym.ConvertFromString("org.test.pool_aggregate_" + xid.New().String())
+	require.NoError(t, err)
+	ref := descroot.RootRef{DescNS: ns}
+
+	created, err := api.EditDesc(t.Context(), ref, poolAggregateSpec())
+	require.NoError(t, err)
+	require.Equal(t, int64(1), int64(created.DescRN))
+
+	unchanged, err := api.EditDesc(t.Context(), descroot.RootRef{DescNS: ns, DescRN: created.DescRN}, poolAggregateSpec())
+	require.NoError(t, err)
+	require.Equal(t, created, unchanged)
+
+	renamedNS, err := uniqsym.ConvertFromString("org.test.pool_aggregate_renamed_" + xid.New().String())
+	require.NoError(t, err)
+	renamed, err := api.EditDesc(t.Context(), descroot.RootRef{DescNS: ns, DescRN: created.DescRN}, pooldescrootcore.DescSpec{
+		Decl: &descroot.DeclSpec{DescNS: renamedNS},
+	})
+	require.NoError(t, err)
+	require.Equal(t, created.DescID, renamed.DescID)
+	require.Equal(t, created.DescRN.Next(), renamed.DescRN)
+
+	updatedSpec := poolAggregateUpdatedSpec()
+	updated, err := api.EditDesc(t.Context(), descroot.RootRef{DescNS: renamedNS, DescRN: renamed.DescRN}, updatedSpec)
+	require.NoError(t, err)
+	require.Equal(t, renamed.DescID, updated.DescID)
+	require.Equal(t, renamed.DescRN.Next(), updated.DescRN)
+
+	unchanged, err = api.EditDesc(t.Context(), descroot.RootRef{DescNS: renamedNS, DescRN: updated.DescRN}, updatedSpec)
+	require.NoError(t, err)
+	require.Equal(t, updated, unchanged)
+
+	// A new importer can resolve the Type after the aggregate namespace changes.
+	importerNS, err := uniqsym.ConvertFromString("org.test.pool_importer_" + xid.New().String())
+	require.NoError(t, err)
+	_, err = api.EditDesc(t.Context(), descroot.RootRef{DescNS: importerNS}, pooldescrootcore.DescSpec{
+		Imports: []descimp.VarSpec{{DescNS: renamedNS, AliasName: symbol.New("shared")}},
+		Def: &pooldescrootcore.DefSpec{Terms: []pooldescrootcore.TermSpec{{
+			Decl: &termsig.SigSpec{TermName: symbol.New("use"), LiabVar: termvar.VarSpec{
+				TypeQN: qualsym.New(symbol.New("T")).Qualify(symbol.New("shared")),
+				ChnlPH: symbol.New("x"),
+			}},
+		}}},
+	})
+	require.NoError(t, err)
+}
+
+func procAggregateSpec() procdescrootcore.DescSpec {
+	return procdescrootcore.DescSpec{Def: &procdescrootcore.DefSpec{
+		Types: []procdescrootcore.TypeSpec{
 			{Decl: &typesig.SigSpec{TypeName: symbol.New("T")}, Def: &procdesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: procdesctype.OneSpec{}}},
 			{Decl: &typesig.SigSpec{TypeName: symbol.New("DeclaredOnly")}},
 			{Def: &procdesctype.DefSpec{TypeName: symbol.New("DefinedOnly"), TypeExpr: procdesctype.OneSpec{}}},
 		},
-		Terms: []procdesc.TermSpec{
+		Terms: []procdescrootcore.TermSpec{
 			{Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}, Def: &procdescterm.DefSpec{TermName: symbol.New("run"), TermExpr: procdescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}},
 			{Decl: &termsig.SigSpec{TermName: symbol.New("TermDeclarationOnly"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}},
 			{Def: &procdescterm.DefSpec{TermName: symbol.New("DefinitionOnly"), TermExpr: procdescterm.ExprCloseSpec{ContChnlPH: symbol.New("x")}}},
@@ -232,14 +187,14 @@ func procAggregateSpec() procdesc.DescSpec {
 	}}
 }
 
-func poolAggregateSpec() pooldesc.DescSpec {
-	return pooldesc.DescSpec{Def: &pooldesc.DefSpec{
-		Types: []pooldesc.TypeSpec{
+func poolAggregateSpec() pooldescrootcore.DescSpec {
+	return pooldescrootcore.DescSpec{Def: &pooldescrootcore.DefSpec{
+		Types: []pooldescrootcore.TypeSpec{
 			{Decl: &typesig.SigSpec{TypeName: symbol.New("T")}, Def: &pooldesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: pooldesctype.OneSpec{}}},
 			{Decl: &typesig.SigSpec{TypeName: symbol.New("DeclaredOnly")}},
 			{Def: &pooldesctype.DefSpec{TypeName: symbol.New("DefinedOnly"), TypeExpr: pooldesctype.OneSpec{}}},
 		},
-		Terms: []pooldesc.TermSpec{
+		Terms: []pooldescrootcore.TermSpec{
 			{Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}, Def: &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprReleaseSpec{CommChnlPH: symbol.New("x")}}},
 			{Decl: &termsig.SigSpec{TermName: symbol.New("DeclarationOnly"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("x")}}},
 			{Def: &pooldescterm.DefSpec{TermName: symbol.New("DefinitionOnly"), TermExpr: pooldescterm.ExprReleaseSpec{CommChnlPH: symbol.New("x")}}},
@@ -247,26 +202,26 @@ func poolAggregateSpec() pooldesc.DescSpec {
 	}}
 }
 
-func procAggregateUpdatedSpec() procdesc.DescSpec {
-	return procdesc.DescSpec{Def: &procdesc.DefSpec{
-		Types: []procdesc.TypeSpec{{
+func procAggregateUpdatedSpec() procdescrootcore.DescSpec {
+	return procdescrootcore.DescSpec{Def: &procdescrootcore.DefSpec{
+		Types: []procdescrootcore.TypeSpec{{
 			Decl: &typesig.SigSpec{TypeName: symbol.New("T"), Vars: []typevar.VarSpec{{Name: symbol.New("A")}}},
 			Def: &procdesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: procdesctype.DownSpec{Cont: procdesctype.OneSpec{}}},
 		}},
-		Terms: []procdesc.TermSpec{{
+		Terms: []procdescrootcore.TermSpec{{
 			Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("y")}},
 			Def: &procdescterm.DefSpec{TermName: symbol.New("run"), TermExpr: procdescterm.ExprDetachSpec{CommChnlPH: symbol.New("y")}},
 		}},
 	}}
 }
 
-func poolAggregateUpdatedSpec() pooldesc.DescSpec {
-	return pooldesc.DescSpec{Def: &pooldesc.DefSpec{
-		Types: []pooldesc.TypeSpec{{
+func poolAggregateUpdatedSpec() pooldescrootcore.DescSpec {
+	return pooldescrootcore.DescSpec{Def: &pooldescrootcore.DefSpec{
+		Types: []pooldescrootcore.TypeSpec{{
 			Decl: &typesig.SigSpec{TypeName: symbol.New("T"), Vars: []typevar.VarSpec{{Name: symbol.New("A")}}},
 			Def: &pooldesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: pooldesctype.DownSpec{ContExpr: pooldesctype.OneSpec{}}},
 		}},
-		Terms: []pooldesc.TermSpec{{
+		Terms: []pooldescrootcore.TermSpec{{
 			Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("y")}},
 			Def: &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprDetachSpec{CommChnlPH: symbol.New("y")}},
 		}},

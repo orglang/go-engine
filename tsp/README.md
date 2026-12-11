@@ -32,9 +32,10 @@ interfaces, and the shared server is composed with the standard library
 `net/http` server.
 
 The `task sources:generate` task generates the Ogen transport package and
-Goverter adapters from `openapi/openapi.yaml`. Integration and E2E tests use
-the same generated Ogen client and DTOs through `test/harness/client.go`.
-There is no separate generated test client or OpenAPI-codegen runtime.
+Goverter adapters from `openapi/openapi.yaml`. Integration and E2E tests instantiate the generated Ogen client directly.
+The test harness contains fixtures and response-decoding helpers, not a
+second HTTP client or compatibility DTO layer. There is no separate generated
+test client or OpenAPI-codegen runtime.
 
 Generated transport files must not contain handwritten business logic.
 Implementations belong in the bounded-context adapters, which convert Ogen

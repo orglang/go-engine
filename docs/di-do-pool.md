@@ -1,42 +1,33 @@
 # Pool domain DI composition
 
-The `internal/pool` package is the composition boundary for pool-domain hexagons.
-Its `Package` is intentionally migrated incrementally; it does not yet represent
-the complete pool runtime.
+The `internal/pool` package is the composition boundary for pool-domain
+hexagons. Its `Package` registers the repositories, application services,
+execution API, and asynchronous execution broker through `samber/do/v2`.
 
-## Migrated persistence and service slice
+## Persistence and service composition
 
-The following repository ports are registered through `samber/do` v2:
+The package provides the repository ports used by pool execution and
+description/type/term operations. Concrete persistence details remain inside
+their adapter packages; repositories receive `tx.Conn` from callers, so
+providers do not acquire a communication or change transaction ownership.
 
-- `execcomm.Repo` backed by Ent and specialized pgx operations.
-- `execvar.Repo` with its current persistence adapter.
-- `execeval.Repo` backed by Ent and specialized pgx queries.
-- `typeexpr.Repo` backed by Ent.
-- `typedef.Repo` backed by Ent.
-- `termdef.Repo` backed by Ent.
-- Description-qualified names are stored by the existing `typedef.Repo` and `termdef.Repo` adapters.
-- `execeval.API` with its process execution and ADT repository dependencies.
-- The asynchronous `execeval.Broker` backed by the shared pond worker pool.
-
-The process execution-evaluation repository has its own adapter package.
-Each adapter package owns its concrete persistence details and exposes core
-ports. Repositories continue to receive `tx.Conn` from their callers; no
-provider acquires a communication or changes transaction ownership.
-
-The broker and API form a runtime relationship, so subscription is not hidden
-inside a lazy provider. The application composition root must call
-`execevaladapter.SubscribeBroker(injector)` after registering `pool.Package`.
+The execution broker and API form a runtime relationship, so subscription is
+not hidden inside a lazy provider. The application composition root calls
+`execevaladapter.SubscribeBroker(injector)` after registering
+`pool.Package`.
 
 ## HTTP boundary
 
-The pool execution-evaluation adapter exposes
-`execevaladapter.RegisterRoutes(echoServer, api, logger)` as an explicit
-inbound composition function. The legacy Fx module invokes this function, so
-the existing production routes remain active while the application entrypoint
-is migrated in a later step. A focused adapter test verifies all three routes.
+Pool operations are part of the shared Ogen API contract. The bootstrap layer
+composes the Pool Ogen handler interfaces with the Program and Process
+interfaces into one `ogenapi.Handler`, then registers one Ogen server on the
+standard-library `http.ServeMux` under `/api/v1/`. Pool adapters do not
+register framework-specific routes.
 
-The production entrypoint remains on Fx during this incremental migration.
+The HTTP listener and graceful-shutdown lifecycle are owned by
+`internal/lib/ws` using `net/http`. There is no Echo or legacy Fx route
+registration in the production HTTP path.
 
-Runtime expression DTOs and their bidirectional mapping live in `execeval/adapter`;
-the former `termexpr` application package has been removed. Translation/model-only
-packages do not receive DI modules.
+Runtime expression DTOs and their bidirectional mapping live in
+`execeval/adapter`; the former `termexpr` application package has been
+removed. Translation/model-only packages do not receive DI modules.

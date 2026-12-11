@@ -27,11 +27,3 @@ func TestHandlerDelegatesToProgramAdapter(t *testing.T) {
 		t.Fatal("CreateDescription() was not delegated to the Program adapter")
 	}
 }
-
-func TestHandlerUsesFallbackForUnimplementedOperation(t *testing.T) {
-	h := New(&programHandlerStub{}, nil, nil, nil, nil, nil, nil)
-
-	if _, err := h.ListProcessExecutions(context.Background(), ogenapi.ListProcessExecutionsParams{}); err == nil {
-		t.Fatal("ListProcessExecutions() unexpectedly succeeded without an adapter")
-	}
-}

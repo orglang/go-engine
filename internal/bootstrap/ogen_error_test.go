@@ -14,8 +14,10 @@ import (
 	"orglang/go-engine/internal/lib/diagnostic"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
 	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
+	poolexeceval "orglang/go-engine/internal/pool/execeval/core"
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
 	procdesctype "orglang/go-engine/internal/proc/desctype/core"
+	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
 
 func TestOgenErrorHandlerMapsDomainErrors(t *testing.T) {
@@ -45,6 +47,10 @@ func TestOgenErrorHandlerMapsDomainErrors(t *testing.T) {
 		{name: "missing import", err: descimp.ErrDoesNotExist, want: http.StatusBadRequest},
 		{name: "self import", err: descimp.ErrSelfReference, want: http.StatusBadRequest},
 		{name: "namespace mismatch", err: descimp.ErrImporteeNamespaceMismatch, want: http.StatusBadRequest},
+		{name: "missing pool execution", err: poolexeceval.ErrExecutionMissing, want: http.StatusNotFound},
+		{name: "missing process execution", err: procexeceval.ErrExecutionMissing, want: http.StatusNotFound},
+		{name: "pool execution revision conflict", err: poolexeceval.ErrConcurrentModification, want: http.StatusConflict},
+		{name: "process execution revision conflict", err: procexeceval.ErrConcurrentModification, want: http.StatusConflict},
 	}
 
 	for _, tt := range tests {

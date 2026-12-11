@@ -1,8 +1,6 @@
 package handler
 
 import (
-	"context"
-
 	"github.com/samber/do/v2"
 
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
@@ -15,17 +13,9 @@ import (
 	proga "orglang/go-engine/internal/prog/adapter"
 )
 
-// fallback keeps the generated default responses for operations that have not
-// yet been migrated. Nesting it ensures implemented operation interfaces take
-// precedence in Handler's promoted method set.
-type fallback struct {
-	ogenapi.UnimplementedHandler
-}
-
 // Handler composes the Ogen adapters for all bounded contexts into the single
 // generated API handler expected by ogen.Server.
 type Handler struct {
-	fallback
 	proga.OgenHandler
 	poolexeca.PoolExecOgenHandler
 	pooltypea.PoolTypeOgenHandler
@@ -37,8 +27,8 @@ type Handler struct {
 
 var _ ogenapi.Handler = (*Handler)(nil)
 
-// New combines the independently wired bounded-context handlers. Operations
-// without an implementation continue to use ogen's explicit 501 fallback.
+// New combines the independently wired bounded-context handlers. The embedded
+// interfaces collectively implement every operation in the generated API.
 func New(
 	program proga.OgenHandler,
 	poolExec poolexeca.PoolExecOgenHandler,
@@ -49,7 +39,6 @@ func New(
 	processTerm procterma.ProcessTermOgenHandler,
 ) *Handler {
 	return &Handler{
-		fallback:               fallback{},
 		OgenHandler:            program,
 		PoolExecOgenHandler:    poolExec,
 		PoolTypeOgenHandler:    poolType,
@@ -58,17 +47,6 @@ func New(
 		ProcessTypeOgenHandler: processType,
 		ProcessTermOgenHandler: processTerm,
 	}
-}
-
-// ListProcessExecutions explicitly resolves the method shared by the generated
-// fallback and the Process execution adapter. A nil adapter must retain the
-// generated 501 response rather than dispatching through a nil embedded
-// interface.
-func (h *Handler) ListProcessExecutions(ctx context.Context, params ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootRef, error) {
-	if h.ProcessExecOgenHandler == nil {
-		return h.fallback.ListProcessExecutions(ctx, params)
-	}
-	return h.ProcessExecOgenHandler.ListProcessExecutions(ctx, params)
 }
 
 // NewFromInjector resolves the bounded-context adapters from the application

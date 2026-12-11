@@ -5,6 +5,7 @@ import (
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/symbol"
 )
 
 // ImportPtr identifies an import owned by a Description.
@@ -14,7 +15,10 @@ type ImportPtr struct {
 }
 
 // VarSpec declares an importee Description namespace and its local alias.
-type VarSpec = descroot.VarSpec
+type VarSpec struct {
+	DescNS uniqsym.ADT
+	AliasName symbol.ADT
+}
 
 // VarRec contains the import identity, resolved importee Description, and local alias.
 type VarRec struct {

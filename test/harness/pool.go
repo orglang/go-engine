@@ -15,7 +15,9 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error) {
 
 	switch expr.Kind {
 	case "one":
-		SetPoolTypeOneSpec(&res, ogen.PoolTypeOneSpec{})
+		var sum ogen.PoolTypeExprSpecSum
+		sum.SetPoolTypeOneSpec(ogen.PoolTypeOneSpec{})
+		res.SetOneOf(sum)
 	case "link":
 		if expr.Link == nil {
 			return res, fmt.Errorf("pool type expression %q requires a link", expr.Kind)
@@ -23,7 +25,9 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error) {
 		linkSpec := ogen.PoolTypeLinkSpec{
 			Link: ogen.AnyTypeLinkSpec{TypeQn: ogen.AnyUniqsym(expr.Link.TypeQn)},
 		}
-		SetPoolTypeLinkSpec(&res, linkSpec)
+		var sum ogen.PoolTypeExprSpecSum
+		sum.SetPoolTypeLinkSpec(linkSpec)
+		res.SetOneOf(sum)
 	case "up", "down":
 		if expr.ContExpr == nil {
 			return res, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
@@ -32,11 +36,13 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error) {
 		if err != nil {
 			return res, err
 		}
+		var sum ogen.PoolTypeExprSpecSum
 		if expr.Kind == "up" {
-			SetPoolTypeUpSpec(&res, ogen.PoolTypeUpSpec{ContExpr: &cont})
+			sum.SetPoolTypeUpSpec(ogen.PoolTypeUpSpec{ContExpr: &cont})
 		} else {
-			SetPoolTypeDownSpec(&res, ogen.PoolTypeDownSpec{ContExpr: &cont})
+			sum.SetPoolTypeDownSpec(ogen.PoolTypeDownSpec{ContExpr: &cont})
 		}
+		res.SetOneOf(sum)
 	case "with", "plus":
 		if expr.ContExpr == nil {
 			return res, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
@@ -49,17 +55,19 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error) {
 		for i, qn := range expr.ProcQns {
 			procQns[i] = ogen.AnyUniqsym(qn)
 		}
+		var sum ogen.PoolTypeExprSpecSum
 		if expr.Kind == "with" {
-			SetPoolTypeWithSpec(&res, ogen.PoolTypeWithSpec{
+			sum.SetPoolTypeWithSpec(ogen.PoolTypeWithSpec{
 				ProcQns:  procQns,
 				ContExpr: &cont,
 			})
 		} else {
-			SetPoolTypePlusSpec(&res, ogen.PoolTypePlusSpec{
+			sum.SetPoolTypePlusSpec(ogen.PoolTypePlusSpec{
 				ProcQns:  procQns,
 				ContExpr: &cont,
 			})
 		}
+		res.SetOneOf(sum)
 	default:
 		return res, fmt.Errorf("unknown pool type expression kind %q", expr.Kind)
 	}

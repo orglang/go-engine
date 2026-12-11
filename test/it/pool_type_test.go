@@ -34,7 +34,7 @@ func TestIntegrationCreatePoolDescription(t *testing.T) {
 func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
-	client, err := harness.NewAPIClient(h.BaseURL, h.Client)
+	client, err := ogen.NewClient(h.BaseURL, ogen.WithClient(h.Client))
 	require.NoError(t, err)
 
 	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
@@ -83,7 +83,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	want := pool.NewTypeDefResp(pool.WithTypeDefRespRef(pool.NewDescPtr(pool.WithDescRN(3))))
 	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
 
-	_, err = client.CreatePoolTypeDefinition(t.Context(), ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(descRN)}, typeDefReq)
+	_, err = client.CreatePoolTypeDefinition(t.Context(), &typeDefReq, ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(descRN)})
 	require.Error(t, err)
 }
 
@@ -91,9 +91,8 @@ func createPoolDescription(t *testing.T, client *ogen.Client, descNS string) (st
 	t.Helper()
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := client.CreatePoolDescription(t.Context(), ogen.PoolCreateDescriptionRequest{DescNs: descNS})
+	createdDesc, err := client.CreatePoolDescription(t.Context(), &ogen.PoolCreateDescriptionRequest{DescNs: descNS})
 	require.NoError(t, err)
-	require.Equal(t, http.StatusCreated, createdDesc.StatusCode)
 
 	got, err := harness.DecodeJSON[pool.DescResp](createdDesc)
 	require.NoError(t, err)

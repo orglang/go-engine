@@ -7,14 +7,14 @@ import (
 	"orglang/go-engine/test/fixture/pool"
 )
 
-// Newogen.PoolTypeExprSpec converts an independent pool fixture expression into
+// NewPoolTypeExprSpec converts an independent pool fixture expression into
 // the generated Ogen client's union request model.
-func Newogen.PoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error) {
+func NewPoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error) {
 	var res ogen.PoolTypeExprSpec
 
 	switch expr.Kind {
 	case "one":
-		Setogen.PoolTypeOneSpec(&res, ogen.PoolTypeOneSpec{})
+		SetPoolTypeOneSpec(&res, ogen.PoolTypeOneSpec{})
 	case "link":
 		if expr.Link == nil {
 			return res, fmt.Errorf("pool type expression %q requires a link", expr.Kind)
@@ -22,25 +22,25 @@ func Newogen.PoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error)
 		linkSpec := ogen.PoolTypeLinkSpec{
 			Link: ogen.AnyTypeLinkSpec{TypeQn: ogen.AnyUniqsym(expr.Link.TypeQn)},
 		}
-		Setogen.PoolTypeLinkSpec(&res, linkSpec)
+		SetPoolTypeLinkSpec(&res, linkSpec)
 	case "up", "down":
 		if expr.ContExpr == nil {
 			return res, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
 		}
-		cont, err := Newogen.PoolTypeExprSpec(*expr.ContExpr)
+		cont, err := NewPoolTypeExprSpec(*expr.ContExpr)
 		if err != nil {
 			return res, err
 		}
 		if expr.Kind == "up" {
-			Setogen.PoolTypeUpSpec(&res, ogen.PoolTypeUpSpec{ContExpr: &cont})
+			SetPoolTypeUpSpec(&res, ogen.PoolTypeUpSpec{ContExpr: &cont})
 		} else {
-			Setogen.PoolTypeDownSpec(&res, ogen.PoolTypeDownSpec{ContExpr: &cont})
+			SetPoolTypeDownSpec(&res, ogen.PoolTypeDownSpec{ContExpr: &cont})
 		}
 	case "with", "plus":
 		if expr.ContExpr == nil {
 			return res, fmt.Errorf("pool type expression %q requires cont_expr", expr.Kind)
 		}
-		cont, err := Newogen.PoolTypeExprSpec(*expr.ContExpr)
+		cont, err := NewPoolTypeExprSpec(*expr.ContExpr)
 		if err != nil {
 			return res, err
 		}
@@ -49,12 +49,12 @@ func Newogen.PoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error)
 			procQns[i] = ogen.AnyUniqsym(qn)
 		}
 		if expr.Kind == "with" {
-			Setogen.PoolTypeWithSpec(&res, ogen.PoolTypeWithSpec{
+			SetPoolTypeWithSpec(&res, ogen.PoolTypeWithSpec{
 				ProcQns:  procQns,
 				ContExpr: &cont,
 			})
 		} else {
-			Setogen.PoolTypePlusSpec(&res, ogen.PoolTypePlusSpec{
+			SetPoolTypePlusSpec(&res, ogen.PoolTypePlusSpec{
 				ProcQns:  procQns,
 				ContExpr: &cont,
 			})

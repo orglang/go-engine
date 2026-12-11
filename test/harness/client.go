@@ -57,7 +57,6 @@ func errorsJoin(a, b error) error {
 	return errors.Join(a, b)
 }
 
-
 func (c *Client) CreatePoolDescription(ctx context.Context, req ogen.PoolCreateDescriptionRequest) (*Response, error) {
 	v, err := c.client.CreatePoolDescription(ctx, &req)
 	if err != nil {

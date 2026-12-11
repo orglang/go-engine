@@ -9,8 +9,8 @@ import (
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	procfixture "orglang/go-engine/test/fixture/proc"
 	"orglang/go-engine/internal/app/web/api/ogen"
+	procfixture "orglang/go-engine/test/fixture/proc"
 	"orglang/go-engine/test/harness"
 )
 

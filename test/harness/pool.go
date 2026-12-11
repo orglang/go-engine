@@ -1,8 +1,8 @@
 package harness
 
 import (
-	"fmt"
 	"encoding/json"
+	"fmt"
 
 	"orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/test/fixture/pool"
@@ -70,7 +70,9 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error) {
 func DecodeJSON[T any](data any) (T, error) {
 	var value T
 	b, err := json.Marshal(data)
-	if err != nil { return value, err }
+	if err != nil {
+		return value, err
+	}
 	err = json.Unmarshal(b, &value)
 	return value, err
 }

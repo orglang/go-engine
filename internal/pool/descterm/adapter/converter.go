@@ -1,8 +1,6 @@
 package adapter
 
 import (
-	"fmt"
-
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/termvar"

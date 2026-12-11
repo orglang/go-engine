@@ -10,7 +10,7 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
-	"orglang/go-engine/internal/app/web/api"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/te"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
@@ -40,7 +40,7 @@ func RegisterPresenterRoutes(mux *http.ServeMux, p Presenter) {
 }
 
 func (p *httpPresenter) PostOne(w http.ResponseWriter, r *http.Request) {
-	var dto api.ProcTypeDefSpec
+	var dto ogenapi.ProcTypeDefSpec
 	if err := json.NewDecoder(r.Body).Decode(&dto); err != nil {
 		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
 		return
@@ -52,12 +52,12 @@ func (p *httpPresenter) PostOne(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
 		return
 	}
-	name, err := symbol.ConvertFromString(dto.TypeName)
+	name, err := symbol.ConvertFromString(string(dto.TypeName))
 	if err != nil {
 		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
 		return
 	}
-	descriptionNS, err := uniqsym.ConvertFromString(dto.TypeName)
+	descriptionNS, err := uniqsym.ConvertFromString(string(dto.TypeName))
 	if err != nil {
 		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
 		return
@@ -67,7 +67,7 @@ func (p *httpPresenter) PostOne(w http.ResponseWriter, r *http.Request) {
 		p.writeInternalError(w, "create description", err)
 		return
 	}
-	expr, err := exprSpecFromGenerated(dto.TypeExpr)
+	expr, err := procTypeExprFromOgen(dto.TypeExpr)
 	if err != nil {
 		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
 		return

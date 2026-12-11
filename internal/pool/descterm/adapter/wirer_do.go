@@ -3,7 +3,6 @@ package adapter
 import (
 	"log/slog"
 
-	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
 	descimp "orglang/go-engine/internal/adt/descimp/core"
@@ -68,14 +67,6 @@ var Package = do.Package(
 			DescRootRepo: root, DescImpRepo: imports, TypeRepo: types, Transactor: txr,
 		}), nil
 	}),
-	// Register the generated HTTP contract separately from the concrete Echo handler.
-	do.Lazy[GeneratedController](func(i do.Injector) (GeneratedController, error) {
-		controller, err := do.Invoke[*controllerEcho](i)
-		if err != nil {
-			return nil, err
-		}
-		return controller, nil
-	}),
 	do.Lazy[*controllerOgen](func(i do.Injector) (*controllerOgen, error) {
 		api, err := do.Invoke[core.API](i)
 		if err != nil {
@@ -87,17 +78,6 @@ var Package = do.Package(
 		}
 		return newControllerOgen(api, log), nil
 	}),
-	do.Lazy[*controllerEcho](func(i do.Injector) (*controllerEcho, error) {
-		api, err := do.Invoke[core.API](i)
-		if err != nil {
-			return nil, err
-		}
-		log, err := do.Invoke[*slog.Logger](i)
-		if err != nil {
-			return nil, err
-		}
-		return newControllerEcho(api, log), nil
-	}),
 	do.Lazy[PoolTermOgenHandler](func(i do.Injector) (PoolTermOgenHandler, error) {
 		controller, err := do.Invoke[*controllerOgen](i)
 		if err != nil {
@@ -106,11 +86,3 @@ var Package = do.Package(
 		return controller, nil
 	}),
 )
-
-func RegisterRoutes(server *echo.Echo, i do.Injector) error {
-	controller, err := do.Invoke[*controllerEcho](i)
-	if err != nil {
-		return err
-	}
-	return RegisterGeneratedRoutes(server, controller)
-}

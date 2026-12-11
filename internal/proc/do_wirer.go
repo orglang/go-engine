@@ -3,7 +3,6 @@ package proc
 import (
 	"log/slog"
 
-	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
 	descimp "orglang/go-engine/internal/adt/descimp/core"
@@ -38,16 +37,3 @@ var Package = do.Package(
 	descterm.Package,
 	desctype.Package,
 )
-
-// RegisterRoutes mounts the remaining legacy generated process API routes on
-// the Echo server. It is retained only for adapters not yet migrated to Ogen.
-func RegisterRoutes(server *echo.Echo, i do.Injector) error {
-	if err := descterm.RegisterRoutes(server, i); err != nil {
-		return err
-	}
-	typeDefController, err := do.Invoke[desctype.GeneratedController](i)
-	if err != nil {
-		return err
-	}
-	return desctype.RegisterGeneratedRoutes(server, typeDefController)
-}

@@ -23,29 +23,22 @@ Go modules. It installs the exact TypeSpec dependency versions from
 The CI workflow installs dependencies once per job before running
 `task specs:check`.
 
-## Generate the Echo HTTP server
+## Generate the Go HTTP client and server
 
-The Go HTTP server boundary is generated from the emitted OpenAPI document with
-`oapi-codegen` and its Echo v5 integration. The generator version is pinned in
-`mise.toml`; its configuration lives in `internal/app/web/api/cfg.yaml`.
+The Go HTTP boundary is generated from the emitted OpenAPI document with
+Ogen. The generated transport package lives in
+`internal/app/web/api/ogen`; application adapters implement its operation
+interfaces, and the shared server is composed with the standard library
+`net/http` server.
 
-The application and all existing HTTP adapters use Echo v5. The server
-configuration enables `echo5-server`, ensuring the generated `ServerInterface`,
-route registration, and production runtime share the same Echo API. The shared
-test client configuration remains framework-independent and generates only
-the HTTP client and models.
+The `task sources:generate` task generates the Ogen transport package and
+Goverter adapters from `openapi/openapi.yaml`. Integration and E2E tests use
+the same generated Ogen client and DTOs through `test/harness/client.go`.
+There is no separate generated test client or OpenAPI-codegen runtime.
 
-The `task sources:generate` task generates Goverter adapters, the Echo server
-boundary, and the shared test HTTP client from `openapi/openapi.yaml`. The
-client uses `test/harness/client.gen.yaml` and generates `test/harness/client.gen.go`. Its
-models are shared by integration and E2E tests, while remaining isolated from
-the server package.
-
-The generated `ServerInterface` and route registration are transport-layer
-artifacts. Implementations belong in Echo adapters; generated files must not
-contain handwritten business logic. Echo adapters implement the contract
-operations and convert generated transport DTOs to engine-owned application
-and domain types.
+Generated transport files must not contain handwritten business logic.
+Implementations belong in the bounded-context adapters, which convert Ogen
+transport DTOs to engine-owned application and domain types.
 
 ## Model organization
 

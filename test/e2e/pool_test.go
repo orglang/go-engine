@@ -10,6 +10,7 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib"
 
 	"orglang/go-engine/test/fixture/pool"
+	"orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/test/harness"
 )
 
@@ -59,10 +60,10 @@ func (s *suite) beforeEach(t *testing.T) {
 	}
 }
 
-func poolTermExpr(t *testing.T, setVariant func(*harness.PoolTermExprSpec) error) *harness.PoolTermExprSpec {
+func poolTermExpr(t *testing.T, setVariant func(*ogen.PoolTermExprSpec) error) *ogen.PoolTermExprSpec {
 	t.Helper()
 
-	var expr harness.PoolTermExprSpec
+	var expr ogen.PoolTermExprSpec
 	if err := setVariant(&expr); err != nil {
 		t.Fatal(err)
 	}
@@ -97,12 +98,12 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	genSpec := harness.PoolTypeDefSpec{
-		TypeName: harness.AnySymbol(typeSpec.TypeName),
+	genSpec := ogen.PoolTypeDefSpec{
+		TypeName: ogen.AnySymbol(typeSpec.TypeName),
 		Expr:     &genExpr,
 	}
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := s.api.CreatePoolDescription(t.Context(), harness.CreatePoolDescriptionJSONRequestBody{DescNs: harness.AnyUniqsym(descNS)})
+	createdDesc, err := s.api.CreatePoolDescription(t.Context(), ogen.PoolCreateDescriptionRequest{DescNs: ogen.AnyUniqsym(descNS)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -125,8 +126,8 @@ func (s *suite) waitClose(t *testing.T) {
 	createdTypeDecl, err := s.api.CreatePoolTypeDeclaration(
 		t.Context(),
 		gotDesc.DescPtr.DescID,
-		&harness.CreatePoolTypeDeclarationParams{Rn: gotDesc.DescPtr.DescRN},
-		harness.CreatePoolTypeDeclarationJSONRequestBody{Spec: harness.PoolTypeSigSpec{TypeName: harness.AnySymbol(typeName), Vars: []harness.AnyTypeVarSpec{}}},
+		ogen.CreatePoolTypeDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: gotDesc.DescPtr.DescRN},
+		ogen.PoolCreateTypeDeclarationRequest{Spec: ogen.PoolTypeSigSpec{TypeName: ogen.AnySymbol(typeName), Vars: []ogen.AnyTypeVarSpec{}}},
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -142,8 +143,8 @@ func (s *suite) waitClose(t *testing.T) {
 	createdTypeDef, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
 		gotDesc.DescPtr.DescID,
-		&harness.CreatePoolTypeDefinitionParams{Rn: gotDesc.DescPtr.DescRN + 1},
-		harness.CreatePoolTypeDefinitionJSONRequestBody{Spec: &genSpec},
+		ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: gotDesc.DescPtr.DescRN + 1},
+		ogen.PoolCreateTypeDefinitionRequest{Spec: &genSpec},
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -170,12 +171,12 @@ func (s *suite) waitClose(t *testing.T) {
 	createdDecl, err := s.api.CreatePoolTermDeclaration(
 		t.Context(),
 		gotDesc.DescPtr.DescID,
-		&harness.CreatePoolTermDeclarationParams{Rn: gotTypeDef.DescPtr.DescRN},
-		harness.CreatePoolTermDeclarationJSONRequestBody{
-			TermName: harness.AnySymbol(termName),
-			LiabVar:  harness.AnyTermVarSpec{CommPh: harness.AnySymbol(liabPH), TypeQn: harness.AnyUniqsym(typeName)},
-			AssetVars: []harness.AnyTermVarSpec{
-				{CommPh: harness.AnySymbol(assetPH), TypeQn: harness.AnyUniqsym(typeName)},
+		ogen.CreatePoolTermDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: gotTypeDef.DescPtr.DescRN},
+		ogen.PoolCreateTermDeclarationRequest{
+			TermName: ogen.AnySymbol(termName),
+			LiabVar:  ogen.AnyTermVarSpec{CommPh: ogen.AnySymbol(liabPH), TypeQn: ogen.AnyUniqsym(typeName)},
+			AssetVars: []ogen.AnyTermVarSpec{
+				{CommPh: ogen.AnySymbol(assetPH), TypeQn: ogen.AnyUniqsym(typeName)},
 			},
 		},
 	)
@@ -198,11 +199,11 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdExec, err := s.api.CreatePoolExecution(t.Context(), harness.CreatePoolExecutionJSONRequestBody{
-		TermQn:  harness.AnyUniqsym(termQN),
-		LiabVar: harness.AnyEvalVarSpec{CommPh: harness.AnySymbol(liabPH), TermQn: harness.AnyUniqsym(execQN)},
-		AssetVars: []harness.AnyEvalVarSpec{
-			{CommPh: harness.AnySymbol(assetPH), TermQn: harness.AnyUniqsym(execQN)},
+	createdExec, err := s.api.CreatePoolExecution(t.Context(), ogen.AnyEvalSpec{
+		TermQn:  ogen.AnyUniqsym(termQN),
+		LiabVar: ogen.AnyEvalVarSpec{CommPh: ogen.AnySymbol(liabPH), TermQn: ogen.AnyUniqsym(execQN)},
+		AssetVars: []ogen.AnyEvalVarSpec{
+			{CommPh: ogen.AnySymbol(assetPH), TermQn: ogen.AnyUniqsym(execQN)},
 		},
 	})
 	if err != nil {
@@ -223,17 +224,17 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatalf("create pool execution mismatch (-want +got):\n%s", diff)
 	}
 
-	stepResp, err := s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
-		RootRef: harness.AnyExecRootRef{ExecID: harness.AnyIdentity(gotExec.ExecID), ExecRn: harness.AnyRevnum(gotExec.ExecRN)},
-		PoolExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-			return harness.SetPoolTermAcquireSpec(expr, harness.PoolTermAcquireSpec{
-				CommPh: harness.AnySymbol(assetPH),
-				ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-					return harness.SetPoolTermHireSpec(expr, harness.PoolTermHireSpec{
-						CommPh: harness.AnySymbol(assetPH),
-						ProcQn: harness.AnyUniqsym(closerQN),
-						ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-							return harness.SetPoolTermReleaseSpec(expr, harness.PoolTermReleaseSpec{CommPh: harness.AnySymbol(assetPH)})
+	stepResp, err := s.api.StepPoolExecution(t.Context(), ogen.PoolStepSpec{
+		RootRef: ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
+		PoolExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
+			return harness.SetPoolTermAcquireSpec(expr, ogen.PoolTermAcquireSpec{
+				CommPh: ogen.AnySymbol(assetPH),
+				ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
+					return harness.SetPoolTermHireSpec(expr, ogen.PoolTermHireSpec{
+						CommPh: ogen.AnySymbol(assetPH),
+						ProcQn: ogen.AnyUniqsym(closerQN),
+						ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
+							return harness.SetPoolTermReleaseSpec(expr, ogen.PoolTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
 						}),
 					})
 				}),
@@ -252,17 +253,17 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatalf("step pool execution: status %d", stepResp.StatusCode)
 	}
 
-	stepResp, err = s.api.StepPoolExecution(t.Context(), harness.StepPoolExecutionJSONRequestBody{
-		RootRef: harness.AnyExecRootRef{ExecID: harness.AnyIdentity(gotExec.ExecID), ExecRn: harness.AnyRevnum(gotExec.ExecRN)},
-		PoolExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-			return harness.SetPoolTermAcceptSpec(expr, harness.PoolTermAcceptSpec{
-				CommPh: harness.AnySymbol(liabPH),
-				ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-					return harness.SetPoolTermApplySpec(expr, harness.PoolTermApplySpec{
-						CommPh: harness.AnySymbol(liabPH),
-						ProcQn: harness.AnyUniqsym(closerQN),
-						ContExpr: poolTermExpr(t, func(expr *harness.PoolTermExprSpec) error {
-							return harness.SetPoolTermDetachSpec(expr, harness.PoolTermDetachSpec{CommPh: harness.AnySymbol(liabPH)})
+	stepResp, err = s.api.StepPoolExecution(t.Context(), ogen.PoolStepSpec{
+		RootRef: ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
+		PoolExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
+			return harness.SetPoolTermAcceptSpec(expr, ogen.PoolTermAcceptSpec{
+				CommPh: ogen.AnySymbol(liabPH),
+				ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
+					return harness.SetPoolTermApplySpec(expr, ogen.PoolTermApplySpec{
+						CommPh: ogen.AnySymbol(liabPH),
+						ProcQn: ogen.AnyUniqsym(closerQN),
+						ContExpr: poolTermExpr(t, func(expr *ogen.PoolTermExprSpec) error {
+							return harness.SetPoolTermDetachSpec(expr, ogen.PoolTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})
 						}),
 					})
 				}),

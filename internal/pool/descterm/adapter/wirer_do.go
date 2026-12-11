@@ -78,17 +78,6 @@ var Package = do.Package(
 		}
 		return newControllerOgen(api, log), nil
 	}),
-	do.Lazy[*controllerEcho](func(i do.Injector) (*controllerEcho, error) {
-		api, err := do.Invoke[core.API](i)
-		if err != nil {
-			return nil, err
-		}
-		log, err := do.Invoke[*slog.Logger](i)
-		if err != nil {
-			return nil, err
-		}
-		return newControllerEcho(api, log), nil
-	}),
 	do.Lazy[PoolTermOgenHandler](func(i do.Injector) (PoolTermOgenHandler, error) {
 		controller, err := do.Invoke[*controllerOgen](i)
 		if err != nil {

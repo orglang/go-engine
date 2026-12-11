@@ -14,7 +14,6 @@ require (
 	github.com/golang-migrate/migrate/v4 v4.20.1
 	github.com/google/go-cmp v0.7.0
 	github.com/jackc/pgx/v5 v5.13.0
-	github.com/oapi-codegen/runtime v1.9.1
 	github.com/ogen-go/ogen v1.27.0
 	github.com/rs/xid v1.6.0
 	github.com/samber/do/v2 v2.1.0

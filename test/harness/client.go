@@ -57,6 +57,7 @@ type (
 	AnyTermVarSpec = ogen.AnyTermVarSpec
 	AnyTypeVarSpec = ogen.AnyTypeVarSpec
 	AnyTypeLinkSpec = ogen.AnyTypeLinkSpec
+	AnyUniqsym = ogen.AnyUniqsym
 	PoolTermExprSpec = ogen.PoolTermExprSpec
 	PoolTermAcquireSpec = ogen.PoolTermAcquireSpec
 	PoolTermHireSpec = ogen.PoolTermHireSpec

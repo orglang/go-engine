@@ -3,7 +3,6 @@ package adapter
 import (
 	"log/slog"
 
-	"github.com/labstack/echo/v5"
 	"github.com/samber/do/v2"
 
 	"orglang/go-engine/internal/adt/descroot"
@@ -86,10 +85,3 @@ var Package = do.Package(
 	}),
 )
 
-func RegisterRoutes(server *echo.Echo, i do.Injector) error {
-	h, err := do.Invoke[GeneratedController](i)
-	if err != nil {
-		return err
-	}
-	return RegisterGeneratedRoutes(server, h)
-}

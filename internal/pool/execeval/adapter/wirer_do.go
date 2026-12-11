@@ -18,9 +18,8 @@ import (
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
 
-// Package registers the execution repository, service, broker and
-// inbound controller. Broker subscription and route registration are explicit
-// composition steps.
+// Package registers the execution repository, service, broker, and Ogen handler.
+// Broker subscription remains an explicit composition step.
 var Package = do.Package(
 	do.Lazy[execeval.Repo](func(i do.Injector) (execeval.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)

@@ -7,8 +7,8 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-// VarPtr identifies an import owned by a Description.
-type VarPtr struct {
+// ImportPtr identifies an import owned by a Description.
+type ImportPtr struct {
 	descroot.RootPtr
 	ImportID identity.ADT
 }

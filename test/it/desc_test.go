@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"orglang/go-engine/internal/adt/descroot"
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"

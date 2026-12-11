@@ -59,6 +59,9 @@ func errorsJoin(a, b error) error {
 
 type (
 	AnyExecRootRef                   = ogen.AnyExecRootRef
+	AnySymbol                        = ogen.AnySymbol
+	AnyIdentity                      = ogen.AnyIdentity
+	AnyRevnum                        = ogen.AnyRevnum
 	AnyEvalVarSpec                   = ogen.AnyEvalVarSpec
 	AnyTermVarSpec                   = ogen.AnyTermVarSpec
 	AnyTypeVarSpec                   = ogen.AnyTypeVarSpec

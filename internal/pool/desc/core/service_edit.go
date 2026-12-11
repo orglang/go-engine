@@ -55,7 +55,7 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 		}
 
 		changed := created || namespaceChanged
-		if spec.Decl != nil && spec.Decl.Imports != nil {
+		if spec.Decl != nil && spec.Imports != nil {
 			changedImports, err := s.replaceImports(ctx, conn, root, targetNS, spec.Decl.Imports)
 			if err != nil {
 				return descroot.RootPtr{}, err
@@ -109,7 +109,7 @@ func (s *service) resolveRoot(ctx context.Context, conn tx.Conn, ref descroot.Ro
 	return root, false, nil
 }
 
-func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, specs []descroot.VarSpec) (bool, error) {
+func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, specs []descimp.VarSpec) (bool, error) {
 	seen := make(map[string]struct{}, len(specs))
 	target := make([]descimp.VarRec, 0, len(specs))
 	for _, spec := range specs {

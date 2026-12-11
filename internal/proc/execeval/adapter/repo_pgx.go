@@ -56,6 +56,9 @@ func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.
 	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[EvalSnap])
 	if err != nil {
 		dao.log.Error("snapshot scanning failed", refAttr, slog.Any("error", err))
+		if errors.Is(err, pgx.ErrNoRows) {
+			return execeval.EvalSnapRec{}, fmt.Errorf("%w: %v", execeval.ErrExecutionMissing, ref)
+		}
 		return execeval.EvalSnapRec{}, err
 	}
 	linearVars, err := execvaradapter.DataToLinearRecs(dto.LinearVars)
@@ -147,5 +150,5 @@ func (dao *daoPgx) ListRefsByTermID(ctx context.Context, conn tx.Conn, termID id
 var _ execeval.Repo = (*daoPgx)(nil)
 
 func errOptimisticUpdate(got seqnum.ADT) error {
-	return fmt.Errorf("entity concurrent modification: got revision %v", got)
+	return fmt.Errorf("%w: got revision %v", execeval.ErrConcurrentModification, got)
 }

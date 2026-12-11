@@ -31,15 +31,20 @@ WHERE bind.bind_qn = $1::ltree
 	`
 	updateRootNamespaceQuery = `
 UPDATE pool_desc_binds bind
-SET bind_qn = CASE
-	WHEN bind.bind_qn = $1::ltree THEN $2::ltree
-	ELSE $2::ltree || subpath(bind.bind_qn, nlevel($1::ltree))
-END
+SET bind_qn = $1::ltree || subpath(
+	bind.bind_qn,
+	nlevel((
+		SELECT root_bind.bind_qn
+		FROM pool_desc_binds root_bind
+		WHERE root_bind.bind_id = $2
+			AND root_bind.kind = 3
+	))
+)
 WHERE bind.bind_id IN (
-	SELECT desc_id FROM pool_desc_roots WHERE desc_id = $3
-	UNION SELECT type_id FROM pool_desc_types WHERE desc_id = $3
-	UNION SELECT term_id FROM pool_desc_terms WHERE desc_id = $3
-	UNION SELECT import_id FROM pool_desc_imports WHERE importer_desc_id = $3
+	SELECT desc_id FROM pool_desc_roots WHERE desc_id = $2
+	UNION SELECT type_id FROM pool_desc_types WHERE desc_id = $2
+	UNION SELECT term_id FROM pool_desc_terms WHERE desc_id = $2
+	UNION SELECT import_id FROM pool_desc_imports WHERE importer_desc_id = $2
 )
 	`
 	touchRootRefQuery = `

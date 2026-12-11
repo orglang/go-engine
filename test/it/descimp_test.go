@@ -71,11 +71,11 @@ func TestDescriptionImports(t *testing.T) {
 		return poolAPI.EditDesc(t.Context(), ref, pooldescrootcore.DescSpec{Imports: imports})
 	}
 
-	testDescriptionImports(t, procEdit)
-	testDescriptionImports(t, poolEdit)
+	exerciseDescriptionImports(t, procEdit)
+	exerciseDescriptionImports(t, poolEdit)
 }
 
-func testDescriptionImports(
+func exerciseDescriptionImports(
 	t *testing.T,
 	edit func(descroot.RootRef, []descimp.VarSpec) (descroot.RootPtr, error),
 ) {

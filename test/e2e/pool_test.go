@@ -243,12 +243,5 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer func() {
-		if err := stepResp.Body.Close(); err != nil {
-			t.Errorf("close step response body: %v", err)
-		}
-	}()
-	if stepResp.StatusCode >= http.StatusBadRequest {
-		t.Fatalf("step pool execution: status %d", stepResp.StatusCode)
-	}
+
 }

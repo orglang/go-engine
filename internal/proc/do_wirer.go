@@ -37,6 +37,3 @@ var Package = do.Package(
 	descterm.Package,
 	desctype.Package,
 )
-
-// RegisterRoutes mounts the remaining legacy generated process API routes on
-// the Echo server. It is retained only for adapters not yet migrated to Ogen.

@@ -125,7 +125,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDecl, err := s.api.CreatePoolTypeDeclaration(
 		t.Context(),
-		ogen.CreatePoolTypeDeclarationParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: gotDesc.DescPtr.DescRN},
+		ogen.CreatePoolTypeDeclarationParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: ogen.AnyRevnum(gotDesc.DescPtr.DescRN)},
 		ogen.PoolCreateTypeDeclarationRequest{Spec: ogen.PoolTypeSigSpec{TypeName: ogen.AnySymbol(typeName), Vars: []ogen.AnyTypeVarSpec{}}},
 	)
 	if err != nil {
@@ -141,7 +141,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
-		ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: gotDesc.DescPtr.DescRN + 1},
+		ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: ogen.AnyRevnum(gotDesc.DescPtr.DescRN + 1)},
 		ogen.PoolCreateTypeDefinitionRequest{Spec: &genSpec},
 	)
 	if err != nil {
@@ -168,7 +168,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDecl, err := s.api.CreatePoolTermDeclaration(
 		t.Context(),
-		ogen.CreatePoolTermDeclarationParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: gotTypeDef.DescPtr.DescRN},
+		ogen.CreatePoolTermDeclarationParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: ogen.AnyRevnum(gotTypeDef.DescPtr.DescRN)},
 		ogen.PoolCreateTermDeclarationRequest{
 			TermName: ogen.AnySymbol(termName),
 			LiabVar:  ogen.AnyTermVarSpec{CommPh: ogen.AnySymbol(liabPH), TypeQn: ogen.AnyUniqsym(typeName)},

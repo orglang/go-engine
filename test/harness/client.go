@@ -164,3 +164,10 @@ func SetPoolTermAcceptSpec(dst *PoolTermExprSpec, v PoolTermAcceptSpec) error { 
 func SetPoolTermApplySpec(dst *PoolTermExprSpec, v PoolTermApplySpec) error { var sum ogen.PoolTermExprSpecSum; sum.SetPoolTermApplySpec(v); dst.SetOneOf(sum); return nil }
 func SetPoolTermDetachSpec(dst *PoolTermExprSpec, v PoolTermDetachSpec) error { var sum ogen.PoolTermExprSpecSum; sum.SetPoolTermDetachSpec(v); dst.SetOneOf(sum); return nil }
 func SetProcTypeOneSpec(dst *ProcTypeExprSpec, v ProcTypeOneSpec) error { var sum ogen.ProcTypeExprSpecSum; sum.SetProcTypeOneSpec(v); dst.SetOneOf(sum); return nil }
+
+func SetPoolTypeOneSpec(dst *PoolTypeExprSpec, v PoolTypeOneSpec) { var sum ogen.PoolTypeExprSpecSum; sum.SetPoolTypeOneSpec(v); dst.SetOneOf(sum) }
+func SetPoolTypeLinkSpec(dst *PoolTypeExprSpec, v PoolTypeLinkSpec) { var sum ogen.PoolTypeExprSpecSum; sum.SetPoolTypeLinkSpec(v); dst.SetOneOf(sum) }
+func SetPoolTypeUpSpec(dst *PoolTypeExprSpec, v PoolTypeUpSpec) { var sum ogen.PoolTypeExprSpecSum; sum.SetPoolTypeUpSpec(v); dst.SetOneOf(sum) }
+func SetPoolTypeDownSpec(dst *PoolTypeExprSpec, v PoolTypeDownSpec) { var sum ogen.PoolTypeExprSpecSum; sum.SetPoolTypeDownSpec(v); dst.SetOneOf(sum) }
+func SetPoolTypeWithSpec(dst *PoolTypeExprSpec, v PoolTypeWithSpec) { var sum ogen.PoolTypeExprSpecSum; sum.SetPoolTypeWithSpec(v); dst.SetOneOf(sum) }
+func SetPoolTypePlusSpec(dst *PoolTypeExprSpec, v PoolTypePlusSpec) { var sum ogen.PoolTypeExprSpecSum; sum.SetPoolTypePlusSpec(v); dst.SetOneOf(sum) }

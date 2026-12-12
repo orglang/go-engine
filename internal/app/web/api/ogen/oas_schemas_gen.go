@@ -8,6 +8,49 @@ import (
 
 type AnyContkey int64
 
+// Description namespace declaration.
+// Ref: #/components/schemas/Any.Desc.DeclSpec
+type AnyDescDeclSpec struct {
+	DescNs AnyUniqsym `json:"desc_ns"`
+}
+
+// GetDescNs returns the value of DescNs.
+func (s *AnyDescDeclSpec) GetDescNs() AnyUniqsym {
+	return s.DescNs
+}
+
+// SetDescNs sets the value of DescNs.
+func (s *AnyDescDeclSpec) SetDescNs(val AnyUniqsym) {
+	s.DescNs = val
+}
+
+// Import a Description namespace under a local alias.
+// Ref: #/components/schemas/Any.Desc.ImportSpec
+type AnyDescImportSpec struct {
+	DescNs    AnyUniqsym `json:"desc_ns"`
+	AliasName AnySymbol  `json:"alias_name"`
+}
+
+// GetDescNs returns the value of DescNs.
+func (s *AnyDescImportSpec) GetDescNs() AnyUniqsym {
+	return s.DescNs
+}
+
+// GetAliasName returns the value of AliasName.
+func (s *AnyDescImportSpec) GetAliasName() AnySymbol {
+	return s.AliasName
+}
+
+// SetDescNs sets the value of DescNs.
+func (s *AnyDescImportSpec) SetDescNs(val AnyUniqsym) {
+	s.DescNs = val
+}
+
+// SetAliasName sets the value of AliasName.
+func (s *AnyDescImportSpec) SetAliasName(val AnySymbol) {
+	s.AliasName = val
+}
+
 // Description aggregate identity and revision.
 // Ref: #/components/schemas/Any.Desc.RootPtr
 type AnyDescRootPtr struct {
@@ -208,6 +251,52 @@ func (s CreateDescriptionReq) Read(p []byte) (n int, err error) {
 	return s.Data.Read(p)
 }
 
+// NewOptAnyDescDeclSpec returns new OptAnyDescDeclSpec with value set to v.
+func NewOptAnyDescDeclSpec(v AnyDescDeclSpec) OptAnyDescDeclSpec {
+	return OptAnyDescDeclSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAnyDescDeclSpec is optional AnyDescDeclSpec.
+type OptAnyDescDeclSpec struct {
+	Value AnyDescDeclSpec
+	Set   bool
+}
+
+// IsSet returns true if OptAnyDescDeclSpec was set.
+func (o OptAnyDescDeclSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAnyDescDeclSpec) Reset() {
+	var v AnyDescDeclSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAnyDescDeclSpec) SetTo(v AnyDescDeclSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAnyDescDeclSpec) Get() (v AnyDescDeclSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAnyDescDeclSpec) Or(d AnyDescDeclSpec) AnyDescDeclSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAnyRevnum returns new OptAnyRevnum with value set to v.
 func NewOptAnyRevnum(v AnyRevnum) OptAnyRevnum {
 	return OptAnyRevnum{
@@ -248,6 +337,466 @@ func (o OptAnyRevnum) Get() (v AnyRevnum, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAnyRevnum) Or(d AnyRevnum) AnyRevnum {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPoolDecSpec returns new OptPoolDecSpec with value set to v.
+func NewOptPoolDecSpec(v PoolDecSpec) OptPoolDecSpec {
+	return OptPoolDecSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPoolDecSpec is optional PoolDecSpec.
+type OptPoolDecSpec struct {
+	Value PoolDecSpec
+	Set   bool
+}
+
+// IsSet returns true if OptPoolDecSpec was set.
+func (o OptPoolDecSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPoolDecSpec) Reset() {
+	var v PoolDecSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPoolDecSpec) SetTo(v PoolDecSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPoolDecSpec) Get() (v PoolDecSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPoolDecSpec) Or(d PoolDecSpec) PoolDecSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPoolDescriptionDefSpec returns new OptPoolDescriptionDefSpec with value set to v.
+func NewOptPoolDescriptionDefSpec(v PoolDescriptionDefSpec) OptPoolDescriptionDefSpec {
+	return OptPoolDescriptionDefSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPoolDescriptionDefSpec is optional PoolDescriptionDefSpec.
+type OptPoolDescriptionDefSpec struct {
+	Value PoolDescriptionDefSpec
+	Set   bool
+}
+
+// IsSet returns true if OptPoolDescriptionDefSpec was set.
+func (o OptPoolDescriptionDefSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPoolDescriptionDefSpec) Reset() {
+	var v PoolDescriptionDefSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPoolDescriptionDefSpec) SetTo(v PoolDescriptionDefSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPoolDescriptionDefSpec) Get() (v PoolDescriptionDefSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPoolDescriptionDefSpec) Or(d PoolDescriptionDefSpec) PoolDescriptionDefSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPoolTermDefinitionSpec returns new OptPoolTermDefinitionSpec with value set to v.
+func NewOptPoolTermDefinitionSpec(v PoolTermDefinitionSpec) OptPoolTermDefinitionSpec {
+	return OptPoolTermDefinitionSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPoolTermDefinitionSpec is optional PoolTermDefinitionSpec.
+type OptPoolTermDefinitionSpec struct {
+	Value PoolTermDefinitionSpec
+	Set   bool
+}
+
+// IsSet returns true if OptPoolTermDefinitionSpec was set.
+func (o OptPoolTermDefinitionSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPoolTermDefinitionSpec) Reset() {
+	var v PoolTermDefinitionSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPoolTermDefinitionSpec) SetTo(v PoolTermDefinitionSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPoolTermDefinitionSpec) Get() (v PoolTermDefinitionSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPoolTermDefinitionSpec) Or(d PoolTermDefinitionSpec) PoolTermDefinitionSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPoolTypeDefSpec returns new OptPoolTypeDefSpec with value set to v.
+func NewOptPoolTypeDefSpec(v PoolTypeDefSpec) OptPoolTypeDefSpec {
+	return OptPoolTypeDefSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPoolTypeDefSpec is optional PoolTypeDefSpec.
+type OptPoolTypeDefSpec struct {
+	Value PoolTypeDefSpec
+	Set   bool
+}
+
+// IsSet returns true if OptPoolTypeDefSpec was set.
+func (o OptPoolTypeDefSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPoolTypeDefSpec) Reset() {
+	var v PoolTypeDefSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPoolTypeDefSpec) SetTo(v PoolTypeDefSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPoolTypeDefSpec) Get() (v PoolTypeDefSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPoolTypeDefSpec) Or(d PoolTypeDefSpec) PoolTypeDefSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPoolTypeSigSpec returns new OptPoolTypeSigSpec with value set to v.
+func NewOptPoolTypeSigSpec(v PoolTypeSigSpec) OptPoolTypeSigSpec {
+	return OptPoolTypeSigSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPoolTypeSigSpec is optional PoolTypeSigSpec.
+type OptPoolTypeSigSpec struct {
+	Value PoolTypeSigSpec
+	Set   bool
+}
+
+// IsSet returns true if OptPoolTypeSigSpec was set.
+func (o OptPoolTypeSigSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPoolTypeSigSpec) Reset() {
+	var v PoolTypeSigSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPoolTypeSigSpec) SetTo(v PoolTypeSigSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPoolTypeSigSpec) Get() (v PoolTypeSigSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPoolTypeSigSpec) Or(d PoolTypeSigSpec) PoolTypeSigSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptProcDecSpec returns new OptProcDecSpec with value set to v.
+func NewOptProcDecSpec(v ProcDecSpec) OptProcDecSpec {
+	return OptProcDecSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptProcDecSpec is optional ProcDecSpec.
+type OptProcDecSpec struct {
+	Value ProcDecSpec
+	Set   bool
+}
+
+// IsSet returns true if OptProcDecSpec was set.
+func (o OptProcDecSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptProcDecSpec) Reset() {
+	var v ProcDecSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptProcDecSpec) SetTo(v ProcDecSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptProcDecSpec) Get() (v ProcDecSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptProcDecSpec) Or(d ProcDecSpec) ProcDecSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptProcDescriptionDefSpec returns new OptProcDescriptionDefSpec with value set to v.
+func NewOptProcDescriptionDefSpec(v ProcDescriptionDefSpec) OptProcDescriptionDefSpec {
+	return OptProcDescriptionDefSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptProcDescriptionDefSpec is optional ProcDescriptionDefSpec.
+type OptProcDescriptionDefSpec struct {
+	Value ProcDescriptionDefSpec
+	Set   bool
+}
+
+// IsSet returns true if OptProcDescriptionDefSpec was set.
+func (o OptProcDescriptionDefSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptProcDescriptionDefSpec) Reset() {
+	var v ProcDescriptionDefSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptProcDescriptionDefSpec) SetTo(v ProcDescriptionDefSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptProcDescriptionDefSpec) Get() (v ProcDescriptionDefSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptProcDescriptionDefSpec) Or(d ProcDescriptionDefSpec) ProcDescriptionDefSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptProcTermDefinitionSpec returns new OptProcTermDefinitionSpec with value set to v.
+func NewOptProcTermDefinitionSpec(v ProcTermDefinitionSpec) OptProcTermDefinitionSpec {
+	return OptProcTermDefinitionSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptProcTermDefinitionSpec is optional ProcTermDefinitionSpec.
+type OptProcTermDefinitionSpec struct {
+	Value ProcTermDefinitionSpec
+	Set   bool
+}
+
+// IsSet returns true if OptProcTermDefinitionSpec was set.
+func (o OptProcTermDefinitionSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptProcTermDefinitionSpec) Reset() {
+	var v ProcTermDefinitionSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptProcTermDefinitionSpec) SetTo(v ProcTermDefinitionSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptProcTermDefinitionSpec) Get() (v ProcTermDefinitionSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptProcTermDefinitionSpec) Or(d ProcTermDefinitionSpec) ProcTermDefinitionSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptProcTypeDefSpec returns new OptProcTypeDefSpec with value set to v.
+func NewOptProcTypeDefSpec(v ProcTypeDefSpec) OptProcTypeDefSpec {
+	return OptProcTypeDefSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptProcTypeDefSpec is optional ProcTypeDefSpec.
+type OptProcTypeDefSpec struct {
+	Value ProcTypeDefSpec
+	Set   bool
+}
+
+// IsSet returns true if OptProcTypeDefSpec was set.
+func (o OptProcTypeDefSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptProcTypeDefSpec) Reset() {
+	var v ProcTypeDefSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptProcTypeDefSpec) SetTo(v ProcTypeDefSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptProcTypeDefSpec) Get() (v ProcTypeDefSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptProcTypeDefSpec) Or(d ProcTypeDefSpec) ProcTypeDefSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptProcTypeSigSpec returns new OptProcTypeSigSpec with value set to v.
+func NewOptProcTypeSigSpec(v ProcTypeSigSpec) OptProcTypeSigSpec {
+	return OptProcTypeSigSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptProcTypeSigSpec is optional ProcTypeSigSpec.
+type OptProcTypeSigSpec struct {
+	Value ProcTypeSigSpec
+	Set   bool
+}
+
+// IsSet returns true if OptProcTypeSigSpec was set.
+func (o OptProcTypeSigSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptProcTypeSigSpec) Reset() {
+	var v ProcTypeSigSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptProcTypeSigSpec) SetTo(v ProcTypeSigSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptProcTypeSigSpec) Get() (v ProcTypeSigSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptProcTypeSigSpec) Or(d ProcTypeSigSpec) ProcTypeSigSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -553,6 +1102,86 @@ func (s *PoolDecSpec) SetLiabVar(val AnyTermVarSpec) {
 // SetAssetVars sets the value of AssetVars.
 func (s *PoolDecSpec) SetAssetVars(val []AnyTermVarSpec) {
 	s.AssetVars = val
+}
+
+// Changes applied atomically to a Pool Description definition.
+// Ref: #/components/schemas/Pool.DescriptionDefSpec
+type PoolDescriptionDefSpec struct {
+	Types []PoolTypeTypeSpec `json:"types"`
+	Terms []PoolTermTermSpec `json:"terms"`
+}
+
+// GetTypes returns the value of Types.
+func (s *PoolDescriptionDefSpec) GetTypes() []PoolTypeTypeSpec {
+	return s.Types
+}
+
+// GetTerms returns the value of Terms.
+func (s *PoolDescriptionDefSpec) GetTerms() []PoolTermTermSpec {
+	return s.Terms
+}
+
+// SetTypes sets the value of Types.
+func (s *PoolDescriptionDefSpec) SetTypes(val []PoolTypeTypeSpec) {
+	s.Types = val
+}
+
+// SetTerms sets the value of Terms.
+func (s *PoolDescriptionDefSpec) SetTerms(val []PoolTermTermSpec) {
+	s.Terms = val
+}
+
+// Changes applied atomically to a Pool Description.
+// Ref: #/components/schemas/Pool.EditDescriptionRequest
+type PoolEditDescriptionRequest struct {
+	Decl    OptAnyDescDeclSpec        `json:"decl"`
+	Imports []AnyDescImportSpec       `json:"imports"`
+	Def     OptPoolDescriptionDefSpec `json:"def"`
+}
+
+// GetDecl returns the value of Decl.
+func (s *PoolEditDescriptionRequest) GetDecl() OptAnyDescDeclSpec {
+	return s.Decl
+}
+
+// GetImports returns the value of Imports.
+func (s *PoolEditDescriptionRequest) GetImports() []AnyDescImportSpec {
+	return s.Imports
+}
+
+// GetDef returns the value of Def.
+func (s *PoolEditDescriptionRequest) GetDef() OptPoolDescriptionDefSpec {
+	return s.Def
+}
+
+// SetDecl sets the value of Decl.
+func (s *PoolEditDescriptionRequest) SetDecl(val OptAnyDescDeclSpec) {
+	s.Decl = val
+}
+
+// SetImports sets the value of Imports.
+func (s *PoolEditDescriptionRequest) SetImports(val []AnyDescImportSpec) {
+	s.Imports = val
+}
+
+// SetDef sets the value of Def.
+func (s *PoolEditDescriptionRequest) SetDef(val OptPoolDescriptionDefSpec) {
+	s.Def = val
+}
+
+// Ref: #/components/schemas/Pool.EditDescriptionResponse
+type PoolEditDescriptionResponse struct {
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolEditDescriptionResponse) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolEditDescriptionResponse) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
 }
 
 // Ref: #/components/schemas/Pool.StepSpec
@@ -1612,6 +2241,33 @@ func (s *PoolTermSpawnSpec) SetProcExecRefs(val []AnyExecRootRef) {
 	s.ProcExecRefs = val
 }
 
+// A Term declaration and/or definition included in an aggregate edit.
+// Ref: #/components/schemas/Pool.Term.TermSpec
+type PoolTermTermSpec struct {
+	Decl OptPoolDecSpec          `json:"decl"`
+	Def  *PoolTermDefinitionSpec `json:"def"`
+}
+
+// GetDecl returns the value of Decl.
+func (s *PoolTermTermSpec) GetDecl() OptPoolDecSpec {
+	return s.Decl
+}
+
+// GetDef returns the value of Def.
+func (s *PoolTermTermSpec) GetDef() *PoolTermDefinitionSpec {
+	return s.Def
+}
+
+// SetDecl sets the value of Decl.
+func (s *PoolTermTermSpec) SetDecl(val OptPoolDecSpec) {
+	s.Decl = val
+}
+
+// SetDef sets the value of Def.
+func (s *PoolTermTermSpec) SetDef(val *PoolTermDefinitionSpec) {
+	s.Def = val
+}
+
 // Ref: #/components/schemas/Pool.Type.DecSnap
 type PoolTypeDecSnap struct {
 	TypeID  AnyIdentity     `json:"type_id"`
@@ -2022,6 +2678,33 @@ func (s *PoolTypeSigSpec) SetVars(val []AnyTypeVarSpec) {
 	s.Vars = val
 }
 
+// A Type declaration and/or definition included in an aggregate edit.
+// Ref: #/components/schemas/Pool.Type.TypeSpec
+type PoolTypeTypeSpec struct {
+	Decl OptPoolTypeSigSpec `json:"decl"`
+	Def  *PoolTypeDefSpec   `json:"def"`
+}
+
+// GetDecl returns the value of Decl.
+func (s *PoolTypeTypeSpec) GetDecl() OptPoolTypeSigSpec {
+	return s.Decl
+}
+
+// GetDef returns the value of Def.
+func (s *PoolTypeTypeSpec) GetDef() *PoolTypeDefSpec {
+	return s.Def
+}
+
+// SetDecl sets the value of Decl.
+func (s *PoolTypeTypeSpec) SetDecl(val OptPoolTypeSigSpec) {
+	s.Decl = val
+}
+
+// SetDef sets the value of Def.
+func (s *PoolTypeTypeSpec) SetDef(val *PoolTypeDefSpec) {
+	s.Def = val
+}
+
 // Ref: #/components/schemas/Pool.Type.UpSpec
 type PoolTypeUpSpec struct {
 	ContExpr *PoolTypeExprSpec `json:"cont_expr"`
@@ -2336,6 +3019,123 @@ func (s *ProcDecSnap) SetTermQn(val AnyUniqsym) {
 // SetSigCk sets the value of SigCk.
 func (s *ProcDecSnap) SetSigCk(val AnyContkey) {
 	s.SigCk = val
+}
+
+// Ref: #/components/schemas/Proc.DecSpec
+type ProcDecSpec struct {
+	TermName  AnySymbol        `json:"term_name"`
+	LiabVar   AnyTermVarSpec   `json:"liab_var"`
+	AssetVars []AnyTermVarSpec `json:"asset_vars"`
+}
+
+// GetTermName returns the value of TermName.
+func (s *ProcDecSpec) GetTermName() AnySymbol {
+	return s.TermName
+}
+
+// GetLiabVar returns the value of LiabVar.
+func (s *ProcDecSpec) GetLiabVar() AnyTermVarSpec {
+	return s.LiabVar
+}
+
+// GetAssetVars returns the value of AssetVars.
+func (s *ProcDecSpec) GetAssetVars() []AnyTermVarSpec {
+	return s.AssetVars
+}
+
+// SetTermName sets the value of TermName.
+func (s *ProcDecSpec) SetTermName(val AnySymbol) {
+	s.TermName = val
+}
+
+// SetLiabVar sets the value of LiabVar.
+func (s *ProcDecSpec) SetLiabVar(val AnyTermVarSpec) {
+	s.LiabVar = val
+}
+
+// SetAssetVars sets the value of AssetVars.
+func (s *ProcDecSpec) SetAssetVars(val []AnyTermVarSpec) {
+	s.AssetVars = val
+}
+
+// Changes applied atomically to a Proc Description definition.
+// Ref: #/components/schemas/Proc.DescriptionDefSpec
+type ProcDescriptionDefSpec struct {
+	Types []ProcTypeTypeSpec `json:"types"`
+	Terms []ProcTermTermSpec `json:"terms"`
+}
+
+// GetTypes returns the value of Types.
+func (s *ProcDescriptionDefSpec) GetTypes() []ProcTypeTypeSpec {
+	return s.Types
+}
+
+// GetTerms returns the value of Terms.
+func (s *ProcDescriptionDefSpec) GetTerms() []ProcTermTermSpec {
+	return s.Terms
+}
+
+// SetTypes sets the value of Types.
+func (s *ProcDescriptionDefSpec) SetTypes(val []ProcTypeTypeSpec) {
+	s.Types = val
+}
+
+// SetTerms sets the value of Terms.
+func (s *ProcDescriptionDefSpec) SetTerms(val []ProcTermTermSpec) {
+	s.Terms = val
+}
+
+// Changes applied atomically to a Proc Description.
+// Ref: #/components/schemas/Proc.EditDescriptionRequest
+type ProcEditDescriptionRequest struct {
+	Decl    OptAnyDescDeclSpec        `json:"decl"`
+	Imports []AnyDescImportSpec       `json:"imports"`
+	Def     OptProcDescriptionDefSpec `json:"def"`
+}
+
+// GetDecl returns the value of Decl.
+func (s *ProcEditDescriptionRequest) GetDecl() OptAnyDescDeclSpec {
+	return s.Decl
+}
+
+// GetImports returns the value of Imports.
+func (s *ProcEditDescriptionRequest) GetImports() []AnyDescImportSpec {
+	return s.Imports
+}
+
+// GetDef returns the value of Def.
+func (s *ProcEditDescriptionRequest) GetDef() OptProcDescriptionDefSpec {
+	return s.Def
+}
+
+// SetDecl sets the value of Decl.
+func (s *ProcEditDescriptionRequest) SetDecl(val OptAnyDescDeclSpec) {
+	s.Decl = val
+}
+
+// SetImports sets the value of Imports.
+func (s *ProcEditDescriptionRequest) SetImports(val []AnyDescImportSpec) {
+	s.Imports = val
+}
+
+// SetDef sets the value of Def.
+func (s *ProcEditDescriptionRequest) SetDef(val OptProcDescriptionDefSpec) {
+	s.Def = val
+}
+
+// Ref: #/components/schemas/Proc.EditDescriptionResponse
+type ProcEditDescriptionResponse struct {
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *ProcEditDescriptionResponse) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *ProcEditDescriptionResponse) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
 }
 
 // Ref: #/components/schemas/Proc.ExecSnap
@@ -3769,6 +4569,33 @@ func (s *ProcTermSendSpec) SetValPh(val AnySymbol) {
 	s.ValPh = val
 }
 
+// A Term declaration and/or definition included in an aggregate edit.
+// Ref: #/components/schemas/Proc.Term.TermSpec
+type ProcTermTermSpec struct {
+	Decl OptProcDecSpec          `json:"decl"`
+	Def  *ProcTermDefinitionSpec `json:"def"`
+}
+
+// GetDecl returns the value of Decl.
+func (s *ProcTermTermSpec) GetDecl() OptProcDecSpec {
+	return s.Decl
+}
+
+// GetDef returns the value of Def.
+func (s *ProcTermTermSpec) GetDef() *ProcTermDefinitionSpec {
+	return s.Def
+}
+
+// SetDecl sets the value of Decl.
+func (s *ProcTermTermSpec) SetDecl(val OptProcDecSpec) {
+	s.Decl = val
+}
+
+// SetDef sets the value of Def.
+func (s *ProcTermTermSpec) SetDef(val *ProcTermDefinitionSpec) {
+	s.Def = val
+}
+
 // Ref: #/components/schemas/Proc.Term.WaitSpec
 type ProcTermWaitSpec struct {
 	CommPh   AnySymbol         `json:"comm_ph"`
@@ -4311,6 +5138,33 @@ func (s *ProcTypeTensorSpec) SetValExpr(val *ProcTypeExprSpec) {
 // SetContExpr sets the value of ContExpr.
 func (s *ProcTypeTensorSpec) SetContExpr(val *ProcTypeExprSpec) {
 	s.ContExpr = val
+}
+
+// A Type declaration and/or definition included in an aggregate edit.
+// Ref: #/components/schemas/Proc.Type.TypeSpec
+type ProcTypeTypeSpec struct {
+	Decl OptProcTypeSigSpec `json:"decl"`
+	Def  *ProcTypeDefSpec   `json:"def"`
+}
+
+// GetDecl returns the value of Decl.
+func (s *ProcTypeTypeSpec) GetDecl() OptProcTypeSigSpec {
+	return s.Decl
+}
+
+// GetDef returns the value of Def.
+func (s *ProcTypeTypeSpec) GetDef() *ProcTypeDefSpec {
+	return s.Def
+}
+
+// SetDecl sets the value of Decl.
+func (s *ProcTypeTypeSpec) SetDecl(val OptProcTypeSigSpec) {
+	s.Decl = val
+}
+
+// SetDef sets the value of Def.
+func (s *ProcTypeTypeSpec) SetDef(val *ProcTypeDefSpec) {
+	s.Def = val
 }
 
 // Ref: #/components/schemas/Proc.Type.UpSpec

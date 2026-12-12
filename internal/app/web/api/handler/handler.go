@@ -86,7 +86,6 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 	return New(program, poolExec, poolType, poolTerm, processExec, processType, processTerm), nil
 }
 
-
 // EditPoolDescription is wired to the Pool Description aggregate controller.
 func (h *Handler) EditPoolDescription(ctx context.Context, req *ogenapi.PoolEditDescriptionRequest, params ogenapi.EditPoolDescriptionParams) (*ogenapi.PoolEditDescriptionResponse, error) {
 	return nil, errors.New("pool description edit controller is not wired")

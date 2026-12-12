@@ -1,5 +1,6 @@
 import "../any/desc/root.tsp";
 import "../any/identifiers.tsp";
+import "../any/term/var.tsp";
 import "./type/def.tsp";
 import "./type/dec.tsp";
 import "./term/def.tsp";
@@ -28,7 +29,9 @@ model CreateTypeDefinitionResponse {
   desc_ptr: Any.Desc.RootPtr;
 }
 model CreateTermDeclarationRequest {
-  spec: Term.DecSpec;
+  term_name: Any.Symbol;
+  liab_var: Any.Term.VarSpec;
+  asset_vars: Any.Term.VarSpec[];
 }
 model CreateTermDeclarationResponse {
   term_id: Any.Identity;

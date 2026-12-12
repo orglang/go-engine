@@ -40,7 +40,7 @@ func TestPatchDescriptionAggregates(t *testing.T) {
 			Rn: unchanged.DescPtr.DescRn,
 		})
 		require.NoError(t, err)
-		require.Equal(t, created.DescPtr.DescId, renamed.DescPtr.DescId)
+		require.Equal(t, created.DescPtr.DescID, renamed.DescPtr.DescID)
 		require.Equal(t, ogenapi.AnyRevnum(2), renamed.DescPtr.DescRn)
 	})
 
@@ -68,7 +68,7 @@ func TestPatchDescriptionAggregates(t *testing.T) {
 			Rn: unchanged.DescPtr.DescRn,
 		})
 		require.NoError(t, err)
-		require.Equal(t, created.DescPtr.DescId, renamed.DescPtr.DescId)
+		require.Equal(t, created.DescPtr.DescID, renamed.DescPtr.DescID)
 		require.Equal(t, ogenapi.AnyRevnum(2), renamed.DescPtr.DescRn)
 	})
 }

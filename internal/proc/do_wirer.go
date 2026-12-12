@@ -39,7 +39,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		imports, err := do.InvokeNamed[descimp.Repo](i, "proc-impvar")
+		imports, err := do.InvokeNamed[impvar.Repo](i, "proc-impvar")
 		if err != nil {
 			return nil, err
 		}

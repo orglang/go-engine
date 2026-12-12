@@ -2,7 +2,6 @@
 package descroot
 
 import (
-	descimp "orglang/go-engine/internal/adt/descimp/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
@@ -22,11 +21,17 @@ type RootPtr struct {
 	DescRN seqnum.ADT
 }
 
+// ImportSpec declares an imported Description namespace and its local alias.
+type ImportSpec struct {
+	DescNS    uniqsym.ADT
+	AliasName symbol.ADT
+}
+
 // DeclSpec describes the shared Description declaration layer.
 // A zero DescNS and nil ImpVars preserve the corresponding current values.
 type DeclSpec struct {
 	DescNS  uniqsym.ADT
-	ImpVars []descimp.VarSpec
+	ImpVars []ImportSpec
 }
 
 // RootRec contains the persisted Description root reference and its namespace.

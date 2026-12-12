@@ -1,7 +1,7 @@
 package core
 
 import (
-	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	descterm "orglang/go-engine/internal/pool/descterm/core"
@@ -10,7 +10,7 @@ import (
 
 type service struct {
 	rootRepo     descroot.Repo
-	importRepo   descimp.Repo
+	importRepo   impvar.Repo
 	typeRepo     desctype.TypeRepo
 	typeDecRepo  desctype.DecRepo
 	typeSigRepo  desctype.SigRepo

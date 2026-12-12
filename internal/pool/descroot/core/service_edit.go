@@ -171,7 +171,7 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 	if sameImports(current, target) {
 		return false, nil
 	}
-	if err := s.importRepo.ReplaceVarRecs(ctx, conn, root.RootPtr, target); err != nil {
+	if err := s.importRepo.UpsertRecs(ctx, conn, root.RootPtr, target); err != nil {
 		return false, err
 	}
 	return true, nil

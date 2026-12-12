@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
@@ -20,9 +21,13 @@ func (s *service) resolveDescRoots(ctx context.Context, conn tx.Conn, root descr
 		scope := root
 		if qualifier := typeQN.Qualifier(); qualifier != symbol.Zero {
 			aliasQN := root.DescNS.New(qualifier)
-			importeeRoot, err := s.descImpRepo.GetImporteeRootRecByAliasQN(ctx, conn, aliasQN)
+			importRec, err := s.descImpRepo.GetRecByAliasQN(ctx, conn, aliasQN)
 			if err != nil {
 				return nil, fmt.Errorf("resolve imported Type alias %s: %w", qualifier, err)
+			}
+			importeeRoot, err := s.descRootRepo.GetRecByID(ctx, conn, importRec.ImporteePtr.DescID)
+			if err != nil {
+				return nil, fmt.Errorf("resolve imported Description for alias %s: %w", qualifier, err)
 			}
 			scope = importeeRoot
 		}

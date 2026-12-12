@@ -400,52 +400,6 @@ func (o OptAnyUniqsym) Or(d AnyUniqsym) AnyUniqsym {
 	return d
 }
 
-// NewOptPoolDecSpec returns new OptPoolDecSpec with value set to v.
-func NewOptPoolDecSpec(v PoolDecSpec) OptPoolDecSpec {
-	return OptPoolDecSpec{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptPoolDecSpec is optional PoolDecSpec.
-type OptPoolDecSpec struct {
-	Value PoolDecSpec
-	Set   bool
-}
-
-// IsSet returns true if OptPoolDecSpec was set.
-func (o OptPoolDecSpec) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptPoolDecSpec) Reset() {
-	var v PoolDecSpec
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptPoolDecSpec) SetTo(v PoolDecSpec) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptPoolDecSpec) Get() (v PoolDecSpec, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptPoolDecSpec) Or(d PoolDecSpec) PoolDecSpec {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptPoolDescDefSpec returns new OptPoolDescDefSpec with value set to v.
 func NewOptPoolDescDefSpec(v PoolDescDefSpec) OptPoolDescDefSpec {
 	return OptPoolDescDefSpec{
@@ -486,6 +440,52 @@ func (o OptPoolDescDefSpec) Get() (v PoolDescDefSpec, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptPoolDescDefSpec) Or(d PoolDescDefSpec) PoolDescDefSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPoolTermDecSpec returns new OptPoolTermDecSpec with value set to v.
+func NewOptPoolTermDecSpec(v PoolTermDecSpec) OptPoolTermDecSpec {
+	return OptPoolTermDecSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPoolTermDecSpec is optional PoolTermDecSpec.
+type OptPoolTermDecSpec struct {
+	Value PoolTermDecSpec
+	Set   bool
+}
+
+// IsSet returns true if OptPoolTermDecSpec was set.
+func (o OptPoolTermDecSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPoolTermDecSpec) Reset() {
+	var v PoolTermDecSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPoolTermDecSpec) SetTo(v PoolTermDecSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPoolTermDecSpec) Get() (v PoolTermDecSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPoolTermDecSpec) Or(d PoolTermDecSpec) PoolTermDecSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -630,52 +630,6 @@ func (o OptPoolTypeSigSpec) Or(d PoolTypeSigSpec) PoolTypeSigSpec {
 	return d
 }
 
-// NewOptProcDecSpec returns new OptProcDecSpec with value set to v.
-func NewOptProcDecSpec(v ProcDecSpec) OptProcDecSpec {
-	return OptProcDecSpec{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptProcDecSpec is optional ProcDecSpec.
-type OptProcDecSpec struct {
-	Value ProcDecSpec
-	Set   bool
-}
-
-// IsSet returns true if OptProcDecSpec was set.
-func (o OptProcDecSpec) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptProcDecSpec) Reset() {
-	var v ProcDecSpec
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptProcDecSpec) SetTo(v ProcDecSpec) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptProcDecSpec) Get() (v ProcDecSpec, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptProcDecSpec) Or(d ProcDecSpec) ProcDecSpec {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptProcDescDefSpec returns new OptProcDescDefSpec with value set to v.
 func NewOptProcDescDefSpec(v ProcDescDefSpec) OptProcDescDefSpec {
 	return OptProcDescDefSpec{
@@ -716,6 +670,52 @@ func (o OptProcDescDefSpec) Get() (v ProcDescDefSpec, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptProcDescDefSpec) Or(d ProcDescDefSpec) ProcDescDefSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptProcTermDecSpec returns new OptProcTermDecSpec with value set to v.
+func NewOptProcTermDecSpec(v ProcTermDecSpec) OptProcTermDecSpec {
+	return OptProcTermDecSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptProcTermDecSpec is optional ProcTermDecSpec.
+type OptProcTermDecSpec struct {
+	Value ProcTermDecSpec
+	Set   bool
+}
+
+// IsSet returns true if OptProcTermDecSpec was set.
+func (o OptProcTermDecSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptProcTermDecSpec) Reset() {
+	var v ProcTermDecSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptProcTermDecSpec) SetTo(v ProcTermDecSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptProcTermDecSpec) Get() (v ProcTermDecSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptProcTermDecSpec) Or(d ProcTermDecSpec) ProcTermDecSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1087,80 +1087,6 @@ func (s *PoolCreateTypeDefinitionResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
-// Ref: #/components/schemas/Pool.DecSnap
-type PoolDecSnap struct {
-	TermID  AnyIdentity    `json:"term_id"`
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-	Spec    PoolDecSpec    `json:"spec"`
-}
-
-// GetTermID returns the value of TermID.
-func (s *PoolDecSnap) GetTermID() AnyIdentity {
-	return s.TermID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *PoolDecSnap) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// GetSpec returns the value of Spec.
-func (s *PoolDecSnap) GetSpec() PoolDecSpec {
-	return s.Spec
-}
-
-// SetTermID sets the value of TermID.
-func (s *PoolDecSnap) SetTermID(val AnyIdentity) {
-	s.TermID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *PoolDecSnap) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
-// SetSpec sets the value of Spec.
-func (s *PoolDecSnap) SetSpec(val PoolDecSpec) {
-	s.Spec = val
-}
-
-// Ref: #/components/schemas/Pool.DecSpec
-type PoolDecSpec struct {
-	TermName  AnySymbol        `json:"term_name"`
-	LiabVar   AnyTermVarSpec   `json:"liab_var"`
-	AssetVars []AnyTermVarSpec `json:"asset_vars"`
-}
-
-// GetTermName returns the value of TermName.
-func (s *PoolDecSpec) GetTermName() AnySymbol {
-	return s.TermName
-}
-
-// GetLiabVar returns the value of LiabVar.
-func (s *PoolDecSpec) GetLiabVar() AnyTermVarSpec {
-	return s.LiabVar
-}
-
-// GetAssetVars returns the value of AssetVars.
-func (s *PoolDecSpec) GetAssetVars() []AnyTermVarSpec {
-	return s.AssetVars
-}
-
-// SetTermName sets the value of TermName.
-func (s *PoolDecSpec) SetTermName(val AnySymbol) {
-	s.TermName = val
-}
-
-// SetLiabVar sets the value of LiabVar.
-func (s *PoolDecSpec) SetLiabVar(val AnyTermVarSpec) {
-	s.LiabVar = val
-}
-
-// SetAssetVars sets the value of AssetVars.
-func (s *PoolDecSpec) SetAssetVars(val []AnyTermVarSpec) {
-	s.AssetVars = val
-}
-
 // Pool-specific batch of Type and Term changes.
 // Ref: #/components/schemas/Pool.Desc.DefSpec
 type PoolDescDefSpec struct {
@@ -1230,29 +1156,29 @@ func (s *PoolEditDescriptionResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
-// Ref: #/components/schemas/Pool.StepSpec
-type PoolStepSpec struct {
+// Ref: #/components/schemas/Pool.Exec.StepSpec
+type PoolExecStepSpec struct {
 	RootRef  AnyExecRootRef    `json:"root_ref"`
 	PoolExpr *PoolTermExprSpec `json:"pool_expr"`
 }
 
 // GetRootRef returns the value of RootRef.
-func (s *PoolStepSpec) GetRootRef() AnyExecRootRef {
+func (s *PoolExecStepSpec) GetRootRef() AnyExecRootRef {
 	return s.RootRef
 }
 
 // GetPoolExpr returns the value of PoolExpr.
-func (s *PoolStepSpec) GetPoolExpr() *PoolTermExprSpec {
+func (s *PoolExecStepSpec) GetPoolExpr() *PoolTermExprSpec {
 	return s.PoolExpr
 }
 
 // SetRootRef sets the value of RootRef.
-func (s *PoolStepSpec) SetRootRef(val AnyExecRootRef) {
+func (s *PoolExecStepSpec) SetRootRef(val AnyExecRootRef) {
 	s.RootRef = val
 }
 
 // SetPoolExpr sets the value of PoolExpr.
-func (s *PoolStepSpec) SetPoolExpr(val *PoolTermExprSpec) {
+func (s *PoolExecStepSpec) SetPoolExpr(val *PoolTermExprSpec) {
 	s.PoolExpr = val
 }
 
@@ -1343,6 +1269,80 @@ func (s *PoolTermApplySpec) SetProcQn(val AnyUniqsym) {
 // SetContExpr sets the value of ContExpr.
 func (s *PoolTermApplySpec) SetContExpr(val *PoolTermExprSpec) {
 	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Pool.Term.DecSnap
+type PoolTermDecSnap struct {
+	TermID  AnyIdentity     `json:"term_id"`
+	DescPtr AnyDescRootPtr  `json:"desc_ptr"`
+	Spec    PoolTermDecSpec `json:"spec"`
+}
+
+// GetTermID returns the value of TermID.
+func (s *PoolTermDecSnap) GetTermID() AnyIdentity {
+	return s.TermID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolTermDecSnap) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// GetSpec returns the value of Spec.
+func (s *PoolTermDecSnap) GetSpec() PoolTermDecSpec {
+	return s.Spec
+}
+
+// SetTermID sets the value of TermID.
+func (s *PoolTermDecSnap) SetTermID(val AnyIdentity) {
+	s.TermID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolTermDecSnap) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// SetSpec sets the value of Spec.
+func (s *PoolTermDecSnap) SetSpec(val PoolTermDecSpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/Pool.Term.DecSpec
+type PoolTermDecSpec struct {
+	TermName  AnySymbol        `json:"term_name"`
+	LiabVar   AnyTermVarSpec   `json:"liab_var"`
+	AssetVars []AnyTermVarSpec `json:"asset_vars"`
+}
+
+// GetTermName returns the value of TermName.
+func (s *PoolTermDecSpec) GetTermName() AnySymbol {
+	return s.TermName
+}
+
+// GetLiabVar returns the value of LiabVar.
+func (s *PoolTermDecSpec) GetLiabVar() AnyTermVarSpec {
+	return s.LiabVar
+}
+
+// GetAssetVars returns the value of AssetVars.
+func (s *PoolTermDecSpec) GetAssetVars() []AnyTermVarSpec {
+	return s.AssetVars
+}
+
+// SetTermName sets the value of TermName.
+func (s *PoolTermDecSpec) SetTermName(val AnySymbol) {
+	s.TermName = val
+}
+
+// SetLiabVar sets the value of LiabVar.
+func (s *PoolTermDecSpec) SetLiabVar(val AnyTermVarSpec) {
+	s.LiabVar = val
+}
+
+// SetAssetVars sets the value of AssetVars.
+func (s *PoolTermDecSpec) SetAssetVars(val []AnyTermVarSpec) {
+	s.AssetVars = val
 }
 
 // Ref: #/components/schemas/Pool.Term.DefAcceptSpec
@@ -2291,7 +2291,7 @@ func (s *PoolTermSpawnSpec) SetProcExecRefs(val []AnyExecRootRef) {
 // Ref: #/components/schemas/Pool.Term.TermSpec
 type PoolTermTermSpec struct {
 	TermName AnySymbol               `json:"term_name"`
-	Decl     OptPoolDecSpec          `json:"decl"`
+	Decl     OptPoolTermDecSpec      `json:"decl"`
 	Def      *PoolTermDefinitionSpec `json:"def"`
 }
 
@@ -2301,7 +2301,7 @@ func (s *PoolTermTermSpec) GetTermName() AnySymbol {
 }
 
 // GetDecl returns the value of Decl.
-func (s *PoolTermTermSpec) GetDecl() OptPoolDecSpec {
+func (s *PoolTermTermSpec) GetDecl() OptPoolTermDecSpec {
 	return s.Decl
 }
 
@@ -2316,7 +2316,7 @@ func (s *PoolTermTermSpec) SetTermName(val AnySymbol) {
 }
 
 // SetDecl sets the value of Decl.
-func (s *PoolTermTermSpec) SetDecl(val OptPoolDecSpec) {
+func (s *PoolTermTermSpec) SetDecl(val OptPoolTermDecSpec) {
 	s.Decl = val
 }
 
@@ -3030,91 +3030,6 @@ func (s *ProcCreateTypeDefinitionResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
-// Ref: #/components/schemas/Proc.DecSnap
-type ProcDecSnap struct {
-	TermID  AnyIdentity    `json:"term_id"`
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-	TermQn  AnyUniqsym     `json:"term_qn"`
-	SigCk   AnyContkey     `json:"sig_ck"`
-}
-
-// GetTermID returns the value of TermID.
-func (s *ProcDecSnap) GetTermID() AnyIdentity {
-	return s.TermID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *ProcDecSnap) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// GetTermQn returns the value of TermQn.
-func (s *ProcDecSnap) GetTermQn() AnyUniqsym {
-	return s.TermQn
-}
-
-// GetSigCk returns the value of SigCk.
-func (s *ProcDecSnap) GetSigCk() AnyContkey {
-	return s.SigCk
-}
-
-// SetTermID sets the value of TermID.
-func (s *ProcDecSnap) SetTermID(val AnyIdentity) {
-	s.TermID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *ProcDecSnap) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
-// SetTermQn sets the value of TermQn.
-func (s *ProcDecSnap) SetTermQn(val AnyUniqsym) {
-	s.TermQn = val
-}
-
-// SetSigCk sets the value of SigCk.
-func (s *ProcDecSnap) SetSigCk(val AnyContkey) {
-	s.SigCk = val
-}
-
-// Ref: #/components/schemas/Proc.DecSpec
-type ProcDecSpec struct {
-	TermName  AnySymbol        `json:"term_name"`
-	LiabVar   AnyTermVarSpec   `json:"liab_var"`
-	AssetVars []AnyTermVarSpec `json:"asset_vars"`
-}
-
-// GetTermName returns the value of TermName.
-func (s *ProcDecSpec) GetTermName() AnySymbol {
-	return s.TermName
-}
-
-// GetLiabVar returns the value of LiabVar.
-func (s *ProcDecSpec) GetLiabVar() AnyTermVarSpec {
-	return s.LiabVar
-}
-
-// GetAssetVars returns the value of AssetVars.
-func (s *ProcDecSpec) GetAssetVars() []AnyTermVarSpec {
-	return s.AssetVars
-}
-
-// SetTermName sets the value of TermName.
-func (s *ProcDecSpec) SetTermName(val AnySymbol) {
-	s.TermName = val
-}
-
-// SetLiabVar sets the value of LiabVar.
-func (s *ProcDecSpec) SetLiabVar(val AnyTermVarSpec) {
-	s.LiabVar = val
-}
-
-// SetAssetVars sets the value of AssetVars.
-func (s *ProcDecSpec) SetAssetVars(val []AnyTermVarSpec) {
-	s.AssetVars = val
-}
-
 // Proc-specific batch of Type and Term changes.
 // Ref: #/components/schemas/Proc.Desc.DefSpec
 type ProcDescDefSpec struct {
@@ -3184,33 +3099,33 @@ func (s *ProcEditDescriptionResponse) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
-// Ref: #/components/schemas/Proc.ExecSnap
-type ProcExecSnap struct {
+// Ref: #/components/schemas/Proc.Exec.ExecSnap
+type ProcExecExecSnap struct {
 	RootRef AnyExecRootRef `json:"root_ref"`
 }
 
 // GetRootRef returns the value of RootRef.
-func (s *ProcExecSnap) GetRootRef() AnyExecRootRef {
+func (s *ProcExecExecSnap) GetRootRef() AnyExecRootRef {
 	return s.RootRef
 }
 
 // SetRootRef sets the value of RootRef.
-func (s *ProcExecSnap) SetRootRef(val AnyExecRootRef) {
+func (s *ProcExecExecSnap) SetRootRef(val AnyExecRootRef) {
 	s.RootRef = val
 }
 
-// Ref: #/components/schemas/Proc.StepSpec
-type ProcStepSpec struct {
+// Ref: #/components/schemas/Proc.Exec.StepSpec
+type ProcExecStepSpec struct {
 	ProcExpr *ProcTermExprSpec `json:"proc_expr"`
 }
 
 // GetProcExpr returns the value of ProcExpr.
-func (s *ProcStepSpec) GetProcExpr() *ProcTermExprSpec {
+func (s *ProcExecStepSpec) GetProcExpr() *ProcTermExprSpec {
 	return s.ProcExpr
 }
 
 // SetProcExpr sets the value of ProcExpr.
-func (s *ProcStepSpec) SetProcExpr(val *ProcTermExprSpec) {
+func (s *ProcExecStepSpec) SetProcExpr(val *ProcTermExprSpec) {
 	s.ProcExpr = val
 }
 
@@ -3327,6 +3242,91 @@ func (s *ProcTermCloseSpec) GetCommPh() AnySymbol {
 // SetCommPh sets the value of CommPh.
 func (s *ProcTermCloseSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
+}
+
+// Ref: #/components/schemas/Proc.Term.DecSnap
+type ProcTermDecSnap struct {
+	TermID  AnyIdentity    `json:"term_id"`
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+	TermQn  AnyUniqsym     `json:"term_qn"`
+	SigCk   AnyContkey     `json:"sig_ck"`
+}
+
+// GetTermID returns the value of TermID.
+func (s *ProcTermDecSnap) GetTermID() AnyIdentity {
+	return s.TermID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *ProcTermDecSnap) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// GetTermQn returns the value of TermQn.
+func (s *ProcTermDecSnap) GetTermQn() AnyUniqsym {
+	return s.TermQn
+}
+
+// GetSigCk returns the value of SigCk.
+func (s *ProcTermDecSnap) GetSigCk() AnyContkey {
+	return s.SigCk
+}
+
+// SetTermID sets the value of TermID.
+func (s *ProcTermDecSnap) SetTermID(val AnyIdentity) {
+	s.TermID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *ProcTermDecSnap) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// SetTermQn sets the value of TermQn.
+func (s *ProcTermDecSnap) SetTermQn(val AnyUniqsym) {
+	s.TermQn = val
+}
+
+// SetSigCk sets the value of SigCk.
+func (s *ProcTermDecSnap) SetSigCk(val AnyContkey) {
+	s.SigCk = val
+}
+
+// Ref: #/components/schemas/Proc.Term.DecSpec
+type ProcTermDecSpec struct {
+	TermName  AnySymbol        `json:"term_name"`
+	LiabVar   AnyTermVarSpec   `json:"liab_var"`
+	AssetVars []AnyTermVarSpec `json:"asset_vars"`
+}
+
+// GetTermName returns the value of TermName.
+func (s *ProcTermDecSpec) GetTermName() AnySymbol {
+	return s.TermName
+}
+
+// GetLiabVar returns the value of LiabVar.
+func (s *ProcTermDecSpec) GetLiabVar() AnyTermVarSpec {
+	return s.LiabVar
+}
+
+// GetAssetVars returns the value of AssetVars.
+func (s *ProcTermDecSpec) GetAssetVars() []AnyTermVarSpec {
+	return s.AssetVars
+}
+
+// SetTermName sets the value of TermName.
+func (s *ProcTermDecSpec) SetTermName(val AnySymbol) {
+	s.TermName = val
+}
+
+// SetLiabVar sets the value of LiabVar.
+func (s *ProcTermDecSpec) SetLiabVar(val AnyTermVarSpec) {
+	s.LiabVar = val
+}
+
+// SetAssetVars sets the value of AssetVars.
+func (s *ProcTermDecSpec) SetAssetVars(val []AnyTermVarSpec) {
+	s.AssetVars = val
 }
 
 // Ref: #/components/schemas/Proc.Term.DefAcceptSpec
@@ -4619,7 +4619,7 @@ func (s *ProcTermSendSpec) SetValPh(val AnySymbol) {
 // Ref: #/components/schemas/Proc.Term.TermSpec
 type ProcTermTermSpec struct {
 	TermName AnySymbol               `json:"term_name"`
-	Decl     OptProcDecSpec          `json:"decl"`
+	Decl     OptProcTermDecSpec      `json:"decl"`
 	Def      *ProcTermDefinitionSpec `json:"def"`
 }
 
@@ -4629,7 +4629,7 @@ func (s *ProcTermTermSpec) GetTermName() AnySymbol {
 }
 
 // GetDecl returns the value of Decl.
-func (s *ProcTermTermSpec) GetDecl() OptProcDecSpec {
+func (s *ProcTermTermSpec) GetDecl() OptProcTermDecSpec {
 	return s.Decl
 }
 
@@ -4644,7 +4644,7 @@ func (s *ProcTermTermSpec) SetTermName(val AnySymbol) {
 }
 
 // SetDecl sets the value of Decl.
-func (s *ProcTermTermSpec) SetDecl(val OptProcDecSpec) {
+func (s *ProcTermTermSpec) SetDecl(val OptProcTermDecSpec) {
 	s.Decl = val
 }
 

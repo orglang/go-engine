@@ -773,7 +773,7 @@ func decodeExtendProcessDefinitionResponse(resp *http.Response) (res *AnyDescRoo
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeGetPoolAssociatedDeclarationResponse(resp *http.Response) (res *PoolDecSnap, _ error) {
+func decodeGetPoolAssociatedDeclarationResponse(resp *http.Response) (res *PoolTermDecSnap, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -789,7 +789,7 @@ func decodeGetPoolAssociatedDeclarationResponse(resp *http.Response) (res *PoolD
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response PoolDecSnap
+			var response PoolTermDecSnap
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -973,7 +973,7 @@ func decodeGetPoolTypeDefinitionResponse(resp *http.Response) (res *PoolTypeDefS
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeGetProcessAssociatedDeclarationResponse(resp *http.Response) (res *ProcDecSnap, _ error) {
+func decodeGetProcessAssociatedDeclarationResponse(resp *http.Response) (res *ProcTermDecSnap, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -989,7 +989,7 @@ func decodeGetProcessAssociatedDeclarationResponse(resp *http.Response) (res *Pr
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response ProcDecSnap
+			var response ProcTermDecSnap
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1023,7 +1023,7 @@ func decodeGetProcessAssociatedDeclarationResponse(resp *http.Response) (res *Pr
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeGetProcessDeclarationResponse(resp *http.Response) (res *ProcDecSnap, _ error) {
+func decodeGetProcessDeclarationResponse(resp *http.Response) (res *ProcTermDecSnap, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -1039,7 +1039,7 @@ func decodeGetProcessDeclarationResponse(resp *http.Response) (res *ProcDecSnap,
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response ProcDecSnap
+			var response ProcTermDecSnap
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1123,7 +1123,7 @@ func decodeGetProcessDefinitionResponse(resp *http.Response) (res *ProcTermDefin
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeGetProcessExecutionResponse(resp *http.Response) (res *ProcExecSnap, _ error) {
+func decodeGetProcessExecutionResponse(resp *http.Response) (res *ProcExecExecSnap, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -1139,7 +1139,7 @@ func decodeGetProcessExecutionResponse(resp *http.Response) (res *ProcExecSnap, 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response ProcExecSnap
+			var response ProcExecExecSnap
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err

@@ -366,4 +366,6 @@ op stepPoolExecution(@body spec: Pool.Exec.StepSpec): NoContent;
 @post
 @route("/pools/executions/spawns")
 @extension("x-ogen-operation-group", "Pool")
-op spawnPoolExecution(@body spec: Pool.Exec.StepSpec): Created<Any.Exec.RootRef>;
+op spawnPoolExecution(
+  @body spec: Pool.Exec.StepSpec,
+): Created<Any.Exec.RootRef>;

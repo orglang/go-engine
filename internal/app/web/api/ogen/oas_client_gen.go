@@ -90,7 +90,7 @@ type PoolInvoker interface {
 	// Get the declaration associated with a pool.
 	//
 	// GET /api/v1/pools/{id}/declaration
-	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolDecSnap, error)
+	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDecSnap, error)
 	// GetPoolDefinition invokes getPoolDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
@@ -124,13 +124,13 @@ type PoolInvoker interface {
 	// Spawn a child execution from a pool execution and return its identity.
 	//
 	// POST /api/v1/pools/executions/spawns
-	SpawnPoolExecution(ctx context.Context, request *PoolStepSpec) (*AnyExecRootRef, error)
+	SpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (*AnyExecRootRef, error)
 	// StepPoolExecution invokes stepPoolExecution operation.
 	//
 	// Apply a batch of steps to pool executions.
 	//
 	// POST /api/v1/pools/executions/steps
-	StepPoolExecution(ctx context.Context, request *PoolStepSpec) error
+	StepPoolExecution(ctx context.Context, request *PoolExecStepSpec) error
 }
 
 // ProcessInvoker invokes operations described by OpenAPI v3 specification.
@@ -184,13 +184,13 @@ type ProcessInvoker interface {
 	// Get the declaration associated with a process.
 	//
 	// GET /api/v1/processes/{id}/declaration
-	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcDecSnap, error)
+	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDecSnap, error)
 	// GetProcessDeclaration invokes getProcessDeclaration operation.
 	//
 	// Get a process declaration by identity and revision.
 	//
 	// GET /api/v1/processes/declarations/{id}
-	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcDecSnap, error)
+	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDecSnap, error)
 	// GetProcessDefinition invokes getProcessDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
@@ -202,7 +202,7 @@ type ProcessInvoker interface {
 	// Get a process execution; omit rn to select the latest available revision.
 	//
 	// GET /api/v1/processes/executions/{id}
-	GetProcessExecution(ctx context.Context, params GetProcessExecutionParams) (*ProcExecSnap, error)
+	GetProcessExecution(ctx context.Context, params GetProcessExecutionParams) (*ProcExecExecSnap, error)
 	// GetProcessTypeDeclaration invokes getProcessTypeDeclaration operation.
 	//
 	// Get a Proc Type Declaration and its signature by logical Type identity.
@@ -230,7 +230,7 @@ type ProcessInvoker interface {
 	// Apply one step to a process execution.
 	//
 	// POST /api/v1/processes/executions/{id}/steps
-	StepProcessExecution(ctx context.Context, request *ProcStepSpec, params StepProcessExecutionParams) error
+	StepProcessExecution(ctx context.Context, request *ProcExecStepSpec, params StepProcessExecutionParams) error
 }
 
 // ProgramInvoker invokes operations described by OpenAPI v3 specification.
@@ -2123,12 +2123,12 @@ func (c *Client) sendExtendProcessDefinition(ctx context.Context, request *ProcT
 // Get the declaration associated with a pool.
 //
 // GET /api/v1/pools/{id}/declaration
-func (c *Client) GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolDecSnap, error) {
+func (c *Client) GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDecSnap, error) {
 	res, err := c.sendGetPoolAssociatedDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (res *PoolDecSnap, err error) {
+func (c *Client) sendGetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (res *PoolTermDecSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getPoolAssociatedDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2602,12 +2602,12 @@ func (c *Client) sendGetPoolTypeDefinition(ctx context.Context, params GetPoolTy
 // Get the declaration associated with a process.
 //
 // GET /api/v1/processes/{id}/declaration
-func (c *Client) GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcDecSnap, error) {
+func (c *Client) GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDecSnap, error) {
 	res, err := c.sendGetProcessAssociatedDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (res *ProcDecSnap, err error) {
+func (c *Client) sendGetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (res *ProcTermDecSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessAssociatedDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2728,12 +2728,12 @@ func (c *Client) sendGetProcessAssociatedDeclaration(ctx context.Context, params
 // Get a process declaration by identity and revision.
 //
 // GET /api/v1/processes/declarations/{id}
-func (c *Client) GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcDecSnap, error) {
+func (c *Client) GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDecSnap, error) {
 	res, err := c.sendGetProcessDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (res *ProcDecSnap, err error) {
+func (c *Client) sendGetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (res *ProcTermDecSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2979,12 +2979,12 @@ func (c *Client) sendGetProcessDefinition(ctx context.Context, params GetProcess
 // Get a process execution; omit rn to select the latest available revision.
 //
 // GET /api/v1/processes/executions/{id}
-func (c *Client) GetProcessExecution(ctx context.Context, params GetProcessExecutionParams) (*ProcExecSnap, error) {
+func (c *Client) GetProcessExecution(ctx context.Context, params GetProcessExecutionParams) (*ProcExecExecSnap, error) {
 	res, err := c.sendGetProcessExecution(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessExecution(ctx context.Context, params GetProcessExecutionParams) (res *ProcExecSnap, err error) {
+func (c *Client) sendGetProcessExecution(ctx context.Context, params GetProcessExecutionParams) (res *ProcExecExecSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessExecution"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -3781,12 +3781,12 @@ func (c *Client) sendModifyProcessTypeDefinition(ctx context.Context, request *P
 // Spawn a child execution from a pool execution and return its identity.
 //
 // POST /api/v1/pools/executions/spawns
-func (c *Client) SpawnPoolExecution(ctx context.Context, request *PoolStepSpec) (*AnyExecRootRef, error) {
+func (c *Client) SpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (*AnyExecRootRef, error) {
 	res, err := c.sendSpawnPoolExecution(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolStepSpec) (res *AnyExecRootRef, err error) {
+func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (res *AnyExecRootRef, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("spawnPoolExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -3864,12 +3864,12 @@ func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolStepSp
 // Apply a batch of steps to pool executions.
 //
 // POST /api/v1/pools/executions/steps
-func (c *Client) StepPoolExecution(ctx context.Context, request *PoolStepSpec) error {
+func (c *Client) StepPoolExecution(ctx context.Context, request *PoolExecStepSpec) error {
 	_, err := c.sendStepPoolExecution(ctx, request)
 	return err
 }
 
-func (c *Client) sendStepPoolExecution(ctx context.Context, request *PoolStepSpec) (res *StepPoolExecutionNoContent, err error) {
+func (c *Client) sendStepPoolExecution(ctx context.Context, request *PoolExecStepSpec) (res *StepPoolExecutionNoContent, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("stepPoolExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -3947,12 +3947,12 @@ func (c *Client) sendStepPoolExecution(ctx context.Context, request *PoolStepSpe
 // Apply one step to a process execution.
 //
 // POST /api/v1/processes/executions/{id}/steps
-func (c *Client) StepProcessExecution(ctx context.Context, request *ProcStepSpec, params StepProcessExecutionParams) error {
+func (c *Client) StepProcessExecution(ctx context.Context, request *ProcExecStepSpec, params StepProcessExecutionParams) error {
 	_, err := c.sendStepProcessExecution(ctx, request, params)
 	return err
 }
 
-func (c *Client) sendStepProcessExecution(ctx context.Context, request *ProcStepSpec, params StepProcessExecutionParams) (res *StepProcessExecutionOK, err error) {
+func (c *Client) sendStepProcessExecution(ctx context.Context, request *ProcExecStepSpec, params StepProcessExecutionParams) (res *StepProcessExecutionOK, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("stepProcessExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),

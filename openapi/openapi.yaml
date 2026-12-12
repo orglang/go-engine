@@ -224,7 +224,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.StepSpec'
+              $ref: '#/components/schemas/Pool.Exec.StepSpec'
       x-ogen-operation-group: Pool
   /api/v1/pools/executions/steps:
     post:
@@ -239,7 +239,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.StepSpec'
+              $ref: '#/components/schemas/Pool.Exec.StepSpec'
       x-ogen-operation-group: Pool
   /api/v1/pools/types/{id}:
     patch:
@@ -333,7 +333,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.DecSnap'
+                $ref: '#/components/schemas/Pool.Term.DecSnap'
       x-ogen-operation-group: Pool
   /api/v1/pools/{id}/definition:
     get:
@@ -430,7 +430,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.DecSnap'
+                $ref: '#/components/schemas/Proc.Term.DecSnap'
       x-ogen-operation-group: Process
   /api/v1/processes/descriptions:
     patch:
@@ -485,7 +485,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.ExecSnap'
+                $ref: '#/components/schemas/Proc.Exec.ExecSnap'
       x-ogen-operation-group: Process
   /api/v1/processes/executions/{id}/steps:
     post:
@@ -505,7 +505,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.StepSpec'
+              $ref: '#/components/schemas/Proc.Exec.StepSpec'
       x-ogen-operation-group: Process
   /api/v1/processes/types/{id}:
     patch:
@@ -599,7 +599,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.DecSnap'
+                $ref: '#/components/schemas/Proc.Term.DecSnap'
       x-ogen-operation-group: Process
   /api/v1/processes/{id}/definition:
     get:
@@ -1087,34 +1087,6 @@ components:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Pool.DecSnap:
-      type: object
-      required:
-        - term_id
-        - desc_ptr
-        - spec
-      properties:
-        term_id:
-          $ref: '#/components/schemas/Any.Identity'
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
-        spec:
-          $ref: '#/components/schemas/Pool.DecSpec'
-    Pool.DecSpec:
-      type: object
-      required:
-        - term_name
-        - liab_var
-        - asset_vars
-      properties:
-        term_name:
-          $ref: '#/components/schemas/Any.Symbol'
-        liab_var:
-          $ref: '#/components/schemas/Any.Term.VarSpec'
-        asset_vars:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Term.VarSpec'
     Pool.Desc.DefSpec:
       type: object
       properties:
@@ -1142,14 +1114,14 @@ components:
       properties:
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Pool.ExecSnap:
+    Pool.Exec.ExecSnap:
       type: object
       required:
         - root_ref
       properties:
         root_ref:
           $ref: '#/components/schemas/Any.Exec.RootRef'
-    Pool.StepSpec:
+    Pool.Exec.StepSpec:
       type: object
       required:
         - root_ref
@@ -1192,6 +1164,34 @@ components:
           $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Term.ExprSpec'
+    Pool.Term.DecSnap:
+      type: object
+      required:
+        - term_id
+        - desc_ptr
+        - spec
+      properties:
+        term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+        spec:
+          $ref: '#/components/schemas/Pool.Term.DecSpec'
+    Pool.Term.DecSpec:
+      type: object
+      required:
+        - term_name
+        - liab_var
+        - asset_vars
+      properties:
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        liab_var:
+          $ref: '#/components/schemas/Any.Term.VarSpec'
+        asset_vars:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Term.VarSpec'
     Pool.Term.DefAcceptSpec:
       type: object
       required:
@@ -1401,7 +1401,7 @@ components:
         term_name:
           $ref: '#/components/schemas/Any.Symbol'
         decl:
-          $ref: '#/components/schemas/Pool.DecSpec'
+          $ref: '#/components/schemas/Pool.Term.DecSpec'
         def:
           $ref: '#/components/schemas/Pool.Term.DefinitionSpec'
       description: A Term declaration and/or definition included in an aggregate edit.
@@ -1660,37 +1660,6 @@ components:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Proc.DecSnap:
-      type: object
-      required:
-        - term_id
-        - desc_ptr
-        - term_qn
-        - sig_ck
-      properties:
-        term_id:
-          $ref: '#/components/schemas/Any.Identity'
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
-        term_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        sig_ck:
-          $ref: '#/components/schemas/Any.Contkey'
-    Proc.DecSpec:
-      type: object
-      required:
-        - term_name
-        - liab_var
-        - asset_vars
-      properties:
-        term_name:
-          $ref: '#/components/schemas/Any.Symbol'
-        liab_var:
-          $ref: '#/components/schemas/Any.Term.VarSpec'
-        asset_vars:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Term.VarSpec'
     Proc.Desc.DefSpec:
       type: object
       properties:
@@ -1718,14 +1687,14 @@ components:
       properties:
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Proc.ExecSnap:
+    Proc.Exec.ExecSnap:
       type: object
       required:
         - root_ref
       properties:
         root_ref:
           $ref: '#/components/schemas/Any.Exec.RootRef'
-    Proc.StepSpec:
+    Proc.Exec.StepSpec:
       type: object
       required:
         - proc_expr
@@ -1779,6 +1748,37 @@ components:
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
+    Proc.Term.DecSnap:
+      type: object
+      required:
+        - term_id
+        - desc_ptr
+        - term_qn
+        - sig_ck
+      properties:
+        term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+        term_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        sig_ck:
+          $ref: '#/components/schemas/Any.Contkey'
+    Proc.Term.DecSpec:
+      type: object
+      required:
+        - term_name
+        - liab_var
+        - asset_vars
+      properties:
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        liab_var:
+          $ref: '#/components/schemas/Any.Term.VarSpec'
+        asset_vars:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Term.VarSpec'
     Proc.Term.DefAcceptSpec:
       type: object
       required:
@@ -2069,7 +2069,7 @@ components:
         term_name:
           $ref: '#/components/schemas/Any.Symbol'
         decl:
-          $ref: '#/components/schemas/Proc.DecSpec'
+          $ref: '#/components/schemas/Proc.Term.DecSpec'
         def:
           $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
       description: A Term declaration and/or definition included in an aggregate edit.

@@ -1,5 +1,4 @@
 import "../../any/identifiers.tsp";
-import "../../any/type/link.tsp";
 
 namespace OrgLang.Pool.Type;
 
@@ -16,7 +15,7 @@ union ExprSpec {
 
 model OneSpec {}
 model LinkSpec {
-  link: Any.Type.LinkSpec;
+  type_qn: Any.Uniqsym;
 }
 model PlusSpec {
   proc_qns: Any.Uniqsym[];

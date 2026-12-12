@@ -43,7 +43,7 @@ func (r *repoPgx) GetDefByPtr(ctx context.Context, conn tx.Conn, ptr desctype.Ty
 SELECT td.type_id, td.desc_id, dr.desc_rn, db.bind_qn::text AS type_qn, td.expr_ck
 FROM proc_desc_types td
 JOIN proc_desc_roots dr ON dr.desc_id=td.desc_id
-JOIN proc_desc_binds db ON db.bind_id=td.type_id AND db.kind=3
+JOIN proc_desc_binds db ON db.bind_id=td.type_id AND db.kind=1
 WHERE td.type_id=$1 AND td.expr_ck IS NOT NULL
 `, ptr.TypeID.String())
 	if err != nil {

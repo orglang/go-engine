@@ -62,7 +62,6 @@ WITH binding AS (
     VALUES ($1, $2, 4)
     ON CONFLICT (bind_qn) DO UPDATE
         SET bind_qn = EXCLUDED.bind_qn
-        WHERE pool_desc_binds.kind = 4
     RETURNING bind_id
 )
 INSERT INTO pool_desc_imports (

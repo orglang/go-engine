@@ -39,12 +39,6 @@ func (dao *importDaoPgx) UpsertRecs(ctx context.Context, conn tx.Conn, recs []de
 	if len(recs) == 0 {
 		return nil
 	}
-	importerID := recs[0].ImporterPtr.DescID
-	for _, rec := range recs[1:] {
-		if rec.ImporterPtr.DescID != importerID {
-			return fmt.Errorf("imports belong to different Descriptions")
-		}
-	}
 	for _, rec := range recs {
 		tag, err := conn.Pgx.Exec(
 			ctx,

@@ -14,7 +14,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (dao *importDaoPgx) GetVarRecsByImporterPtr(ctx context.Context, conn tx.Conn, importer descroot.RootPtr) ([]descimp.VarRec, error) {
+func (dao *importDaoPgx) GetRecsByImporterPtr(ctx context.Context, conn tx.Conn, importer descroot.RootPtr) ([]descimp.VarRec, error) {
 	rows, err := conn.Pgx.Query(ctx, selectVarRecsByImporterQuery, importer.DescID.String())
 	if err != nil {
 		return nil, err
@@ -35,10 +35,14 @@ func (dao *importDaoPgx) GetVarRecsByImporterPtr(ctx context.Context, conn tx.Co
 	return result, nil
 }
 
-func (dao *importDaoPgx) UpsertRecs(ctx context.Context, conn tx.Conn, importer descroot.RootPtr, recs []descimp.VarRec) error {
-	for _, rec := range recs {
-		if rec.ImporterPtr.DescID != importer.DescID {
-			return fmt.Errorf("import %s belongs to another Description", rec.ImportID)
+func (dao *importDaoPgx) UpsertRecs(ctx context.Context, conn tx.Conn, recs []descimp.VarRec) error {
+	if len(recs) == 0 {
+		return nil
+	}
+	importerID := recs[0].ImporterPtr.DescID
+	for _, rec := range recs[1:] {
+		if rec.ImporterPtr.DescID != importerID {
+			return fmt.Errorf("imports belong to different Descriptions")
 		}
 	}
 	for _, rec := range recs {

@@ -3,12 +3,12 @@ import "../../any/desc/root.tsp";
 import "../../any/term/var.tsp";
 import "./def.tsp";
 
-namespace OrgLang.Pool;
-
-model DecSnap {
-  term_id: Any.Identity;
-  desc_ptr: Any.Desc.RootPtr;
-  spec: Term.DecSpec;
+namespace OrgLang.Pool {
+  model DecSnap {
+    term_id: Any.Identity;
+    desc_ptr: Any.Desc.RootPtr;
+    spec: Term.DecSpec;
+  }
 }
 
 namespace OrgLang.Pool.Term;

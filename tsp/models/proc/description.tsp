@@ -11,31 +11,6 @@ model CreateDescriptionRequest {
 model CreateDescriptionResponse {
   desc_ptr: Any.Desc.RootPtr;
 }
-model EditDescriptionRequest {
-  decl?: Any.Desc.DeclSpec;
-  imports?: Any.Desc.ImportSpec[];
-  def?: EditDescriptionDefSpec;
-}
-model EditDescriptionResponse {
-  desc_ptr: Any.Desc.RootPtr;
-}
-model EditDescriptionDefSpec {
-  types?: EditDescriptionTypeSpec[];
-  terms?: EditDescriptionTermSpec[];
-}
-model EditDescriptionTypeSpec {
-  decl?: Type.SigSpec;
-  def?: Type.DefSpec;
-}
-model EditDescriptionTermSpec {
-  decl?: EditDescriptionTermDeclarationSpec;
-  def?: Term.DefinitionSpec;
-}
-model EditDescriptionTermDeclarationSpec {
-  term_name: Any.Symbol;
-  liab_var: Any.Term.VarSpec;
-  asset_vars: Any.Term.VarSpec[];
-}
 model CreateTypeDeclarationRequest {
   spec: Type.SigSpec;
 }

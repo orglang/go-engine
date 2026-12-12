@@ -99,7 +99,7 @@ func rowToVar(row varRow) (impvar.Var, error) {
 		return impvar.Var{}, fmt.Errorf("invalid import alias: %w", err)
 	}
 	return impvar.Var{
-		Spec: impvar.VarSpec{DescNS: importeeNS, AliasName: symbol.ADT(aliasQN.Sym())},
+		Spec: impvar.VarSpec{DescNS: importeeNS, AliasName: aliasQN.Sym()},
 		Rec:  impvar.VarRec{ImporterID: importerID, ImporteeID: importeeID},
 	}, nil
 }

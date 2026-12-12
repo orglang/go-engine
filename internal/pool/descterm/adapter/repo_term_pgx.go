@@ -15,7 +15,7 @@ import (
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
-const termBindKind int16 = 2
+const termBindKind int16 = 4
 
 func (r *repoPgx) GetTermByQN(ctx context.Context, conn tx.Conn, qn uniqsym.ADT) (descterm.TermRec, error) {
 	row, err := db.QueryOne[termRow](ctx, conn, selectTermByQN, uniqsym.ConvertToString(qn))

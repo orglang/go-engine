@@ -26,7 +26,7 @@ type ServiceDeps struct {
 	DefRepo      DefRepo
 	ExprRepo     ExprRepo
 	DescRootRepo descroot.Repo
-	DescImpRepo  descimp.Repo
+	ImpVarRepo  impvar.Repo
 	TypeRepo     desctype.TypeRepo
 	Transactor   tx.Transactor
 }

@@ -5,11 +5,11 @@ import (
 
 	"github.com/samber/do/v2"
 
-	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/lib/wp"
-	descimpadapter "orglang/go-engine/internal/pool/descimp/adapter"
+	impvaradapter "orglang/go-engine/internal/pool/impvar/adapter"
 	descrootadapter "orglang/go-engine/internal/pool/descroot/adapter"
 	desccore "orglang/go-engine/internal/pool/descroot/core"
 	descterm "orglang/go-engine/internal/pool/descterm/adapter"
@@ -28,12 +28,12 @@ var Package = do.Package(
 	execeval.Package,
 	descterm.Package,
 	desctype.Package,
-	do.LazyNamed[descimp.Repo]("pool-descimp", func(i do.Injector) (descimp.Repo, error) {
+	do.LazyNamed[impvar.Repo]("pool-impvar", func(i do.Injector) (descimp.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err
 		}
-		return descimpadapter.NewDaoPgx(logger), nil
+		return impvaradapter.NewDao(), nil
 	}),
 	do.LazyNamed[descroot.Repo]("pool-descroot", func(i do.Injector) (descroot.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)

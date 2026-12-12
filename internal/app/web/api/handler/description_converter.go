@@ -3,8 +3,8 @@ package handler
 import (
 	"fmt"
 
-	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
+	"orglang/go-engine/internal/adt/impvar"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"

@@ -121,7 +121,7 @@ op createPoolDescription(
 @route("/pools/descriptions")
 @extension("x-ogen-operation-group", "Pool")
 op editPoolDescription(
-  @query descNs: Any.Uniqsym,
+  @query ns: Any.Uniqsym,
   @query rn: Any.Revnum,
   @body request: Pool.EditDescriptionRequest,
 ): Ok<Pool.EditDescriptionResponse>;
@@ -237,7 +237,7 @@ op createProcDescription(
 @route("/processes/descriptions")
 @extension("x-ogen-operation-group", "Process")
 op editProcessDescription(
-  @query descNs: Any.Uniqsym,
+  @query ns: Any.Uniqsym,
   @query rn: Any.Revnum,
   @body request: Proc.EditDescriptionRequest,
 ): Ok<Proc.EditDescriptionResponse>;

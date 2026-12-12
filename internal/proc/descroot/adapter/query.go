@@ -7,7 +7,7 @@ VALUES ($1, $2)
 	`
 	insertRootBindQuery = `
 INSERT INTO proc_desc_binds (bind_qn, bind_id, kind)
-VALUES ($1, $2, 3)
+VALUES ($1, $2, 1)
 	`
 	selectRootRecQuery = `
 SELECT
@@ -16,7 +16,7 @@ SELECT
 FROM proc_desc_roots root
 JOIN proc_desc_binds bind
 	ON bind.bind_id = root.desc_id
-	AND bind.kind = 3
+	AND bind.kind = 1
 WHERE root.desc_id = $1
 	`
 	selectRootRecByNSQuery = `
@@ -26,31 +26,29 @@ SELECT
 FROM proc_desc_roots root
 JOIN proc_desc_binds bind
 	ON bind.bind_id = root.desc_id
-	AND bind.kind = 3
+	AND bind.kind = 1
 WHERE bind.bind_qn = $1::ltree
 	`
 	updateRootNamespaceQuery = `
-WITH root_namespace AS (
-	SELECT bind_qn
-	FROM proc_desc_binds
-	WHERE bind_id = $2 AND kind = 3
-),
-affected_bindings AS (
-	SELECT desc_id AS bind_id FROM proc_desc_roots WHERE desc_id = $2
-	UNION
-	SELECT type_id FROM proc_desc_types WHERE desc_id = $2
-	UNION
-	SELECT term_id FROM proc_desc_terms WHERE desc_id = $2
-	UNION
-	SELECT import_id FROM proc_desc_imports WHERE importer_desc_id = $2
-)
 UPDATE proc_desc_binds AS bind
 SET bind_qn = CASE
-	WHEN bind.bind_id = $2 THEN $1::ltree
-	ELSE $1::ltree || subpath(bind.bind_qn, nlevel(root_namespace.bind_qn))
+    WHEN bind.bind_qn = $1::ltree THEN $2::ltree
+    ELSE $2::ltree || subpath(bind.bind_qn, nlevel($1::ltree))
 END
-FROM root_namespace, affected_bindings
-WHERE bind.bind_id = affected_bindings.bind_id
+WHERE EXISTS (
+    SELECT 1
+    FROM proc_desc_binds AS root
+    WHERE root.bind_qn = $1::ltree
+      AND root.kind = 1
+)
+AND (
+    (bind.bind_qn = $1::ltree AND bind.kind = 1)
+    OR (
+        bind.bind_qn <@ $1::ltree
+        AND nlevel(bind.bind_qn) = nlevel($1::ltree) + 1
+        AND bind.kind IN (2, 3, 4)
+    )
+)
 	`
 	touchRootRefQuery = `
 UPDATE proc_desc_roots

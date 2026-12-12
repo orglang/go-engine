@@ -774,6 +774,25 @@ components:
       type: integer
       format: int64
       description: API contract scalar for a content key.
+    Any.Desc.DeclSpec:
+      type: object
+      required:
+        - desc_ns
+      properties:
+        desc_ns:
+          $ref: '#/components/schemas/Any.Uniqsym'
+      description: Description namespace declaration.
+    Any.Desc.ImportSpec:
+      type: object
+      required:
+        - desc_ns
+        - alias_name
+      properties:
+        desc_ns:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        alias_name:
+          $ref: '#/components/schemas/Any.Symbol'
+      description: Import a Description namespace under a local alias.
     Any.Desc.RootPtr:
       type: object
       required:
@@ -1033,6 +1052,37 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Term.VarSpec'
+    Pool.DescriptionDefSpec:
+      type: object
+      properties:
+        types:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pool.Type.TypeSpec'
+        terms:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pool.Term.TermSpec'
+      description: Changes applied atomically to a Pool Description definition.
+    Pool.EditDescriptionRequest:
+      type: object
+      properties:
+        decl:
+          $ref: '#/components/schemas/Any.Desc.DeclSpec'
+        imports:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Desc.ImportSpec'
+        def:
+          $ref: '#/components/schemas/Pool.DescriptionDefSpec'
+      description: Changes applied atomically to a Pool Description.
+    Pool.EditDescriptionResponse:
+      type: object
+      required:
+        - desc_ptr
+      properties:
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Pool.ExecSnap:
       type: object
       required:
@@ -1284,6 +1334,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Exec.RootRef'
+    Pool.Term.TermSpec:
+      type: object
+      properties:
+        decl:
+          $ref: '#/components/schemas/Pool.DecSpec'
+        def:
+          $ref: '#/components/schemas/Pool.Term.DefinitionSpec'
+      description: A Term declaration and/or definition included in an aggregate edit.
     Pool.Type.DecSnap:
       type: object
       required:
@@ -1390,6 +1448,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Type.VarSpec'
+    Pool.Type.TypeSpec:
+      type: object
+      properties:
+        decl:
+          $ref: '#/components/schemas/Pool.Type.SigSpec'
+        def:
+          $ref: '#/components/schemas/Pool.Type.DefSpec'
+      description: A Type declaration and/or definition included in an aggregate edit.
     Pool.Type.UpSpec:
       type: object
       required:
@@ -1547,6 +1613,52 @@ components:
           $ref: '#/components/schemas/Any.Uniqsym'
         sig_ck:
           $ref: '#/components/schemas/Any.Contkey'
+    Proc.DecSpec:
+      type: object
+      required:
+        - term_name
+        - liab_var
+        - asset_vars
+      properties:
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        liab_var:
+          $ref: '#/components/schemas/Any.Term.VarSpec'
+        asset_vars:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Term.VarSpec'
+    Proc.DescriptionDefSpec:
+      type: object
+      properties:
+        types:
+          type: array
+          items:
+            $ref: '#/components/schemas/Proc.Type.TypeSpec'
+        terms:
+          type: array
+          items:
+            $ref: '#/components/schemas/Proc.Term.TermSpec'
+      description: Changes applied atomically to a Proc Description definition.
+    Proc.EditDescriptionRequest:
+      type: object
+      properties:
+        decl:
+          $ref: '#/components/schemas/Any.Desc.DeclSpec'
+        imports:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Desc.ImportSpec'
+        def:
+          $ref: '#/components/schemas/Proc.DescriptionDefSpec'
+      description: Changes applied atomically to a Proc Description.
+    Proc.EditDescriptionResponse:
+      type: object
+      required:
+        - desc_ptr
+      properties:
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Proc.ExecSnap:
       type: object
       required:
@@ -1890,6 +2002,14 @@ components:
           $ref: '#/components/schemas/Any.Symbol'
         val_ph:
           $ref: '#/components/schemas/Any.Symbol'
+    Proc.Term.TermSpec:
+      type: object
+      properties:
+        decl:
+          $ref: '#/components/schemas/Proc.DecSpec'
+        def:
+          $ref: '#/components/schemas/Proc.Term.DefinitionSpec'
+      description: A Term declaration and/or definition included in an aggregate edit.
     Proc.Term.WaitSpec:
       type: object
       required:
@@ -2027,6 +2147,14 @@ components:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
         cont_expr:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
+    Proc.Type.TypeSpec:
+      type: object
+      properties:
+        decl:
+          $ref: '#/components/schemas/Proc.Type.SigSpec'
+        def:
+          $ref: '#/components/schemas/Proc.Type.DefSpec'
+      description: A Type declaration and/or definition included in an aggregate edit.
     Proc.Type.UpSpec:
       type: object
       required:

@@ -401,7 +401,7 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 }
 
 func (s *service) ensureNameDoesNotShadowAlias(ctx context.Context, conn tx.Conn, root descroot.RootRec, name symbol.ADT) error {
-	imports, err := s.importRepo.GetRecsByImporterPtr(ctx, conn, root.RootPtr)
+	imports, err := s.importRepo.GetVarsByImporterID(ctx, conn, root.RootPtr.DescID)
 	if err != nil {
 		return err
 	}

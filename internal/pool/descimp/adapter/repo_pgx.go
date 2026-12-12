@@ -82,24 +82,3 @@ func convertVarRecRow(stored importRow, aliasQN uniqsym.ADT) (descimp.VarRec, er
 	}, nil
 }
 
-func (dao *importDaoPgx) GetImporteeRootRecByAliasQN(ctx context.Context, conn tx.Conn, aliasQN uniqsym.ADT) (descroot.RootRec, error) {
-	stored, err := db.QueryOne[importeeRootRow](ctx, conn, selectImporteeRootRecByAliasQNQuery, uniqsym.ConvertToString(aliasQN))
-	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return descroot.RootRec{}, fmt.Errorf("%w: %s", descimp.ErrDoesNotExist, uniqsym.ConvertToString(aliasQN))
-		}
-		return descroot.RootRec{}, err
-	}
-	descID, err := identity.ConvertFromString(stored.DescID)
-	if err != nil {
-		return descroot.RootRec{}, fmt.Errorf("invalid stored imported Description identity: %w", err)
-	}
-	descNS, err := uniqsym.ConvertFromString(stored.DescNS)
-	if err != nil {
-		return descroot.RootRec{}, fmt.Errorf("invalid stored imported Description namespace: %w", err)
-	}
-	return descroot.RootRec{
-		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRN)},
-		DescNS:  descNS,
-	}, nil
-}

@@ -27,7 +27,7 @@ type service struct {
 // ServiceDeps contains the repositories required to edit one Proc Description.
 type ServiceDeps struct {
 	RootRepo     descroot.Repo
-	ImportRepo   descimp.Repo
+	ImportRepo   impvar.Repo
 	TypeRepo     desctype.TypeRepo
 	TypeDecRepo  desctype.DecRepo
 	TypeSigRepo  desctype.SigRepo

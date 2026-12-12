@@ -49,8 +49,16 @@ model CreateTermDefinitionResponse {
 /** Changes applied atomically to a Pool Description. */
 model EditDescriptionRequest {
   decl?: Any.Desc.DeclSpec;
-  def?: Any.Desc.DefSpec;
+  def?: Desc.DefSpec;
 }
 model EditDescriptionResponse {
   desc_ptr: Any.Desc.RootPtr;
+}
+
+namespace OrgLang.Pool.Desc;
+
+/** Pool-specific batch of Type and Term changes. */
+model DefSpec {
+  types?: Type.TypeSpec[];
+  terms?: Term.TermSpec[];
 }

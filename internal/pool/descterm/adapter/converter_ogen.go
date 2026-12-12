@@ -12,7 +12,7 @@ import (
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 )
 
-func poolDecSnapToOgen(snap descterm.DecSnap) *ogenapi.PoolDecSnap {
+func poolDecSnapToOgen(snap descterm.DecSnap) *ogenapi.PoolTermDecSnap {
 	toVar := func(v termvar.VarRec) ogenapi.AnyTermVarSpec {
 		return ogenapi.AnyTermVarSpec{
 			CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.ChnlPH)),
@@ -23,13 +23,13 @@ func poolDecSnapToOgen(snap descterm.DecSnap) *ogenapi.PoolDecSnap {
 	for i, value := range snap.Sig.ValExprs {
 		assets[i] = toVar(value)
 	}
-	return &ogenapi.PoolDecSnap{
+	return &ogenapi.PoolTermDecSnap{
 		TermID: ogenapi.AnyIdentity(identity.ConvertToString(snap.TermID)),
 		DescPtr: ogenapi.AnyDescRootPtr{
 			DescID: ogenapi.AnyIdentity(identity.ConvertToString(snap.DescID)),
 			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(snap.DescRN)),
 		},
-		Spec: ogenapi.PoolDecSpec{
+		Spec: ogenapi.PoolTermDecSpec{
 			TermName:  ogenapi.AnySymbol(symbol.ConvertToString(snap.Sig.TermName)),
 			LiabVar:   toVar(snap.Sig.ContExpr),
 			AssetVars: assets,

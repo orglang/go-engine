@@ -6,9 +6,9 @@ import (
 	"fmt"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/impvar"
 	option "orglang/go-engine/internal/adt/option/core"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"

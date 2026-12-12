@@ -837,23 +837,14 @@ components:
       description: API contract scalar for a content key.
     Any.Desc.DeclSpec:
       type: object
-      required:
-        - desc_ns
       properties:
         desc_ns:
           $ref: '#/components/schemas/Any.Uniqsym'
+        imp_vars:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Imp.VarSpec'
       description: Description namespace declaration.
-    Any.Desc.ImportSpec:
-      type: object
-      required:
-        - desc_ns
-        - alias_name
-      properties:
-        desc_ns:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        alias_name:
-          $ref: '#/components/schemas/Any.Symbol'
-      description: Import a Description namespace under a local alias.
     Any.Desc.RootPtr:
       type: object
       required:
@@ -907,6 +898,17 @@ components:
       maxLength: 20
       pattern: ^[0-9a-v]+$
       description: API contract scalar for an xid identity.
+    Any.Imp.VarSpec:
+      type: object
+      required:
+        - desc_ns
+        - alias_name
+      properties:
+        desc_ns:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        alias_name:
+          $ref: '#/components/schemas/Any.Symbol'
+      description: Import a Description namespace under a local alias.
     Any.Revnum:
       type: integer
       format: int64
@@ -1113,7 +1115,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Term.VarSpec'
-    Pool.DescriptionDefSpec:
+    Pool.Desc.DefSpec:
       type: object
       properties:
         types:
@@ -1124,18 +1126,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Pool.Term.TermSpec'
-      description: Changes applied atomically to a Pool Description definition.
+      description: Pool-specific batch of Type and Term changes.
     Pool.EditDescriptionRequest:
       type: object
       properties:
         decl:
           $ref: '#/components/schemas/Any.Desc.DeclSpec'
-        imports:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Desc.ImportSpec'
         def:
-          $ref: '#/components/schemas/Pool.DescriptionDefSpec'
+          $ref: '#/components/schemas/Pool.Desc.DefSpec'
       description: Changes applied atomically to a Pool Description.
     Pool.EditDescriptionResponse:
       type: object
@@ -1693,7 +1691,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Term.VarSpec'
-    Proc.DescriptionDefSpec:
+    Proc.Desc.DefSpec:
       type: object
       properties:
         types:
@@ -1704,18 +1702,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Proc.Term.TermSpec'
-      description: Changes applied atomically to a Proc Description definition.
+      description: Proc-specific batch of Type and Term changes.
     Proc.EditDescriptionRequest:
       type: object
       properties:
         decl:
           $ref: '#/components/schemas/Any.Desc.DeclSpec'
-        imports:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Desc.ImportSpec'
         def:
-          $ref: '#/components/schemas/Proc.DescriptionDefSpec'
+          $ref: '#/components/schemas/Proc.Desc.DefSpec'
       description: Changes applied atomically to a Proc Description.
     Proc.EditDescriptionResponse:
       type: object

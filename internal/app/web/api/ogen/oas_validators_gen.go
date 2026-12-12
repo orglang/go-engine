@@ -16,31 +16,15 @@ func (s *AnyDescDeclSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.DescNs.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "desc_ns",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s *AnyDescImportSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.DescNs.Validate(); err != nil {
-			return err
+		if value, ok := s.DescNs.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
@@ -50,13 +34,27 @@ func (s *AnyDescImportSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.AliasName.Validate(); err != nil {
-			return err
+		var failures []validate.FieldError
+		for i, elem := range s.ImpVars {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "alias_name",
+			Name:  "imp_vars",
 			Error: err,
 		})
 	}
@@ -224,6 +222,40 @@ func (s AnyIdentity) Validate() error {
 		MaxNumericSet: false,
 	}).Validate(string(alias)); err != nil {
 		return errors.Wrap(err, "string")
+	}
+	return nil
+}
+
+func (s *AnyImpVarSpec) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.DescNs.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "desc_ns",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.AliasName.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "alias_name",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 	return nil
 }
@@ -795,7 +827,7 @@ func (s *PoolDecSpec) Validate() error {
 	return nil
 }
 
-func (s *PoolDescriptionDefSpec) Validate() error {
+func (s *PoolDescDefSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -878,31 +910,6 @@ func (s *PoolEditDescriptionRequest) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "decl",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		var failures []validate.FieldError
-		for i, elem := range s.Imports {
-			if err := func() error {
-				if err := elem.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				failures = append(failures, validate.FieldError{
-					Name:  fmt.Sprintf("[%d]", i),
-					Error: err,
-				})
-			}
-		}
-		if len(failures) > 0 {
-			return &validate.Error{Fields: failures}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "imports",
 			Error: err,
 		})
 	}
@@ -2893,7 +2900,7 @@ func (s *ProcDecSpec) Validate() error {
 	return nil
 }
 
-func (s *ProcDescriptionDefSpec) Validate() error {
+func (s *ProcDescDefSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2976,31 +2983,6 @@ func (s *ProcEditDescriptionRequest) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "decl",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		var failures []validate.FieldError
-		for i, elem := range s.Imports {
-			if err := func() error {
-				if err := elem.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				failures = append(failures, validate.FieldError{
-					Name:  fmt.Sprintf("[%d]", i),
-					Error: err,
-				})
-			}
-		}
-		if len(failures) > 0 {
-			return &validate.Error{Fields: failures}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "imports",
 			Error: err,
 		})
 	}

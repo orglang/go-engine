@@ -3,8 +3,8 @@ package descroot
 
 import (
 	identity "orglang/go-engine/internal/adt/identity/core"
-	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/impvar"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )

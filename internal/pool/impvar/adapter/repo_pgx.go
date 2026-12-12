@@ -103,7 +103,7 @@ func rowToVar(row varRow) (impvar.Var, error) {
 	}
 	return impvar.Var{
 		Spec: impvar.VarSpec{DescNS: importeeNS, AliasName: symbol.ADT(aliasQN.Sym())},
-		Rec: impvar.VarRec{ImporterID: importerID, ImporteeID: importeeID},
+		Rec:  impvar.VarRec{ImporterID: importerID, ImporteeID: importeeID},
 	}, nil
 }
 

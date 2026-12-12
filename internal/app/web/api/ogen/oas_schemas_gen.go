@@ -11,44 +11,28 @@ type AnyContkey int64
 // Description namespace declaration.
 // Ref: #/components/schemas/Any.Desc.DeclSpec
 type AnyDescDeclSpec struct {
-	DescNs AnyUniqsym `json:"desc_ns"`
+	DescNs  OptAnyUniqsym   `json:"desc_ns"`
+	ImpVars []AnyImpVarSpec `json:"imp_vars"`
 }
 
 // GetDescNs returns the value of DescNs.
-func (s *AnyDescDeclSpec) GetDescNs() AnyUniqsym {
+func (s *AnyDescDeclSpec) GetDescNs() OptAnyUniqsym {
 	return s.DescNs
 }
 
-// SetDescNs sets the value of DescNs.
-func (s *AnyDescDeclSpec) SetDescNs(val AnyUniqsym) {
-	s.DescNs = val
-}
-
-// Import a Description namespace under a local alias.
-// Ref: #/components/schemas/Any.Desc.ImportSpec
-type AnyDescImportSpec struct {
-	DescNs    AnyUniqsym `json:"desc_ns"`
-	AliasName AnySymbol  `json:"alias_name"`
-}
-
-// GetDescNs returns the value of DescNs.
-func (s *AnyDescImportSpec) GetDescNs() AnyUniqsym {
-	return s.DescNs
-}
-
-// GetAliasName returns the value of AliasName.
-func (s *AnyDescImportSpec) GetAliasName() AnySymbol {
-	return s.AliasName
+// GetImpVars returns the value of ImpVars.
+func (s *AnyDescDeclSpec) GetImpVars() []AnyImpVarSpec {
+	return s.ImpVars
 }
 
 // SetDescNs sets the value of DescNs.
-func (s *AnyDescImportSpec) SetDescNs(val AnyUniqsym) {
+func (s *AnyDescDeclSpec) SetDescNs(val OptAnyUniqsym) {
 	s.DescNs = val
 }
 
-// SetAliasName sets the value of AliasName.
-func (s *AnyDescImportSpec) SetAliasName(val AnySymbol) {
-	s.AliasName = val
+// SetImpVars sets the value of ImpVars.
+func (s *AnyDescDeclSpec) SetImpVars(val []AnyImpVarSpec) {
+	s.ImpVars = val
 }
 
 // Description aggregate identity and revision.
@@ -169,6 +153,33 @@ func (s *AnyExecRootRef) SetExecRn(val AnyRevnum) {
 }
 
 type AnyIdentity string
+
+// Import a Description namespace under a local alias.
+// Ref: #/components/schemas/Any.Imp.VarSpec
+type AnyImpVarSpec struct {
+	DescNs    AnyUniqsym `json:"desc_ns"`
+	AliasName AnySymbol  `json:"alias_name"`
+}
+
+// GetDescNs returns the value of DescNs.
+func (s *AnyImpVarSpec) GetDescNs() AnyUniqsym {
+	return s.DescNs
+}
+
+// GetAliasName returns the value of AliasName.
+func (s *AnyImpVarSpec) GetAliasName() AnySymbol {
+	return s.AliasName
+}
+
+// SetDescNs sets the value of DescNs.
+func (s *AnyImpVarSpec) SetDescNs(val AnyUniqsym) {
+	s.DescNs = val
+}
+
+// SetAliasName sets the value of AliasName.
+func (s *AnyImpVarSpec) SetAliasName(val AnySymbol) {
+	s.AliasName = val
+}
 
 type AnyRevnum int64
 
@@ -343,6 +354,52 @@ func (o OptAnyRevnum) Or(d AnyRevnum) AnyRevnum {
 	return d
 }
 
+// NewOptAnyUniqsym returns new OptAnyUniqsym with value set to v.
+func NewOptAnyUniqsym(v AnyUniqsym) OptAnyUniqsym {
+	return OptAnyUniqsym{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAnyUniqsym is optional AnyUniqsym.
+type OptAnyUniqsym struct {
+	Value AnyUniqsym
+	Set   bool
+}
+
+// IsSet returns true if OptAnyUniqsym was set.
+func (o OptAnyUniqsym) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAnyUniqsym) Reset() {
+	var v AnyUniqsym
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAnyUniqsym) SetTo(v AnyUniqsym) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAnyUniqsym) Get() (v AnyUniqsym, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAnyUniqsym) Or(d AnyUniqsym) AnyUniqsym {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptPoolDecSpec returns new OptPoolDecSpec with value set to v.
 func NewOptPoolDecSpec(v PoolDecSpec) OptPoolDecSpec {
 	return OptPoolDecSpec{
@@ -389,38 +446,38 @@ func (o OptPoolDecSpec) Or(d PoolDecSpec) PoolDecSpec {
 	return d
 }
 
-// NewOptPoolDescriptionDefSpec returns new OptPoolDescriptionDefSpec with value set to v.
-func NewOptPoolDescriptionDefSpec(v PoolDescriptionDefSpec) OptPoolDescriptionDefSpec {
-	return OptPoolDescriptionDefSpec{
+// NewOptPoolDescDefSpec returns new OptPoolDescDefSpec with value set to v.
+func NewOptPoolDescDefSpec(v PoolDescDefSpec) OptPoolDescDefSpec {
+	return OptPoolDescDefSpec{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptPoolDescriptionDefSpec is optional PoolDescriptionDefSpec.
-type OptPoolDescriptionDefSpec struct {
-	Value PoolDescriptionDefSpec
+// OptPoolDescDefSpec is optional PoolDescDefSpec.
+type OptPoolDescDefSpec struct {
+	Value PoolDescDefSpec
 	Set   bool
 }
 
-// IsSet returns true if OptPoolDescriptionDefSpec was set.
-func (o OptPoolDescriptionDefSpec) IsSet() bool { return o.Set }
+// IsSet returns true if OptPoolDescDefSpec was set.
+func (o OptPoolDescDefSpec) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptPoolDescriptionDefSpec) Reset() {
-	var v PoolDescriptionDefSpec
+func (o *OptPoolDescDefSpec) Reset() {
+	var v PoolDescDefSpec
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptPoolDescriptionDefSpec) SetTo(v PoolDescriptionDefSpec) {
+func (o *OptPoolDescDefSpec) SetTo(v PoolDescDefSpec) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptPoolDescriptionDefSpec) Get() (v PoolDescriptionDefSpec, ok bool) {
+func (o OptPoolDescDefSpec) Get() (v PoolDescDefSpec, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -428,7 +485,7 @@ func (o OptPoolDescriptionDefSpec) Get() (v PoolDescriptionDefSpec, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptPoolDescriptionDefSpec) Or(d PoolDescriptionDefSpec) PoolDescriptionDefSpec {
+func (o OptPoolDescDefSpec) Or(d PoolDescDefSpec) PoolDescDefSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -619,38 +676,38 @@ func (o OptProcDecSpec) Or(d ProcDecSpec) ProcDecSpec {
 	return d
 }
 
-// NewOptProcDescriptionDefSpec returns new OptProcDescriptionDefSpec with value set to v.
-func NewOptProcDescriptionDefSpec(v ProcDescriptionDefSpec) OptProcDescriptionDefSpec {
-	return OptProcDescriptionDefSpec{
+// NewOptProcDescDefSpec returns new OptProcDescDefSpec with value set to v.
+func NewOptProcDescDefSpec(v ProcDescDefSpec) OptProcDescDefSpec {
+	return OptProcDescDefSpec{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptProcDescriptionDefSpec is optional ProcDescriptionDefSpec.
-type OptProcDescriptionDefSpec struct {
-	Value ProcDescriptionDefSpec
+// OptProcDescDefSpec is optional ProcDescDefSpec.
+type OptProcDescDefSpec struct {
+	Value ProcDescDefSpec
 	Set   bool
 }
 
-// IsSet returns true if OptProcDescriptionDefSpec was set.
-func (o OptProcDescriptionDefSpec) IsSet() bool { return o.Set }
+// IsSet returns true if OptProcDescDefSpec was set.
+func (o OptProcDescDefSpec) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptProcDescriptionDefSpec) Reset() {
-	var v ProcDescriptionDefSpec
+func (o *OptProcDescDefSpec) Reset() {
+	var v ProcDescDefSpec
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptProcDescriptionDefSpec) SetTo(v ProcDescriptionDefSpec) {
+func (o *OptProcDescDefSpec) SetTo(v ProcDescDefSpec) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptProcDescriptionDefSpec) Get() (v ProcDescriptionDefSpec, ok bool) {
+func (o OptProcDescDefSpec) Get() (v ProcDescDefSpec, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -658,7 +715,7 @@ func (o OptProcDescriptionDefSpec) Get() (v ProcDescriptionDefSpec, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptProcDescriptionDefSpec) Or(d ProcDescriptionDefSpec) ProcDescriptionDefSpec {
+func (o OptProcDescDefSpec) Or(d ProcDescDefSpec) ProcDescDefSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1104,39 +1161,38 @@ func (s *PoolDecSpec) SetAssetVars(val []AnyTermVarSpec) {
 	s.AssetVars = val
 }
 
-// Changes applied atomically to a Pool Description definition.
-// Ref: #/components/schemas/Pool.DescriptionDefSpec
-type PoolDescriptionDefSpec struct {
+// Pool-specific batch of Type and Term changes.
+// Ref: #/components/schemas/Pool.Desc.DefSpec
+type PoolDescDefSpec struct {
 	Types []PoolTypeTypeSpec `json:"types"`
 	Terms []PoolTermTermSpec `json:"terms"`
 }
 
 // GetTypes returns the value of Types.
-func (s *PoolDescriptionDefSpec) GetTypes() []PoolTypeTypeSpec {
+func (s *PoolDescDefSpec) GetTypes() []PoolTypeTypeSpec {
 	return s.Types
 }
 
 // GetTerms returns the value of Terms.
-func (s *PoolDescriptionDefSpec) GetTerms() []PoolTermTermSpec {
+func (s *PoolDescDefSpec) GetTerms() []PoolTermTermSpec {
 	return s.Terms
 }
 
 // SetTypes sets the value of Types.
-func (s *PoolDescriptionDefSpec) SetTypes(val []PoolTypeTypeSpec) {
+func (s *PoolDescDefSpec) SetTypes(val []PoolTypeTypeSpec) {
 	s.Types = val
 }
 
 // SetTerms sets the value of Terms.
-func (s *PoolDescriptionDefSpec) SetTerms(val []PoolTermTermSpec) {
+func (s *PoolDescDefSpec) SetTerms(val []PoolTermTermSpec) {
 	s.Terms = val
 }
 
 // Changes applied atomically to a Pool Description.
 // Ref: #/components/schemas/Pool.EditDescriptionRequest
 type PoolEditDescriptionRequest struct {
-	Decl    OptAnyDescDeclSpec        `json:"decl"`
-	Imports []AnyDescImportSpec       `json:"imports"`
-	Def     OptPoolDescriptionDefSpec `json:"def"`
+	Decl OptAnyDescDeclSpec `json:"decl"`
+	Def  OptPoolDescDefSpec `json:"def"`
 }
 
 // GetDecl returns the value of Decl.
@@ -1144,13 +1200,8 @@ func (s *PoolEditDescriptionRequest) GetDecl() OptAnyDescDeclSpec {
 	return s.Decl
 }
 
-// GetImports returns the value of Imports.
-func (s *PoolEditDescriptionRequest) GetImports() []AnyDescImportSpec {
-	return s.Imports
-}
-
 // GetDef returns the value of Def.
-func (s *PoolEditDescriptionRequest) GetDef() OptPoolDescriptionDefSpec {
+func (s *PoolEditDescriptionRequest) GetDef() OptPoolDescDefSpec {
 	return s.Def
 }
 
@@ -1159,13 +1210,8 @@ func (s *PoolEditDescriptionRequest) SetDecl(val OptAnyDescDeclSpec) {
 	s.Decl = val
 }
 
-// SetImports sets the value of Imports.
-func (s *PoolEditDescriptionRequest) SetImports(val []AnyDescImportSpec) {
-	s.Imports = val
-}
-
 // SetDef sets the value of Def.
-func (s *PoolEditDescriptionRequest) SetDef(val OptPoolDescriptionDefSpec) {
+func (s *PoolEditDescriptionRequest) SetDef(val OptPoolDescDefSpec) {
 	s.Def = val
 }
 
@@ -3069,39 +3115,38 @@ func (s *ProcDecSpec) SetAssetVars(val []AnyTermVarSpec) {
 	s.AssetVars = val
 }
 
-// Changes applied atomically to a Proc Description definition.
-// Ref: #/components/schemas/Proc.DescriptionDefSpec
-type ProcDescriptionDefSpec struct {
+// Proc-specific batch of Type and Term changes.
+// Ref: #/components/schemas/Proc.Desc.DefSpec
+type ProcDescDefSpec struct {
 	Types []ProcTypeTypeSpec `json:"types"`
 	Terms []ProcTermTermSpec `json:"terms"`
 }
 
 // GetTypes returns the value of Types.
-func (s *ProcDescriptionDefSpec) GetTypes() []ProcTypeTypeSpec {
+func (s *ProcDescDefSpec) GetTypes() []ProcTypeTypeSpec {
 	return s.Types
 }
 
 // GetTerms returns the value of Terms.
-func (s *ProcDescriptionDefSpec) GetTerms() []ProcTermTermSpec {
+func (s *ProcDescDefSpec) GetTerms() []ProcTermTermSpec {
 	return s.Terms
 }
 
 // SetTypes sets the value of Types.
-func (s *ProcDescriptionDefSpec) SetTypes(val []ProcTypeTypeSpec) {
+func (s *ProcDescDefSpec) SetTypes(val []ProcTypeTypeSpec) {
 	s.Types = val
 }
 
 // SetTerms sets the value of Terms.
-func (s *ProcDescriptionDefSpec) SetTerms(val []ProcTermTermSpec) {
+func (s *ProcDescDefSpec) SetTerms(val []ProcTermTermSpec) {
 	s.Terms = val
 }
 
 // Changes applied atomically to a Proc Description.
 // Ref: #/components/schemas/Proc.EditDescriptionRequest
 type ProcEditDescriptionRequest struct {
-	Decl    OptAnyDescDeclSpec        `json:"decl"`
-	Imports []AnyDescImportSpec       `json:"imports"`
-	Def     OptProcDescriptionDefSpec `json:"def"`
+	Decl OptAnyDescDeclSpec `json:"decl"`
+	Def  OptProcDescDefSpec `json:"def"`
 }
 
 // GetDecl returns the value of Decl.
@@ -3109,13 +3154,8 @@ func (s *ProcEditDescriptionRequest) GetDecl() OptAnyDescDeclSpec {
 	return s.Decl
 }
 
-// GetImports returns the value of Imports.
-func (s *ProcEditDescriptionRequest) GetImports() []AnyDescImportSpec {
-	return s.Imports
-}
-
 // GetDef returns the value of Def.
-func (s *ProcEditDescriptionRequest) GetDef() OptProcDescriptionDefSpec {
+func (s *ProcEditDescriptionRequest) GetDef() OptProcDescDefSpec {
 	return s.Def
 }
 
@@ -3124,13 +3164,8 @@ func (s *ProcEditDescriptionRequest) SetDecl(val OptAnyDescDeclSpec) {
 	s.Decl = val
 }
 
-// SetImports sets the value of Imports.
-func (s *ProcEditDescriptionRequest) SetImports(val []AnyDescImportSpec) {
-	s.Imports = val
-}
-
 // SetDef sets the value of Def.
-func (s *ProcEditDescriptionRequest) SetDef(val OptProcDescriptionDefSpec) {
+func (s *ProcEditDescriptionRequest) SetDef(val OptProcDescDefSpec) {
 	s.Def = val
 }
 

@@ -161,7 +161,7 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 		}
 		target = append(target, impvar.Var{
 			Spec: spec,
-			Rec: impvar.VarRec{ImporterID: root.RootPtr.DescID, ImporteeID: importee.RootPtr.DescID},
+			Rec:  impvar.VarRec{ImporterID: root.RootPtr.DescID, ImporteeID: importee.RootPtr.DescID},
 		})
 	}
 	current, err := s.importRepo.GetVarsByImporterID(ctx, conn, root.RootPtr.DescID)

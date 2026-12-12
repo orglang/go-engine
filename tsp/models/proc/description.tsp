@@ -57,10 +57,9 @@ model EditDescriptionResponse {
 }
 
 namespace Desc {
-
-/** Proc-specific batch of Type and Term changes. */
-model DefSpec {
-  types?: Type.TypeSpec[];
-  terms?: Term.TermSpec[];
-}
+  /** Proc-specific batch of Type and Term changes. */
+  model DefSpec {
+    types?: Type.TypeSpec[];
+    terms?: Term.TermSpec[];
+  }
 }

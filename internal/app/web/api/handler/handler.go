@@ -7,9 +7,11 @@ import (
 	"github.com/samber/do/v2"
 
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
+	pooldescroot "orglang/go-engine/internal/pool/descroot/core"
 	poolterma "orglang/go-engine/internal/pool/descterm/adapter"
 	pooltypea "orglang/go-engine/internal/pool/desctype/adapter"
 	poolexeca "orglang/go-engine/internal/pool/execeval/adapter"
+	procdescroot "orglang/go-engine/internal/proc/descroot/core"
 	procterma "orglang/go-engine/internal/proc/descterm/adapter"
 	proctypea "orglang/go-engine/internal/proc/desctype/adapter"
 	procexeca "orglang/go-engine/internal/proc/execeval/adapter"
@@ -26,12 +28,14 @@ type Handler struct {
 	procexeca.ProcessExecOgenHandler
 	proctypea.ProcessTypeOgenHandler
 	procterma.ProcessTermOgenHandler
+
+	poolDescription pooldescroot.API
+	procDescription procdescroot.API
 }
 
 var _ ogenapi.Handler = (*Handler)(nil)
 
-// New combines the independently wired bounded-context handlers. The embedded
-// interfaces collectively implement every operation in the generated API.
+// New combines the independently wired bounded-context handlers.
 func New(
 	program proga.OgenHandler,
 	poolExec poolexeca.PoolExecOgenHandler,
@@ -40,6 +44,8 @@ func New(
 	processExec procexeca.ProcessExecOgenHandler,
 	processType proctypea.ProcessTypeOgenHandler,
 	processTerm procterma.ProcessTermOgenHandler,
+	poolDescription pooldescroot.API,
+	procDescription procdescroot.API,
 ) *Handler {
 	return &Handler{
 		OgenHandler:            program,
@@ -49,10 +55,12 @@ func New(
 		ProcessExecOgenHandler: processExec,
 		ProcessTypeOgenHandler: processType,
 		ProcessTermOgenHandler: processTerm,
+		poolDescription:        poolDescription,
+		procDescription:        procDescription,
 	}
 }
 
-// NewFromInjector resolves the bounded-context adapters from the application
+// NewFromInjector resolves the bounded-context services from the application
 // container and composes them into the single Ogen handler.
 func NewFromInjector(i do.Injector) (*Handler, error) {
 	program, err := do.Invoke[proga.OgenHandler](i)
@@ -83,15 +91,23 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	return New(program, poolExec, poolType, poolTerm, processExec, processType, processTerm), nil
+	poolDescription, err := do.Invoke[pooldescroot.API](i)
+	if err != nil {
+		return nil, err
+	}
+	procDescription, err := do.Invoke[procdescroot.API](i)
+	if err != nil {
+		return nil, err
+	}
+	return New(program, poolExec, poolType, poolTerm, processExec, processType, processTerm, poolDescription, procDescription), nil
 }
 
-// EditPoolDescription is wired to the Pool Description aggregate controller.
+// EditPoolDescription is implemented in the aggregate HTTP controller.
 func (h *Handler) EditPoolDescription(ctx context.Context, req *ogenapi.PoolEditDescriptionRequest, params ogenapi.EditPoolDescriptionParams) (*ogenapi.PoolEditDescriptionResponse, error) {
-	return nil, errors.New("pool description edit controller is not wired")
+	return nil, errors.New("pool description edit controller is not implemented")
 }
 
-// EditProcDescription is wired to the Process Description aggregate controller.
+// EditProcDescription is implemented in the aggregate HTTP controller.
 func (h *Handler) EditProcDescription(ctx context.Context, req *ogenapi.ProcEditDescriptionRequest, params ogenapi.EditProcDescriptionParams) (*ogenapi.ProcEditDescriptionResponse, error) {
-	return nil, errors.New("process description edit controller is not wired")
+	return nil, errors.New("process description edit controller is not implemented")
 }

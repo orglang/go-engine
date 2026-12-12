@@ -14,12 +14,10 @@ import (
 	poolterm "orglang/go-engine/internal/pool/descterm/core"
 	poolterma "orglang/go-engine/internal/pool/descterm/adapter"
 	poolroot "orglang/go-engine/internal/pool/descroot/core"
-	pooltype "orglang/go-engine/internal/pool/desctype/core"
 	pooltypea "orglang/go-engine/internal/pool/desctype/adapter"
 	procterm "orglang/go-engine/internal/proc/descterm/core"
 	procterma "orglang/go-engine/internal/proc/descterm/adapter"
 	procroot "orglang/go-engine/internal/proc/descroot/core"
-	proctype "orglang/go-engine/internal/proc/desctype/core"
 	proctypea "orglang/go-engine/internal/proc/desctype/adapter"
 )
 
@@ -138,7 +136,3 @@ func procDescSpecFromOgen(req *ogenapi.ProcEditDescriptionRequest, params ogenap
 	return ref, spec, nil
 }
 
-var _ = seqnum.ADT(0)
-var _ = termsig.SigSpec{}
-var _ = pooltype.DefSpec{}
-var _ = proctype.DefSpec{}

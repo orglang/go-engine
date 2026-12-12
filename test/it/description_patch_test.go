@@ -65,7 +65,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 
 		renamedNS := ogenapi.AnyUniqsym("org.test.pool_patch_renamed_" + xid.New().String())
 		renameRequest := &ogenapi.PoolEditDescriptionRequest{}
-		renameRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: renamedNS})
+		renameRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: ogenapi.OptAnyUniqsym{Value: renamedNS, Set: true}})
 		renamed, err := client.EditPoolDescription(t.Context(), renameRequest, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
 			Rn: unchanged.DescPtr.DescRn,
@@ -94,7 +94,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 
 		renamedNS := ogenapi.AnyUniqsym("org.test.proc_patch_renamed_" + xid.New().String())
 		renameRequest := &ogenapi.ProcEditDescriptionRequest{}
-		renameRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: renamedNS})
+		renameRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: ogenapi.OptAnyUniqsym{Value: renamedNS, Set: true}})
 		renamed, err := client.EditProcDescription(t.Context(), renameRequest, ogenapi.EditProcDescriptionParams{
 			Ns: ns,
 			Rn: unchanged.DescPtr.DescRn,
@@ -117,8 +117,8 @@ func poolPatchRequest() *ogenapi.PoolEditDescriptionRequest {
 	typeExpr.SetPoolTypeOneSpec(ogenapi.PoolTypeOneSpec{})
 	var termExpr ogenapi.PoolTermDefinitionSpecSum
 	termExpr.SetPoolTermDefReleaseSpec(ogenapi.PoolTermDefReleaseSpec{CommPh: "y"})
-	var definition ogenapi.OptPoolDescriptionDefSpec
-	definition.SetTo(ogenapi.PoolDescriptionDefSpec{
+	var definition ogenapi.OptPoolDescDefSpec
+	definition.SetTo(ogenapi.PoolDescDefSpec{
 		Types: []ogenapi.PoolTypeTypeSpec{{Decl: typeDecl, Def: &ogenapi.PoolTypeDefSpec{TypeName: "T", Expr: &ogenapi.PoolTypeExprSpec{OneOf: typeExpr}}}},
 		Terms: []ogenapi.PoolTermTermSpec{
 			{TermName: "run", Decl: termDecl},
@@ -140,8 +140,8 @@ func procPatchRequest() *ogenapi.ProcEditDescriptionRequest {
 	typeExpr.SetProcTypeOneSpec(ogenapi.ProcTypeOneSpec{})
 	var termExpr ogenapi.ProcTermDefinitionSpecSum
 	termExpr.SetProcTermDefCloseSpec(ogenapi.ProcTermDefCloseSpec{ContPh: "y"})
-	var definition ogenapi.OptProcDescriptionDefSpec
-	definition.SetTo(ogenapi.ProcDescriptionDefSpec{
+	var definition ogenapi.OptProcDescDefSpec
+	definition.SetTo(ogenapi.ProcDescDefSpec{
 		Types: []ogenapi.ProcTypeTypeSpec{{Decl: typeDecl, Def: &ogenapi.ProcTypeDefSpec{TypeName: "T", TypeExpr: &ogenapi.ProcTypeExprSpec{OneOf: typeExpr}}}},
 		Terms: []ogenapi.ProcTermTermSpec{
 			{TermName: "run", Decl: termDecl},

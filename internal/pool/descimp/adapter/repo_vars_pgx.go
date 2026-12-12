@@ -6,10 +6,10 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
-	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/tx"
 )
@@ -52,21 +52,31 @@ func (dao *importDaoPgx) ReplaceVarRecs(ctx context.Context, conn tx.Conn, impor
 
 func varRecRowToRec(row varRecRow) (descimp.VarRec, error) {
 	importID, err := identity.ConvertFromString(row.ImportID)
-	if err != nil { return descimp.VarRec{}, fmt.Errorf("invalid import identity: %w", err) }
+	if err != nil {
+		return descimp.VarRec{}, fmt.Errorf("invalid import identity: %w", err)
+	}
 	importerID, err := identity.ConvertFromString(row.ImporterDescID)
-	if err != nil { return descimp.VarRec{}, fmt.Errorf("invalid importer Description identity: %w", err) }
+	if err != nil {
+		return descimp.VarRec{}, fmt.Errorf("invalid importer Description identity: %w", err)
+	}
 	importeeID, err := identity.ConvertFromString(row.ImporteeDescID)
-	if err != nil { return descimp.VarRec{}, fmt.Errorf("invalid importee Description identity: %w", err) }
+	if err != nil {
+		return descimp.VarRec{}, fmt.Errorf("invalid importee Description identity: %w", err)
+	}
 	importeeNS, err := uniqsym.ConvertFromString(row.ImporteeDescNS)
-	if err != nil { return descimp.VarRec{}, fmt.Errorf("invalid importee namespace: %w", err) }
+	if err != nil {
+		return descimp.VarRec{}, fmt.Errorf("invalid importee namespace: %w", err)
+	}
 	aliasQN, err := uniqsym.ConvertFromString(row.AliasQN)
-	if err != nil { return descimp.VarRec{}, fmt.Errorf("invalid import alias: %w", err) }
+	if err != nil {
+		return descimp.VarRec{}, fmt.Errorf("invalid import alias: %w", err)
+	}
 	return descimp.VarRec{
-		ImportID: importID,
+		ImportID:    importID,
 		ImporterPtr: descroot.RootPtr{DescID: importerID, DescRN: seqnum.ADT(row.ImporterDescRN)},
 		ImporteePtr: descroot.RootPtr{DescID: importeeID, DescRN: seqnum.ADT(row.ImporteeDescRN)},
-		DescNS: importeeNS,
-		AliasQN: aliasQN,
+		DescNS:      importeeNS,
+		AliasQN:     aliasQN,
 	}, nil
 }
 

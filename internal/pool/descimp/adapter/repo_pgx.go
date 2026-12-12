@@ -74,11 +74,11 @@ func convertVarRecRow(stored importRow, aliasQN uniqsym.ADT) (descimp.VarRec, er
 		return descimp.VarRec{}, fmt.Errorf("invalid stored imported Description namespace: %w", err)
 	}
 	return descimp.VarRec{
-		ImportID: importID,
+		ImportID:    importID,
 		ImporterPtr: descroot.RootPtr{DescID: importerDescID, DescRN: seqnum.ADT(stored.ImporterDescRN)},
 		ImporteePtr: descroot.RootPtr{DescID: importeeDescID, DescRN: seqnum.ADT(stored.ImporteeDescRN)},
-		DescNS: importeeNS,
-		AliasQN: aliasQN,
+		DescNS:      importeeNS,
+		AliasQN:     aliasQN,
 	}, nil
 }
 
@@ -100,6 +100,6 @@ func (dao *importDaoPgx) GetImporteeRootRecByAliasQN(ctx context.Context, conn t
 	}
 	return descroot.RootRec{
 		RootPtr: descroot.RootPtr{DescID: descID, DescRN: seqnum.ADT(stored.DescRN)},
-		DescNS: descNS,
+		DescNS:  descNS,
 	}, nil
 }

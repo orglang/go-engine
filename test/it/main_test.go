@@ -320,5 +320,5 @@ func newTestHarness(t *testing.T) *testHarness {
 		Client:      httpServer.Client(),
 		BaseURL:     "http://engine.test",
 		DatabaseURL: databaseURL,
-}
+	}
 }

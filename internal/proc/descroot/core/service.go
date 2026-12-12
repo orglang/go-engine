@@ -4,41 +4,41 @@ import (
 	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
-	desctype "orglang/go-engine/internal/proc/desctype/core"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
+	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 type service struct {
-	rootRepo descroot.Repo
-	importRepo descimp.Repo
-	typeRepo desctype.TypeRepo
-	typeDecRepo desctype.DecRepo
-	typeSigRepo desctype.SigRepo
-	typeDefRepo desctype.DefRepo
+	rootRepo     descroot.Repo
+	importRepo   descimp.Repo
+	typeRepo     desctype.TypeRepo
+	typeDecRepo  desctype.DecRepo
+	typeSigRepo  desctype.SigRepo
+	typeDefRepo  desctype.DefRepo
 	typeExprRepo desctype.ExprRepo
-	termRepo descterm.TermRepo
-	termDecRepo descterm.DecRepo
-	termSigRepo descterm.SigRepo
-	termDefRepo descterm.DefRepo
+	termRepo     descterm.TermRepo
+	termDecRepo  descterm.DecRepo
+	termSigRepo  descterm.SigRepo
+	termDefRepo  descterm.DefRepo
 	termExprRepo descterm.ExprRepo
-	transactor tx.Transactor
+	transactor   tx.Transactor
 }
 
 // ServiceDeps contains the repositories required to edit one Proc Description.
 type ServiceDeps struct {
-	RootRepo descroot.Repo
-	ImportRepo descimp.Repo
-	TypeRepo desctype.TypeRepo
-	TypeDecRepo desctype.DecRepo
-	TypeSigRepo desctype.SigRepo
-	TypeDefRepo desctype.DefRepo
+	RootRepo     descroot.Repo
+	ImportRepo   descimp.Repo
+	TypeRepo     desctype.TypeRepo
+	TypeDecRepo  desctype.DecRepo
+	TypeSigRepo  desctype.SigRepo
+	TypeDefRepo  desctype.DefRepo
 	TypeExprRepo desctype.ExprRepo
-	TermRepo descterm.TermRepo
-	TermDecRepo descterm.DecRepo
-	TermSigRepo descterm.SigRepo
-	TermDefRepo descterm.DefRepo
+	TermRepo     descterm.TermRepo
+	TermDecRepo  descterm.DecRepo
+	TermSigRepo  descterm.SigRepo
+	TermDefRepo  descterm.DefRepo
 	TermExprRepo descterm.ExprRepo
-	Transactor tx.Transactor
+	Transactor   tx.Transactor
 }
 
 func NewService(deps ServiceDeps) API {

@@ -7,30 +7,30 @@ import (
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	"orglang/go-engine/internal/adt/descroot"
 	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/termvar"
-	"orglang/go-engine/internal/adt/typevar"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
+	"orglang/go-engine/internal/adt/typevar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
-	procdescrootcore "orglang/go-engine/internal/proc/descroot/core"
-	procdescimpa "orglang/go-engine/internal/proc/descimp/adapter"
-	procdescroota "orglang/go-engine/internal/proc/descroot/adapter"
-	procdesctypea "orglang/go-engine/internal/proc/desctype/adapter"
-	procdesctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
-	procdesctype "orglang/go-engine/internal/proc/desctype/core"
-	procdescterm "orglang/go-engine/internal/proc/descterm/core"
-	pooldescrootcore "orglang/go-engine/internal/pool/descroot/core"
 	pooldescimpa "orglang/go-engine/internal/pool/descimp/adapter"
 	pooldescroota "orglang/go-engine/internal/pool/descroot/adapter"
-	pooldesctypea "orglang/go-engine/internal/pool/desctype/adapter"
+	pooldescrootcore "orglang/go-engine/internal/pool/descroot/core"
 	pooldesctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
-	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
+	pooldesctypea "orglang/go-engine/internal/pool/desctype/adapter"
+	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
+	procdescimpa "orglang/go-engine/internal/proc/descimp/adapter"
+	procdescroota "orglang/go-engine/internal/proc/descroot/adapter"
+	procdescrootcore "orglang/go-engine/internal/proc/descroot/core"
+	procdesctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
+	procdescterm "orglang/go-engine/internal/proc/descterm/core"
+	procdesctypea "orglang/go-engine/internal/proc/desctype/adapter"
+	procdesctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
 // TestEditDescriptionAggregate exercises the public core APIs against PostgreSQL.
@@ -48,18 +48,18 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	procTypes := procdesctypea.NewrepoPgx(logger)
 	procTerms := procdesctermadapter.NewRepoPgx(logger)
 	procAPI := procdescrootcore.NewService(procdescrootcore.ServiceDeps{
-		RootRepo: procdescroota.NewDaoPgx(logger),
+		RootRepo:   procdescroota.NewDaoPgx(logger),
 		ImportRepo: procdescimpa.NewDaoPgx(logger),
-		TypeRepo: procTypes, TypeDecRepo: procTypes, TypeSigRepo: procTypes, TypeDefRepo: procTypes, TypeExprRepo: procTypes,
+		TypeRepo:   procTypes, TypeDecRepo: procTypes, TypeSigRepo: procTypes, TypeDefRepo: procTypes, TypeExprRepo: procTypes,
 		TermRepo: procTerms, TermDecRepo: procTerms, TermSigRepo: procTerms, TermDefRepo: procTerms, TermExprRepo: procTerms,
 		Transactor: transactor,
 	})
 	poolTypes := pooldesctypea.NewrepoPgx(logger)
 	poolTerms := pooldesctermadapter.NewRepoPgx(logger)
 	poolAPI := pooldescrootcore.NewService(pooldescrootcore.ServiceDeps{
-		RootRepo: pooldescroota.NewDaoPgx(logger),
+		RootRepo:   pooldescroota.NewDaoPgx(logger),
 		ImportRepo: pooldescimpa.NewDaoPgx(logger),
-		TypeRepo: poolTypes, TypeDecRepo: poolTypes, TypeSigRepo: poolTypes, TypeDefRepo: poolTypes, TypeExprRepo: poolTypes,
+		TypeRepo:   poolTypes, TypeDecRepo: poolTypes, TypeSigRepo: poolTypes, TypeDefRepo: poolTypes, TypeExprRepo: poolTypes,
 		TermRepo: poolTerms, TermDecRepo: poolTerms, TermSigRepo: poolTerms, TermDefRepo: poolTerms, TermExprRepo: poolTerms,
 		Transactor: transactor,
 	})
@@ -207,11 +207,11 @@ func procAggregateUpdatedSpec() procdescrootcore.DescSpec {
 	return procdescrootcore.DescSpec{Def: &procdescrootcore.DefSpec{
 		Types: []procdescrootcore.TypeSpec{{
 			Decl: &typesig.SigSpec{TypeName: symbol.New("T"), Vars: []typevar.VarSpec{{Name: symbol.New("A")}}},
-			Def: &procdesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: procdesctype.DownSpec{Cont: procdesctype.OneSpec{}}},
+			Def:  &procdesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: procdesctype.DownSpec{Cont: procdesctype.OneSpec{}}},
 		}},
 		Terms: []procdescrootcore.TermSpec{{
 			Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("y")}},
-			Def: &procdescterm.DefSpec{TermName: symbol.New("run"), TermExpr: procdescterm.ExprDetachSpec{CommChnlPH: symbol.New("y")}},
+			Def:  &procdescterm.DefSpec{TermName: symbol.New("run"), TermExpr: procdescterm.ExprDetachSpec{CommChnlPH: symbol.New("y")}},
 		}},
 	}}
 }
@@ -220,11 +220,11 @@ func poolAggregateUpdatedSpec() pooldescrootcore.DescSpec {
 	return pooldescrootcore.DescSpec{Def: &pooldescrootcore.DefSpec{
 		Types: []pooldescrootcore.TypeSpec{{
 			Decl: &typesig.SigSpec{TypeName: symbol.New("T"), Vars: []typevar.VarSpec{{Name: symbol.New("A")}}},
-			Def: &pooldesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: pooldesctype.DownSpec{ContExpr: pooldesctype.OneSpec{}}},
+			Def:  &pooldesctype.DefSpec{TypeName: symbol.New("T"), TypeExpr: pooldesctype.DownSpec{ContExpr: pooldesctype.OneSpec{}}},
 		}},
 		Terms: []pooldescrootcore.TermSpec{{
 			Decl: &termsig.SigSpec{TermName: symbol.New("run"), LiabVar: termvar.VarSpec{TypeQN: qualsym.New(symbol.New("T")), ChnlPH: symbol.New("y")}},
-			Def: &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprDetachSpec{CommChnlPH: symbol.New("y")}},
+			Def:  &pooldescterm.DefSpec{TermName: symbol.New("run"), TermExpr: pooldescterm.ExprDetachSpec{CommChnlPH: symbol.New("y")}},
 		}},
 	}}
 }

@@ -7,15 +7,15 @@ import (
 
 	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
-	desccore "orglang/go-engine/internal/pool/descroot/core"
-	desctypecore "orglang/go-engine/internal/pool/desctype/core"
-	desctermcore "orglang/go-engine/internal/pool/descterm/core"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/lib/wp"
 	descimpadapter "orglang/go-engine/internal/pool/descimp/adapter"
 	descrootadapter "orglang/go-engine/internal/pool/descroot/adapter"
+	desccore "orglang/go-engine/internal/pool/descroot/core"
 	descterm "orglang/go-engine/internal/pool/descterm/adapter"
+	desctermcore "orglang/go-engine/internal/pool/descterm/core"
 	desctype "orglang/go-engine/internal/pool/desctype/adapter"
+	desctypecore "orglang/go-engine/internal/pool/desctype/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/adapter"
 	execvar "orglang/go-engine/internal/pool/execvar/adapter"
@@ -44,31 +44,57 @@ var Package = do.Package(
 	}),
 	do.Lazy[desccore.API](func(i do.Injector) (desccore.API, error) {
 		root, err := do.InvokeNamed[descroot.Repo](i, "pool-descroot")
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		imports, err := do.InvokeNamed[descimp.Repo](i, "pool-descimp")
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		typeRepo, err := do.Invoke[desctypecore.TypeRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		typeDec, err := do.Invoke[desctypecore.DecRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		typeSig, err := do.Invoke[desctypecore.SigRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		typeDef, err := do.Invoke[desctypecore.DefRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		typeExpr, err := do.Invoke[desctypecore.ExprRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		termRepo, err := do.Invoke[desctermcore.TermRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		termDec, err := do.Invoke[desctermcore.DecRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		termSig, err := do.Invoke[desctermcore.SigRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		termDef, err := do.Invoke[desctermcore.DefRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		termExpr, err := do.Invoke[desctermcore.ExprRepo](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		transactor, err := do.Invoke[tx.Transactor](i)
-		if err != nil { return nil, err }
+		if err != nil {
+			return nil, err
+		}
 		return desccore.NewService(desccore.ServiceDeps{
 			RootRepo: root, ImportRepo: imports,
 			TypeRepo: typeRepo, TypeDecRepo: typeDec, TypeSigRepo: typeSig, TypeDefRepo: typeDef, TypeExprRepo: typeExpr,

@@ -8,25 +8,25 @@ import (
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 )
 
-// DescSpec independently describes the declaration and definition layers.
+// DescSpec independently describes the shared declaration and Pool-specific definition layers.
 type DescSpec struct {
 	Decl *descroot.DeclSpec
 	Def  *DefSpec
 }
 
-// DefSpec applies the supplied Type and Term facets; nil collections preserve existing facets.
+// DefSpec applies Pool-specific Type and Term changes; nil collections preserve existing facets.
 type DefSpec struct {
 	Types []TypeSpec
 	Terms []TermSpec
 }
 
-// TypeSpec independently updates a Type Declaration and Definition.
+// TypeSpec independently updates a Pool Type Declaration and Definition.
 type TypeSpec struct {
 	Decl *typesig.SigSpec
 	Def  *desctype.DefSpec
 }
 
-// TermSpec independently updates a Term Declaration and Definition.
+// TermSpec independently updates a Pool Term Declaration and Definition.
 type TermSpec struct {
 	Decl *termsig.SigSpec
 	Def  *descterm.DefSpec

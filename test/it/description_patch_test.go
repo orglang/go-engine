@@ -18,7 +18,11 @@ type diagnosticRoundTripper struct {
 }
 
 func (rt diagnosticRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
-	resp, err := rt.base.RoundTrip(req)
+	base := rt.base
+	if base == nil {
+		base = http.DefaultTransport
+	}
+	resp, err := base.RoundTrip(req)
 	if err != nil || resp.StatusCode < http.StatusBadRequest {
 		return resp, err
 	}

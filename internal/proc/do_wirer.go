@@ -5,10 +5,9 @@ import (
 
 	"github.com/samber/do/v2"
 
-	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/lib/tx"
-	impvaradapter "orglang/go-engine/internal/proc/impvar/adapter"
 	descrootadapter "orglang/go-engine/internal/proc/descroot/adapter"
 	desccore "orglang/go-engine/internal/proc/descroot/core"
 	descterm "orglang/go-engine/internal/proc/descterm/adapter"
@@ -17,6 +16,7 @@ import (
 	desctypecore "orglang/go-engine/internal/proc/desctype/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/adapter"
 	execeval "orglang/go-engine/internal/proc/execeval/adapter"
+	impvaradapter "orglang/go-engine/internal/proc/impvar/adapter"
 )
 
 // Package is the process-domain composition boundary. It registers the

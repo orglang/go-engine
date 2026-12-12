@@ -1,7 +1,7 @@
 package core
 
 import (
-	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
@@ -14,7 +14,7 @@ type service struct {
 	defRepo      DefRepo
 	exprRepo     ExprRepo
 	descRootRepo descroot.Repo
-	descImpRepo  descimp.Repo
+	impVarRepo   impvar.Repo
 	typeRepo     desctype.TypeRepo
 	transactor   tx.Transactor
 }
@@ -35,7 +35,7 @@ func NewService(deps ServiceDeps) API {
 	return &service{
 		termRepo: deps.TermRepo, decRepo: deps.DecRepo, sigRepo: deps.SigRepo,
 		defRepo: deps.DefRepo, exprRepo: deps.ExprRepo, descRootRepo: deps.DescRootRepo,
-		descImpRepo: deps.DescImpRepo, typeRepo: deps.TypeRepo, transactor: deps.Transactor,
+		impVarRepo: deps.ImpVarRepo, typeRepo: deps.TypeRepo, transactor: deps.Transactor,
 	}
 }
 

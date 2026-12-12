@@ -1,4 +1,3 @@
-
 import "../../any/identifiers.tsp";
 
 namespace OrgLang.Proc.Type;

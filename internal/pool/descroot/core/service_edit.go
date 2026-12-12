@@ -55,8 +55,8 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 		}
 
 		changed := created || namespaceChanged
-		if spec.Imports != nil {
-			changedImports, err := s.replaceImports(ctx, conn, root, targetNS, spec.Imports)
+		if spec.Decl != nil && spec.Decl.ImpVars != nil {
+			changedImports, err := s.replaceImports(ctx, conn, root, targetNS, spec.Decl.ImpVars)
 			if err != nil {
 				return descroot.RootPtr{}, err
 			}

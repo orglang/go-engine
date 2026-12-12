@@ -18,6 +18,7 @@ import "./models/proc/type/def.tsp";
 import "./models/proc/term/expr.tsp";
 import "./models/proc/term/def.tsp";
 import "./models/proc/term/decl.tsp";
+import "./models/proc/exec/root.tsp";
 import "./models/proc/exec/step.tsp";
 import "./models/pool/type/expr.tsp";
 import "./models/pool/type/decl.tsp";
@@ -25,6 +26,7 @@ import "./models/pool/type/def.tsp";
 import "./models/pool/term/expr.tsp";
 import "./models/pool/term/def.tsp";
 import "./models/pool/term/decl.tsp";
+import "./models/pool/exec/root.tsp";
 import "./models/pool/exec/step.tsp";
 
 using TypeSpec.Http;

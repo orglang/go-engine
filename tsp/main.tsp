@@ -8,6 +8,7 @@ import "./models/any/type/link.tsp";
 import "./models/any/type/var.tsp";
 import "./models/any/exec/root.tsp";
 import "./models/any/desc/root.tsp";
+import "./models/any/imp/var.tsp";
 import "./models/proc/description.tsp";
 import "./models/pool/description.tsp";
 import "./models/any/comm/var.tsp";

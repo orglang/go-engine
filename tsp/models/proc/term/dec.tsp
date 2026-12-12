@@ -3,26 +3,24 @@ import "../../any/desc/root.tsp";
 import "../../any/term/var.tsp";
 import "./def.tsp";
 
-namespace OrgLang.Proc {
-  model DecSpec {
-    term_name: Any.Symbol;
-    liab_var: Any.Term.VarSpec;
-    asset_vars: Any.Term.VarSpec[];
-  }
+namespace OrgLang.Proc.Term;
 
-  model DecSnap {
-    term_id: Any.Identity;
-    desc_ptr: Any.Desc.RootPtr;
-    term_qn: Any.Uniqsym;
-    sig_ck: Any.Contkey;
-  }
+model DecSpec {
+  term_name: Any.Symbol;
+  liab_var: Any.Term.VarSpec;
+  asset_vars: Any.Term.VarSpec[];
 }
 
-namespace OrgLang.Proc.Term {
-  /** A Term declaration and/or definition included in an aggregate edit. */
-  model TermSpec {
-    term_name: Any.Symbol;
-    decl?: DecSpec;
-    def?: DefinitionSpec;
-  }
+model DecSnap {
+  term_id: Any.Identity;
+  desc_ptr: Any.Desc.RootPtr;
+  term_qn: Any.Uniqsym;
+  sig_ck: Any.Contkey;
+}
+
+/** A Term declaration and/or definition included in an aggregate edit. */
+model TermSpec {
+  term_name: Any.Symbol;
+  decl?: DecSpec;
+  def?: DefinitionSpec;
 }

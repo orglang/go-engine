@@ -73,6 +73,24 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, created.DescPtr.DescID, renamed.DescPtr.DescID)
 		require.Equal(t, ogenapi.AnyRevnum(2), renamed.DescPtr.DescRn)
+
+		// Imports are part of the description aggregate and are edited through the API.
+		importerNS := ogenapi.AnyUniqsym("org.test.pool_importer_" + xid.New().String())
+		importRequest := &ogenapi.PoolEditDescriptionRequest{}
+		importRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{
+			ImpVars: []ogenapi.AnyImpVarSpec{{DescNs: renamedNS, AliasName: "shared"}},
+		})
+		imported, err := client.EditPoolDescription(t.Context(), importRequest, ogenapi.EditPoolDescriptionParams{
+			Ns: importerNS, Rn: ogenapi.AnyRevnum(0),
+		})
+		require.NoError(t, err)
+		require.Equal(t, ogenapi.AnyRevnum(1), imported.DescPtr.DescRn)
+
+		unchangedImport, err := client.EditPoolDescription(t.Context(), importRequest, ogenapi.EditPoolDescriptionParams{
+			Ns: importerNS, Rn: imported.DescPtr.DescRn,
+		})
+		require.NoError(t, err)
+		require.Equal(t, imported.DescPtr, unchangedImport.DescPtr)
 	})
 
 	t.Run("process", func(t *testing.T) {
@@ -102,6 +120,24 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, created.DescPtr.DescID, renamed.DescPtr.DescID)
 		require.Equal(t, ogenapi.AnyRevnum(2), renamed.DescPtr.DescRn)
+
+		// Imports are part of the description aggregate and are edited through the API.
+		importerNS := ogenapi.AnyUniqsym("org.test.proc_importer_" + xid.New().String())
+		importRequest := &ogenapi.ProcEditDescriptionRequest{}
+		importRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{
+			ImpVars: []ogenapi.AnyImpVarSpec{{DescNs: renamedNS, AliasName: "shared"}},
+		})
+		imported, err := client.EditProcDescription(t.Context(), importRequest, ogenapi.EditProcDescriptionParams{
+			Ns: importerNS, Rn: ogenapi.AnyRevnum(0),
+		})
+		require.NoError(t, err)
+		require.Equal(t, ogenapi.AnyRevnum(1), imported.DescPtr.DescRn)
+
+		unchangedImport, err := client.EditProcDescription(t.Context(), importRequest, ogenapi.EditProcDescriptionParams{
+			Ns: importerNS, Rn: imported.DescPtr.DescRn,
+		})
+		require.NoError(t, err)
+		require.Equal(t, imported.DescPtr, unchangedImport.DescPtr)
 	})
 }
 

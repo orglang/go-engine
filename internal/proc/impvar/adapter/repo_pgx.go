@@ -15,10 +15,6 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-type bindRow struct {
-	BindID string `db:"bind_id"`
-}
-
 type varRow struct {
 	ImporterDescID string `db:"importer_desc_id"`
 	ImporteeDescID string `db:"importee_desc_id"`
@@ -68,14 +64,15 @@ func (dao *varDAO) UpsertVars(ctx context.Context, conn tx.Conn, importerNS uniq
 		if importerNS == (uniqsym.ADT{}) {
 			aliasQN = uniqsym.New(item.Spec.AliasName)
 		}
-		binding, err := db.QueryOne[bindRow](ctx, conn, upsertImportBindingQuery,
-			uniqsym.ConvertToString(aliasQN), identity.New().String(),
+		aliasQNString := uniqsym.ConvertToString(aliasQN)
+		_, err := conn.Pgx.Exec(ctx, upsertImportBindingQuery,
+			aliasQNString, item.Rec.ImporteeID.String(),
 		)
 		if err != nil {
 			return err
 		}
-		_, err = conn.Pgx.Exec(ctx, upsertImportRecQuery,
-			binding.BindID, item.Rec.ImporterID.String(), item.Rec.ImporteeID.String(),
+		_, err = conn.Pgx.Exec(ctx, upsertImportVarQuery,
+			aliasQNString, item.Rec.ImporterID.String(), item.Rec.ImporteeID.String(),
 		)
 		if err != nil {
 			return err

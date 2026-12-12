@@ -14,6 +14,26 @@ INSERT INTO proc_desc_imports (
 )
 VALUES ($1, $2, $3, $4)
 	`
+	upsertImportBindingQuery = `
+INSERT INTO proc_desc_binds (bind_qn, bind_id, kind)
+VALUES ($1, $2, 4)
+ON CONFLICT (bind_qn) DO UPDATE
+SET bind_qn = EXCLUDED.bind_qn
+RETURNING bind_id
+	`
+	upsertImportRecQuery = `
+INSERT INTO proc_desc_imports (
+	import_id,
+	importer_desc_id,
+	importee_desc_id,
+	importee_desc_rn
+)
+VALUES ($1, $2, $3, $4)
+ON CONFLICT (import_id) DO UPDATE SET
+	importer_desc_id = EXCLUDED.importer_desc_id,
+	importee_desc_id = EXCLUDED.importee_desc_id,
+	importee_desc_rn = EXCLUDED.importee_desc_rn
+	`
 	selectVarRecByAliasQNQuery = `
 SELECT
 	imp.importer_desc_id,
@@ -54,25 +74,4 @@ JOIN proc_desc_binds alias
 WHERE imp.importer_desc_id = $1
 ORDER BY alias.bind_qn
 	`
-	upsertVarRecQuery = `
-WITH binding AS (
-    INSERT INTO proc_desc_binds (bind_qn, bind_id, kind)
-    VALUES ($1, $2, 4)
-    ON CONFLICT (bind_qn) DO UPDATE
-        SET bind_qn = EXCLUDED.bind_qn
-    RETURNING bind_id
-)
-INSERT INTO proc_desc_imports (
-    import_id,
-    importer_desc_id,
-    importee_desc_id,
-    importee_desc_rn
-)
-SELECT binding.bind_id, $3, $4, $5
-FROM binding
-ON CONFLICT (import_id) DO UPDATE SET
-    importer_desc_id = EXCLUDED.importer_desc_id,
-    importee_desc_id = EXCLUDED.importee_desc_id,
-    importee_desc_rn = EXCLUDED.importee_desc_rn
-`
 )

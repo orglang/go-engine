@@ -38,10 +38,10 @@ func poolDecSnapToOgen(snap descterm.DecSnap) *ogenapi.PoolTermDecSnap {
 }
 
 // DefinitionSpecFromOgen converts the Ogen transport model directly to the domain model.
-func DefinitionSpecFromOgen(dto ogenapi.PoolTermDefinitionSpec) (descterm.ExprSpec, error) {
+func DefinitionSpecFromOgen(dto ogenapi.PoolTermDefSpec) (descterm.ExprSpec, error) {
 	sum := dto.OneOf
 	switch sum.Type {
-	case ogenapi.PoolTermDefAcquireSpecPoolTermDefinitionSpecSum:
+	case ogenapi.PoolTermDefAcquireSpecPoolTermDefSpecSum:
 		v := sum.PoolTermDefAcquireSpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
@@ -49,7 +49,7 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolTermDefinitionSpec) (descterm.ExprSp
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprAcquireSpec{CommChnlPH: ph, ContExpr: cont}, err
-	case ogenapi.PoolTermDefAcceptSpecPoolTermDefinitionSpecSum:
+	case ogenapi.PoolTermDefAcceptSpecPoolTermDefSpecSum:
 		v := sum.PoolTermDefAcceptSpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
@@ -57,7 +57,7 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolTermDefinitionSpec) (descterm.ExprSp
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprAcceptSpec{CommChnlPH: ph, ContExpr: cont}, err
-	case ogenapi.PoolTermDefHireSpecPoolTermDefinitionSpecSum:
+	case ogenapi.PoolTermDefHireSpecPoolTermDefSpecSum:
 		v := sum.PoolTermDefHireSpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
@@ -69,7 +69,7 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolTermDefinitionSpec) (descterm.ExprSp
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprHireSpec{CommChnlPH: ph, ProcTermQN: qn, ContExpr: cont}, err
-	case ogenapi.PoolTermDefApplySpecPoolTermDefinitionSpecSum:
+	case ogenapi.PoolTermDefApplySpecPoolTermDefSpecSum:
 		v := sum.PoolTermDefApplySpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
@@ -81,13 +81,13 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolTermDefinitionSpec) (descterm.ExprSp
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprApplySpec{CommChnlPH: ph, ProcTermQN: qn, ContExpr: cont}, err
-	case ogenapi.PoolTermDefReleaseSpecPoolTermDefinitionSpecSum:
+	case ogenapi.PoolTermDefReleaseSpecPoolTermDefSpecSum:
 		ph, err := symbol.ConvertFromString(string(sum.PoolTermDefReleaseSpec.CommPh))
 		return descterm.ExprReleaseSpec{CommChnlPH: ph}, err
-	case ogenapi.PoolTermDefDetachSpecPoolTermDefinitionSpecSum:
+	case ogenapi.PoolTermDefDetachSpecPoolTermDefSpecSum:
 		ph, err := symbol.ConvertFromString(string(sum.PoolTermDefDetachSpec.CommPh))
 		return descterm.ExprDetachSpec{CommChnlPH: ph}, err
-	case ogenapi.PoolTermDefFireSpecPoolTermDefinitionSpecSum:
+	case ogenapi.PoolTermDefFireSpecPoolTermDefSpecSum:
 		v := sum.PoolTermDefFireSpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
@@ -95,7 +95,7 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolTermDefinitionSpec) (descterm.ExprSp
 		}
 		qn, err := uniqsym.ConvertFromString(string(v.ProcQn))
 		return descterm.ExprFireSpec{CommChnlPH: ph, ProcTermQN: qn}, err
-	case ogenapi.PoolTermDefQuitSpecPoolTermDefinitionSpecSum:
+	case ogenapi.PoolTermDefQuitSpecPoolTermDefSpecSum:
 		v := sum.PoolTermDefQuitSpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
@@ -103,7 +103,7 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolTermDefinitionSpec) (descterm.ExprSp
 		}
 		qn, err := uniqsym.ConvertFromString(string(v.ProcQn))
 		return descterm.ExprQuitSpec{CommChnlPH: ph, ProcTermQN: qn}, err
-	case ogenapi.PoolTermDefSpawnSpecPoolTermDefinitionSpecSum:
+	case ogenapi.PoolTermDefSpawnSpecPoolTermDefSpecSum:
 		v := sum.PoolTermDefSpawnSpec
 		qn, err := uniqsym.ConvertFromString(string(v.ProcQn))
 		if err != nil {
@@ -120,7 +120,7 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolTermDefinitionSpec) (descterm.ExprSp
 	}
 }
 
-func definitionSpecFromOgenPtr(dto *ogenapi.PoolTermDefinitionSpec) (descterm.ExprSpec, error) {
+func definitionSpecFromOgenPtr(dto *ogenapi.PoolTermDefSpec) (descterm.ExprSpec, error) {
 	if dto == nil {
 		return nil, nil
 	}
@@ -128,13 +128,13 @@ func definitionSpecFromOgenPtr(dto *ogenapi.PoolTermDefinitionSpec) (descterm.Ex
 }
 
 // DefinitionToOgen converts a domain definition to the Ogen transport model.
-func DefinitionToOgen(spec descterm.DefSpec) (ogenapi.PoolTermDefinitionSpec, error) {
+func DefinitionToOgen(spec descterm.DefSpec) (ogenapi.PoolTermDefSpec, error) {
 	return exprToOgen(spec.TermExpr)
 }
 
-func exprToOgen(spec descterm.ExprSpec) (ogenapi.PoolTermDefinitionSpec, error) {
-	var out ogenapi.PoolTermDefinitionSpec
-	var sum ogenapi.PoolTermDefinitionSpecSum
+func exprToOgen(spec descterm.ExprSpec) (ogenapi.PoolTermDefSpec, error) {
+	var out ogenapi.PoolTermDefSpec
+	var sum ogenapi.PoolTermDefSpecSum
 	switch v := spec.(type) {
 	case descterm.ExprAcquireSpec:
 		cont, err := exprToOgen(v.ContExpr)

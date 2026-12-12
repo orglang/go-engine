@@ -48,7 +48,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 
 	t.Run("pool", func(t *testing.T) {
 		ns := ogenapi.AnyUniqsym("org.test.pool_patch_" + xid.New().String())
-		request := &ogenapi.PoolEditDescriptionRequest{}
+		request := poolPatchRequest()
 		created, err := client.EditPoolDescription(t.Context(), request, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
 			Rn: ogenapi.AnyRevnum(0),
@@ -77,7 +77,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 
 	t.Run("process", func(t *testing.T) {
 		ns := ogenapi.AnyUniqsym("org.test.proc_patch_" + xid.New().String())
-		request := &ogenapi.ProcEditDescriptionRequest{}
+		request := procPatchRequest()
 		created, err := client.EditProcDescription(t.Context(), request, ogenapi.EditProcDescriptionParams{
 			Ns: ns,
 			Rn: ogenapi.AnyRevnum(0),

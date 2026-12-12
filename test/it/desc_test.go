@@ -7,8 +7,8 @@ import (
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
@@ -17,20 +17,20 @@ import (
 	"orglang/go-engine/internal/adt/typevar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
-	pooldescimpa "orglang/go-engine/internal/pool/impvar/adapter"
 	pooldescroota "orglang/go-engine/internal/pool/descroot/adapter"
 	pooldescrootcore "orglang/go-engine/internal/pool/descroot/core"
 	pooldesctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
 	pooldesctypea "orglang/go-engine/internal/pool/desctype/adapter"
 	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
-	procdescimpa "orglang/go-engine/internal/proc/impvar/adapter"
+	pooldescimpa "orglang/go-engine/internal/pool/impvar/adapter"
 	procdescroota "orglang/go-engine/internal/proc/descroot/adapter"
 	procdescrootcore "orglang/go-engine/internal/proc/descroot/core"
 	procdesctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
 	procdesctypea "orglang/go-engine/internal/proc/desctype/adapter"
 	procdesctype "orglang/go-engine/internal/proc/desctype/core"
+	procdescimpa "orglang/go-engine/internal/proc/impvar/adapter"
 )
 
 // TestEditDescriptionAggregate exercises the public core APIs against PostgreSQL.

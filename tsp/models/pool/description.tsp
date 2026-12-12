@@ -43,21 +43,10 @@ model CreateTermDefinitionResponse {
   desc_ptr: Any.Desc.RootPtr;
 }
 
-/** A Type entry changed as part of an atomic Description edit. */
-model EditDescriptionTypeSpec {
-  decl?: Type.SigSpec;
-  def?: Type.DefSpec;
-}
-
-/** A Term entry changed as part of an atomic Description edit. */
-model EditDescriptionTermSpec {
-  decl?: Term.DecSpec;
-  def?: Term.DefinitionSpec;
-}
-
+/** Changes applied atomically to a Pool Description definition. */
 model EditDescriptionDefSpec {
-  types?: EditDescriptionTypeSpec[];
-  terms?: EditDescriptionTermSpec[];
+  types?: Type.TypeSpec[];
+  terms?: Term.TermSpec[];
 }
 
 /** Changes applied atomically to a Pool Description. */

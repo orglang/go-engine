@@ -150,7 +150,7 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 			return false, fmt.Errorf("resolve imported Description %s: %w", uniqsym.ConvertToString(spec.DescNS), err)
 		}
 		if importee.RootPtr.DescID == root.RootPtr.DescID {
-			return false, errors.New("a Description cannot import itself")
+			return false, impvar.ErrSelfReference
 		}
 		nested, err := s.importRepo.GetVarsByImporterID(ctx, conn, importee.RootPtr.DescID)
 		if err != nil {

@@ -2,9 +2,9 @@ import "../any/desc/root.tsp";
 import "../any/identifiers.tsp";
 import "../any/term/var.tsp";
 import "./type/def.tsp";
-import "./type/dec.tsp";
+import "./type/declaration.tsp";
 import "./term/def.tsp";
-import "./term/dec.tsp";
+import "./term/declaration.tsp";
 
 namespace OrgLang.Proc;
 

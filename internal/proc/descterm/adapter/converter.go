@@ -30,8 +30,8 @@ func OgenTermVarToCore(source ogenapi.AnyTermVarSpec) (termvar.VarSpec, error) {
 	return termvar.VarSpec{ChnlPH: channel, TypeQN: typeQN}, nil
 }
 
-func processDecRecToOgen(rec descterm.DecRec) *ogenapi.ProcDecSnap {
-	return &ogenapi.ProcDecSnap{
+func processDecRecToOgen(rec descterm.DecRec) *ogenapi.ProcTermDecSnap {
+	return &ogenapi.ProcTermDecSnap{
 		TermID:  ogenapi.AnyIdentity(identity.ConvertToString(rec.TermID)),
 		DescPtr: processDescPtrToOgen(rec.RootPtr),
 		TermQn:  ogenapi.AnyUniqsym(uniqsym.ConvertToString(rec.TermQN)),

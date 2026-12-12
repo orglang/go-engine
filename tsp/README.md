@@ -51,16 +51,19 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 - `OrgLang.Any.Type` — shared type-link specification
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
-- `OrgLang.Proc` — process declarations and snapshots
-- `OrgLang.Proc.Type` / `OrgLang.Proc.Term` — process type and term expressions; type definitions live in `Proc.Type.DefSpec` / `DefSnap`
-- `OrgLang.Pool` — pool declarations and snapshots, execution snapshots and execution steps
-- `OrgLang.Pool.Type` / `OrgLang.Pool.Term` — pool type and term expressions; type definitions live in `Pool.Type.DefSpec` / `DefSnap`
+- `OrgLang.Proc` — process Description commands and aggregate-edit request/response models
+- `OrgLang.Proc.Exec` — process execution snapshots and steps
+- `OrgLang.Proc.Type` / `OrgLang.Proc.Term` — process type and term declarations, definitions, snapshots, and expressions; term declarations live in `Proc.Term.DecSpec` / `DecSnap`, and type definitions live in `Proc.Type.DefSpec` / `DefSnap`
+- `OrgLang.Pool` — pool Description commands and aggregate-edit request/response models
+- `OrgLang.Pool.Exec` — pool execution snapshots and steps
+- `OrgLang.Pool.Type` / `OrgLang.Pool.Term` — pool type and term declarations, definitions, snapshots, and expressions; term declarations live in `Pool.Term.DecSpec` / `DecSnap`, and type definitions live in `Pool.Type.DefSpec` / `DefSnap`
 
 The service is named `OrgLang Go Engine API`; `Engine` is not repeated as a namespace segment.
 Declaration models use `DecSpec`/`DecSnap`, following the existing Go
-implementation's `termdec` packages and types. Type definitions use
-`Type.DefSpec`/`DefSnap`. Process and pool execution models remain
-grouped in `Proc.Exec` and `Pool.Exec` namespaces.
+implementation's `termdec` packages and types. Both Type and Term declarations
+are grouped under their respective `Type` and `Term` namespaces. Type
+definitions use `Type.DefSpec`/`DefSnap`. Process and pool execution models
+are grouped in `Proc.Exec` and `Pool.Exec` namespaces.
 
 ## Expression polymorphism
 

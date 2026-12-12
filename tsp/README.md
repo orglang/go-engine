@@ -59,7 +59,7 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 - `OrgLang.Pool.Type` / `OrgLang.Pool.Term` — pool type and term declarations, definitions, snapshots, and expressions; term declarations live in `Pool.Term.DecSpec` / `DecSnap`, and type definitions live in `Pool.Type.DefSpec` / `DefSnap`
 
 The service is named `OrgLang Go Engine API`; `Engine` is not repeated as a namespace segment.
-Declaration models use `DecSpec`/`DecSnap`, following the existing Go
+Declaration source files use the concise `decl.tsp` name; execution snapshots use `snap.tsp`. Model identifiers remain `DecSpec`/`DecSnap`, following the existing Go
 implementation's `termdec` packages and types. Both Type and Term declarations
 are grouped under their respective `Type` and `Term` namespaces. Type
 definitions use `Type.DefSpec`/`DefSnap`. Process and pool execution models

@@ -12,16 +12,16 @@ namespace OrgLang.Proc {
   }
 }
 
-namespace OrgLang.Proc.Term;
+namespace OrgLang.Proc.Term {
+  model DecSpec {
+    term_name: Any.Symbol;
+    liab_var: Any.Term.VarSpec;
+    asset_vars: Any.Term.VarSpec[];
+  }
 
-model DecSpec {
-  term_name: Any.Symbol;
-  liab_var: Any.Term.VarSpec;
-  asset_vars: Any.Term.VarSpec[];
-}
-
-/** A Term declaration and/or definition included in an aggregate edit. */
-model TermSpec {
-  decl?: DecSpec;
-  def?: DefinitionSpec;
+  /** A Term declaration and/or definition included in an aggregate edit. */
+  model TermSpec {
+    decl?: DecSpec;
+    def?: DefinitionSpec;
+  }
 }

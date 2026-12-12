@@ -83,7 +83,8 @@ func poolDescSpecFromOgen(req *ogenapi.PoolEditDescriptionRequest, params ogenap
 				converted.Def = &poolterm.DefSpec{TermName: name, TermExpr: expr}
 			}
 			spec.Def.Terms[i] = converted
-		}	}
+		}
+	}
 	return ref, spec, nil
 }
 
@@ -140,7 +141,8 @@ func procDescSpecFromOgen(req *ogenapi.ProcEditDescriptionRequest, params ogenap
 				converted.Def = &procterm.DefSpec{TermName: name, TermExpr: expr}
 			}
 			spec.Def.Terms[i] = converted
-		}	}
+		}
+	}
 	return ref, spec, nil
 }
 

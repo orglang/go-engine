@@ -159,7 +159,7 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 		if len(nested) != 0 {
 			return false, errors.New("transitive and cyclic Description imports are not supported")
 		}
-		target = append(target, descimp.VarRec{
+		target = append(target, impvar.Var{
 			Spec: spec,
 			Rec: impvar.VarRec{ImporterID: root.RootPtr.DescID, ImporteeID: importee.RootPtr.DescID},
 		})
@@ -401,7 +401,7 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 }
 
 func (s *service) ensureNameDoesNotShadowAlias(ctx context.Context, conn tx.Conn, root descroot.RootRec, name symbol.ADT) error {
-	imports, err := s.importRepo.GetRecsByImporterPtr(ctx, conn, root.RootPtr)
+	imports, err := s.importRepo.GetVarsByImporterID(ctx, conn, root.RootPtr.DescID)
 	if err != nil {
 		return err
 	}

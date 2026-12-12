@@ -7,7 +7,7 @@ import (
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"
@@ -17,14 +17,14 @@ import (
 	"orglang/go-engine/internal/adt/typevar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	dbadapter "orglang/go-engine/internal/lib/db/adapter"
-	pooldescimpa "orglang/go-engine/internal/pool/descimp/adapter"
+	pooldescimpa "orglang/go-engine/internal/pool/impvar/adapter"
 	pooldescroota "orglang/go-engine/internal/pool/descroot/adapter"
 	pooldescrootcore "orglang/go-engine/internal/pool/descroot/core"
 	pooldesctermadapter "orglang/go-engine/internal/pool/descterm/adapter"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
 	pooldesctypea "orglang/go-engine/internal/pool/desctype/adapter"
 	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
-	procdescimpa "orglang/go-engine/internal/proc/descimp/adapter"
+	procdescimpa "orglang/go-engine/internal/proc/impvar/adapter"
 	procdescroota "orglang/go-engine/internal/proc/descroot/adapter"
 	procdescrootcore "orglang/go-engine/internal/proc/descroot/core"
 	procdesctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
@@ -67,11 +67,11 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	testProcDescriptionAggregate(t, procAPI)
 	testPoolDescriptionAggregate(t, poolAPI)
 
-	exerciseDescriptionImports(t, func(ref descroot.RootRef, imports []descimp.VarSpec) (descroot.RootPtr, error) {
-		return procAPI.EditDesc(t.Context(), ref, procdescrootcore.DescSpec{Imports: imports})
+	exerciseDescriptionImports(t, func(ref descroot.RootRef, imports []impvar.VarSpec) (descroot.RootPtr, error) {
+		return procAPI.EditDesc(t.Context(), ref, procdescrootcore.DescSpec{Decl: &descroot.DeclSpec{ImpVars: imports}})
 	})
-	exerciseDescriptionImports(t, func(ref descroot.RootRef, imports []descimp.VarSpec) (descroot.RootPtr, error) {
-		return poolAPI.EditDesc(t.Context(), ref, pooldescrootcore.DescSpec{Imports: imports})
+	exerciseDescriptionImports(t, func(ref descroot.RootRef, imports []impvar.VarSpec) (descroot.RootPtr, error) {
+		return poolAPI.EditDesc(t.Context(), ref, pooldescrootcore.DescSpec{Decl: &descroot.DeclSpec{ImpVars: imports}})
 	})
 }
 
@@ -113,7 +113,7 @@ func testProcDescriptionAggregate(t *testing.T, api procdescrootcore.API) {
 	importerNS, err := uniqsym.ConvertFromString("org.test.proc_importer_" + xid.New().String())
 	require.NoError(t, err)
 	_, err = api.EditDesc(t.Context(), descroot.RootRef{DescNS: importerNS}, procdescrootcore.DescSpec{
-		Imports: []descimp.VarSpec{{DescNS: renamedNS, AliasName: symbol.New("shared")}},
+		Decl: &descroot.DeclSpec{ImpVars: []impvar.VarSpec{{DescNS: renamedNS, AliasName: symbol.New("shared")}}},
 		Def: &procdescrootcore.DefSpec{Terms: []procdescrootcore.TermSpec{{
 			Decl: &termsig.SigSpec{TermName: symbol.New("use"), LiabVar: termvar.VarSpec{
 				TypeQN: qualsym.New(symbol.New("T")).Qualify(symbol.New("shared")),
@@ -162,7 +162,7 @@ func testPoolDescriptionAggregate(t *testing.T, api pooldescrootcore.API) {
 	importerNS, err := uniqsym.ConvertFromString("org.test.pool_importer_" + xid.New().String())
 	require.NoError(t, err)
 	_, err = api.EditDesc(t.Context(), descroot.RootRef{DescNS: importerNS}, pooldescrootcore.DescSpec{
-		Imports: []descimp.VarSpec{{DescNS: renamedNS, AliasName: symbol.New("shared")}},
+		Decl: &descroot.DeclSpec{ImpVars: []impvar.VarSpec{{DescNS: renamedNS, AliasName: symbol.New("shared")}}},
 		Def: &pooldescrootcore.DefSpec{Terms: []pooldescrootcore.TermSpec{{
 			Decl: &termsig.SigSpec{TermName: symbol.New("use"), LiabVar: termvar.VarSpec{
 				TypeQN: qualsym.New(symbol.New("T")).Qualify(symbol.New("shared")),
@@ -231,7 +231,7 @@ func poolAggregateUpdatedSpec() pooldescrootcore.DescSpec {
 
 func exerciseDescriptionImports(
 	t *testing.T,
-	edit func(descroot.RootRef, []descimp.VarSpec) (descroot.RootPtr, error),
+	edit func(descroot.RootRef, []impvar.VarSpec) (descroot.RootPtr, error),
 ) {
 	t.Helper()
 
@@ -249,7 +249,7 @@ func exerciseDescriptionImports(
 	importer, err := edit(descroot.RootRef{DescNS: importerNS}, nil)
 	require.NoError(t, err)
 
-	importSpec := []descimp.VarSpec{{DescNS: sourceNS, AliasName: symbol.New("shared")}}
+	importSpec := []impvar.VarSpec{{DescNS: sourceNS, AliasName: symbol.New("shared")}}
 	importerRef := descroot.RootRef{DescNS: importerNS, DescRN: importer.DescRN}
 	importer, err = edit(importerRef, importSpec)
 	require.NoError(t, err)
@@ -262,7 +262,7 @@ func exerciseDescriptionImports(
 	require.Equal(t, importer.DescRN, unchanged.DescRN)
 
 	// Replacing the import target changes the aggregate revision.
-	replacement := []descimp.VarSpec{{DescNS: otherSourceNS, AliasName: symbol.New("shared")}}
+	replacement := []impvar.VarSpec{{DescNS: otherSourceNS, AliasName: symbol.New("shared")}}
 	importerRef.DescRN = unchanged.DescRN
 	updated, err := edit(importerRef, replacement)
 	require.NoError(t, err)
@@ -272,7 +272,7 @@ func exerciseDescriptionImports(
 	missingNS, err := uniqsym.ConvertFromString("org.test.missing." + xid.New().String())
 	require.NoError(t, err)
 	importerRef.DescRN = updated.DescRN
-	_, err = edit(importerRef, []descimp.VarSpec{{DescNS: missingNS, AliasName: symbol.New("missing")}})
+	_, err = edit(importerRef, []impvar.VarSpec{{DescNS: missingNS, AliasName: symbol.New("missing")}})
 	require.Error(t, err)
 
 	unchanged, err = edit(importerRef, replacement)

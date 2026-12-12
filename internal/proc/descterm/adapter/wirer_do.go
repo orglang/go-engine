@@ -50,7 +50,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		imports, err := do.InvokeNamed[descimp.Repo](i, "proc-descimp")
+		imports, err := do.InvokeNamed[impvar.Repo](i, "proc-impvar")
 		if err != nil {
 			return nil, err
 		}
@@ -64,7 +64,7 @@ var Package = do.Package(
 		}
 		return core.NewService(core.ServiceDeps{
 			TermRepo: term, DecRepo: dec, SigRepo: sig, DefRepo: def, ExprRepo: expr,
-			DescRootRepo: root, DescImpRepo: imports, TypeRepo: types, Transactor: txr,
+			DescRootRepo: root, ImpVarRepo: imports, TypeRepo: types, Transactor: txr,
 		}), nil
 	}),
 	do.Lazy[*controllerOgen](func(i do.Injector) (*controllerOgen, error) {

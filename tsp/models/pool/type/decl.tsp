@@ -10,11 +10,6 @@ model SigSpec {
   vars: Any.Type.VarSpec[];
 }
 
-/** A Type declaration and/or definition included in an aggregate edit. */
-model TypeSpec {
-  decl?: SigSpec;
-  def?: DefSpec;
-}
 
 model DecSnap {
   type_id: Any.Identity;

@@ -116,15 +116,6 @@ op createDescription(@body source: string): CreatedNoBody;
 op createPoolDescription(
   @body request: Pool.CreateDescriptionRequest,
 ): Created<Pool.CreateDescriptionResponse>;
-/** Atomically edit a Pool Description aggregate using its expected revision. */
-@patch
-@route("/pools/descriptions")
-@extension("x-ogen-operation-group", "Pool")
-op editPoolDescription(
-  @query ns: Any.Uniqsym,
-  @query rn: Any.Revnum,
-  @body request: Pool.EditDescriptionRequest,
-): Ok<Pool.EditDescriptionResponse>;
 /** Add a Type Declaration to an existing Pool Description using its expected revision. */
 @post
 @route("/pools/descriptions/{descId}/type-declarations")
@@ -232,15 +223,6 @@ op stepProcessExecution(
 op createProcDescription(
   @body request: Proc.CreateDescriptionRequest,
 ): Created<Proc.CreateDescriptionResponse>;
-/** Atomically edit a Proc Description aggregate using its expected revision. */
-@patch
-@route("/processes/descriptions")
-@extension("x-ogen-operation-group", "Process")
-op editProcessDescription(
-  @query ns: Any.Uniqsym,
-  @query rn: Any.Revnum,
-  @body request: Proc.EditDescriptionRequest,
-): Ok<Proc.EditDescriptionResponse>;
 /** Add a Type Declaration to an existing Proc Description using its expected revision. */
 @post
 @route("/procs/descriptions/{descId}/type-declarations")

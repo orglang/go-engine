@@ -19,7 +19,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 	t.Run("pool", func(t *testing.T) {
 		ns := ogenapi.AnyUniqsym("org.test.pool_patch_" + xid.New().String())
 		request := poolPatchRequest()
-		created, err := client.EditPoolDescription(t.Context(), renameRequest, ogenapi.EditPoolDescriptionParams{
+		created, err := client.EditPoolDescription(t.Context(), request, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
 			Rn: ogenapi.AnyRevnum(0),
 		})
@@ -36,7 +36,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 		renamedNS := ogenapi.AnyUniqsym("org.test.pool_patch_renamed_" + xid.New().String())
 		renameRequest := &ogenapi.PoolEditDescriptionRequest{}
 		renameRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: renamedNS})
-		renamed, err := client.EditPoolDescription(t.Context(), request, ogenapi.EditPoolDescriptionParams{
+		renamed, err := client.EditPoolDescription(t.Context(), renameRequest, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
 			Rn: unchanged.DescPtr.DescRn,
 		})
@@ -48,7 +48,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 	t.Run("process", func(t *testing.T) {
 		ns := ogenapi.AnyUniqsym("org.test.proc_patch_" + xid.New().String())
 		request := procPatchRequest()
-		created, err := client.EditProcDescription(t.Context(), renameRequest, ogenapi.EditProcDescriptionParams{
+		created, err := client.EditProcDescription(t.Context(), request, ogenapi.EditProcDescriptionParams{
 			Ns: ns,
 			Rn: ogenapi.AnyRevnum(0),
 		})
@@ -65,7 +65,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 		renamedNS := ogenapi.AnyUniqsym("org.test.proc_patch_renamed_" + xid.New().String())
 		renameRequest := &ogenapi.ProcEditDescriptionRequest{}
 		renameRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: renamedNS})
-		renamed, err := client.EditProcDescription(t.Context(), request, ogenapi.EditProcDescriptionParams{
+		renamed, err := client.EditProcDescription(t.Context(), renameRequest, ogenapi.EditProcDescriptionParams{
 			Ns: ns,
 			Rn: unchanged.DescPtr.DescRn,
 		})

@@ -54,7 +54,7 @@ func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		default:
 		}
 
-		if err := s.descRootRepo.TouchPtr(txCtx, conn, rootPtr); err != nil {
+		if err := s.descRootRepo.TouchRec(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
 		nextRootPtr := descroot.RootPtr{DescID: rootPtr.DescID, DescRN: rootPtr.DescRN.Next()}

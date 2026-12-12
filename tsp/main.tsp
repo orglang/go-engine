@@ -4,13 +4,12 @@ import "@typespec/openapi";
 
 import "./models/any/identifiers.tsp";
 import "./models/any/term/var.tsp";
-import "./models/any/type/link.tsp";
 import "./models/any/type/var.tsp";
 import "./models/any/exec/root.tsp";
 import "./models/any/desc/root.tsp";
 import "./models/any/imp/var.tsp";
-import "./models/proc/description.tsp";
-import "./models/pool/description.tsp";
+import "./models/proc/desc/root.tsp";
+import "./models/pool/desc/root.tsp";
 import "./models/any/comm/var.tsp";
 import "./models/any/eval.tsp";
 import "./models/proc/type/expr.tsp";
@@ -19,7 +18,6 @@ import "./models/proc/type/def.tsp";
 import "./models/proc/term/expr.tsp";
 import "./models/proc/term/def.tsp";
 import "./models/proc/term/decl.tsp";
-import "./models/proc/exec/snap.tsp";
 import "./models/proc/exec/step.tsp";
 import "./models/pool/type/expr.tsp";
 import "./models/pool/type/decl.tsp";
@@ -27,7 +25,6 @@ import "./models/pool/type/def.tsp";
 import "./models/pool/term/expr.tsp";
 import "./models/pool/term/def.tsp";
 import "./models/pool/term/decl.tsp";
-import "./models/pool/exec/snap.tsp";
 import "./models/pool/exec/step.tsp";
 
 using TypeSpec.Http;
@@ -310,7 +307,7 @@ op getProcessTypeDefinition(
 op getProcessDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): Ok<Proc.Term.DefinitionSpec>;
+): Ok<Proc.Term.DefSpec>;
 /** Extend a process term Definition using the expected Description revision. */
 @patch
 @route("/processes/{id}/definition")
@@ -318,7 +315,7 @@ op getProcessDefinition(
 op extendProcessDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
-  @body extension: Proc.Term.DefinitionSpec,
+  @body extension: Proc.Term.DefSpec,
 ): Ok<Any.Desc.RootPtr>;
 
 // Pool declarations and executions
@@ -337,7 +334,7 @@ op getPoolAssociatedDeclaration(
 op getPoolDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): Ok<Pool.Term.DefinitionSpec>;
+): Ok<Pool.Term.DefSpec>;
 /** Extend a pool term Definition using the expected Description revision. */
 @patch
 @route("/pools/{id}/definition")
@@ -345,7 +342,7 @@ op getPoolDefinition(
 op extendPoolDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
-  @body extension: Pool.Term.DefinitionSpec,
+  @body extension: Pool.Term.DefSpec,
 ): Ok<Any.Desc.RootPtr>;
 /** List execution identities associated with a pool. */
 @get

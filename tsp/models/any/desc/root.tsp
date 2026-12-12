@@ -1,4 +1,5 @@
 import "../identifiers.tsp";
+import "../imp/var.tsp";
 
 namespace OrgLang.Any.Desc;
 
@@ -10,11 +11,12 @@ model RootPtr {
 
 /** Description namespace declaration. */
 model DeclSpec {
-  desc_ns: Any.Uniqsym;
+  desc_ns?: Any.Uniqsym;
+  imp_vars?: Any.Imp.VarSpec[];
 }
 
-/** Import a Description namespace under a local alias. */
-model ImportSpec {
-  desc_ns: Any.Uniqsym;
-  alias_name: Any.Symbol;
+/** Changes applied atomically to a Description definition. */
+model DefSpec {
+  types?: Type.TypeSpec[];
+  terms?: Term.TermSpec[];
 }

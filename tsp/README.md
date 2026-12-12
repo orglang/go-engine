@@ -48,7 +48,6 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 - `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
 - `OrgLang.Any.Exec` — shared execution aggregate root identity and revision (`RootRef`)
 - `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`)
-- `OrgLang.Any.Type` — shared type-link specification
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
 - `OrgLang.Proc` — process Description commands and aggregate-edit request/response models
@@ -59,11 +58,7 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 - `OrgLang.Pool.Type` / `OrgLang.Pool.Term` — pool type and term declarations, definitions, snapshots, and expressions; term declarations live in `Pool.Term.DecSpec` / `DecSnap`, and type definitions live in `Pool.Type.DefSpec` / `DefSnap`
 
 The service is named `OrgLang Go Engine API`; `Engine` is not repeated as a namespace segment.
-Declaration source files use the concise `decl.tsp` name; execution snapshots use `snap.tsp`. Model identifiers remain `DecSpec`/`DecSnap`, following the existing Go
-implementation's `termdec` packages and types. Both Type and Term declarations
-are grouped under their respective `Type` and `Term` namespaces. Type
-definitions use `Type.DefSpec`/`DefSnap`. Process and pool execution models
-are grouped in `Proc.Exec` and `Pool.Exec` namespaces.
+Description aggregate models live in `proc/desc/root.tsp` and `pool/desc/root.tsp`; execution root models (including `ExecSnap`) live in `exec/root.tsp`, with step requests in `exec/step.tsp`. Declaration source files use `decl.tsp`; model identifiers remain `DecSpec`/`DecSnap`. Both Type and Term declarations are grouped under their respective namespaces. Type definitions use `Type.DefSpec`/`DefSnap`, and declarative term expressions use `Term.DefSpec`.
 
 ## Expression polymorphism
 
@@ -115,7 +110,7 @@ Initial Term Definitions are created through the Description-scoped routes:
 - `POST /api/v1/pools/descriptions/{descId}/term-definitions?rn={descRn}`
 
 The request identifies an existing `term_id` and carries the matching
-`Proc.Term.DefinitionSpec` or `Pool.Term.DefinitionSpec`. Creation is allowed
+`Proc.Term.DefSpec` or `Pool.Term.DefSpec`. Creation is allowed
 only when the Term belongs to the supplied Description and has no Definition;
 a duplicate initialization returns `409 Conflict`. The expression tree,
 root-expression attachment, and Description revision increment are committed

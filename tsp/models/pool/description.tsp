@@ -4,12 +4,33 @@ import "../any/term/var.tsp";
 import "./type/def.tsp";
 import "./type/dec.tsp";
 import "./term/def.tsp";
+import "./term/dec.tsp";
 namespace OrgLang.Pool;
 model CreateDescriptionRequest {
   desc_ns: Any.Uniqsym;
 }
 model CreateDescriptionResponse {
   desc_ptr: Any.Desc.RootPtr;
+}
+model EditDescriptionRequest {
+  decl?: Any.Desc.DeclSpec;
+  imports?: Any.Desc.ImportSpec[];
+  def?: EditDescriptionDefSpec;
+}
+model EditDescriptionResponse {
+  desc_ptr: Any.Desc.RootPtr;
+}
+model EditDescriptionDefSpec {
+  types?: EditDescriptionTypeSpec[];
+  terms?: EditDescriptionTermSpec[];
+}
+model EditDescriptionTypeSpec {
+  decl?: Type.SigSpec;
+  def?: Type.DefSpec;
+}
+model EditDescriptionTermSpec {
+  decl?: DecSpec;
+  def?: Term.DefinitionSpec;
 }
 model CreateTypeDeclarationRequest {
   spec: Type.SigSpec;
@@ -34,7 +55,6 @@ model CreateTermDeclarationResponse {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
-// A term can be created through either a declaration or a definition, in either order.
 model CreateTermDefinitionRequest {
   term_name: Any.Symbol;
   spec: Term.DefinitionSpec;

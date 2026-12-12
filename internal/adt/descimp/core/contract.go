@@ -19,5 +19,4 @@ type Repo interface {
 	GetVarRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (VarRec, error)
 	GetVarRecsByImporterPtr(context.Context, tx.Conn, descroot.RootPtr) ([]VarRec, error)
 	ReplaceVarRecs(context.Context, tx.Conn, descroot.RootPtr, []VarRec) error
-	GetImporteeRootRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (descroot.RootRec, error)
 }

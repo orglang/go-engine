@@ -2,7 +2,7 @@ import "../../any/identifiers.tsp";
 import "../../any/desc/root.tsp";
 import "../../any/term/var.tsp";
 
-namespace OrgLang.Pool;
+namespace OrgLang.Pool.Term;
 
 model DecSpec {
   term_name: Any.Symbol;

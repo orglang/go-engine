@@ -5,8 +5,8 @@ import (
 
 	"github.com/samber/do/v2"
 
-	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/lib/tx"
 	"orglang/go-engine/internal/proc/descterm/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"

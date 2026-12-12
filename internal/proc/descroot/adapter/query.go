@@ -31,15 +31,18 @@ WHERE bind.bind_qn = $1::ltree
 	`
 	updateRootNamespaceQuery = `
 UPDATE proc_desc_binds bind
-SET bind_qn = $1::ltree || subpath(
-	bind.bind_qn,
-	nlevel((
-		SELECT root_bind.bind_qn
-		FROM proc_desc_binds root_bind
-		WHERE root_bind.bind_id = $2
-			AND root_bind.kind = 3
-	))
-)
+SET bind_qn = CASE
+	WHEN bind.bind_id = $2 THEN $1::ltree
+	ELSE $1::ltree || subpath(
+		bind.bind_qn,
+		nlevel((
+			SELECT root_bind.bind_qn
+			FROM proc_desc_binds root_bind
+			WHERE root_bind.bind_id = $2
+				AND root_bind.kind = 3
+		))
+	)
+END
 WHERE bind.bind_id IN (
 	SELECT desc_id FROM proc_desc_roots WHERE desc_id = $2
 	UNION SELECT type_id FROM proc_desc_types WHERE desc_id = $2

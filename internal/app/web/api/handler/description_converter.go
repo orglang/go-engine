@@ -51,7 +51,13 @@ func poolDescSpecFromOgen(req *ogenapi.PoolEditDescriptionRequest, params ogenap
 	}
 	if req.Def.IsSet() {
 		def := req.Def.Value
-		spec.Def = &poolroot.DefSpec{Types: make([]poolroot.TypeSpec, len(def.Types)), Terms: make([]poolroot.TermSpec, len(def.Terms))}
+		spec.Def = &poolroot.DefSpec{}
+		if def.Types != nil {
+			spec.Def.Types = make([]poolroot.TypeSpec, len(def.Types))
+		}
+		if def.Terms != nil {
+			spec.Def.Terms = make([]poolroot.TermSpec, len(def.Terms))
+		}
 		for i, item := range def.Types {
 			var converted poolroot.TypeSpec
 			if item.Decl.IsSet() {
@@ -142,7 +148,13 @@ func procDescSpecFromOgen(req *ogenapi.ProcEditDescriptionRequest, params ogenap
 	}
 	if req.Def.IsSet() {
 		def := req.Def.Value
-		spec.Def = &procroot.DefSpec{Types: make([]procroot.TypeSpec, len(def.Types)), Terms: make([]procroot.TermSpec, len(def.Terms))}
+		spec.Def = &procroot.DefSpec{}
+		if def.Types != nil {
+			spec.Def.Types = make([]procroot.TypeSpec, len(def.Types))
+		}
+		if def.Terms != nil {
+			spec.Def.Terms = make([]procroot.TermSpec, len(def.Terms))
+		}
 		for i, item := range def.Types {
 			var converted procroot.TypeSpec
 			if item.Decl.IsSet() {

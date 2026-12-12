@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
@@ -119,9 +119,9 @@ func (s *service) resolveRoot(ctx context.Context, conn tx.Conn, ref descroot.Ro
 	return root, false, nil
 }
 
-func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, specs []descimp.VarSpec) (bool, error) {
+func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroot.RootRec, namespace uniqsym.ADT, specs []impvar.VarSpec) (bool, error) {
 	seen := make(map[string]struct{}, len(specs))
-	target := make([]descimp.VarRec, 0, len(specs))
+	target := make([]impvar.Var, 0, len(specs))
 	for _, spec := range specs {
 		alias := string(spec.AliasName)
 		if alias == "" {
@@ -152,7 +152,7 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 		if importee.RootPtr.DescID == root.RootPtr.DescID {
 			return false, errors.New("a Description cannot import itself")
 		}
-		nested, err := s.importRepo.GetRecsByImporterPtr(ctx, conn, importee.RootPtr)
+		nested, err := s.importRepo.GetVarsByImporterID(ctx, conn, importee.RootPtr.DescID)
 		if err != nil {
 			return false, err
 		}
@@ -160,34 +160,34 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 			return false, errors.New("transitive and cyclic Description imports are not supported")
 		}
 		target = append(target, descimp.VarRec{
-			ImportID: identity.New(), ImporterPtr: root.RootPtr, ImporteePtr: importee.RootPtr,
-			DescNS: importee.DescNS, AliasQN: aliasQN,
+			Spec: spec,
+			Rec: impvar.VarRec{ImporterID: root.RootPtr.DescID, ImporteeID: importee.RootPtr.DescID},
 		})
 	}
-	current, err := s.importRepo.GetRecsByImporterPtr(ctx, conn, root.RootPtr)
+	current, err := s.importRepo.GetVarsByImporterID(ctx, conn, root.RootPtr.DescID)
 	if err != nil {
 		return false, err
 	}
 	if sameImports(current, target) {
 		return false, nil
 	}
-	if err := s.importRepo.UpsertRecs(ctx, conn, target); err != nil {
+	if err := s.importRepo.UpsertVars(ctx, conn, namespace, target); err != nil {
 		return false, err
 	}
 	return true, nil
 }
 
-func sameImports(a, b []descimp.VarRec) bool {
+func sameImports(a, b []impvar.Var) bool {
 	if len(a) != len(b) {
 		return false
 	}
 	byAlias := make(map[string]identity.ADT, len(a))
 	for _, rec := range a {
-		byAlias[uniqsym.ConvertToString(rec.AliasQN)] = rec.ImporteePtr.DescID
+		byAlias[string(rec.Spec.AliasName)] = rec.Rec.ImporteeID
 	}
 	for _, rec := range b {
-		id, ok := byAlias[uniqsym.ConvertToString(rec.AliasQN)]
-		if !ok || id != rec.ImporteePtr.DescID {
+		id, ok := byAlias[string(rec.Spec.AliasName)]
+		if !ok || id != rec.Rec.ImporteeID {
 			return false
 		}
 	}
@@ -366,11 +366,11 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 		scope.DescNS = namespace
 		if qualifier := ref.Qualifier(); qualifier != symbol.Zero {
 			alias := namespace.New(qualifier)
-			importRec, err := s.importRepo.GetRecByAliasQN(ctx, conn, alias)
+			importRec, err := s.importRepo.GetVarByAliasQN(ctx, conn, alias)
 			if err != nil {
 				return termvar.VarRec{}, err
 			}
-			importee, err := s.rootRepo.GetRecByID(ctx, conn, importRec.ImporteePtr.DescID)
+			importee, err := s.rootRepo.GetRecByID(ctx, conn, importRec.Rec.ImporteeID)
 			if err != nil {
 				return termvar.VarRec{}, err
 			}
@@ -406,7 +406,7 @@ func (s *service) ensureNameDoesNotShadowAlias(ctx context.Context, conn tx.Conn
 		return err
 	}
 	for _, item := range imports {
-		if item.AliasQN.Sym() == name {
+		if item.Spec.AliasName == name {
 			return fmt.Errorf("local Type or Term name %q conflicts with an import alias", name)
 		}
 	}

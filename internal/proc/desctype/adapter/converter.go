@@ -190,3 +190,17 @@ func procTypeChoicesToOgen(values map[uniqsym.ADT]desctype.ExprSpec) (map[string
 	}
 	return choices, nil
 }
+
+ 
+// TypeDefinitionSpecFromOgen converts an aggregate Type definition DTO.
+func TypeDefinitionSpecFromOgen(dto ogenapi.ProcTypeDefSpec) (desctype.DefSpec, error) {
+	name, err := symbol.ConvertFromString(string(dto.TypeName))
+	if err != nil {
+		return desctype.DefSpec{}, err
+	}
+	expr, err := procTypeExprFromOgen(dto.TypeExpr)
+	if err != nil {
+		return desctype.DefSpec{}, err
+	}
+	return desctype.DefSpec{TypeName: name, TypeExpr: expr}, nil
+}

@@ -1,10 +1,12 @@
 import "../any/desc/root.tsp";
 import "../any/identifiers.tsp";
-import "../any/term/var.tsp";
 import "./type/def.tsp";
 import "./type/dec.tsp";
 import "./term/def.tsp";
+import "./term/dec.tsp";
+
 namespace OrgLang.Proc;
+
 model CreateDescriptionRequest {
   desc_ns: Any.Uniqsym;
 }
@@ -26,9 +28,7 @@ model CreateTypeDefinitionResponse {
   desc_ptr: Any.Desc.RootPtr;
 }
 model CreateTermDeclarationRequest {
-  term_name: Any.Symbol;
-  liab_var: Any.Term.VarSpec;
-  asset_vars: Any.Term.VarSpec[];
+  spec: Term.DecSpec;
 }
 model CreateTermDeclarationResponse {
   term_id: Any.Identity;
@@ -41,5 +41,32 @@ model CreateTermDefinitionRequest {
 }
 model CreateTermDefinitionResponse {
   term_id: Any.Identity;
+  desc_ptr: Any.Desc.RootPtr;
+}
+
+/** A Type entry changed as part of an atomic Description edit. */
+model EditDescriptionTypeSpec {
+  decl?: Type.SigSpec;
+  def?: Type.DefSpec;
+}
+
+/** A Term entry changed as part of an atomic Description edit. */
+model EditDescriptionTermSpec {
+  decl?: Term.DecSpec;
+  def?: Term.DefinitionSpec;
+}
+
+model EditDescriptionDefSpec {
+  types?: EditDescriptionTypeSpec[];
+  terms?: EditDescriptionTermSpec[];
+}
+
+/** Changes applied atomically to a Proc Description. */
+model EditDescriptionRequest {
+  decl?: Any.Desc.DeclSpec;
+  imports?: Any.Desc.ImportSpec[];
+  def?: EditDescriptionDefSpec;
+}
+model EditDescriptionResponse {
   desc_ptr: Any.Desc.RootPtr;
 }

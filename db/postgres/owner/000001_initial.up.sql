@@ -11,10 +11,9 @@ CREATE TABLE pool_desc_binds (
     kind smallint NOT NULL
 );
 
-CREATE TABLE pool_desc_imports (
-    import_id varchar PRIMARY KEY,
+CREATE TABLE pool_desc_imp_vars (
+    bind_qn ltree PRIMARY KEY REFERENCES pool_desc_binds (bind_qn),
     importer_desc_id varchar NOT NULL,
-    importee_desc_id varchar NOT NULL,
     importee_desc_rn bigint NOT NULL
 );
 
@@ -121,10 +120,9 @@ CREATE TABLE proc_desc_binds (
     kind smallint NOT NULL
 );
 
-CREATE TABLE proc_desc_imports (
-    import_id varchar PRIMARY KEY,
+CREATE TABLE proc_desc_imp_vars (
+    bind_qn ltree PRIMARY KEY REFERENCES proc_desc_binds (bind_qn),
     importer_desc_id varchar NOT NULL,
-    importee_desc_id varchar NOT NULL,
     importee_desc_rn bigint NOT NULL
 );
 

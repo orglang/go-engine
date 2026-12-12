@@ -58,7 +58,7 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 - `OrgLang.Pool.Type` / `OrgLang.Pool.Term` — pool type and term declarations, definitions, snapshots, and expressions; term declarations live in `Pool.Term.DecSpec` / `DecSnap`, and type definitions live in `Pool.Type.DefSpec` / `DefSnap`
 
 The service is named `OrgLang Go Engine API`; `Engine` is not repeated as a namespace segment.
-Description aggregate models live in `proc/desc/root.tsp` and `pool/desc/root.tsp`; execution root models (including `ExecSnap`) live in each context's `exec/root.tsp`, with step requests in `exec/step.tsp`. Declaration source files use `decl.tsp`; model identifiers remain `DecSpec`/`DecSnap`. `TypeSpec`, the aggregate Type declaration/definition change model, is defined in each context's `type/spec.tsp`; `type/decl.tsp` contains `SigSpec` and `DecSnap`. Both Type and Term declarations are grouped under their respective namespaces. Type definitions use `Type.DefSpec`/`DefSnap`, and declarative term expressions use `Term.DefSpec`.
+Description aggregate models live in `proc/desc/root.tsp` and `pool/desc/root.tsp`; execution root models (including `ExecSnap`) live in each context's `exec/root.tsp`, with step requests in `exec/step.tsp`. Declaration source files use `decl.tsp`; model identifiers remain `DecSpec`/`DecSnap`. `TypeSpec`, the aggregate Type declaration/definition change model, is defined in `proc/type.tsp` and `pool/type.tsp`, beside the corresponding `type/` directories; `type/decl.tsp` contains `SigSpec` and `DecSnap`. Both Type and Term declarations are grouped under their respective namespaces. Type definitions use `Type.DefSpec`/`DefSnap`, and declarative term expressions use `Term.DefSpec`.
 
 ## Expression polymorphism
 

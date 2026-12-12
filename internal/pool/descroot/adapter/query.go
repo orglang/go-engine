@@ -30,25 +30,27 @@ JOIN pool_desc_binds bind
 WHERE bind.bind_qn = $1::ltree
 	`
 	updateRootNamespaceQuery = `
-UPDATE pool_desc_binds bind
+WITH root_namespace AS (
+	SELECT bind_qn
+	FROM pool_desc_binds
+	WHERE bind_id = $2 AND kind = 3
+),
+affected_bindings AS (
+	SELECT desc_id AS bind_id FROM pool_desc_roots WHERE desc_id = $2
+	UNION
+	SELECT type_id FROM pool_desc_types WHERE desc_id = $2
+	UNION
+	SELECT term_id FROM pool_desc_terms WHERE desc_id = $2
+	UNION
+	SELECT import_id FROM pool_desc_imports WHERE importer_desc_id = $2
+)
+UPDATE pool_desc_binds AS bind
 SET bind_qn = CASE
 	WHEN bind.bind_id = $2 THEN $1::ltree
-	ELSE $1::ltree || subpath(
-		bind.bind_qn,
-		nlevel((
-			SELECT root_bind.bind_qn
-			FROM pool_desc_binds root_bind
-			WHERE root_bind.bind_id = $2
-				AND root_bind.kind = 3
-		))
-	)
+	ELSE $1::ltree || subpath(bind.bind_qn, nlevel(root_namespace.bind_qn))
 END
-WHERE bind.bind_id IN (
-	SELECT desc_id FROM pool_desc_roots WHERE desc_id = $2
-	UNION SELECT type_id FROM pool_desc_types WHERE desc_id = $2
-	UNION SELECT term_id FROM pool_desc_terms WHERE desc_id = $2
-	UNION SELECT import_id FROM pool_desc_imports WHERE importer_desc_id = $2
-)
+FROM root_namespace, affected_bindings
+WHERE bind.bind_id = affected_bindings.bind_id
 	`
 	touchRootRefQuery = `
 UPDATE pool_desc_roots

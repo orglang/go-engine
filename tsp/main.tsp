@@ -118,10 +118,10 @@ op createPoolDescription(
 ): Created<Pool.CreateDescriptionResponse>;
 /** Atomically edit a Pool Description aggregate using its expected revision. */
 @patch
-@route("/pools/descriptions/{descNs}")
+@route("/pools/descriptions")
 @extension("x-ogen-operation-group", "Pool")
 op editPoolDescription(
-  @path descNs: Any.Uniqsym,
+  @query ns: Any.Uniqsym,
   @query rn: Any.Revnum,
   @body request: Pool.EditDescriptionRequest,
 ): Ok<Pool.EditDescriptionResponse>;
@@ -234,10 +234,10 @@ op createProcDescription(
 ): Created<Proc.CreateDescriptionResponse>;
 /** Atomically edit a Proc Description aggregate using its expected revision. */
 @patch
-@route("/procs/descriptions/{descNs}")
+@route("/processes/descriptions")
 @extension("x-ogen-operation-group", "Process")
 op editProcDescription(
-  @path descNs: Any.Uniqsym,
+  @query ns: Any.Uniqsym,
   @query rn: Any.Revnum,
   @body request: Proc.EditDescriptionRequest,
 ): Ok<Proc.EditDescriptionResponse>;

@@ -3,7 +3,7 @@ import "../../any/identifiers.tsp";
 import "../../any/term/var.tsp";
 import "../type/def.tsp";
 import "../type/decl.tsp";
-import "../type/spec.tsp";
+import "../type.tsp";
 import "../term/def.tsp";
 import "../term/decl.tsp";
 

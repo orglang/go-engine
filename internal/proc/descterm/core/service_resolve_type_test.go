@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/qualsym"
@@ -13,28 +13,24 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-type resolveDescImpRepo struct {
+type resolveImpVarRepo struct {
 	aliasQN      uniqsym.ADT
 	importeeRoot descroot.RootRec
 }
 
-func (resolveDescImpRepo) AddRec(context.Context, tx.Conn, descimp.VarRec) error {
-	panic("unexpected AddRec")
-}
-
-func (r resolveDescImpRepo) GetRecByAliasQN(_ context.Context, _ tx.Conn, aliasQN uniqsym.ADT) (descimp.VarRec, error) {
+func (r resolveImpVarRepo) GetVarByAliasQN(_ context.Context, _ tx.Conn, aliasQN uniqsym.ADT) (impvar.Var, error) {
 	if aliasQN.Equal(r.aliasQN) {
-		return descimp.VarRec{ImporteePtr: r.importeeRoot.RootPtr}, nil
+		return impvar.Var{Rec: impvar.VarRec{ImporteeID: r.importeeRoot.RootPtr.DescID}}, nil
 	}
-	return descimp.VarRec{}, descimp.ErrDoesNotExist
+	return impvar.Var{}, impvar.ErrDoesNotExist
 }
 
-func (resolveDescImpRepo) GetRecsByImporterPtr(context.Context, tx.Conn, descroot.RootPtr) ([]descimp.VarRec, error) {
-	panic("unexpected GetRecsByImporterPtr")
+func (resolveImpVarRepo) GetVarsByImporterID(context.Context, tx.Conn, identity.ADT) ([]impvar.Var, error) {
+	panic("unexpected GetVarsByImporterID")
 }
 
-func (resolveDescImpRepo) UpsertRecs(context.Context, tx.Conn, []descimp.VarRec) error {
-	panic("unexpected UpsertRecs")
+func (resolveImpVarRepo) UpsertVars(context.Context, tx.Conn, uniqsym.ADT, []impvar.Var) error {
+	panic("unexpected UpsertVars")
 }
 
 type resolveDescRootRepo struct {
@@ -61,7 +57,7 @@ func TestResolveDescRoots(t *testing.T) {
 	root := descroot.RootRec{RootPtr: descroot.New(), DescNS: consumerNS}
 	importee := descroot.RootRec{RootPtr: descroot.New(), DescNS: importeeNS}
 	aliasQN := consumerNS.New("shared")
-	svc := service{descImpRepo: resolveDescImpRepo{aliasQN: aliasQN, importeeRoot: importee}, descRootRepo: resolveDescRootRepo{root: importee}}
+	svc := service{impVarRepo: resolveImpVarRepo{aliasQN: aliasQN, importeeRoot: importee}, descRootRepo: resolveDescRootRepo{root: importee}}
 
 	importedQN := qualsym.New(symbol.New("Provider")).Qualify(symbol.New("shared"))
 	localRef := qualsym.New(symbol.New("Local"))

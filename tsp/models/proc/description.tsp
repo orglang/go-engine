@@ -56,7 +56,7 @@ model EditDescriptionResponse {
   desc_ptr: Any.Desc.RootPtr;
 }
 
-namespace OrgLang.Proc.Desc {
+namespace Desc {
 
 /** Proc-specific batch of Type and Term changes. */
 model DefSpec {

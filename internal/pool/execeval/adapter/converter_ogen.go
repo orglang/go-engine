@@ -14,7 +14,7 @@ import (
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 )
 
-func poolStepSpecFromOgen(dto *ogenapi.PoolStepSpec) (execstep.StepSpec, error) {
+func poolStepSpecFromOgen(dto *ogenapi.PoolExecStepSpec) (execstep.StepSpec, error) {
 	if dto == nil {
 		return execstep.StepSpec{}, errors.New("pool execution step request is required")
 	}

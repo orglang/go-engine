@@ -3,7 +3,7 @@ package handler
 import (
 	"fmt"
 
-	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
@@ -36,7 +36,10 @@ func poolDescSpecFromOgen(req *ogenapi.PoolEditDescriptionRequest, params ogenap
 		spec.Decl = &descroot.DeclSpec{DescNS: declNS}
 	}
 	if req.Imports != nil {
-		spec.Imports = make([]descimp.VarSpec, len(req.Imports))
+		if spec.Decl == nil {
+			spec.Decl = &descroot.DeclSpec{}
+		}
+		spec.Decl.ImpVars = make([]impvar.VarSpec, len(req.Imports))
 		for i, item := range req.Imports {
 			importNS, err := uniqsym.ConvertFromString(string(item.DescNs))
 			if err != nil {
@@ -46,7 +49,7 @@ func poolDescSpecFromOgen(req *ogenapi.PoolEditDescriptionRequest, params ogenap
 			if err != nil {
 				return ref, spec, fmt.Errorf("imports[%d].alias_name: %w", i, err)
 			}
-			spec.Imports[i] = descimp.VarSpec{DescNS: importNS, AliasName: alias}
+			spec.Decl.ImpVars[i] = impvar.VarSpec{DescNS: importNS, AliasName: alias}
 		}
 	}
 	if req.Def.IsSet() {

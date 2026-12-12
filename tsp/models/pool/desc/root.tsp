@@ -39,7 +39,7 @@ model CreateTermDeclarationResponse {
 }
 model CreateTermDefinitionRequest {
   term_name: Any.Symbol;
-  spec: Term.DefinitionSpec;
+  spec: Term.DefSpec;
 }
 model CreateTermDefinitionResponse {
   term_id: Any.Identity;

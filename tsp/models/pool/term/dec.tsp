@@ -20,6 +20,7 @@ namespace OrgLang.Pool {
 namespace OrgLang.Pool.Term {
   /** A Term declaration and/or definition included in an aggregate edit. */
   model TermSpec {
+    term_name: Any.Symbol;
     decl?: OrgLang.Pool.DecSpec;
     def?: DefinitionSpec;
   }

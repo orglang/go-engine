@@ -6,6 +6,7 @@ import (
 	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/symbol"
+	"orglang/go-engine/internal/adt/termvar"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -22,10 +23,10 @@ import (
 	proctypea "orglang/go-engine/internal/proc/desctype/adapter"
 )
 
-func poolDescSpecFromOgen(req *ogenapi.PoolEditDescriptionRequest) (descroot.RootRef, poolroot.DescSpec, error) {
-	ns, err := uniqsym.ConvertFromString(string(reqNSPool(req)))
+func poolDescSpecFromOgen(req *ogenapi.PoolEditDescriptionRequest, params ogenapi.EditPoolDescriptionParams) (descroot.RootRef, poolroot.DescSpec, error) {
+	ns, err := uniqsym.ConvertFromString(string(params.Ns))
 	if err != nil { return descroot.RootRef{}, poolroot.DescSpec{}, err }
-	ref := descroot.RootRef{DescNS: ns}
+	ref := descroot.RootRef{DescNS: ns, DescRN: seqnum.ADT(params.Rn)}
 	spec := poolroot.DescSpec{}
 	if req.Decl.IsSet() {
 		declNS, err := uniqsym.ConvertFromString(string(req.Decl.Value.DescNs))
@@ -66,7 +67,7 @@ func poolDescSpecFromOgen(req *ogenapi.PoolEditDescriptionRequest) (descroot.Roo
 			if err != nil { return ref, spec, fmt.Errorf("terms[%d].decl.term_name: %w", i, err) }
 			liability, err := poolterma.OgenTermVarToCore(dto.LiabVar)
 			if err != nil { return ref, spec, fmt.Errorf("terms[%d].decl.liab_var: %w", i, err) }
-			assets := make([]termvarSpec, len(dto.AssetVars))
+			assets := make([]termvar.VarSpec, len(dto.AssetVars))
 			for j, asset := range dto.AssetVars {
 				assets[j], err = poolterma.OgenTermVarToCore(asset)
 				if err != nil { return ref, spec, fmt.Errorf("terms[%d].decl.asset_vars[%d]: %w", i, j, err) }
@@ -84,10 +85,10 @@ func poolDescSpecFromOgen(req *ogenapi.PoolEditDescriptionRequest) (descroot.Roo
 	return ref, spec, nil
 }
 
-func procDescSpecFromOgen(req *ogenapi.ProcEditDescriptionRequest) (descroot.RootRef, procroot.DescSpec, error) {
-	ns, err := uniqsym.ConvertFromString(string(req.NsValueForAdapter()))
+func procDescSpecFromOgen(req *ogenapi.ProcEditDescriptionRequest, params ogenapi.EditProcDescriptionParams) (descroot.RootRef, procroot.DescSpec, error) {
+	ns, err := uniqsym.ConvertFromString(string(params.Ns))
 	if err != nil { return descroot.RootRef{}, procroot.DescSpec{}, err }
-	ref := descroot.RootRef{DescNS: ns}
+	ref := descroot.RootRef{DescNS: ns, DescRN: seqnum.ADT(params.Rn)}
 	spec := procroot.DescSpec{}
 	if req.Decl.IsSet() {
 		declNS, err := uniqsym.ConvertFromString(string(req.Decl.Value.DescNs))

@@ -1,6 +1,7 @@
 import "../../any/identifiers.tsp";
 import "../../any/desc/root.tsp";
 import "../../any/term/var.tsp";
+import "./def.tsp";
 
 namespace OrgLang.Pool;
 
@@ -16,4 +17,10 @@ model DecSpec {
   term_name: Any.Symbol;
   liab_var: Any.Term.VarSpec;
   asset_vars: Any.Term.VarSpec[];
+}
+
+/** A Term declaration and/or definition included in an aggregate edit. */
+model TermSpec {
+  decl?: DecSpec;
+  def?: DefinitionSpec;
 }

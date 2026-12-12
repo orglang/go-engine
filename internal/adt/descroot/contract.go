@@ -14,5 +14,5 @@ type Repo interface {
 	GetRecByID(context.Context, tx.Conn, identity.ADT) (RootRec, error)
 	GetRecByNS(context.Context, tx.Conn, uniqsym.ADT) (RootRec, error)
 	TouchRec(context.Context, tx.Conn, RootPtr) error
-	UpdateNS(context.Context, tx.Conn, RootPtr, uniqsym.ADT) error
+	UpdateNS(context.Context, tx.Conn, uniqsym.ADT, uniqsym.ADT) error
 }

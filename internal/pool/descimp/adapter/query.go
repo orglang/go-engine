@@ -3,7 +3,7 @@ package adapter
 const (
 	insertImportBindQuery = `
 INSERT INTO pool_desc_binds (bind_qn, bind_id, kind)
-VALUES ($1, $2, 4)
+VALUES ($1, $2, 2)
 	`
 	insertVarRecQuery = `
 INSERT INTO pool_desc_imports (
@@ -16,7 +16,7 @@ VALUES ($1, $2, $3, $4)
 	`
 	upsertImportBindingQuery = `
 INSERT INTO pool_desc_binds (bind_qn, bind_id, kind)
-VALUES ($1, $2, 4)
+VALUES ($1, $2, 2)
 ON CONFLICT (bind_qn) DO UPDATE
 SET bind_qn = EXCLUDED.bind_qn
 RETURNING bind_id
@@ -49,10 +49,10 @@ JOIN pool_desc_roots importee_root
 	ON importee_root.desc_id = imp.importee_desc_id
 JOIN pool_desc_binds importee_bind
 	ON importee_bind.bind_id = importee_root.desc_id
-	AND importee_bind.kind = 3
+	AND importee_bind.kind = 1
 JOIN pool_desc_binds bind
 	ON bind.bind_id = imp.import_id
-	AND bind.kind = 4
+	AND bind.kind = 2
 WHERE bind.bind_qn = $1::ltree
 	`
 	selectVarRecsByImporterQuery = `
@@ -68,9 +68,9 @@ FROM pool_desc_imports imp
 JOIN pool_desc_roots importer ON importer.desc_id = imp.importer_desc_id
 JOIN pool_desc_roots importee_root ON importee_root.desc_id = imp.importee_desc_id
 JOIN pool_desc_binds importee_bind
-	ON importee_bind.bind_id = importee_root.desc_id AND importee_bind.kind = 3
+	ON importee_bind.bind_id = importee_root.desc_id AND importee_bind.kind = 1
 JOIN pool_desc_binds alias
-	ON alias.bind_id = imp.import_id AND alias.kind = 4
+	ON alias.bind_id = imp.import_id AND alias.kind = 2
 WHERE imp.importer_desc_id = $1
 ORDER BY alias.bind_qn
 	`

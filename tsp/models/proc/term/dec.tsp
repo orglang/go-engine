@@ -2,17 +2,19 @@ import "../../any/identifiers.tsp";
 import "../../any/desc/root.tsp";
 import "../../any/term/var.tsp";
 
-namespace OrgLang.Proc.Term;
-
-model DecSpec {
-  term_name: Any.Symbol;
-  liab_var: Any.Term.VarSpec;
-  asset_vars: Any.Term.VarSpec[];
-}
+namespace OrgLang.Proc;
 
 model DecSnap {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
   term_qn: Any.Uniqsym;
   sig_ck: Any.Contkey;
+}
+
+namespace OrgLang.Proc.Term;
+
+model DecSpec {
+  term_name: Any.Symbol;
+  liab_var: Any.Term.VarSpec;
+  asset_vars: Any.Term.VarSpec[];
 }

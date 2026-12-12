@@ -1,9 +1,9 @@
-// Package descroot defines Description aggregate references.
+// Package descroot defines shared Description aggregate models.
 package descroot
 
 import (
-	identity descimp "orglang/go-engine/internal/adt/descimp/core"
-	"orglang/go-engine/internal/adt/identity/core"
+	descimp "orglang/go-engine/internal/adt/descimp/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -22,7 +22,7 @@ type RootPtr struct {
 	DescRN seqnum.ADT
 }
 
-// DeclSpec describes the Description namespace and its imports.
+// DeclSpec describes the shared Description declaration layer.
 // A zero DescNS and nil ImpVars preserve the corresponding current values.
 type DeclSpec struct {
 	DescNS  uniqsym.ADT

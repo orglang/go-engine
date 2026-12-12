@@ -53,6 +53,12 @@ type PoolHandler interface {
 	//
 	// POST /api/v1/pools/descriptions/{descId}/type-definitions
 	CreatePoolTypeDefinition(ctx context.Context, req *PoolCreateTypeDefinitionRequest, params CreatePoolTypeDefinitionParams) (*PoolCreateTypeDefinitionResponse, error)
+	// EditPoolDescription implements editPoolDescription operation.
+	//
+	// Atomically edit a Pool Description aggregate using its expected revision.
+	//
+	// PATCH /api/v1/pools/descriptions
+	EditPoolDescription(ctx context.Context, req *PoolEditDescriptionRequest, params EditPoolDescriptionParams) (*PoolEditDescriptionResponse, error)
 	// ExtendPoolDefinition implements extendPoolDefinition operation.
 	//
 	// Extend a pool term Definition using the expected Description revision.
@@ -141,6 +147,12 @@ type ProcessHandler interface {
 	//
 	// POST /api/v1/procs/descriptions/{descId}/type-definitions
 	CreateProcessTypeDefinition(ctx context.Context, req *ProcCreateTypeDefinitionRequest, params CreateProcessTypeDefinitionParams) (*ProcCreateTypeDefinitionResponse, error)
+	// EditProcDescription implements editProcDescription operation.
+	//
+	// Atomically edit a Proc Description aggregate using its expected revision.
+	//
+	// PATCH /api/v1/processes/descriptions
+	EditProcDescription(ctx context.Context, req *ProcEditDescriptionRequest, params EditProcDescriptionParams) (*ProcEditDescriptionResponse, error)
 	// ExtendProcessDefinition implements extendProcessDefinition operation.
 	//
 	// Extend a process term Definition using the expected Description revision.

@@ -20,9 +20,13 @@ func (s *service) resolveDescRoots(ctx context.Context, conn tx.Conn, root descr
 		scope := root
 		if qualifier := typeQN.Qualifier(); qualifier != symbol.Zero {
 			aliasQN := root.DescNS.New(qualifier)
-			importeeRoot, err := s.descImpRepo.GetImporteeRootRecByAliasQN(ctx, conn, aliasQN)
+			importRec, err := s.impVarRepo.GetVarByAliasQN(ctx, conn, aliasQN)
 			if err != nil {
 				return nil, fmt.Errorf("resolve imported Type alias %s: %w", qualifier, err)
+			}
+			importeeRoot, err := s.descRootRepo.GetRecByID(ctx, conn, importRec.Rec.ImporteeID)
+			if err != nil {
+				return nil, fmt.Errorf("resolve imported Description for alias %s: %w", qualifier, err)
 			}
 			scope = importeeRoot
 		}

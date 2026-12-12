@@ -121,6 +121,24 @@ func (UnimplementedHandler) CreateProcessTypeDefinition(ctx context.Context, req
 	return r, ht.ErrNotImplemented
 }
 
+// EditPoolDescription implements editPoolDescription operation.
+//
+// Atomically edit a Pool Description aggregate using its expected revision.
+//
+// PATCH /api/v1/pools/descriptions
+func (UnimplementedHandler) EditPoolDescription(ctx context.Context, req *PoolEditDescriptionRequest, params EditPoolDescriptionParams) (r *PoolEditDescriptionResponse, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// EditProcDescription implements editProcDescription operation.
+//
+// Atomically edit a Proc Description aggregate using its expected revision.
+//
+// PATCH /api/v1/processes/descriptions
+func (UnimplementedHandler) EditProcDescription(ctx context.Context, req *ProcEditDescriptionRequest, params EditProcDescriptionParams) (r *ProcEditDescriptionResponse, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ExtendPoolDefinition implements extendPoolDefinition operation.
 //
 // Extend a pool term Definition using the expected Description revision.

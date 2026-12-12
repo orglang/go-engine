@@ -4,7 +4,10 @@ import "../any/term/var.tsp";
 import "./type/def.tsp";
 import "./type/dec.tsp";
 import "./term/def.tsp";
+import "./term/dec.tsp";
+
 namespace OrgLang.Proc;
+
 model CreateDescriptionRequest {
   desc_ns: Any.Uniqsym;
 }
@@ -42,4 +45,21 @@ model CreateTermDefinitionRequest {
 model CreateTermDefinitionResponse {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
+}
+
+/** Changes applied atomically to a Proc Description. */
+model EditDescriptionRequest {
+  decl?: Any.Desc.DeclSpec;
+  def?: Desc.DefSpec;
+}
+model EditDescriptionResponse {
+  desc_ptr: Any.Desc.RootPtr;
+}
+
+namespace Desc {
+  /** Proc-specific batch of Type and Term changes. */
+  model DefSpec {
+    types?: Type.TypeSpec[];
+    terms?: Term.TermSpec[];
+  }
 }

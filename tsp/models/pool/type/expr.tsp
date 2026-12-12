@@ -16,7 +16,7 @@ union ExprSpec {
 
 model OneSpec {}
 model LinkSpec {
-  link: OrgLang.Any.Type.LinkSpec;
+  link: Any.Type.LinkSpec;
 }
 model PlusSpec {
   proc_qns: Any.Uniqsym[];

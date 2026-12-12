@@ -25,7 +25,7 @@ type decRow struct {
 }
 
 func (r *repoPgx) SaveDec(ctx context.Context, conn tx.Conn, rec desctype.DecRec) error {
-	tag, err := conn.Pgx.Exec(ctx, `UPDATE pool_desc_types SET sig_ck=$1 WHERE type_id=$2 AND desc_id=$3 AND sig_ck IS NULL`, int64(rec.SigCK), rec.TypeID.String(), rec.DescID.String())
+	tag, err := conn.Pgx.Exec(ctx, `UPDATE pool_desc_types SET sig_ck=$1 WHERE type_id=$2 AND desc_id=$3 `, int64(rec.SigCK), rec.TypeID.String(), rec.DescID.String())
 	if err != nil {
 		return err
 	}
@@ -39,7 +39,7 @@ const selectDecBase = `
 SELECT td.type_id, td.desc_id, dr.desc_rn, db.bind_qn::text AS type_qn, td.sig_ck
 FROM pool_desc_types td
 JOIN pool_desc_roots dr ON dr.desc_id=td.desc_id
-JOIN pool_desc_binds db ON db.bind_id=td.type_id AND db.kind=1
+JOIN pool_desc_binds db ON db.bind_id=td.type_id AND db.kind=3
 `
 
 func (r *repoPgx) GetDecByID(ctx context.Context, conn tx.Conn, id identity.ADT) (desctype.DecRec, error) {

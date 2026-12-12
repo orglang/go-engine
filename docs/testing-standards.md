@@ -17,7 +17,7 @@ Put each test at the lowest level that can prove the behavior reliably. Add test
 - Use real PostgreSQL only when correctness depends on behavior that a unit test or fake cannot faithfully establish: SQL constraints, query semantics, transaction commit/rollback, or concurrency/isolation behavior.
 - Do not add tests merely to prove that PostgreSQL or Ent works, or duplicate unit-test cases against a real database without a distinct risk being covered.
 - Prefer a small number of representative persistence and transaction scenarios over exhaustively repeating domain and conversion cases.
-- Reuse `test/it` and its test utilities; do not introduce another database lifecycle mechanism.
+- Reuse `test/it` and its test utilities; do not introduce another database lifecycle mechanism. Exercise behavior through public APIs; avoid direct repository or SQL access unless the test specifically verifies persistence semantics that the public API cannot expose.
 
 ### End-to-end tests
 

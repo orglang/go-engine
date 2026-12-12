@@ -11,11 +11,11 @@ CREATE TABLE pool_desc_binds (
     kind smallint NOT NULL
 );
 
-CREATE TABLE pool_desc_imports (
-    import_id varchar PRIMARY KEY,
+CREATE TABLE pool_imp_vars (
     importer_desc_id varchar NOT NULL,
     importee_desc_id varchar NOT NULL,
-    importee_desc_rn bigint NOT NULL
+    importee_desc_rn bigint NOT NULL,
+    PRIMARY KEY (importer_desc_id, importee_desc_id)
 );
 
 CREATE INDEX pool_bind_qn_gist_idx ON pool_desc_binds USING GIST (bind_qn);
@@ -121,11 +121,11 @@ CREATE TABLE proc_desc_binds (
     kind smallint NOT NULL
 );
 
-CREATE TABLE proc_desc_imports (
-    import_id varchar PRIMARY KEY,
+CREATE TABLE proc_imp_vars (
     importer_desc_id varchar NOT NULL,
     importee_desc_id varchar NOT NULL,
-    importee_desc_rn bigint NOT NULL
+    importee_desc_rn bigint NOT NULL,
+    PRIMARY KEY (importer_desc_id, importee_desc_id)
 );
 
 CREATE INDEX proc_bind_qn_gist_idx ON proc_desc_binds USING GIST (bind_qn);

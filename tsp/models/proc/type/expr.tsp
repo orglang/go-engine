@@ -17,7 +17,7 @@ union ExprSpec {
 
 model OneSpec {}
 model LinkSpec {
-  link: OrgLang.Any.Type.LinkSpec;
+  link: Any.Type.LinkSpec;
 }
 model TensorSpec {
   val_expr: ExprSpec;

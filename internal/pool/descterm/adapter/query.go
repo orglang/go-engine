@@ -27,7 +27,7 @@ WHERE term_id = $2
 SELECT term.term_id, term.desc_id, root.desc_rn, bind.bind_qn::text AS term_qn, term.sig_ck
 FROM pool_desc_terms AS term
 JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
-JOIN pool_desc_binds AS bind ON bind.bind_id = term.term_id AND bind.kind = 2
+JOIN pool_desc_binds AS bind ON bind.bind_id = term.term_id AND bind.kind = 4
 `
 	selectDecByID   = selectDecBase + `WHERE term.term_id = $1`
 	selectDecByQN   = selectDecBase + `WHERE bind.bind_qn = $1::ltree`
@@ -37,7 +37,7 @@ JOIN pool_desc_binds AS bind ON bind.bind_id = term.term_id AND bind.kind = 2
 SELECT term.term_id, term.desc_id, root.desc_rn, bind.bind_qn::text AS term_qn, term.expr_ck
 FROM pool_desc_terms AS term
 JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
-JOIN pool_desc_binds AS bind ON bind.bind_id = term.term_id AND bind.kind = 2
+JOIN pool_desc_binds AS bind ON bind.bind_id = term.term_id AND bind.kind = 4
 WHERE term.term_id = $1
 `
 
@@ -45,7 +45,7 @@ WHERE term.term_id = $1
 SELECT term.term_id, term.desc_id, root.desc_rn, bind.bind_qn::text AS term_qn, term.sig_ck, term.expr_ck
 FROM pool_desc_terms AS term
 JOIN pool_desc_roots AS root ON root.desc_id = term.desc_id
-JOIN pool_desc_binds AS bind ON bind.bind_id = term.term_id AND bind.kind = 2
+JOIN pool_desc_binds AS bind ON bind.bind_id = term.term_id AND bind.kind = 4
 `
 	selectTermByID = selectTermBase + `WHERE term.term_id = $1`
 	selectTermByQN = selectTermBase + `WHERE bind.bind_qn = $1::ltree`

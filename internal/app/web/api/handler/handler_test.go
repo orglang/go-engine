@@ -18,7 +18,7 @@ func (s *programHandlerStub) CreateDescription(context.Context, ogenapi.CreateDe
 
 func TestHandlerDelegatesToProgramAdapter(t *testing.T) {
 	program := &programHandlerStub{}
-	h := New(program, nil, nil, nil, nil, nil, nil)
+	h := New(program, nil, nil, nil, nil, nil, nil, DescriptionServices{})
 
 	if err := h.CreateDescription(context.Background(), ogenapi.CreateDescriptionReq{}); err != nil {
 		t.Fatalf("CreateDescription() error = %v", err)

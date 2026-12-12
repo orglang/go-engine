@@ -1070,6 +1070,252 @@ func decodeCreateProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r
 	return params, nil
 }
 
+// EditPoolDescriptionParams is parameters of editPoolDescription operation.
+type EditPoolDescriptionParams struct {
+	Ns AnyUniqsym
+	Rn AnyRevnum
+}
+
+func unpackEditPoolDescriptionParams(packed middleware.Parameters) (params EditPoolDescriptionParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "ns",
+			In:   "query",
+		}
+		params.Ns = packed[key].(AnyUniqsym)
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "rn",
+			In:   "query",
+		}
+		params.Rn = packed[key].(AnyRevnum)
+	}
+	return params
+}
+
+func decodeEditPoolDescriptionParams(args [0]string, argsEscaped bool, r *http.Request) (params EditPoolDescriptionParams, _ error) {
+	q := uri.NewQueryDecoder(r.URL.Query())
+	// Decode query: ns.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "ns",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotNsVal string
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToString(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotNsVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Ns = AnyUniqsym(paramsDotNsVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Ns.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "ns",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: rn.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "rn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotRnVal int64
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToInt64(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotRnVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Rn = AnyRevnum(paramsDotRnVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+		} else {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "rn",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// EditProcDescriptionParams is parameters of editProcDescription operation.
+type EditProcDescriptionParams struct {
+	Ns AnyUniqsym
+	Rn AnyRevnum
+}
+
+func unpackEditProcDescriptionParams(packed middleware.Parameters) (params EditProcDescriptionParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "ns",
+			In:   "query",
+		}
+		params.Ns = packed[key].(AnyUniqsym)
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "rn",
+			In:   "query",
+		}
+		params.Rn = packed[key].(AnyRevnum)
+	}
+	return params
+}
+
+func decodeEditProcDescriptionParams(args [0]string, argsEscaped bool, r *http.Request) (params EditProcDescriptionParams, _ error) {
+	q := uri.NewQueryDecoder(r.URL.Query())
+	// Decode query: ns.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "ns",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotNsVal string
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToString(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotNsVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Ns = AnyUniqsym(paramsDotNsVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Ns.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "ns",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: rn.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "rn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotRnVal int64
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToInt64(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotRnVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Rn = AnyRevnum(paramsDotRnVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+		} else {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "rn",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
 // ExtendPoolDefinitionParams is parameters of extendPoolDefinition operation.
 type ExtendPoolDefinitionParams struct {
 	ID AnyIdentity

@@ -24,7 +24,7 @@ func (s *service) CreateDec(ctx context.Context, descRootPtr descroot.RootPtr, s
 	typeQNs = append(typeQNs, spec.LiabVar.TypeQN)
 	var createdTermPtr TermPtr
 	err := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, txConn tx.Conn) error {
-		if err := s.descRootRepo.TouchPtr(txCtx, txConn, descRootPtr); err != nil {
+		if err := s.descRootRepo.TouchRec(txCtx, txConn, descRootPtr); err != nil {
 			return err
 		}
 		descRootRec, err := s.descRootRepo.GetRecByID(txCtx, txConn, descRootPtr.DescID)

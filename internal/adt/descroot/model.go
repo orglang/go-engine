@@ -1,18 +1,32 @@
-// Package descroot defines Description aggregate references.
+// Package descroot defines shared Description aggregate models.
 package descroot
 
 import (
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/impvar"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-// RootPtr identifies a Description aggregate at a specific OCC revision.
-// The reference also guards changes to its namespace and owned Type Definitions.
+// RootRef identifies a Description by namespace and carries the caller's expected OCC revision.
+type RootRef struct {
+	DescNS uniqsym.ADT
+	DescRN seqnum.ADT
+}
+
+// RootPtr identifies a Description aggregate by its stable internal identity at a specific OCC revision.
+// The revision guards changes to the aggregate's declaration and definition contents.
 type RootPtr struct {
 	DescID identity.ADT
 	DescRN seqnum.ADT
+}
+
+// DeclSpec describes the shared Description declaration layer.
+// A zero DescNS and nil ImpVars preserve the corresponding current values.
+type DeclSpec struct {
+	DescNS  uniqsym.ADT
+	ImpVars []impvar.VarSpec
 }
 
 // RootRec contains the persisted Description root reference and its namespace.

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/lib/diagnostic"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
 	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
@@ -44,9 +44,8 @@ func TestOgenErrorHandlerMapsDomainErrors(t *testing.T) {
 		{name: "process type", err: procdesctype.ErrTypeMissing, want: http.StatusNotFound},
 		{name: "process type definition", err: procdesctype.ErrDefMissing, want: http.StatusNotFound},
 		{name: "process type declaration", err: procdesctype.ErrDecMissing, want: http.StatusNotFound},
-		{name: "missing import", err: descimp.ErrDoesNotExist, want: http.StatusBadRequest},
-		{name: "self import", err: descimp.ErrSelfReference, want: http.StatusBadRequest},
-		{name: "namespace mismatch", err: descimp.ErrImporteeNamespaceMismatch, want: http.StatusBadRequest},
+		{name: "missing import", err: impvar.ErrDoesNotExist, want: http.StatusBadRequest},
+		{name: "self import", err: impvar.ErrSelfReference, want: http.StatusBadRequest},
 		{name: "missing pool execution", err: poolexeceval.ErrExecutionMissing, want: http.StatusNotFound},
 		{name: "missing process execution", err: procexeceval.ErrExecutionMissing, want: http.StatusNotFound},
 		{name: "pool execution revision conflict", err: poolexeceval.ErrConcurrentModification, want: http.StatusConflict},

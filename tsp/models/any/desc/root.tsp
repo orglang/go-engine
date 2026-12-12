@@ -1,4 +1,5 @@
 import "../identifiers.tsp";
+import "../imp/var.tsp";
 
 namespace OrgLang.Any.Desc;
 
@@ -6,4 +7,10 @@ namespace OrgLang.Any.Desc;
 model RootPtr {
   desc_id: Any.Identity;
   desc_rn: Any.Revnum;
+}
+
+/** Description namespace declaration. */
+model DeclSpec {
+  desc_ns?: Any.Uniqsym;
+  imp_vars?: Any.Imp.VarSpec[];
 }

@@ -4,7 +4,10 @@ import "../any/term/var.tsp";
 import "./type/def.tsp";
 import "./type/dec.tsp";
 import "./term/def.tsp";
+import "./term/dec.tsp";
+
 namespace OrgLang.Pool;
+
 model CreateDescriptionRequest {
   desc_ns: Any.Uniqsym;
 }
@@ -34,7 +37,6 @@ model CreateTermDeclarationResponse {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
-// A term can be created through either a declaration or a definition, in either order.
 model CreateTermDefinitionRequest {
   term_name: Any.Symbol;
   spec: Term.DefinitionSpec;
@@ -42,4 +44,21 @@ model CreateTermDefinitionRequest {
 model CreateTermDefinitionResponse {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
+}
+
+/** Changes applied atomically to a Pool Description. */
+model EditDescriptionRequest {
+  decl?: Any.Desc.DeclSpec;
+  def?: Desc.DefSpec;
+}
+model EditDescriptionResponse {
+  desc_ptr: Any.Desc.RootPtr;
+}
+
+namespace Desc {
+  /** Pool-specific batch of Type and Term changes. */
+  model DefSpec {
+    types?: Type.TypeSpec[];
+    terms?: Term.TermSpec[];
+  }
 }

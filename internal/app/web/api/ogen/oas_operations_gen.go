@@ -18,6 +18,8 @@ const (
 	CreateProcessTermDefinitionOperation     OperationName = "CreateProcessTermDefinition"
 	CreateProcessTypeDeclarationOperation    OperationName = "CreateProcessTypeDeclaration"
 	CreateProcessTypeDefinitionOperation     OperationName = "CreateProcessTypeDefinition"
+	EditPoolDescriptionOperation             OperationName = "EditPoolDescription"
+	EditProcDescriptionOperation             OperationName = "EditProcDescription"
 	ExtendPoolDefinitionOperation            OperationName = "ExtendPoolDefinition"
 	ExtendProcessDefinitionOperation         OperationName = "ExtendProcessDefinition"
 	GetPoolAssociatedDeclarationOperation    OperationName = "GetPoolAssociatedDeclaration"

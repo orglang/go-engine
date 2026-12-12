@@ -23,7 +23,7 @@
 - Separate `Ref`, `Spec`, and `Rec` structures; use `Snap` optionally.
 - Reuse common fields through embedding, especially fields from `Ref`.
 - Initialize promoted fields directly in struct literals.
-- Place data models in `row.go`.
+- Place persistence row models in `row.go` and domain models in `model.go` (or `model_<name>.go` when there are multiple models).
 
 ### Type conversion
 

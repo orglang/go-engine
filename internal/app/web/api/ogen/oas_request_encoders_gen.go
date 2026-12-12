@@ -174,6 +174,34 @@ func encodeCreateProcessTypeDefinitionRequest(
 	return nil
 }
 
+func encodeEditPoolDescriptionRequest(
+	req *PoolEditDescriptionRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeEditProcDescriptionRequest(
+	req *ProcEditDescriptionRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeExtendPoolDefinitionRequest(
 	req *PoolTermDefinitionSpec,
 	r *http.Request,

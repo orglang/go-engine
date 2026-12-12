@@ -15,7 +15,7 @@ FROM proc_desc_binds AS term
 JOIN proc_impl_binds AS impl ON impl.impl_qn = term.bind_qn
 JOIN proc_exec_evals AS exec ON exec.exec_id = impl.impl_id
 WHERE term.bind_id = $1
-  AND term.kind = 2
+  AND term.kind = 4
 ORDER BY exec.exec_id
 	`
 	insertLinearVar = `

@@ -73,6 +73,12 @@ type PoolInvoker interface {
 	//
 	// POST /api/v1/pools/descriptions/{descId}/type-definitions
 	CreatePoolTypeDefinition(ctx context.Context, request *PoolCreateTypeDefinitionRequest, params CreatePoolTypeDefinitionParams) (*PoolCreateTypeDefinitionResponse, error)
+	// EditPoolDescription invokes editPoolDescription operation.
+	//
+	// Atomically edit a Pool Description aggregate using its expected revision.
+	//
+	// PATCH /api/v1/pools/descriptions
+	EditPoolDescription(ctx context.Context, request *PoolEditDescriptionRequest, params EditPoolDescriptionParams) (*PoolEditDescriptionResponse, error)
 	// ExtendPoolDefinition invokes extendPoolDefinition operation.
 	//
 	// Extend a pool term Definition using the expected Description revision.
@@ -161,6 +167,12 @@ type ProcessInvoker interface {
 	//
 	// POST /api/v1/procs/descriptions/{descId}/type-definitions
 	CreateProcessTypeDefinition(ctx context.Context, request *ProcCreateTypeDefinitionRequest, params CreateProcessTypeDefinitionParams) (*ProcCreateTypeDefinitionResponse, error)
+	// EditProcDescription invokes editProcDescription operation.
+	//
+	// Atomically edit a Proc Description aggregate using its expected revision.
+	//
+	// PATCH /api/v1/processes/descriptions
+	EditProcDescription(ctx context.Context, request *ProcEditDescriptionRequest, params EditProcDescriptionParams) (*ProcEditDescriptionResponse, error)
 	// ExtendProcessDefinition invokes extendProcessDefinition operation.
 	//
 	// Extend a process term Definition using the expected Description revision.
@@ -1605,6 +1617,248 @@ func (c *Client) sendCreateProcessTypeDefinition(ctx context.Context, request *P
 
 	stage = "DecodeResponse"
 	result, err := decodeCreateProcessTypeDefinitionResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// EditPoolDescription invokes editPoolDescription operation.
+//
+// Atomically edit a Pool Description aggregate using its expected revision.
+//
+// PATCH /api/v1/pools/descriptions
+func (c *Client) EditPoolDescription(ctx context.Context, request *PoolEditDescriptionRequest, params EditPoolDescriptionParams) (*PoolEditDescriptionResponse, error) {
+	res, err := c.sendEditPoolDescription(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendEditPoolDescription(ctx context.Context, request *PoolEditDescriptionRequest, params EditPoolDescriptionParams) (res *PoolEditDescriptionResponse, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("editPoolDescription"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/api/v1/pools/descriptions"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, EditPoolDescriptionOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/api/v1/pools/descriptions"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "ns" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "ns",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if unwrapped := string(params.Ns); true {
+				return e.EncodeValue(conv.StringToString(unwrapped))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "rn" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "rn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if unwrapped := int64(params.Rn); true {
+				return e.EncodeValue(conv.Int64ToString(unwrapped))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeEditPoolDescriptionRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeEditPoolDescriptionResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// EditProcDescription invokes editProcDescription operation.
+//
+// Atomically edit a Proc Description aggregate using its expected revision.
+//
+// PATCH /api/v1/processes/descriptions
+func (c *Client) EditProcDescription(ctx context.Context, request *ProcEditDescriptionRequest, params EditProcDescriptionParams) (*ProcEditDescriptionResponse, error) {
+	res, err := c.sendEditProcDescription(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendEditProcDescription(ctx context.Context, request *ProcEditDescriptionRequest, params EditProcDescriptionParams) (res *ProcEditDescriptionResponse, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("editProcDescription"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/api/v1/processes/descriptions"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, EditProcDescriptionOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/api/v1/processes/descriptions"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "ns" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "ns",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if unwrapped := string(params.Ns); true {
+				return e.EncodeValue(conv.StringToString(unwrapped))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "rn" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "rn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if unwrapped := int64(params.Rn); true {
+				return e.EncodeValue(conv.Int64ToString(unwrapped))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeEditProcDescriptionRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeEditProcDescriptionResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

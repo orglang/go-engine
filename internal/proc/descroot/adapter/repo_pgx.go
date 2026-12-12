@@ -83,7 +83,7 @@ func (dao *daoPgx) GetRecByNS(ctx context.Context, conn tx.Conn, descNS uniqsym.
 	}, nil
 }
 
-func (dao *daoPgx) TouchPtr(ctx context.Context, conn tx.Conn, rootPtr descroot.RootPtr) error {
+func (dao *daoPgx) TouchRec(ctx context.Context, conn tx.Conn, rootPtr descroot.RootPtr) error {
 	tag, err := conn.Pgx.Exec(ctx, touchRootRefQuery, rootPtr.DescID.String(), int64(rootPtr.DescRN))
 	if err != nil {
 		dao.log.Error("query execution failed", slog.Any("rootPtr", rootPtr), slog.Any("error", err))

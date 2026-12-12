@@ -46,11 +46,11 @@ func (a ADT) Key() (contkey.ADT, error) {
 }
 
 func (a ADT) Equal(b ADT) bool {
-	if a.sym == b.sym && a.ns == b.ns {
-		return true
+	if a.sym != b.sym {
+		return false
 	}
 	if a.ns == nil || b.ns == nil {
-		return false
+		return a.ns == nil && b.ns == nil
 	}
 	return a.ns.Equal(*b.ns)
 }

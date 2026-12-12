@@ -28,7 +28,7 @@ func NewDaoPgx(log *slog.Logger) descimp.Repo {
 	return &importDaoPgx{log: log.With(name)}
 }
 
-func (dao *importDaoPgx) AddVarRec(ctx context.Context, conn tx.Conn, rec descimp.VarRec) error {
+func (dao *importDaoPgx) AddRec(ctx context.Context, conn tx.Conn, rec descimp.VarRec) error {
 	if err := dao.insertVarRec(ctx, conn, rec); err != nil {
 		dao.log.Error("description import creation failed", slog.Any("rec", rec), slog.Any("error", err))
 		return err
@@ -45,7 +45,7 @@ func (dao *importDaoPgx) insertVarRec(ctx context.Context, conn tx.Conn, rec des
 	return err
 }
 
-func (dao *importDaoPgx) GetVarRecByAliasQN(ctx context.Context, conn tx.Conn, aliasQN uniqsym.ADT) (descimp.VarRec, error) {
+func (dao *importDaoPgx) GetRecByAliasQN(ctx context.Context, conn tx.Conn, aliasQN uniqsym.ADT) (descimp.VarRec, error) {
 	stored, err := db.QueryOne[importRow](ctx, conn, selectVarRecByAliasQNQuery, uniqsym.ConvertToString(aliasQN))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {

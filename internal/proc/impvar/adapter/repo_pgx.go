@@ -72,7 +72,7 @@ func (dao *varDAO) UpsertVars(ctx context.Context, conn tx.Conn, importerNS uniq
 			return err
 		}
 		_, err = conn.Pgx.Exec(ctx, upsertImportVarQuery,
-			aliasQNString, item.Rec.ImporterID.String(), item.Rec.ImporteeID.String(),
+			item.Rec.ImporterID.String(), item.Rec.ImporteeID.String(),
 		)
 		if err != nil {
 			return err

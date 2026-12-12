@@ -138,7 +138,6 @@ func poolTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.PoolTypeExprSpec, erro
 	return &ogenapi.PoolTypeExprSpec{OneOf: sum}, nil
 }
 
- 
 // TypeDefinitionSpecFromOgen converts an aggregate Type definition DTO.
 func TypeDefinitionSpecFromOgen(dto ogenapi.PoolTypeDefSpec) (desctype.DefSpec, error) {
 	name, err := symbol.ConvertFromString(string(dto.TypeName))

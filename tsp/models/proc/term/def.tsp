@@ -4,7 +4,7 @@ namespace OrgLang.Proc.Term;
 
 /** Declarative process term Definition persisted independently from execution expressions. */
 @discriminated(#{ envelope: "none" })
-union DefinitionSpec {
+union DefSpec {
   close: DefCloseSpec,
   wait: DefWaitSpec,
   send: DefSendSpec,
@@ -26,7 +26,7 @@ model DefCloseSpec {
 }
 model DefWaitSpec {
   cont_ph: Any.Symbol;
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefSendSpec {
   comm_ph: Any.Symbol;
@@ -35,16 +35,16 @@ model DefSendSpec {
 model DefRecvSpec {
   comm_ph: Any.Symbol;
   new_ph: Any.Symbol;
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefLabSpec {
   comm_ph: Any.Symbol;
   val_lab_qn: Any.Uniqsym;
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefCaseSpec {
   comm_ph: Any.Symbol;
-  cont_exps: Record<DefinitionSpec>;
+  cont_exps: Record<DefSpec>;
 }
 model DefLinkSpec {
   proc_qn: Any.Uniqsym;
@@ -60,21 +60,21 @@ model DefCallSpec {
   new_ph: Any.Symbol;
   proc_qn: Any.Uniqsym;
   val_phs: Any.Symbol[];
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefSpawnSpec {
   comm_ph: Any.Symbol;
   proc_qn: Any.Uniqsym;
   new_phs: Any.Symbol[];
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefAcquireSpec {
   comm_ph: Any.Symbol;
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefAcceptSpec {
   comm_ph: Any.Symbol;
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefDetachSpec {
   comm_ph: Any.Symbol;

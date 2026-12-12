@@ -60,7 +60,6 @@ WITH binding AS (
     VALUES ($1, $2, 4)
     ON CONFLICT (bind_qn) DO UPDATE
         SET bind_qn = EXCLUDED.bind_qn
-        WHERE proc_desc_binds.kind = 4
     RETURNING bind_id
 )
 INSERT INTO proc_desc_imports (

@@ -86,7 +86,7 @@ func poolPatchRequest() *ogenapi.PoolEditDescriptionRequest {
 	var definition ogenapi.OptPoolDescriptionDefSpec
 	definition.SetTo(ogenapi.PoolDescriptionDefSpec{
 		Types: []ogenapi.PoolTypeTypeSpec{{Decl: typeDecl}},
-		Terms: []ogenapi.PoolTermTermSpec{{Decl: termDecl}},
+		Terms: []ogenapi.PoolTermTermSpec{{TermName: "run", Decl: termDecl}},
 	})
 	return &ogenapi.PoolEditDescriptionRequest{Def: definition}
 }
@@ -102,7 +102,7 @@ func procPatchRequest() *ogenapi.ProcEditDescriptionRequest {
 	var definition ogenapi.OptProcDescriptionDefSpec
 	definition.SetTo(ogenapi.ProcDescriptionDefSpec{
 		Types: []ogenapi.ProcTypeTypeSpec{{Decl: typeDecl}},
-		Terms: []ogenapi.ProcTermTermSpec{{Decl: termDecl}},
+		Terms: []ogenapi.ProcTermTermSpec{{TermName: "run", Decl: termDecl}},
 	})
 	return &ogenapi.ProcEditDescriptionRequest{Def: definition}
 }

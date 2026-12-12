@@ -45,7 +45,7 @@ model CreateTermDefinitionResponse {
 }
 
 /** Changes applied atomically to a Proc Description definition. */
-model EditDescriptionDefSpec {
+model DescriptionDefSpec {
   types?: Type.TypeSpec[];
   terms?: Term.TermSpec[];
 }
@@ -54,7 +54,7 @@ model EditDescriptionDefSpec {
 model EditDescriptionRequest {
   decl?: Any.Desc.DeclSpec;
   imports?: Any.Desc.ImportSpec[];
-  def?: EditDescriptionDefSpec;
+  def?: DescriptionDefSpec;
 }
 model EditDescriptionResponse {
   desc_ptr: Any.Desc.RootPtr;

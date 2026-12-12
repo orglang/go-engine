@@ -1,6 +1,9 @@
 package it
 
 import (
+	"bytes"
+	"io"
+	"net/http"
 	"testing"
 
 	"github.com/rs/xid"
@@ -9,11 +12,34 @@ import (
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 )
 
+type diagnosticRoundTripper struct {
+	base http.RoundTripper
+	t    *testing.T
+}
+
+func (rt diagnosticRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
+	resp, err := rt.base.RoundTrip(req)
+	if err != nil || resp.StatusCode < http.StatusBadRequest {
+		return resp, err
+	}
+	body, readErr := io.ReadAll(resp.Body)
+	_ = resp.Body.Close()
+	if readErr != nil {
+		rt.t.Errorf("%s %s returned HTTP %d; read diagnostic response: %v", req.Method, req.URL, resp.StatusCode, readErr)
+	} else {
+		rt.t.Errorf("%s %s returned HTTP %d: %s", req.Method, req.URL, resp.StatusCode, body)
+	}
+	resp.Body = io.NopCloser(bytes.NewReader(body))
+	return resp, nil
+}
+
 func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 	t.Parallel()
 
 	h := newTestHarness(t)
-	client, err := ogenapi.NewClient(h.BaseURL, ogenapi.WithClient(h.Client))
+	httpClient := *h.Client
+	httpClient.Transport = diagnosticRoundTripper{base: h.Client.Transport, t: t}
+	client, err := ogenapi.NewClient(h.BaseURL, ogenapi.WithClient(&httpClient))
 	require.NoError(t, err)
 
 	t.Run("pool", func(t *testing.T) {

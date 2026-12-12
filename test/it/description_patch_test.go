@@ -9,7 +9,7 @@ import (
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 )
 
-func TestPatchDescriptionAggregates(t *testing.T) {
+func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 	t.Parallel()
 
 	h := newTestHarness(t)

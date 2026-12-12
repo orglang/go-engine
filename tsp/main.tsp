@@ -19,14 +19,16 @@ import "./models/proc/type/def.tsp";
 import "./models/proc/term/expr.tsp";
 import "./models/proc/term/def.tsp";
 import "./models/proc/term/dec.tsp";
-import "./models/proc/exec.tsp";
+import "./models/proc/exec/snapshot.tsp";
+import "./models/proc/exec/step.tsp";
 import "./models/pool/type/expr.tsp";
 import "./models/pool/type/dec.tsp";
 import "./models/pool/type/def.tsp";
 import "./models/pool/term/expr.tsp";
 import "./models/pool/term/def.tsp";
 import "./models/pool/term/dec.tsp";
-import "./models/pool/exec.tsp";
+import "./models/pool/exec/snapshot.tsp";
+import "./models/pool/exec/step.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;

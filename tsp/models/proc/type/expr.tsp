@@ -1,4 +1,6 @@
 
+import "../../any/identifiers.tsp";
+
 namespace OrgLang.Proc.Type;
 
 /** Process type expression specification. Exactly one variant is serialized inline with its kind discriminator. */

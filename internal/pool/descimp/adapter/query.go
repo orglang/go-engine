@@ -35,22 +35,6 @@ JOIN pool_desc_binds bind
 	AND bind.kind = 4
 WHERE bind.bind_qn = $1::ltree
 	`
-	selectImporteeRootRecByAliasQNQuery = `
-SELECT
-	root.desc_id,
-	root.desc_rn,
-	bind.bind_qn::text AS desc_ns
-FROM pool_desc_imports imp
-JOIN pool_desc_binds alias
-	ON alias.bind_id = imp.import_id
-	AND alias.kind = 4
-JOIN pool_desc_roots root
-	ON root.desc_id = imp.importee_desc_id
-JOIN pool_desc_binds bind
-	ON bind.bind_id = root.desc_id
-	AND bind.kind = 3
-WHERE alias.bind_qn = $1::ltree
-	`
 	selectVarRecsByImporterQuery = `
 SELECT
 	imp.import_id,

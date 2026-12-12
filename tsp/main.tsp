@@ -194,7 +194,7 @@ op getPoolTypeDefinition(
 op getProcessDeclaration(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): Ok<Proc.DecSnap>;
+): Ok<Proc.Term.DecSnap>;
 /** Get the declaration associated with a process. */
 @get
 @route("/processes/{id}/declaration")
@@ -202,7 +202,7 @@ op getProcessDeclaration(
 op getProcessAssociatedDeclaration(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): Ok<Proc.DecSnap>;
+): Ok<Proc.Term.DecSnap>;
 /** List execution identities associated with a process. */
 @get
 @route("/processes/{id}/executions")
@@ -215,14 +215,14 @@ op listProcessExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
 op getProcessExecution(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): Ok<Proc.ExecSnap>;
+): Ok<Proc.Exec.ExecSnap>;
 /** Apply one step to a process execution. */
 @post
 @route("/processes/executions/{id}/steps")
 @extension("x-ogen-operation-group", "Process")
 op stepProcessExecution(
   @path id: Any.Identity,
-  @body spec: Proc.StepSpec,
+  @body spec: Proc.Exec.StepSpec,
 ): OkNoBody;
 
 // Process Descriptions
@@ -327,7 +327,7 @@ op extendProcessDefinition(
 op getPoolAssociatedDeclaration(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): Ok<Pool.DecSnap>;
+): Ok<Pool.Term.DecSnap>;
 /** Get the current declarative term Definition; rn is reserved and currently ignored. */
 @get
 @route("/pools/{id}/definition")
@@ -359,9 +359,9 @@ op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.Exec.RootRef>;
 @post
 @route("/pools/executions/steps")
 @extension("x-ogen-operation-group", "Pool")
-op stepPoolExecution(@body spec: Pool.StepSpec): NoContent;
+op stepPoolExecution(@body spec: Pool.Exec.StepSpec): NoContent;
 /** Spawn a child execution from a pool execution and return its identity. */
 @post
 @route("/pools/executions/spawns")
 @extension("x-ogen-operation-group", "Pool")
-op spawnPoolExecution(@body spec: Pool.StepSpec): Created<Any.Exec.RootRef>;
+op spawnPoolExecution(@body spec: Pool.Exec.StepSpec): Created<Any.Exec.RootRef>;

@@ -28,13 +28,7 @@ var Package = do.Package(
 	execeval.Package,
 	descterm.Package,
 	desctype.Package,
-	do.LazyNamed[impvar.Repo]("pool-impvar", func(i do.Injector) (descimp.Repo, error) {
-		logger, err := do.Invoke[*slog.Logger](i)
-		if err != nil {
-			return nil, err
-		}
-		return impvaradapter.NewDao(), nil
-	}),
+	do.LazyNamed[impvar.Repo]("pool-impvar", func(i do.Injector) (impvar.Repo, error) { return impvaradapter.NewDao(), nil }),
 	do.LazyNamed[descroot.Repo]("pool-descroot", func(i do.Injector) (descroot.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
@@ -47,7 +41,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		imports, err := do.InvokeNamed[descimp.Repo](i, "pool-descimp")
+		imports, err := do.InvokeNamed[descimp.Repo](i, "pool-impvar")
 		if err != nil {
 			return nil, err
 		}

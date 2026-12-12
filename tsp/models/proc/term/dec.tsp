@@ -22,7 +22,7 @@ namespace OrgLang.Proc.Term {
   /** A Term declaration and/or definition included in an aggregate edit. */
   model TermSpec {
     term_name: Any.Symbol;
-    decl?: OrgLang.Proc.DecSpec;
+    decl?: DecSpec;
     def?: DefinitionSpec;
   }
 }

@@ -41,7 +41,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		imports, err := do.InvokeNamed[descimp.Repo](i, "pool-impvar")
+		imports, err := do.InvokeNamed[impvar.Repo](i, "pool-impvar")
 		if err != nil {
 			return nil, err
 		}

@@ -9,11 +9,6 @@ type importRow struct {
 	ImporteeDescNS string `db:"importee_desc_ns"`
 }
 
-type importeeRootRow struct {
-	DescID string `db:"desc_id"`
-	DescRN int64  `db:"desc_rn"`
-	DescNS string `db:"desc_ns"`
-}
 
 type varRecRow struct {
 	ImportID       string `db:"import_id"`

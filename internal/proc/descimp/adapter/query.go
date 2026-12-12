@@ -54,11 +54,26 @@ JOIN proc_desc_binds alias
 WHERE imp.importer_desc_id = $1
 ORDER BY alias.bind_qn
 	`
-	replaceVarRecsByImporterQuery = `
-WITH deleted AS (
-	DELETE FROM proc_desc_imports WHERE importer_desc_id = $1 RETURNING import_id
+	upsertVarRecQuery = `
+WITH binding AS (
+    INSERT INTO proc_desc_binds (bind_qn, bind_id, kind)
+    VALUES ($1, $2, 4)
+    ON CONFLICT (bind_qn) DO UPDATE
+        SET bind_qn = EXCLUDED.bind_qn
+        WHERE proc_desc_binds.kind = 4
+    RETURNING bind_id
 )
-DELETE FROM proc_desc_binds
-WHERE kind = 4 AND bind_id IN (SELECT import_id FROM deleted)
-	`
+INSERT INTO proc_desc_imports (
+    import_id,
+    importer_desc_id,
+    importee_desc_id,
+    importee_desc_rn
+)
+SELECT binding.bind_id, $3, $4, $5
+FROM binding
+ON CONFLICT (import_id) DO UPDATE SET
+    importer_desc_id = EXCLUDED.importer_desc_id,
+    importee_desc_id = EXCLUDED.importee_desc_id,
+    importee_desc_rn = EXCLUDED.importee_desc_rn
+`
 )

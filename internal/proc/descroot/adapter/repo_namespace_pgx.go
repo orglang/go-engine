@@ -9,13 +9,13 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (dao *daoPgx) UpdateNS(ctx context.Context, conn tx.Conn, root descroot.RootPtr, namespace uniqsym.ADT) error {
-	tag, err := conn.Pgx.Exec(ctx, updateRootNamespaceQuery, uniqsym.ConvertToString(namespace), root.DescID.String())
+func (dao *daoPgx) UpdateNS(ctx context.Context, conn tx.Conn, oldNS, newNS uniqsym.ADT) error {
+	tag, err := conn.Pgx.Exec(ctx, updateRootNamespaceQuery, uniqsym.ConvertToString(oldNS), uniqsym.ConvertToString(newNS))
 	if err != nil {
 		return err
 	}
 	if tag.RowsAffected() == 0 {
-		return fmt.Errorf("%w: Description %s", descroot.ErrDoesNotExist, root.DescID)
+		return fmt.Errorf("%w: Description %s", descroot.ErrDoesNotExist, uniqsym.ConvertToString(oldNS))
 	}
 	return nil
 }

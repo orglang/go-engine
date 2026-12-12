@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 
-	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/qualsym"
 	"orglang/go-engine/internal/adt/symbol"

@@ -16,12 +16,12 @@ import (
 func TestDescSpecValidate(t *testing.T) {
 	require.NoError(t, (DescSpec{}).Validate())
 
-	require.Error(t, (DescSpec{Decl: &descroot.DeclSpec{ImpVars: []descimp.VarSpec{}}}}).Validate())
+	require.Error(t, (DescSpec{Decl: &descroot.DeclSpec{ImpVars: []descimp.VarSpec{}}}).Validate())
 	require.Error(t, (DescSpec{Def: &DefSpec{Types: []TypeSpec{}}}).Validate())
 	require.Error(t, (DescSpec{Decl: &descroot.DeclSpec{ImpVars: []descimp.VarSpec{
 		{DescNS: uniqNamespace("org.test.shared"), AliasName: symbol.New("shared")},
 		{DescNS: uniqNamespace("org.test.other"), AliasName: symbol.New("shared")},
-	}}).Validate())
+	}}}).Validate())
 
 	spec := DescSpec{Def: &DefSpec{
 		Types: []TypeSpec{{Decl: &typesig.SigSpec{TypeName: symbol.New("same")}}},

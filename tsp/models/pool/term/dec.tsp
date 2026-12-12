@@ -3,25 +3,23 @@ import "../../any/desc/root.tsp";
 import "../../any/term/var.tsp";
 import "./def.tsp";
 
-namespace OrgLang.Pool {
-  model DecSpec {
-    term_name: Any.Symbol;
-    liab_var: Any.Term.VarSpec;
-    asset_vars: Any.Term.VarSpec[];
-  }
+namespace OrgLang.Pool.Term;
 
-  model DecSnap {
-    term_id: Any.Identity;
-    desc_ptr: Any.Desc.RootPtr;
-    spec: DecSpec;
-  }
+model DecSpec {
+  term_name: Any.Symbol;
+  liab_var: Any.Term.VarSpec;
+  asset_vars: Any.Term.VarSpec[];
 }
 
-namespace OrgLang.Pool.Term {
-  /** A Term declaration and/or definition included in an aggregate edit. */
-  model TermSpec {
-    term_name: Any.Symbol;
-    decl?: DecSpec;
-    def?: DefinitionSpec;
-  }
+model DecSnap {
+  term_id: Any.Identity;
+  desc_ptr: Any.Desc.RootPtr;
+  spec: DecSpec;
+}
+
+/** A Term declaration and/or definition included in an aggregate edit. */
+model TermSpec {
+  term_name: Any.Symbol;
+  decl?: DecSpec;
+  def?: DefinitionSpec;
 }

@@ -17,7 +17,7 @@ import (
 )
 
 type PoolTermOgenHandler interface {
-	GetPoolAssociatedDeclaration(context.Context, ogenapi.GetPoolAssociatedDeclarationParams) (*ogenapi.PoolDecSnap, error)
+	GetPoolAssociatedDeclaration(context.Context, ogenapi.GetPoolAssociatedDeclarationParams) (*ogenapi.PoolTermDecSnap, error)
 	CreatePoolTermDeclaration(context.Context, *ogenapi.PoolCreateTermDeclarationRequest, ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclarationResponse, error)
 	CreatePoolTermDefinition(context.Context, *ogenapi.PoolCreateTermDefinitionRequest, ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.PoolCreateTermDefinitionResponse, error)
 	GetPoolDefinition(context.Context, ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error)
@@ -35,7 +35,7 @@ func newControllerOgen(api descterm.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{api: api, log: log.With(slog.String("name", "controllerOgen"))}
 }
 
-func (h *controllerOgen) GetPoolAssociatedDeclaration(ctx context.Context, params ogenapi.GetPoolAssociatedDeclarationParams) (*ogenapi.PoolDecSnap, error) {
+func (h *controllerOgen) GetPoolAssociatedDeclaration(ctx context.Context, params ogenapi.GetPoolAssociatedDeclarationParams) (*ogenapi.PoolTermDecSnap, error) {
 	termID, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
 		return nil, err

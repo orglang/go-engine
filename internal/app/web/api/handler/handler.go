@@ -2,7 +2,7 @@ package handler
 
 import (
 	"context"
-	"fmt"
+	"errors"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 
@@ -19,6 +19,12 @@ import (
 	procexeca "orglang/go-engine/internal/proc/execeval/adapter"
 	proga "orglang/go-engine/internal/prog/adapter"
 )
+
+// DescriptionServices groups the aggregate APIs used by the PATCH endpoints.
+type DescriptionServices struct {
+	Pool    pooldescroot.API
+	Process procdescroot.API
+}
 
 // Handler composes the Ogen adapters for all bounded contexts into the single
 // generated API handler expected by ogen.Server.
@@ -46,8 +52,7 @@ func New(
 	processExec procexeca.ProcessExecOgenHandler,
 	processType proctypea.ProcessTypeOgenHandler,
 	processTerm procterma.ProcessTermOgenHandler,
-	poolDescription pooldescroot.API,
-	procDescription procdescroot.API,
+	descriptions DescriptionServices,
 ) *Handler {
 	return &Handler{
 		OgenHandler:            program,
@@ -57,8 +62,8 @@ func New(
 		ProcessExecOgenHandler: processExec,
 		ProcessTypeOgenHandler: processType,
 		ProcessTermOgenHandler: processTerm,
-		poolDescription:        poolDescription,
-		procDescription:        procDescription,
+		poolDescription:        descriptions.Pool,
+		procDescription:        descriptions.Process,
 	}
 }
 
@@ -101,13 +106,15 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	return New(program, poolExec, poolType, poolTerm, processExec, processType, processTerm, poolDescription, procDescription), nil
+	return New(program, poolExec, poolType, poolTerm, processExec, processType, processTerm, DescriptionServices{
+		Pool: poolDescription, Process: procDescription,
+	}), nil
 }
 
 // EditPoolDescription applies the requested changes to a Pool Description aggregate.
 func (h *Handler) EditPoolDescription(ctx context.Context, req *ogenapi.PoolEditDescriptionRequest, params ogenapi.EditPoolDescriptionParams) (*ogenapi.PoolEditDescriptionResponse, error) {
 	if req == nil {
-		return nil, fmt.Errorf("pool description edit request is required")
+		return nil, errors.New("pool description edit request is required")
 	}
 	if err := req.Validate(); err != nil {
 		return nil, err
@@ -129,7 +136,7 @@ func (h *Handler) EditPoolDescription(ctx context.Context, req *ogenapi.PoolEdit
 // EditProcDescription applies the requested changes to a Process Description aggregate.
 func (h *Handler) EditProcDescription(ctx context.Context, req *ogenapi.ProcEditDescriptionRequest, params ogenapi.EditProcDescriptionParams) (*ogenapi.ProcEditDescriptionResponse, error) {
 	if req == nil {
-		return nil, fmt.Errorf("process description edit request is required")
+		return nil, errors.New("process description edit request is required")
 	}
 	if err := req.Validate(); err != nil {
 		return nil, err

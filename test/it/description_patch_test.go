@@ -18,14 +18,15 @@ func TestPatchDescriptionAggregates(t *testing.T) {
 
 	t.Run("pool", func(t *testing.T) {
 		ns := ogenapi.AnyUniqsym("org.test.pool_patch_" + xid.New().String())
-		created, err := client.EditPoolDescription(t.Context(), &ogenapi.PoolEditDescriptionRequest{}, ogenapi.EditPoolDescriptionParams{
+		request := poolPatchRequest()
+		created, err := client.EditPoolDescription(t.Context(), request, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
 			Rn: ogenapi.AnyRevnum(0),
 		})
 		require.NoError(t, err)
 		require.Equal(t, ogenapi.AnyRevnum(1), created.DescPtr.DescRn)
 
-		unchanged, err := client.EditPoolDescription(t.Context(), &ogenapi.PoolEditDescriptionRequest{}, ogenapi.EditPoolDescriptionParams{
+		unchanged, err := client.EditPoolDescription(t.Context(), request, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
 			Rn: created.DescPtr.DescRn,
 		})
@@ -46,14 +47,15 @@ func TestPatchDescriptionAggregates(t *testing.T) {
 
 	t.Run("process", func(t *testing.T) {
 		ns := ogenapi.AnyUniqsym("org.test.proc_patch_" + xid.New().String())
-		created, err := client.EditProcDescription(t.Context(), &ogenapi.ProcEditDescriptionRequest{}, ogenapi.EditProcDescriptionParams{
+		request := procPatchRequest()
+		created, err := client.EditProcDescription(t.Context(), request, ogenapi.EditProcDescriptionParams{
 			Ns: ns,
 			Rn: ogenapi.AnyRevnum(0),
 		})
 		require.NoError(t, err)
 		require.Equal(t, ogenapi.AnyRevnum(1), created.DescPtr.DescRn)
 
-		unchanged, err := client.EditProcDescription(t.Context(), &ogenapi.ProcEditDescriptionRequest{}, ogenapi.EditProcDescriptionParams{
+		unchanged, err := client.EditProcDescription(t.Context(), request, ogenapi.EditProcDescriptionParams{
 			Ns: ns,
 			Rn: created.DescPtr.DescRn,
 		})
@@ -71,4 +73,36 @@ func TestPatchDescriptionAggregates(t *testing.T) {
 		require.Equal(t, created.DescPtr.DescID, renamed.DescPtr.DescID)
 		require.Equal(t, ogenapi.AnyRevnum(2), renamed.DescPtr.DescRn)
 	})
+}
+
+func poolPatchRequest() *ogenapi.PoolEditDescriptionRequest {
+	var typeDecl ogenapi.OptPoolTypeSigSpec
+	typeDecl.SetTo(ogenapi.PoolTypeSigSpec{TypeName: "T"})
+	var termDecl ogenapi.OptPoolDecSpec
+	termDecl.SetTo(ogenapi.PoolDecSpec{
+		TermName: "run",
+		LiabVar: ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
+	})
+	var definition ogenapi.OptPoolDescriptionDefSpec
+	definition.SetTo(ogenapi.PoolDescriptionDefSpec{
+		Types: []ogenapi.PoolTypeTypeSpec{{Decl: typeDecl}},
+		Terms: []ogenapi.PoolTermTermSpec{{Decl: termDecl}},
+	})
+	return &ogenapi.PoolEditDescriptionRequest{Def: definition}
+}
+
+func procPatchRequest() *ogenapi.ProcEditDescriptionRequest {
+	var typeDecl ogenapi.OptProcTypeSigSpec
+	typeDecl.SetTo(ogenapi.ProcTypeSigSpec{TypeName: "T"})
+	var termDecl ogenapi.OptProcDecSpec
+	termDecl.SetTo(ogenapi.ProcDecSpec{
+		TermName: "run",
+		LiabVar: ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
+	})
+	var definition ogenapi.OptProcDescriptionDefSpec
+	definition.SetTo(ogenapi.ProcDescriptionDefSpec{
+		Types: []ogenapi.ProcTypeTypeSpec{{Decl: typeDecl}},
+		Terms: []ogenapi.ProcTermTermSpec{{Decl: termDecl}},
+	})
+	return &ogenapi.ProcEditDescriptionRequest{Def: definition}
 }

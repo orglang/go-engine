@@ -144,8 +144,8 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 func poolPatchRequest() *ogenapi.PoolEditDescriptionRequest {
 	var typeDecl ogenapi.OptPoolTypeSigSpec
 	typeDecl.SetTo(ogenapi.PoolTypeSigSpec{TypeName: "T"})
-	var termDecl ogenapi.OptPoolDecSpec
-	termDecl.SetTo(ogenapi.PoolDecSpec{
+	var termDecl ogenapi.OptPoolTermDecSpec
+	termDecl.SetTo(ogenapi.PoolTermDecSpec{
 		TermName: "run",
 		LiabVar:  ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
 	})
@@ -167,8 +167,8 @@ func poolPatchRequest() *ogenapi.PoolEditDescriptionRequest {
 func procPatchRequest() *ogenapi.ProcEditDescriptionRequest {
 	var typeDecl ogenapi.OptProcTypeSigSpec
 	typeDecl.SetTo(ogenapi.ProcTypeSigSpec{TypeName: "T"})
-	var termDecl ogenapi.OptProcDecSpec
-	termDecl.SetTo(ogenapi.ProcDecSpec{
+	var termDecl ogenapi.OptProcTermDecSpec
+	termDecl.SetTo(ogenapi.ProcTermDecSpec{
 		TermName: "run",
 		LiabVar:  ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
 	})

@@ -49,7 +49,7 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	procTerms := procdesctermadapter.NewRepoPgx(logger)
 	procAPI := procdescrootcore.NewService(procdescrootcore.ServiceDeps{
 		RootRepo:   procdescroota.NewDaoPgx(logger),
-		ImportRepo: procdescimpa.NewDaoPgx(logger),
+		ImportRepo: procdescimpa.NewDao(),
 		TypeRepo:   procTypes, TypeDecRepo: procTypes, TypeSigRepo: procTypes, TypeDefRepo: procTypes, TypeExprRepo: procTypes,
 		TermRepo: procTerms, TermDecRepo: procTerms, TermSigRepo: procTerms, TermDefRepo: procTerms, TermExprRepo: procTerms,
 		Transactor: transactor,
@@ -58,7 +58,7 @@ func TestEditDescriptionAggregate(t *testing.T) {
 	poolTerms := pooldesctermadapter.NewRepoPgx(logger)
 	poolAPI := pooldescrootcore.NewService(pooldescrootcore.ServiceDeps{
 		RootRepo:   pooldescroota.NewDaoPgx(logger),
-		ImportRepo: pooldescimpa.NewDaoPgx(logger),
+		ImportRepo: pooldescimpa.NewDao(),
 		TypeRepo:   poolTypes, TypeDecRepo: poolTypes, TypeSigRepo: poolTypes, TypeDefRepo: poolTypes, TypeExprRepo: poolTypes,
 		TermRepo: poolTerms, TermDecRepo: poolTerms, TermSigRepo: poolTerms, TermDefRepo: poolTerms, TermExprRepo: poolTerms,
 		Transactor: transactor,

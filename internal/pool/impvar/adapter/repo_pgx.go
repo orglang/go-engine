@@ -16,7 +16,7 @@ import (
 )
 
 type bindRow struct {
-	BindID string ` + "`db:"bind_id"`" + `
+	BindID string `db:"bind_id"`
 }
 
 type varRow struct {

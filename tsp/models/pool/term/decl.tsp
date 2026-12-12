@@ -21,5 +21,5 @@ model DecSnap {
 model TermSpec {
   term_name: Any.Symbol;
   decl?: DecSpec;
-  def?: DefinitionSpec;
+  def?: DefSpec;
 }

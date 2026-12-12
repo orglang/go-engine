@@ -20,8 +20,8 @@ type PoolTermOgenHandler interface {
 	GetPoolAssociatedDeclaration(context.Context, ogenapi.GetPoolAssociatedDeclarationParams) (*ogenapi.PoolTermDecSnap, error)
 	CreatePoolTermDeclaration(context.Context, *ogenapi.PoolCreateTermDeclarationRequest, ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclarationResponse, error)
 	CreatePoolTermDefinition(context.Context, *ogenapi.PoolCreateTermDefinitionRequest, ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.PoolCreateTermDefinitionResponse, error)
-	GetPoolDefinition(context.Context, ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error)
-	ExtendPoolDefinition(context.Context, *ogenapi.PoolTermDefinitionSpec, ogenapi.ExtendPoolDefinitionParams) (*ogenapi.AnyDescRootPtr, error)
+	GetPoolDefinition(context.Context, ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefSpec, error)
+	ExtendPoolDefinition(context.Context, *ogenapi.PoolTermDefSpec, ogenapi.ExtendPoolDefinitionParams) (*ogenapi.AnyDescRootPtr, error)
 }
 
 var _ PoolTermOgenHandler = (*controllerOgen)(nil)
@@ -125,7 +125,7 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 	}, nil
 }
 
-func (h *controllerOgen) GetPoolDefinition(ctx context.Context, params ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefinitionSpec, error) {
+func (h *controllerOgen) GetPoolDefinition(ctx context.Context, params ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefSpec, error) {
 	termID, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
 		return nil, err
@@ -142,7 +142,7 @@ func (h *controllerOgen) GetPoolDefinition(ctx context.Context, params ogenapi.G
 }
 
 // ExtendPoolDefinition replaces a term Definition using the caller's expected Description revision.
-func (h *controllerOgen) ExtendPoolDefinition(ctx context.Context, req *ogenapi.PoolTermDefinitionSpec, params ogenapi.ExtendPoolDefinitionParams) (*ogenapi.AnyDescRootPtr, error) {
+func (h *controllerOgen) ExtendPoolDefinition(ctx context.Context, req *ogenapi.PoolTermDefSpec, params ogenapi.ExtendPoolDefinitionParams) (*ogenapi.AnyDescRootPtr, error) {
 	if req == nil {
 		return nil, errors.New("pool term definition extension is required")
 	}

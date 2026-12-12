@@ -1,4 +1,3 @@
-import "../../any/type/link.tsp";
 
 namespace OrgLang.Proc.Type;
 
@@ -17,7 +16,7 @@ union ExprSpec {
 
 model OneSpec {}
 model LinkSpec {
-  link: Any.Type.LinkSpec;
+  type_qn: Any.Uniqsym;
 }
 model TensorSpec {
   val_expr: ExprSpec;

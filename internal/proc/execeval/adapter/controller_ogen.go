@@ -15,8 +15,8 @@ import (
 )
 
 type ProcessExecOgenHandler interface {
-	GetProcessExecution(context.Context, ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecSnap, error)
-	StepProcessExecution(context.Context, *ogenapi.ProcStepSpec, ogenapi.StepProcessExecutionParams) error
+	GetProcessExecution(context.Context, ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecExecSnap, error)
+	StepProcessExecution(context.Context, *ogenapi.ProcExecStepSpec, ogenapi.StepProcessExecutionParams) error
 	ListProcessExecutions(context.Context, ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootRef, error)
 }
 
@@ -34,7 +34,7 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	}
 }
 
-func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi.GetProcessExecutionParams) (result *ogenapi.ProcExecSnap, err error) {
+func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi.GetProcessExecutionParams) (result *ogenapi.ProcExecExecSnap, err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "process.execution.get")
 	defer func() { end(err) }()
 	diagnostic.SetAttribute(ctx, "execution.id", string(params.ID))
@@ -55,7 +55,7 @@ func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi
 	return EvalSnapToOgen(snap), nil
 }
 
-func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcStepSpec, params ogenapi.StepProcessExecutionParams) (err error) {
+func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcExecStepSpec, params ogenapi.StepProcessExecutionParams) (err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "process.execution.step")
 	defer func() { end(err) }()
 	diagnostic.SetAttribute(ctx, "execution.id", string(params.ID))

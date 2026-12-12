@@ -366,7 +366,11 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 		scope.DescNS = namespace
 		if qualifier := ref.Qualifier(); qualifier != symbol.Zero {
 			alias := namespace.New(qualifier)
-			importee, err := s.importRepo.GetImporteeRootRecByAliasQN(ctx, conn, alias)
+			importRec, err := s.importRepo.GetVarRecByAliasQN(ctx, conn, alias)
+			if err != nil {
+				return termvar.VarRec{}, err
+			}
+			importee, err := s.rootRepo.GetRecByID(ctx, conn, importRec.ImporteePtr.DescID)
 			if err != nil {
 				return termvar.VarRec{}, err
 			}

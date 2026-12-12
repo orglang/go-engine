@@ -1397,7 +1397,11 @@ components:
             $ref: '#/components/schemas/Any.Exec.RootRef'
     Pool.Term.TermSpec:
       type: object
+      required:
+        - term_name
       properties:
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
         decl:
           $ref: '#/components/schemas/Pool.DecSpec'
         def:
@@ -2065,7 +2069,11 @@ components:
           $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.TermSpec:
       type: object
+      required:
+        - term_name
       properties:
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
         decl:
           $ref: '#/components/schemas/Proc.DecSpec'
         def:

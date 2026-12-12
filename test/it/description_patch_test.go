@@ -81,7 +81,7 @@ func poolPatchRequest() *ogenapi.PoolEditDescriptionRequest {
 	var termDecl ogenapi.OptPoolDecSpec
 	termDecl.SetTo(ogenapi.PoolDecSpec{
 		TermName: "run",
-		LiabVar: ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
+		LiabVar:  ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
 	})
 	var definition ogenapi.OptPoolDescriptionDefSpec
 	definition.SetTo(ogenapi.PoolDescriptionDefSpec{
@@ -97,7 +97,7 @@ func procPatchRequest() *ogenapi.ProcEditDescriptionRequest {
 	var termDecl ogenapi.OptProcDecSpec
 	termDecl.SetTo(ogenapi.ProcDecSpec{
 		TermName: "run",
-		LiabVar: ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
+		LiabVar:  ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
 	})
 	var definition ogenapi.OptProcDescriptionDefSpec
 	definition.SetTo(ogenapi.ProcDescriptionDefSpec{

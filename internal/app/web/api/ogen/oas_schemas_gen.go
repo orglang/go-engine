@@ -2244,8 +2244,14 @@ func (s *PoolTermSpawnSpec) SetProcExecRefs(val []AnyExecRootRef) {
 // A Term declaration and/or definition included in an aggregate edit.
 // Ref: #/components/schemas/Pool.Term.TermSpec
 type PoolTermTermSpec struct {
-	Decl OptPoolDecSpec          `json:"decl"`
-	Def  *PoolTermDefinitionSpec `json:"def"`
+	TermName AnySymbol               `json:"term_name"`
+	Decl     OptPoolDecSpec          `json:"decl"`
+	Def      *PoolTermDefinitionSpec `json:"def"`
+}
+
+// GetTermName returns the value of TermName.
+func (s *PoolTermTermSpec) GetTermName() AnySymbol {
+	return s.TermName
 }
 
 // GetDecl returns the value of Decl.
@@ -2256,6 +2262,11 @@ func (s *PoolTermTermSpec) GetDecl() OptPoolDecSpec {
 // GetDef returns the value of Def.
 func (s *PoolTermTermSpec) GetDef() *PoolTermDefinitionSpec {
 	return s.Def
+}
+
+// SetTermName sets the value of TermName.
+func (s *PoolTermTermSpec) SetTermName(val AnySymbol) {
+	s.TermName = val
 }
 
 // SetDecl sets the value of Decl.
@@ -4572,8 +4583,14 @@ func (s *ProcTermSendSpec) SetValPh(val AnySymbol) {
 // A Term declaration and/or definition included in an aggregate edit.
 // Ref: #/components/schemas/Proc.Term.TermSpec
 type ProcTermTermSpec struct {
-	Decl OptProcDecSpec          `json:"decl"`
-	Def  *ProcTermDefinitionSpec `json:"def"`
+	TermName AnySymbol               `json:"term_name"`
+	Decl     OptProcDecSpec          `json:"decl"`
+	Def      *ProcTermDefinitionSpec `json:"def"`
+}
+
+// GetTermName returns the value of TermName.
+func (s *ProcTermTermSpec) GetTermName() AnySymbol {
+	return s.TermName
 }
 
 // GetDecl returns the value of Decl.
@@ -4584,6 +4601,11 @@ func (s *ProcTermTermSpec) GetDecl() OptProcDecSpec {
 // GetDef returns the value of Def.
 func (s *ProcTermTermSpec) GetDef() *ProcTermDefinitionSpec {
 	return s.Def
+}
+
+// SetTermName sets the value of TermName.
+func (s *ProcTermTermSpec) SetTermName(val AnySymbol) {
+	s.TermName = val
 }
 
 // SetDecl sets the value of Decl.

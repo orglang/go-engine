@@ -43,12 +43,12 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 				return descroot.RootPtr{}, err
 			}
 			if !created {
-				if err := s.rootRepo.TouchPtr(ctx, conn, root.RootPtr); err != nil {
+				if err := s.rootRepo.TouchRec(ctx, conn, root.RootPtr); err != nil {
 					return descroot.RootPtr{}, err
 				}
 				root.RootPtr.DescRN = root.RootPtr.DescRN.Next()
 			}
-			if err := s.rootRepo.UpdateDescNS(ctx, conn, root.RootPtr, targetNS); err != nil {
+			if err := s.rootRepo.UpdateNS(ctx, conn, root.RootPtr, targetNS); err != nil {
 				return descroot.RootPtr{}, err
 			}
 			root.DescNS = targetNS
@@ -79,7 +79,7 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 			}
 		}
 		if !created && changed && !namespaceChanged {
-			if err := s.rootRepo.TouchPtr(ctx, conn, root.RootPtr); err != nil {
+			if err := s.rootRepo.TouchRec(ctx, conn, root.RootPtr); err != nil {
 				return descroot.RootPtr{}, err
 			}
 			root.RootPtr.DescRN = root.RootPtr.DescRN.Next()
@@ -152,7 +152,7 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 		if importee.RootPtr.DescID == root.RootPtr.DescID {
 			return false, errors.New("a Description cannot import itself")
 		}
-		nested, err := s.importRepo.GetVarRecsByImporterPtr(ctx, conn, importee.RootPtr)
+		nested, err := s.importRepo.GetRecsByImporterPtr(ctx, conn, importee.RootPtr)
 		if err != nil {
 			return false, err
 		}
@@ -164,14 +164,14 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 			DescNS: importee.DescNS, AliasQN: aliasQN,
 		})
 	}
-	current, err := s.importRepo.GetVarRecsByImporterPtr(ctx, conn, root.RootPtr)
+	current, err := s.importRepo.GetRecsByImporterPtr(ctx, conn, root.RootPtr)
 	if err != nil {
 		return false, err
 	}
 	if sameImports(current, target) {
 		return false, nil
 	}
-	if err := s.importRepo.UpsertRecs(ctx, conn, root.RootPtr, target); err != nil {
+	if err := s.importRepo.UpsertRecs(ctx, conn, target); err != nil {
 		return false, err
 	}
 	return true, nil
@@ -366,7 +366,7 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 		scope.DescNS = namespace
 		if qualifier := ref.Qualifier(); qualifier != symbol.Zero {
 			alias := namespace.New(qualifier)
-			importRec, err := s.importRepo.GetVarRecByAliasQN(ctx, conn, alias)
+			importRec, err := s.importRepo.GetRecByAliasQN(ctx, conn, alias)
 			if err != nil {
 				return termvar.VarRec{}, err
 			}
@@ -401,7 +401,7 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 }
 
 func (s *service) ensureNameDoesNotShadowAlias(ctx context.Context, conn tx.Conn, root descroot.RootRec, name symbol.ADT) error {
-	imports, err := s.importRepo.GetVarRecsByImporterPtr(ctx, conn, root.RootPtr)
+	imports, err := s.importRepo.GetRecsByImporterPtr(ctx, conn, root.RootPtr)
 	if err != nil {
 		return err
 	}

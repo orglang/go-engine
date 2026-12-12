@@ -1,7 +1,6 @@
 package core
 
 import (
-	descimp "orglang/go-engine/internal/adt/descimp/core"
 	"orglang/go-engine/internal/adt/descroot"
 	termsig "orglang/go-engine/internal/adt/termsig/core"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
@@ -9,11 +8,10 @@ import (
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 )
 
-// DescSpec independently describes the declaration, imports, and definition layers.
+// DescSpec independently describes the declaration and definition layers.
 type DescSpec struct {
-	Decl    *descroot.DeclSpec
-	Imports []descimp.VarSpec
-	Def     *DefSpec
+	Decl *descroot.DeclSpec
+	Def  *DefSpec
 }
 
 // DefSpec applies the supplied Type and Term facets; nil collections preserve existing facets.

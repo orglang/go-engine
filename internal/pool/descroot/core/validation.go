@@ -9,12 +9,12 @@ import (
 )
 
 func (spec DescSpec) Validate() error {
-	if spec.Imports != nil {
-		if len(spec.Imports) == 0 {
+	if spec.Decl != nil && spec.Decl.ImpVars != nil {
+		if len(spec.Decl.ImpVars) == 0 {
 			return errors.New("an explicit empty import list is not allowed")
 		}
-		aliases := make(map[string]struct{}, len(spec.Imports))
-		for _, item := range spec.Imports {
+		aliases := make(map[string]struct{}, len(spec.Decl.ImpVars))
+		for _, item := range spec.Decl.ImpVars {
 			if item.DescNS == (uniqsym.ADT{}) {
 				return errors.New("imported Description namespace is empty")
 			}

@@ -9,7 +9,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (dao *daoPgx) UpdateDescNS(ctx context.Context, conn tx.Conn, root descroot.RootPtr, namespace uniqsym.ADT) error {
+func (dao *daoPgx) UpdateNS(ctx context.Context, conn tx.Conn, root descroot.RootPtr, namespace uniqsym.ADT) error {
 	tag, err := conn.Pgx.Exec(ctx, updateRootNamespaceQuery, uniqsym.ConvertToString(namespace), root.DescID.String())
 	if err != nil {
 		return err

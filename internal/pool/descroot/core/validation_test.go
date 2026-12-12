@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/adt/symbol"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
@@ -16,7 +16,7 @@ import (
 func TestDescSpecValidate(t *testing.T) {
 	require.NoError(t, (DescSpec{}).Validate())
 
-	require.Error(t, (DescSpec{Decl: &descroot.DeclSpec{ImpVars: []descimp.VarSpec{}}}).Validate())
+	require.Error(t, (DescSpec{Decl: &descroot.DeclSpec{ImpVars: []impvar.VarSpec{}}}).Validate())
 	require.Error(t, (DescSpec{Def: &DefSpec{Types: []TypeSpec{}}}).Validate())
 	require.Error(t, (DescSpec{Decl: &descroot.DeclSpec{ImpVars: []descimp.VarSpec{
 		{DescNS: uniqNamespace("org.test.shared"), AliasName: symbol.New("shared")},

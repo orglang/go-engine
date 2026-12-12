@@ -35,16 +35,27 @@ func (dao *importDaoPgx) GetVarRecsByImporterPtr(ctx context.Context, conn tx.Co
 	return result, nil
 }
 
-func (dao *importDaoPgx) ReplaceVarRecs(ctx context.Context, conn tx.Conn, importer descroot.RootPtr, recs []descimp.VarRec) error {
-	if _, err := conn.Pgx.Exec(ctx, replaceVarRecsByImporterQuery, importer.DescID.String()); err != nil {
-		return err
-	}
+func (dao *importDaoPgx) UpsertRecs(ctx context.Context, conn tx.Conn, importer descroot.RootPtr, recs []descimp.VarRec) error {
 	for _, rec := range recs {
 		if rec.ImporterPtr.DescID != importer.DescID {
 			return fmt.Errorf("import %s belongs to another Description", rec.ImportID)
 		}
-		if err := dao.AddVarRec(ctx, conn, rec); err != nil {
+	}
+	for _, rec := range recs {
+		tag, err := conn.Pgx.Exec(
+			ctx,
+			upsertVarRecQuery,
+			uniqsym.ConvertToString(rec.AliasQN),
+			rec.ImportID.String(),
+			rec.ImporterPtr.DescID.String(),
+			rec.ImporteePtr.DescID.String(),
+			int64(rec.ImporteePtr.DescRN),
+		)
+		if err != nil {
 			return err
+		}
+		if tag.RowsAffected() != 1 {
+			return fmt.Errorf("import alias %s conflicts with a non-import binding", uniqsym.ConvertToString(rec.AliasQN))
 		}
 	}
 	return nil

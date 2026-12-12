@@ -7,7 +7,7 @@ import (
 
 	"github.com/ogen-go/ogen/ogenerrors"
 
-	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/diagnostic"
 	pooldescterm "orglang/go-engine/internal/pool/descterm/core"
@@ -48,9 +48,8 @@ func ogenErrorHandler(ctx context.Context, w http.ResponseWriter, r *http.Reques
 		errors.Is(err, poolexeceval.ErrExecutionMissing),
 		errors.Is(err, procexeceval.ErrExecutionMissing):
 		status = http.StatusNotFound
-	case errors.Is(err, descimp.ErrDoesNotExist),
-		errors.Is(err, descimp.ErrSelfReference),
-		errors.Is(err, descimp.ErrImporteeNamespaceMismatch):
+	case errors.Is(err, impvar.ErrDoesNotExist),
+		errors.Is(err, impvar.ErrSelfReference):
 		status = http.StatusBadRequest
 	default:
 		// Keep Ogen's default status mapping.

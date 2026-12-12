@@ -40,20 +40,26 @@ func (dao *importDaoPgx) UpsertRecs(ctx context.Context, conn tx.Conn, recs []de
 		return nil
 	}
 	for _, rec := range recs {
-		tag, err := conn.Pgx.Exec(
+		var importID string
+		err := conn.Pgx.QueryRow(
 			ctx,
-			upsertVarRecQuery,
+			upsertImportBindingQuery,
 			uniqsym.ConvertToString(rec.AliasQN),
 			rec.ImportID.String(),
+		).Scan(&importID)
+		if err != nil {
+			return err
+		}
+		_, err = conn.Pgx.Exec(
+			ctx,
+			upsertImportRecQuery,
+			importID,
 			rec.ImporterPtr.DescID.String(),
 			rec.ImporteePtr.DescID.String(),
 			int64(rec.ImporteePtr.DescRN),
 		)
 		if err != nil {
 			return err
-		}
-		if tag.RowsAffected() != 1 {
-			return fmt.Errorf("import alias %s conflicts with a non-import binding", uniqsym.ConvertToString(rec.AliasQN))
 		}
 	}
 	return nil

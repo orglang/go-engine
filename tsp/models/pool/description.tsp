@@ -2,9 +2,9 @@ import "../any/desc/root.tsp";
 import "../any/identifiers.tsp";
 import "../any/term/var.tsp";
 import "./type/def.tsp";
-import "./type/declaration.tsp";
+import "./type/decl.tsp";
 import "./term/def.tsp";
-import "./term/declaration.tsp";
+import "./term/decl.tsp";
 
 namespace OrgLang.Pool;
 

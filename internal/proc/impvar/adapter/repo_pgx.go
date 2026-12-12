@@ -9,7 +9,6 @@ import (
 
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/impvar"
-	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/tx"

@@ -55,10 +55,11 @@ model EditDescriptionResponse {
   desc_ptr: Any.Desc.RootPtr;
 }
 
-namespace OrgLang.Pool.Desc;
+namespace OrgLang.Pool.Desc {
 
 /** Pool-specific batch of Type and Term changes. */
 model DefSpec {
   types?: Type.TypeSpec[];
   terms?: Term.TermSpec[];
+}
 }

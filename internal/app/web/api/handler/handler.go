@@ -2,7 +2,9 @@ package handler
 
 import (
 	"context"
-	"errors"
+	"fmt"
+	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 
 	"github.com/samber/do/v2"
 
@@ -102,12 +104,46 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 	return New(program, poolExec, poolType, poolTerm, processExec, processType, processTerm, poolDescription, procDescription), nil
 }
 
-// EditPoolDescription is implemented in the aggregate HTTP controller.
+// EditPoolDescription applies the requested changes to a Pool Description aggregate.
 func (h *Handler) EditPoolDescription(ctx context.Context, req *ogenapi.PoolEditDescriptionRequest, params ogenapi.EditPoolDescriptionParams) (*ogenapi.PoolEditDescriptionResponse, error) {
-	return nil, errors.New("pool description edit controller is not implemented")
+	if req == nil {
+		return nil, fmt.Errorf("pool description edit request is required")
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	ref, spec, err := poolDescSpecFromOgen(req, params)
+	if err != nil {
+		return nil, err
+	}
+	ptr, err := h.poolDescription.EditDesc(ctx, ref, spec)
+	if err != nil {
+		return nil, err
+	}
+	return &ogenapi.PoolEditDescriptionResponse{DescPtr: ogenapi.AnyDescRootPtr{
+		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ptr.DescID)),
+		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.DescRN)),
+	}}, nil
 }
 
-// EditProcDescription is implemented in the aggregate HTTP controller.
+// EditProcDescription applies the requested changes to a Process Description aggregate.
 func (h *Handler) EditProcDescription(ctx context.Context, req *ogenapi.ProcEditDescriptionRequest, params ogenapi.EditProcDescriptionParams) (*ogenapi.ProcEditDescriptionResponse, error) {
-	return nil, errors.New("process description edit controller is not implemented")
+	if req == nil {
+		return nil, fmt.Errorf("process description edit request is required")
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	ref, spec, err := procDescSpecFromOgen(req, params)
+	if err != nil {
+		return nil, err
+	}
+	ptr, err := h.procDescription.EditDesc(ctx, ref, spec)
+	if err != nil {
+		return nil, err
+	}
+	return &ogenapi.ProcEditDescriptionResponse{DescPtr: ogenapi.AnyDescRootPtr{
+		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ptr.DescID)),
+		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.DescRN)),
+	}}, nil
 }

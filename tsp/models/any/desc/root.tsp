@@ -14,9 +14,3 @@ model DeclSpec {
   desc_ns?: Any.Uniqsym;
   imp_vars?: Any.Imp.VarSpec[];
 }
-
-/** Changes applied atomically to a Description definition. */
-model DefSpec {
-  types?: Type.TypeSpec[];
-  terms?: Term.TermSpec[];
-}

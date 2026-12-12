@@ -39,7 +39,7 @@ const selectDecBase = `
 SELECT td.type_id, td.desc_id, dr.desc_rn, db.bind_qn::text AS type_qn, td.sig_ck
 FROM proc_desc_types td
 JOIN proc_desc_roots dr ON dr.desc_id=td.desc_id
-JOIN proc_desc_binds db ON db.bind_id=td.type_id AND db.kind=1
+JOIN proc_desc_binds db ON db.bind_id=td.type_id AND db.kind=3
 `
 
 func (r *repoPgx) GetDecByID(ctx context.Context, conn tx.Conn, id identity.ADT) (desctype.DecRec, error) {

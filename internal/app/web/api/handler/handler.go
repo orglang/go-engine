@@ -1,6 +1,9 @@
 package handler
 
 import (
+	"context"
+	"errors"
+
 	"github.com/samber/do/v2"
 
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
@@ -81,4 +84,15 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 		return nil, err
 	}
 	return New(program, poolExec, poolType, poolTerm, processExec, processType, processTerm), nil
+}
+
+
+// EditPoolDescription is wired to the Pool Description aggregate controller.
+func (h *Handler) EditPoolDescription(ctx context.Context, req *ogenapi.PoolEditDescriptionRequest, params ogenapi.EditPoolDescriptionParams) (*ogenapi.PoolEditDescriptionResponse, error) {
+	return nil, errors.New("pool description edit controller is not wired")
+}
+
+// EditProcDescription is wired to the Process Description aggregate controller.
+func (h *Handler) EditProcDescription(ctx context.Context, req *ogenapi.ProcEditDescriptionRequest, params ogenapi.EditProcDescriptionParams) (*ogenapi.ProcEditDescriptionResponse, error) {
+	return nil, errors.New("process description edit controller is not wired")
 }

@@ -5,10 +5,10 @@ import (
 
 	"github.com/samber/do/v2"
 
-	descimp "orglang/go-engine/internal/adt/descimp/core"
+	"orglang/go-engine/internal/adt/impvar"
 	"orglang/go-engine/internal/adt/descroot"
 	"orglang/go-engine/internal/lib/tx"
-	descimpadapter "orglang/go-engine/internal/proc/descimp/adapter"
+	impvaradapter "orglang/go-engine/internal/proc/impvar/adapter"
 	descrootadapter "orglang/go-engine/internal/proc/descroot/adapter"
 	desccore "orglang/go-engine/internal/proc/descroot/core"
 	descterm "orglang/go-engine/internal/proc/descterm/adapter"
@@ -23,12 +23,12 @@ import (
 // persistence adapters and services currently used by production endpoints.
 var Package = do.Package(
 	execcomm.Package,
-	do.LazyNamed[descimp.Repo]("proc-descimp", func(i do.Injector) (descimp.Repo, error) {
+	do.LazyNamed[impvar.Repo]("proc-impvar", func(i do.Injector) (descimp.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
 			return nil, err
 		}
-		return descimpadapter.NewDaoPgx(logger), nil
+		return impvaradapter.NewDao(), nil
 	}),
 	do.LazyNamed[descroot.Repo]("proc-descroot", func(i do.Injector) (descroot.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)

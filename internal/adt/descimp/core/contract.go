@@ -15,8 +15,8 @@ type API interface {
 
 // Repo persists Description imports.
 type Repo interface {
-	AddVarRec(context.Context, tx.Conn, VarRec) error
-	GetVarRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (VarRec, error)
-	GetVarRecsByImporterPtr(context.Context, tx.Conn, descroot.RootPtr) ([]VarRec, error)
-	UpsertRecs(context.Context, tx.Conn, descroot.RootPtr, []VarRec) error
+	AddRec(context.Context, tx.Conn, VarRec) error
+	GetRecByAliasQN(context.Context, tx.Conn, uniqsym.ADT) (VarRec, error)
+	GetRecsByImporterPtr(context.Context, tx.Conn, descroot.RootPtr) ([]VarRec, error)
+	UpsertRecs(context.Context, tx.Conn, []VarRec) error
 }

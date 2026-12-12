@@ -23,13 +23,7 @@ import (
 // persistence adapters and services currently used by production endpoints.
 var Package = do.Package(
 	execcomm.Package,
-	do.LazyNamed[impvar.Repo]("proc-impvar", func(i do.Injector) (descimp.Repo, error) {
-		logger, err := do.Invoke[*slog.Logger](i)
-		if err != nil {
-			return nil, err
-		}
-		return impvaradapter.NewDao(), nil
-	}),
+	do.LazyNamed[impvar.Repo]("proc-impvar", func(i do.Injector) (impvar.Repo, error) { return impvaradapter.NewDao(), nil }),
 	do.LazyNamed[descroot.Repo]("proc-descroot", func(i do.Injector) (descroot.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {
@@ -45,7 +39,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		imports, err := do.InvokeNamed[descimp.Repo](i, "proc-descimp")
+		imports, err := do.InvokeNamed[descimp.Repo](i, "proc-impvar")
 		if err != nil {
 			return nil, err
 		}

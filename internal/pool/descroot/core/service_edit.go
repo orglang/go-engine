@@ -48,7 +48,7 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 				}
 				root.RootPtr.DescRN = root.RootPtr.DescRN.Next()
 			}
-			if err := s.rootRepo.UpdateNS(ctx, conn, root.RootPtr, targetNS); err != nil {
+			if err := s.rootRepo.UpdateNS(ctx, conn, root.DescNS, targetNS); err != nil {
 				return descroot.RootPtr{}, err
 			}
 			root.DescNS = targetNS

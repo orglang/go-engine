@@ -11,8 +11,13 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/tx"
 )
+
+type bindRow struct {
+	BindID string ` + "`db:"bind_id"`" + `
+}
 
 type varRow struct {
 	ImporterDescID string `db:"importer_desc_id"`
@@ -26,10 +31,7 @@ type varDAO struct{}
 func NewDao() impvar.Repo { return &varDAO{} }
 
 func (dao *varDAO) GetVarByAliasQN(ctx context.Context, conn tx.Conn, aliasQN uniqsym.ADT) (impvar.Var, error) {
-	var row varRow
-	err := conn.Pgx.QueryRow(ctx, selectVarByAliasQNQuery, uniqsym.ConvertToString(aliasQN)).Scan(
-		&row.ImporterDescID, &row.ImporteeDescID, &row.ImporteeDescNS, &row.AliasQN,
-	)
+	row, err := db.QueryOne[varRow](ctx, conn, selectVarByAliasQNQuery, uniqsym.ConvertToString(aliasQN))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return impvar.Var{}, fmt.Errorf("%w: %s", impvar.ErrDoesNotExist, uniqsym.ConvertToString(aliasQN))
@@ -66,15 +68,14 @@ func (dao *varDAO) UpsertVars(ctx context.Context, conn tx.Conn, importerNS uniq
 		if importerNS == (uniqsym.ADT{}) {
 			aliasQN = uniqsym.New(item.Spec.AliasName)
 		}
-		var bindID string
-		err := conn.Pgx.QueryRow(ctx, upsertImportBindingQuery,
+		binding, err := db.QueryOne[bindRow](ctx, conn, upsertImportBindingQuery,
 			uniqsym.ConvertToString(aliasQN), identity.New().String(),
-		).Scan(&bindID)
+		)
 		if err != nil {
 			return err
 		}
 		_, err = conn.Pgx.Exec(ctx, upsertImportRecQuery,
-			bindID, item.Rec.ImporterID.String(), item.Rec.ImporteeID.String(),
+			binding.BindID, item.Rec.ImporterID.String(), item.Rec.ImporteeID.String(),
 		)
 		if err != nil {
 			return err

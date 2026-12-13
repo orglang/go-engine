@@ -41,13 +41,13 @@ type RecvSpec struct {
 
 func (s RecvSpec) Via() symbol.ADT { return s.CommChnlPH }
 
-type LabSpec struct {
+type DataSpec struct {
 	CommChnlPH symbol.ADT
 	ValExpr    symbol.ADT
 	ContExpr   ExprSpec
 }
 
-func (s LabSpec) Via() symbol.ADT { return s.CommChnlPH }
+func (s DataSpec) Via() symbol.ADT { return s.CommChnlPH }
 
 type MatchSpec struct {
 	PatExpr  symbol.ADT

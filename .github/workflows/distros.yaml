@@ -1,5 +1,8 @@
 name: Distros
 
+env:
+  DIAGNOSTIC_LEVEL: ${{ vars.DIAGNOSTIC_LEVEL || 'info' }}
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -63,7 +66,37 @@ jobs:
         uses: crazy-max/ghaction-github-runtime@v4
 
       - name: Run Distros gate
-        run: mise run //:distros:gate commons
+        run: |
+          if [[ "$DIAGNOSTIC_LEVEL" != "debug" ]]; then
+            mise run //:distros:gate commons
+            exit $?
+          fi
+
+          mise --version || true
+          echo "Working tree before task:"
+          git status --short || true
+          git diff --stat || true
+
+          if mise run --help 2>&1 | grep -q -- '--task-cache-explain' &&
+             mise run --help 2>&1 | grep -q -- '--task-cache-stats'; then
+            if mise run --task-cache-explain --task-cache-stats //:distros:gate commons; then
+              task_status=0
+            else
+              task_status=$?
+            fi
+          else
+            echo "::warning::Installed mise does not support both task-cache diagnostic flags; running the task without them."
+            if mise run //:distros:gate commons; then
+              task_status=0
+            else
+              task_status=$?
+            fi
+          fi
+
+          echo "Working tree after task:"
+          git status --short || true
+          git diff --stat || true
+          exit "$task_status"
 
       - name: PostgreSQL logs
         if: ${{ failure() }}

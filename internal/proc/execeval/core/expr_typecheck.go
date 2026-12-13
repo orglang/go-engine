@@ -11,7 +11,7 @@ import (
 )
 
 func (s *service) checkType(
-	procEnv Env,
+	procEnv TypeEnv,
 	procCtx desctype.Context,
 	evalSnap EvalSnap,
 	exprSpec commact.ExprSpec,
@@ -20,14 +20,14 @@ func (s *service) checkType(
 	if !ok {
 		panic("no comm chnl in proc snap")
 	}
-	if chnlBR.ChnlBS == execvar.LiabSide {
+	if chnlBR.ChnlSide == execvar.LiabSide {
 		return s.checkProvider(procEnv, procCtx, evalSnap, exprSpec)
 	}
 	return s.checkClient(procEnv, procCtx, evalSnap, exprSpec)
 }
 
 func (s *service) checkProvider(
-	procEnv Env,
+	procEnv TypeEnv,
 	procCtx desctype.Context,
 	procCfg EvalSnap,
 	es commact.ExprSpec,
@@ -215,7 +215,7 @@ func (s *service) checkProvider(
 }
 
 func (s *service) checkClient(
-	procEnv Env,
+	procEnv TypeEnv,
 	procCtx desctype.Context,
 	procCfg EvalSnap,
 	es commact.ExprSpec,

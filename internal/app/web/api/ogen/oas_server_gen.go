@@ -64,7 +64,7 @@ type PoolHandler interface {
 	// Extend a pool term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/pools/{id}/definition
-	ExtendPoolDefinition(ctx context.Context, req *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
+	ExtendPoolDefinition(ctx context.Context, req *PoolTermDefSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
 	// GetPoolAssociatedDeclaration implements getPoolAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a pool.
@@ -76,7 +76,7 @@ type PoolHandler interface {
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// GET /api/v1/pools/{id}/definition
-	GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefinitionSpec, error)
+	GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefSpec, error)
 	// GetPoolTypeDeclaration implements getPoolTypeDeclaration operation.
 	//
 	// Get a Pool Type Declaration and its signature by logical Type identity.
@@ -158,7 +158,7 @@ type ProcessHandler interface {
 	// Extend a process term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/processes/{id}/definition
-	ExtendProcessDefinition(ctx context.Context, req *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
+	ExtendProcessDefinition(ctx context.Context, req *ProcTermDefSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
 	// GetProcessAssociatedDeclaration implements getProcessAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a process.
@@ -176,7 +176,7 @@ type ProcessHandler interface {
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// GET /api/v1/processes/{id}/definition
-	GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefinitionSpec, error)
+	GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefSpec, error)
 	// GetProcessExecution implements getProcessExecution operation.
 	//
 	// Get a process execution; omit rn to select the latest available revision.

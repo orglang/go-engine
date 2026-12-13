@@ -1077,7 +1077,7 @@ func (s *Server) decodeEditProcDescriptionRequest(r *http.Request) (
 }
 
 func (s *Server) decodeExtendPoolDefinitionRequest(r *http.Request) (
-	req *PoolTermDefinitionSpec,
+	req *PoolTermDefSpec,
 	rawBody []byte,
 	close func() error,
 	rerr error,
@@ -1124,7 +1124,7 @@ func (s *Server) decodeExtendPoolDefinitionRequest(r *http.Request) (
 		rawBody = append(rawBody, buf...)
 		d := jx.DecodeBytes(buf)
 
-		var request PoolTermDefinitionSpec
+		var request PoolTermDefSpec
 		if err := func() error {
 			if err := request.Decode(d); err != nil {
 				return err
@@ -1156,7 +1156,7 @@ func (s *Server) decodeExtendPoolDefinitionRequest(r *http.Request) (
 }
 
 func (s *Server) decodeExtendProcessDefinitionRequest(r *http.Request) (
-	req *ProcTermDefinitionSpec,
+	req *ProcTermDefSpec,
 	rawBody []byte,
 	close func() error,
 	rerr error,
@@ -1203,7 +1203,7 @@ func (s *Server) decodeExtendProcessDefinitionRequest(r *http.Request) (
 		rawBody = append(rawBody, buf...)
 		d := jx.DecodeBytes(buf)
 
-		var request ProcTermDefinitionSpec
+		var request ProcTermDefSpec
 		if err := func() error {
 			if err := request.Decode(d); err != nil {
 				return err

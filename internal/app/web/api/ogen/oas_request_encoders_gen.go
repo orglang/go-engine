@@ -203,7 +203,7 @@ func encodeEditProcDescriptionRequest(
 }
 
 func encodeExtendPoolDefinitionRequest(
-	req *PoolTermDefinitionSpec,
+	req *PoolTermDefSpec,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -217,7 +217,7 @@ func encodeExtendPoolDefinitionRequest(
 }
 
 func encodeExtendProcessDefinitionRequest(
-	req *ProcTermDefinitionSpec,
+	req *ProcTermDefSpec,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"

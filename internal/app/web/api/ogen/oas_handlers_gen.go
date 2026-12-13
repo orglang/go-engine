@@ -2412,7 +2412,7 @@ func (s *Server) handleExtendPoolDefinitionRequest(args [1]string, argsEscaped b
 		}
 
 		type (
-			Request  = *PoolTermDefinitionSpec
+			Request  = *PoolTermDefSpec
 			Params   = ExtendPoolDefinitionParams
 			Response = *AnyDescRootPtr
 		)
@@ -2578,7 +2578,7 @@ func (s *Server) handleExtendProcessDefinitionRequest(args [1]string, argsEscape
 		}
 
 		type (
-			Request  = *ProcTermDefinitionSpec
+			Request  = *ProcTermDefSpec
 			Params   = ExtendProcessDefinitionParams
 			Response = *AnyDescRootPtr
 		)
@@ -2856,7 +2856,7 @@ func (s *Server) handleGetPoolDefinitionRequest(args [1]string, argsEscaped bool
 
 	var rawBody []byte
 
-	var response *PoolTermDefinitionSpec
+	var response *PoolTermDefSpec
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -2882,7 +2882,7 @@ func (s *Server) handleGetPoolDefinitionRequest(args [1]string, argsEscaped bool
 		type (
 			Request  = struct{}
 			Params   = GetPoolDefinitionParams
-			Response = *PoolTermDefinitionSpec
+			Response = *PoolTermDefSpec
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -3607,7 +3607,7 @@ func (s *Server) handleGetProcessDefinitionRequest(args [1]string, argsEscaped b
 
 	var rawBody []byte
 
-	var response *ProcTermDefinitionSpec
+	var response *ProcTermDefSpec
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -3633,7 +3633,7 @@ func (s *Server) handleGetProcessDefinitionRequest(args [1]string, argsEscaped b
 		type (
 			Request  = struct{}
 			Params   = GetProcessDefinitionParams
-			Response = *ProcTermDefinitionSpec
+			Response = *ProcTermDefSpec
 		)
 		response, err = middleware.HookMiddleware[
 			Request,

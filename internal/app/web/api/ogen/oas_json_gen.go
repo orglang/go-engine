@@ -944,100 +944,6 @@ func (s *AnyTermVarSpec) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s *AnyTypeLinkSpec) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *AnyTypeLinkSpec) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("type_qn")
-		s.TypeQn.Encode(e)
-	}
-}
-
-var jsonFieldsNameOfAnyTypeLinkSpec = [1]string{
-	0: "type_qn",
-}
-
-// Decode decodes AnyTypeLinkSpec from json.
-func (s *AnyTypeLinkSpec) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode AnyTypeLinkSpec to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "type_qn":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				if err := s.TypeQn.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type_qn\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode AnyTypeLinkSpec")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAnyTypeLinkSpec) {
-					name = jsonFieldsNameOfAnyTypeLinkSpec[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *AnyTypeLinkSpec) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AnyTypeLinkSpec) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
 func (s *AnyTypeVarSpec) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -1371,18 +1277,18 @@ func (s *OptPoolTermDecSpec) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes PoolTermDefinitionSpec as json.
-func (o OptPoolTermDefinitionSpec) Encode(e *jx.Encoder) {
+// Encode encodes PoolTermDefSpec as json.
+func (o OptPoolTermDefSpec) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
 	o.Value.Encode(e)
 }
 
-// Decode decodes PoolTermDefinitionSpec from json.
-func (o *OptPoolTermDefinitionSpec) Decode(d *jx.Decoder) error {
+// Decode decodes PoolTermDefSpec from json.
+func (o *OptPoolTermDefSpec) Decode(d *jx.Decoder) error {
 	if o == nil {
-		return errors.New("invalid: unable to decode OptPoolTermDefinitionSpec to nil")
+		return errors.New("invalid: unable to decode OptPoolTermDefSpec to nil")
 	}
 	o.Set = true
 	if err := o.Value.Decode(d); err != nil {
@@ -1392,7 +1298,7 @@ func (o *OptPoolTermDefinitionSpec) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s OptPoolTermDefinitionSpec) MarshalJSON() ([]byte, error) {
+func (s OptPoolTermDefSpec) MarshalJSON() ([]byte, error) {
 	if !s.Set {
 		return []byte("null"), nil
 	}
@@ -1402,9 +1308,9 @@ func (s OptPoolTermDefinitionSpec) MarshalJSON() ([]byte, error) {
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptPoolTermDefinitionSpec) UnmarshalJSON(data []byte) error {
+func (s *OptPoolTermDefSpec) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
-		*s = OptPoolTermDefinitionSpec{}
+		*s = OptPoolTermDefSpec{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -1571,18 +1477,18 @@ func (s *OptProcTermDecSpec) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes ProcTermDefinitionSpec as json.
-func (o OptProcTermDefinitionSpec) Encode(e *jx.Encoder) {
+// Encode encodes ProcTermDefSpec as json.
+func (o OptProcTermDefSpec) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
 	o.Value.Encode(e)
 }
 
-// Decode decodes ProcTermDefinitionSpec from json.
-func (o *OptProcTermDefinitionSpec) Decode(d *jx.Decoder) error {
+// Decode decodes ProcTermDefSpec from json.
+func (o *OptProcTermDefSpec) Decode(d *jx.Decoder) error {
 	if o == nil {
-		return errors.New("invalid: unable to decode OptProcTermDefinitionSpec to nil")
+		return errors.New("invalid: unable to decode OptProcTermDefSpec to nil")
 	}
 	o.Set = true
 	if err := o.Value.Decode(d); err != nil {
@@ -1592,7 +1498,7 @@ func (o *OptProcTermDefinitionSpec) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s OptProcTermDefinitionSpec) MarshalJSON() ([]byte, error) {
+func (s OptProcTermDefSpec) MarshalJSON() ([]byte, error) {
 	if !s.Set {
 		return []byte("null"), nil
 	}
@@ -1602,9 +1508,9 @@ func (s OptProcTermDefinitionSpec) MarshalJSON() ([]byte, error) {
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptProcTermDefinitionSpec) UnmarshalJSON(data []byte) error {
+func (s *OptProcTermDefSpec) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
-		*s = OptProcTermDefinitionSpec{}
+		*s = OptProcTermDefSpec{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -2173,7 +2079,7 @@ func (s *PoolCreateTermDefinitionRequest) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				s.Spec = nil
-				var elem PoolTermDefinitionSpec
+				var elem PoolTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -3814,7 +3720,7 @@ func (s *PoolTermDefAcceptSpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				s.ContExpr = nil
-				var elem PoolTermDefinitionSpec
+				var elem PoolTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -3928,7 +3834,7 @@ func (s *PoolTermDefAcquireSpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				s.ContExpr = nil
-				var elem PoolTermDefinitionSpec
+				var elem PoolTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -4057,7 +3963,7 @@ func (s *PoolTermDefApplySpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				s.ContExpr = nil
-				var elem PoolTermDefinitionSpec
+				var elem PoolTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -4389,7 +4295,7 @@ func (s *PoolTermDefHireSpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				s.ContExpr = nil
-				var elem PoolTermDefinitionSpec
+				var elem PoolTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -4779,23 +4685,23 @@ func (s *PoolTermDefSpawnSpec) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s *PoolTermDefinitionSpec) Encode(e *jx.Encoder) {
+func (s *PoolTermDefSpec) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s *PoolTermDefinitionSpec) encodeFields(e *jx.Encoder) {
+func (s *PoolTermDefSpec) encodeFields(e *jx.Encoder) {
 	s.OneOf.encodeFields(e)
 }
 
-var jsonFieldsNameOfPoolTermDefinitionSpec = [0]string{}
+var jsonFieldsNameOfPoolTermDefSpec = [0]string{}
 
-// Decode decodes PoolTermDefinitionSpec from json.
-func (s *PoolTermDefinitionSpec) Decode(d *jx.Decoder) error {
+// Decode decodes PoolTermDefSpec from json.
+func (s *PoolTermDefSpec) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode PoolTermDefinitionSpec to nil")
+		return errors.New("invalid: unable to decode PoolTermDefSpec to nil")
 	}
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return s.OneOf.Decode(d)
@@ -4809,35 +4715,35 @@ func (s *PoolTermDefinitionSpec) Decode(d *jx.Decoder) error {
 			return d.Skip()
 		}
 	}); err != nil {
-		return errors.Wrap(err, "decode PoolTermDefinitionSpec")
+		return errors.Wrap(err, "decode PoolTermDefSpec")
 	}
 
 	return nil
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s *PoolTermDefinitionSpec) MarshalJSON() ([]byte, error) {
+func (s *PoolTermDefSpec) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *PoolTermDefinitionSpec) UnmarshalJSON(data []byte) error {
+func (s *PoolTermDefSpec) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
 
-// Encode encodes PoolTermDefinitionSpecSum as json.
-func (s PoolTermDefinitionSpecSum) Encode(e *jx.Encoder) {
+// Encode encodes PoolTermDefSpecSum as json.
+func (s PoolTermDefSpecSum) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
-func (s PoolTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
+func (s PoolTermDefSpecSum) encodeFields(e *jx.Encoder) {
 	switch s.Type {
-	case PoolTermDefAcquireSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefAcquireSpecPoolTermDefSpecSum:
 		e.FieldStart("kind")
 		e.Str("acquire")
 		{
@@ -4853,7 +4759,7 @@ func (s PoolTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
 				}
 			}
 		}
-	case PoolTermDefAcceptSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefAcceptSpecPoolTermDefSpecSum:
 		e.FieldStart("kind")
 		e.Str("accept")
 		{
@@ -4869,7 +4775,7 @@ func (s PoolTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
 				}
 			}
 		}
-	case PoolTermDefHireSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefHireSpecPoolTermDefSpecSum:
 		e.FieldStart("kind")
 		e.Str("hire")
 		{
@@ -4889,7 +4795,7 @@ func (s PoolTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
 				}
 			}
 		}
-	case PoolTermDefApplySpecPoolTermDefinitionSpecSum:
+	case PoolTermDefApplySpecPoolTermDefSpecSum:
 		e.FieldStart("kind")
 		e.Str("apply")
 		{
@@ -4909,7 +4815,7 @@ func (s PoolTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
 				}
 			}
 		}
-	case PoolTermDefReleaseSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefReleaseSpecPoolTermDefSpecSum:
 		e.FieldStart("kind")
 		e.Str("release")
 		{
@@ -4919,7 +4825,7 @@ func (s PoolTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
 				s.CommPh.Encode(e)
 			}
 		}
-	case PoolTermDefDetachSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefDetachSpecPoolTermDefSpecSum:
 		e.FieldStart("kind")
 		e.Str("detach")
 		{
@@ -4929,7 +4835,7 @@ func (s PoolTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
 				s.CommPh.Encode(e)
 			}
 		}
-	case PoolTermDefFireSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefFireSpecPoolTermDefSpecSum:
 		e.FieldStart("kind")
 		e.Str("fire")
 		{
@@ -4943,7 +4849,7 @@ func (s PoolTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
 				s.ProcQn.Encode(e)
 			}
 		}
-	case PoolTermDefQuitSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefQuitSpecPoolTermDefSpecSum:
 		e.FieldStart("kind")
 		e.Str("quit")
 		{
@@ -4957,7 +4863,7 @@ func (s PoolTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
 				s.ProcQn.Encode(e)
 			}
 		}
-	case PoolTermDefSpawnSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefSpawnSpecPoolTermDefSpecSum:
 		e.FieldStart("kind")
 		e.Str("spawn")
 		{
@@ -4978,10 +4884,10 @@ func (s PoolTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
 	}
 }
 
-// Decode decodes PoolTermDefinitionSpecSum from json.
-func (s *PoolTermDefinitionSpecSum) Decode(d *jx.Decoder) error {
+// Decode decodes PoolTermDefSpecSum from json.
+func (s *PoolTermDefSpecSum) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode PoolTermDefinitionSpecSum to nil")
+		return errors.New("invalid: unable to decode PoolTermDefSpecSum to nil")
 	}
 	// Sum type discriminator.
 	if typ := d.Next(); typ != jx.Object {
@@ -5002,31 +4908,31 @@ func (s *PoolTermDefinitionSpecSum) Decode(d *jx.Decoder) error {
 				}
 				switch typ {
 				case "acquire":
-					s.Type = PoolTermDefAcquireSpecPoolTermDefinitionSpecSum
+					s.Type = PoolTermDefAcquireSpecPoolTermDefSpecSum
 					found = true
 				case "accept":
-					s.Type = PoolTermDefAcceptSpecPoolTermDefinitionSpecSum
+					s.Type = PoolTermDefAcceptSpecPoolTermDefSpecSum
 					found = true
 				case "hire":
-					s.Type = PoolTermDefHireSpecPoolTermDefinitionSpecSum
+					s.Type = PoolTermDefHireSpecPoolTermDefSpecSum
 					found = true
 				case "apply":
-					s.Type = PoolTermDefApplySpecPoolTermDefinitionSpecSum
+					s.Type = PoolTermDefApplySpecPoolTermDefSpecSum
 					found = true
 				case "release":
-					s.Type = PoolTermDefReleaseSpecPoolTermDefinitionSpecSum
+					s.Type = PoolTermDefReleaseSpecPoolTermDefSpecSum
 					found = true
 				case "detach":
-					s.Type = PoolTermDefDetachSpecPoolTermDefinitionSpecSum
+					s.Type = PoolTermDefDetachSpecPoolTermDefSpecSum
 					found = true
 				case "fire":
-					s.Type = PoolTermDefFireSpecPoolTermDefinitionSpecSum
+					s.Type = PoolTermDefFireSpecPoolTermDefSpecSum
 					found = true
 				case "quit":
-					s.Type = PoolTermDefQuitSpecPoolTermDefinitionSpecSum
+					s.Type = PoolTermDefQuitSpecPoolTermDefSpecSum
 					found = true
 				case "spawn":
-					s.Type = PoolTermDefSpawnSpecPoolTermDefinitionSpecSum
+					s.Type = PoolTermDefSpawnSpecPoolTermDefSpecSum
 					found = true
 				default:
 					return errors.Errorf("unknown type %s", typ)
@@ -5042,39 +4948,39 @@ func (s *PoolTermDefinitionSpecSum) Decode(d *jx.Decoder) error {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
-	case PoolTermDefAcquireSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefAcquireSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefAcquireSpec.Decode(d); err != nil {
 			return err
 		}
-	case PoolTermDefAcceptSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefAcceptSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefAcceptSpec.Decode(d); err != nil {
 			return err
 		}
-	case PoolTermDefHireSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefHireSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefHireSpec.Decode(d); err != nil {
 			return err
 		}
-	case PoolTermDefApplySpecPoolTermDefinitionSpecSum:
+	case PoolTermDefApplySpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefApplySpec.Decode(d); err != nil {
 			return err
 		}
-	case PoolTermDefReleaseSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefReleaseSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefReleaseSpec.Decode(d); err != nil {
 			return err
 		}
-	case PoolTermDefDetachSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefDetachSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefDetachSpec.Decode(d); err != nil {
 			return err
 		}
-	case PoolTermDefFireSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefFireSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefFireSpec.Decode(d); err != nil {
 			return err
 		}
-	case PoolTermDefQuitSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefQuitSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefQuitSpec.Decode(d); err != nil {
 			return err
 		}
-	case PoolTermDefSpawnSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefSpawnSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefSpawnSpec.Decode(d); err != nil {
 			return err
 		}
@@ -5085,14 +4991,14 @@ func (s *PoolTermDefinitionSpecSum) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s PoolTermDefinitionSpecSum) MarshalJSON() ([]byte, error) {
+func (s PoolTermDefSpecSum) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *PoolTermDefinitionSpecSum) UnmarshalJSON(data []byte) error {
+func (s *PoolTermDefSpecSum) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -6137,7 +6043,7 @@ func (s *PoolTermTermSpec) Decode(d *jx.Decoder) error {
 		case "def":
 			if err := func() error {
 				s.Def = nil
-				var elem PoolTermDefinitionSpec
+				var elem PoolTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -6751,8 +6657,8 @@ func (s PoolTypeExprSpecSum) encodeFields(e *jx.Encoder) {
 		{
 			s := s.PoolTypeLinkSpec
 			{
-				e.FieldStart("link")
-				s.Link.Encode(e)
+				e.FieldStart("type_qn")
+				s.TypeQn.Encode(e)
 			}
 		}
 	case PoolTypePlusSpecPoolTypeExprSpecSum:
@@ -6930,13 +6836,13 @@ func (s *PoolTypeLinkSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *PoolTypeLinkSpec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("link")
-		s.Link.Encode(e)
+		e.FieldStart("type_qn")
+		s.TypeQn.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfPoolTypeLinkSpec = [1]string{
-	0: "link",
+	0: "type_qn",
 }
 
 // Decode decodes PoolTypeLinkSpec from json.
@@ -6948,15 +6854,15 @@ func (s *PoolTypeLinkSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "link":
+		case "type_qn":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.Link.Decode(d); err != nil {
+				if err := s.TypeQn.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"link\"")
+				return errors.Wrap(err, "decode field \"type_qn\"")
 			}
 		default:
 			return d.Skip()
@@ -8193,7 +8099,7 @@ func (s *ProcCreateTermDefinitionRequest) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				s.Spec = nil
-				var elem ProcTermDefinitionSpec
+				var elem ProcTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -10056,7 +9962,7 @@ func (s *ProcTermDefAcceptSpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				s.ContExpr = nil
-				var elem ProcTermDefinitionSpec
+				var elem ProcTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -10170,7 +10076,7 @@ func (s *ProcTermDefAcquireSpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				s.ContExpr = nil
-				var elem ProcTermDefinitionSpec
+				var elem ProcTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -10341,7 +10247,7 @@ func (s *ProcTermDefCallSpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
 				s.ContExpr = nil
-				var elem ProcTermDefinitionSpec
+				var elem ProcTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -10538,7 +10444,7 @@ func (s *ProcTermDefCaseSpecContExps) Decode(d *jx.Decoder) error {
 	}
 	m := s.init()
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		var elem ProcTermDefinitionSpec
+		var elem ProcTermDefSpec
 		if err := func() error {
 			if err := elem.Decode(d); err != nil {
 				return err
@@ -10930,7 +10836,7 @@ func (s *ProcTermDefLabSpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				s.ContExpr = nil
-				var elem ProcTermDefinitionSpec
+				var elem ProcTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -11195,7 +11101,7 @@ func (s *ProcTermDefRecvSpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				s.ContExpr = nil
-				var elem ProcTermDefinitionSpec
+				var elem ProcTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -11554,7 +11460,7 @@ func (s *ProcTermDefSpawnSpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				s.ContExpr = nil
-				var elem ProcTermDefinitionSpec
+				var elem ProcTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -11620,6 +11526,464 @@ func (s *ProcTermDefSpawnSpec) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
+func (s *ProcTermDefSpec) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ProcTermDefSpec) encodeFields(e *jx.Encoder) {
+	s.OneOf.encodeFields(e)
+}
+
+var jsonFieldsNameOfProcTermDefSpec = [0]string{}
+
+// Decode decodes ProcTermDefSpec from json.
+func (s *ProcTermDefSpec) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ProcTermDefSpec to nil")
+	}
+	if err := d.Capture(func(d *jx.Decoder) error {
+		return s.OneOf.Decode(d)
+	}); err != nil {
+		return errors.Wrap(err, "decode field OneOf")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		default:
+			return d.Skip()
+		}
+	}); err != nil {
+		return errors.Wrap(err, "decode ProcTermDefSpec")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ProcTermDefSpec) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ProcTermDefSpec) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ProcTermDefSpecSum as json.
+func (s ProcTermDefSpecSum) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+func (s ProcTermDefSpecSum) encodeFields(e *jx.Encoder) {
+	switch s.Type {
+	case ProcTermDefCloseSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("close")
+		{
+			s := s.ProcTermDefCloseSpec
+			{
+				e.FieldStart("cont_ph")
+				s.ContPh.Encode(e)
+			}
+		}
+	case ProcTermDefWaitSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("wait")
+		{
+			s := s.ProcTermDefWaitSpec
+			{
+				e.FieldStart("cont_ph")
+				s.ContPh.Encode(e)
+			}
+			{
+				if s.ContExpr != nil {
+					e.FieldStart("cont_expr")
+					s.ContExpr.Encode(e)
+				}
+			}
+		}
+	case ProcTermDefSendSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("send")
+		{
+			s := s.ProcTermDefSendSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+			{
+				e.FieldStart("val_ph")
+				s.ValPh.Encode(e)
+			}
+		}
+	case ProcTermDefRecvSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("recv")
+		{
+			s := s.ProcTermDefRecvSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+			{
+				e.FieldStart("new_ph")
+				s.NewPh.Encode(e)
+			}
+			{
+				if s.ContExpr != nil {
+					e.FieldStart("cont_expr")
+					s.ContExpr.Encode(e)
+				}
+			}
+		}
+	case ProcTermDefLabSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("lab")
+		{
+			s := s.ProcTermDefLabSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+			{
+				e.FieldStart("val_lab_qn")
+				s.ValLabQn.Encode(e)
+			}
+			{
+				if s.ContExpr != nil {
+					e.FieldStart("cont_expr")
+					s.ContExpr.Encode(e)
+				}
+			}
+		}
+	case ProcTermDefCaseSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("case")
+		{
+			s := s.ProcTermDefCaseSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+			{
+				e.FieldStart("cont_exps")
+				s.ContExps.Encode(e)
+			}
+		}
+	case ProcTermDefLinkSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("link")
+		{
+			s := s.ProcTermDefLinkSpec
+			{
+				e.FieldStart("proc_qn")
+				s.ProcQn.Encode(e)
+			}
+			{
+				e.FieldStart("x")
+				s.X.Encode(e)
+			}
+			{
+				e.FieldStart("ys")
+				e.ArrStart()
+				for _, elem := range s.Ys {
+					elem.Encode(e)
+				}
+				e.ArrEnd()
+			}
+		}
+	case ProcTermDefFwdSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("fwd")
+		{
+			s := s.ProcTermDefFwdSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+			{
+				e.FieldStart("cont_ph")
+				s.ContPh.Encode(e)
+			}
+		}
+	case ProcTermDefCallSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("call")
+		{
+			s := s.ProcTermDefCallSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+			{
+				e.FieldStart("new_ph")
+				s.NewPh.Encode(e)
+			}
+			{
+				e.FieldStart("proc_qn")
+				s.ProcQn.Encode(e)
+			}
+			{
+				e.FieldStart("val_phs")
+				e.ArrStart()
+				for _, elem := range s.ValPhs {
+					elem.Encode(e)
+				}
+				e.ArrEnd()
+			}
+			{
+				if s.ContExpr != nil {
+					e.FieldStart("cont_expr")
+					s.ContExpr.Encode(e)
+				}
+			}
+		}
+	case ProcTermDefSpawnSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("spawn")
+		{
+			s := s.ProcTermDefSpawnSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+			{
+				e.FieldStart("proc_qn")
+				s.ProcQn.Encode(e)
+			}
+			{
+				e.FieldStart("new_phs")
+				e.ArrStart()
+				for _, elem := range s.NewPhs {
+					elem.Encode(e)
+				}
+				e.ArrEnd()
+			}
+			{
+				if s.ContExpr != nil {
+					e.FieldStart("cont_expr")
+					s.ContExpr.Encode(e)
+				}
+			}
+		}
+	case ProcTermDefAcquireSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("acquire")
+		{
+			s := s.ProcTermDefAcquireSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+			{
+				if s.ContExpr != nil {
+					e.FieldStart("cont_expr")
+					s.ContExpr.Encode(e)
+				}
+			}
+		}
+	case ProcTermDefAcceptSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("accept")
+		{
+			s := s.ProcTermDefAcceptSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+			{
+				if s.ContExpr != nil {
+					e.FieldStart("cont_expr")
+					s.ContExpr.Encode(e)
+				}
+			}
+		}
+	case ProcTermDefDetachSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("detach")
+		{
+			s := s.ProcTermDefDetachSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+		}
+	case ProcTermDefReleaseSpecProcTermDefSpecSum:
+		e.FieldStart("kind")
+		e.Str("release")
+		{
+			s := s.ProcTermDefReleaseSpec
+			{
+				e.FieldStart("comm_ph")
+				s.CommPh.Encode(e)
+			}
+		}
+	}
+}
+
+// Decode decodes ProcTermDefSpecSum from json.
+func (s *ProcTermDefSpecSum) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ProcTermDefSpecSum to nil")
+	}
+	// Sum type discriminator.
+	if typ := d.Next(); typ != jx.Object {
+		return errors.Errorf("unexpected json type %q", typ)
+	}
+
+	var found bool
+	if err := d.Capture(func(d *jx.Decoder) error {
+		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			if found {
+				return d.Skip()
+			}
+			switch string(key) {
+			case "kind":
+				typ, err := d.Str()
+				if err != nil {
+					return err
+				}
+				switch typ {
+				case "close":
+					s.Type = ProcTermDefCloseSpecProcTermDefSpecSum
+					found = true
+				case "wait":
+					s.Type = ProcTermDefWaitSpecProcTermDefSpecSum
+					found = true
+				case "send":
+					s.Type = ProcTermDefSendSpecProcTermDefSpecSum
+					found = true
+				case "recv":
+					s.Type = ProcTermDefRecvSpecProcTermDefSpecSum
+					found = true
+				case "lab":
+					s.Type = ProcTermDefLabSpecProcTermDefSpecSum
+					found = true
+				case "case":
+					s.Type = ProcTermDefCaseSpecProcTermDefSpecSum
+					found = true
+				case "link":
+					s.Type = ProcTermDefLinkSpecProcTermDefSpecSum
+					found = true
+				case "fwd":
+					s.Type = ProcTermDefFwdSpecProcTermDefSpecSum
+					found = true
+				case "call":
+					s.Type = ProcTermDefCallSpecProcTermDefSpecSum
+					found = true
+				case "spawn":
+					s.Type = ProcTermDefSpawnSpecProcTermDefSpecSum
+					found = true
+				case "acquire":
+					s.Type = ProcTermDefAcquireSpecProcTermDefSpecSum
+					found = true
+				case "accept":
+					s.Type = ProcTermDefAcceptSpecProcTermDefSpecSum
+					found = true
+				case "detach":
+					s.Type = ProcTermDefDetachSpecProcTermDefSpecSum
+					found = true
+				case "release":
+					s.Type = ProcTermDefReleaseSpecProcTermDefSpecSum
+					found = true
+				default:
+					return errors.Errorf("unknown type %s", typ)
+				}
+				return nil
+			}
+			return d.Skip()
+		})
+	}); err != nil {
+		return errors.Wrap(err, "capture")
+	}
+	if !found {
+		return errors.New("unable to detect sum type variant")
+	}
+	switch s.Type {
+	case ProcTermDefCloseSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefCloseSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefWaitSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefWaitSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefSendSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefSendSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefRecvSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefRecvSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefLabSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefLabSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefCaseSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefCaseSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefLinkSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefLinkSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefFwdSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefFwdSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefCallSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefCallSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefSpawnSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefSpawnSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefAcquireSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefAcquireSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefAcceptSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefAcceptSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefDetachSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefDetachSpec.Decode(d); err != nil {
+			return err
+		}
+	case ProcTermDefReleaseSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefReleaseSpec.Decode(d); err != nil {
+			return err
+		}
+	default:
+		return errors.Errorf("inferred invalid type: %s", s.Type)
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s ProcTermDefSpecSum) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ProcTermDefSpecSum) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *ProcTermDefWaitSpec) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -11668,7 +12032,7 @@ func (s *ProcTermDefWaitSpec) Decode(d *jx.Decoder) error {
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				s.ContExpr = nil
-				var elem ProcTermDefinitionSpec
+				var elem ProcTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -11729,464 +12093,6 @@ func (s *ProcTermDefWaitSpec) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *ProcTermDefWaitSpec) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *ProcTermDefinitionSpec) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *ProcTermDefinitionSpec) encodeFields(e *jx.Encoder) {
-	s.OneOf.encodeFields(e)
-}
-
-var jsonFieldsNameOfProcTermDefinitionSpec = [0]string{}
-
-// Decode decodes ProcTermDefinitionSpec from json.
-func (s *ProcTermDefinitionSpec) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode ProcTermDefinitionSpec to nil")
-	}
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return s.OneOf.Decode(d)
-	}); err != nil {
-		return errors.Wrap(err, "decode field OneOf")
-	}
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		default:
-			return d.Skip()
-		}
-	}); err != nil {
-		return errors.Wrap(err, "decode ProcTermDefinitionSpec")
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *ProcTermDefinitionSpec) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ProcTermDefinitionSpec) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes ProcTermDefinitionSpecSum as json.
-func (s ProcTermDefinitionSpecSum) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-func (s ProcTermDefinitionSpecSum) encodeFields(e *jx.Encoder) {
-	switch s.Type {
-	case ProcTermDefCloseSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("close")
-		{
-			s := s.ProcTermDefCloseSpec
-			{
-				e.FieldStart("cont_ph")
-				s.ContPh.Encode(e)
-			}
-		}
-	case ProcTermDefWaitSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("wait")
-		{
-			s := s.ProcTermDefWaitSpec
-			{
-				e.FieldStart("cont_ph")
-				s.ContPh.Encode(e)
-			}
-			{
-				if s.ContExpr != nil {
-					e.FieldStart("cont_expr")
-					s.ContExpr.Encode(e)
-				}
-			}
-		}
-	case ProcTermDefSendSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("send")
-		{
-			s := s.ProcTermDefSendSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-			{
-				e.FieldStart("val_ph")
-				s.ValPh.Encode(e)
-			}
-		}
-	case ProcTermDefRecvSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("recv")
-		{
-			s := s.ProcTermDefRecvSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-			{
-				e.FieldStart("new_ph")
-				s.NewPh.Encode(e)
-			}
-			{
-				if s.ContExpr != nil {
-					e.FieldStart("cont_expr")
-					s.ContExpr.Encode(e)
-				}
-			}
-		}
-	case ProcTermDefLabSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("lab")
-		{
-			s := s.ProcTermDefLabSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-			{
-				e.FieldStart("val_lab_qn")
-				s.ValLabQn.Encode(e)
-			}
-			{
-				if s.ContExpr != nil {
-					e.FieldStart("cont_expr")
-					s.ContExpr.Encode(e)
-				}
-			}
-		}
-	case ProcTermDefCaseSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("case")
-		{
-			s := s.ProcTermDefCaseSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-			{
-				e.FieldStart("cont_exps")
-				s.ContExps.Encode(e)
-			}
-		}
-	case ProcTermDefLinkSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("link")
-		{
-			s := s.ProcTermDefLinkSpec
-			{
-				e.FieldStart("proc_qn")
-				s.ProcQn.Encode(e)
-			}
-			{
-				e.FieldStart("x")
-				s.X.Encode(e)
-			}
-			{
-				e.FieldStart("ys")
-				e.ArrStart()
-				for _, elem := range s.Ys {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-		}
-	case ProcTermDefFwdSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("fwd")
-		{
-			s := s.ProcTermDefFwdSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-			{
-				e.FieldStart("cont_ph")
-				s.ContPh.Encode(e)
-			}
-		}
-	case ProcTermDefCallSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("call")
-		{
-			s := s.ProcTermDefCallSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-			{
-				e.FieldStart("new_ph")
-				s.NewPh.Encode(e)
-			}
-			{
-				e.FieldStart("proc_qn")
-				s.ProcQn.Encode(e)
-			}
-			{
-				e.FieldStart("val_phs")
-				e.ArrStart()
-				for _, elem := range s.ValPhs {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			{
-				if s.ContExpr != nil {
-					e.FieldStart("cont_expr")
-					s.ContExpr.Encode(e)
-				}
-			}
-		}
-	case ProcTermDefSpawnSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("spawn")
-		{
-			s := s.ProcTermDefSpawnSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-			{
-				e.FieldStart("proc_qn")
-				s.ProcQn.Encode(e)
-			}
-			{
-				e.FieldStart("new_phs")
-				e.ArrStart()
-				for _, elem := range s.NewPhs {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			{
-				if s.ContExpr != nil {
-					e.FieldStart("cont_expr")
-					s.ContExpr.Encode(e)
-				}
-			}
-		}
-	case ProcTermDefAcquireSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("acquire")
-		{
-			s := s.ProcTermDefAcquireSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-			{
-				if s.ContExpr != nil {
-					e.FieldStart("cont_expr")
-					s.ContExpr.Encode(e)
-				}
-			}
-		}
-	case ProcTermDefAcceptSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("accept")
-		{
-			s := s.ProcTermDefAcceptSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-			{
-				if s.ContExpr != nil {
-					e.FieldStart("cont_expr")
-					s.ContExpr.Encode(e)
-				}
-			}
-		}
-	case ProcTermDefDetachSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("detach")
-		{
-			s := s.ProcTermDefDetachSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-		}
-	case ProcTermDefReleaseSpecProcTermDefinitionSpecSum:
-		e.FieldStart("kind")
-		e.Str("release")
-		{
-			s := s.ProcTermDefReleaseSpec
-			{
-				e.FieldStart("comm_ph")
-				s.CommPh.Encode(e)
-			}
-		}
-	}
-}
-
-// Decode decodes ProcTermDefinitionSpecSum from json.
-func (s *ProcTermDefinitionSpecSum) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode ProcTermDefinitionSpecSum to nil")
-	}
-	// Sum type discriminator.
-	if typ := d.Next(); typ != jx.Object {
-		return errors.Errorf("unexpected json type %q", typ)
-	}
-
-	var found bool
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
-			if found {
-				return d.Skip()
-			}
-			switch string(key) {
-			case "kind":
-				typ, err := d.Str()
-				if err != nil {
-					return err
-				}
-				switch typ {
-				case "close":
-					s.Type = ProcTermDefCloseSpecProcTermDefinitionSpecSum
-					found = true
-				case "wait":
-					s.Type = ProcTermDefWaitSpecProcTermDefinitionSpecSum
-					found = true
-				case "send":
-					s.Type = ProcTermDefSendSpecProcTermDefinitionSpecSum
-					found = true
-				case "recv":
-					s.Type = ProcTermDefRecvSpecProcTermDefinitionSpecSum
-					found = true
-				case "lab":
-					s.Type = ProcTermDefLabSpecProcTermDefinitionSpecSum
-					found = true
-				case "case":
-					s.Type = ProcTermDefCaseSpecProcTermDefinitionSpecSum
-					found = true
-				case "link":
-					s.Type = ProcTermDefLinkSpecProcTermDefinitionSpecSum
-					found = true
-				case "fwd":
-					s.Type = ProcTermDefFwdSpecProcTermDefinitionSpecSum
-					found = true
-				case "call":
-					s.Type = ProcTermDefCallSpecProcTermDefinitionSpecSum
-					found = true
-				case "spawn":
-					s.Type = ProcTermDefSpawnSpecProcTermDefinitionSpecSum
-					found = true
-				case "acquire":
-					s.Type = ProcTermDefAcquireSpecProcTermDefinitionSpecSum
-					found = true
-				case "accept":
-					s.Type = ProcTermDefAcceptSpecProcTermDefinitionSpecSum
-					found = true
-				case "detach":
-					s.Type = ProcTermDefDetachSpecProcTermDefinitionSpecSum
-					found = true
-				case "release":
-					s.Type = ProcTermDefReleaseSpecProcTermDefinitionSpecSum
-					found = true
-				default:
-					return errors.Errorf("unknown type %s", typ)
-				}
-				return nil
-			}
-			return d.Skip()
-		})
-	}); err != nil {
-		return errors.Wrap(err, "capture")
-	}
-	if !found {
-		return errors.New("unable to detect sum type variant")
-	}
-	switch s.Type {
-	case ProcTermDefCloseSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefCloseSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefWaitSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefWaitSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefSendSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefSendSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefRecvSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefRecvSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefLabSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefLabSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefCaseSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefCaseSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefLinkSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefLinkSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefFwdSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefFwdSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefCallSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefCallSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefSpawnSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefSpawnSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefAcquireSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefAcquireSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefAcceptSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefAcceptSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefDetachSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefDetachSpec.Decode(d); err != nil {
-			return err
-		}
-	case ProcTermDefReleaseSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefReleaseSpec.Decode(d); err != nil {
-			return err
-		}
-	default:
-		return errors.Errorf("inferred invalid type: %s", s.Type)
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s ProcTermDefinitionSpecSum) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ProcTermDefinitionSpecSum) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -13185,7 +13091,7 @@ func (s *ProcTermTermSpec) Decode(d *jx.Decoder) error {
 		case "def":
 			if err := func() error {
 				s.Def = nil
-				var elem ProcTermDefinitionSpec
+				var elem ProcTermDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -13913,8 +13819,8 @@ func (s ProcTypeExprSpecSum) encodeFields(e *jx.Encoder) {
 		{
 			s := s.ProcTypeLinkSpec
 			{
-				e.FieldStart("link")
-				s.Link.Encode(e)
+				e.FieldStart("type_qn")
+				s.TypeQn.Encode(e)
 			}
 		}
 	case ProcTypeTensorSpecProcTypeExprSpecSum:
@@ -14122,13 +14028,13 @@ func (s *ProcTypeLinkSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *ProcTypeLinkSpec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("link")
-		s.Link.Encode(e)
+		e.FieldStart("type_qn")
+		s.TypeQn.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfProcTypeLinkSpec = [1]string{
-	0: "link",
+	0: "type_qn",
 }
 
 // Decode decodes ProcTypeLinkSpec from json.
@@ -14140,15 +14046,15 @@ func (s *ProcTypeLinkSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "link":
+		case "type_qn":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.Link.Decode(d); err != nil {
+				if err := s.TypeQn.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"link\"")
+				return errors.Wrap(err, "decode field \"type_qn\"")
 			}
 		default:
 			return d.Skip()

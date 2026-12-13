@@ -224,7 +224,7 @@ func encodeGetPoolAssociatedDeclarationResponse(response *PoolTermDecSnap, w htt
 	return nil
 }
 
-func encodeGetPoolDefinitionResponse(response *PoolTermDefinitionSpec, w http.ResponseWriter, span trace.Span) error {
+func encodeGetPoolDefinitionResponse(response *PoolTermDefSpec, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -289,7 +289,7 @@ func encodeGetProcessDeclarationResponse(response *ProcTermDecSnap, w http.Respo
 	return nil
 }
 
-func encodeGetProcessDefinitionResponse(response *ProcTermDefinitionSpec, w http.ResponseWriter, span trace.Span) error {
+func encodeGetProcessDefinitionResponse(response *ProcTermDefSpec, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 

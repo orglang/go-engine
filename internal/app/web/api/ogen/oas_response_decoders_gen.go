@@ -823,7 +823,7 @@ func decodeGetPoolAssociatedDeclarationResponse(resp *http.Response) (res *PoolT
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeGetPoolDefinitionResponse(resp *http.Response) (res *PoolTermDefinitionSpec, _ error) {
+func decodeGetPoolDefinitionResponse(resp *http.Response) (res *PoolTermDefSpec, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -839,7 +839,7 @@ func decodeGetPoolDefinitionResponse(resp *http.Response) (res *PoolTermDefiniti
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response PoolTermDefinitionSpec
+			var response PoolTermDefSpec
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1073,7 +1073,7 @@ func decodeGetProcessDeclarationResponse(resp *http.Response) (res *ProcTermDecS
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeGetProcessDefinitionResponse(resp *http.Response) (res *ProcTermDefinitionSpec, _ error) {
+func decodeGetProcessDefinitionResponse(resp *http.Response) (res *ProcTermDefSpec, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -1089,7 +1089,7 @@ func decodeGetProcessDefinitionResponse(resp *http.Response) (res *ProcTermDefin
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response ProcTermDefinitionSpec
+			var response ProcTermDefSpec
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err

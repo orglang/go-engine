@@ -144,7 +144,7 @@ func (UnimplementedHandler) EditProcDescription(ctx context.Context, req *ProcEd
 // Extend a pool term Definition using the expected Description revision.
 //
 // PATCH /api/v1/pools/{id}/definition
-func (UnimplementedHandler) ExtendPoolDefinition(ctx context.Context, req *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (r *AnyDescRootPtr, _ error) {
+func (UnimplementedHandler) ExtendPoolDefinition(ctx context.Context, req *PoolTermDefSpec, params ExtendPoolDefinitionParams) (r *AnyDescRootPtr, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -153,7 +153,7 @@ func (UnimplementedHandler) ExtendPoolDefinition(ctx context.Context, req *PoolT
 // Extend a process term Definition using the expected Description revision.
 //
 // PATCH /api/v1/processes/{id}/definition
-func (UnimplementedHandler) ExtendProcessDefinition(ctx context.Context, req *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (r *AnyDescRootPtr, _ error) {
+func (UnimplementedHandler) ExtendProcessDefinition(ctx context.Context, req *ProcTermDefSpec, params ExtendProcessDefinitionParams) (r *AnyDescRootPtr, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -171,7 +171,7 @@ func (UnimplementedHandler) GetPoolAssociatedDeclaration(ctx context.Context, pa
 // Get the current declarative term Definition; rn is reserved and currently ignored.
 //
 // GET /api/v1/pools/{id}/definition
-func (UnimplementedHandler) GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (r *PoolTermDefinitionSpec, _ error) {
+func (UnimplementedHandler) GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (r *PoolTermDefSpec, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -216,7 +216,7 @@ func (UnimplementedHandler) GetProcessDeclaration(ctx context.Context, params Ge
 // Get the current declarative term Definition; rn is reserved and currently ignored.
 //
 // GET /api/v1/processes/{id}/definition
-func (UnimplementedHandler) GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (r *ProcTermDefinitionSpec, _ error) {
+func (UnimplementedHandler) GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (r *ProcTermDefSpec, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

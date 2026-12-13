@@ -84,7 +84,7 @@ type PoolInvoker interface {
 	// Extend a pool term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/pools/{id}/definition
-	ExtendPoolDefinition(ctx context.Context, request *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
+	ExtendPoolDefinition(ctx context.Context, request *PoolTermDefSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
 	// GetPoolAssociatedDeclaration invokes getPoolAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a pool.
@@ -96,7 +96,7 @@ type PoolInvoker interface {
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// GET /api/v1/pools/{id}/definition
-	GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefinitionSpec, error)
+	GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefSpec, error)
 	// GetPoolTypeDeclaration invokes getPoolTypeDeclaration operation.
 	//
 	// Get a Pool Type Declaration and its signature by logical Type identity.
@@ -178,7 +178,7 @@ type ProcessInvoker interface {
 	// Extend a process term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/processes/{id}/definition
-	ExtendProcessDefinition(ctx context.Context, request *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
+	ExtendProcessDefinition(ctx context.Context, request *ProcTermDefSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
 	// GetProcessAssociatedDeclaration invokes getProcessAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a process.
@@ -196,7 +196,7 @@ type ProcessInvoker interface {
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// GET /api/v1/processes/{id}/definition
-	GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefinitionSpec, error)
+	GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefSpec, error)
 	// GetProcessExecution invokes getProcessExecution operation.
 	//
 	// Get a process execution; omit rn to select the latest available revision.
@@ -1871,12 +1871,12 @@ func (c *Client) sendEditProcDescription(ctx context.Context, request *ProcEditD
 // Extend a pool term Definition using the expected Description revision.
 //
 // PATCH /api/v1/pools/{id}/definition
-func (c *Client) ExtendPoolDefinition(ctx context.Context, request *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error) {
+func (c *Client) ExtendPoolDefinition(ctx context.Context, request *PoolTermDefSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error) {
 	res, err := c.sendExtendPoolDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendExtendPoolDefinition(ctx context.Context, request *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (res *AnyDescRootPtr, err error) {
+func (c *Client) sendExtendPoolDefinition(ctx context.Context, request *PoolTermDefSpec, params ExtendPoolDefinitionParams) (res *AnyDescRootPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("extendPoolDefinition"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
@@ -1997,12 +1997,12 @@ func (c *Client) sendExtendPoolDefinition(ctx context.Context, request *PoolTerm
 // Extend a process term Definition using the expected Description revision.
 //
 // PATCH /api/v1/processes/{id}/definition
-func (c *Client) ExtendProcessDefinition(ctx context.Context, request *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error) {
+func (c *Client) ExtendProcessDefinition(ctx context.Context, request *ProcTermDefSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error) {
 	res, err := c.sendExtendProcessDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendExtendProcessDefinition(ctx context.Context, request *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (res *AnyDescRootPtr, err error) {
+func (c *Client) sendExtendProcessDefinition(ctx context.Context, request *ProcTermDefSpec, params ExtendProcessDefinitionParams) (res *AnyDescRootPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("extendProcessDefinition"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
@@ -2249,12 +2249,12 @@ func (c *Client) sendGetPoolAssociatedDeclaration(ctx context.Context, params Ge
 // Get the current declarative term Definition; rn is reserved and currently ignored.
 //
 // GET /api/v1/pools/{id}/definition
-func (c *Client) GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefinitionSpec, error) {
+func (c *Client) GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefSpec, error) {
 	res, err := c.sendGetPoolDefinition(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (res *PoolTermDefinitionSpec, err error) {
+func (c *Client) sendGetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (res *PoolTermDefSpec, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getPoolDefinition"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2853,12 +2853,12 @@ func (c *Client) sendGetProcessDeclaration(ctx context.Context, params GetProces
 // Get the current declarative term Definition; rn is reserved and currently ignored.
 //
 // GET /api/v1/processes/{id}/definition
-func (c *Client) GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefinitionSpec, error) {
+func (c *Client) GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefSpec, error) {
 	res, err := c.sendGetProcessDefinition(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (res *ProcTermDefinitionSpec, err error) {
+func (c *Client) sendGetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (res *ProcTermDefSpec, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessDefinition"),
 		semconv.HTTPRequestMethodKey.String("GET"),

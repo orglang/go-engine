@@ -13,7 +13,7 @@ const (
 	WaitKind
 	SendKind
 	RecvKind
-	LabKind
+	DataKind
 	CaseKind
 	LinkKind
 	FwdKind
@@ -60,7 +60,7 @@ func (s DataSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 	if err != nil {
 		return err
 	}
-	return marshalTaggedSpec(enc, "lab", map[string]any{"comm_chnl_ph": string(s.CommChnlPH), "data_expr": string(s.DataExpr), "cont_expr_ck": ck})
+	return marshalTaggedSpec(enc, "data", map[string]any{"comm_chnl_ph": string(s.CommChnlPH), "data_expr": string(s.DataExpr), "cont_expr_ck": ck})
 }
 func (s CaseSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 	type matchKey struct {

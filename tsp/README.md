@@ -51,22 +51,24 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
 - `OrgLang.Proc` — process Description commands and aggregate-edit request/response models
-- `OrgLang.Proc.Desc` — declarative process term expressions
-- `OrgLang.Proc.Exec` — process execution expressions, snapshots, and steps
+- `OrgLang.Proc.Desc.Term` — declarative process term expressions
+- `OrgLang.Proc.Exec.Term` — process execution term expressions
+- `OrgLang.Proc.Exec` — process execution snapshots and steps
 - `OrgLang.Proc.Type` / `OrgLang.Proc.Term` — process type and term declarations, definitions, snapshots, and expressions; term declarations live in `Proc.Term.DeclSpec` / `DeclSnap`, and type definitions live in `Proc.Type.DefSpec` / `DefSnap`
 - `OrgLang.Pool` — pool Description commands and aggregate-edit request/response models
-- `OrgLang.Pool.Desc` — declarative pool term expressions
-- `OrgLang.Pool.Exec` — pool execution expressions, snapshots, and steps
+- `OrgLang.Pool.Desc.Term` — declarative pool term expressions
+- `OrgLang.Pool.Exec.Term` — pool execution term expressions
+- `OrgLang.Pool.Exec` — pool execution snapshots and steps
 - `OrgLang.Pool.Type` / `OrgLang.Pool.Term` — pool type and term declarations, definitions, snapshots, and expressions; term declarations live in `Pool.Term.DeclSpec` / `DeclSnap`, and type definitions live in `Pool.Type.DefSpec` / `DefSnap`
 
 The service is named `OrgLang Go Engine API`; `Engine` is not repeated as a namespace segment.
-Description aggregate models live in `proc/desc/root.tsp` and `pool/desc/root.tsp`; execution root models (including `ExecSnap`) live in each context's `exec/root.tsp`, with step requests in `exec/step.tsp`. Declaration source files use `decl.tsp`; model identifiers remain `DeclSpec`/`DeclSnap`. `TypeSpec` and `TermSpec`, the aggregate declaration/definition change models, are defined in `proc/type.tsp` / `pool/type.tsp` and `proc/term.tsp` / `pool/term.tsp`, beside the corresponding model directories. The `type/decl.tsp` and `term/decl.tsp` files contain declaration-specific models such as `DeclSpec` and `DeclSnap`. Type definitions use `Type.DefSpec`/`DefSnap`. Declarative term expressions use `Proc.Desc.ExprSpec` / `Pool.Desc.ExprSpec`; execution expressions use `Proc.Exec.ExprSpec` / `Pool.Exec.ExprSpec`. Term declarations remain in `Term.DeclSpec` / `DeclSnap`.
+Description aggregate models live in `proc/desc/root.tsp` and `pool/desc/root.tsp`; execution root models (including `ExecSnap`) live in each context's `exec/root.tsp`, with step requests in `exec/step.tsp`. Declaration source files use `decl.tsp`; model identifiers remain `DeclSpec`/`DeclSnap`. `TypeSpec` and `TermSpec`, the aggregate declaration/definition change models, are defined in `proc/type.tsp` / `pool/type.tsp` and `proc/term.tsp` / `pool/term.tsp`, beside the corresponding model directories. The `type/decl.tsp` and `term/decl.tsp` files contain declaration-specific models such as `DeclSpec` and `DeclSnap`. Type definitions use `Type.DefSpec`/`DefSnap`. Declarative term expressions use `Proc.Desc.Term.ExprSpec` / `Pool.Desc.Term.ExprSpec`; execution expressions use `Proc.Exec.Term.ExprSpec` / `Pool.Exec.Term.ExprSpec`. Term declarations remain in `Term.DeclSpec` / `DeclSnap`.
 
 ## Expression polymorphism
 
 The expression specifications are discriminated unions:
-`Proc.Type.ExprSpec`, `Proc.Desc.ExprSpec`, `Proc.Exec.ExprSpec`,
-`Pool.Type.ExprSpec`, `Pool.Desc.ExprSpec`, and `Pool.Exec.ExprSpec`. Each union has one model per variant and serializes
+`Proc.Type.ExprSpec`, `Proc.Desc.Term.ExprSpec`, `Proc.Exec.Term.ExprSpec`,
+`Pool.Type.ExprSpec`, `Pool.Desc.Term.ExprSpec`, and `Pool.Exec.Term.ExprSpec`. Each union has one model per variant and serializes
 the variant discriminator inline as the `kind` property, without an extra
 payload envelope. A request must contain exactly one variant; the `kind`
 value identifies that variant. Variant models are deliberately distinct even
@@ -95,11 +97,11 @@ Type definition snapshots remain available at
 
 The term definition subresource is consistent for processes and pools:
 
-- `GET /api/v1/processes/{id}/definition` returns `Proc.Desc.ExprSpec`.
-- `PATCH /api/v1/processes/{id}/definition` accepts a `Proc.Desc.ExprSpec`
+- `GET /api/v1/processes/{id}/definition` returns `Proc.Desc.Term.ExprSpec`.
+- `PATCH /api/v1/processes/{id}/definition` accepts a `Proc.Desc.Term.ExprSpec`
   fragment and returns the updated `Any.Desc.RootPtr`.
-- `GET /api/v1/pools/{id}/definition` returns `Pool.Desc.ExprSpec`.
-- `PATCH /api/v1/pools/{id}/definition` accepts a `Pool.Desc.ExprSpec`
+- `GET /api/v1/pools/{id}/definition` returns `Pool.Desc.Term.ExprSpec`.
+- `PATCH /api/v1/pools/{id}/definition` accepts a `Pool.Desc.Term.ExprSpec`
   fragment and returns the updated `Any.Desc.RootPtr`.
 
 Both GET operations accept the optional `rn` revision query. Both PATCH
@@ -112,7 +114,7 @@ Initial Term Definitions are created through the Description-scoped routes:
 - `POST /api/v1/pools/descriptions/{descId}/term-definitions?rn={descRn}`
 
 The request identifies an existing `term_id` and carries the matching
-`Proc.Desc.ExprSpec` or `Pool.Desc.ExprSpec`. Creation is allowed
+`Proc.Desc.Term.ExprSpec` or `Pool.Desc.Term.ExprSpec`. Creation is allowed
 only when the Term belongs to the supplied Description and has no Definition;
 a duplicate initialization returns `409 Conflict`. The expression tree,
 root-expression attachment, and Description revision increment are committed

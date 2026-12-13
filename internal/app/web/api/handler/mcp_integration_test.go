@@ -1,4 +1,4 @@
-package handler
+// These tests stay in handler to exercise private service wiring and the MCP HTTP boundary without a database.\npackage handler
 
 import (
 	"context"
@@ -82,6 +82,26 @@ func TestMCPProcDescEditDecodesOgenInputAndCallsUseCase(t *testing.T) {
 	}
 	if procAPI.spec.Decl == nil {
 		t.Fatal("spec.decl optional state was not preserved by ogen decoding")
+	}
+
+	result, err = session.CallTool(ctx, &mcp.CallToolParams{
+		Name: "pool_desc_edit",
+		Arguments: map[string]any{
+			"root_ref": map[string]any{"desc_ns": "org.test", "desc_rn": 2},
+			"spec":     map[string]any{"decl": map[string]any{}},
+		},
+	})
+	if err != nil {
+		t.Fatalf("call pool_desc_edit: %v", err)
+	}
+	if result.IsError {
+		t.Fatalf("pool_desc_edit returned tool error: %#v", result.Content)
+	}
+	if !poolAPI.called {
+		t.Fatal("Pool EditDesc use case was not called")
+	}
+	if poolAPI.spec.Decl == nil {
+		t.Fatal("Pool spec.decl optional state was not preserved by ogen decoding")
 	}
 }
 

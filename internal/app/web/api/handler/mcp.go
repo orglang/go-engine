@@ -1,9 +1,9 @@
 package handler
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"net/http"
@@ -99,7 +99,7 @@ func diagnosticToolError(err error, recorder *diagnostic.Recorder) error {
 		Detail:      err.Error(),
 		Diagnostics: recorder.Snapshot(),
 	}
-	data, marshalErr := json.Marshal(problem)
+	data, marshalErr := jsonv2.Marshal(problem)
 	if marshalErr != nil {
 		return err
 	}
@@ -113,11 +113,8 @@ const jsonSchemaDefRefPrefix = "#/$defs/"
 // positions. Arbitrary instance data in examples, defaults, and extensions is left
 // untouched even when it contains an object with a "$ref" property.
 func rewriteOpenAPIComponentRefs(data []byte) ([]byte, error) {
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.UseNumber()
-
-	var definitions map[string]any
-	if err := decoder.Decode(&definitions); err != nil {
+	var definitions map[string]jsontext.Value
+	if err := jsonv2.Unmarshal(data, &definitions); err != nil {
 		return nil, fmt.Errorf("decode OpenAPI component schemas: %w", err)
 	}
 	for name, definition := range definitions {
@@ -127,39 +124,53 @@ func rewriteOpenAPIComponentRefs(data []byte) ([]byte, error) {
 		}
 		definitions[name] = rewritten
 	}
-	return json.Marshal(definitions)
+	return jsonv2.Marshal(definitions)
 }
 
-func rewriteSchemaValue(value any) (any, error) {
-	switch schema := value.(type) {
-	case []any:
-		for i, child := range schema {
-			rewritten, err := rewriteSchemaValue(child)
+func rewriteSchemaValue(value jsontext.Value) (jsontext.Value, error) {
+	switch value.Kind() {
+	case jsontext.KindBeginArray:
+		var items []jsontext.Value
+		if err := jsonv2.Unmarshal(value, &items); err != nil {
+			return nil, fmt.Errorf("decode schema array: %w", err)
+		}
+		for i, item := range items {
+			rewritten, err := rewriteSchemaValue(item)
 			if err != nil {
 				return nil, fmt.Errorf("rewrite schema array item %d: %w", i, err)
 			}
-			schema[i] = rewritten
+			items[i] = rewritten
 		}
-	case map[string]any:
+		return jsonv2.Marshal(items)
+	case jsontext.KindBeginObject:
+		var schema map[string]jsontext.Value
+		if err := jsonv2.Unmarshal(value, &schema); err != nil {
+			return nil, fmt.Errorf("decode schema object: %w", err)
+		}
+
 		if ref, ok := schema["$ref"]; ok {
-			refValue, ok := ref.(string)
-			if !ok {
+			var refValue string
+			if err := jsonv2.Unmarshal(ref, &refValue); err != nil {
 				return nil, errors.New("schema $ref must be a string")
 			}
 			if strings.HasPrefix(refValue, openAPIComponentRefPrefix) {
-				schema["$ref"] = jsonSchemaDefRefPrefix + strings.TrimPrefix(refValue, openAPIComponentRefPrefix)
+				rewritten, err := jsonv2.Marshal(jsonSchemaDefRefPrefix + strings.TrimPrefix(refValue, openAPIComponentRefPrefix))
+				if err != nil {
+					return nil, fmt.Errorf("marshal rewritten schema $ref: %w", err)
+				}
+				schema["$ref"] = rewritten
 			}
 		}
 
 		for keyword, raw := range schema {
 			switch keyword {
 			case "$defs", "definitions", "properties", "patternProperties", "dependentSchemas":
-				children, ok := raw.(map[string]any)
-				if raw == nil {
-					continue
-				}
-				if !ok {
-					return nil, fmt.Errorf("schema keyword %q must be an object", keyword)
+				var children map[string]jsontext.Value
+				if err := jsonv2.Unmarshal(raw, &children); err != nil {
+					if raw.Kind() == jsontext.KindNull {
+						continue
+					}
+					return nil, fmt.Errorf("schema keyword %q must be an object: %w", keyword, err)
 				}
 				for name, child := range children {
 					rewritten, err := rewriteSchemaValue(child)
@@ -168,6 +179,11 @@ func rewriteSchemaValue(value any) (any, error) {
 					}
 					children[name] = rewritten
 				}
+				rewritten, err := jsonv2.Marshal(children)
+				if err != nil {
+					return nil, fmt.Errorf("marshal schema keyword %q: %w", keyword, err)
+				}
+				schema[keyword] = rewritten
 			case "allOf", "anyOf", "oneOf", "prefixItems", "items", "contains",
 				"additionalProperties", "propertyNames", "not", "if", "then", "else",
 				"unevaluatedItems", "unevaluatedProperties", "contentSchema":
@@ -180,10 +196,10 @@ func rewriteSchemaValue(value any) (any, error) {
 				continue
 			}
 		}
+		return jsonv2.Marshal(schema)
 	default:
 		return value, nil
 	}
-	return value, nil
 }
 
 func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.Schema, err error) {
@@ -199,7 +215,7 @@ func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.S
 		return nil, nil, errors.New("generated OpenAPI document has no components")
 	}
 
-	definitions, err := json.Marshal(doc.Components.Schemas)
+	definitions, err := jsonv2.Marshal(doc.Components.Schemas)
 	if err != nil {
 		return nil, nil, fmt.Errorf("marshal OpenAPI component schemas: %w", err)
 	}
@@ -209,7 +225,7 @@ func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.S
 	}
 
 	var defs map[string]json.RawMessage
-	if err := json.Unmarshal(definitions, &defs); err != nil {
+	if err := jsonv2.Unmarshal(definitions, &defs); err != nil {
 		return nil, nil, fmt.Errorf("decode OpenAPI component schemas: %w", err)
 	}
 
@@ -229,12 +245,12 @@ func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.S
 			"additionalProperties": false,
 			"$defs":                defs,
 		}
-		data, err := json.Marshal(root)
+		data, err := jsonv2.Marshal(root)
 		if err != nil {
 			return nil, fmt.Errorf("marshal MCP input schema: %w", err)
 		}
 		var schema jsonschema.Schema
-		if err := json.Unmarshal(data, &schema); err != nil {
+		if err := jsonv2.Unmarshal(data, &schema); err != nil {
 			return nil, fmt.Errorf("decode MCP input schema: %w", err)
 		}
 		return &schema, nil

@@ -28,8 +28,8 @@ func poolDescSpecFromOgen(req *ogenapi.EditPoolDescReq, params ogenapi.EditPoolD
 	}
 	ref := descroot.RootRef{DescNS: ns, DescRN: seqnum.ADT(params.Rn)}
 	spec := poolroot.DescSpec{}
-	if req.Decl.IsSet() {
-		decl := req.Decl.Value
+	if req.DescDecl.IsSet() {
+		decl := req.DescDecl.Value
 		spec.Decl = &descroot.DeclSpec{}
 		if decl.DescNs.IsSet() {
 			declNS, err := uniqsym.ConvertFromString(string(decl.DescNs.Value))
@@ -53,8 +53,8 @@ func poolDescSpecFromOgen(req *ogenapi.EditPoolDescReq, params ogenapi.EditPoolD
 			}
 		}
 	}
-	if req.Def.IsSet() {
-		def := req.Def.Value
+	if req.DescDef.IsSet() {
+		def := req.DescDef.Value
 		spec.Def = &poolroot.DefSpec{}
 		if def.Types != nil {
 			spec.Def.Types = make([]poolroot.TypeSpec, len(def.Types))
@@ -129,8 +129,8 @@ func procDescSpecFromOgen(req *ogenapi.EditProcDescReq, params ogenapi.EditProcD
 	}
 	ref := descroot.RootRef{DescNS: ns, DescRN: seqnum.ADT(params.Rn)}
 	spec := procroot.DescSpec{}
-	if req.Decl.IsSet() {
-		decl := req.Decl.Value
+	if req.DescDecl.IsSet() {
+		decl := req.DescDecl.Value
 		spec.Decl = &descroot.DeclSpec{}
 		if decl.DescNs.IsSet() {
 			declNS, err := uniqsym.ConvertFromString(string(decl.DescNs.Value))
@@ -154,8 +154,8 @@ func procDescSpecFromOgen(req *ogenapi.EditProcDescReq, params ogenapi.EditProcD
 			}
 		}
 	}
-	if req.Def.IsSet() {
-		def := req.Def.Value
+	if req.DescDef.IsSet() {
+		def := req.DescDef.Value
 		spec.Def = &procroot.DefSpec{}
 		if def.Types != nil {
 			spec.Def.Types = make([]procroot.TypeSpec, len(def.Types))

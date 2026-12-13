@@ -18,7 +18,7 @@ func validateExprSpec(spec ExprSpec) error {
 		return validateExprSpec(s.ContExpr)
 	case RecvSpec:
 		return validateExprSpec(s.ContExpr)
-	case LabSpec:
+	case DataSpec:
 		return validateExprSpec(s.ContExpr)
 	case CaseSpec:
 		for i, match := range s.MatchExprs {

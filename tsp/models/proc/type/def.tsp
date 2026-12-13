@@ -1,12 +1,12 @@
 import "../../any/desc/root.tsp";
 import "../../any/identifiers.tsp";
-import "./expr.tsp";
+import "../desc/type/expr.tsp";
 
 namespace OrgLang.Proc.Type;
 
 model DefSpec {
   type_name: Any.Symbol;
-  type_expr: ExprSpec;
+  type_expr: Desc.Type.ExprSpec;
 }
 
 model DefSnap {
@@ -17,5 +17,5 @@ model DefSnap {
 
 /** Request to replace the current immutable Definition expression. */
 model ModifyDefReq {
-  type_expr: ExprSpec;
+  type_expr: Desc.Type.ExprSpec;
 }

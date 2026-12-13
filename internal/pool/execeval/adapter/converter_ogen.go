@@ -25,7 +25,7 @@ func poolStepSpecFromOgen(dto *ogenapi.PoolExecStepSpec) (execstep.StepSpec, err
 	if err != nil {
 		return execstep.StepSpec{}, err
 	}
-	expr, err := poolTermExprFromOgen(dto.PoolExpr)
+	expr, err := poolTermExprFromOgen(&dto.PoolExpr)
 	if err != nil {
 		return execstep.StepSpec{}, err
 	}

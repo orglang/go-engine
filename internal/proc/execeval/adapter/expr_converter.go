@@ -38,7 +38,7 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 				A:         identity.ConvertToString(rec.ContChnlID),
 				B:         identity.ConvertToString(rec.ValChnlID),
 				CommID:    commID,
-				ValExprCK: int64(rec.ValExprCK),
+				DataExprCK: int64(rec.DataExprCK),
 			},
 		}, nil
 	case commact.RecvRec:
@@ -61,8 +61,8 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 			Lab: &LabRec{
 				X:         symbol.ConvertToString(rec.CommChnlPH),
 				A:         identity.ConvertToString(rec.ContChnlID),
-				ValExpr:   symbol.ConvertToString(rec.ValExpr),
-				ValExprCK: int64(rec.ValExprCK),
+				DataExpr:   symbol.ConvertToString(rec.DataExpr),
+				DataExprCK: int64(rec.DataExprCK),
 			},
 		}, nil
 	case commact.CaseRec:
@@ -134,7 +134,7 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 			CommChnlPH: x,
 			ContChnlID: a,
 			ValChnlID:  valID,
-			ValExprCK:  contkey.ADT(dto.Send.ValExprCK),
+			DataExprCK:  contkey.ADT(dto.Send.DataExprCK),
 			CommID:     commID,
 		}, nil
 	case RecvExpr:
@@ -164,11 +164,11 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 		if err != nil {
 			return nil, err
 		}
-		label, err := symbol.ConvertFromString(dto.Lab.ValExpr)
+		label, err := symbol.ConvertFromString(dto.Lab.DataExpr)
 		if err != nil {
 			return nil, err
 		}
-		return commact.LabRec{CommChnlPH: a, ContChnlID: contID, ValExprCK: contkey.ADT(dto.Lab.ValExprCK), ValExpr: label}, nil
+		return commact.LabRec{CommChnlPH: a, ContChnlID: contID, DataExprCK: contkey.ADT(dto.Lab.DataExprCK), DataExpr: label}, nil
 	case CaseExpr:
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {
@@ -255,7 +255,7 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 			K: LabExpr,
 			Lab: &DataSpec{
 				X:       symbol.ConvertToString(spec.CommChnlPH),
-				ValExpr: symbol.ConvertToString(spec.ValExpr),
+				DataExpr: symbol.ConvertToString(spec.DataExpr),
 				ContES:  cont,
 			},
 		}, nil
@@ -335,7 +335,7 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		label, err := symbol.ConvertFromString(dto.Lab.ValExpr)
+		label, err := symbol.ConvertFromString(dto.Lab.DataExpr)
 		if err != nil {
 			return nil, err
 		}
@@ -343,7 +343,7 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		return commact.DataSpec{CommChnlPH: x, ValExpr: label, ContExpr: cont}, nil
+		return commact.DataSpec{CommChnlPH: x, DataExpr: label, ContExpr: cont}, nil
 	case CaseExpr:
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {

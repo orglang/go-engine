@@ -29,7 +29,7 @@ func poolDecSnapToOgen(snap descterm.DecSnap) *ogenapi.PoolTermDeclSnap {
 			DescID: ogenapi.AnyIdentity(identity.ConvertToString(snap.DescID)),
 			DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(snap.DescRN)),
 		},
-		Spec: ogenapi.PoolExecDeclSpec{
+		Spec: ogenapi.PoolTermDeclSpec{
 			TermName:  ogenapi.AnySymbol(symbol.ConvertToString(snap.Sig.TermName)),
 			LiabVar:   toVar(snap.Sig.ContExpr),
 			AssetVars: assets,

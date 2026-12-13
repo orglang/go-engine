@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"orglang/go-engine/internal/adt/symbol"
+	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	commact "orglang/go-engine/internal/proc/commact/core"
 )
@@ -111,7 +112,11 @@ func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
 		t.Fatalf("case channel = %q, want choice", caseSpec.CommChnlPH)
 	}
 	for label, channel := range map[string]string{"example.left": "left", "example.right": "right"} {
-		branch, ok := caseSpec.ContExprs[mustUniqsym(label)]
+		labelQN, err := uniqsym.ConvertFromString(label)
+		if err != nil {
+			t.Fatalf("invalid test label %q: %v", label, err)
+		}
+		branch, ok := caseSpec.ContExprs[labelQN]
 		if !ok {
 			t.Fatalf("missing continuation expression %q", label)
 		}

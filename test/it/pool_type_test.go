@@ -89,7 +89,7 @@ func createPoolDescription(t *testing.T, client *ogen.Client, descNS string) (st
 
 type typeDeclarationSnapshot struct {
 	SigCK int64             `json:"sig_ck"`
-	Spec  typeSignatureSpec `json:"spec"`
+	Spec  typeSignatureSpec `json:"type_decl"`
 }
 
 type typeSignatureSpec struct {

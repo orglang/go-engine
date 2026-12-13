@@ -9,34 +9,34 @@ import "../term/decl.tsp";
 
 namespace OrgLang.Pool;
 
-model TypeDeclReq {
+model CreateTypeDecReq {
   spec: Type.SigSpec;
 }
-model TypeDeclResp {
+model CreateTypeDecResp {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
-model TypeDefReq {
+model CreateTypeDefReq {
   spec: Type.DefSpec;
 }
-model TypeDefResp {
+model CreateTypeDefResp {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
-model TermDeclReq {
+model CreateTermDecReq {
   term_name: Any.Symbol;
   liab_var: Any.Term.VarSpec;
   asset_vars: Any.Term.VarSpec[];
 }
-model TermDeclResp {
+model CreateTermDecResp {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
-model TermDefReq {
+model CreateTermDefReq {
   term_name: Any.Symbol;
   spec: Term.DefSpec;
 }
-model TermDefResp {
+model CreateTermDefResp {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }

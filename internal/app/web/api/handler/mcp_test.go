@@ -9,9 +9,9 @@ import (
 )
 
 func TestDescriptionEditInputSchemasAreSelfContained(t *testing.T) {
-	proc, pool, err := descriptionEditInputSchemas()
+	proc, pool, err := descInputSchemas()
 	if err != nil {
-		t.Fatalf("descriptionEditInputSchemas() error = %v", err)
+		t.Fatalf("descInputSchemas() error = %v", err)
 	}
 	for name, schema := range map[string]any{"proc": proc, "pool": pool} {
 		data, err := json.Marshal(schema)

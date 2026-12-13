@@ -84,7 +84,7 @@ type PoolInvoker interface {
 	// Get the declaration associated with a pool.
 	//
 	// GET /api/v1/pools/{id}/declaration
-	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDecSnap, error)
+	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDeclSnap, error)
 	// GetPoolDefinition invokes getPoolDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
@@ -96,7 +96,7 @@ type PoolInvoker interface {
 	// Get a Pool Type Declaration and its signature by logical Type identity.
 	//
 	// GET /api/v1/pools/types/{id}/declaration
-	GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDecSnap, error)
+	GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDeclSnap, error)
 	// GetPoolTypeDefinition invokes getPoolTypeDefinition operation.
 	//
 	// Get a pool type definition snapshot; omit rn to select the latest revision.
@@ -172,13 +172,13 @@ type ProcessInvoker interface {
 	// Get the declaration associated with a process.
 	//
 	// GET /api/v1/processes/{id}/declaration
-	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDecSnap, error)
+	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDeclSnap, error)
 	// GetProcessDeclaration invokes getProcessDeclaration operation.
 	//
 	// Get a process declaration by identity and revision.
 	//
 	// GET /api/v1/processes/declarations/{id}
-	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDecSnap, error)
+	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDeclSnap, error)
 	// GetProcessDefinition invokes getProcessDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
@@ -196,7 +196,7 @@ type ProcessInvoker interface {
 	// Get a Proc Type Declaration and its signature by logical Type identity.
 	//
 	// GET /api/v1/processes/types/{id}/declaration
-	GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDecSnap, error)
+	GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDeclSnap, error)
 	// GetProcessTypeDefinition invokes getProcessTypeDefinition operation.
 	//
 	// Get a process type definition snapshot; omit rn to select the latest revision.
@@ -1945,12 +1945,12 @@ func (c *Client) sendExtendProcessDefinition(ctx context.Context, request *ProcT
 // Get the declaration associated with a pool.
 //
 // GET /api/v1/pools/{id}/declaration
-func (c *Client) GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDecSnap, error) {
+func (c *Client) GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDeclSnap, error) {
 	res, err := c.sendGetPoolAssociatedDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (res *PoolTermDecSnap, err error) {
+func (c *Client) sendGetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (res *PoolTermDeclSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getPoolAssociatedDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2197,12 +2197,12 @@ func (c *Client) sendGetPoolDefinition(ctx context.Context, params GetPoolDefini
 // Get a Pool Type Declaration and its signature by logical Type identity.
 //
 // GET /api/v1/pools/types/{id}/declaration
-func (c *Client) GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDecSnap, error) {
+func (c *Client) GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDeclSnap, error) {
 	res, err := c.sendGetPoolTypeDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (res *PoolTypeDecSnap, err error) {
+func (c *Client) sendGetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (res *PoolTypeDeclSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getPoolTypeDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2424,12 +2424,12 @@ func (c *Client) sendGetPoolTypeDefinition(ctx context.Context, params GetPoolTy
 // Get the declaration associated with a process.
 //
 // GET /api/v1/processes/{id}/declaration
-func (c *Client) GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDecSnap, error) {
+func (c *Client) GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDeclSnap, error) {
 	res, err := c.sendGetProcessAssociatedDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (res *ProcTermDecSnap, err error) {
+func (c *Client) sendGetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (res *ProcTermDeclSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessAssociatedDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2550,12 +2550,12 @@ func (c *Client) sendGetProcessAssociatedDeclaration(ctx context.Context, params
 // Get a process declaration by identity and revision.
 //
 // GET /api/v1/processes/declarations/{id}
-func (c *Client) GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDecSnap, error) {
+func (c *Client) GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDeclSnap, error) {
 	res, err := c.sendGetProcessDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (res *ProcTermDecSnap, err error) {
+func (c *Client) sendGetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (res *ProcTermDeclSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2926,12 +2926,12 @@ func (c *Client) sendGetProcessExecution(ctx context.Context, params GetProcessE
 // Get a Proc Type Declaration and its signature by logical Type identity.
 //
 // GET /api/v1/processes/types/{id}/declaration
-func (c *Client) GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDecSnap, error) {
+func (c *Client) GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDeclSnap, error) {
 	res, err := c.sendGetProcessTypeDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (res *ProcTypeDecSnap, err error) {
+func (c *Client) sendGetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (res *ProcTypeDeclSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessTypeDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),

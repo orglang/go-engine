@@ -64,7 +64,7 @@ type PoolHandler interface {
 	// Get the declaration associated with a pool.
 	//
 	// GET /api/v1/pools/{id}/declaration
-	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDecSnap, error)
+	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDeclSnap, error)
 	// GetPoolDefinition implements getPoolDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
@@ -76,7 +76,7 @@ type PoolHandler interface {
 	// Get a Pool Type Declaration and its signature by logical Type identity.
 	//
 	// GET /api/v1/pools/types/{id}/declaration
-	GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDecSnap, error)
+	GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDeclSnap, error)
 	// GetPoolTypeDefinition implements getPoolTypeDefinition operation.
 	//
 	// Get a pool type definition snapshot; omit rn to select the latest revision.
@@ -152,13 +152,13 @@ type ProcessHandler interface {
 	// Get the declaration associated with a process.
 	//
 	// GET /api/v1/processes/{id}/declaration
-	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDecSnap, error)
+	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDeclSnap, error)
 	// GetProcessDeclaration implements getProcessDeclaration operation.
 	//
 	// Get a process declaration by identity and revision.
 	//
 	// GET /api/v1/processes/declarations/{id}
-	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDecSnap, error)
+	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDeclSnap, error)
 	// GetProcessDefinition implements getProcessDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
@@ -176,7 +176,7 @@ type ProcessHandler interface {
 	// Get a Proc Type Declaration and its signature by logical Type identity.
 	//
 	// GET /api/v1/processes/types/{id}/declaration
-	GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDecSnap, error)
+	GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDeclSnap, error)
 	// GetProcessTypeDefinition implements getProcessTypeDefinition operation.
 	//
 	// Get a process type definition snapshot; omit rn to select the latest revision.

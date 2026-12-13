@@ -963,7 +963,7 @@ func (s *PoolTermApplySpec) Validate() error {
 	return nil
 }
 
-func (s *PoolTermDecSnap) Validate() error {
+func (s *PoolTermDeclSnap) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -1008,7 +1008,7 @@ func (s *PoolTermDecSnap) Validate() error {
 	return nil
 }
 
-func (s *PoolTermDecSpec) Validate() error {
+func (s *PoolTermDeclSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -1853,7 +1853,7 @@ func (s *PoolTermTermSpec) Validate() error {
 	return nil
 }
 
-func (s *PoolTypeDecSnap) Validate() error {
+func (s *PoolTypeDeclSnap) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -3006,11 +3006,11 @@ func (s *ProcTermCaseSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.ContBses == nil {
+		if s.Branches == nil {
 			return errors.New("nil is invalid value")
 		}
 		var failures []validate.FieldError
-		for i, elem := range s.ContBses {
+		for i, elem := range s.Branches {
 			if err := func() error {
 				if err := elem.Validate(); err != nil {
 					return err
@@ -3029,7 +3029,7 @@ func (s *ProcTermCaseSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "cont_bses",
+			Name:  "branches",
 			Error: err,
 		})
 	}
@@ -3062,7 +3062,7 @@ func (s *ProcTermCloseSpec) Validate() error {
 	return nil
 }
 
-func (s *ProcTermDecSnap) Validate() error {
+func (s *ProcTermDeclSnap) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -3107,7 +3107,7 @@ func (s *ProcTermDecSnap) Validate() error {
 	return nil
 }
 
-func (s *ProcTermDecSpec) Validate() error {
+func (s *ProcTermDeclSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -3363,13 +3363,13 @@ func (s *ProcTermDefCaseSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.ContExps.Validate(); err != nil {
+		if err := s.ContExprs.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "cont_exps",
+			Name:  "cont_exprs",
 			Error: err,
 		})
 	}
@@ -3379,7 +3379,7 @@ func (s *ProcTermDefCaseSpec) Validate() error {
 	return nil
 }
 
-func (s ProcTermDefCaseSpecContExps) Validate() error {
+func (s ProcTermDefCaseSpecContExprs) Validate() error {
 	var failures []validate.FieldError
 	for key, elem := range s {
 		if err := func() error {
@@ -4323,7 +4323,7 @@ func (s *ProcTermWaitSpec) Validate() error {
 	return nil
 }
 
-func (s *ProcTypeDecSnap) Validate() error {
+func (s *ProcTypeDeclSnap) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}

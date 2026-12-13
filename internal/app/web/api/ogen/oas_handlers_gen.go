@@ -2411,7 +2411,7 @@ func (s *Server) handleGetPoolAssociatedDeclarationRequest(args [1]string, argsE
 
 	var rawBody []byte
 
-	var response *PoolTermDecSnap
+	var response *PoolTermDeclSnap
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -2437,7 +2437,7 @@ func (s *Server) handleGetPoolAssociatedDeclarationRequest(args [1]string, argsE
 		type (
 			Request  = struct{}
 			Params   = GetPoolAssociatedDeclarationParams
-			Response = *PoolTermDecSnap
+			Response = *PoolTermDeclSnap
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -2713,7 +2713,7 @@ func (s *Server) handleGetPoolTypeDeclarationRequest(args [1]string, argsEscaped
 
 	var rawBody []byte
 
-	var response *PoolTypeDecSnap
+	var response *PoolTypeDeclSnap
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -2735,7 +2735,7 @@ func (s *Server) handleGetPoolTypeDeclarationRequest(args [1]string, argsEscaped
 		type (
 			Request  = struct{}
 			Params   = GetPoolTypeDeclarationParams
-			Response = *PoolTypeDecSnap
+			Response = *PoolTypeDeclSnap
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -3011,7 +3011,7 @@ func (s *Server) handleGetProcessAssociatedDeclarationRequest(args [1]string, ar
 
 	var rawBody []byte
 
-	var response *ProcTermDecSnap
+	var response *ProcTermDeclSnap
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -3037,7 +3037,7 @@ func (s *Server) handleGetProcessAssociatedDeclarationRequest(args [1]string, ar
 		type (
 			Request  = struct{}
 			Params   = GetProcessAssociatedDeclarationParams
-			Response = *ProcTermDecSnap
+			Response = *ProcTermDeclSnap
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -3162,7 +3162,7 @@ func (s *Server) handleGetProcessDeclarationRequest(args [1]string, argsEscaped 
 
 	var rawBody []byte
 
-	var response *ProcTermDecSnap
+	var response *ProcTermDeclSnap
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -3188,7 +3188,7 @@ func (s *Server) handleGetProcessDeclarationRequest(args [1]string, argsEscaped 
 		type (
 			Request  = struct{}
 			Params   = GetProcessDeclarationParams
-			Response = *ProcTermDecSnap
+			Response = *ProcTermDeclSnap
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -3615,7 +3615,7 @@ func (s *Server) handleGetProcessTypeDeclarationRequest(args [1]string, argsEsca
 
 	var rawBody []byte
 
-	var response *ProcTypeDecSnap
+	var response *ProcTypeDeclSnap
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -3637,7 +3637,7 @@ func (s *Server) handleGetProcessTypeDeclarationRequest(args [1]string, argsEsca
 		type (
 			Request  = struct{}
 			Params   = GetProcessTypeDeclarationParams
-			Response = *ProcTypeDecSnap
+			Response = *ProcTypeDeclSnap
 		)
 		response, err = middleware.HookMiddleware[
 			Request,

@@ -144,7 +144,7 @@ func (UnimplementedHandler) ExtendProcessDefinition(ctx context.Context, req *Pr
 // Get the declaration associated with a pool.
 //
 // GET /api/v1/pools/{id}/declaration
-func (UnimplementedHandler) GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (r *PoolTermDecSnap, _ error) {
+func (UnimplementedHandler) GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (r *PoolTermDeclSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -162,7 +162,7 @@ func (UnimplementedHandler) GetPoolDefinition(ctx context.Context, params GetPoo
 // Get a Pool Type Declaration and its signature by logical Type identity.
 //
 // GET /api/v1/pools/types/{id}/declaration
-func (UnimplementedHandler) GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (r *PoolTypeDecSnap, _ error) {
+func (UnimplementedHandler) GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (r *PoolTypeDeclSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -180,7 +180,7 @@ func (UnimplementedHandler) GetPoolTypeDefinition(ctx context.Context, params Ge
 // Get the declaration associated with a process.
 //
 // GET /api/v1/processes/{id}/declaration
-func (UnimplementedHandler) GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (r *ProcTermDecSnap, _ error) {
+func (UnimplementedHandler) GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (r *ProcTermDeclSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -189,7 +189,7 @@ func (UnimplementedHandler) GetProcessAssociatedDeclaration(ctx context.Context,
 // Get a process declaration by identity and revision.
 //
 // GET /api/v1/processes/declarations/{id}
-func (UnimplementedHandler) GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (r *ProcTermDecSnap, _ error) {
+func (UnimplementedHandler) GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (r *ProcTermDeclSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -216,7 +216,7 @@ func (UnimplementedHandler) GetProcessExecution(ctx context.Context, params GetP
 // Get a Proc Type Declaration and its signature by logical Type identity.
 //
 // GET /api/v1/processes/types/{id}/declaration
-func (UnimplementedHandler) GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (r *ProcTypeDecSnap, _ error) {
+func (UnimplementedHandler) GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (r *ProcTypeDeclSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

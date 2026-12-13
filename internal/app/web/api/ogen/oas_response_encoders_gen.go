@@ -185,7 +185,7 @@ func encodeExtendProcessDefinitionResponse(response *AnyDescRootPtr, w http.Resp
 	return nil
 }
 
-func encodeGetPoolAssociatedDeclarationResponse(response *PoolTermDecSnap, w http.ResponseWriter, span trace.Span) error {
+func encodeGetPoolAssociatedDeclarationResponse(response *PoolTermDeclSnap, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -211,7 +211,7 @@ func encodeGetPoolDefinitionResponse(response *PoolTermDefSpec, w http.ResponseW
 	return nil
 }
 
-func encodeGetPoolTypeDeclarationResponse(response *PoolTypeDecSnap, w http.ResponseWriter, span trace.Span) error {
+func encodeGetPoolTypeDeclarationResponse(response *PoolTypeDeclSnap, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -237,7 +237,7 @@ func encodeGetPoolTypeDefinitionResponse(response *PoolTypeDefSnap, w http.Respo
 	return nil
 }
 
-func encodeGetProcessAssociatedDeclarationResponse(response *ProcTermDecSnap, w http.ResponseWriter, span trace.Span) error {
+func encodeGetProcessAssociatedDeclarationResponse(response *ProcTermDeclSnap, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -250,7 +250,7 @@ func encodeGetProcessAssociatedDeclarationResponse(response *ProcTermDecSnap, w 
 	return nil
 }
 
-func encodeGetProcessDeclarationResponse(response *ProcTermDecSnap, w http.ResponseWriter, span trace.Span) error {
+func encodeGetProcessDeclarationResponse(response *ProcTermDeclSnap, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -289,7 +289,7 @@ func encodeGetProcessExecutionResponse(response *ProcExecExecSnap, w http.Respon
 	return nil
 }
 
-func encodeGetProcessTypeDeclarationResponse(response *ProcTypeDecSnap, w http.ResponseWriter, span trace.Span) error {
+func encodeGetProcessTypeDeclarationResponse(response *ProcTypeDeclSnap, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 

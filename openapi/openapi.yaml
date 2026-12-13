@@ -291,7 +291,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.Type.DecSnap'
+                $ref: '#/components/schemas/Pool.Type.DeclSnap'
       x-ogen-operation-group: Pool
   /api/v1/pools/{id}/declaration:
     get:
@@ -315,7 +315,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.Term.DecSnap'
+                $ref: '#/components/schemas/Pool.Term.DeclSnap'
       x-ogen-operation-group: Pool
   /api/v1/pools/{id}/definition:
     get:
@@ -412,7 +412,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.Term.DecSnap'
+                $ref: '#/components/schemas/Proc.Term.DeclSnap'
       x-ogen-operation-group: Process
   /api/v1/processes/descriptions:
     patch:
@@ -557,7 +557,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.Type.DecSnap'
+                $ref: '#/components/schemas/Proc.Type.DeclSnap'
       x-ogen-operation-group: Process
   /api/v1/processes/{id}/declaration:
     get:
@@ -581,7 +581,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.Term.DecSnap'
+                $ref: '#/components/schemas/Proc.Term.DeclSnap'
       x-ogen-operation-group: Process
   /api/v1/processes/{id}/definition:
     get:
@@ -1118,7 +1118,7 @@ components:
           $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Term.ExprSpec'
-    Pool.Term.DecSnap:
+    Pool.Term.DeclSnap:
       type: object
       required:
         - term_id
@@ -1130,8 +1130,8 @@ components:
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
         spec:
-          $ref: '#/components/schemas/Pool.Term.DecSpec'
-    Pool.Term.DecSpec:
+          $ref: '#/components/schemas/Pool.Term.DeclSpec'
+    Pool.Term.DeclSpec:
       type: object
       required:
         - term_name
@@ -1355,11 +1355,11 @@ components:
         term_name:
           $ref: '#/components/schemas/Any.Symbol'
         decl:
-          $ref: '#/components/schemas/Pool.Term.DecSpec'
+          $ref: '#/components/schemas/Pool.Term.DeclSpec'
         def:
           $ref: '#/components/schemas/Pool.Term.DefSpec'
       description: A Term declaration and/or definition included in an aggregate edit.
-    Pool.Type.DecSnap:
+    Pool.Type.DeclSnap:
       type: object
       required:
         - type_id
@@ -1674,11 +1674,11 @@ components:
       type: object
       required:
         - comm_ph
-        - cont_bses
+        - branches
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
-        cont_bses:
+        branches:
           type: array
           items:
             $ref: '#/components/schemas/Proc.Term.BranchSpec'
@@ -1689,7 +1689,7 @@ components:
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
-    Proc.Term.DecSnap:
+    Proc.Term.DeclSnap:
       type: object
       required:
         - term_id
@@ -1705,7 +1705,7 @@ components:
           $ref: '#/components/schemas/Any.Uniqsym'
         sig_ck:
           $ref: '#/components/schemas/Any.Contkey'
-    Proc.Term.DecSpec:
+    Proc.Term.DeclSpec:
       type: object
       required:
         - term_name
@@ -1765,11 +1765,11 @@ components:
       type: object
       required:
         - comm_ph
-        - cont_exps
+        - cont_exprs
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
-        cont_exps:
+        cont_exprs:
           type: object
           additionalProperties:
             $ref: '#/components/schemas/Proc.Term.DefSpec'
@@ -2010,7 +2010,7 @@ components:
         term_name:
           $ref: '#/components/schemas/Any.Symbol'
         decl:
-          $ref: '#/components/schemas/Proc.Term.DecSpec'
+          $ref: '#/components/schemas/Proc.Term.DeclSpec'
         def:
           $ref: '#/components/schemas/Proc.Term.DefSpec'
       description: A Term declaration and/or definition included in an aggregate edit.
@@ -2024,7 +2024,7 @@ components:
           $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
           $ref: '#/components/schemas/Proc.Term.ExprSpec'
-    Proc.Type.DecSnap:
+    Proc.Type.DeclSnap:
       type: object
       required:
         - type_id

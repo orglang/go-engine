@@ -16,14 +16,14 @@ func TestDefinitionToOgenPreservesNestedContinuation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := dto.OneOf.Type; got != ogenapi.PoolDescAcquireSpecPoolDescExprSpecSum {
+	if got := dto.OneOf.Type; got != ogenapi.PoolDescTermAcquireSpecPoolDescExprSpecSum {
 		t.Fatalf("unexpected root variant: got %q", got)
 	}
-	cont := dto.OneOf.PoolDescAcquireSpec.ContExpr
+	cont := dto.OneOf.PoolDescTermAcquireSpec.ContExpr
 	if cont == nil {
 		t.Fatal("missing acquire continuation")
 	}
-	if got := cont.OneOf.Type; got != ogenapi.PoolDescReleaseSpecPoolDescExprSpecSum {
+	if got := cont.OneOf.Type; got != ogenapi.PoolDescTermReleaseSpecPoolDescExprSpecSum {
 		t.Fatalf("unexpected continuation variant: got %q", got)
 	}
 }

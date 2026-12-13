@@ -19,11 +19,11 @@ func TestProcTypeExprOgenRoundTrip(t *testing.T) {
 	lolli.OneOf.SetProcDescTypeLolliSpec(ogenapi.ProcDescTypeLolliSpec{ValExpr: link, ContExpr: one})
 	plus := &ogenapi.ProcDescTypeExprSpec{}
 	plus.OneOf.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{
-		Choices: map[string]ogenapi.ProcDescTypeExprSpec{"choice.a": *tensor},
+		ChoiceExprs: map[string]ogenapi.ProcDescTypeExprSpec{"choice.a": *tensor},
 	})
 	with := &ogenapi.ProcDescTypeExprSpec{}
 	with.OneOf.SetProcDescTypeWithSpec(ogenapi.ProcDescTypeWithSpec{
-		Choices: map[string]ogenapi.ProcDescTypeExprSpec{"choice.a": *lolli},
+		ChoiceExprs: map[string]ogenapi.ProcDescTypeExprSpec{"choice.a": *lolli},
 	})
 	up := &ogenapi.ProcDescTypeExprSpec{}
 	up.OneOf.SetProcDescTypeUpSpec(ogenapi.ProcDescTypeUpSpec{ContExpr: link})

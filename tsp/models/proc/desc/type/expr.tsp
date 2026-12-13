@@ -28,10 +28,10 @@ model LolliSpec {
   cont_expr: ExprSpec;
 }
 model PlusSpec {
-  choices: Record<ExprSpec>;
+  choice_exprs: Record<ExprSpec>;
 }
 model WithSpec {
-  choices: Record<ExprSpec>;
+  choice_exprs: Record<ExprSpec>;
 }
 model UpSpec {
   cont_expr: ExprSpec;

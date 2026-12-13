@@ -13,12 +13,12 @@ func TestExprContentKeyIncludesLabContinuation(t *testing.T) {
 	label := symbol.New("accepted")
 	base := DataSpec{
 		CommChnlPH: symbol.New("conn"),
-		ValExpr:    label,
+		DataExpr:    label,
 		ContExpr:   CloseSpec{ContChnlPH: symbol.New("left")},
 	}
 	changed := DataSpec{
 		CommChnlPH: base.CommChnlPH,
-		ValExpr:    label,
+		DataExpr:    label,
 		ContExpr:   CloseSpec{ContChnlPH: symbol.New("right")},
 	}
 
@@ -35,7 +35,7 @@ func TestExprContentKeyIncludesLabContinuation(t *testing.T) {
 	}
 	changedValue := DataSpec{
 		CommChnlPH: base.CommChnlPH,
-		ValExpr:    symbol.New("rejected"),
+		DataExpr:    symbol.New("rejected"),
 		ContExpr:   base.ContExpr,
 	}
 	changedValueKey, _, err := ExprContentKey(changedValue)
@@ -89,7 +89,7 @@ func TestExprContentKeySerializesEveryVariant(t *testing.T) {
 		{WaitSpec{ContChnlPH: symbol.New("conn"), ContExpr: cont}, "wait"},
 		{SendSpec{CommChnlPH: symbol.New("conn"), ValChnlPH: symbol.New("value")}, "send"},
 		{RecvSpec{CommChnlPH: symbol.New("conn"), NewChnlPH: symbol.New("new"), ContExpr: cont}, "recv"},
-		{DataSpec{CommChnlPH: symbol.New("conn"), ValExpr: symbol.New("label"), ContExpr: cont}, "lab"},
+		{DataSpec{CommChnlPH: symbol.New("conn"), DataExpr: symbol.New("label"), ContExpr: cont}, "lab"},
 		{CaseSpec{CommChnlPH: symbol.New("conn"), MatchExprs: []MatchSpec{{PatExpr: symbol.New("label"), ContExpr: cont}}}, "case"},
 		{LinkSpec{ProcTermQN: procTermQN, X: symbol.New("x"), Ys: []symbol.ADT{symbol.New("y")}}, "link"},
 		{FwdSpec{CommChnlPH: symbol.New("conn"), ContChnlPH: symbol.New("next")}, "fwd"},

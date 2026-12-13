@@ -132,8 +132,6 @@ func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
 	}
 }
 
-func testProcessPattern(value string) ogenapi.AnyPatternExprSpec {
-	var sum ogenapi.AnyPatternExprSpecSum
-	sum.SetAnyPatternSymbolSpec(ogenapi.AnyPatternSymbolSpec{Value: ogenapi.AnySymbol(value)})
-	return ogenapi.AnyPatternExprSpec{OneOf: sum}
+func testProcessPattern(value string) ogenapi.AnySymbol {
+	return ogenapi.AnySymbol(value)
 }

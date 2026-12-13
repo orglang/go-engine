@@ -71,7 +71,7 @@ func TestDataToExprRecAllowsSharedCaseContinuation(t *testing.T) {
 				K:      CaseKind,
 				Spec: ExprStateSpec{
 					CommChnlPH:  "request",
-					ContExprCKs: map[string]int64{"accepted": 2, "rejected": 2},
+					MatchExprs: []MatchData{{PatExpr: "accepted", ContExprCK: 2}, {PatExpr: "rejected", ContExprCK: 2}},
 				},
 			},
 			{
@@ -89,7 +89,7 @@ func TestDataToExprRecAllowsSharedCaseContinuation(t *testing.T) {
 	if !ok {
 		t.Fatalf("dataToExprRec() = %T, want ExprCaseRec", rec)
 	}
-	if len(caseRec.ContExprs) != 2 {
-		t.Fatalf("case branches = %d, want 2", len(caseRec.ContExprs))
+	if len(caseRec.MatchExprs) != 2 {
+		t.Fatalf("case branches = %d, want 2", len(caseRec.MatchExprs))
 	}
 }

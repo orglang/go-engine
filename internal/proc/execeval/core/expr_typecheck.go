@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	execvar "orglang/go-engine/internal/adt/execvar/core"
+	"orglang/go-engine/internal/adt/uniqsym"
 	commact "orglang/go-engine/internal/proc/commact/core"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
@@ -134,7 +135,7 @@ func (s *service) checkProvider(
 		}
 		// check label
 		var choice desctype.ExprRec
-		for _, match := range wantVia.Choices { if string(match.PatExpr) == string(exprSpec.ValLabQN) { choice = match.ContExpr; break } }
+		for _, match := range wantVia.Choices { if string(match.PatExpr) == uniqsym.ConvertToString(exprSpec.ValLabQN) { choice = match.ContExpr; break } }
 		if choice == nil {
 			labels := make([]string, len(wantVia.Choices)); for i, match := range wantVia.Choices { labels[i] = string(match.PatExpr) }
 			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValLabQN)

@@ -135,7 +135,7 @@ type MatchRec struct {
 }
 
 type SumRec interface {
-	Next(symbol.ADT) contkey.ADT
+	Next(uniqsym.ADT) contkey.ADT
 }
 
 type OneRec struct {
@@ -170,8 +170,8 @@ func (PlusRec) spec() {}
 
 func (r PlusRec) Key() contkey.ADT { return r.ExprCK }
 
-func (r PlusRec) Next(pat symbol.ADT) contkey.ADT {
-	for _, match := range r.Choices { if match.PatExpr == pat { return match.ContExpr.Key() } }
+func (r PlusRec) Next(pat uniqsym.ADT) contkey.ADT {
+	for _, match := range r.Choices { if string(match.PatExpr) == uniqsym.ConvertToString(pat) { return match.ContExpr.Key() } }
 	return contkey.Zero
 }
 
@@ -187,8 +187,8 @@ func (WithRec) spec() {}
 
 func (r WithRec) Key() contkey.ADT { return r.ExprCK }
 
-func (r WithRec) Next(pat symbol.ADT) contkey.ADT {
-	for _, match := range r.Choices { if match.PatExpr == pat { return match.ContExpr.Key() } }
+func (r WithRec) Next(pat uniqsym.ADT) contkey.ADT {
+	for _, match := range r.Choices { if string(match.PatExpr) == uniqsym.ConvertToString(pat) { return match.ContExpr.Key() } }
 	return contkey.Zero
 }
 

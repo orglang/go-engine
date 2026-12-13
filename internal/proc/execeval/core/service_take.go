@@ -9,6 +9,7 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/uniqsym"
 	option "orglang/go-engine/internal/adt/option/core"
 	polarity "orglang/go-engine/internal/adt/polarity/core"
 	commact "orglang/go-engine/internal/proc/commact/core"
@@ -476,7 +477,7 @@ func (s *service) takeWith(
 				ExprCK: nextExprCK,
 			})
 			for _, match := range contExpr.MatchExprs {
-				if string(match.PatExpr) == string(termExpr.ValLabQN) {
+				if string(match.PatExpr) == uniqsym.ConvertToString(termExpr.ValLabQN) {
 					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: following.RootRef, ProcExpr: match.ContExpr})
 					break
 				}
@@ -545,7 +546,7 @@ func (s *service) takeWith(
 				ExprCK: valExpr.ValExprCK,
 			})
 			for _, match := range termExpr.MatchExprs {
-				if string(match.PatExpr) == string(valExpr.ValLabQN) {
+				if string(match.PatExpr) == uniqsym.ConvertToString(valExpr.ValLabQN) {
 					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: evalSnap.RootRef, ProcExpr: match.ContExpr})
 					break
 				}

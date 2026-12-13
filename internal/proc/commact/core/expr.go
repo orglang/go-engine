@@ -178,15 +178,10 @@ func (r LabRec) Via() symbol.ADT { return r.CommChnlPH }
 
 func (LabRec) IsExprRec() {}
 
-type MatchRec struct {
-	PatExpr  symbol.ADT
-	ContExpr ExprSpec
-}
-
 type CaseRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
-	MatchExprs []MatchRec
+	MatchExprs []MatchSpec
 }
 
 func (r CaseRec) Via() symbol.ADT { return r.CommChnlPH }

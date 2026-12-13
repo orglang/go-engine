@@ -99,8 +99,8 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcTermDefSpec) (descterm.ExprSpec, err
 		if err != nil {
 			return nil, err
 		}
-		branches := make(map[uniqsym.ADT]descterm.ExprSpec, len(v.ContExps))
-		for label, child := range v.ContExps {
+		branches := make(map[uniqsym.ADT]descterm.ExprSpec, len(v.ContExprs))
+		for label, child := range v.ContExprs {
 			qn, err := uniqsym.ConvertFromString(label)
 			if err != nil {
 				return nil, fmt.Errorf("case label %q: %w", label, err)
@@ -253,7 +253,7 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcTermDefSpec, error) {
 		}
 		sum.SetProcTermDefLabSpec(ogenapi.ProcTermDefLabSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ValLabQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ValLabQN)), ContExpr: cont})
 	case descterm.ExprCaseSpec:
-		branches := make(ogenapi.ProcTermDefCaseSpecContExps, len(v.ContExprs))
+		branches := make(ogenapi.ProcTermDefCaseSpecContExprs, len(v.ContExprs))
 		labels := make([]uniqsym.ADT, 0, len(v.ContExprs))
 		for label := range v.ContExprs {
 			labels = append(labels, label)
@@ -268,7 +268,7 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcTermDefSpec, error) {
 			}
 			branches[uniqsym.ConvertToString(label)] = converted
 		}
-		sum.SetProcTermDefCaseSpec(ogenapi.ProcTermDefCaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExps: branches})
+		sum.SetProcTermDefCaseSpec(ogenapi.ProcTermDefCaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExprs: branches})
 	case descterm.ExprLinkSpec:
 		ys := make([]ogenapi.AnySymbol, len(v.Ys))
 		for i, value := range v.Ys {

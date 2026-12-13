@@ -9,7 +9,7 @@ model SigSpec {
   vars: Any.Type.VarSpec[];
 }
 
-model DecSnap {
+model DeclSnap {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
   sig_ck: Any.Contkey;

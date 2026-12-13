@@ -27,7 +27,7 @@ func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 		"wait":  descterm.ExprWaitSpec{ContChnlPH: symbol.ADT("next"), ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"send":  descterm.ExprSendSpec{CommChnlPH: symbol.ADT("comm"), ValChnlPH: symbol.ADT("value")},
 		"recv":  descterm.ExprRecvSpec{CommChnlPH: symbol.ADT("comm"), NewChnlPH: symbol.ADT("new"), ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
-		"lab":   descterm.ExprLabSpec{CommChnlPH: symbol.ADT("comm"), ValExpr: okLabel, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
+		"lab":   descterm.ExprDataSpec{CommChnlPH: symbol.ADT("comm"), ValExpr: okLabel, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"case": descterm.ExprCaseSpec{CommChnlPH: symbol.ADT("comm"), MatchExprs: []descterm.MatchSpec{
 			{PatExpr: okPattern, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("ok")}},
 			{PatExpr: failPattern, ContExpr: descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("fail")}},

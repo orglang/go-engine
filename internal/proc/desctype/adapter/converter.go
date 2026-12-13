@@ -197,7 +197,7 @@ func TypeDefinitionSpecFromOgen(dto ogenapi.ProcTypeDefSpec) (desctype.DefSpec, 
 	if err != nil {
 		return desctype.DefSpec{}, err
 	}
-	expr, err := procTypeExprFromOgen(dto.TypeExpr)
+	expr, err := procTypeExprFromOgen(&dto.TypeExpr)
 	if err != nil {
 		return desctype.DefSpec{}, err
 	}

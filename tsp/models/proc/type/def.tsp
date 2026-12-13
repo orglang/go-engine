@@ -12,5 +12,5 @@ model DefSpec {
 model DefSnap {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
-  spec: DefSpec;
+  type_def: DefSpec;
 }

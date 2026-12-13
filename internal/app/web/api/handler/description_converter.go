@@ -188,7 +188,7 @@ func procDescSpecFromOgen(req *ogenapi.ProcEditDescReq, params ogenapi.EditProcD
 			}
 			converted := procroot.TermSpec{}
 			if item.Decl.IsSet() {
-				sig, err := procterma.OgenProcTermSigToCore(ogenapi.ProcCreateTermDecReq{TermName: item.Decl.Value.TermName, LiabVar: item.Decl.Value.LiabVar, AssetVars: item.Decl.Value.AssetVars})
+				sig, err := procterma.OgenProcTermSigToCore(ogenapi.ProcTermDeclReq{TermName: item.Decl.Value.TermName, LiabVar: item.Decl.Value.LiabVar, AssetVars: item.Decl.Value.AssetVars})
 				if err != nil {
 					return ref, spec, fmt.Errorf("terms[%d].decl: %w", i, err)
 				}

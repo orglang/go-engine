@@ -45,9 +45,14 @@ type ExprLabSpec struct {
 
 func (ExprLabSpec) exprSpec() {}
 
+type MatchSpec struct {
+	PatExpr  symbol.ADT
+	ContExpr ExprSpec
+}
+
 type ExprCaseSpec struct {
 	CommChnlPH symbol.ADT
-	ContExprs  map[uniqsym.ADT]ExprSpec
+	MatchExprs []MatchSpec
 }
 
 func (ExprCaseSpec) exprSpec() {}
@@ -159,10 +164,15 @@ type ExprLabRec struct {
 func (ExprLabRec) exprRec()                  {}
 func (r ExprLabRec) ContentKey() contkey.ADT { return r.ExprCK }
 
+type MatchRec struct {
+	PatExpr  symbol.ADT
+	ContExpr ExprRec
+}
+
 type ExprCaseRec struct {
 	ExprCK     contkey.ADT
 	CommChnlPH symbol.ADT
-	ContExprs  map[uniqsym.ADT]ExprRec
+	MatchExprs []MatchRec
 }
 
 func (ExprCaseRec) exprRec()                  {}

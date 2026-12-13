@@ -1,40 +1,11 @@
 ["binaries:lock"]
 description = "Refresh Go module manifests"
 run = '''
-set -euo pipefail
-
-before_file="$(mktemp)"
-trap 'rm -f "$before_file"' EXIT
-cp go.sum "$before_file"
-
-before_hash="$(sha256sum go.sum | awk '{print $1}')"
-before_stat="$(stat -c 'mtime=%y size=%s' go.sum)"
-printf 'go.sum before: sha256=%s %s\n' "$before_hash" "$before_stat"
-
-if GOWORK=off go mod tidy; then
-  tidy_status=0
-else
-  tidy_status=$?
-fi
-
-after_hash="$(sha256sum go.sum | awk '{print $1}')"
-after_stat="$(stat -c 'mtime=%y size=%s' go.sum)"
-printf 'go.sum after:  sha256=%s %s\n' "$after_hash" "$after_stat"
-printf 'go mod tidy exit code: %s\n' "$tidy_status"
-
-if [ "$before_hash" = "$after_hash" ]; then
-  echo 'go.sum content unchanged'
-  if [ "$before_stat" != "$after_stat" ]; then
-    echo 'go.sum metadata changed despite identical content'
-  else
-    echo 'go.sum metadata unchanged'
-  fi
-else
-  echo 'go.sum content changed; diff follows'
-  diff -u "$before_file" go.sum || true
-fi
-
-exit "$tidy_status"
+echo "go.sum before go mod tidy"
+sha256sum go.sum
+GOWORK=off go mod tidy
+echo "go.sum after go mod tidy"
+sha256sum go.sum
 '''
 
 ["binaries:check"]

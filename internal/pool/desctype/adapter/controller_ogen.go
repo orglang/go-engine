@@ -162,6 +162,6 @@ func poolTypeDefSnapToOgen(snap desctype.DefSnap) (*ogenapi.PoolTypeDefSnap, err
 	return &ogenapi.PoolTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: descPtrToOgen(snap.RootPtr),
-		TypeExpr: expr,
+		TypeExpr: *expr,
 	}, nil
 }

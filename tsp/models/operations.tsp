@@ -18,14 +18,14 @@ namespace OrgLang;
 
 // Process Description operations
 model CreateProcTypeDeclReq {
-  spec: Proc.Type.SigSpec;
+  type_decl: Proc.Type.SigSpec;
 }
 model CreateProcTypeDeclResp {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
 model CreateProcTypeDefReq {
-  spec: Proc.Type.DefSpec;
+  type_def: Proc.Type.DefSpec;
 }
 model CreateProcTypeDefResp {
   type_id: Any.Identity;
@@ -42,15 +42,15 @@ model CreateProcTermDeclResp {
 }
 model CreateProcTermDefReq {
   term_name: Any.Symbol;
-  spec: Proc.Desc.Term.ExprSpec;
+  term_expr: Proc.Desc.Term.ExprSpec;
 }
 model CreateProcTermDefResp {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
 model EditProcDescReq {
-  decl?: Any.Desc.DeclSpec;
-  def?: Proc.Desc.DefSpec;
+  desc_decl?: Any.Desc.DeclSpec;
+  desc_def?: Proc.Desc.DefSpec;
 }
 model EditProcDescResp {
   desc_ptr: Any.Desc.RootPtr;
@@ -61,19 +61,19 @@ model ModifyProcTypeDefReq {
 model ModifyProcTypeDefResp {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
-  spec: Proc.Type.DefSpec;
+  type_def: Proc.Type.DefSpec;
 }
 
 // Pool Description operations
 model CreatePoolTypeDeclReq {
-  spec: Pool.Type.SigSpec;
+  type_decl: Pool.Type.SigSpec;
 }
 model CreatePoolTypeDeclResp {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
 model CreatePoolTypeDefReq {
-  spec: Pool.Type.DefSpec;
+  type_def: Pool.Type.DefSpec;
 }
 model CreatePoolTypeDefResp {
   type_id: Any.Identity;
@@ -90,24 +90,24 @@ model CreatePoolTermDeclResp {
 }
 model CreatePoolTermDefReq {
   term_name: Any.Symbol;
-  spec: Pool.Desc.Term.ExprSpec;
+  term_expr: Pool.Desc.Term.ExprSpec;
 }
 model CreatePoolTermDefResp {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
 model EditPoolDescReq {
-  decl?: Any.Desc.DeclSpec;
-  def?: Pool.Desc.DefSpec;
+  desc_decl?: Any.Desc.DeclSpec;
+  desc_def?: Pool.Desc.DefSpec;
 }
 model EditPoolDescResp {
   desc_ptr: Any.Desc.RootPtr;
 }
 model ModifyPoolTypeDefReq {
-  expr: Pool.Desc.Type.ExprSpec;
+  type_expr: Pool.Desc.Type.ExprSpec;
 }
 model ModifyPoolTypeDefResp {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
-  expr: Pool.Desc.Type.ExprSpec;
+  type_expr: Pool.Desc.Type.ExprSpec;
 }

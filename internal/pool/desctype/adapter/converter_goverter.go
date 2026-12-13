@@ -10,6 +10,6 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/symbol:Convert.*
 var (
 	// goverter:map TypeVars Vars
-	// goverter:map VarName Name
+	// goverter:extend OgenTypeVarToCore
 	OgenTypeSigToCore func(ogenapi.PoolTypeSigSpec) (typesig.SigSpec, error)
 )

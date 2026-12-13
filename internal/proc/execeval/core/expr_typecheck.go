@@ -315,7 +315,7 @@ func (s *service) checkClient(
 		}
 		// check label
 		var choice desctype.ExprRec
-		for _, match := range wantVia.Choices { if string(match.PatExpr) == string(exprSpec.ValLabQN) { choice = match.ContExpr; break } }
+		for _, match := range wantVia.Choices { if string(match.PatExpr) == uniqsym.ConvertToString(exprSpec.ValLabQN) { choice = match.ContExpr; break } }
 		if choice == nil { labels := make([]string, len(wantVia.Choices)); for i, match := range wantVia.Choices { labels[i] = string(match.PatExpr) }; err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValLabQN); s.log.Error("checking failed"); return err }
 		procCtx.Assets[exprSpec.CommChnlPH] = choice
 		return nil

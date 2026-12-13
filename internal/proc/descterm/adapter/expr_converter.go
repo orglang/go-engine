@@ -41,8 +41,8 @@ func statesFromExprRec(parent int64, rec descterm.ExprRec, dto *ExprData) int64 
 		d.CommChnlPH = string(r.CommChnlPH)
 		d.NewChnlPH = string(r.NewChnlPH)
 		d.ContExprCK = child(r.ContExpr)
-	case descterm.ExprLabRec:
-		kind = LabKind
+	case descterm.ExprDataRec:
+		kind = DataKind
 		d.CommChnlPH = string(r.CommChnlPH)
 		d.DataExpr = symbol.ConvertToString(r.DataExpr)
 		d.ContExprCK = child(r.ContExpr)
@@ -183,7 +183,7 @@ func statesToExprRec(states map[int64]ExprState, st ExprState, visiting, visited
 		}
 		c, e := child(d.ContExprCK)
 		return descterm.ExprRecvRec{ExprCK: key, CommChnlPH: x, NewChnlPH: y, ContExpr: c}, e
-	case LabKind:
+	case DataKind:
 		x, e := ph(d.CommChnlPH)
 		if e != nil {
 			return nil, e
@@ -193,7 +193,7 @@ func statesToExprRec(states map[int64]ExprState, st ExprState, visiting, visited
 			return nil, e
 		}
 		c, e := child(d.ContExprCK)
-		return descterm.ExprLabRec{ExprCK: key, CommChnlPH: x, DataExpr: q, ContExpr: c}, e
+		return descterm.ExprDataRec{ExprCK: key, CommChnlPH: x, DataExpr: q, ContExpr: c}, e
 	case CaseKind:
 		x, e := ph(d.CommChnlPH)
 		if e != nil {

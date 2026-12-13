@@ -73,13 +73,13 @@ func procTypeExprFromOgen(dto *ogenapi.ProcDescTypeExprSpec) (desctype.ExprSpec,
 		if err != nil {
 			return nil, err
 		}
-		return desctype.PlusSpec{ChoiceExprs: choices}, nil
+		return desctype.PlusSpec{Choices: choices}, nil
 	case ogenapi.ProcDescTypeWithSpecProcDescTypeExprSpecSum:
 		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypeWithSpec.ChoiceExprs)
 		if err != nil {
 			return nil, err
 		}
-		return desctype.WithSpec{ChoiceExprs: choices}, nil
+		return desctype.WithSpec{Choices: choices}, nil
 	case ogenapi.ProcDescTypeUpSpecProcDescTypeExprSpecSum:
 		cont, err := procTypeExprFromOgen(sum.ProcDescTypeUpSpec.ContExpr)
 		if err != nil {
@@ -150,7 +150,7 @@ func procTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.ProcDescTypeExprSpec, 
 		}
 		sum.SetProcDescTypeLolliSpec(ogenapi.ProcDescTypeLolliSpec{ValExpr: val, ContExpr: cont})
 	case desctype.PlusSpec:
-		choices, err := procTypeChoicesToOgen(value.ChoiceExprs)
+		choices, err := procTypeChoicesToOgen(value.Choices)
 		if err != nil {
 			return nil, err
 		}

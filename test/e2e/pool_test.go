@@ -196,12 +196,12 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	var releaseSum ogen.PoolExecTermExprSpecSum
-	releaseSum.SetPoolExecReleaseSpec(ogen.PoolExecTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
+	releaseSum.SetPoolExecTermReleaseSpec(ogen.PoolExecTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
 	var releaseExpr ogen.PoolExecTermExprSpec
 	releaseExpr.SetOneOf(releaseSum)
 
 	var hireSum ogen.PoolExecTermExprSpecSum
-	hireSum.SetPoolExecHireSpec(ogen.PoolExecTermHireSpec{
+	hireSum.SetPoolExecTermHireSpec(ogen.PoolExecTermHireSpec{
 		CommPh:   ogen.AnySymbol(assetPH),
 		ProcQn:   ogen.AnyUniqsym(closerQN),
 		ContExpr: &releaseExpr,
@@ -210,7 +210,7 @@ func (s *suite) waitClose(t *testing.T) {
 	hireExpr.SetOneOf(hireSum)
 
 	var acquireSum ogen.PoolExecTermExprSpecSum
-	acquireSum.SetPoolExecAcquireSpec(ogen.PoolExecTermAcquireSpec{
+	acquireSum.SetPoolExecTermAcquireSpec(ogen.PoolExecTermAcquireSpec{
 		CommPh:   ogen.AnySymbol(assetPH),
 		ContExpr: &hireExpr,
 	})
@@ -226,12 +226,12 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	var detachSum ogen.PoolExecTermExprSpecSum
-	detachSum.SetPoolExecDetachSpec(ogen.PoolExecTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})
+	detachSum.SetPoolExecTermDetachSpec(ogen.PoolExecTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})
 	var detachExpr ogen.PoolExecTermExprSpec
 	detachExpr.SetOneOf(detachSum)
 
 	var applySum ogen.PoolExecTermExprSpecSum
-	applySum.SetPoolExecApplySpec(ogen.PoolExecTermApplySpec{
+	applySum.SetPoolExecTermApplySpec(ogen.PoolExecTermApplySpec{
 		CommPh:   ogen.AnySymbol(liabPH),
 		ProcQn:   ogen.AnyUniqsym(closerQN),
 		ContExpr: &detachExpr,
@@ -240,7 +240,7 @@ func (s *suite) waitClose(t *testing.T) {
 	applyExpr.SetOneOf(applySum)
 
 	var acceptSum ogen.PoolExecTermExprSpecSum
-	acceptSum.SetPoolExecAcceptSpec(ogen.PoolExecTermAcceptSpec{
+	acceptSum.SetPoolExecTermAcceptSpec(ogen.PoolExecTermAcceptSpec{
 		CommPh:   ogen.AnySymbol(liabPH),
 		ContExpr: &applyExpr,
 	})

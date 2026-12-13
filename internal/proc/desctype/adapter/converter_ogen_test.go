@@ -19,11 +19,11 @@ func TestProcTypeExprOgenRoundTrip(t *testing.T) {
 	lolli.OneOf.SetProcDescTypeLolliSpec(ogenapi.ProcDescTypeLolliSpec{ValExpr: link, ContExpr: one})
 	plus := &ogenapi.ProcDescTypeExprSpec{}
 	plus.OneOf.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{
-		ContExprs: map[string]ogenapi.ProcDescTypeExprSpec{"choice.a": *tensor},
+		MatchExprs: []ogenapi.ProcDescTypeMatchSpec{{PatExpr: testPatternExpr("choice_a"), ContExpr: tensor}},
 	})
 	with := &ogenapi.ProcDescTypeExprSpec{}
 	with.OneOf.SetProcDescTypeWithSpec(ogenapi.ProcDescTypeWithSpec{
-		ContExprs: map[string]ogenapi.ProcDescTypeExprSpec{"choice.a": *lolli},
+		MatchExprs: []ogenapi.ProcDescTypeMatchSpec{{PatExpr: testPatternExpr("choice_a"), ContExpr: lolli}},
 	})
 	up := &ogenapi.ProcDescTypeExprSpec{}
 	up.OneOf.SetProcDescTypeUpSpec(ogenapi.ProcDescTypeUpSpec{ContExpr: link})
@@ -109,4 +109,10 @@ func TestProcTypeExprFromOgenRejectsMissingAndUnknown(t *testing.T) {
 	if _, err := procTypeExprFromOgen(dto); err == nil {
 		t.Fatal("expected unsupported expression error")
 	}
+}
+
+func testPatternExpr(value string) ogenapi.AnyPatternExprSpec {
+	var sum ogenapi.AnyPatternExprSpecSum
+	sum.SetAnyPatternSymbolSpec(ogenapi.AnyPatternSymbolSpec{Value: ogenapi.AnySymbol(value)})
+	return ogenapi.AnyPatternExprSpec{OneOf: sum}
 }

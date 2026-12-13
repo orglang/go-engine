@@ -4,17 +4,12 @@ import (
 	"testing"
 
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/symbol"
 )
 
 func TestConvertSpecToRecProducesStableChoiceContentKeys(t *testing.T) {
-	labelA, err := uniqsym.ConvertFromString("choice.a")
-	if err != nil {
-		t.Fatal(err)
-	}
-	labelB, err := uniqsym.ConvertFromString("choice.b")
-	if err != nil {
-		t.Fatal(err)
-	}
+	labelA := symbol.New("a")
+	labelB := symbol.New("b")
 
 	tests := []struct {
 		name string
@@ -23,18 +18,18 @@ func TestConvertSpecToRecProducesStableChoiceContentKeys(t *testing.T) {
 		{
 			name: "plus",
 			make: func() ExprSpec {
-				return PlusSpec{Choices: map[uniqsym.ADT]ExprSpec{
-					labelB: OneSpec{},
-					labelA: LinkSpec{TypeQN: labelB},
+				return PlusSpec{Choices: []MatchSpec{
+					{PatExpr: labelB, ContExpr: OneSpec{}},
+					{PatExpr: labelA, ContExpr: LinkSpec{TypeQN: uniqsym.New(labelB)}},
 				}}
 			},
 		},
 		{
 			name: "with",
 			make: func() ExprSpec {
-				return WithSpec{Choices: map[uniqsym.ADT]ExprSpec{
-					labelA: LinkSpec{TypeQN: labelB},
-					labelB: OneSpec{},
+				return WithSpec{Choices: []MatchSpec{
+					{PatExpr: labelA, ContExpr: LinkSpec{TypeQN: uniqsym.New(labelB)}},
+					{PatExpr: labelB, ContExpr: OneSpec{}},
 				}}
 			},
 		},

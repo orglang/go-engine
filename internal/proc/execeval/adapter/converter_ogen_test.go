@@ -4,7 +4,6 @@ import (
 	"testing"
 
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	commact "orglang/go-engine/internal/proc/commact/core"
 )
@@ -93,9 +92,9 @@ func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
 	var sum ogenapi.ProcExecTermExprSpecSum
 	sum.SetProcExecTermCaseSpec(ogenapi.ProcExecTermCaseSpec{
 		CommPh: "choice",
-		ContExprs: []ogenapi.ProcExecTermBranchSpec{
-			{PatternQn: "example.left", ContExpr: closeExpr("left")},
-			{PatternQn: "example.right", ContExpr: closeExpr("right")},
+		MatchExprs: []ogenapi.ProcExecTermMatchSpec{
+			{PatExpr: testProcessPattern("left"), ContExpr: closeExpr("left")},
+			{PatExpr: testProcessPattern("right"), ContExpr: closeExpr("right")},
 		},
 	})
 	input := &ogenapi.ProcExecTermExprSpec{OneOf: sum}
@@ -111,9 +110,10 @@ func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
 	if caseSpec.CommChnlPH != "choice" {
 		t.Fatalf("case channel = %q, want choice", caseSpec.CommChnlPH)
 	}
-	wantChannels := map[string]string{"example.left": "left", "example.right": "right"}
-	for labelQN, branch := range caseSpec.ContExprs {
-		label := uniqsym.ConvertToString(labelQN)
+	wantChannels := map[string]string{"left": "left", "right": "right"}
+	for _, match := range caseSpec.MatchExprs {
+		label := string(match.PatExpr)
+		branch := match.ContExpr
 		channel, ok := wantChannels[label]
 		if !ok {
 			t.Fatalf("unexpected continuation expression %q", label)
@@ -130,4 +130,10 @@ func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
 	if len(wantChannels) != 0 {
 		t.Fatalf("missing continuation expressions: %v", wantChannels)
 	}
+}
+
+func testProcessPattern(value string) ogenapi.AnyPatternExprSpec {
+	var sum ogenapi.AnyPatternExprSpecSum
+	sum.SetAnyPatternSymbolSpec(ogenapi.AnyPatternSymbolSpec{Value: ogenapi.AnySymbol(value)})
+	return ogenapi.AnyPatternExprSpec{OneOf: sum}
 }

@@ -35,21 +35,21 @@ func TestExprContentKeyIncludesLabContinuation(t *testing.T) {
 	}
 }
 
-func TestExprContentKeyIsStableForCaseMapInsertionOrder(t *testing.T) {
-	leftLabel := uniqsym.New(symbol.New("left"))
-	rightLabel := uniqsym.New(symbol.New("right"))
+func TestExprContentKeyPreservesCaseMatchOrderAndDuplicates(t *testing.T) {
+	leftLabel := symbol.New("left")
+	rightLabel := symbol.New("right")
 	left := CaseSpec{
 		CommChnlPH: symbol.New("conn"),
-		ContExprs: map[uniqsym.ADT]ExprSpec{
-			leftLabel:  CloseSpec{ContChnlPH: symbol.New("left")},
-			rightLabel: CloseSpec{ContChnlPH: symbol.New("right")},
+		MatchExprs: []MatchSpec{
+			{PatExpr: leftLabel, ContExpr: CloseSpec{ContChnlPH: symbol.New("left")}},
+			{PatExpr: leftLabel, ContExpr: CloseSpec{ContChnlPH: symbol.New("right")}},
 		},
 	}
 	right := CaseSpec{
 		CommChnlPH: symbol.New("conn"),
-		ContExprs: map[uniqsym.ADT]ExprSpec{
-			rightLabel: CloseSpec{ContChnlPH: symbol.New("right")},
-			leftLabel:  CloseSpec{ContChnlPH: symbol.New("left")},
+		MatchExprs: []MatchSpec{
+			{PatExpr: leftLabel, ContExpr: CloseSpec{ContChnlPH: symbol.New("right")}},
+			{PatExpr: rightLabel, ContExpr: CloseSpec{ContChnlPH: symbol.New("left")}},
 		},
 	}
 
@@ -61,8 +61,8 @@ func TestExprContentKeyIsStableForCaseMapInsertionOrder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if leftKey != rightKey || string(leftJSON) != string(rightJSON) {
-		t.Fatal("equivalent case maps produced different canonical content")
+	if leftKey == rightKey || string(leftJSON) == string(rightJSON) {
+		t.Fatal("reordered case matches must produce different content keys")
 	}
 }
 
@@ -78,7 +78,7 @@ func TestExprContentKeySerializesEveryVariant(t *testing.T) {
 		{SendSpec{CommChnlPH: symbol.New("conn"), ValChnlPH: symbol.New("value")}, "send"},
 		{RecvSpec{CommChnlPH: symbol.New("conn"), NewChnlPH: symbol.New("new"), ContExpr: cont}, "recv"},
 		{LabSpec{CommChnlPH: symbol.New("conn"), ValLabQN: uniqsym.New(symbol.New("label")), ContExpr: cont}, "lab"},
-		{CaseSpec{CommChnlPH: symbol.New("conn"), ContExprs: map[uniqsym.ADT]ExprSpec{uniqsym.New(symbol.New("label")): cont}}, "case"},
+		{CaseSpec{CommChnlPH: symbol.New("conn"), MatchExprs: []MatchSpec{{PatExpr: symbol.New("label"), ContExpr: cont}}}, "case"},
 		{LinkSpec{ProcTermQN: procTermQN, X: symbol.New("x"), Ys: []symbol.ADT{symbol.New("y")}}, "link"},
 		{FwdSpec{CommChnlPH: symbol.New("conn"), ContChnlPH: symbol.New("next")}, "fwd"},
 		{CallSpec{CommChnlPH: symbol.New("conn"), NewChnlPH: symbol.New("new"), ProcTermQN: procTermQN, ValChnlPHs: []symbol.ADT{symbol.New("value")}, ContExpr: cont}, "call"},

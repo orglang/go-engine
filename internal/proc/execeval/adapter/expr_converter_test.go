@@ -44,8 +44,8 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 		commact.CaseRec{
 			CommChnlPH: commChnl,
 			ContChnlID: contID,
-			ContExprs: map[uniqsym.ADT]commact.ExprSpec{
-				label: commact.CloseSpec{ContChnlPH: contChnl},
+			MatchExprs: []commact.MatchSpec{
+				{PatExpr: symbol.New("label"), ContExpr: commact.CloseSpec{ContChnlPH: contChnl}},
 			},
 		},
 	}

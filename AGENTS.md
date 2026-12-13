@@ -18,7 +18,7 @@
 
 ## Coding
 
-- Prefer concise names, using two-syllable forms whenever possible.
+- Prefer concise, meaningful names. Prefer two-part names built from short, clear terms whenever possible (for example, `TermDef`, `TypeDef`, `TermExpr`, `type_name`, and `type_expr`).
 - Prefer established clipped forms when their meaning is clear; never sacrifice clarity or precision for brevity.
 
 ### Data type design

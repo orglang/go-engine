@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 
-	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/adt/symbol"
 )
 

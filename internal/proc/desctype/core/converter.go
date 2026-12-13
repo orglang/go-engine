@@ -1,11 +1,7 @@
 package core
 
 import (
-	
-	
-
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	"orglang/go-engine/internal/adt/uniqsym"
 )
 
 type choiceContentKey struct {

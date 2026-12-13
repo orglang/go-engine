@@ -2,7 +2,6 @@ package core
 
 import (
 	"fmt"
-	"slices"
 
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	commact "orglang/go-engine/internal/proc/commact/core"
@@ -314,12 +313,9 @@ func (s *service) checkClient(
 			return err
 		}
 		// check label
-		choice, ok := wantVia.Choices[exprSpec.ValLabQN]
-		if !ok {
-			err := fmt.Errorf("label mismatch: want %v, got %v", maps.Keys(wantVia.Choices), exprSpec.ValLabQN)
-			s.log.Error("checking failed")
-			return err
-		}
+		var choice desctype.ExprRec
+		for _, match := range wantVia.Choices { if string(match.PatExpr) == string(exprSpec.ValLabQN) { choice = match.ContExpr; break } }
+		if choice == nil { labels := make([]string, len(wantVia.Choices)); for i, match := range wantVia.Choices { labels[i] = string(match.PatExpr) }; err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValLabQN); s.log.Error("checking failed"); return err }
 		procCtx.Assets[exprSpec.CommChnlPH] = choice
 		return nil
 	case commact.CaseSpec:
@@ -337,8 +333,8 @@ func (s *service) checkClient(
 			return err
 		}
 		// check conts
-		if len(exprSpec.ContExprs) != len(wantVia.Choices) {
-			err := fmt.Errorf("state mismatch: want %v choices, got %v conts", len(wantVia.Choices), len(exprSpec.ContExprs))
+		if len(exprSpec.MatchExprs) != len(wantVia.Choices) {
+			err := fmt.Errorf("state mismatch: want %v choices, got %v conts", len(wantVia.Choices), len(exprSpec.MatchExprs))
 			s.log.Error("checking failed")
 			return err
 		}

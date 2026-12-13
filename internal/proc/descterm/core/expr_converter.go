@@ -3,7 +3,6 @@ package core
 import (
 	"fmt"
 
-	"orglang/go-engine/internal/adt/uniqsym"
 )
 
 func ConvertSpecToRec(spec ExprSpec) (ExprRec, error) {

@@ -45,39 +45,39 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	return nil
 }
 
-func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnapRec, error) {
+func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalVarsSnapRec, error) {
 	refAttr := slog.Any("ref", ref)
 	rows, err := conn.Pgx.Query(ctx, selectSnapByRef, ref.ExecID.String(), int64(ref.ExecRN))
 	if err != nil {
 		dao.log.Error("query execution failed", refAttr)
-		return execeval.EvalSnapRec{}, err
+		return execeval.EvalVarsSnapRec{}, err
 	}
 	defer rows.Close()
 	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[EvalSnap])
 	if err != nil {
 		dao.log.Error("snapshot scanning failed", refAttr, slog.Any("error", err))
 		if errors.Is(err, pgx.ErrNoRows) {
-			return execeval.EvalSnapRec{}, fmt.Errorf("%w: %v", execeval.ErrExecutionMissing, ref)
+			return execeval.EvalVarsSnapRec{}, fmt.Errorf("%w: %v", execeval.ErrExecutionMissing, ref)
 		}
-		return execeval.EvalSnapRec{}, err
+		return execeval.EvalVarsSnapRec{}, err
 	}
 	linearVars, err := execvaradapter.DataToLinearRecs(dto.LinearVars)
 	if err != nil {
 		dao.log.Error("snapshot conversion failed", refAttr, slog.Any("error", err))
-		return execeval.EvalSnapRec{}, err
+		return execeval.EvalVarsSnapRec{}, err
 	}
 	execID, err := identity.ConvertFromString(dto.ExecID)
 	if err != nil {
-		return execeval.EvalSnapRec{}, err
+		return execeval.EvalVarsSnapRec{}, err
 	}
-	return execeval.EvalSnapRec{
+	return execeval.EvalVarsSnapRec{
 		RootRef:    execroot.RootRef{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
 		LinearVars: linearVars,
 	}, nil
 }
 
 func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.EvalMod) (err error) {
-	if len(mod.ExecRefs) == 0 {
+	if len(mod.ExecRootRefs) == 0 {
 		panic("empty locks")
 	}
 	dto, err := DataFromMod(mod)
@@ -90,7 +90,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 		if !variable.ExecRN.Valid {
 			return fmt.Errorf("execution variable revision missing for execution %q", variable.ExecID.String)
 		}
-		varReq.Queue(insertLinearVar, variable.ExecID, variable.ExecRN.Int64+1, variable.CommID, variable.ChnlID, variable.ChnlPH, variable.ExprCK, variable.ChnlBS)
+		varReq.Queue(insertLinearVar, variable.ExecID, variable.ExecRN.Int64+1, variable.CommID, variable.ChnlID, variable.ChnlPH, variable.ExprCK, variable.ChnlSide)
 	}
 	if varReq.Len() > 0 {
 		varRes := conn.Pgx.SendBatch(ctx, &varReq)
@@ -103,13 +103,13 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 		}
 	}
 	execReq := pgx.Batch{}
-	for _, dto := range dto.ExecRefs {
+	for _, dto := range dto.ExecRootRefs {
 		args := pgx.NamedArgs{"exec_id": dto.ExecID, "exec_rn": dto.ExecRN}
 		execReq.Queue(updateExec, args)
 	}
 	execRes := conn.Pgx.SendBatch(ctx, &execReq)
 	defer func() { err = errors.Join(err, execRes.Close()) }()
-	for _, dto := range dto.ExecRefs {
+	for _, dto := range dto.ExecRootRefs {
 		ct, execErr := execRes.Exec()
 		if execErr != nil {
 			dao.log.Error("execution failed", slog.Any("dto", dto))
@@ -125,7 +125,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 }
 
 func (dao *daoPgx) ListRefsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootRef, error) {
-	rows, err := conn.Pgx.Query(ctx, selectExecRefsByTermID, termID.String())
+	rows, err := conn.Pgx.Query(ctx, selectExecRootRefsByTermID, termID.String())
 	if err != nil {
 		dao.log.ErrorContext(ctx, "execution reference query failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err

@@ -85,12 +85,12 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcDescTermExprSpec) (descterm.ExprSpec
 		if err != nil {
 			return nil, err
 		}
-		label, err := symbol.ConvertFromString(string(v.ValExpr))
+		label, err := symbol.ConvertFromString(string(v.DataExpr))
 		if err != nil {
 			return nil, err
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
-		return descterm.ExprDataSpec{CommChnlPH: comm, ValExpr: label, ContExpr: cont}, err
+		return descterm.ExprDataSpec{CommChnlPH: comm, DataExpr: label, ContExpr: cont}, err
 	case ogenapi.ProcDescTermCaseSpecProcDescTermExprSpecSum:
 		v := sum.ProcDescTermCaseSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
@@ -249,7 +249,7 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescTermExprSpec, error) {
 		if err != nil {
 			return out, err
 		}
-		sum.SetProcDescTermDataSpec(ogenapi.ProcDescTermDataSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ValExpr: ogenapi.AnySymbol(symbol.ConvertToString(v.ValExpr)), ContExpr: cont})
+		sum.SetProcDescTermDataSpec(ogenapi.ProcDescTermDataSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), DataExpr: ogenapi.AnySymbol(symbol.ConvertToString(v.DataExpr)), ContExpr: cont})
 	case descterm.ExprCaseSpec:
 		matches := make([]ogenapi.ProcDescTermMatchSpec, len(v.MatchExprs))
 		for i, match := range v.MatchExprs {

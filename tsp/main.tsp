@@ -12,6 +12,7 @@ import "./models/proc/desc/root.tsp";
 import "./models/pool/desc/root.tsp";
 import "./models/any/comm/var.tsp";
 import "./models/any/eval.tsp";
+import "./models/operations.tsp";
 import "./models/proc/desc/type/expr.tsp";
 import "./models/proc/type/decl.tsp";
 import "./models/proc/type.tsp";
@@ -124,8 +125,8 @@ op createDescription(@body source: string): CreatedNoBody;
 op editPoolDescription(
   @query ns: Any.Uniqsym,
   @query rn: Any.Revnum,
-  @body request: Pool.EditDescReq,
-): Ok<Pool.EditDescResp>;
+  @body request: EditPoolDescReq,
+): Ok<EditPoolDescResp>;
 /** Add a Type Declaration to an existing Pool Description using its expected revision. */
 @post
 @route("/pools/descriptions/{descId}/type-declarations")
@@ -133,15 +134,15 @@ op editPoolDescription(
 op createPoolTypeDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Pool.CreateTypeDeclReq,
-): Created<Pool.CreateTypeDeclResp>;
+  @body request: CreatePoolTypeDeclReq,
+): Created<CreatePoolTypeDeclResp>;
 @patch
 @route("/pools/types/{id}")
 @extension("x-ogen-operation-group", "Pool")
 op modifyPoolTypeDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Pool.Type.ModifyDefReq,
+  @body request: ModifyPoolTypeDefReq,
 ): Ok<Pool.Type.DefSnap>;
 
 /** Get a Pool Type Declaration and its signature by logical Type identity. */
@@ -157,8 +158,8 @@ op getPoolTypeDeclaration(@path id: Any.Identity): Ok<Pool.Type.DeclSnap>;
 op createPoolTypeDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Pool.CreateTypeDefReq,
-): Created<Pool.CreateTypeDefResp>;
+  @body request: CreatePoolTypeDefReq,
+): Created<CreatePoolTypeDefResp>;
 /** Create the initial Definition for a Term in an existing Pool Description. */
 @post
 @route("/pools/descriptions/{descId}/term-definitions")
@@ -166,8 +167,8 @@ op createPoolTypeDefinition(
 op createPoolTermDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Pool.CreateTermDefReq,
-): Created<Pool.CreateTermDefResp>;
+  @body request: CreatePoolTermDefReq,
+): Created<CreatePoolTermDefResp>;
 /** Add a Term Declaration to an existing Pool Description using its expected revision. */
 @post
 @route("/pools/descriptions/{descId}/term-declarations")
@@ -175,8 +176,8 @@ op createPoolTermDefinition(
 op createPoolTermDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Pool.CreateTermDeclReq,
-): Created<Pool.CreateTermDeclResp>;
+  @body request: CreatePoolTermDeclReq,
+): Created<CreatePoolTermDeclResp>;
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/pools/types/{id}")
@@ -233,8 +234,8 @@ op stepProcessExecution(
 op editProcDescription(
   @query ns: Any.Uniqsym,
   @query rn: Any.Revnum,
-  @body request: Proc.EditDescReq,
-): Ok<Proc.EditDescResp>;
+  @body request: EditProcDescReq,
+): Ok<EditProcDescResp>;
 /** Add a Type Declaration to an existing Proc Description using its expected revision. */
 @post
 @route("/procs/descriptions/{descId}/type-declarations")
@@ -242,15 +243,15 @@ op editProcDescription(
 op createProcessTypeDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Proc.CreateTypeDeclReq,
-): Created<Proc.CreateTypeDeclResp>;
+  @body request: CreateProcTypeDeclReq,
+): Created<CreateProcTypeDeclResp>;
 @patch
 @route("/processes/types/{id}")
 @extension("x-ogen-operation-group", "Process")
 op modifyProcessTypeDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Proc.Type.ModifyDefReq,
+  @body request: ModifyProcTypeDefReq,
 ): Ok<Proc.Type.DefSnap>;
 
 /** Get a Proc Type Declaration and its signature by logical Type identity. */
@@ -266,8 +267,8 @@ op getProcessTypeDeclaration(@path id: Any.Identity): Ok<Proc.Type.DeclSnap>;
 op createProcessTypeDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Proc.CreateTypeDefReq,
-): Created<Proc.CreateTypeDefResp>;
+  @body request: CreateProcTypeDefReq,
+): Created<CreateProcTypeDefResp>;
 /** Create the initial Definition for a Term in an existing Proc Description. */
 @post
 @route("/procs/descriptions/{descId}/term-definitions")
@@ -275,8 +276,8 @@ op createProcessTypeDefinition(
 op createProcessTermDefinition(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Proc.CreateTermDefReq,
-): Created<Proc.CreateTermDefResp>;
+  @body request: CreateProcTermDefReq,
+): Created<CreateProcTermDefResp>;
 /** Add a Term Declaration to an existing Proc Description using its expected revision. */
 @post
 @route("/procs/descriptions/{descId}/term-declarations")
@@ -284,8 +285,8 @@ op createProcessTermDefinition(
 op createProcessTermDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Proc.CreateTermDeclReq,
-): Created<Proc.CreateTermDeclResp>;
+  @body request: CreateProcTermDeclReq,
+): Created<CreateProcTermDeclResp>;
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/processes/types/{id}")

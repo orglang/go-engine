@@ -32,12 +32,12 @@ type takeResult struct {
 	Communication execcomm.CommMod
 }
 
-type EvalVarsSnapRec struct {
+type EvalSnap struct {
 	RootRef    execroot.RootRef
 	LinearVars []execvar.LinearRec
 }
 
-type EvalSnap struct {
+type EvalVarsSnap struct {
 	RootRef    execroot.RootRef
 	LinearVars map[symbol.ADT]execvar.LinearRec
 }

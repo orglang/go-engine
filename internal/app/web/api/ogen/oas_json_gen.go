@@ -754,235 +754,6 @@ func (s *AnyImpVarSpec) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode implements json.Marshaler.
-func (s *AnyPatternExprSpec) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *AnyPatternExprSpec) encodeFields(e *jx.Encoder) {
-	s.OneOf.encodeFields(e)
-}
-
-var jsonFieldsNameOfAnyPatternExprSpec = [0]string{}
-
-// Decode decodes AnyPatternExprSpec from json.
-func (s *AnyPatternExprSpec) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode AnyPatternExprSpec to nil")
-	}
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return s.OneOf.Decode(d)
-	}); err != nil {
-		return errors.Wrap(err, "decode field OneOf")
-	}
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		default:
-			return d.Skip()
-		}
-	}); err != nil {
-		return errors.Wrap(err, "decode AnyPatternExprSpec")
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *AnyPatternExprSpec) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AnyPatternExprSpec) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes AnyPatternExprSpecSum as json.
-func (s AnyPatternExprSpecSum) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-func (s AnyPatternExprSpecSum) encodeFields(e *jx.Encoder) {
-	switch s.Type {
-	case AnyPatternSymbolSpecAnyPatternExprSpecSum:
-		e.FieldStart("kind")
-		e.Str("symbol")
-		{
-			s := s.AnyPatternSymbolSpec
-			{
-				e.FieldStart("value")
-				s.Value.Encode(e)
-			}
-		}
-	}
-}
-
-// Decode decodes AnyPatternExprSpecSum from json.
-func (s *AnyPatternExprSpecSum) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode AnyPatternExprSpecSum to nil")
-	}
-	// Sum type discriminator.
-	if typ := d.Next(); typ != jx.Object {
-		return errors.Errorf("unexpected json type %q", typ)
-	}
-
-	var found bool
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
-			if found {
-				return d.Skip()
-			}
-			switch string(key) {
-			case "kind":
-				typ, err := d.Str()
-				if err != nil {
-					return err
-				}
-				switch typ {
-				case "symbol":
-					s.Type = AnyPatternSymbolSpecAnyPatternExprSpecSum
-					found = true
-				default:
-					return errors.Errorf("unknown type %s", typ)
-				}
-				return nil
-			}
-			return d.Skip()
-		})
-	}); err != nil {
-		return errors.Wrap(err, "capture")
-	}
-	if !found {
-		return errors.New("unable to detect sum type variant")
-	}
-	switch s.Type {
-	case AnyPatternSymbolSpecAnyPatternExprSpecSum:
-		if err := s.AnyPatternSymbolSpec.Decode(d); err != nil {
-			return err
-		}
-	default:
-		return errors.Errorf("inferred invalid type: %s", s.Type)
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s AnyPatternExprSpecSum) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AnyPatternExprSpecSum) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *AnyPatternSymbolSpec) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *AnyPatternSymbolSpec) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("value")
-		s.Value.Encode(e)
-	}
-}
-
-var jsonFieldsNameOfAnyPatternSymbolSpec = [1]string{
-	0: "value",
-}
-
-// Decode decodes AnyPatternSymbolSpec from json.
-func (s *AnyPatternSymbolSpec) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode AnyPatternSymbolSpec to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "value":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				if err := s.Value.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"value\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode AnyPatternSymbolSpec")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAnyPatternSymbolSpec) {
-					name = jsonFieldsNameOfAnyPatternSymbolSpec[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *AnyPatternSymbolSpec) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AnyPatternSymbolSpec) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes AnyRevnum as json.
 func (s AnyRevnum) Encode(e *jx.Encoder) {
 	unwrapped := int64(s)
@@ -9997,8 +9768,8 @@ func (s ProcDescTermExprSpecSum) encodeFields(e *jx.Encoder) {
 				s.CommPh.Encode(e)
 			}
 			{
-				e.FieldStart("val_lab_qn")
-				s.ValLabQn.Encode(e)
+				e.FieldStart("val_expr")
+				s.ValExpr.Encode(e)
 			}
 			{
 				if s.ContExpr != nil {
@@ -10453,8 +10224,8 @@ func (s *ProcDescTermLabSpec) encodeFields(e *jx.Encoder) {
 		s.CommPh.Encode(e)
 	}
 	{
-		e.FieldStart("val_lab_qn")
-		s.ValLabQn.Encode(e)
+		e.FieldStart("val_expr")
+		s.ValExpr.Encode(e)
 	}
 	{
 		if s.ContExpr != nil {
@@ -10466,7 +10237,7 @@ func (s *ProcDescTermLabSpec) encodeFields(e *jx.Encoder) {
 
 var jsonFieldsNameOfProcDescTermLabSpec = [3]string{
 	0: "comm_ph",
-	1: "val_lab_qn",
+	1: "val_expr",
 	2: "cont_expr",
 }
 
@@ -10489,15 +10260,15 @@ func (s *ProcDescTermLabSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"comm_ph\"")
 			}
-		case "val_lab_qn":
+		case "val_expr":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				if err := s.ValLabQn.Decode(d); err != nil {
+				if err := s.ValExpr.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"val_lab_qn\"")
+				return errors.Wrap(err, "decode field \"val_expr\"")
 			}
 		case "cont_expr":
 			requiredBitSet[0] |= 1 << 2
@@ -13288,8 +13059,8 @@ func (s ProcExecTermExprSpecSum) encodeFields(e *jx.Encoder) {
 				s.CommPh.Encode(e)
 			}
 			{
-				e.FieldStart("pattern_qn")
-				s.PatternQn.Encode(e)
+				e.FieldStart("val_expr")
+				s.ValExpr.Encode(e)
 			}
 		}
 	case ProcExecTermCaseSpecProcExecTermExprSpecSum:
@@ -13619,14 +13390,14 @@ func (s *ProcExecTermLabSpec) encodeFields(e *jx.Encoder) {
 		s.CommPh.Encode(e)
 	}
 	{
-		e.FieldStart("pattern_qn")
-		s.PatternQn.Encode(e)
+		e.FieldStart("val_expr")
+		s.ValExpr.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfProcExecTermLabSpec = [2]string{
 	0: "comm_ph",
-	1: "pattern_qn",
+	1: "val_expr",
 }
 
 // Decode decodes ProcExecTermLabSpec from json.
@@ -13648,15 +13419,15 @@ func (s *ProcExecTermLabSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"comm_ph\"")
 			}
-		case "pattern_qn":
+		case "val_expr":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				if err := s.PatternQn.Decode(d); err != nil {
+				if err := s.ValExpr.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"pattern_qn\"")
+				return errors.Wrap(err, "decode field \"val_expr\"")
 			}
 		default:
 			return d.Skip()

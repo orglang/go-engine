@@ -314,4 +314,3 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescTermExprSpec, error) {
 	out.OneOf = sum
 	return out, nil
 }
-

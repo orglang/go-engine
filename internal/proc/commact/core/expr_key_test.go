@@ -13,12 +13,12 @@ func TestExprContentKeyIncludesLabContinuation(t *testing.T) {
 	label := symbol.New("accepted")
 	base := LabSpec{
 		CommChnlPH: symbol.New("conn"),
-		ValExpr:   label,
+		ValExpr:    label,
 		ContExpr:   CloseSpec{ContChnlPH: symbol.New("left")},
 	}
 	changed := LabSpec{
 		CommChnlPH: base.CommChnlPH,
-		ValExpr:   label,
+		ValExpr:    label,
 		ContExpr:   CloseSpec{ContChnlPH: symbol.New("right")},
 	}
 

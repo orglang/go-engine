@@ -260,64 +260,6 @@ func (s *AnyImpVarSpec) Validate() error {
 	return nil
 }
 
-func (s *AnyPatternExprSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.OneOf.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "OneOf",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s AnyPatternExprSpecSum) Validate() error {
-	switch s.Type {
-	case AnyPatternSymbolSpecAnyPatternExprSpecSum:
-		if err := s.AnyPatternSymbolSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	default:
-		return errors.Errorf("invalid type %q", s.Type)
-	}
-}
-
-func (s *AnyPatternSymbolSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.Value.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "value",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
 func (s AnySymbol) Validate() error {
 	alias := (string)(s)
 	if err := (validate.String{
@@ -3415,13 +3357,13 @@ func (s *ProcDescTermLabSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.ValLabQn.Validate(); err != nil {
+		if err := s.ValExpr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "val_lab_qn",
+			Name:  "val_expr",
 			Error: err,
 		})
 	}
@@ -4497,13 +4439,13 @@ func (s *ProcExecTermLabSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.PatternQn.Validate(); err != nil {
+		if err := s.ValExpr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "pattern_qn",
+			Name:  "val_expr",
 			Error: err,
 		})
 	}

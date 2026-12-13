@@ -884,21 +884,8 @@ components:
           $ref: '#/components/schemas/Any.Symbol'
       description: Import a Description namespace under a local alias.
     Any.Pattern.ExprSpec:
-      type: object
-      oneOf:
-        - $ref: '#/components/schemas/Any.Pattern.SymbolSpec'
-      discriminator:
-        propertyName: kind
-        mapping:
-          symbol: '#/components/schemas/Any.Pattern.SymbolSpec'
+      $ref: '#/components/schemas/Any.Symbol'
       description: Pattern expression accepted by process matches.
-    Any.Pattern.SymbolSpec:
-      type: object
-      required:
-        - value
-      properties:
-        value:
-          $ref: '#/components/schemas/Any.Symbol'
     Any.Revnum:
       type: integer
       format: int64
@@ -934,6 +921,9 @@ components:
       maxLength: 512
       pattern: ^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$
       description: API contract scalar for a non-empty, dot-separated unique symbol.
+    Any.Value.ExprSpec:
+      $ref: '#/components/schemas/Any.Symbol'
+      description: Value expression carried by process label operations.
     CreatePoolTermDeclReq:
       type: object
       required:
@@ -1790,13 +1780,13 @@ components:
       type: object
       required:
         - comm_ph
-        - val_lab_qn
+        - val_expr
         - cont_expr
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
-        val_lab_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
+        val_expr:
+          $ref: '#/components/schemas/Any.Value.ExprSpec'
         cont_expr:
           $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
     Proc.Desc.Term.LinkSpec:
@@ -2068,12 +2058,12 @@ components:
       type: object
       required:
         - comm_ph
-        - pattern_qn
+        - val_expr
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
-        pattern_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
+        val_expr:
+          $ref: '#/components/schemas/Any.Value.ExprSpec'
     Proc.Exec.Term.LinkSpec:
       type: object
       required:

@@ -43,7 +43,7 @@ func (s RecvSpec) Via() symbol.ADT { return s.CommChnlPH }
 
 type LabSpec struct {
 	CommChnlPH symbol.ADT
-	ValExpr   symbol.ADT
+	ValExpr    symbol.ADT
 	ContExpr   ExprSpec
 }
 
@@ -171,7 +171,7 @@ type LabRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
 	ValExprCK  contkey.ADT
-	ValExpr   symbol.ADT
+	ValExpr    symbol.ADT
 }
 
 func (r LabRec) Via() symbol.ADT { return r.CommChnlPH }

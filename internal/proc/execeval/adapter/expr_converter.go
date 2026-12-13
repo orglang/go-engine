@@ -254,9 +254,9 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 		return ExprSpec{
 			K: LabExpr,
 			Lab: &LabSpec{
-				X:      symbol.ConvertToString(spec.CommChnlPH),
+				X:       symbol.ConvertToString(spec.CommChnlPH),
 				ValExpr: symbol.ConvertToString(spec.ValExpr),
-				ContES: cont,
+				ContES:  cont,
 			},
 		}, nil
 	case commact.CaseSpec:

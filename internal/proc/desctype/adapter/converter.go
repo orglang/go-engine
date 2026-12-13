@@ -209,4 +209,3 @@ func OgenTypeVarToCore(dto ogenapi.AnyTypeVarSpec) (typevar.VarSpec, error) {
 	}
 	return typevar.VarSpec{Name: name}, nil
 }
-

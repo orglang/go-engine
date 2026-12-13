@@ -445,7 +445,7 @@ func (s *service) takeWith(
 				ValExpr: commact.LabRec{
 					CommChnlPH: commChnl.ChnlPH,
 					ContChnlID: newChnlID,
-					ValExpr:   termExpr.ValExpr,
+					ValExpr:    termExpr.ValExpr,
 				},
 			})
 			s.log.Debug("taking half done", execAttr)

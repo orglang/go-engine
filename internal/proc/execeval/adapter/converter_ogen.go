@@ -162,4 +162,3 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 		return nil, fmt.Errorf("unsupported process expression kind %q", sum.Type)
 	}
 }
-

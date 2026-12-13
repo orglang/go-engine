@@ -118,7 +118,7 @@ func (s *service) checkProvider(
 		procCtx.Liabs[exprSpec.CommChnlPH] = wantVia.Cont
 		procCtx.Assets[exprSpec.NewChnlPH] = wantVia.Val
 		return s.checkType(procEnv, procCtx, procCfg, exprSpec.ContExpr)
-	case commact.LabSpec:
+	case commact.DataSpec:
 		// check via
 		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
 		if !ok {
@@ -309,7 +309,7 @@ func (s *service) checkClient(
 		procCtx.Assets[exprSpec.CommChnlPH] = wantVia.Cont
 		procCtx.Assets[exprSpec.NewChnlPH] = wantVia.Val
 		return s.checkType(procEnv, procCtx, procCfg, exprSpec.ContExpr)
-	case commact.LabSpec:
+	case commact.DataSpec:
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
 		if !ok {

@@ -41,6 +41,6 @@ type Prod struct {
 	ContExprCK int64 `json:"to"`
 }
 type Sum struct {
-	LabQN      string `json:"on"`
-	ContExprCK int64  `json:"to"`
+	PatExpr    string `json:"pat_expr"`
+	ContExprCK int64  `json:"cont_expr_ck"`
 }

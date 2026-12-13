@@ -52,3 +52,20 @@ func TestConvertSpecToRecProducesStableChoiceContentKeys(t *testing.T) {
 		})
 	}
 }
+
+func TestConvertSpecToRecPreservesMatchOrderAndDuplicatePatterns(t *testing.T) {
+	pattern := symbol.New("same")
+	choices := []MatchSpec{
+		{PatExpr: pattern, ContExpr: OneSpec{}},
+		{PatExpr: pattern, ContExpr: LinkSpec{TypeQN: uniqsym.New(symbol.New("next"))}},
+	}
+	first, err := ConvertSpecToRec(PlusSpec{Choices: choices})
+	if err != nil { t.Fatalf("convert ordered choices: %v", err) }
+	plus := first.(PlusRec)
+	if len(plus.Choices) != 2 { t.Fatalf("choices = %d, want 2", len(plus.Choices)) }
+
+	reordered := []MatchSpec{choices[1], choices[0]}
+	second, err := ConvertSpecToRec(PlusSpec{Choices: reordered})
+	if err != nil { t.Fatalf("convert reordered choices: %v", err) }
+	if first.Key() == second.Key() { t.Fatal("reordered match expressions must have different content keys") }
+}

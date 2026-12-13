@@ -124,7 +124,7 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 			if err != nil {
 				return nil, err
 			}
-			label, err := symbol.ConvertFromString(choiceSpec.LabQN)
+			label, err := symbol.ConvertFromString(choiceSpec.PatExpr)
 			if err != nil {
 				return nil, err
 			}
@@ -141,7 +141,7 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 			if err != nil {
 				return nil, err
 			}
-			label, err := symbol.ConvertFromString(choiceSpec.LabQN)
+			label, err := symbol.ConvertFromString(choiceSpec.PatExpr)
 			if err != nil {
 				return nil, err
 			}
@@ -179,7 +179,7 @@ func statesFromExprRec(fromID int64, r desctype.ExprRec, dto *ExprRec) int64 {
 		choices := make([]Sum, len(rec.Choices))
 		for i, match := range rec.Choices {
 			cont := statesFromExprRec(exprCK, match.ContExpr, dto)
-			choices[i] = Sum{LabQN: string(match.PatExpr), ContExprCK: cont}
+			choices[i] = Sum{PatExpr: string(match.PatExpr), ContExprCK: cont}
 		}
 		dto.States = append(dto.States, State{ExprCK: exprCK, K: PlusKind, SupExprCK: fromID, Spec: ExprSpec{Plus: choices}})
 		return exprCK
@@ -187,7 +187,7 @@ func statesFromExprRec(fromID int64, r desctype.ExprRec, dto *ExprRec) int64 {
 		choices := make([]Sum, len(rec.Choices))
 		for i, match := range rec.Choices {
 			cont := statesFromExprRec(exprCK, match.ContExpr, dto)
-			choices[i] = Sum{LabQN: string(match.PatExpr), ContExprCK: cont}
+			choices[i] = Sum{PatExpr: string(match.PatExpr), ContExprCK: cont}
 		}
 		dto.States = append(dto.States, State{ExprCK: exprCK, K: WithKind, SupExprCK: fromID, Spec: ExprSpec{With: choices}})
 		return exprCK

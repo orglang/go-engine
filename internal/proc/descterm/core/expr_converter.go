@@ -26,7 +26,7 @@ func ConvertSpecToRec(spec ExprSpec) (ExprRec, error) {
 			return nil, e
 		}
 		return ExprRecvRec{key, s.CommChnlPH, s.NewChnlPH, c}, nil
-	case ExprLabSpec:
+	case ExprDataSpec:
 		c, e := ConvertSpecToRec(s.ContExpr)
 		if e != nil {
 			return nil, e
@@ -90,7 +90,7 @@ func ConvertRecToSpec(rec ExprRec) ExprSpec {
 	case ExprRecvRec:
 		return ExprRecvSpec{r.CommChnlPH, r.NewChnlPH, ConvertRecToSpec(r.ContExpr)}
 	case ExprLabRec:
-		return ExprLabSpec{r.CommChnlPH, r.ValExpr, ConvertRecToSpec(r.ContExpr)}
+		return ExprDataSpec{r.CommChnlPH, r.ValExpr, ConvertRecToSpec(r.ContExpr)}
 	case ExprCaseRec:
 		matches := make([]MatchSpec, len(r.MatchExprs))
 		for i, match := range r.MatchExprs {

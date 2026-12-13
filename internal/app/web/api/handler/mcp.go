@@ -26,7 +26,7 @@ type descInput[T any] struct {
 // MCPHandler creates the Streamable HTTP endpoint for Description editing.
 // The generated OpenAPI document remains the source of truth for tool schemas.
 func (h *Handler) MCPHandler() (http.Handler, error) {
-	procSchema, poolSchema, err := descriptionEditInputSchemas()
+	procSchema, poolSchema, err := descInputSchemas()
 	if err != nil {
 		return nil, fmt.Errorf("load Description MCP input schemas: %w", err)
 	}
@@ -205,7 +205,7 @@ func rewriteSchemaJSONValue(data []byte) ([]byte, error) {
 	return json.Marshal(schema)
 }
 
-func descriptionEditInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.Schema, err error) {
+func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.Schema, err error) {
 	loader := openapi3.NewLoader()
 	doc, err := loader.LoadFromData(openapispec.Spec)
 	if err != nil {

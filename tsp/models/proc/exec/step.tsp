@@ -1,7 +1,7 @@
-import "../term/expr.tsp";
+import "./expr.tsp";
 
 namespace OrgLang.Proc.Exec;
 
 model StepSpec {
-  proc_expr: Term.ExprSpec;
+  proc_expr: ExprSpec;
 }

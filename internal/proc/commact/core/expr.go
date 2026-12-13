@@ -222,8 +222,8 @@ func collectEnvRec(s ExprSpec, env []identity.ADT) []identity.ADT {
 	case RecvSpec:
 		return collectEnvRec(spec.ContExpr, env)
 	case CaseSpec:
-		for _, cont := range spec.ContExprs {
-			env = collectEnvRec(cont, env)
+		for _, match := range spec.MatchExprs {
+			env = collectEnvRec(match.ContExpr, env)
 		}
 		return env
 	default:

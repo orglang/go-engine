@@ -21,7 +21,7 @@ import (
 func (s *service) takeWith(
 	ctx context.Context,
 	procEnv TypeEnv,
-	evalSnap EvalSnap,
+	evalSnap EvalVarsSnap,
 	expr commact.ExprSpec,
 ) (takeResult, error) {
 	var evalMod EvalMod

@@ -11,7 +11,7 @@ union ExprSpec {
   wait: WaitSpec,
   send: SendSpec,
   recv: RecvSpec,
-  lab: LabSpec,
+  lab: DataSpec,
   case: CaseSpec,
   link: LinkSpec,
   fwd: FwdSpec,
@@ -39,9 +39,9 @@ model RecvSpec {
   new_ph: Any.Symbol;
   cont_expr: ExprSpec;
 }
-model LabSpec {
+model DataSpec {
   comm_ph: Any.Symbol;
-  val_expr: Any.Data.ExprSpec;
+  data_expr: Any.Data.ExprSpec;
   cont_expr: ExprSpec;
 }
 model CaseSpec {

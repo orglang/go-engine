@@ -144,7 +144,7 @@ func (UnimplementedHandler) EditProcDescription(ctx context.Context, req *ProcEd
 // Extend a pool term Definition using the expected Description revision.
 //
 // PATCH /api/v1/pools/{id}/definition
-func (UnimplementedHandler) ExtendPoolDefinition(ctx context.Context, req *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (r *AnyDescRootPtr, _ error) {
+func (UnimplementedHandler) ExtendPoolDefinition(ctx context.Context, req *PoolTermDefSpec, params ExtendPoolDefinitionParams) (r *AnyDescRootPtr, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -153,7 +153,7 @@ func (UnimplementedHandler) ExtendPoolDefinition(ctx context.Context, req *PoolT
 // Extend a process term Definition using the expected Description revision.
 //
 // PATCH /api/v1/processes/{id}/definition
-func (UnimplementedHandler) ExtendProcessDefinition(ctx context.Context, req *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (r *AnyDescRootPtr, _ error) {
+func (UnimplementedHandler) ExtendProcessDefinition(ctx context.Context, req *ProcTermDefSpec, params ExtendProcessDefinitionParams) (r *AnyDescRootPtr, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -162,7 +162,7 @@ func (UnimplementedHandler) ExtendProcessDefinition(ctx context.Context, req *Pr
 // Get the declaration associated with a pool.
 //
 // GET /api/v1/pools/{id}/declaration
-func (UnimplementedHandler) GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (r *PoolDecSnap, _ error) {
+func (UnimplementedHandler) GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (r *PoolTermDecSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -171,7 +171,7 @@ func (UnimplementedHandler) GetPoolAssociatedDeclaration(ctx context.Context, pa
 // Get the current declarative term Definition; rn is reserved and currently ignored.
 //
 // GET /api/v1/pools/{id}/definition
-func (UnimplementedHandler) GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (r *PoolTermDefinitionSpec, _ error) {
+func (UnimplementedHandler) GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (r *PoolTermDefSpec, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -198,7 +198,7 @@ func (UnimplementedHandler) GetPoolTypeDefinition(ctx context.Context, params Ge
 // Get the declaration associated with a process.
 //
 // GET /api/v1/processes/{id}/declaration
-func (UnimplementedHandler) GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (r *ProcDecSnap, _ error) {
+func (UnimplementedHandler) GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (r *ProcTermDecSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -207,7 +207,7 @@ func (UnimplementedHandler) GetProcessAssociatedDeclaration(ctx context.Context,
 // Get a process declaration by identity and revision.
 //
 // GET /api/v1/processes/declarations/{id}
-func (UnimplementedHandler) GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (r *ProcDecSnap, _ error) {
+func (UnimplementedHandler) GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (r *ProcTermDecSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -216,7 +216,7 @@ func (UnimplementedHandler) GetProcessDeclaration(ctx context.Context, params Ge
 // Get the current declarative term Definition; rn is reserved and currently ignored.
 //
 // GET /api/v1/processes/{id}/definition
-func (UnimplementedHandler) GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (r *ProcTermDefinitionSpec, _ error) {
+func (UnimplementedHandler) GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (r *ProcTermDefSpec, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -225,7 +225,7 @@ func (UnimplementedHandler) GetProcessDefinition(ctx context.Context, params Get
 // Get a process execution; omit rn to select the latest available revision.
 //
 // GET /api/v1/processes/executions/{id}
-func (UnimplementedHandler) GetProcessExecution(ctx context.Context, params GetProcessExecutionParams) (r *ProcExecSnap, _ error) {
+func (UnimplementedHandler) GetProcessExecution(ctx context.Context, params GetProcessExecutionParams) (r *ProcExecExecSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -284,7 +284,7 @@ func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req
 // Spawn a child execution from a pool execution and return its identity.
 //
 // POST /api/v1/pools/executions/spawns
-func (UnimplementedHandler) SpawnPoolExecution(ctx context.Context, req *PoolStepSpec) (r *AnyExecRootRef, _ error) {
+func (UnimplementedHandler) SpawnPoolExecution(ctx context.Context, req *PoolExecStepSpec) (r *AnyExecRootRef, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -293,7 +293,7 @@ func (UnimplementedHandler) SpawnPoolExecution(ctx context.Context, req *PoolSte
 // Apply a batch of steps to pool executions.
 //
 // POST /api/v1/pools/executions/steps
-func (UnimplementedHandler) StepPoolExecution(ctx context.Context, req *PoolStepSpec) error {
+func (UnimplementedHandler) StepPoolExecution(ctx context.Context, req *PoolExecStepSpec) error {
 	return ht.ErrNotImplemented
 }
 
@@ -302,6 +302,6 @@ func (UnimplementedHandler) StepPoolExecution(ctx context.Context, req *PoolStep
 // Apply one step to a process execution.
 //
 // POST /api/v1/processes/executions/{id}/steps
-func (UnimplementedHandler) StepProcessExecution(ctx context.Context, req *ProcStepSpec, params StepProcessExecutionParams) error {
+func (UnimplementedHandler) StepProcessExecution(ctx context.Context, req *ProcExecStepSpec, params StepProcessExecutionParams) error {
 	return ht.ErrNotImplemented
 }

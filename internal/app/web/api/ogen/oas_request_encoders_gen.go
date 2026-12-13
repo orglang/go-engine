@@ -203,7 +203,7 @@ func encodeEditProcDescriptionRequest(
 }
 
 func encodeExtendPoolDefinitionRequest(
-	req *PoolTermDefinitionSpec,
+	req *PoolTermDefSpec,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -217,7 +217,7 @@ func encodeExtendPoolDefinitionRequest(
 }
 
 func encodeExtendProcessDefinitionRequest(
-	req *ProcTermDefinitionSpec,
+	req *ProcTermDefSpec,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -259,7 +259,7 @@ func encodeModifyProcessTypeDefinitionRequest(
 }
 
 func encodeSpawnPoolExecutionRequest(
-	req *PoolStepSpec,
+	req *PoolExecStepSpec,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -273,7 +273,7 @@ func encodeSpawnPoolExecutionRequest(
 }
 
 func encodeStepPoolExecutionRequest(
-	req *PoolStepSpec,
+	req *PoolExecStepSpec,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -287,7 +287,7 @@ func encodeStepPoolExecutionRequest(
 }
 
 func encodeStepProcessExecutionRequest(
-	req *ProcStepSpec,
+	req *ProcExecStepSpec,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"

@@ -314,29 +314,6 @@ func (s *AnyTermVarSpec) Validate() error {
 	return nil
 }
 
-func (s *AnyTypeLinkSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.TypeQn.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "type_qn",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
 func (s *AnyTypeVarSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -720,113 +697,6 @@ func (s *PoolCreateTypeDefinitionResponse) Validate() error {
 	return nil
 }
 
-func (s *PoolDecSnap) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.TermID.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "term_id",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.DescPtr.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "desc_ptr",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.Spec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "spec",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s *PoolDecSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.TermName.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "term_name",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.LiabVar.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "liab_var",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if s.AssetVars == nil {
-			return errors.New("nil is invalid value")
-		}
-		var failures []validate.FieldError
-		for i, elem := range s.AssetVars {
-			if err := func() error {
-				if err := elem.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				failures = append(failures, validate.FieldError{
-					Name:  fmt.Sprintf("[%d]", i),
-					Error: err,
-				})
-			}
-		}
-		if len(failures) > 0 {
-			return &validate.Error{Fields: failures}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "asset_vars",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
 func (s *PoolDescDefSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -960,7 +830,7 @@ func (s *PoolEditDescriptionResponse) Validate() error {
 	return nil
 }
 
-func (s *PoolStepSpec) Validate() error {
+func (s *PoolExecStepSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -1130,6 +1000,113 @@ func (s *PoolTermApplySpec) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "cont_expr",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *PoolTermDecSnap) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.TermID.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "term_id",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.DescPtr.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "desc_ptr",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.Spec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "spec",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *PoolTermDecSpec) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.TermName.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "term_name",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.LiabVar.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "liab_var",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.AssetVars == nil {
+			return errors.New("nil is invalid value")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.AssetVars {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "asset_vars",
 			Error: err,
 		})
 	}
@@ -1494,7 +1471,7 @@ func (s *PoolTermDefSpawnSpec) Validate() error {
 	return nil
 }
 
-func (s *PoolTermDefinitionSpec) Validate() error {
+func (s *PoolTermDefSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -1517,49 +1494,49 @@ func (s *PoolTermDefinitionSpec) Validate() error {
 	return nil
 }
 
-func (s PoolTermDefinitionSpecSum) Validate() error {
+func (s PoolTermDefSpecSum) Validate() error {
 	switch s.Type {
-	case PoolTermDefAcquireSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefAcquireSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefAcquireSpec.Validate(); err != nil {
 			return err
 		}
 		return nil
-	case PoolTermDefAcceptSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefAcceptSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefAcceptSpec.Validate(); err != nil {
 			return err
 		}
 		return nil
-	case PoolTermDefHireSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefHireSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefHireSpec.Validate(); err != nil {
 			return err
 		}
 		return nil
-	case PoolTermDefApplySpecPoolTermDefinitionSpecSum:
+	case PoolTermDefApplySpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefApplySpec.Validate(); err != nil {
 			return err
 		}
 		return nil
-	case PoolTermDefReleaseSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefReleaseSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefReleaseSpec.Validate(); err != nil {
 			return err
 		}
 		return nil
-	case PoolTermDefDetachSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefDetachSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefDetachSpec.Validate(); err != nil {
 			return err
 		}
 		return nil
-	case PoolTermDefFireSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefFireSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefFireSpec.Validate(); err != nil {
 			return err
 		}
 		return nil
-	case PoolTermDefQuitSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefQuitSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefQuitSpec.Validate(); err != nil {
 			return err
 		}
 		return nil
-	case PoolTermDefSpawnSpecPoolTermDefinitionSpecSum:
+	case PoolTermDefSpawnSpecPoolTermDefSpecSum:
 		if err := s.PoolTermDefSpawnSpec.Validate(); err != nil {
 			return err
 		}
@@ -2157,13 +2134,13 @@ func (s *PoolTypeLinkSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.Link.Validate(); err != nil {
+		if err := s.TypeQn.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "link",
+			Name:  "type_qn",
 			Error: err,
 		})
 	}
@@ -2793,113 +2770,6 @@ func (s *ProcCreateTypeDefinitionResponse) Validate() error {
 	return nil
 }
 
-func (s *ProcDecSnap) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.TermID.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "term_id",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.DescPtr.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "desc_ptr",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.TermQn.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "term_qn",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s *ProcDecSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.TermName.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "term_name",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.LiabVar.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "liab_var",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if s.AssetVars == nil {
-			return errors.New("nil is invalid value")
-		}
-		var failures []validate.FieldError
-		for i, elem := range s.AssetVars {
-			if err := func() error {
-				if err := elem.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				failures = append(failures, validate.FieldError{
-					Name:  fmt.Sprintf("[%d]", i),
-					Error: err,
-				})
-			}
-		}
-		if len(failures) > 0 {
-			return &validate.Error{Fields: failures}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "asset_vars",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
 func (s *ProcDescDefSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -3033,7 +2903,7 @@ func (s *ProcEditDescriptionResponse) Validate() error {
 	return nil
 }
 
-func (s *ProcExecSnap) Validate() error {
+func (s *ProcExecExecSnap) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -3056,7 +2926,7 @@ func (s *ProcExecSnap) Validate() error {
 	return nil
 }
 
-func (s *ProcStepSpec) Validate() error {
+func (s *ProcExecStepSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -3275,6 +3145,113 @@ func (s *ProcTermCloseSpec) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "comm_ph",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ProcTermDecSnap) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.TermID.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "term_id",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.DescPtr.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "desc_ptr",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.TermQn.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "term_qn",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ProcTermDecSpec) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.TermName.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "term_name",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.LiabVar.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "liab_var",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.AssetVars == nil {
+			return errors.New("nil is invalid value")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.AssetVars {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "asset_vars",
 			Error: err,
 		})
 	}
@@ -3902,6 +3879,106 @@ func (s *ProcTermDefSpawnSpec) Validate() error {
 	return nil
 }
 
+func (s *ProcTermDefSpec) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.OneOf.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "OneOf",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s ProcTermDefSpecSum) Validate() error {
+	switch s.Type {
+	case ProcTermDefCloseSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefCloseSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefWaitSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefWaitSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefSendSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefSendSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefRecvSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefRecvSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefLabSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefLabSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefCaseSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefCaseSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefLinkSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefLinkSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefFwdSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefFwdSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefCallSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefCallSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefSpawnSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefSpawnSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefAcquireSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefAcquireSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefAcceptSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefAcceptSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefDetachSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefDetachSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ProcTermDefReleaseSpecProcTermDefSpecSum:
+		if err := s.ProcTermDefReleaseSpec.Validate(); err != nil {
+			return err
+		}
+		return nil
+	default:
+		return errors.Errorf("invalid type %q", s.Type)
+	}
+}
+
 func (s *ProcTermDefWaitSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -3942,106 +4019,6 @@ func (s *ProcTermDefWaitSpec) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s *ProcTermDefinitionSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.OneOf.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "OneOf",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s ProcTermDefinitionSpecSum) Validate() error {
-	switch s.Type {
-	case ProcTermDefCloseSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefCloseSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefWaitSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefWaitSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefSendSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefSendSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefRecvSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefRecvSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefLabSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefLabSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefCaseSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefCaseSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefLinkSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefLinkSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefFwdSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefFwdSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefCallSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefCallSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefSpawnSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefSpawnSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefAcquireSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefAcquireSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefAcceptSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefAcceptSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefDetachSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefDetachSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case ProcTermDefReleaseSpecProcTermDefinitionSpecSum:
-		if err := s.ProcTermDefReleaseSpec.Validate(); err != nil {
-			return err
-		}
-		return nil
-	default:
-		return errors.Errorf("invalid type %q", s.Type)
-	}
 }
 
 func (s *ProcTermExprSpec) Validate() error {
@@ -4683,13 +4660,13 @@ func (s *ProcTypeLinkSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.Link.Validate(); err != nil {
+		if err := s.TypeQn.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "link",
+			Name:  "type_qn",
 			Error: err,
 		})
 	}

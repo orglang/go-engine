@@ -2412,7 +2412,7 @@ func (s *Server) handleExtendPoolDefinitionRequest(args [1]string, argsEscaped b
 		}
 
 		type (
-			Request  = *PoolTermDefinitionSpec
+			Request  = *PoolTermDefSpec
 			Params   = ExtendPoolDefinitionParams
 			Response = *AnyDescRootPtr
 		)
@@ -2578,7 +2578,7 @@ func (s *Server) handleExtendProcessDefinitionRequest(args [1]string, argsEscape
 		}
 
 		type (
-			Request  = *ProcTermDefinitionSpec
+			Request  = *ProcTermDefSpec
 			Params   = ExtendProcessDefinitionParams
 			Response = *AnyDescRootPtr
 		)
@@ -2705,7 +2705,7 @@ func (s *Server) handleGetPoolAssociatedDeclarationRequest(args [1]string, argsE
 
 	var rawBody []byte
 
-	var response *PoolDecSnap
+	var response *PoolTermDecSnap
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -2731,7 +2731,7 @@ func (s *Server) handleGetPoolAssociatedDeclarationRequest(args [1]string, argsE
 		type (
 			Request  = struct{}
 			Params   = GetPoolAssociatedDeclarationParams
-			Response = *PoolDecSnap
+			Response = *PoolTermDecSnap
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -2856,7 +2856,7 @@ func (s *Server) handleGetPoolDefinitionRequest(args [1]string, argsEscaped bool
 
 	var rawBody []byte
 
-	var response *PoolTermDefinitionSpec
+	var response *PoolTermDefSpec
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -2882,7 +2882,7 @@ func (s *Server) handleGetPoolDefinitionRequest(args [1]string, argsEscaped bool
 		type (
 			Request  = struct{}
 			Params   = GetPoolDefinitionParams
-			Response = *PoolTermDefinitionSpec
+			Response = *PoolTermDefSpec
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -3305,7 +3305,7 @@ func (s *Server) handleGetProcessAssociatedDeclarationRequest(args [1]string, ar
 
 	var rawBody []byte
 
-	var response *ProcDecSnap
+	var response *ProcTermDecSnap
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -3331,7 +3331,7 @@ func (s *Server) handleGetProcessAssociatedDeclarationRequest(args [1]string, ar
 		type (
 			Request  = struct{}
 			Params   = GetProcessAssociatedDeclarationParams
-			Response = *ProcDecSnap
+			Response = *ProcTermDecSnap
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -3456,7 +3456,7 @@ func (s *Server) handleGetProcessDeclarationRequest(args [1]string, argsEscaped 
 
 	var rawBody []byte
 
-	var response *ProcDecSnap
+	var response *ProcTermDecSnap
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -3482,7 +3482,7 @@ func (s *Server) handleGetProcessDeclarationRequest(args [1]string, argsEscaped 
 		type (
 			Request  = struct{}
 			Params   = GetProcessDeclarationParams
-			Response = *ProcDecSnap
+			Response = *ProcTermDecSnap
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -3607,7 +3607,7 @@ func (s *Server) handleGetProcessDefinitionRequest(args [1]string, argsEscaped b
 
 	var rawBody []byte
 
-	var response *ProcTermDefinitionSpec
+	var response *ProcTermDefSpec
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -3633,7 +3633,7 @@ func (s *Server) handleGetProcessDefinitionRequest(args [1]string, argsEscaped b
 		type (
 			Request  = struct{}
 			Params   = GetProcessDefinitionParams
-			Response = *ProcTermDefinitionSpec
+			Response = *ProcTermDefSpec
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -3758,7 +3758,7 @@ func (s *Server) handleGetProcessExecutionRequest(args [1]string, argsEscaped bo
 
 	var rawBody []byte
 
-	var response *ProcExecSnap
+	var response *ProcExecExecSnap
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -3784,7 +3784,7 @@ func (s *Server) handleGetProcessExecutionRequest(args [1]string, argsEscaped bo
 		type (
 			Request  = struct{}
 			Params   = GetProcessExecutionParams
-			Response = *ProcExecSnap
+			Response = *ProcExecExecSnap
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -4849,7 +4849,7 @@ func (s *Server) handleSpawnPoolExecutionRequest(args [0]string, argsEscaped boo
 		}
 
 		type (
-			Request  = *PoolStepSpec
+			Request  = *PoolExecStepSpec
 			Params   = struct{}
 			Response = *AnyExecRootRef
 		)
@@ -4996,7 +4996,7 @@ func (s *Server) handleStepPoolExecutionRequest(args [0]string, argsEscaped bool
 		}
 
 		type (
-			Request  = *PoolStepSpec
+			Request  = *PoolExecStepSpec
 			Params   = struct{}
 			Response = *StepPoolExecutionNoContent
 		)
@@ -5158,7 +5158,7 @@ func (s *Server) handleStepProcessExecutionRequest(args [1]string, argsEscaped b
 		}
 
 		type (
-			Request  = *ProcStepSpec
+			Request  = *ProcExecStepSpec
 			Params   = StepProcessExecutionParams
 			Response = *StepProcessExecutionOK
 		)

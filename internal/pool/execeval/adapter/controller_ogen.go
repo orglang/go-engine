@@ -23,8 +23,8 @@ type controllerOgen struct {
 
 type PoolExecOgenHandler interface {
 	CreatePoolExecution(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecRootRef, error)
-	StepPoolExecution(context.Context, *ogenapi.PoolStepSpec) error
-	SpawnPoolExecution(context.Context, *ogenapi.PoolStepSpec) (*ogenapi.AnyExecRootRef, error)
+	StepPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) error
+	SpawnPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) (*ogenapi.AnyExecRootRef, error)
 	ListPoolExecutions(context.Context, ogenapi.ListPoolExecutionsParams) ([]ogenapi.AnyExecRootRef, error)
 }
 
@@ -54,7 +54,7 @@ func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.A
 	return rootRefToOgen(ref), nil
 }
 
-func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.PoolStepSpec) (err error) {
+func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.PoolExecStepSpec) (err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "pool.execution.step")
 	defer func() { end(err) }()
 	if req == nil {
@@ -67,7 +67,7 @@ func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.Poo
 	return h.api.Take(ctx, spec)
 }
 
-func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.PoolStepSpec) (result *ogenapi.AnyExecRootRef, err error) {
+func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.PoolExecStepSpec) (result *ogenapi.AnyExecRootRef, err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "pool.execution.spawn")
 	defer func() { end(err) }()
 	if req == nil {

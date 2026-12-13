@@ -64,19 +64,19 @@ type PoolHandler interface {
 	// Extend a pool term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/pools/{id}/definition
-	ExtendPoolDefinition(ctx context.Context, req *PoolTermDefinitionSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
+	ExtendPoolDefinition(ctx context.Context, req *PoolTermDefSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
 	// GetPoolAssociatedDeclaration implements getPoolAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a pool.
 	//
 	// GET /api/v1/pools/{id}/declaration
-	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolDecSnap, error)
+	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDecSnap, error)
 	// GetPoolDefinition implements getPoolDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// GET /api/v1/pools/{id}/definition
-	GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefinitionSpec, error)
+	GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefSpec, error)
 	// GetPoolTypeDeclaration implements getPoolTypeDeclaration operation.
 	//
 	// Get a Pool Type Declaration and its signature by logical Type identity.
@@ -104,13 +104,13 @@ type PoolHandler interface {
 	// Spawn a child execution from a pool execution and return its identity.
 	//
 	// POST /api/v1/pools/executions/spawns
-	SpawnPoolExecution(ctx context.Context, req *PoolStepSpec) (*AnyExecRootRef, error)
+	SpawnPoolExecution(ctx context.Context, req *PoolExecStepSpec) (*AnyExecRootRef, error)
 	// StepPoolExecution implements stepPoolExecution operation.
 	//
 	// Apply a batch of steps to pool executions.
 	//
 	// POST /api/v1/pools/executions/steps
-	StepPoolExecution(ctx context.Context, req *PoolStepSpec) error
+	StepPoolExecution(ctx context.Context, req *PoolExecStepSpec) error
 }
 
 // ProcessHandler handles operations described by OpenAPI v3 specification.
@@ -158,31 +158,31 @@ type ProcessHandler interface {
 	// Extend a process term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/processes/{id}/definition
-	ExtendProcessDefinition(ctx context.Context, req *ProcTermDefinitionSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
+	ExtendProcessDefinition(ctx context.Context, req *ProcTermDefSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
 	// GetProcessAssociatedDeclaration implements getProcessAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a process.
 	//
 	// GET /api/v1/processes/{id}/declaration
-	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcDecSnap, error)
+	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDecSnap, error)
 	// GetProcessDeclaration implements getProcessDeclaration operation.
 	//
 	// Get a process declaration by identity and revision.
 	//
 	// GET /api/v1/processes/declarations/{id}
-	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcDecSnap, error)
+	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDecSnap, error)
 	// GetProcessDefinition implements getProcessDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// GET /api/v1/processes/{id}/definition
-	GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefinitionSpec, error)
+	GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefSpec, error)
 	// GetProcessExecution implements getProcessExecution operation.
 	//
 	// Get a process execution; omit rn to select the latest available revision.
 	//
 	// GET /api/v1/processes/executions/{id}
-	GetProcessExecution(ctx context.Context, params GetProcessExecutionParams) (*ProcExecSnap, error)
+	GetProcessExecution(ctx context.Context, params GetProcessExecutionParams) (*ProcExecExecSnap, error)
 	// GetProcessTypeDeclaration implements getProcessTypeDeclaration operation.
 	//
 	// Get a Proc Type Declaration and its signature by logical Type identity.
@@ -210,7 +210,7 @@ type ProcessHandler interface {
 	// Apply one step to a process execution.
 	//
 	// POST /api/v1/processes/executions/{id}/steps
-	StepProcessExecution(ctx context.Context, req *ProcStepSpec, params StepProcessExecutionParams) error
+	StepProcessExecution(ctx context.Context, req *ProcExecStepSpec, params StepProcessExecutionParams) error
 }
 
 // ProgramHandler handles operations described by OpenAPI v3 specification.

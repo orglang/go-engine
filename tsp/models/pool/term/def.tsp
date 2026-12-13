@@ -4,7 +4,7 @@ namespace OrgLang.Pool.Term;
 
 /** Declarative pool term Definition persisted independently from execution expressions. */
 @discriminated(#{ envelope: "none" })
-union DefinitionSpec {
+union DefSpec {
   acquire: DefAcquireSpec,
   accept: DefAcceptSpec,
   hire: DefHireSpec,
@@ -18,21 +18,21 @@ union DefinitionSpec {
 
 model DefAcquireSpec {
   comm_ph: Any.Symbol;
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefAcceptSpec {
   comm_ph: Any.Symbol;
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefHireSpec {
   comm_ph: Any.Symbol;
   proc_qn: Any.Uniqsym;
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefApplySpec {
   comm_ph: Any.Symbol;
   proc_qn: Any.Uniqsym;
-  cont_expr: DefinitionSpec;
+  cont_expr: DefSpec;
 }
 model DefReleaseSpec {
   comm_ph: Any.Symbol;

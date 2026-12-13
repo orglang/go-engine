@@ -48,19 +48,17 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 - `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
 - `OrgLang.Any.Exec` — shared execution aggregate root identity and revision (`RootRef`)
 - `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`)
-- `OrgLang.Any.Type` — shared type-link specification
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
-- `OrgLang.Proc` — process declarations and snapshots
-- `OrgLang.Proc.Type` / `OrgLang.Proc.Term` — process type and term expressions; type definitions live in `Proc.Type.DefSpec` / `DefSnap`
-- `OrgLang.Pool` — pool declarations and snapshots, execution snapshots and execution steps
-- `OrgLang.Pool.Type` / `OrgLang.Pool.Term` — pool type and term expressions; type definitions live in `Pool.Type.DefSpec` / `DefSnap`
+- `OrgLang.Proc` — process Description commands and aggregate-edit request/response models
+- `OrgLang.Proc.Exec` — process execution snapshots and steps
+- `OrgLang.Proc.Type` / `OrgLang.Proc.Term` — process type and term declarations, definitions, snapshots, and expressions; term declarations live in `Proc.Term.DecSpec` / `DecSnap`, and type definitions live in `Proc.Type.DefSpec` / `DefSnap`
+- `OrgLang.Pool` — pool Description commands and aggregate-edit request/response models
+- `OrgLang.Pool.Exec` — pool execution snapshots and steps
+- `OrgLang.Pool.Type` / `OrgLang.Pool.Term` — pool type and term declarations, definitions, snapshots, and expressions; term declarations live in `Pool.Term.DecSpec` / `DecSnap`, and type definitions live in `Pool.Type.DefSpec` / `DefSnap`
 
 The service is named `OrgLang Go Engine API`; `Engine` is not repeated as a namespace segment.
-Declaration models use `DecSpec`/`DecSnap`, following the existing Go
-implementation's `termdec` packages and types. Type definitions use
-`Type.DefSpec`/`DefSnap`. Process and pool execution models remain
-grouped in `Proc.Exec` and `Pool.Exec` namespaces.
+Description aggregate models live in `proc/desc/root.tsp` and `pool/desc/root.tsp`; execution root models (including `ExecSnap`) live in each context's `exec/root.tsp`, with step requests in `exec/step.tsp`. Declaration source files use `decl.tsp`; model identifiers remain `DecSpec`/`DecSnap`. `TypeSpec` and `TermSpec`, the aggregate declaration/definition change models, are defined in `proc/type.tsp` / `pool/type.tsp` and `proc/term.tsp` / `pool/term.tsp`, beside the corresponding model directories. The `type/decl.tsp` and `term/decl.tsp` files contain declaration-specific models such as `DecSpec` and `DecSnap`. Type definitions use `Type.DefSpec`/`DefSnap`, and declarative term expressions use `Term.DefSpec`.
 
 ## Expression polymorphism
 
@@ -112,7 +110,7 @@ Initial Term Definitions are created through the Description-scoped routes:
 - `POST /api/v1/pools/descriptions/{descId}/term-definitions?rn={descRn}`
 
 The request identifies an existing `term_id` and carries the matching
-`Proc.Term.DefinitionSpec` or `Pool.Term.DefinitionSpec`. Creation is allowed
+`Proc.Term.DefSpec` or `Pool.Term.DefSpec`. Creation is allowed
 only when the Term belongs to the supplied Description and has no Definition;
 a duplicate initialization returns `409 Conflict`. The expression tree,
 root-expression attachment, and Description revision increment are committed

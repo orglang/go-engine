@@ -23,7 +23,7 @@ func NewPoolTypeExprSpec(expr pool.TypeExpr) (ogen.PoolTypeExprSpec, error) {
 			return res, fmt.Errorf("pool type expression %q requires a link", expr.Kind)
 		}
 		linkSpec := ogen.PoolTypeLinkSpec{
-			Link: ogen.AnyTypeLinkSpec{TypeQn: ogen.AnyUniqsym(expr.Link.TypeQn)},
+			TypeQn: ogen.AnyUniqsym(expr.Link.TypeQn),
 		}
 		var sum ogen.PoolTypeExprSpecSum
 		sum.SetPoolTypeLinkSpec(linkSpec)

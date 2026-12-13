@@ -1077,7 +1077,7 @@ func (s *Server) decodeEditProcDescriptionRequest(r *http.Request) (
 }
 
 func (s *Server) decodeExtendPoolDefinitionRequest(r *http.Request) (
-	req *PoolTermDefinitionSpec,
+	req *PoolTermDefSpec,
 	rawBody []byte,
 	close func() error,
 	rerr error,
@@ -1124,7 +1124,7 @@ func (s *Server) decodeExtendPoolDefinitionRequest(r *http.Request) (
 		rawBody = append(rawBody, buf...)
 		d := jx.DecodeBytes(buf)
 
-		var request PoolTermDefinitionSpec
+		var request PoolTermDefSpec
 		if err := func() error {
 			if err := request.Decode(d); err != nil {
 				return err
@@ -1156,7 +1156,7 @@ func (s *Server) decodeExtendPoolDefinitionRequest(r *http.Request) (
 }
 
 func (s *Server) decodeExtendProcessDefinitionRequest(r *http.Request) (
-	req *ProcTermDefinitionSpec,
+	req *ProcTermDefSpec,
 	rawBody []byte,
 	close func() error,
 	rerr error,
@@ -1203,7 +1203,7 @@ func (s *Server) decodeExtendProcessDefinitionRequest(r *http.Request) (
 		rawBody = append(rawBody, buf...)
 		d := jx.DecodeBytes(buf)
 
-		var request ProcTermDefinitionSpec
+		var request ProcTermDefSpec
 		if err := func() error {
 			if err := request.Decode(d); err != nil {
 				return err
@@ -1393,7 +1393,7 @@ func (s *Server) decodeModifyProcessTypeDefinitionRequest(r *http.Request) (
 }
 
 func (s *Server) decodeSpawnPoolExecutionRequest(r *http.Request) (
-	req *PoolStepSpec,
+	req *PoolExecStepSpec,
 	rawBody []byte,
 	close func() error,
 	rerr error,
@@ -1440,7 +1440,7 @@ func (s *Server) decodeSpawnPoolExecutionRequest(r *http.Request) (
 		rawBody = append(rawBody, buf...)
 		d := jx.DecodeBytes(buf)
 
-		var request PoolStepSpec
+		var request PoolExecStepSpec
 		if err := func() error {
 			if err := request.Decode(d); err != nil {
 				return err
@@ -1472,7 +1472,7 @@ func (s *Server) decodeSpawnPoolExecutionRequest(r *http.Request) (
 }
 
 func (s *Server) decodeStepPoolExecutionRequest(r *http.Request) (
-	req *PoolStepSpec,
+	req *PoolExecStepSpec,
 	rawBody []byte,
 	close func() error,
 	rerr error,
@@ -1519,7 +1519,7 @@ func (s *Server) decodeStepPoolExecutionRequest(r *http.Request) (
 		rawBody = append(rawBody, buf...)
 		d := jx.DecodeBytes(buf)
 
-		var request PoolStepSpec
+		var request PoolExecStepSpec
 		if err := func() error {
 			if err := request.Decode(d); err != nil {
 				return err
@@ -1551,7 +1551,7 @@ func (s *Server) decodeStepPoolExecutionRequest(r *http.Request) (
 }
 
 func (s *Server) decodeStepProcessExecutionRequest(r *http.Request) (
-	req *ProcStepSpec,
+	req *ProcExecStepSpec,
 	rawBody []byte,
 	close func() error,
 	rerr error,
@@ -1598,7 +1598,7 @@ func (s *Server) decodeStepProcessExecutionRequest(r *http.Request) (
 		rawBody = append(rawBody, buf...)
 		d := jx.DecodeBytes(buf)
 
-		var request ProcStepSpec
+		var request ProcExecStepSpec
 		if err := func() error {
 			if err := request.Decode(d); err != nil {
 				return err

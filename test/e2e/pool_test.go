@@ -214,7 +214,7 @@ func (s *suite) waitClose(t *testing.T) {
 	var acquireExpr ogen.PoolTermExprSpec
 	acquireExpr.SetOneOf(acquireSum)
 
-	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolStepSpec{
+	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
 		RootRef:  ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
 		PoolExpr: &acquireExpr,
 	})
@@ -244,7 +244,7 @@ func (s *suite) waitClose(t *testing.T) {
 	var acceptExpr ogen.PoolTermExprSpec
 	acceptExpr.SetOneOf(acceptSum)
 
-	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolStepSpec{
+	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
 		RootRef:  ogen.AnyExecRootRef{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
 		PoolExpr: &acceptExpr,
 	})

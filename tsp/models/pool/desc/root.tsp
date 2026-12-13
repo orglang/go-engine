@@ -1,10 +1,11 @@
-import "../any/desc/root.tsp";
-import "../any/identifiers.tsp";
-import "../any/term/var.tsp";
-import "./type/def.tsp";
-import "./type/dec.tsp";
-import "./term/def.tsp";
-import "./term/dec.tsp";
+import "../../any/desc/root.tsp";
+import "../../any/identifiers.tsp";
+import "../../any/term/var.tsp";
+import "../type/def.tsp";
+import "../type/decl.tsp";
+import "../type.tsp";
+import "../term/def.tsp";
+import "../term/decl.tsp";
 
 namespace OrgLang.Pool;
 
@@ -39,7 +40,7 @@ model CreateTermDeclarationResponse {
 }
 model CreateTermDefinitionRequest {
   term_name: Any.Symbol;
-  spec: Term.DefinitionSpec;
+  spec: Term.DefSpec;
 }
 model CreateTermDefinitionResponse {
   term_id: Any.Identity;

@@ -44,8 +44,8 @@ func TestTermVarFromOgen(t *testing.T) {
 }
 
 func TestDefinitionSpecFromOgen(t *testing.T) {
-	dto := ogenapi.PoolTermDefinitionSpec{
-		OneOf: ogenapi.NewPoolTermDefReleaseSpecPoolTermDefinitionSpecSum(
+	dto := ogenapi.PoolTermDefSpec{
+		OneOf: ogenapi.NewPoolTermDefReleaseSpecPoolTermDefSpecSum(
 			ogenapi.PoolTermDefReleaseSpec{CommPh: ogenapi.AnySymbol("payment")},
 		),
 	}
@@ -58,7 +58,7 @@ func TestDefinitionSpecFromOgen(t *testing.T) {
 	}
 }
 
-func TestPoolDecSnapToOgen(t *testing.T) {
+func TestPoolTermDecSnapToOgen(t *testing.T) {
 	termID, descID, assetTypeID, liabilityTypeID := identity.New(), identity.New(), identity.New(), identity.New()
 	assetPH, _ := symbol.ConvertFromString("asset")
 	liabilityPH, _ := symbol.ConvertFromString("liability")

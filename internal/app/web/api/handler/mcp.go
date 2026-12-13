@@ -16,8 +16,13 @@ import (
 	openapispec "orglang/go-engine/openapi"
 )
 
+type descriptionRootRef struct {
+	DescNS ogenapi.AnyUniqsym `json:"desc_ns"`
+	DescRN ogenapi.AnyRevnum  `json:"desc_rn"`
+}
+
 type procDescEditInput struct {
-	RootRef ogenapi.AnyDescRootRef             `json:"root_ref"`
+	RootRef descriptionRootRef                 `json:"root_ref"`
 	Spec    ogenapi.ProcEditDescriptionRequest `json:"spec"`
 }
 
@@ -66,8 +71,8 @@ func (h *Handler) procDescEditTool(
 	defer recorder.End(ctx)
 
 	result, err := h.EditProcDescription(ctx, &input.Spec, ogenapi.EditProcDescriptionParams{
-		Ns: input.RootRef.DescNs,
-		Rn: input.RootRef.DescRn,
+		Ns: input.RootRef.DescNS,
+		Rn: input.RootRef.DescRN,
 	})
 	if err != nil {
 		diagnostic.RecordError(ctx, err)

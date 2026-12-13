@@ -34,7 +34,7 @@ var (
 	// goverter:map ExprCK | dataToOptionContKey
 	DataToTermRec func(termRow) (descterm.TermRec, error)
 
-	OgenProcTermSigToCore func(ogenapi.ProcCreateTermDecReq) (termsig.SigSpec, error)
+	OgenProcTermSigToCore func(ogenapi.ProcTermDeclReq) (termsig.SigSpec, error)
 )
 
 func dataToDecTermPtr(row decRow) (descterm.TermPtr, error) {

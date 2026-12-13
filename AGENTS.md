@@ -20,6 +20,7 @@
 
 - Prefer concise, meaningful names. Prefer two-part names built from short, clear terms whenever they preserve the full meaning.
 - Prefer established clipped forms when their meaning is clear and unambiguous; prioritize clarity and precision over brevity.
+- Name API operation-specific request and response models with the action and the resource or entity, followed by `Req` or `Resp` (for example, `CreateTypeDecReq` and `CreateTypeDecResp`). Do not omit the action just because it is implied by the namespace or endpoint; each request/response pair must identify the operation it belongs to.
 
 ## Coding
 

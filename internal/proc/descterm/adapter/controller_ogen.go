@@ -18,8 +18,8 @@ type ProcessTermOgenHandler interface {
 	CreateProcessTermDefinition(context.Context, *ogenapi.ProcCreateTermDefReq, ogenapi.CreateProcessTermDefinitionParams) (*ogenapi.ProcCreateTermDefResp, error)
 	GetProcessDeclaration(context.Context, ogenapi.GetProcessDeclarationParams) (*ogenapi.ProcTermDeclSnap, error)
 	GetProcessAssociatedDeclaration(context.Context, ogenapi.GetProcessAssociatedDeclarationParams) (*ogenapi.ProcTermDeclSnap, error)
-	GetProcessDefinition(context.Context, ogenapi.GetProcessDefinitionParams) (*ogenapi.ProcTermDefSpec, error)
-	ExtendProcessDefinition(context.Context, *ogenapi.ProcTermDefSpec, ogenapi.ExtendProcessDefinitionParams) (*ogenapi.AnyDescRootPtr, error)
+	GetProcessDefinition(context.Context, ogenapi.GetProcessDefinitionParams) (*ogenapi.ProcDescExprSpec, error)
+	ExtendProcessDefinition(context.Context, *ogenapi.ProcDescExprSpec, ogenapi.ExtendProcessDefinitionParams) (*ogenapi.AnyDescRootPtr, error)
 }
 
 var _ ProcessTermOgenHandler = (*controllerOgen)(nil)
@@ -116,7 +116,7 @@ func (h *controllerOgen) GetProcessAssociatedDeclaration(ctx context.Context, pa
 	return processDecRecToOgen(rec), nil
 }
 
-func (h *controllerOgen) GetProcessDefinition(ctx context.Context, params ogenapi.GetProcessDefinitionParams) (*ogenapi.ProcTermDefSpec, error) {
+func (h *controllerOgen) GetProcessDefinition(ctx context.Context, params ogenapi.GetProcessDefinitionParams) (*ogenapi.ProcDescExprSpec, error) {
 	id, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
 		return nil, err
@@ -133,7 +133,7 @@ func (h *controllerOgen) GetProcessDefinition(ctx context.Context, params ogenap
 }
 
 // ExtendProcessDefinition replaces a term Definition using the caller's expected Description revision.
-func (h *controllerOgen) ExtendProcessDefinition(ctx context.Context, req *ogenapi.ProcTermDefSpec, params ogenapi.ExtendProcessDefinitionParams) (*ogenapi.AnyDescRootPtr, error) {
+func (h *controllerOgen) ExtendProcessDefinition(ctx context.Context, req *ogenapi.ProcDescExprSpec, params ogenapi.ExtendProcessDefinitionParams) (*ogenapi.AnyDescRootPtr, error) {
 	if req == nil {
 		return nil, errors.New("process term definition extension is required")
 	}

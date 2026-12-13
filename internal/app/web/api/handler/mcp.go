@@ -16,13 +16,8 @@ import (
 	openapispec "orglang/go-engine/openapi"
 )
 
-type descriptionRootRef struct {
-	DescNS ogenapi.AnyUniqsym `json:"desc_ns"`
-	DescRN ogenapi.AnyRevnum  `json:"desc_rn"`
-}
-
 type procDescEditInput struct {
-	RootRef descriptionRootRef             `json:"root_ref"`
+	RootRef ogenapi.AnyDescRootRef             `json:"root_ref"`
 	Spec    ogenapi.ProcEditDescriptionRequest `json:"spec"`
 }
 
@@ -71,8 +66,8 @@ func (h *Handler) procDescEditTool(
 	defer recorder.End(ctx)
 
 	result, err := h.EditProcDescription(ctx, &input.Spec, ogenapi.EditProcDescriptionParams{
-		Ns: input.RootRef.DescNS,
-		Rn: input.RootRef.DescRN,
+		Ns: input.RootRef.DescNs,
+		Rn: input.RootRef.DescRn,
 	})
 	if err != nil {
 		diagnostic.RecordError(ctx, err)
@@ -153,15 +148,7 @@ func descriptionEditInputSchemas() (*jsonschema.Schema, *jsonschema.Schema, erro
 			"$schema": "https://json-schema.org/draft/2020-12/schema",
 			"type":    "object",
 			"properties": map[string]any{
-				"root_ref": map[string]any{
-					"type": "object",
-					"properties": map[string]any{
-						"desc_ns": map[string]string{"$ref": "#/$defs/Any.Uniqsym"},
-						"desc_rn": map[string]string{"$ref": "#/$defs/Any.Revnum"},
-					},
-					"required":             []string{"desc_ns", "desc_rn"},
-					"additionalProperties": false,
-				},
+				"root_ref": map[string]string{"$ref": "#/$defs/Any.Desc.RootRef"},
 				"spec": map[string]string{"$ref": "#/$defs/" + component},
 			},
 			"required":             []string{"root_ref", "spec"},

@@ -115,7 +115,7 @@ func diagnosticToolError(err error, recorder *diagnostic.Recorder) error {
 	return errors.New(string(data))
 }
 
-func descriptionEditInputSchemas() (*jsonschema.Schema, *jsonschema.Schema, error) {
+func descriptionEditInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.Schema, err error) {
 	loader := openapi3.NewLoader()
 	doc, err := loader.LoadFromData(openapispec.Spec)
 	if err != nil {
@@ -125,7 +125,7 @@ func descriptionEditInputSchemas() (*jsonschema.Schema, *jsonschema.Schema, erro
 		return nil, nil, fmt.Errorf("unexpected OpenAPI version %q; want 3.1.0", doc.OpenAPI)
 	}
 	if doc.Components == nil {
-		return nil, nil, fmt.Errorf("generated OpenAPI document has no components")
+		return nil, nil, errors.New("generated OpenAPI document has no components")
 	}
 
 	definitions, err := json.Marshal(doc.Components.Schemas)

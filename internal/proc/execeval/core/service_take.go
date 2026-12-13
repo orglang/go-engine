@@ -20,7 +20,7 @@ import (
 
 func (s *service) takeWith(
 	ctx context.Context,
-	procEnv Env,
+	procEnv TypeEnv,
 	evalSnap EvalSnap,
 	expr commact.ExprSpec,
 ) (takeResult, error) {
@@ -29,7 +29,7 @@ func (s *service) takeWith(
 	var commMod execcomm.CommMod
 	var err error
 	execAttr := slog.Any("rootRef", evalSnap.RootRef)
-	evalMod.ExecRefs = append(evalMod.ExecRefs, evalSnap.RootRef)
+	evalMod.ExecRootRefs = append(evalMod.ExecRootRefs, evalSnap.RootRef)
 	switch termExpr := expr.(type) {
 	case commact.CloseSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.ContChnlPH]
@@ -83,7 +83,7 @@ func (s *service) takeWith(
 				CommID:  commChnl.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  commChnl.ChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			// лишаем продолжения наблюдателя
@@ -92,7 +92,7 @@ func (s *service) takeWith(
 				CommID:  observation.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
@@ -158,7 +158,7 @@ func (s *service) takeWith(
 				CommID:  commChnl.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  commChnl.ChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			// лишаем продолжения закрывателя
@@ -167,7 +167,7 @@ func (s *service) takeWith(
 				CommID:  closage.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			if termExpr.ContExpr != nil {
@@ -185,7 +185,7 @@ func (s *service) takeWith(
 				CommID:  commSnap.CommID,
 				ChnlID:  exprRec.ContChnlID,
 				ChnlPH:  commChnl.ChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  commChnl.ExprCK,
 			})
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
@@ -261,7 +261,7 @@ func (s *service) takeWith(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		// лишаем значения отправителя
@@ -270,7 +270,7 @@ func (s *service) takeWith(
 			CommID:  commChnl.CommID,
 			ChnlID:  identity.New(),
 			ChnlPH:  valChnl.ChnlPH,
-			ChnlBS:  valChnl.ChnlBS,
+			ChnlSide:  valChnl.ChnlSide,
 			ExprCK:  valChnl.ExprCK.Invert(),
 		})
 		switch exprRec := receival.ContExpr.(type) {
@@ -281,7 +281,7 @@ func (s *service) takeWith(
 				CommID:  receival.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.CommChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			// вяжем значение принимателя
@@ -290,7 +290,7 @@ func (s *service) takeWith(
 				CommID:  valChnl.CommID,
 				ChnlID:  valChnl.ChnlID,
 				ChnlPH:  exprRec.NewChnlPH,
-				ChnlBS:  valChnl.ChnlBS,
+				ChnlSide:  valChnl.ChnlSide,
 				ExprCK:  valChnl.ExprCK,
 			})
 			if exprRec.ContExpr != nil {
@@ -344,7 +344,7 @@ func (s *service) takeWith(
 				CommID:  commChnl.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  commChnl.ChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			// регистрируем подписку принимателя
@@ -374,7 +374,7 @@ func (s *service) takeWith(
 				CommID:  commChnl.CommID,
 				ChnlID:  valExpr.ContChnlID,
 				ChnlPH:  commChnl.ChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			// вяжем значение принимателя
@@ -383,7 +383,7 @@ func (s *service) takeWith(
 				CommID:  valExpr.CommID,
 				ChnlID:  valExpr.ValChnlID,
 				ChnlPH:  termExpr.NewChnlPH,
-				ChnlBS:  execvar.AssetSide,
+				ChnlSide:  execvar.AssetSide,
 				ExprCK:  valExpr.ValExprCK,
 			})
 			if termExpr.ContExpr != nil {
@@ -434,7 +434,7 @@ func (s *service) takeWith(
 				CommID:  commChnl.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  commChnl.ChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			// регистрируем сообщение решателя
@@ -463,7 +463,7 @@ func (s *service) takeWith(
 				CommID:  commChnl.CommID,
 				ChnlID:  contExpr.ContChnlID,
 				ChnlPH:  commChnl.ChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			// вяжем продолжение последователя
@@ -472,7 +472,7 @@ func (s *service) takeWith(
 				CommID:  following.CommID,
 				ChnlID:  contExpr.ContChnlID,
 				ChnlPH:  contExpr.CommChnlPH,
-				// TODO значение ChnlBS
+				// TODO значение ChnlSide
 				ExprCK: nextExprCK,
 			})
 			if contExpr.ContExprs[termExpr.ValLabQN] != nil {
@@ -541,7 +541,7 @@ func (s *service) takeWith(
 				CommID:  commChnl.CommID,
 				ChnlID:  valExpr.ContChnlID,
 				ChnlPH:  commChnl.ChnlPH,
-				// TODO значение ChnlBS
+				// TODO значение ChnlSide
 				ExprCK: valExpr.ValExprCK,
 			})
 			if termExpr.ContExprs[valExpr.ValLabQN] != nil {
@@ -601,7 +601,7 @@ func (s *service) takeWith(
 					CommID:  forwardable.CommID,
 					ChnlID:  commChnl.ChnlID,
 					ChnlPH:  forwardable.ContExpr.Via(),
-					// TODO значение ChnlBS
+					// TODO значение ChnlSide
 					ExprCK: commChnl.ExprCK,
 				})
 				if forwardable.ContExpr != nil {
@@ -619,7 +619,7 @@ func (s *service) takeWith(
 					CommID:  forwardable.CommID,
 					ChnlID:  contChnl.ChnlID,
 					ChnlPH:  forwardable.ValExpr.Via(),
-					// TODO значение ChnlBS
+					// TODO значение ChnlSide
 					ExprCK: contChnl.ExprCK,
 				})
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
@@ -635,7 +635,7 @@ func (s *service) takeWith(
 					CommID:  commChnl.CommID,
 					ChnlID:  commChnl.ChnlID,
 					ChnlPH:  termExpr.CommChnlPH,
-					ChnlBS:  commChnl.ChnlBS,
+					ChnlSide:  commChnl.ChnlSide,
 					ExprCK:  commChnl.ExprCK.Invert(),
 				})
 				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
@@ -643,7 +643,7 @@ func (s *service) takeWith(
 					// TODO значение CommID
 					ChnlID: contChnl.ChnlID,
 					ChnlPH: termExpr.ContChnlPH,
-					ChnlBS: contChnl.ChnlBS,
+					ChnlSide: contChnl.ChnlSide,
 					ExprCK: contChnl.ExprCK.Invert(),
 				})
 				// регистрируем сообщение схлопывающегося
@@ -669,7 +669,7 @@ func (s *service) takeWith(
 					CommID:  forwardable.CommID,
 					ChnlID:  contChnl.ChnlID,
 					ChnlPH:  forwardable.ContExpr.Via(),
-					// TODO значение ChnlBS
+					// TODO значение ChnlSide
 					ExprCK: contChnl.ExprCK,
 				})
 				if forwardable.ContExpr != nil {
@@ -687,7 +687,7 @@ func (s *service) takeWith(
 					CommID:  forwardable.CommID,
 					ChnlID:  commChnl.ChnlID,
 					ChnlPH:  forwardable.ValExpr.Via(),
-					// TODO значение ChnlBS
+					// TODO значение ChnlSide
 					ExprCK: commChnl.ExprCK,
 				})
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{

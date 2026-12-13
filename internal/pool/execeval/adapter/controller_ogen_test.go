@@ -55,9 +55,9 @@ func newPoolStepRequest() (*ogenapi.PoolExecStepSpec, identity.ADT) {
 			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(execID)),
 			ExecRn: 3,
 		},
-		PoolExpr: &ogenapi.PoolExecExprSpec{
-			OneOf: ogenapi.NewPoolExecReleaseSpecPoolExecExprSpecSum(
-				ogenapi.PoolExecReleaseSpec{CommPh: "channel"},
+		PoolExpr: &ogenapi.PoolExecTermExprSpec{
+			OneOf: ogenapi.NewPoolExecReleaseSpecPoolExecTermExprSpecSum(
+				ogenapi.PoolExecTermReleaseSpec{CommPh: "channel"},
 			),
 		},
 	}, execID

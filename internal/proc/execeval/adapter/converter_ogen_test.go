@@ -111,14 +111,12 @@ func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
 	if caseSpec.CommChnlPH != "choice" {
 		t.Fatalf("case channel = %q, want choice", caseSpec.CommChnlPH)
 	}
-	for label, channel := range map[string]string{"example.left": "left", "example.right": "right"} {
-		labelQN, err := uniqsym.ConvertFromString(label)
-		if err != nil {
-			t.Fatalf("invalid test label %q: %v", label, err)
-		}
-		branch, ok := caseSpec.ContExprs[labelQN]
+	wantChannels := map[string]string{"example.left": "left", "example.right": "right"}
+	for labelQN, branch := range caseSpec.ContExprs {
+		label := uniqsym.ConvertToString(labelQN)
+		channel, ok := wantChannels[label]
 		if !ok {
-			t.Fatalf("missing continuation expression %q", label)
+			t.Fatalf("unexpected continuation expression %q", label)
 		}
 		closeSpec, ok := branch.(commact.CloseSpec)
 		if !ok {
@@ -127,5 +125,8 @@ func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
 		if closeSpec.ContChnlPH != symbol.ADT(channel) {
 			t.Fatalf("continuation %q channel = %q, want %q", label, closeSpec.ContChnlPH, channel)
 		}
+		delete(wantChannels, label)
 	}
-}
+	if len(wantChannels) != 0 {
+		t.Fatalf("missing continuation expressions: %v", wantChannels)
+	}}

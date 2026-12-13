@@ -118,63 +118,101 @@ func diagnosticToolError(err error, recorder *diagnostic.Recorder) error {
 const openAPIComponentRefPrefix = "#/components/schemas/"
 const jsonSchemaDefRefPrefix = "#/$defs/"
 
-// rewriteOpenAPIComponentRefs rewrites only $ref values. In particular, it
-// leaves descriptions, examples, defaults, and other arbitrary strings intact.
+// rewriteOpenAPIComponentRefs rewrites component references only inside JSON Schema
+// positions. Arbitrary instance data in examples, defaults, and extensions is left
+// untouched even when it contains an object with a "$ref" property.
 func rewriteOpenAPIComponentRefs(data []byte) ([]byte, error) {
-	return rewriteSchemaJSONValue(data)
+	var definitions map[string]json.RawMessage
+	if err := json.Unmarshal(data, &definitions); err != nil {
+		return nil, fmt.Errorf("decode OpenAPI component schemas: %w", err)
+	}
+	for name, definition := range definitions {
+		rewritten, err := rewriteSchemaJSONValue(definition)
+		if err != nil {
+			return nil, fmt.Errorf("rewrite component %q: %w", name, err)
+		}
+		definitions[name] = rewritten
+	}
+	return json.Marshal(definitions)
 }
 
 func rewriteSchemaJSONValue(data []byte) ([]byte, error) {
 	trimmed := strings.TrimSpace(string(data))
-	if trimmed == "" {
+	if trimmed == "" || (trimmed[0] != '{' && trimmed[0] != '[') {
 		return data, nil
 	}
 
-	switch trimmed[0] {
-	case '{':
-		var object map[string]json.RawMessage
-		if err := json.Unmarshal(data, &object); err != nil {
+	if trimmed[0] == '[' {
+		var schemas []json.RawMessage
+		if err := json.Unmarshal(data, &schemas); err != nil {
 			return nil, err
 		}
-		for key, value := range object {
-			if key == "$ref" {
-				var ref string
-				if err := json.Unmarshal(value, &ref); err != nil {
-					return nil, fmt.Errorf("decode schema $ref: %w", err)
-				}
-				if strings.HasPrefix(ref, openAPIComponentRefPrefix) {
-					ref = jsonSchemaDefRefPrefix + strings.TrimPrefix(ref, openAPIComponentRefPrefix)
-				}
-				rewritten, err := json.Marshal(ref)
-				if err != nil {
-					return nil, err
-				}
-				object[key] = rewritten
-				continue
-			}
-			rewritten, err := rewriteSchemaJSONValue(value)
+		for i, schema := range schemas {
+			rewritten, err := rewriteSchemaJSONValue(schema)
 			if err != nil {
 				return nil, err
 			}
-			object[key] = rewritten
+			schemas[i] = rewritten
 		}
-		return json.Marshal(object)
-	case '[':
-		var array []json.RawMessage
-		if err := json.Unmarshal(data, &array); err != nil {
-			return nil, err
-		}
-		for i, value := range array {
-			rewritten, err := rewriteSchemaJSONValue(value)
-			if err != nil {
-				return nil, err
-			}
-			array[i] = rewritten
-		}
-		return json.Marshal(array)
-	default:
-		return data, nil
+		return json.Marshal(schemas)
 	}
+
+	var schema map[string]json.RawMessage
+	if err := json.Unmarshal(data, &schema); err != nil {
+		return nil, err
+	}
+
+	if rawRef, ok := schema["$ref"]; ok {
+		var ref string
+		if err := json.Unmarshal(rawRef, &ref); err != nil {
+			return nil, fmt.Errorf("decode schema $ref: %w", err)
+		}
+		if strings.HasPrefix(ref, openAPIComponentRefPrefix) {
+			ref = jsonSchemaDefRefPrefix + strings.TrimPrefix(ref, openAPIComponentRefPrefix)
+		}
+		rewritten, err := json.Marshal(ref)
+		if err != nil {
+			return nil, err
+		}
+		schema["$ref"] = rewritten
+	}
+
+	for keyword, raw := range schema {
+		switch keyword {
+		case "$defs", "definitions", "properties", "patternProperties", "dependentSchemas":
+			var children map[string]json.RawMessage
+			if err := json.Unmarshal(raw, &children); err != nil {
+				return nil, fmt.Errorf("decode schema keyword %q: %w", keyword, err)
+			}
+			for name, child := range children {
+				rewritten, err := rewriteSchemaJSONValue(child)
+				if err != nil {
+					return nil, fmt.Errorf("rewrite %s.%s: %w", keyword, name, err)
+				}
+				children[name] = rewritten
+			}
+			rewritten, err := json.Marshal(children)
+			if err != nil {
+				return nil, err
+			}
+			schema[keyword] = rewritten
+		case "allOf", "anyOf", "oneOf", "prefixItems":
+			rewritten, err := rewriteSchemaJSONValue(raw)
+			if err != nil {
+				return nil, fmt.Errorf("rewrite schema keyword %q: %w", keyword, err)
+			}
+			schema[keyword] = rewritten
+		case "items", "contains", "additionalProperties", "propertyNames", "not",
+			"if", "then", "else", "unevaluatedItems", "unevaluatedProperties", "contentSchema":
+			rewritten, err := rewriteSchemaJSONValue(raw)
+			if err != nil {
+				return nil, fmt.Errorf("rewrite schema keyword %q: %w", keyword, err)
+			}
+			schema[keyword] = rewritten
+		}
+	}
+
+	return json.Marshal(schema)
 }
 
 func descriptionEditInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.Schema, err error) {

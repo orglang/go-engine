@@ -18,7 +18,7 @@ func poolSigSpecToOgen(sig typesig.SigRec) ogenapi.PoolTypeSigSpec {
 	for i, v := range sig.Vars {
 		vars[i] = ogenapi.AnyTypeVarSpec{VarName: ogenapi.AnySymbol(symbol.ConvertToString(v.Name))}
 	}
-	return ogenapi.PoolTypeSigSpec{TypeVarName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)), TypeVars: vars}
+	return ogenapi.PoolTypeSigSpec{TypeName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)), TypeVars: vars}
 }
 
 func descPtrToOgen(rootPtr descroot.RootPtr) ogenapi.AnyDescRootPtr {

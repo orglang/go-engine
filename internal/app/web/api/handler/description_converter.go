@@ -21,7 +21,7 @@ import (
 	proctypea "orglang/go-engine/internal/proc/desctype/adapter"
 )
 
-func poolDescSpecFromOgen(req *ogenapi.PoolEditDescReq, params ogenapi.EditPoolDescriptionParams) (descroot.RootRef, poolroot.DescSpec, error) {
+func poolDescSpecFromOgen(req *ogenapi.EditPoolDescReq, params ogenapi.EditPoolDescriptionParams) (descroot.RootRef, poolroot.DescSpec, error) {
 	ns, err := uniqsym.ConvertFromString(string(params.Ns))
 	if err != nil {
 		return descroot.RootRef{}, poolroot.DescSpec{}, err
@@ -122,7 +122,7 @@ func poolDescSpecFromOgen(req *ogenapi.PoolEditDescReq, params ogenapi.EditPoolD
 	return ref, spec, nil
 }
 
-func procDescSpecFromOgen(req *ogenapi.ProcEditDescReq, params ogenapi.EditProcDescriptionParams) (descroot.RootRef, procroot.DescSpec, error) {
+func procDescSpecFromOgen(req *ogenapi.EditProcDescReq, params ogenapi.EditProcDescriptionParams) (descroot.RootRef, procroot.DescSpec, error) {
 	ns, err := uniqsym.ConvertFromString(string(params.Ns))
 	if err != nil {
 		return descroot.RootRef{}, procroot.DescSpec{}, err

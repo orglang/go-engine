@@ -167,6 +167,48 @@ func rewriteSchemaValue(value jsontext.Value) (jsontext.Value, error) {
 
 		for keyword, raw := range schema {
 			switch keyword {
+			case "discriminator":
+				if raw.Kind() == jsontext.KindNull {
+					continue
+				}
+				var discriminator map[string]jsontext.Value
+				if err := jsonv2.Unmarshal(raw, &discriminator); err != nil {
+					return nil, fmt.Errorf("schema discriminator must be an object: %w", err)
+				}
+				mapping, ok := discriminator["mapping"]
+				if !ok || mapping.Kind() == jsontext.KindNull {
+					continue
+				}
+				var mappings map[string]jsontext.Value
+				if err := jsonv2.Unmarshal(mapping, &mappings); err != nil {
+					return nil, fmt.Errorf("schema discriminator mapping must be an object: %w", err)
+				}
+				for name, target := range mappings {
+					if target.Kind() != jsontext.KindString {
+						continue
+					}
+					var targetValue string
+					if err := jsonv2.Unmarshal(target, &targetValue); err != nil {
+						return nil, fmt.Errorf("decode discriminator mapping %q: %w", name, err)
+					}
+					if strings.HasPrefix(targetValue, openAPIComponentRefPrefix) {
+						rewritten, err := jsonv2.Marshal(jsonSchemaDefRefPrefix + strings.TrimPrefix(targetValue, openAPIComponentRefPrefix))
+						if err != nil {
+							return nil, fmt.Errorf("marshal discriminator mapping %q: %w", name, err)
+						}
+						mappings[name] = rewritten
+					}
+				}
+				rewrittenMapping, err := jsonv2.Marshal(mappings)
+				if err != nil {
+					return nil, fmt.Errorf("marshal discriminator mapping: %w", err)
+				}
+				discriminator["mapping"] = rewrittenMapping
+				rewrittenDiscriminator, err := jsonv2.Marshal(discriminator)
+				if err != nil {
+					return nil, fmt.Errorf("marshal schema discriminator: %w", err)
+				}
+				schema[keyword] = rewrittenDiscriminator
 			case "$defs", "definitions", "properties", "patternProperties", "dependentSchemas":
 				if raw.Kind() == jsontext.KindNull {
 					continue

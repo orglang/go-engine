@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/symbol"
 )
 
 func validateExprSpec(spec ExprSpec) error {
@@ -21,10 +22,9 @@ func validateExprSpec(spec ExprSpec) error {
 	case LabSpec:
 		return validateExprSpec(s.ContExpr)
 	case CaseSpec:
-		for label, child := range s.ContExprs {
-			if err := validateExprSpec(child); err != nil {
-				return fmt.Errorf("case[%s]: %w", uniqsym.ConvertToString(label), err)
-			}
+		for i, match := range s.MatchExprs {
+			if _, err := symbol.ConvertFromString(string(match.PatExpr)); err != nil { return fmt.Errorf("case.match_exprs[%d].pat_expr: %w", i, err) }
+			if err := validateExprSpec(match.ContExpr); err != nil { return fmt.Errorf("case.match_exprs[%d].cont_expr: %w", i, err) }
 		}
 		return nil
 	case CallSpec:

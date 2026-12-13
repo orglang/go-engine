@@ -845,36 +845,6 @@ func (o OptProcTypeSigSpec) Or(d ProcTypeSigSpec) ProcTypeSigSpec {
 	return d
 }
 
-// Ref: #/components/schemas/Pool.CreateDescriptionRequest
-type PoolCreateDescriptionRequest struct {
-	DescNs AnyUniqsym `json:"desc_ns"`
-}
-
-// GetDescNs returns the value of DescNs.
-func (s *PoolCreateDescriptionRequest) GetDescNs() AnyUniqsym {
-	return s.DescNs
-}
-
-// SetDescNs sets the value of DescNs.
-func (s *PoolCreateDescriptionRequest) SetDescNs(val AnyUniqsym) {
-	s.DescNs = val
-}
-
-// Ref: #/components/schemas/Pool.CreateDescriptionResponse
-type PoolCreateDescriptionResponse struct {
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *PoolCreateDescriptionResponse) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *PoolCreateDescriptionResponse) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
 // Ref: #/components/schemas/Pool.CreateTermDeclarationRequest
 type PoolCreateTermDeclarationRequest struct {
 	TermName  AnySymbol        `json:"term_name"`
@@ -2786,36 +2756,6 @@ func (s *PoolTypeWithSpec) SetProcQns(val []AnyUniqsym) {
 // SetContExpr sets the value of ContExpr.
 func (s *PoolTypeWithSpec) SetContExpr(val *PoolTypeExprSpec) {
 	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Proc.CreateDescriptionRequest
-type ProcCreateDescriptionRequest struct {
-	DescNs AnyUniqsym `json:"desc_ns"`
-}
-
-// GetDescNs returns the value of DescNs.
-func (s *ProcCreateDescriptionRequest) GetDescNs() AnyUniqsym {
-	return s.DescNs
-}
-
-// SetDescNs sets the value of DescNs.
-func (s *ProcCreateDescriptionRequest) SetDescNs(val AnyUniqsym) {
-	s.DescNs = val
-}
-
-// Ref: #/components/schemas/Proc.CreateDescriptionResponse
-type ProcCreateDescriptionResponse struct {
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *ProcCreateDescriptionResponse) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *ProcCreateDescriptionResponse) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
 }
 
 // Ref: #/components/schemas/Proc.CreateTermDeclarationRequest

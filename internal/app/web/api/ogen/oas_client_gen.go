@@ -37,12 +37,6 @@ type Invoker interface {
 //
 // x-gen-operation-group: Pool
 type PoolInvoker interface {
-	// CreatePoolDescription invokes createPoolDescription operation.
-	//
-	// Create a Pool Description independently from its Type Definition.
-	//
-	// POST /api/v1/pools/descriptions
-	CreatePoolDescription(ctx context.Context, request *PoolCreateDescriptionRequest) (*PoolCreateDescriptionResponse, error)
 	// CreatePoolExecution invokes createPoolExecution operation.
 	//
 	// Create a pool execution and return its identity.
@@ -137,12 +131,6 @@ type PoolInvoker interface {
 //
 // x-gen-operation-group: Process
 type ProcessInvoker interface {
-	// CreateProcDescription invokes createProcDescription operation.
-	//
-	// Create a Proc Description independently from its Type Definition.
-	//
-	// POST /api/v1/procs/descriptions
-	CreateProcDescription(ctx context.Context, request *ProcCreateDescriptionRequest) (*ProcCreateDescriptionResponse, error)
 	// CreateProcessTermDeclaration invokes createProcessTermDeclaration operation.
 	//
 	// Add a Term Declaration to an existing Proc Description using its expected revision.
@@ -360,89 +348,6 @@ func (c *Client) sendCreateDescription(ctx context.Context, request CreateDescri
 
 	stage = "DecodeResponse"
 	result, err := decodeCreateDescriptionResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// CreatePoolDescription invokes createPoolDescription operation.
-//
-// Create a Pool Description independently from its Type Definition.
-//
-// POST /api/v1/pools/descriptions
-func (c *Client) CreatePoolDescription(ctx context.Context, request *PoolCreateDescriptionRequest) (*PoolCreateDescriptionResponse, error) {
-	res, err := c.sendCreatePoolDescription(ctx, request)
-	return res, err
-}
-
-func (c *Client) sendCreatePoolDescription(ctx context.Context, request *PoolCreateDescriptionRequest) (res *PoolCreateDescriptionResponse, err error) {
-	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("createPoolDescription"),
-		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.URLTemplateKey.String("/api/v1/pools/descriptions"),
-	}
-	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
-
-	// Run stopwatch.
-	startTime := time.Now()
-	defer func() {
-		// Use floating point division here for higher precision (instead of Millisecond method).
-		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
-	}()
-
-	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
-
-	// Start a span for this request.
-	ctx, span := c.cfg.Tracer.Start(ctx, CreatePoolDescriptionOperation,
-		trace.WithAttributes(otelAttrs...),
-		clientSpanKind,
-	)
-	// Track stage for error reporting.
-	var stage string
-	defer func() {
-		if err != nil {
-			span.RecordError(err)
-			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
-		}
-		span.End()
-	}()
-
-	stage = "BuildURL"
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/api/v1/pools/descriptions"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "POST", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-	if err := encodeCreatePoolDescriptionRequest(request, r); err != nil {
-		return res, errors.Wrap(err, "encode request")
-	}
-
-	stage = "SendRequest"
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	body := resp.Body
-	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
-	}()
-
-	stage = "DecodeResponse"
-	result, err := decodeCreatePoolDescriptionResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1030,89 +935,6 @@ func (c *Client) sendCreatePoolTypeDefinition(ctx context.Context, request *Pool
 
 	stage = "DecodeResponse"
 	result, err := decodeCreatePoolTypeDefinitionResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// CreateProcDescription invokes createProcDescription operation.
-//
-// Create a Proc Description independently from its Type Definition.
-//
-// POST /api/v1/procs/descriptions
-func (c *Client) CreateProcDescription(ctx context.Context, request *ProcCreateDescriptionRequest) (*ProcCreateDescriptionResponse, error) {
-	res, err := c.sendCreateProcDescription(ctx, request)
-	return res, err
-}
-
-func (c *Client) sendCreateProcDescription(ctx context.Context, request *ProcCreateDescriptionRequest) (res *ProcCreateDescriptionResponse, err error) {
-	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("createProcDescription"),
-		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.URLTemplateKey.String("/api/v1/procs/descriptions"),
-	}
-	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
-
-	// Run stopwatch.
-	startTime := time.Now()
-	defer func() {
-		// Use floating point division here for higher precision (instead of Millisecond method).
-		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
-	}()
-
-	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
-
-	// Start a span for this request.
-	ctx, span := c.cfg.Tracer.Start(ctx, CreateProcDescriptionOperation,
-		trace.WithAttributes(otelAttrs...),
-		clientSpanKind,
-	)
-	// Track stage for error reporting.
-	var stage string
-	defer func() {
-		if err != nil {
-			span.RecordError(err)
-			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
-		}
-		span.End()
-	}()
-
-	stage = "BuildURL"
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/api/v1/procs/descriptions"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "POST", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-	if err := encodeCreateProcDescriptionRequest(request, r); err != nil {
-		return res, errors.Wrap(err, "encode request")
-	}
-
-	stage = "SendRequest"
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	body := resp.Body
-	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
-	}()
-
-	stage = "DecodeResponse"
-	result, err := decodeCreateProcDescriptionResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

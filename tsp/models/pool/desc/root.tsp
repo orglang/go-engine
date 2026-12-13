@@ -9,12 +9,6 @@ import "../term/decl.tsp";
 
 namespace OrgLang.Pool;
 
-model CreateDescriptionRequest {
-  desc_ns: Any.Uniqsym;
-}
-model CreateDescriptionResponse {
-  desc_ptr: Any.Desc.RootPtr;
-}
 model CreateTypeDeclarationRequest {
   spec: Type.SigSpec;
 }

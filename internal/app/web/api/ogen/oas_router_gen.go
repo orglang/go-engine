@@ -14,50 +14,49 @@ var (
 	rn1AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn3AllowedHeaders = map[string]string{
+	rn24AllowedHeaders = map[string]string{
 		"PATCH": "Content-Type",
-		"POST":  "Content-Type",
 	}
-	rn8AllowedHeaders = map[string]string{
+	rn7AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn10AllowedHeaders = map[string]string{
+	rn9AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn12AllowedHeaders = map[string]string{
+	rn11AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn14AllowedHeaders = map[string]string{
+	rn13AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn5AllowedHeaders = map[string]string{
+	rn3AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn52AllowedHeaders = map[string]string{
+	rn51AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
+	}
+	rn53AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn35AllowedHeaders = map[string]string{
+		"PATCH": "Content-Type",
+	}
+	rn28AllowedHeaders = map[string]string{
+		"PATCH": "Content-Type",
+	}
+	rn26AllowedHeaders = map[string]string{
+		"PATCH": "Content-Type",
 	}
 	rn54AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn36AllowedHeaders = map[string]string{
+	rn45AllowedHeaders = map[string]string{
 		"PATCH": "Content-Type",
 	}
-	rn29AllowedHeaders = map[string]string{
+	rn31AllowedHeaders = map[string]string{
 		"PATCH": "Content-Type",
 	}
-	rn27AllowedHeaders = map[string]string{
-		"PATCH": "Content-Type",
-	}
-	rn55AllowedHeaders = map[string]string{
-		"POST": "Content-Type",
-	}
-	rn46AllowedHeaders = map[string]string{
-		"PATCH": "Content-Type",
-	}
-	rn32AllowedHeaders = map[string]string{
-		"PATCH": "Content-Type",
-	}
-	rn16AllowedHeaders = map[string]string{
+	rn17AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 	rn19AllowedHeaders = map[string]string{
@@ -67,9 +66,6 @@ var (
 		"POST": "Content-Type",
 	}
 	rn23AllowedHeaders = map[string]string{
-		"POST": "Content-Type",
-	}
-	rn25AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 )
@@ -186,13 +182,11 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 							switch r.Method {
 							case "PATCH":
 								s.handleEditPoolDescriptionRequest([0]string{}, elemIsEscaped, w, r)
-							case "POST":
-								s.handleCreatePoolDescriptionRequest([0]string{}, elemIsEscaped, w, r)
 							default:
 								s.notAllowed(w, r, notAllowedParams{
-									allowedMethods: "PATCH,POST",
-									allowedHeaders: rn3AllowedHeaders,
-									acceptPost:     "application/json",
+									allowedMethods: "PATCH",
+									allowedHeaders: rn24AllowedHeaders,
+									acceptPost:     "",
 									acceptPatch:    "application/json",
 								})
 							}
@@ -263,7 +257,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 											default:
 												s.notAllowed(w, r, notAllowedParams{
 													allowedMethods: "POST",
-													allowedHeaders: rn8AllowedHeaders,
+													allowedHeaders: rn7AllowedHeaders,
 													acceptPost:     "application/json",
 													acceptPatch:    "",
 												})
@@ -290,7 +284,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 											default:
 												s.notAllowed(w, r, notAllowedParams{
 													allowedMethods: "POST",
-													allowedHeaders: rn10AllowedHeaders,
+													allowedHeaders: rn9AllowedHeaders,
 													acceptPost:     "application/json",
 													acceptPatch:    "",
 												})
@@ -331,7 +325,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 											default:
 												s.notAllowed(w, r, notAllowedParams{
 													allowedMethods: "POST",
-													allowedHeaders: rn12AllowedHeaders,
+													allowedHeaders: rn11AllowedHeaders,
 													acceptPost:     "application/json",
 													acceptPatch:    "",
 												})
@@ -358,7 +352,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 											default:
 												s.notAllowed(w, r, notAllowedParams{
 													allowedMethods: "POST",
-													allowedHeaders: rn14AllowedHeaders,
+													allowedHeaders: rn13AllowedHeaders,
 													acceptPost:     "application/json",
 													acceptPatch:    "",
 												})
@@ -391,7 +385,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 							default:
 								s.notAllowed(w, r, notAllowedParams{
 									allowedMethods: "POST",
-									allowedHeaders: rn5AllowedHeaders,
+									allowedHeaders: rn3AllowedHeaders,
 									acceptPost:     "application/json",
 									acceptPatch:    "",
 								})
@@ -428,7 +422,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 									default:
 										s.notAllowed(w, r, notAllowedParams{
 											allowedMethods: "POST",
-											allowedHeaders: rn52AllowedHeaders,
+											allowedHeaders: rn51AllowedHeaders,
 											acceptPost:     "application/json",
 											acceptPatch:    "",
 										})
@@ -453,7 +447,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 									default:
 										s.notAllowed(w, r, notAllowedParams{
 											allowedMethods: "POST",
-											allowedHeaders: rn54AllowedHeaders,
+											allowedHeaders: rn53AllowedHeaders,
 											acceptPost:     "application/json",
 											acceptPatch:    "",
 										})
@@ -497,7 +491,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 							default:
 								s.notAllowed(w, r, notAllowedParams{
 									allowedMethods: "GET,PATCH",
-									allowedHeaders: rn36AllowedHeaders,
+									allowedHeaders: rn35AllowedHeaders,
 									acceptPost:     "",
 									acceptPatch:    "application/json",
 								})
@@ -623,7 +617,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 									default:
 										s.notAllowed(w, r, notAllowedParams{
 											allowedMethods: "GET,PATCH",
-											allowedHeaders: rn29AllowedHeaders,
+											allowedHeaders: rn28AllowedHeaders,
 											acceptPost:     "",
 											acceptPatch:    "application/json",
 										})
@@ -753,7 +747,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 									default:
 										s.notAllowed(w, r, notAllowedParams{
 											allowedMethods: "PATCH",
-											allowedHeaders: rn27AllowedHeaders,
+											allowedHeaders: rn26AllowedHeaders,
 											acceptPost:     "",
 											acceptPatch:    "application/json",
 										})
@@ -818,7 +812,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 									default:
 										s.notAllowed(w, r, notAllowedParams{
 											allowedMethods: "POST",
-											allowedHeaders: rn55AllowedHeaders,
+											allowedHeaders: rn54AllowedHeaders,
 											acceptPost:     "application/json",
 											acceptPatch:    "",
 										})
@@ -860,7 +854,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 								default:
 									s.notAllowed(w, r, notAllowedParams{
 										allowedMethods: "GET,PATCH",
-										allowedHeaders: rn46AllowedHeaders,
+										allowedHeaders: rn45AllowedHeaders,
 										acceptPost:     "",
 										acceptPatch:    "application/json",
 									})
@@ -986,7 +980,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 										default:
 											s.notAllowed(w, r, notAllowedParams{
 												allowedMethods: "GET,PATCH",
-												allowedHeaders: rn32AllowedHeaders,
+												allowedHeaders: rn31AllowedHeaders,
 												acceptPost:     "",
 												acceptPatch:    "application/json",
 											})
@@ -1028,54 +1022,42 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 						}
 
-					case 's': // Prefix: "s/descriptions"
+					case 's': // Prefix: "s/descriptions/"
 
-						if l := len("s/descriptions"); len(elem) >= l && elem[0:l] == "s/descriptions" {
+						if l := len("s/descriptions/"); len(elem) >= l && elem[0:l] == "s/descriptions/" {
 							elem = elem[l:]
 						} else {
 							break
 						}
 
-						if len(elem) == 0 {
-							switch r.Method {
-							case "POST":
-								s.handleCreateProcDescriptionRequest([0]string{}, elemIsEscaped, w, r)
-							default:
-								s.notAllowed(w, r, notAllowedParams{
-									allowedMethods: "POST",
-									allowedHeaders: rn16AllowedHeaders,
-									acceptPost:     "application/json",
-									acceptPatch:    "",
-								})
-							}
+						// Param: "descId"
+						// Match until "/"
+						idx := strings.IndexByte(elem, '/')
+						if idx < 0 {
+							idx = len(elem)
+						}
+						args[0] = elem[:idx]
+						elem = elem[idx:]
 
-							return
+						if len(elem) == 0 {
+							break
 						}
 						switch elem[0] {
-						case '/': // Prefix: "/"
+						case '/': // Prefix: "/t"
 
-							if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
+							if l := len("/t"); len(elem) >= l && elem[0:l] == "/t" {
 								elem = elem[l:]
 							} else {
 								break
 							}
 
-							// Param: "descId"
-							// Match until "/"
-							idx := strings.IndexByte(elem, '/')
-							if idx < 0 {
-								idx = len(elem)
-							}
-							args[0] = elem[:idx]
-							elem = elem[idx:]
-
 							if len(elem) == 0 {
 								break
 							}
 							switch elem[0] {
-							case '/': // Prefix: "/t"
+							case 'e': // Prefix: "erm-de"
 
-								if l := len("/t"); len(elem) >= l && elem[0:l] == "/t" {
+								if l := len("erm-de"); len(elem) >= l && elem[0:l] == "erm-de" {
 									elem = elem[l:]
 								} else {
 									break
@@ -1085,140 +1067,126 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 									break
 								}
 								switch elem[0] {
-								case 'e': // Prefix: "erm-de"
+								case 'c': // Prefix: "clarations"
 
-									if l := len("erm-de"); len(elem) >= l && elem[0:l] == "erm-de" {
+									if l := len("clarations"); len(elem) >= l && elem[0:l] == "clarations" {
 										elem = elem[l:]
 									} else {
 										break
 									}
 
 									if len(elem) == 0 {
-										break
-									}
-									switch elem[0] {
-									case 'c': // Prefix: "clarations"
-
-										if l := len("clarations"); len(elem) >= l && elem[0:l] == "clarations" {
-											elem = elem[l:]
-										} else {
-											break
+										// Leaf node.
+										switch r.Method {
+										case "POST":
+											s.handleCreateProcessTermDeclarationRequest([1]string{
+												args[0],
+											}, elemIsEscaped, w, r)
+										default:
+											s.notAllowed(w, r, notAllowedParams{
+												allowedMethods: "POST",
+												allowedHeaders: rn17AllowedHeaders,
+												acceptPost:     "application/json",
+												acceptPatch:    "",
+											})
 										}
 
-										if len(elem) == 0 {
-											// Leaf node.
-											switch r.Method {
-											case "POST":
-												s.handleCreateProcessTermDeclarationRequest([1]string{
-													args[0],
-												}, elemIsEscaped, w, r)
-											default:
-												s.notAllowed(w, r, notAllowedParams{
-													allowedMethods: "POST",
-													allowedHeaders: rn19AllowedHeaders,
-													acceptPost:     "application/json",
-													acceptPatch:    "",
-												})
-											}
-
-											return
-										}
-
-									case 'f': // Prefix: "finitions"
-
-										if l := len("finitions"); len(elem) >= l && elem[0:l] == "finitions" {
-											elem = elem[l:]
-										} else {
-											break
-										}
-
-										if len(elem) == 0 {
-											// Leaf node.
-											switch r.Method {
-											case "POST":
-												s.handleCreateProcessTermDefinitionRequest([1]string{
-													args[0],
-												}, elemIsEscaped, w, r)
-											default:
-												s.notAllowed(w, r, notAllowedParams{
-													allowedMethods: "POST",
-													allowedHeaders: rn21AllowedHeaders,
-													acceptPost:     "application/json",
-													acceptPatch:    "",
-												})
-											}
-
-											return
-										}
-
+										return
 									}
 
-								case 'y': // Prefix: "ype-de"
+								case 'f': // Prefix: "finitions"
 
-									if l := len("ype-de"); len(elem) >= l && elem[0:l] == "ype-de" {
+									if l := len("finitions"); len(elem) >= l && elem[0:l] == "finitions" {
 										elem = elem[l:]
 									} else {
 										break
 									}
 
 									if len(elem) == 0 {
+										// Leaf node.
+										switch r.Method {
+										case "POST":
+											s.handleCreateProcessTermDefinitionRequest([1]string{
+												args[0],
+											}, elemIsEscaped, w, r)
+										default:
+											s.notAllowed(w, r, notAllowedParams{
+												allowedMethods: "POST",
+												allowedHeaders: rn19AllowedHeaders,
+												acceptPost:     "application/json",
+												acceptPatch:    "",
+											})
+										}
+
+										return
+									}
+
+								}
+
+							case 'y': // Prefix: "ype-de"
+
+								if l := len("ype-de"); len(elem) >= l && elem[0:l] == "ype-de" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									break
+								}
+								switch elem[0] {
+								case 'c': // Prefix: "clarations"
+
+									if l := len("clarations"); len(elem) >= l && elem[0:l] == "clarations" {
+										elem = elem[l:]
+									} else {
 										break
 									}
-									switch elem[0] {
-									case 'c': // Prefix: "clarations"
 
-										if l := len("clarations"); len(elem) >= l && elem[0:l] == "clarations" {
-											elem = elem[l:]
-										} else {
-											break
+									if len(elem) == 0 {
+										// Leaf node.
+										switch r.Method {
+										case "POST":
+											s.handleCreateProcessTypeDeclarationRequest([1]string{
+												args[0],
+											}, elemIsEscaped, w, r)
+										default:
+											s.notAllowed(w, r, notAllowedParams{
+												allowedMethods: "POST",
+												allowedHeaders: rn21AllowedHeaders,
+												acceptPost:     "application/json",
+												acceptPatch:    "",
+											})
 										}
 
-										if len(elem) == 0 {
-											// Leaf node.
-											switch r.Method {
-											case "POST":
-												s.handleCreateProcessTypeDeclarationRequest([1]string{
-													args[0],
-												}, elemIsEscaped, w, r)
-											default:
-												s.notAllowed(w, r, notAllowedParams{
-													allowedMethods: "POST",
-													allowedHeaders: rn23AllowedHeaders,
-													acceptPost:     "application/json",
-													acceptPatch:    "",
-												})
-											}
+										return
+									}
 
-											return
+								case 'f': // Prefix: "finitions"
+
+									if l := len("finitions"); len(elem) >= l && elem[0:l] == "finitions" {
+										elem = elem[l:]
+									} else {
+										break
+									}
+
+									if len(elem) == 0 {
+										// Leaf node.
+										switch r.Method {
+										case "POST":
+											s.handleCreateProcessTypeDefinitionRequest([1]string{
+												args[0],
+											}, elemIsEscaped, w, r)
+										default:
+											s.notAllowed(w, r, notAllowedParams{
+												allowedMethods: "POST",
+												allowedHeaders: rn23AllowedHeaders,
+												acceptPost:     "application/json",
+												acceptPatch:    "",
+											})
 										}
 
-									case 'f': // Prefix: "finitions"
-
-										if l := len("finitions"); len(elem) >= l && elem[0:l] == "finitions" {
-											elem = elem[l:]
-										} else {
-											break
-										}
-
-										if len(elem) == 0 {
-											// Leaf node.
-											switch r.Method {
-											case "POST":
-												s.handleCreateProcessTypeDefinitionRequest([1]string{
-													args[0],
-												}, elemIsEscaped, w, r)
-											default:
-												s.notAllowed(w, r, notAllowedParams{
-													allowedMethods: "POST",
-													allowedHeaders: rn25AllowedHeaders,
-													acceptPost:     "application/json",
-													acceptPatch:    "",
-												})
-											}
-
-											return
-										}
-
+										return
 									}
 
 								}
@@ -1394,15 +1362,6 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 								r.name = EditPoolDescriptionOperation
 								r.summary = ""
 								r.operationID = "editPoolDescription"
-								r.operationGroup = "Pool"
-								r.pathPattern = "/api/v1/pools/descriptions"
-								r.args = args
-								r.count = 0
-								return r, true
-							case "POST":
-								r.name = CreatePoolDescriptionOperation
-								r.summary = ""
-								r.operationID = "createPoolDescription"
 								r.operationGroup = "Pool"
 								r.pathPattern = "/api/v1/pools/descriptions"
 								r.args = args
@@ -2227,54 +2186,42 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 
 						}
 
-					case 's': // Prefix: "s/descriptions"
+					case 's': // Prefix: "s/descriptions/"
 
-						if l := len("s/descriptions"); len(elem) >= l && elem[0:l] == "s/descriptions" {
+						if l := len("s/descriptions/"); len(elem) >= l && elem[0:l] == "s/descriptions/" {
 							elem = elem[l:]
 						} else {
 							break
 						}
 
+						// Param: "descId"
+						// Match until "/"
+						idx := strings.IndexByte(elem, '/')
+						if idx < 0 {
+							idx = len(elem)
+						}
+						args[0] = elem[:idx]
+						elem = elem[idx:]
+
 						if len(elem) == 0 {
-							switch method {
-							case "POST":
-								r.name = CreateProcDescriptionOperation
-								r.summary = ""
-								r.operationID = "createProcDescription"
-								r.operationGroup = "Process"
-								r.pathPattern = "/api/v1/procs/descriptions"
-								r.args = args
-								r.count = 0
-								return r, true
-							default:
-								return
-							}
+							break
 						}
 						switch elem[0] {
-						case '/': // Prefix: "/"
+						case '/': // Prefix: "/t"
 
-							if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
+							if l := len("/t"); len(elem) >= l && elem[0:l] == "/t" {
 								elem = elem[l:]
 							} else {
 								break
 							}
 
-							// Param: "descId"
-							// Match until "/"
-							idx := strings.IndexByte(elem, '/')
-							if idx < 0 {
-								idx = len(elem)
-							}
-							args[0] = elem[:idx]
-							elem = elem[idx:]
-
 							if len(elem) == 0 {
 								break
 							}
 							switch elem[0] {
-							case '/': // Prefix: "/t"
+							case 'e': // Prefix: "erm-de"
 
-								if l := len("/t"); len(elem) >= l && elem[0:l] == "/t" {
+								if l := len("erm-de"); len(elem) >= l && elem[0:l] == "erm-de" {
 									elem = elem[l:]
 								} else {
 									break
@@ -2284,132 +2231,118 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 									break
 								}
 								switch elem[0] {
-								case 'e': // Prefix: "erm-de"
+								case 'c': // Prefix: "clarations"
 
-									if l := len("erm-de"); len(elem) >= l && elem[0:l] == "erm-de" {
+									if l := len("clarations"); len(elem) >= l && elem[0:l] == "clarations" {
 										elem = elem[l:]
 									} else {
 										break
 									}
 
 									if len(elem) == 0 {
-										break
-									}
-									switch elem[0] {
-									case 'c': // Prefix: "clarations"
-
-										if l := len("clarations"); len(elem) >= l && elem[0:l] == "clarations" {
-											elem = elem[l:]
-										} else {
-											break
+										// Leaf node.
+										switch method {
+										case "POST":
+											r.name = CreateProcessTermDeclarationOperation
+											r.summary = ""
+											r.operationID = "createProcessTermDeclaration"
+											r.operationGroup = "Process"
+											r.pathPattern = "/api/v1/procs/descriptions/{descId}/term-declarations"
+											r.args = args
+											r.count = 1
+											return r, true
+										default:
+											return
 										}
-
-										if len(elem) == 0 {
-											// Leaf node.
-											switch method {
-											case "POST":
-												r.name = CreateProcessTermDeclarationOperation
-												r.summary = ""
-												r.operationID = "createProcessTermDeclaration"
-												r.operationGroup = "Process"
-												r.pathPattern = "/api/v1/procs/descriptions/{descId}/term-declarations"
-												r.args = args
-												r.count = 1
-												return r, true
-											default:
-												return
-											}
-										}
-
-									case 'f': // Prefix: "finitions"
-
-										if l := len("finitions"); len(elem) >= l && elem[0:l] == "finitions" {
-											elem = elem[l:]
-										} else {
-											break
-										}
-
-										if len(elem) == 0 {
-											// Leaf node.
-											switch method {
-											case "POST":
-												r.name = CreateProcessTermDefinitionOperation
-												r.summary = ""
-												r.operationID = "createProcessTermDefinition"
-												r.operationGroup = "Process"
-												r.pathPattern = "/api/v1/procs/descriptions/{descId}/term-definitions"
-												r.args = args
-												r.count = 1
-												return r, true
-											default:
-												return
-											}
-										}
-
 									}
 
-								case 'y': // Prefix: "ype-de"
+								case 'f': // Prefix: "finitions"
 
-									if l := len("ype-de"); len(elem) >= l && elem[0:l] == "ype-de" {
+									if l := len("finitions"); len(elem) >= l && elem[0:l] == "finitions" {
 										elem = elem[l:]
 									} else {
 										break
 									}
 
 									if len(elem) == 0 {
+										// Leaf node.
+										switch method {
+										case "POST":
+											r.name = CreateProcessTermDefinitionOperation
+											r.summary = ""
+											r.operationID = "createProcessTermDefinition"
+											r.operationGroup = "Process"
+											r.pathPattern = "/api/v1/procs/descriptions/{descId}/term-definitions"
+											r.args = args
+											r.count = 1
+											return r, true
+										default:
+											return
+										}
+									}
+
+								}
+
+							case 'y': // Prefix: "ype-de"
+
+								if l := len("ype-de"); len(elem) >= l && elem[0:l] == "ype-de" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									break
+								}
+								switch elem[0] {
+								case 'c': // Prefix: "clarations"
+
+									if l := len("clarations"); len(elem) >= l && elem[0:l] == "clarations" {
+										elem = elem[l:]
+									} else {
 										break
 									}
-									switch elem[0] {
-									case 'c': // Prefix: "clarations"
 
-										if l := len("clarations"); len(elem) >= l && elem[0:l] == "clarations" {
-											elem = elem[l:]
-										} else {
-											break
+									if len(elem) == 0 {
+										// Leaf node.
+										switch method {
+										case "POST":
+											r.name = CreateProcessTypeDeclarationOperation
+											r.summary = ""
+											r.operationID = "createProcessTypeDeclaration"
+											r.operationGroup = "Process"
+											r.pathPattern = "/api/v1/procs/descriptions/{descId}/type-declarations"
+											r.args = args
+											r.count = 1
+											return r, true
+										default:
+											return
 										}
+									}
 
-										if len(elem) == 0 {
-											// Leaf node.
-											switch method {
-											case "POST":
-												r.name = CreateProcessTypeDeclarationOperation
-												r.summary = ""
-												r.operationID = "createProcessTypeDeclaration"
-												r.operationGroup = "Process"
-												r.pathPattern = "/api/v1/procs/descriptions/{descId}/type-declarations"
-												r.args = args
-												r.count = 1
-												return r, true
-											default:
-												return
-											}
+								case 'f': // Prefix: "finitions"
+
+									if l := len("finitions"); len(elem) >= l && elem[0:l] == "finitions" {
+										elem = elem[l:]
+									} else {
+										break
+									}
+
+									if len(elem) == 0 {
+										// Leaf node.
+										switch method {
+										case "POST":
+											r.name = CreateProcessTypeDefinitionOperation
+											r.summary = ""
+											r.operationID = "createProcessTypeDefinition"
+											r.operationGroup = "Process"
+											r.pathPattern = "/api/v1/procs/descriptions/{descId}/type-definitions"
+											r.args = args
+											r.count = 1
+											return r, true
+										default:
+											return
 										}
-
-									case 'f': // Prefix: "finitions"
-
-										if l := len("finitions"); len(elem) >= l && elem[0:l] == "finitions" {
-											elem = elem[l:]
-										} else {
-											break
-										}
-
-										if len(elem) == 0 {
-											// Leaf node.
-											switch method {
-											case "POST":
-												r.name = CreateProcessTypeDefinitionOperation
-												r.summary = ""
-												r.operationID = "createProcessTypeDefinition"
-												r.operationGroup = "Process"
-												r.pathPattern = "/api/v1/procs/descriptions/{descId}/type-definitions"
-												r.args = args
-												r.count = 1
-												return r, true
-											default:
-												return
-											}
-										}
-
 									}
 
 								}

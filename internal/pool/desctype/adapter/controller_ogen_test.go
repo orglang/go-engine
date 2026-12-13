@@ -18,15 +18,9 @@ import (
 
 type poolTypeAPISpy struct {
 	desctype.API
-	createdNamespace uniqsym.ADT
 	createdSignature typesig.SigSpec
 	createdTypePtr   desctype.TypePtr
 	definitionSnap   desctype.DefSnap
-}
-
-func (s *poolTypeAPISpy) CreateDesc(_ context.Context, namespace uniqsym.ADT) (descroot.RootPtr, error) {
-	s.createdNamespace = namespace
-	return s.createdTypePtr.RootPtr, nil
 }
 
 func (s *poolTypeAPISpy) CreateDec(_ context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (desctype.TypePtr, error) {
@@ -59,24 +53,6 @@ func TestOgenTypeSigToCore(t *testing.T) {
 	}
 	if len(got.Vars) != 1 || string(got.Vars[0].Name) != "Amount" {
 		t.Fatalf("unexpected type variables: %#v", got.Vars)
-	}
-}
-
-func TestControllerOgenCreatePoolDescriptionUsesOgenDTO(t *testing.T) {
-	api := &poolTypeAPISpy{createdTypePtr: desctype.TypePtr{RootPtr: descroot.RootPtr{DescID: identity.New(), DescRN: seqnum.ADT(1)}}}
-	handler := newPoolTypeController(api)
-
-	got, err := handler.CreatePoolDescription(context.Background(), &ogenapi.PoolCreateDescriptionRequest{
-		DescNs: ogenapi.AnyUniqsym("acme.finance"),
-	})
-	if err != nil {
-		t.Fatalf("CreatePoolDescription() error = %v", err)
-	}
-	if uniqsym.ConvertToString(api.createdNamespace) != "acme.finance" {
-		t.Fatalf("CreateDesc() namespace = %q", uniqsym.ConvertToString(api.createdNamespace))
-	}
-	if got.DescPtr.DescID != ogenapi.AnyIdentity(identity.ConvertToString(api.createdTypePtr.DescID)) {
-		t.Fatalf("unexpected description reference: %#v", got.DescPtr)
 	}
 }
 
@@ -137,9 +113,6 @@ func TestControllerOgenGetPoolTypeDefinitionUsesOgenDTO(t *testing.T) {
 func TestControllerOgenRejectsNilRequests(t *testing.T) {
 	handler := newPoolTypeController(nil)
 
-	if _, err := handler.CreatePoolDescription(context.Background(), nil); err == nil {
-		t.Fatal("CreatePoolDescription(nil) error = nil, want error")
-	}
 	if _, err := handler.CreatePoolTypeDeclaration(context.Background(), nil, ogenapi.CreatePoolTypeDeclarationParams{}); err == nil {
 		t.Fatal("CreatePoolTypeDeclaration(nil) error = nil, want error")
 	}

@@ -10,13 +10,11 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 )
 
 type PoolTypeOgenHandler interface {
-	CreatePoolDescription(context.Context, *ogenapi.PoolCreateDescriptionRequest) (*ogenapi.PoolCreateDescriptionResponse, error)
 	CreatePoolTypeDeclaration(context.Context, *ogenapi.PoolCreateTypeDeclarationRequest, ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.PoolCreateTypeDeclarationResponse, error)
 	CreatePoolTypeDefinition(context.Context, *ogenapi.PoolCreateTypeDefinitionRequest, ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.PoolCreateTypeDefinitionResponse, error)
 	GetPoolTypeDeclaration(context.Context, ogenapi.GetPoolTypeDeclarationParams) (*ogenapi.PoolTypeDecSnap, error)
@@ -33,24 +31,6 @@ type controllerOgen struct {
 
 func newControllerOgen(api desctype.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{api: api, log: log.With(slog.String("name", "controllerOgen"))}
-}
-
-func (h *controllerOgen) CreatePoolDescription(ctx context.Context, req *ogenapi.PoolCreateDescriptionRequest) (*ogenapi.PoolCreateDescriptionResponse, error) {
-	if req == nil {
-		return nil, errors.New("pool description request is required")
-	}
-	if err := req.Validate(); err != nil {
-		return nil, err
-	}
-	ns, err := uniqsym.ConvertFromString(string(req.DescNs))
-	if err != nil {
-		return nil, err
-	}
-	ref, err := h.api.CreateDesc(ctx, ns)
-	if err != nil {
-		return nil, err
-	}
-	return &ogenapi.PoolCreateDescriptionResponse{DescPtr: descPtrToOgen(ref)}, nil
 }
 
 func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *ogenapi.PoolCreateTypeDeclarationRequest, params ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.PoolCreateTypeDeclarationResponse, error) {

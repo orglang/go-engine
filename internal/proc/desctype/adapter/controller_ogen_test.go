@@ -12,9 +12,6 @@ import (
 func TestControllerOgenRejectsNilRequests(t *testing.T) {
 	h := newControllerOgen(nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
 
-	if _, err := h.CreateProcDescription(context.Background(), nil); err == nil {
-		t.Fatal("CreateProcDescription(nil) error = nil, want error")
-	}
 	if _, err := h.CreateProcessTypeDeclaration(context.Background(), nil, ogenapi.CreateProcessTypeDeclarationParams{}); err == nil {
 		t.Fatal("CreateProcessTypeDeclaration(nil) error = nil, want error")
 	}

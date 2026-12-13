@@ -17,12 +17,6 @@ type Handler interface {
 //
 // x-ogen-operation-group: Pool
 type PoolHandler interface {
-	// CreatePoolDescription implements createPoolDescription operation.
-	//
-	// Create a Pool Description independently from its Type Definition.
-	//
-	// POST /api/v1/pools/descriptions
-	CreatePoolDescription(ctx context.Context, req *PoolCreateDescriptionRequest) (*PoolCreateDescriptionResponse, error)
 	// CreatePoolExecution implements createPoolExecution operation.
 	//
 	// Create a pool execution and return its identity.
@@ -117,12 +111,6 @@ type PoolHandler interface {
 //
 // x-ogen-operation-group: Process
 type ProcessHandler interface {
-	// CreateProcDescription implements createProcDescription operation.
-	//
-	// Create a Proc Description independently from its Type Definition.
-	//
-	// POST /api/v1/procs/descriptions
-	CreateProcDescription(ctx context.Context, req *ProcCreateDescriptionRequest) (*ProcCreateDescriptionResponse, error)
 	// CreateProcessTermDeclaration implements createProcessTermDeclaration operation.
 	//
 	// Add a Term Declaration to an existing Proc Description using its expected revision.

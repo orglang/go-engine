@@ -20,24 +20,6 @@ paths:
               type: string
       x-ogen-operation-group: Program
   /api/v1/pools/descriptions:
-    post:
-      operationId: createPoolDescription
-      description: Create a Pool Description independently from its Type Definition.
-      parameters: []
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Pool.CreateDescriptionResponse'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Pool.CreateDescriptionRequest'
-      x-ogen-operation-group: Pool
     patch:
       operationId: editPoolDescription
       description: Atomically edit a Pool Description aggregate using its expected revision.
@@ -674,25 +656,6 @@ paths:
                 items:
                   $ref: '#/components/schemas/Any.Exec.RootRef'
       x-ogen-operation-group: Process
-  /api/v1/procs/descriptions:
-    post:
-      operationId: createProcDescription
-      description: Create a Proc Description independently from its Type Definition.
-      parameters: []
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Proc.CreateDescriptionResponse'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Proc.CreateDescriptionRequest'
-      x-ogen-operation-group: Process
   /api/v1/procs/descriptions/{descId}/term-declarations:
     post:
       operationId: createProcessTermDeclaration
@@ -987,20 +950,6 @@ components:
         parentIndex:
           type: integer
           format: int32
-    Pool.CreateDescriptionRequest:
-      type: object
-      required:
-        - desc_ns
-      properties:
-        desc_ns:
-          $ref: '#/components/schemas/Any.Uniqsym'
-    Pool.CreateDescriptionResponse:
-      type: object
-      required:
-        - desc_ptr
-      properties:
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Pool.CreateTermDeclarationRequest:
       type: object
       required:
@@ -1561,20 +1510,6 @@ components:
       properties:
         body:
           $ref: '#/components/schemas/ProblemDetails'
-    Proc.CreateDescriptionRequest:
-      type: object
-      required:
-        - desc_ns
-      properties:
-        desc_ns:
-          $ref: '#/components/schemas/Any.Uniqsym'
-    Proc.CreateDescriptionResponse:
-      type: object
-      required:
-        - desc_ptr
-      properties:
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Proc.CreateTermDeclarationRequest:
       type: object
       required:

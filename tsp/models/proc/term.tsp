@@ -1,11 +1,11 @@
 import "./term/decl.tsp";
-import "./term/def.tsp";
+import "./desc/term/expr.tsp";
 
 namespace OrgLang.Proc.Term;
 
 /** A Term declaration and/or definition included in an aggregate edit. */
 model TermSpec {
   term_name: Any.Symbol;
-  decl?: DecSpec;
-  def?: DefSpec;
+  decl?: DeclSpec;
+  def?: Desc.Term.ExprSpec;
 }

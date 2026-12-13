@@ -63,7 +63,7 @@ func TestControllerOgenCreatePoolTypeDeclarationUsesOgenDTO(t *testing.T) {
 	api := &poolTypeAPISpy{createdTypePtr: desctype.TypePtr{RootPtr: rootPtr, TypeID: typeID}}
 	handler := newPoolTypeController(api)
 
-	got, err := handler.CreatePoolTypeDeclaration(context.Background(), &ogenapi.PoolCreateTypeDecReq{
+	got, err := handler.CreatePoolTypeDeclaration(context.Background(), &ogenapi.CreatePoolTypeDeclReq{
 		Spec: ogenapi.PoolTypeSigSpec{
 			TypeName: ogenapi.AnySymbol("Currency"),
 			Vars: []ogenapi.AnyTypeVarSpec{
@@ -105,7 +105,7 @@ func TestControllerOgenGetPoolTypeDefinitionUsesOgenDTO(t *testing.T) {
 	if got.TypeID != ogenapi.AnyIdentity(identity.ConvertToString(typeID)) || got.DescPtr.DescRn != ogenapi.AnyRevnum(7) {
 		t.Fatalf("unexpected definition snapshot: %#v", got)
 	}
-	if got.Expr == nil || got.Expr.OneOf.Type != ogenapi.PoolTypeOneSpecPoolTypeExprSpecSum {
+	if got.Expr.OneOf.Type != ogenapi.PoolDescTypeOneSpecPoolDescTypeExprSpecSum {
 		t.Fatalf("unexpected definition expression: %#v", got.Expr)
 	}
 }

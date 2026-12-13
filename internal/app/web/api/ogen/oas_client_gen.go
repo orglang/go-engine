@@ -48,55 +48,55 @@ type PoolInvoker interface {
 	// Add a Term Declaration to an existing Pool Description using its expected revision.
 	//
 	// POST /api/v1/pools/descriptions/{descId}/term-declarations
-	CreatePoolTermDeclaration(ctx context.Context, request *PoolCreateTermDecReq, params CreatePoolTermDeclarationParams) (*PoolCreateTermDecResp, error)
+	CreatePoolTermDeclaration(ctx context.Context, request *CreatePoolTermDeclReq, params CreatePoolTermDeclarationParams) (*CreatePoolTermDeclResp, error)
 	// CreatePoolTermDefinition invokes createPoolTermDefinition operation.
 	//
 	// Create the initial Definition for a Term in an existing Pool Description.
 	//
 	// POST /api/v1/pools/descriptions/{descId}/term-definitions
-	CreatePoolTermDefinition(ctx context.Context, request *PoolCreateTermDefReq, params CreatePoolTermDefinitionParams) (*PoolCreateTermDefResp, error)
+	CreatePoolTermDefinition(ctx context.Context, request *CreatePoolTermDefReq, params CreatePoolTermDefinitionParams) (*CreatePoolTermDefResp, error)
 	// CreatePoolTypeDeclaration invokes createPoolTypeDeclaration operation.
 	//
 	// Add a Type Declaration to an existing Pool Description using its expected revision.
 	//
 	// POST /api/v1/pools/descriptions/{descId}/type-declarations
-	CreatePoolTypeDeclaration(ctx context.Context, request *PoolCreateTypeDecReq, params CreatePoolTypeDeclarationParams) (*PoolCreateTypeDecResp, error)
+	CreatePoolTypeDeclaration(ctx context.Context, request *CreatePoolTypeDeclReq, params CreatePoolTypeDeclarationParams) (*CreatePoolTypeDeclResp, error)
 	// CreatePoolTypeDefinition invokes createPoolTypeDefinition operation.
 	//
 	// Add a Type Definition to an existing Pool Description using its expected revision.
 	//
 	// POST /api/v1/pools/descriptions/{descId}/type-definitions
-	CreatePoolTypeDefinition(ctx context.Context, request *PoolCreateTypeDefReq, params CreatePoolTypeDefinitionParams) (*PoolCreateTypeDefResp, error)
+	CreatePoolTypeDefinition(ctx context.Context, request *CreatePoolTypeDefReq, params CreatePoolTypeDefinitionParams) (*CreatePoolTypeDefResp, error)
 	// EditPoolDescription invokes editPoolDescription operation.
 	//
 	// Atomically edit a Pool Description aggregate using its expected revision.
 	//
 	// PATCH /api/v1/pools/descriptions
-	EditPoolDescription(ctx context.Context, request *PoolEditDescReq, params EditPoolDescriptionParams) (*PoolEditDescResp, error)
+	EditPoolDescription(ctx context.Context, request *EditPoolDescReq, params EditPoolDescriptionParams) (*EditPoolDescResp, error)
 	// ExtendPoolDefinition invokes extendPoolDefinition operation.
 	//
 	// Extend a pool term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/pools/{id}/definition
-	ExtendPoolDefinition(ctx context.Context, request *PoolTermDefSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
+	ExtendPoolDefinition(ctx context.Context, request *PoolDescTermExprSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
 	// GetPoolAssociatedDeclaration invokes getPoolAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a pool.
 	//
 	// GET /api/v1/pools/{id}/declaration
-	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDecSnap, error)
+	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDeclSnap, error)
 	// GetPoolDefinition invokes getPoolDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// GET /api/v1/pools/{id}/definition
-	GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefSpec, error)
+	GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolDescTermExprSpec, error)
 	// GetPoolTypeDeclaration invokes getPoolTypeDeclaration operation.
 	//
 	// Get a Pool Type Declaration and its signature by logical Type identity.
 	//
 	// GET /api/v1/pools/types/{id}/declaration
-	GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDecSnap, error)
+	GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDeclSnap, error)
 	// GetPoolTypeDefinition invokes getPoolTypeDefinition operation.
 	//
 	// Get a pool type definition snapshot; omit rn to select the latest revision.
@@ -112,7 +112,7 @@ type PoolInvoker interface {
 	// ModifyPoolTypeDefinition invokes modifyPoolTypeDefinition operation.
 	//
 	// PATCH /api/v1/pools/types/{id}
-	ModifyPoolTypeDefinition(ctx context.Context, request *PoolTypeModifyTypeDefReq, params ModifyPoolTypeDefinitionParams) (*PoolTypeDefSnap, error)
+	ModifyPoolTypeDefinition(ctx context.Context, request *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (*PoolTypeDefSnap, error)
 	// SpawnPoolExecution invokes spawnPoolExecution operation.
 	//
 	// Spawn a child execution from a pool execution and return its identity.
@@ -136,55 +136,55 @@ type ProcessInvoker interface {
 	// Add a Term Declaration to an existing Proc Description using its expected revision.
 	//
 	// POST /api/v1/procs/descriptions/{descId}/term-declarations
-	CreateProcessTermDeclaration(ctx context.Context, request *ProcCreateTermDecReq, params CreateProcessTermDeclarationParams) (*ProcCreateTermDecResp, error)
+	CreateProcessTermDeclaration(ctx context.Context, request *CreateProcTermDeclReq, params CreateProcessTermDeclarationParams) (*CreateProcTermDeclResp, error)
 	// CreateProcessTermDefinition invokes createProcessTermDefinition operation.
 	//
 	// Create the initial Definition for a Term in an existing Proc Description.
 	//
 	// POST /api/v1/procs/descriptions/{descId}/term-definitions
-	CreateProcessTermDefinition(ctx context.Context, request *ProcCreateTermDefReq, params CreateProcessTermDefinitionParams) (*ProcCreateTermDefResp, error)
+	CreateProcessTermDefinition(ctx context.Context, request *CreateProcTermDefReq, params CreateProcessTermDefinitionParams) (*CreateProcTermDefResp, error)
 	// CreateProcessTypeDeclaration invokes createProcessTypeDeclaration operation.
 	//
 	// Add a Type Declaration to an existing Proc Description using its expected revision.
 	//
 	// POST /api/v1/procs/descriptions/{descId}/type-declarations
-	CreateProcessTypeDeclaration(ctx context.Context, request *ProcCreateTypeDecReq, params CreateProcessTypeDeclarationParams) (*ProcCreateTypeDecResp, error)
+	CreateProcessTypeDeclaration(ctx context.Context, request *CreateProcTypeDeclReq, params CreateProcessTypeDeclarationParams) (*CreateProcTypeDeclResp, error)
 	// CreateProcessTypeDefinition invokes createProcessTypeDefinition operation.
 	//
 	// Add a Type Definition to an existing Proc Description using its expected revision.
 	//
 	// POST /api/v1/procs/descriptions/{descId}/type-definitions
-	CreateProcessTypeDefinition(ctx context.Context, request *ProcCreateTypeDefReq, params CreateProcessTypeDefinitionParams) (*ProcCreateTypeDefResp, error)
+	CreateProcessTypeDefinition(ctx context.Context, request *CreateProcTypeDefReq, params CreateProcessTypeDefinitionParams) (*CreateProcTypeDefResp, error)
 	// EditProcDescription invokes editProcDescription operation.
 	//
 	// Atomically edit a Proc Description aggregate using its expected revision.
 	//
 	// PATCH /api/v1/processes/descriptions
-	EditProcDescription(ctx context.Context, request *ProcEditDescReq, params EditProcDescriptionParams) (*ProcEditDescResp, error)
+	EditProcDescription(ctx context.Context, request *EditProcDescReq, params EditProcDescriptionParams) (*EditProcDescResp, error)
 	// ExtendProcessDefinition invokes extendProcessDefinition operation.
 	//
 	// Extend a process term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/processes/{id}/definition
-	ExtendProcessDefinition(ctx context.Context, request *ProcTermDefSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
+	ExtendProcessDefinition(ctx context.Context, request *ProcDescTermExprSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
 	// GetProcessAssociatedDeclaration invokes getProcessAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a process.
 	//
 	// GET /api/v1/processes/{id}/declaration
-	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDecSnap, error)
+	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDeclSnap, error)
 	// GetProcessDeclaration invokes getProcessDeclaration operation.
 	//
 	// Get a process declaration by identity and revision.
 	//
 	// GET /api/v1/processes/declarations/{id}
-	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDecSnap, error)
+	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDeclSnap, error)
 	// GetProcessDefinition invokes getProcessDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// GET /api/v1/processes/{id}/definition
-	GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefSpec, error)
+	GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcDescTermExprSpec, error)
 	// GetProcessExecution invokes getProcessExecution operation.
 	//
 	// Get a process execution; omit rn to select the latest available revision.
@@ -196,7 +196,7 @@ type ProcessInvoker interface {
 	// Get a Proc Type Declaration and its signature by logical Type identity.
 	//
 	// GET /api/v1/processes/types/{id}/declaration
-	GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDecSnap, error)
+	GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDeclSnap, error)
 	// GetProcessTypeDefinition invokes getProcessTypeDefinition operation.
 	//
 	// Get a process type definition snapshot; omit rn to select the latest revision.
@@ -212,7 +212,7 @@ type ProcessInvoker interface {
 	// ModifyProcessTypeDefinition invokes modifyProcessTypeDefinition operation.
 	//
 	// PATCH /api/v1/processes/types/{id}
-	ModifyProcessTypeDefinition(ctx context.Context, request *ProcTypeModifyTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ProcTypeDefSnap, error)
+	ModifyProcessTypeDefinition(ctx context.Context, request *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ProcTypeDefSnap, error)
 	// StepProcessExecution invokes stepProcessExecution operation.
 	//
 	// Apply one step to a process execution.
@@ -443,12 +443,12 @@ func (c *Client) sendCreatePoolExecution(ctx context.Context, request *AnyEvalSp
 // Add a Term Declaration to an existing Pool Description using its expected revision.
 //
 // POST /api/v1/pools/descriptions/{descId}/term-declarations
-func (c *Client) CreatePoolTermDeclaration(ctx context.Context, request *PoolCreateTermDecReq, params CreatePoolTermDeclarationParams) (*PoolCreateTermDecResp, error) {
+func (c *Client) CreatePoolTermDeclaration(ctx context.Context, request *CreatePoolTermDeclReq, params CreatePoolTermDeclarationParams) (*CreatePoolTermDeclResp, error) {
 	res, err := c.sendCreatePoolTermDeclaration(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreatePoolTermDeclaration(ctx context.Context, request *PoolCreateTermDecReq, params CreatePoolTermDeclarationParams) (res *PoolCreateTermDecResp, err error) {
+func (c *Client) sendCreatePoolTermDeclaration(ctx context.Context, request *CreatePoolTermDeclReq, params CreatePoolTermDeclarationParams) (res *CreatePoolTermDeclResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createPoolTermDeclaration"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -569,12 +569,12 @@ func (c *Client) sendCreatePoolTermDeclaration(ctx context.Context, request *Poo
 // Create the initial Definition for a Term in an existing Pool Description.
 //
 // POST /api/v1/pools/descriptions/{descId}/term-definitions
-func (c *Client) CreatePoolTermDefinition(ctx context.Context, request *PoolCreateTermDefReq, params CreatePoolTermDefinitionParams) (*PoolCreateTermDefResp, error) {
+func (c *Client) CreatePoolTermDefinition(ctx context.Context, request *CreatePoolTermDefReq, params CreatePoolTermDefinitionParams) (*CreatePoolTermDefResp, error) {
 	res, err := c.sendCreatePoolTermDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreatePoolTermDefinition(ctx context.Context, request *PoolCreateTermDefReq, params CreatePoolTermDefinitionParams) (res *PoolCreateTermDefResp, err error) {
+func (c *Client) sendCreatePoolTermDefinition(ctx context.Context, request *CreatePoolTermDefReq, params CreatePoolTermDefinitionParams) (res *CreatePoolTermDefResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createPoolTermDefinition"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -695,12 +695,12 @@ func (c *Client) sendCreatePoolTermDefinition(ctx context.Context, request *Pool
 // Add a Type Declaration to an existing Pool Description using its expected revision.
 //
 // POST /api/v1/pools/descriptions/{descId}/type-declarations
-func (c *Client) CreatePoolTypeDeclaration(ctx context.Context, request *PoolCreateTypeDecReq, params CreatePoolTypeDeclarationParams) (*PoolCreateTypeDecResp, error) {
+func (c *Client) CreatePoolTypeDeclaration(ctx context.Context, request *CreatePoolTypeDeclReq, params CreatePoolTypeDeclarationParams) (*CreatePoolTypeDeclResp, error) {
 	res, err := c.sendCreatePoolTypeDeclaration(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreatePoolTypeDeclaration(ctx context.Context, request *PoolCreateTypeDecReq, params CreatePoolTypeDeclarationParams) (res *PoolCreateTypeDecResp, err error) {
+func (c *Client) sendCreatePoolTypeDeclaration(ctx context.Context, request *CreatePoolTypeDeclReq, params CreatePoolTypeDeclarationParams) (res *CreatePoolTypeDeclResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createPoolTypeDeclaration"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -821,12 +821,12 @@ func (c *Client) sendCreatePoolTypeDeclaration(ctx context.Context, request *Poo
 // Add a Type Definition to an existing Pool Description using its expected revision.
 //
 // POST /api/v1/pools/descriptions/{descId}/type-definitions
-func (c *Client) CreatePoolTypeDefinition(ctx context.Context, request *PoolCreateTypeDefReq, params CreatePoolTypeDefinitionParams) (*PoolCreateTypeDefResp, error) {
+func (c *Client) CreatePoolTypeDefinition(ctx context.Context, request *CreatePoolTypeDefReq, params CreatePoolTypeDefinitionParams) (*CreatePoolTypeDefResp, error) {
 	res, err := c.sendCreatePoolTypeDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreatePoolTypeDefinition(ctx context.Context, request *PoolCreateTypeDefReq, params CreatePoolTypeDefinitionParams) (res *PoolCreateTypeDefResp, err error) {
+func (c *Client) sendCreatePoolTypeDefinition(ctx context.Context, request *CreatePoolTypeDefReq, params CreatePoolTypeDefinitionParams) (res *CreatePoolTypeDefResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createPoolTypeDefinition"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -947,12 +947,12 @@ func (c *Client) sendCreatePoolTypeDefinition(ctx context.Context, request *Pool
 // Add a Term Declaration to an existing Proc Description using its expected revision.
 //
 // POST /api/v1/procs/descriptions/{descId}/term-declarations
-func (c *Client) CreateProcessTermDeclaration(ctx context.Context, request *ProcCreateTermDecReq, params CreateProcessTermDeclarationParams) (*ProcCreateTermDecResp, error) {
+func (c *Client) CreateProcessTermDeclaration(ctx context.Context, request *CreateProcTermDeclReq, params CreateProcessTermDeclarationParams) (*CreateProcTermDeclResp, error) {
 	res, err := c.sendCreateProcessTermDeclaration(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreateProcessTermDeclaration(ctx context.Context, request *ProcCreateTermDecReq, params CreateProcessTermDeclarationParams) (res *ProcCreateTermDecResp, err error) {
+func (c *Client) sendCreateProcessTermDeclaration(ctx context.Context, request *CreateProcTermDeclReq, params CreateProcessTermDeclarationParams) (res *CreateProcTermDeclResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createProcessTermDeclaration"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -1073,12 +1073,12 @@ func (c *Client) sendCreateProcessTermDeclaration(ctx context.Context, request *
 // Create the initial Definition for a Term in an existing Proc Description.
 //
 // POST /api/v1/procs/descriptions/{descId}/term-definitions
-func (c *Client) CreateProcessTermDefinition(ctx context.Context, request *ProcCreateTermDefReq, params CreateProcessTermDefinitionParams) (*ProcCreateTermDefResp, error) {
+func (c *Client) CreateProcessTermDefinition(ctx context.Context, request *CreateProcTermDefReq, params CreateProcessTermDefinitionParams) (*CreateProcTermDefResp, error) {
 	res, err := c.sendCreateProcessTermDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreateProcessTermDefinition(ctx context.Context, request *ProcCreateTermDefReq, params CreateProcessTermDefinitionParams) (res *ProcCreateTermDefResp, err error) {
+func (c *Client) sendCreateProcessTermDefinition(ctx context.Context, request *CreateProcTermDefReq, params CreateProcessTermDefinitionParams) (res *CreateProcTermDefResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createProcessTermDefinition"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -1199,12 +1199,12 @@ func (c *Client) sendCreateProcessTermDefinition(ctx context.Context, request *P
 // Add a Type Declaration to an existing Proc Description using its expected revision.
 //
 // POST /api/v1/procs/descriptions/{descId}/type-declarations
-func (c *Client) CreateProcessTypeDeclaration(ctx context.Context, request *ProcCreateTypeDecReq, params CreateProcessTypeDeclarationParams) (*ProcCreateTypeDecResp, error) {
+func (c *Client) CreateProcessTypeDeclaration(ctx context.Context, request *CreateProcTypeDeclReq, params CreateProcessTypeDeclarationParams) (*CreateProcTypeDeclResp, error) {
 	res, err := c.sendCreateProcessTypeDeclaration(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreateProcessTypeDeclaration(ctx context.Context, request *ProcCreateTypeDecReq, params CreateProcessTypeDeclarationParams) (res *ProcCreateTypeDecResp, err error) {
+func (c *Client) sendCreateProcessTypeDeclaration(ctx context.Context, request *CreateProcTypeDeclReq, params CreateProcessTypeDeclarationParams) (res *CreateProcTypeDeclResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createProcessTypeDeclaration"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -1325,12 +1325,12 @@ func (c *Client) sendCreateProcessTypeDeclaration(ctx context.Context, request *
 // Add a Type Definition to an existing Proc Description using its expected revision.
 //
 // POST /api/v1/procs/descriptions/{descId}/type-definitions
-func (c *Client) CreateProcessTypeDefinition(ctx context.Context, request *ProcCreateTypeDefReq, params CreateProcessTypeDefinitionParams) (*ProcCreateTypeDefResp, error) {
+func (c *Client) CreateProcessTypeDefinition(ctx context.Context, request *CreateProcTypeDefReq, params CreateProcessTypeDefinitionParams) (*CreateProcTypeDefResp, error) {
 	res, err := c.sendCreateProcessTypeDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreateProcessTypeDefinition(ctx context.Context, request *ProcCreateTypeDefReq, params CreateProcessTypeDefinitionParams) (res *ProcCreateTypeDefResp, err error) {
+func (c *Client) sendCreateProcessTypeDefinition(ctx context.Context, request *CreateProcTypeDefReq, params CreateProcessTypeDefinitionParams) (res *CreateProcTypeDefResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createProcessTypeDefinition"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -1451,12 +1451,12 @@ func (c *Client) sendCreateProcessTypeDefinition(ctx context.Context, request *P
 // Atomically edit a Pool Description aggregate using its expected revision.
 //
 // PATCH /api/v1/pools/descriptions
-func (c *Client) EditPoolDescription(ctx context.Context, request *PoolEditDescReq, params EditPoolDescriptionParams) (*PoolEditDescResp, error) {
+func (c *Client) EditPoolDescription(ctx context.Context, request *EditPoolDescReq, params EditPoolDescriptionParams) (*EditPoolDescResp, error) {
 	res, err := c.sendEditPoolDescription(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendEditPoolDescription(ctx context.Context, request *PoolEditDescReq, params EditPoolDescriptionParams) (res *PoolEditDescResp, err error) {
+func (c *Client) sendEditPoolDescription(ctx context.Context, request *EditPoolDescReq, params EditPoolDescriptionParams) (res *EditPoolDescResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("editPoolDescription"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
@@ -1572,12 +1572,12 @@ func (c *Client) sendEditPoolDescription(ctx context.Context, request *PoolEditD
 // Atomically edit a Proc Description aggregate using its expected revision.
 //
 // PATCH /api/v1/processes/descriptions
-func (c *Client) EditProcDescription(ctx context.Context, request *ProcEditDescReq, params EditProcDescriptionParams) (*ProcEditDescResp, error) {
+func (c *Client) EditProcDescription(ctx context.Context, request *EditProcDescReq, params EditProcDescriptionParams) (*EditProcDescResp, error) {
 	res, err := c.sendEditProcDescription(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendEditProcDescription(ctx context.Context, request *ProcEditDescReq, params EditProcDescriptionParams) (res *ProcEditDescResp, err error) {
+func (c *Client) sendEditProcDescription(ctx context.Context, request *EditProcDescReq, params EditProcDescriptionParams) (res *EditProcDescResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("editProcDescription"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
@@ -1693,12 +1693,12 @@ func (c *Client) sendEditProcDescription(ctx context.Context, request *ProcEditD
 // Extend a pool term Definition using the expected Description revision.
 //
 // PATCH /api/v1/pools/{id}/definition
-func (c *Client) ExtendPoolDefinition(ctx context.Context, request *PoolTermDefSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error) {
+func (c *Client) ExtendPoolDefinition(ctx context.Context, request *PoolDescTermExprSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error) {
 	res, err := c.sendExtendPoolDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendExtendPoolDefinition(ctx context.Context, request *PoolTermDefSpec, params ExtendPoolDefinitionParams) (res *AnyDescRootPtr, err error) {
+func (c *Client) sendExtendPoolDefinition(ctx context.Context, request *PoolDescTermExprSpec, params ExtendPoolDefinitionParams) (res *AnyDescRootPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("extendPoolDefinition"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
@@ -1819,12 +1819,12 @@ func (c *Client) sendExtendPoolDefinition(ctx context.Context, request *PoolTerm
 // Extend a process term Definition using the expected Description revision.
 //
 // PATCH /api/v1/processes/{id}/definition
-func (c *Client) ExtendProcessDefinition(ctx context.Context, request *ProcTermDefSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error) {
+func (c *Client) ExtendProcessDefinition(ctx context.Context, request *ProcDescTermExprSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error) {
 	res, err := c.sendExtendProcessDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendExtendProcessDefinition(ctx context.Context, request *ProcTermDefSpec, params ExtendProcessDefinitionParams) (res *AnyDescRootPtr, err error) {
+func (c *Client) sendExtendProcessDefinition(ctx context.Context, request *ProcDescTermExprSpec, params ExtendProcessDefinitionParams) (res *AnyDescRootPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("extendProcessDefinition"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
@@ -1945,12 +1945,12 @@ func (c *Client) sendExtendProcessDefinition(ctx context.Context, request *ProcT
 // Get the declaration associated with a pool.
 //
 // GET /api/v1/pools/{id}/declaration
-func (c *Client) GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDecSnap, error) {
+func (c *Client) GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDeclSnap, error) {
 	res, err := c.sendGetPoolAssociatedDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (res *PoolTermDecSnap, err error) {
+func (c *Client) sendGetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (res *PoolTermDeclSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getPoolAssociatedDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2071,12 +2071,12 @@ func (c *Client) sendGetPoolAssociatedDeclaration(ctx context.Context, params Ge
 // Get the current declarative term Definition; rn is reserved and currently ignored.
 //
 // GET /api/v1/pools/{id}/definition
-func (c *Client) GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefSpec, error) {
+func (c *Client) GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolDescTermExprSpec, error) {
 	res, err := c.sendGetPoolDefinition(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (res *PoolTermDefSpec, err error) {
+func (c *Client) sendGetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (res *PoolDescTermExprSpec, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getPoolDefinition"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2197,12 +2197,12 @@ func (c *Client) sendGetPoolDefinition(ctx context.Context, params GetPoolDefini
 // Get a Pool Type Declaration and its signature by logical Type identity.
 //
 // GET /api/v1/pools/types/{id}/declaration
-func (c *Client) GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDecSnap, error) {
+func (c *Client) GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDeclSnap, error) {
 	res, err := c.sendGetPoolTypeDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (res *PoolTypeDecSnap, err error) {
+func (c *Client) sendGetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (res *PoolTypeDeclSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getPoolTypeDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2424,12 +2424,12 @@ func (c *Client) sendGetPoolTypeDefinition(ctx context.Context, params GetPoolTy
 // Get the declaration associated with a process.
 //
 // GET /api/v1/processes/{id}/declaration
-func (c *Client) GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDecSnap, error) {
+func (c *Client) GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDeclSnap, error) {
 	res, err := c.sendGetProcessAssociatedDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (res *ProcTermDecSnap, err error) {
+func (c *Client) sendGetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (res *ProcTermDeclSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessAssociatedDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2550,12 +2550,12 @@ func (c *Client) sendGetProcessAssociatedDeclaration(ctx context.Context, params
 // Get a process declaration by identity and revision.
 //
 // GET /api/v1/processes/declarations/{id}
-func (c *Client) GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDecSnap, error) {
+func (c *Client) GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDeclSnap, error) {
 	res, err := c.sendGetProcessDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (res *ProcTermDecSnap, err error) {
+func (c *Client) sendGetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (res *ProcTermDeclSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2675,12 +2675,12 @@ func (c *Client) sendGetProcessDeclaration(ctx context.Context, params GetProces
 // Get the current declarative term Definition; rn is reserved and currently ignored.
 //
 // GET /api/v1/processes/{id}/definition
-func (c *Client) GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefSpec, error) {
+func (c *Client) GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcDescTermExprSpec, error) {
 	res, err := c.sendGetProcessDefinition(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (res *ProcTermDefSpec, err error) {
+func (c *Client) sendGetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (res *ProcDescTermExprSpec, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessDefinition"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -2926,12 +2926,12 @@ func (c *Client) sendGetProcessExecution(ctx context.Context, params GetProcessE
 // Get a Proc Type Declaration and its signature by logical Type identity.
 //
 // GET /api/v1/processes/types/{id}/declaration
-func (c *Client) GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDecSnap, error) {
+func (c *Client) GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDeclSnap, error) {
 	res, err := c.sendGetProcessTypeDeclaration(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (res *ProcTypeDecSnap, err error) {
+func (c *Client) sendGetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (res *ProcTypeDeclSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getProcessTypeDeclaration"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -3355,12 +3355,12 @@ func (c *Client) sendListProcessExecutions(ctx context.Context, params ListProce
 // ModifyPoolTypeDefinition invokes modifyPoolTypeDefinition operation.
 //
 // PATCH /api/v1/pools/types/{id}
-func (c *Client) ModifyPoolTypeDefinition(ctx context.Context, request *PoolTypeModifyTypeDefReq, params ModifyPoolTypeDefinitionParams) (*PoolTypeDefSnap, error) {
+func (c *Client) ModifyPoolTypeDefinition(ctx context.Context, request *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (*PoolTypeDefSnap, error) {
 	res, err := c.sendModifyPoolTypeDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendModifyPoolTypeDefinition(ctx context.Context, request *PoolTypeModifyTypeDefReq, params ModifyPoolTypeDefinitionParams) (res *PoolTypeDefSnap, err error) {
+func (c *Client) sendModifyPoolTypeDefinition(ctx context.Context, request *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (res *PoolTypeDefSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("modifyPoolTypeDefinition"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
@@ -3478,12 +3478,12 @@ func (c *Client) sendModifyPoolTypeDefinition(ctx context.Context, request *Pool
 // ModifyProcessTypeDefinition invokes modifyProcessTypeDefinition operation.
 //
 // PATCH /api/v1/processes/types/{id}
-func (c *Client) ModifyProcessTypeDefinition(ctx context.Context, request *ProcTypeModifyTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ProcTypeDefSnap, error) {
+func (c *Client) ModifyProcessTypeDefinition(ctx context.Context, request *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ProcTypeDefSnap, error) {
 	res, err := c.sendModifyProcessTypeDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendModifyProcessTypeDefinition(ctx context.Context, request *ProcTypeModifyTypeDefReq, params ModifyProcessTypeDefinitionParams) (res *ProcTypeDefSnap, err error) {
+func (c *Client) sendModifyProcessTypeDefinition(ctx context.Context, request *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (res *ProcTypeDefSnap, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("modifyProcessTypeDefinition"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),

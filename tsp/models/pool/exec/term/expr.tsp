@@ -1,10 +1,10 @@
-import "../../any/identifiers.tsp";
-import "../../any/desc/root.tsp";
-import "../../any/exec/root.tsp";
+import "../../../any/identifiers.tsp";
+import "../../../any/desc/root.tsp";
+import "../../../any/exec/root.tsp";
 
-namespace OrgLang.Pool.Term;
+namespace OrgLang.Pool.Exec.Term;
 
-/** Pool term expression specification. Exactly one variant is serialized inline with its kind discriminator. */
+/** Pool execution term expression. Exactly one variant is serialized inline with its kind discriminator. */
 @discriminated(#{ envelope: "none" })
 union ExprSpec {
   hire: HireSpec,

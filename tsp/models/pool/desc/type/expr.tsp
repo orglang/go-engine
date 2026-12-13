@@ -1,6 +1,6 @@
-import "../../any/identifiers.tsp";
+import "../../../any/identifiers.tsp";
 
-namespace OrgLang.Pool.Type;
+namespace OrgLang.Pool.Desc.Type;
 
 /** Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator. */
 @discriminated(#{ envelope: "none" })

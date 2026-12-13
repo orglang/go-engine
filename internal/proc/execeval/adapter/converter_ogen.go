@@ -20,7 +20,7 @@ func EvalSnapToOgen(snap execeval.EvalSnap) *ogenapi.ProcExecExecSnap {
 		},
 	}
 }
-func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error) {
+func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, error) {
 	if dto == nil {
 		return nil, nil
 	}
@@ -33,15 +33,15 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 	}
 
 	switch sum := dto.OneOf; sum.Type {
-	case ogenapi.ProcTermCloseSpecProcTermExprSpecSum:
-		v := sum.ProcTermCloseSpec
+	case ogenapi.ProcExecTermCloseSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermCloseSpec
 		channel, err := ph(v.CommPh)
 		if err != nil {
 			return nil, fmt.Errorf("close.comm_ph: %w", err)
 		}
 		return commact.CloseSpec{ContChnlPH: channel}, nil
-	case ogenapi.ProcTermWaitSpecProcTermExprSpecSum:
-		v := sum.ProcTermWaitSpec
+	case ogenapi.ProcExecTermWaitSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermWaitSpec
 		channel, err := ph(v.CommPh)
 		if err != nil {
 			return nil, fmt.Errorf("wait.comm_ph: %w", err)
@@ -51,8 +51,8 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 			return nil, fmt.Errorf("wait.cont_expr: %w", err)
 		}
 		return commact.WaitSpec{ContChnlPH: channel, ContExpr: next}, nil
-	case ogenapi.ProcTermSendSpecProcTermExprSpecSum:
-		v := sum.ProcTermSendSpec
+	case ogenapi.ProcExecTermSendSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermSendSpec
 		channel, err := ph(v.CommPh)
 		if err != nil {
 			return nil, fmt.Errorf("send.comm_ph: %w", err)
@@ -62,8 +62,8 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 			return nil, fmt.Errorf("send.val_ph: %w", err)
 		}
 		return commact.SendSpec{CommChnlPH: channel, ValChnlPH: value}, nil
-	case ogenapi.ProcTermRecvSpecProcTermExprSpecSum:
-		v := sum.ProcTermRecvSpec
+	case ogenapi.ProcExecTermRecvSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermRecvSpec
 		channel, err := ph(v.CommPh)
 		if err != nil {
 			return nil, fmt.Errorf("recv.comm_ph: %w", err)
@@ -77,8 +77,8 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 			return nil, fmt.Errorf("recv.cont_expr: %w", err)
 		}
 		return commact.RecvSpec{CommChnlPH: channel, NewChnlPH: bind, ContExpr: next}, nil
-	case ogenapi.ProcTermLabSpecProcTermExprSpecSum:
-		v := sum.ProcTermLabSpec
+	case ogenapi.ProcExecTermLabSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermLabSpec
 		channel, err := ph(v.CommPh)
 		if err != nil {
 			return nil, fmt.Errorf("lab.comm_ph: %w", err)
@@ -88,27 +88,27 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 			return nil, fmt.Errorf("lab.pattern_qn: %w", err)
 		}
 		return commact.LabSpec{CommChnlPH: channel, ValLabQN: label}, nil
-	case ogenapi.ProcTermCaseSpecProcTermExprSpecSum:
-		v := sum.ProcTermCaseSpec
+	case ogenapi.ProcExecTermCaseSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermCaseSpec
 		channel, err := ph(v.CommPh)
 		if err != nil {
 			return nil, fmt.Errorf("case.comm_ph: %w", err)
 		}
-		branches := make(map[uniqsym.ADT]commact.ExprSpec, len(v.ContBses))
-		for i, branch := range v.ContBses {
+		branches := make(map[uniqsym.ADT]commact.ExprSpec, len(v.Branches))
+		for i, branch := range v.Branches {
 			label, err := qn(branch.PatternQn)
 			if err != nil {
-				return nil, fmt.Errorf("case.cont_bses[%d].pattern_qn: %w", i, err)
+				return nil, fmt.Errorf("case.branches[%d].pattern_qn: %w", i, err)
 			}
 			next, err := processExprFromOgen(branch.ContExpr)
 			if err != nil {
-				return nil, fmt.Errorf("case.cont_bses[%d].cont_expr: %w", i, err)
+				return nil, fmt.Errorf("case.branches[%d].cont_expr: %w", i, err)
 			}
 			branches[label] = next
 		}
 		return commact.CaseSpec{CommChnlPH: channel, ContExprs: branches}, nil
-	case ogenapi.ProcTermLinkSpecProcTermExprSpecSum:
-		v := sum.ProcTermLinkSpec
+	case ogenapi.ProcExecTermLinkSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermLinkSpec
 		proc, err := qn(v.ProcQn)
 		if err != nil {
 			return nil, fmt.Errorf("link.proc_qn: %w", err)
@@ -125,8 +125,8 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 			}
 		}
 		return commact.LinkSpec{ProcTermQN: proc, X: x, Ys: ys}, nil
-	case ogenapi.ProcTermFwdSpecProcTermExprSpecSum:
-		v := sum.ProcTermFwdSpec
+	case ogenapi.ProcExecTermFwdSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermFwdSpec
 		channel, err := ph(v.CommPh)
 		if err != nil {
 			return nil, fmt.Errorf("fwd.comm_ph: %w", err)
@@ -136,8 +136,8 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 			return nil, fmt.Errorf("fwd.cont_ph: %w", err)
 		}
 		return commact.FwdSpec{CommChnlPH: channel, ContChnlPH: next}, nil
-	case ogenapi.ProcTermCallSpecProcTermExprSpecSum:
-		v := sum.ProcTermCallSpec
+	case ogenapi.ProcExecTermCallSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermCallSpec
 		bind, err := ph(v.BindPh)
 		if err != nil {
 			return nil, fmt.Errorf("call.bind_ph: %w", err)

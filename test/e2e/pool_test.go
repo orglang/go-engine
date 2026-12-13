@@ -83,16 +83,16 @@ func (s *suite) waitClose(t *testing.T) {
 			)),
 		)),
 	)
-	genExpr, err := harness.NewPoolTypeExprSpec(typeSpec.Expr)
+	genExpr, err := harness.NewPoolDescTypeExprSpec(typeSpec.Expr)
 	if err != nil {
 		t.Fatal(err)
 	}
 	genSpec := ogen.PoolTypeDefSpec{
 		TypeName: ogen.AnySymbol(typeSpec.TypeName),
-		Expr:     &genExpr,
+		Expr:     genExpr,
 	}
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := s.api.EditPoolDescription(t.Context(), &ogen.PoolEditDescReq{}, ogen.EditPoolDescriptionParams{
+	createdDesc, err := s.api.EditPoolDescription(t.Context(), &ogen.EditPoolDescReq{}, ogen.EditPoolDescriptionParams{
 		Ns: ogen.AnyUniqsym(descNS),
 		Rn: ogen.AnyRevnum(0),
 	})
@@ -114,7 +114,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	_, err = s.api.CreatePoolTypeDeclaration(
 		t.Context(),
-		&ogen.PoolCreateTypeDecReq{Spec: ogen.PoolTypeSigSpec{TypeName: ogen.AnySymbol(typeName), Vars: []ogen.AnyTypeVarSpec{}}},
+		&ogen.CreatePoolTypeDeclReq{Spec: ogen.PoolTypeSigSpec{TypeName: ogen.AnySymbol(typeName), Vars: []ogen.AnyTypeVarSpec{}}},
 		ogen.CreatePoolTypeDeclarationParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: ogen.AnyRevnum(gotDesc.DescPtr.DescRN)},
 	)
 	if err != nil {
@@ -124,7 +124,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
-		&ogen.PoolCreateTypeDefReq{Spec: &genSpec},
+		&ogen.CreatePoolTypeDefReq{Spec: &genSpec},
 		ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: ogen.AnyRevnum(gotDesc.DescPtr.DescRN + 1)},
 	)
 	if err != nil {
@@ -148,7 +148,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDecl, err := s.api.CreatePoolTermDeclaration(
 		t.Context(),
-		&ogen.PoolCreateTermDecReq{
+		&ogen.CreatePoolTermDeclReq{
 			TermName: ogen.AnySymbol(termName),
 			LiabVar:  ogen.AnyTermVarSpec{CommPh: ogen.AnySymbol(liabPH), TypeQn: ogen.AnyUniqsym(typeName)},
 			AssetVars: []ogen.AnyTermVarSpec{
@@ -195,26 +195,26 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatalf("create pool execution mismatch (-want +got):\n%s", diff)
 	}
 
-	var releaseSum ogen.PoolTermExprSpecSum
-	releaseSum.SetPoolTermReleaseSpec(ogen.PoolTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
-	var releaseExpr ogen.PoolTermExprSpec
+	var releaseSum ogen.PoolExecTermExprSpecSum
+	releaseSum.SetPoolExecTermReleaseSpec(ogen.PoolExecTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
+	var releaseExpr ogen.PoolExecTermExprSpec
 	releaseExpr.SetOneOf(releaseSum)
 
-	var hireSum ogen.PoolTermExprSpecSum
-	hireSum.SetPoolTermHireSpec(ogen.PoolTermHireSpec{
+	var hireSum ogen.PoolExecTermExprSpecSum
+	hireSum.SetPoolExecTermHireSpec(ogen.PoolExecTermHireSpec{
 		CommPh:   ogen.AnySymbol(assetPH),
 		ProcQn:   ogen.AnyUniqsym(closerQN),
 		ContExpr: &releaseExpr,
 	})
-	var hireExpr ogen.PoolTermExprSpec
+	var hireExpr ogen.PoolExecTermExprSpec
 	hireExpr.SetOneOf(hireSum)
 
-	var acquireSum ogen.PoolTermExprSpecSum
-	acquireSum.SetPoolTermAcquireSpec(ogen.PoolTermAcquireSpec{
+	var acquireSum ogen.PoolExecTermExprSpecSum
+	acquireSum.SetPoolExecTermAcquireSpec(ogen.PoolExecTermAcquireSpec{
 		CommPh:   ogen.AnySymbol(assetPH),
 		ContExpr: &hireExpr,
 	})
-	var acquireExpr ogen.PoolTermExprSpec
+	var acquireExpr ogen.PoolExecTermExprSpec
 	acquireExpr.SetOneOf(acquireSum)
 
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
@@ -225,26 +225,26 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	var detachSum ogen.PoolTermExprSpecSum
-	detachSum.SetPoolTermDetachSpec(ogen.PoolTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})
-	var detachExpr ogen.PoolTermExprSpec
+	var detachSum ogen.PoolExecTermExprSpecSum
+	detachSum.SetPoolExecTermDetachSpec(ogen.PoolExecTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})
+	var detachExpr ogen.PoolExecTermExprSpec
 	detachExpr.SetOneOf(detachSum)
 
-	var applySum ogen.PoolTermExprSpecSum
-	applySum.SetPoolTermApplySpec(ogen.PoolTermApplySpec{
+	var applySum ogen.PoolExecTermExprSpecSum
+	applySum.SetPoolExecTermApplySpec(ogen.PoolExecTermApplySpec{
 		CommPh:   ogen.AnySymbol(liabPH),
 		ProcQn:   ogen.AnyUniqsym(closerQN),
 		ContExpr: &detachExpr,
 	})
-	var applyExpr ogen.PoolTermExprSpec
+	var applyExpr ogen.PoolExecTermExprSpec
 	applyExpr.SetOneOf(applySum)
 
-	var acceptSum ogen.PoolTermExprSpecSum
-	acceptSum.SetPoolTermAcceptSpec(ogen.PoolTermAcceptSpec{
+	var acceptSum ogen.PoolExecTermExprSpecSum
+	acceptSum.SetPoolExecTermAcceptSpec(ogen.PoolExecTermAcceptSpec{
 		CommPh:   ogen.AnySymbol(liabPH),
 		ContExpr: &applyExpr,
 	})
-	var acceptExpr ogen.PoolTermExprSpec
+	var acceptExpr ogen.PoolExecTermExprSpec
 	acceptExpr.SetOneOf(acceptSum)
 
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{

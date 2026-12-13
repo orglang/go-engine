@@ -1,8 +1,8 @@
-import "../../any/identifiers.tsp";
+import "../../../any/identifiers.tsp";
 
-namespace OrgLang.Proc.Term;
+namespace OrgLang.Proc.Exec.Term;
 
-/** Process term expression specification. Exactly one variant is serialized inline with its kind discriminator. */
+/** Process execution term expression. Exactly one variant is serialized inline with its kind discriminator. */
 @discriminated(#{ envelope: "none" })
 union ExprSpec {
   close: CloseSpec,
@@ -38,13 +38,12 @@ model LabSpec {
 }
 model CaseSpec {
   comm_ph: Any.Symbol;
-  cont_bses: BranchSpec[];
+  branches: BranchSpec[];
 }
 model BranchSpec {
   pattern_qn: Any.Uniqsym;
   cont_expr: ExprSpec;
 }
-/** Link references channels by symbol; runtime resolution produces a LinkRec with concrete identities. */
 model LinkSpec {
   proc_qn: Any.Uniqsym;
   x: Any.Symbol;

@@ -28,55 +28,55 @@ type PoolHandler interface {
 	// Add a Term Declaration to an existing Pool Description using its expected revision.
 	//
 	// POST /api/v1/pools/descriptions/{descId}/term-declarations
-	CreatePoolTermDeclaration(ctx context.Context, req *PoolCreateTermDecReq, params CreatePoolTermDeclarationParams) (*PoolCreateTermDecResp, error)
+	CreatePoolTermDeclaration(ctx context.Context, req *CreatePoolTermDeclReq, params CreatePoolTermDeclarationParams) (*CreatePoolTermDeclResp, error)
 	// CreatePoolTermDefinition implements createPoolTermDefinition operation.
 	//
 	// Create the initial Definition for a Term in an existing Pool Description.
 	//
 	// POST /api/v1/pools/descriptions/{descId}/term-definitions
-	CreatePoolTermDefinition(ctx context.Context, req *PoolCreateTermDefReq, params CreatePoolTermDefinitionParams) (*PoolCreateTermDefResp, error)
+	CreatePoolTermDefinition(ctx context.Context, req *CreatePoolTermDefReq, params CreatePoolTermDefinitionParams) (*CreatePoolTermDefResp, error)
 	// CreatePoolTypeDeclaration implements createPoolTypeDeclaration operation.
 	//
 	// Add a Type Declaration to an existing Pool Description using its expected revision.
 	//
 	// POST /api/v1/pools/descriptions/{descId}/type-declarations
-	CreatePoolTypeDeclaration(ctx context.Context, req *PoolCreateTypeDecReq, params CreatePoolTypeDeclarationParams) (*PoolCreateTypeDecResp, error)
+	CreatePoolTypeDeclaration(ctx context.Context, req *CreatePoolTypeDeclReq, params CreatePoolTypeDeclarationParams) (*CreatePoolTypeDeclResp, error)
 	// CreatePoolTypeDefinition implements createPoolTypeDefinition operation.
 	//
 	// Add a Type Definition to an existing Pool Description using its expected revision.
 	//
 	// POST /api/v1/pools/descriptions/{descId}/type-definitions
-	CreatePoolTypeDefinition(ctx context.Context, req *PoolCreateTypeDefReq, params CreatePoolTypeDefinitionParams) (*PoolCreateTypeDefResp, error)
+	CreatePoolTypeDefinition(ctx context.Context, req *CreatePoolTypeDefReq, params CreatePoolTypeDefinitionParams) (*CreatePoolTypeDefResp, error)
 	// EditPoolDescription implements editPoolDescription operation.
 	//
 	// Atomically edit a Pool Description aggregate using its expected revision.
 	//
 	// PATCH /api/v1/pools/descriptions
-	EditPoolDescription(ctx context.Context, req *PoolEditDescReq, params EditPoolDescriptionParams) (*PoolEditDescResp, error)
+	EditPoolDescription(ctx context.Context, req *EditPoolDescReq, params EditPoolDescriptionParams) (*EditPoolDescResp, error)
 	// ExtendPoolDefinition implements extendPoolDefinition operation.
 	//
 	// Extend a pool term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/pools/{id}/definition
-	ExtendPoolDefinition(ctx context.Context, req *PoolTermDefSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
+	ExtendPoolDefinition(ctx context.Context, req *PoolDescTermExprSpec, params ExtendPoolDefinitionParams) (*AnyDescRootPtr, error)
 	// GetPoolAssociatedDeclaration implements getPoolAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a pool.
 	//
 	// GET /api/v1/pools/{id}/declaration
-	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDecSnap, error)
+	GetPoolAssociatedDeclaration(ctx context.Context, params GetPoolAssociatedDeclarationParams) (*PoolTermDeclSnap, error)
 	// GetPoolDefinition implements getPoolDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// GET /api/v1/pools/{id}/definition
-	GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolTermDefSpec, error)
+	GetPoolDefinition(ctx context.Context, params GetPoolDefinitionParams) (*PoolDescTermExprSpec, error)
 	// GetPoolTypeDeclaration implements getPoolTypeDeclaration operation.
 	//
 	// Get a Pool Type Declaration and its signature by logical Type identity.
 	//
 	// GET /api/v1/pools/types/{id}/declaration
-	GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDecSnap, error)
+	GetPoolTypeDeclaration(ctx context.Context, params GetPoolTypeDeclarationParams) (*PoolTypeDeclSnap, error)
 	// GetPoolTypeDefinition implements getPoolTypeDefinition operation.
 	//
 	// Get a pool type definition snapshot; omit rn to select the latest revision.
@@ -92,7 +92,7 @@ type PoolHandler interface {
 	// ModifyPoolTypeDefinition implements modifyPoolTypeDefinition operation.
 	//
 	// PATCH /api/v1/pools/types/{id}
-	ModifyPoolTypeDefinition(ctx context.Context, req *PoolTypeModifyTypeDefReq, params ModifyPoolTypeDefinitionParams) (*PoolTypeDefSnap, error)
+	ModifyPoolTypeDefinition(ctx context.Context, req *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (*PoolTypeDefSnap, error)
 	// SpawnPoolExecution implements spawnPoolExecution operation.
 	//
 	// Spawn a child execution from a pool execution and return its identity.
@@ -116,55 +116,55 @@ type ProcessHandler interface {
 	// Add a Term Declaration to an existing Proc Description using its expected revision.
 	//
 	// POST /api/v1/procs/descriptions/{descId}/term-declarations
-	CreateProcessTermDeclaration(ctx context.Context, req *ProcCreateTermDecReq, params CreateProcessTermDeclarationParams) (*ProcCreateTermDecResp, error)
+	CreateProcessTermDeclaration(ctx context.Context, req *CreateProcTermDeclReq, params CreateProcessTermDeclarationParams) (*CreateProcTermDeclResp, error)
 	// CreateProcessTermDefinition implements createProcessTermDefinition operation.
 	//
 	// Create the initial Definition for a Term in an existing Proc Description.
 	//
 	// POST /api/v1/procs/descriptions/{descId}/term-definitions
-	CreateProcessTermDefinition(ctx context.Context, req *ProcCreateTermDefReq, params CreateProcessTermDefinitionParams) (*ProcCreateTermDefResp, error)
+	CreateProcessTermDefinition(ctx context.Context, req *CreateProcTermDefReq, params CreateProcessTermDefinitionParams) (*CreateProcTermDefResp, error)
 	// CreateProcessTypeDeclaration implements createProcessTypeDeclaration operation.
 	//
 	// Add a Type Declaration to an existing Proc Description using its expected revision.
 	//
 	// POST /api/v1/procs/descriptions/{descId}/type-declarations
-	CreateProcessTypeDeclaration(ctx context.Context, req *ProcCreateTypeDecReq, params CreateProcessTypeDeclarationParams) (*ProcCreateTypeDecResp, error)
+	CreateProcessTypeDeclaration(ctx context.Context, req *CreateProcTypeDeclReq, params CreateProcessTypeDeclarationParams) (*CreateProcTypeDeclResp, error)
 	// CreateProcessTypeDefinition implements createProcessTypeDefinition operation.
 	//
 	// Add a Type Definition to an existing Proc Description using its expected revision.
 	//
 	// POST /api/v1/procs/descriptions/{descId}/type-definitions
-	CreateProcessTypeDefinition(ctx context.Context, req *ProcCreateTypeDefReq, params CreateProcessTypeDefinitionParams) (*ProcCreateTypeDefResp, error)
+	CreateProcessTypeDefinition(ctx context.Context, req *CreateProcTypeDefReq, params CreateProcessTypeDefinitionParams) (*CreateProcTypeDefResp, error)
 	// EditProcDescription implements editProcDescription operation.
 	//
 	// Atomically edit a Proc Description aggregate using its expected revision.
 	//
 	// PATCH /api/v1/processes/descriptions
-	EditProcDescription(ctx context.Context, req *ProcEditDescReq, params EditProcDescriptionParams) (*ProcEditDescResp, error)
+	EditProcDescription(ctx context.Context, req *EditProcDescReq, params EditProcDescriptionParams) (*EditProcDescResp, error)
 	// ExtendProcessDefinition implements extendProcessDefinition operation.
 	//
 	// Extend a process term Definition using the expected Description revision.
 	//
 	// PATCH /api/v1/processes/{id}/definition
-	ExtendProcessDefinition(ctx context.Context, req *ProcTermDefSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
+	ExtendProcessDefinition(ctx context.Context, req *ProcDescTermExprSpec, params ExtendProcessDefinitionParams) (*AnyDescRootPtr, error)
 	// GetProcessAssociatedDeclaration implements getProcessAssociatedDeclaration operation.
 	//
 	// Get the declaration associated with a process.
 	//
 	// GET /api/v1/processes/{id}/declaration
-	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDecSnap, error)
+	GetProcessAssociatedDeclaration(ctx context.Context, params GetProcessAssociatedDeclarationParams) (*ProcTermDeclSnap, error)
 	// GetProcessDeclaration implements getProcessDeclaration operation.
 	//
 	// Get a process declaration by identity and revision.
 	//
 	// GET /api/v1/processes/declarations/{id}
-	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDecSnap, error)
+	GetProcessDeclaration(ctx context.Context, params GetProcessDeclarationParams) (*ProcTermDeclSnap, error)
 	// GetProcessDefinition implements getProcessDefinition operation.
 	//
 	// Get the current declarative term Definition; rn is reserved and currently ignored.
 	//
 	// GET /api/v1/processes/{id}/definition
-	GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcTermDefSpec, error)
+	GetProcessDefinition(ctx context.Context, params GetProcessDefinitionParams) (*ProcDescTermExprSpec, error)
 	// GetProcessExecution implements getProcessExecution operation.
 	//
 	// Get a process execution; omit rn to select the latest available revision.
@@ -176,7 +176,7 @@ type ProcessHandler interface {
 	// Get a Proc Type Declaration and its signature by logical Type identity.
 	//
 	// GET /api/v1/processes/types/{id}/declaration
-	GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDecSnap, error)
+	GetProcessTypeDeclaration(ctx context.Context, params GetProcessTypeDeclarationParams) (*ProcTypeDeclSnap, error)
 	// GetProcessTypeDefinition implements getProcessTypeDefinition operation.
 	//
 	// Get a process type definition snapshot; omit rn to select the latest revision.
@@ -192,7 +192,7 @@ type ProcessHandler interface {
 	// ModifyProcessTypeDefinition implements modifyProcessTypeDefinition operation.
 	//
 	// PATCH /api/v1/processes/types/{id}
-	ModifyProcessTypeDefinition(ctx context.Context, req *ProcTypeModifyTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ProcTypeDefSnap, error)
+	ModifyProcessTypeDefinition(ctx context.Context, req *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ProcTypeDefSnap, error)
 	// StepProcessExecution implements stepProcessExecution operation.
 	//
 	// Apply one step to a process execution.

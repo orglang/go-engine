@@ -1,6 +1,6 @@
-import "../../any/identifiers.tsp";
+import "../../../any/identifiers.tsp";
 
-namespace OrgLang.Proc.Type;
+namespace OrgLang.Proc.Desc.Type;
 
 /** Process type expression specification. Exactly one variant is serialized inline with its kind discriminator. */
 @discriminated(#{ envelope: "none" })

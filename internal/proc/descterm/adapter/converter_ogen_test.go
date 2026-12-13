@@ -59,14 +59,14 @@ func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 }
 
 func TestDefinitionSpecFromOgenRejectsUnknownVariant(t *testing.T) {
-	_, err := DefinitionSpecFromOgen(ogenapi.ProcTermDefSpec{})
+	_, err := DefinitionSpecFromOgen(ogenapi.ProcDescTermExprSpec{})
 	if err == nil {
 		t.Fatal("expected an error for an unset expression variant")
 	}
 }
 
 func TestOgenProcTermSigToCore(t *testing.T) {
-	got, err := OgenProcTermSigToCore(ogenapi.ProcCreateTermDecReq{
+	got, err := OgenProcTermSigToCore(ogenapi.CreateProcTermDeclReq{
 		TermName: ogenapi.AnySymbol("Payment"),
 		LiabVar: ogenapi.AnyTermVarSpec{
 			CommPh: ogenapi.AnySymbol("request"),

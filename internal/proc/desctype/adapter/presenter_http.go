@@ -67,7 +67,7 @@ func (p *httpPresenter) PostOne(w http.ResponseWriter, r *http.Request) {
 		p.writeInternalError(w, "create description", err)
 		return
 	}
-	expr, err := procTypeExprFromOgen(dto.TypeExpr)
+	expr, err := procTypeExprFromOgen(&dto.TypeExpr)
 	if err != nil {
 		http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
 		return

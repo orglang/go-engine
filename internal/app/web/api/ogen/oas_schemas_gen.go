@@ -247,6 +247,512 @@ func (s CreateDescriptionReq) Read(p []byte) (n int, err error) {
 	return s.Data.Read(p)
 }
 
+// Ref: #/components/schemas/CreatePoolTermDeclReq
+type CreatePoolTermDeclReq struct {
+	TermName  AnySymbol        `json:"term_name"`
+	LiabVar   AnyTermVarSpec   `json:"liab_var"`
+	AssetVars []AnyTermVarSpec `json:"asset_vars"`
+}
+
+// GetTermName returns the value of TermName.
+func (s *CreatePoolTermDeclReq) GetTermName() AnySymbol {
+	return s.TermName
+}
+
+// GetLiabVar returns the value of LiabVar.
+func (s *CreatePoolTermDeclReq) GetLiabVar() AnyTermVarSpec {
+	return s.LiabVar
+}
+
+// GetAssetVars returns the value of AssetVars.
+func (s *CreatePoolTermDeclReq) GetAssetVars() []AnyTermVarSpec {
+	return s.AssetVars
+}
+
+// SetTermName sets the value of TermName.
+func (s *CreatePoolTermDeclReq) SetTermName(val AnySymbol) {
+	s.TermName = val
+}
+
+// SetLiabVar sets the value of LiabVar.
+func (s *CreatePoolTermDeclReq) SetLiabVar(val AnyTermVarSpec) {
+	s.LiabVar = val
+}
+
+// SetAssetVars sets the value of AssetVars.
+func (s *CreatePoolTermDeclReq) SetAssetVars(val []AnyTermVarSpec) {
+	s.AssetVars = val
+}
+
+// Ref: #/components/schemas/CreatePoolTermDeclResp
+type CreatePoolTermDeclResp struct {
+	TermID  AnyIdentity    `json:"term_id"`
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetTermID returns the value of TermID.
+func (s *CreatePoolTermDeclResp) GetTermID() AnyIdentity {
+	return s.TermID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *CreatePoolTermDeclResp) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetTermID sets the value of TermID.
+func (s *CreatePoolTermDeclResp) SetTermID(val AnyIdentity) {
+	s.TermID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *CreatePoolTermDeclResp) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/CreatePoolTermDefReq
+type CreatePoolTermDefReq struct {
+	TermName AnySymbol             `json:"term_name"`
+	Spec     *PoolDescTermExprSpec `json:"spec"`
+}
+
+// GetTermName returns the value of TermName.
+func (s *CreatePoolTermDefReq) GetTermName() AnySymbol {
+	return s.TermName
+}
+
+// GetSpec returns the value of Spec.
+func (s *CreatePoolTermDefReq) GetSpec() *PoolDescTermExprSpec {
+	return s.Spec
+}
+
+// SetTermName sets the value of TermName.
+func (s *CreatePoolTermDefReq) SetTermName(val AnySymbol) {
+	s.TermName = val
+}
+
+// SetSpec sets the value of Spec.
+func (s *CreatePoolTermDefReq) SetSpec(val *PoolDescTermExprSpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/CreatePoolTermDefResp
+type CreatePoolTermDefResp struct {
+	TermID  AnyIdentity    `json:"term_id"`
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetTermID returns the value of TermID.
+func (s *CreatePoolTermDefResp) GetTermID() AnyIdentity {
+	return s.TermID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *CreatePoolTermDefResp) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetTermID sets the value of TermID.
+func (s *CreatePoolTermDefResp) SetTermID(val AnyIdentity) {
+	s.TermID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *CreatePoolTermDefResp) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/CreatePoolTypeDeclReq
+type CreatePoolTypeDeclReq struct {
+	Spec PoolTypeSigSpec `json:"spec"`
+}
+
+// GetSpec returns the value of Spec.
+func (s *CreatePoolTypeDeclReq) GetSpec() PoolTypeSigSpec {
+	return s.Spec
+}
+
+// SetSpec sets the value of Spec.
+func (s *CreatePoolTypeDeclReq) SetSpec(val PoolTypeSigSpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/CreatePoolTypeDeclResp
+type CreatePoolTypeDeclResp struct {
+	TypeID  AnyIdentity    `json:"type_id"`
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetTypeID returns the value of TypeID.
+func (s *CreatePoolTypeDeclResp) GetTypeID() AnyIdentity {
+	return s.TypeID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *CreatePoolTypeDeclResp) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetTypeID sets the value of TypeID.
+func (s *CreatePoolTypeDeclResp) SetTypeID(val AnyIdentity) {
+	s.TypeID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *CreatePoolTypeDeclResp) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/CreatePoolTypeDefReq
+type CreatePoolTypeDefReq struct {
+	Spec *PoolTypeDefSpec `json:"spec"`
+}
+
+// GetSpec returns the value of Spec.
+func (s *CreatePoolTypeDefReq) GetSpec() *PoolTypeDefSpec {
+	return s.Spec
+}
+
+// SetSpec sets the value of Spec.
+func (s *CreatePoolTypeDefReq) SetSpec(val *PoolTypeDefSpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/CreatePoolTypeDefResp
+type CreatePoolTypeDefResp struct {
+	TypeID  AnyIdentity    `json:"type_id"`
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetTypeID returns the value of TypeID.
+func (s *CreatePoolTypeDefResp) GetTypeID() AnyIdentity {
+	return s.TypeID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *CreatePoolTypeDefResp) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetTypeID sets the value of TypeID.
+func (s *CreatePoolTypeDefResp) SetTypeID(val AnyIdentity) {
+	s.TypeID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *CreatePoolTypeDefResp) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/CreateProcTermDeclReq
+type CreateProcTermDeclReq struct {
+	TermName  AnySymbol        `json:"term_name"`
+	LiabVar   AnyTermVarSpec   `json:"liab_var"`
+	AssetVars []AnyTermVarSpec `json:"asset_vars"`
+}
+
+// GetTermName returns the value of TermName.
+func (s *CreateProcTermDeclReq) GetTermName() AnySymbol {
+	return s.TermName
+}
+
+// GetLiabVar returns the value of LiabVar.
+func (s *CreateProcTermDeclReq) GetLiabVar() AnyTermVarSpec {
+	return s.LiabVar
+}
+
+// GetAssetVars returns the value of AssetVars.
+func (s *CreateProcTermDeclReq) GetAssetVars() []AnyTermVarSpec {
+	return s.AssetVars
+}
+
+// SetTermName sets the value of TermName.
+func (s *CreateProcTermDeclReq) SetTermName(val AnySymbol) {
+	s.TermName = val
+}
+
+// SetLiabVar sets the value of LiabVar.
+func (s *CreateProcTermDeclReq) SetLiabVar(val AnyTermVarSpec) {
+	s.LiabVar = val
+}
+
+// SetAssetVars sets the value of AssetVars.
+func (s *CreateProcTermDeclReq) SetAssetVars(val []AnyTermVarSpec) {
+	s.AssetVars = val
+}
+
+// Ref: #/components/schemas/CreateProcTermDeclResp
+type CreateProcTermDeclResp struct {
+	TermID  AnyIdentity    `json:"term_id"`
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetTermID returns the value of TermID.
+func (s *CreateProcTermDeclResp) GetTermID() AnyIdentity {
+	return s.TermID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *CreateProcTermDeclResp) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetTermID sets the value of TermID.
+func (s *CreateProcTermDeclResp) SetTermID(val AnyIdentity) {
+	s.TermID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *CreateProcTermDeclResp) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/CreateProcTermDefReq
+type CreateProcTermDefReq struct {
+	TermName AnySymbol             `json:"term_name"`
+	Spec     *ProcDescTermExprSpec `json:"spec"`
+}
+
+// GetTermName returns the value of TermName.
+func (s *CreateProcTermDefReq) GetTermName() AnySymbol {
+	return s.TermName
+}
+
+// GetSpec returns the value of Spec.
+func (s *CreateProcTermDefReq) GetSpec() *ProcDescTermExprSpec {
+	return s.Spec
+}
+
+// SetTermName sets the value of TermName.
+func (s *CreateProcTermDefReq) SetTermName(val AnySymbol) {
+	s.TermName = val
+}
+
+// SetSpec sets the value of Spec.
+func (s *CreateProcTermDefReq) SetSpec(val *ProcDescTermExprSpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/CreateProcTermDefResp
+type CreateProcTermDefResp struct {
+	TermID  AnyIdentity    `json:"term_id"`
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetTermID returns the value of TermID.
+func (s *CreateProcTermDefResp) GetTermID() AnyIdentity {
+	return s.TermID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *CreateProcTermDefResp) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetTermID sets the value of TermID.
+func (s *CreateProcTermDefResp) SetTermID(val AnyIdentity) {
+	s.TermID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *CreateProcTermDefResp) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/CreateProcTypeDeclReq
+type CreateProcTypeDeclReq struct {
+	Spec ProcTypeSigSpec `json:"spec"`
+}
+
+// GetSpec returns the value of Spec.
+func (s *CreateProcTypeDeclReq) GetSpec() ProcTypeSigSpec {
+	return s.Spec
+}
+
+// SetSpec sets the value of Spec.
+func (s *CreateProcTypeDeclReq) SetSpec(val ProcTypeSigSpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/CreateProcTypeDeclResp
+type CreateProcTypeDeclResp struct {
+	TypeID  AnyIdentity    `json:"type_id"`
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetTypeID returns the value of TypeID.
+func (s *CreateProcTypeDeclResp) GetTypeID() AnyIdentity {
+	return s.TypeID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *CreateProcTypeDeclResp) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetTypeID sets the value of TypeID.
+func (s *CreateProcTypeDeclResp) SetTypeID(val AnyIdentity) {
+	s.TypeID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *CreateProcTypeDeclResp) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/CreateProcTypeDefReq
+type CreateProcTypeDefReq struct {
+	Spec *ProcTypeDefSpec `json:"spec"`
+}
+
+// GetSpec returns the value of Spec.
+func (s *CreateProcTypeDefReq) GetSpec() *ProcTypeDefSpec {
+	return s.Spec
+}
+
+// SetSpec sets the value of Spec.
+func (s *CreateProcTypeDefReq) SetSpec(val *ProcTypeDefSpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/CreateProcTypeDefResp
+type CreateProcTypeDefResp struct {
+	TypeID  AnyIdentity    `json:"type_id"`
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetTypeID returns the value of TypeID.
+func (s *CreateProcTypeDefResp) GetTypeID() AnyIdentity {
+	return s.TypeID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *CreateProcTypeDefResp) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetTypeID sets the value of TypeID.
+func (s *CreateProcTypeDefResp) SetTypeID(val AnyIdentity) {
+	s.TypeID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *CreateProcTypeDefResp) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/EditPoolDescReq
+type EditPoolDescReq struct {
+	Decl OptAnyDescDeclSpec `json:"decl"`
+	Def  OptPoolDescDefSpec `json:"def"`
+}
+
+// GetDecl returns the value of Decl.
+func (s *EditPoolDescReq) GetDecl() OptAnyDescDeclSpec {
+	return s.Decl
+}
+
+// GetDef returns the value of Def.
+func (s *EditPoolDescReq) GetDef() OptPoolDescDefSpec {
+	return s.Def
+}
+
+// SetDecl sets the value of Decl.
+func (s *EditPoolDescReq) SetDecl(val OptAnyDescDeclSpec) {
+	s.Decl = val
+}
+
+// SetDef sets the value of Def.
+func (s *EditPoolDescReq) SetDef(val OptPoolDescDefSpec) {
+	s.Def = val
+}
+
+// Ref: #/components/schemas/EditPoolDescResp
+type EditPoolDescResp struct {
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *EditPoolDescResp) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *EditPoolDescResp) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/EditProcDescReq
+type EditProcDescReq struct {
+	Decl OptAnyDescDeclSpec `json:"decl"`
+	Def  OptProcDescDefSpec `json:"def"`
+}
+
+// GetDecl returns the value of Decl.
+func (s *EditProcDescReq) GetDecl() OptAnyDescDeclSpec {
+	return s.Decl
+}
+
+// GetDef returns the value of Def.
+func (s *EditProcDescReq) GetDef() OptProcDescDefSpec {
+	return s.Def
+}
+
+// SetDecl sets the value of Decl.
+func (s *EditProcDescReq) SetDecl(val OptAnyDescDeclSpec) {
+	s.Decl = val
+}
+
+// SetDef sets the value of Def.
+func (s *EditProcDescReq) SetDef(val OptProcDescDefSpec) {
+	s.Def = val
+}
+
+// Ref: #/components/schemas/EditProcDescResp
+type EditProcDescResp struct {
+	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *EditProcDescResp) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *EditProcDescResp) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/ModifyPoolTypeDefReq
+type ModifyPoolTypeDefReq struct {
+	Expr *PoolDescTypeExprSpec `json:"expr"`
+}
+
+// GetExpr returns the value of Expr.
+func (s *ModifyPoolTypeDefReq) GetExpr() *PoolDescTypeExprSpec {
+	return s.Expr
+}
+
+// SetExpr sets the value of Expr.
+func (s *ModifyPoolTypeDefReq) SetExpr(val *PoolDescTypeExprSpec) {
+	s.Expr = val
+}
+
+// Ref: #/components/schemas/ModifyProcTypeDefReq
+type ModifyProcTypeDefReq struct {
+	TypeExpr *ProcDescTypeExprSpec `json:"type_expr"`
+}
+
+// GetTypeExpr returns the value of TypeExpr.
+func (s *ModifyProcTypeDefReq) GetTypeExpr() *ProcDescTypeExprSpec {
+	return s.TypeExpr
+}
+
+// SetTypeExpr sets the value of TypeExpr.
+func (s *ModifyProcTypeDefReq) SetTypeExpr(val *ProcDescTypeExprSpec) {
+	s.TypeExpr = val
+}
+
 // NewOptAnyDescDeclSpec returns new OptAnyDescDeclSpec with value set to v.
 func NewOptAnyDescDeclSpec(v AnyDescDeclSpec) OptAnyDescDeclSpec {
 	return OptAnyDescDeclSpec{
@@ -431,38 +937,38 @@ func (o OptPoolDescDefSpec) Or(d PoolDescDefSpec) PoolDescDefSpec {
 	return d
 }
 
-// NewOptPoolTermDecSpec returns new OptPoolTermDecSpec with value set to v.
-func NewOptPoolTermDecSpec(v PoolTermDecSpec) OptPoolTermDecSpec {
-	return OptPoolTermDecSpec{
+// NewOptPoolDescTermExprSpec returns new OptPoolDescTermExprSpec with value set to v.
+func NewOptPoolDescTermExprSpec(v PoolDescTermExprSpec) OptPoolDescTermExprSpec {
+	return OptPoolDescTermExprSpec{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptPoolTermDecSpec is optional PoolTermDecSpec.
-type OptPoolTermDecSpec struct {
-	Value PoolTermDecSpec
+// OptPoolDescTermExprSpec is optional PoolDescTermExprSpec.
+type OptPoolDescTermExprSpec struct {
+	Value PoolDescTermExprSpec
 	Set   bool
 }
 
-// IsSet returns true if OptPoolTermDecSpec was set.
-func (o OptPoolTermDecSpec) IsSet() bool { return o.Set }
+// IsSet returns true if OptPoolDescTermExprSpec was set.
+func (o OptPoolDescTermExprSpec) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptPoolTermDecSpec) Reset() {
-	var v PoolTermDecSpec
+func (o *OptPoolDescTermExprSpec) Reset() {
+	var v PoolDescTermExprSpec
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptPoolTermDecSpec) SetTo(v PoolTermDecSpec) {
+func (o *OptPoolDescTermExprSpec) SetTo(v PoolDescTermExprSpec) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptPoolTermDecSpec) Get() (v PoolTermDecSpec, ok bool) {
+func (o OptPoolDescTermExprSpec) Get() (v PoolDescTermExprSpec, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -470,45 +976,45 @@ func (o OptPoolTermDecSpec) Get() (v PoolTermDecSpec, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptPoolTermDecSpec) Or(d PoolTermDecSpec) PoolTermDecSpec {
+func (o OptPoolDescTermExprSpec) Or(d PoolDescTermExprSpec) PoolDescTermExprSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
 	return d
 }
 
-// NewOptPoolTermDefSpec returns new OptPoolTermDefSpec with value set to v.
-func NewOptPoolTermDefSpec(v PoolTermDefSpec) OptPoolTermDefSpec {
-	return OptPoolTermDefSpec{
+// NewOptPoolTermDeclSpec returns new OptPoolTermDeclSpec with value set to v.
+func NewOptPoolTermDeclSpec(v PoolTermDeclSpec) OptPoolTermDeclSpec {
+	return OptPoolTermDeclSpec{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptPoolTermDefSpec is optional PoolTermDefSpec.
-type OptPoolTermDefSpec struct {
-	Value PoolTermDefSpec
+// OptPoolTermDeclSpec is optional PoolTermDeclSpec.
+type OptPoolTermDeclSpec struct {
+	Value PoolTermDeclSpec
 	Set   bool
 }
 
-// IsSet returns true if OptPoolTermDefSpec was set.
-func (o OptPoolTermDefSpec) IsSet() bool { return o.Set }
+// IsSet returns true if OptPoolTermDeclSpec was set.
+func (o OptPoolTermDeclSpec) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptPoolTermDefSpec) Reset() {
-	var v PoolTermDefSpec
+func (o *OptPoolTermDeclSpec) Reset() {
+	var v PoolTermDeclSpec
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptPoolTermDefSpec) SetTo(v PoolTermDefSpec) {
+func (o *OptPoolTermDeclSpec) SetTo(v PoolTermDeclSpec) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptPoolTermDefSpec) Get() (v PoolTermDefSpec, ok bool) {
+func (o OptPoolTermDeclSpec) Get() (v PoolTermDeclSpec, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -516,7 +1022,7 @@ func (o OptPoolTermDefSpec) Get() (v PoolTermDefSpec, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptPoolTermDefSpec) Or(d PoolTermDefSpec) PoolTermDefSpec {
+func (o OptPoolTermDeclSpec) Or(d PoolTermDeclSpec) PoolTermDeclSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -661,38 +1167,38 @@ func (o OptProcDescDefSpec) Or(d ProcDescDefSpec) ProcDescDefSpec {
 	return d
 }
 
-// NewOptProcTermDecSpec returns new OptProcTermDecSpec with value set to v.
-func NewOptProcTermDecSpec(v ProcTermDecSpec) OptProcTermDecSpec {
-	return OptProcTermDecSpec{
+// NewOptProcDescTermExprSpec returns new OptProcDescTermExprSpec with value set to v.
+func NewOptProcDescTermExprSpec(v ProcDescTermExprSpec) OptProcDescTermExprSpec {
+	return OptProcDescTermExprSpec{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptProcTermDecSpec is optional ProcTermDecSpec.
-type OptProcTermDecSpec struct {
-	Value ProcTermDecSpec
+// OptProcDescTermExprSpec is optional ProcDescTermExprSpec.
+type OptProcDescTermExprSpec struct {
+	Value ProcDescTermExprSpec
 	Set   bool
 }
 
-// IsSet returns true if OptProcTermDecSpec was set.
-func (o OptProcTermDecSpec) IsSet() bool { return o.Set }
+// IsSet returns true if OptProcDescTermExprSpec was set.
+func (o OptProcDescTermExprSpec) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptProcTermDecSpec) Reset() {
-	var v ProcTermDecSpec
+func (o *OptProcDescTermExprSpec) Reset() {
+	var v ProcDescTermExprSpec
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptProcTermDecSpec) SetTo(v ProcTermDecSpec) {
+func (o *OptProcDescTermExprSpec) SetTo(v ProcDescTermExprSpec) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptProcTermDecSpec) Get() (v ProcTermDecSpec, ok bool) {
+func (o OptProcDescTermExprSpec) Get() (v ProcDescTermExprSpec, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -700,45 +1206,45 @@ func (o OptProcTermDecSpec) Get() (v ProcTermDecSpec, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptProcTermDecSpec) Or(d ProcTermDecSpec) ProcTermDecSpec {
+func (o OptProcDescTermExprSpec) Or(d ProcDescTermExprSpec) ProcDescTermExprSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
 	return d
 }
 
-// NewOptProcTermDefSpec returns new OptProcTermDefSpec with value set to v.
-func NewOptProcTermDefSpec(v ProcTermDefSpec) OptProcTermDefSpec {
-	return OptProcTermDefSpec{
+// NewOptProcTermDeclSpec returns new OptProcTermDeclSpec with value set to v.
+func NewOptProcTermDeclSpec(v ProcTermDeclSpec) OptProcTermDeclSpec {
+	return OptProcTermDeclSpec{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptProcTermDefSpec is optional ProcTermDefSpec.
-type OptProcTermDefSpec struct {
-	Value ProcTermDefSpec
+// OptProcTermDeclSpec is optional ProcTermDeclSpec.
+type OptProcTermDeclSpec struct {
+	Value ProcTermDeclSpec
 	Set   bool
 }
 
-// IsSet returns true if OptProcTermDefSpec was set.
-func (o OptProcTermDefSpec) IsSet() bool { return o.Set }
+// IsSet returns true if OptProcTermDeclSpec was set.
+func (o OptProcTermDeclSpec) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptProcTermDefSpec) Reset() {
-	var v ProcTermDefSpec
+func (o *OptProcTermDeclSpec) Reset() {
+	var v ProcTermDeclSpec
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptProcTermDefSpec) SetTo(v ProcTermDefSpec) {
+func (o *OptProcTermDeclSpec) SetTo(v ProcTermDeclSpec) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptProcTermDefSpec) Get() (v ProcTermDefSpec, ok bool) {
+func (o OptProcTermDeclSpec) Get() (v ProcTermDeclSpec, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -746,7 +1252,7 @@ func (o OptProcTermDefSpec) Get() (v ProcTermDefSpec, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptProcTermDefSpec) Or(d ProcTermDefSpec) ProcTermDefSpec {
+func (o OptProcTermDeclSpec) Or(d ProcTermDeclSpec) ProcTermDeclSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -845,203 +1351,6 @@ func (o OptProcTypeSigSpec) Or(d ProcTypeSigSpec) ProcTypeSigSpec {
 	return d
 }
 
-// Ref: #/components/schemas/Pool.CreateTermDecReq
-type PoolCreateTermDecReq struct {
-	TermName  AnySymbol        `json:"term_name"`
-	LiabVar   AnyTermVarSpec   `json:"liab_var"`
-	AssetVars []AnyTermVarSpec `json:"asset_vars"`
-}
-
-// GetTermName returns the value of TermName.
-func (s *PoolCreateTermDecReq) GetTermName() AnySymbol {
-	return s.TermName
-}
-
-// GetLiabVar returns the value of LiabVar.
-func (s *PoolCreateTermDecReq) GetLiabVar() AnyTermVarSpec {
-	return s.LiabVar
-}
-
-// GetAssetVars returns the value of AssetVars.
-func (s *PoolCreateTermDecReq) GetAssetVars() []AnyTermVarSpec {
-	return s.AssetVars
-}
-
-// SetTermName sets the value of TermName.
-func (s *PoolCreateTermDecReq) SetTermName(val AnySymbol) {
-	s.TermName = val
-}
-
-// SetLiabVar sets the value of LiabVar.
-func (s *PoolCreateTermDecReq) SetLiabVar(val AnyTermVarSpec) {
-	s.LiabVar = val
-}
-
-// SetAssetVars sets the value of AssetVars.
-func (s *PoolCreateTermDecReq) SetAssetVars(val []AnyTermVarSpec) {
-	s.AssetVars = val
-}
-
-// Ref: #/components/schemas/Pool.CreateTermDecResp
-type PoolCreateTermDecResp struct {
-	TermID  AnyIdentity    `json:"term_id"`
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-}
-
-// GetTermID returns the value of TermID.
-func (s *PoolCreateTermDecResp) GetTermID() AnyIdentity {
-	return s.TermID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *PoolCreateTermDecResp) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// SetTermID sets the value of TermID.
-func (s *PoolCreateTermDecResp) SetTermID(val AnyIdentity) {
-	s.TermID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *PoolCreateTermDecResp) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
-// Ref: #/components/schemas/Pool.CreateTermDefReq
-type PoolCreateTermDefReq struct {
-	TermName AnySymbol        `json:"term_name"`
-	Spec     *PoolTermDefSpec `json:"spec"`
-}
-
-// GetTermName returns the value of TermName.
-func (s *PoolCreateTermDefReq) GetTermName() AnySymbol {
-	return s.TermName
-}
-
-// GetSpec returns the value of Spec.
-func (s *PoolCreateTermDefReq) GetSpec() *PoolTermDefSpec {
-	return s.Spec
-}
-
-// SetTermName sets the value of TermName.
-func (s *PoolCreateTermDefReq) SetTermName(val AnySymbol) {
-	s.TermName = val
-}
-
-// SetSpec sets the value of Spec.
-func (s *PoolCreateTermDefReq) SetSpec(val *PoolTermDefSpec) {
-	s.Spec = val
-}
-
-// Ref: #/components/schemas/Pool.CreateTermDefResp
-type PoolCreateTermDefResp struct {
-	TermID  AnyIdentity    `json:"term_id"`
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-}
-
-// GetTermID returns the value of TermID.
-func (s *PoolCreateTermDefResp) GetTermID() AnyIdentity {
-	return s.TermID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *PoolCreateTermDefResp) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// SetTermID sets the value of TermID.
-func (s *PoolCreateTermDefResp) SetTermID(val AnyIdentity) {
-	s.TermID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *PoolCreateTermDefResp) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
-// Ref: #/components/schemas/Pool.CreateTypeDecReq
-type PoolCreateTypeDecReq struct {
-	Spec PoolTypeSigSpec `json:"spec"`
-}
-
-// GetSpec returns the value of Spec.
-func (s *PoolCreateTypeDecReq) GetSpec() PoolTypeSigSpec {
-	return s.Spec
-}
-
-// SetSpec sets the value of Spec.
-func (s *PoolCreateTypeDecReq) SetSpec(val PoolTypeSigSpec) {
-	s.Spec = val
-}
-
-// Ref: #/components/schemas/Pool.CreateTypeDecResp
-type PoolCreateTypeDecResp struct {
-	TypeID  AnyIdentity    `json:"type_id"`
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-}
-
-// GetTypeID returns the value of TypeID.
-func (s *PoolCreateTypeDecResp) GetTypeID() AnyIdentity {
-	return s.TypeID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *PoolCreateTypeDecResp) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// SetTypeID sets the value of TypeID.
-func (s *PoolCreateTypeDecResp) SetTypeID(val AnyIdentity) {
-	s.TypeID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *PoolCreateTypeDecResp) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
-// Ref: #/components/schemas/Pool.CreateTypeDefReq
-type PoolCreateTypeDefReq struct {
-	Spec *PoolTypeDefSpec `json:"spec"`
-}
-
-// GetSpec returns the value of Spec.
-func (s *PoolCreateTypeDefReq) GetSpec() *PoolTypeDefSpec {
-	return s.Spec
-}
-
-// SetSpec sets the value of Spec.
-func (s *PoolCreateTypeDefReq) SetSpec(val *PoolTypeDefSpec) {
-	s.Spec = val
-}
-
-// Ref: #/components/schemas/Pool.CreateTypeDefResp
-type PoolCreateTypeDefResp struct {
-	TypeID  AnyIdentity    `json:"type_id"`
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-}
-
-// GetTypeID returns the value of TypeID.
-func (s *PoolCreateTypeDefResp) GetTypeID() AnyIdentity {
-	return s.TypeID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *PoolCreateTypeDefResp) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// SetTypeID sets the value of TypeID.
-func (s *PoolCreateTypeDefResp) SetTypeID(val AnyIdentity) {
-	s.TypeID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *PoolCreateTypeDefResp) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
 // Pool-specific batch of Type and Term changes.
 // Ref: #/components/schemas/Pool.Desc.DefSpec
 type PoolDescDefSpec struct {
@@ -1069,52 +1378,824 @@ func (s *PoolDescDefSpec) SetTerms(val []PoolTermTermSpec) {
 	s.Terms = val
 }
 
-// Changes applied atomically to a Pool Description.
-// Ref: #/components/schemas/Pool.EditDescReq
-type PoolEditDescReq struct {
-	Decl OptAnyDescDeclSpec `json:"decl"`
-	Def  OptPoolDescDefSpec `json:"def"`
+// Ref: #/components/schemas/Pool.Desc.Term.AcceptSpec
+type PoolDescTermAcceptSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ContExpr *PoolDescTermExprSpec `json:"cont_expr"`
 }
 
-// GetDecl returns the value of Decl.
-func (s *PoolEditDescReq) GetDecl() OptAnyDescDeclSpec {
-	return s.Decl
+// GetCommPh returns the value of CommPh.
+func (s *PoolDescTermAcceptSpec) GetCommPh() AnySymbol {
+	return s.CommPh
 }
 
-// GetDef returns the value of Def.
-func (s *PoolEditDescReq) GetDef() OptPoolDescDefSpec {
-	return s.Def
+// GetContExpr returns the value of ContExpr.
+func (s *PoolDescTermAcceptSpec) GetContExpr() *PoolDescTermExprSpec {
+	return s.ContExpr
 }
 
-// SetDecl sets the value of Decl.
-func (s *PoolEditDescReq) SetDecl(val OptAnyDescDeclSpec) {
-	s.Decl = val
+// SetCommPh sets the value of CommPh.
+func (s *PoolDescTermAcceptSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
 }
 
-// SetDef sets the value of Def.
-func (s *PoolEditDescReq) SetDef(val OptPoolDescDefSpec) {
-	s.Def = val
+// SetContExpr sets the value of ContExpr.
+func (s *PoolDescTermAcceptSpec) SetContExpr(val *PoolDescTermExprSpec) {
+	s.ContExpr = val
 }
 
-// Ref: #/components/schemas/Pool.EditDescResp
-type PoolEditDescResp struct {
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+// Ref: #/components/schemas/Pool.Desc.Term.AcquireSpec
+type PoolDescTermAcquireSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ContExpr *PoolDescTermExprSpec `json:"cont_expr"`
 }
 
-// GetDescPtr returns the value of DescPtr.
-func (s *PoolEditDescResp) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
+// GetCommPh returns the value of CommPh.
+func (s *PoolDescTermAcquireSpec) GetCommPh() AnySymbol {
+	return s.CommPh
 }
 
-// SetDescPtr sets the value of DescPtr.
-func (s *PoolEditDescResp) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
+// GetContExpr returns the value of ContExpr.
+func (s *PoolDescTermAcquireSpec) GetContExpr() *PoolDescTermExprSpec {
+	return s.ContExpr
 }
 
+// SetCommPh sets the value of CommPh.
+func (s *PoolDescTermAcquireSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *PoolDescTermAcquireSpec) SetContExpr(val *PoolDescTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Pool.Desc.Term.ApplySpec
+type PoolDescTermApplySpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ProcQn   AnyUniqsym            `json:"proc_qn"`
+	ContExpr *PoolDescTermExprSpec `json:"cont_expr"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *PoolDescTermApplySpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetProcQn returns the value of ProcQn.
+func (s *PoolDescTermApplySpec) GetProcQn() AnyUniqsym {
+	return s.ProcQn
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *PoolDescTermApplySpec) GetContExpr() *PoolDescTermExprSpec {
+	return s.ContExpr
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *PoolDescTermApplySpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetProcQn sets the value of ProcQn.
+func (s *PoolDescTermApplySpec) SetProcQn(val AnyUniqsym) {
+	s.ProcQn = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *PoolDescTermApplySpec) SetContExpr(val *PoolDescTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Pool.Desc.Term.DetachSpec
+type PoolDescTermDetachSpec struct {
+	CommPh AnySymbol `json:"comm_ph"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *PoolDescTermDetachSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *PoolDescTermDetachSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// Declarative pool term expression persisted in a Description.
+// Ref: #/components/schemas/Pool.Desc.Term.ExprSpec
+type PoolDescTermExprSpec struct {
+	OneOf PoolDescTermExprSpecSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *PoolDescTermExprSpec) GetOneOf() PoolDescTermExprSpecSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *PoolDescTermExprSpec) SetOneOf(val PoolDescTermExprSpecSum) {
+	s.OneOf = val
+}
+
+// PoolDescTermExprSpecSum represents sum type.
+type PoolDescTermExprSpecSum struct {
+	// Type selects the active sum variant, switch on this field.
+	Type                    PoolDescTermExprSpecSumType
+	PoolDescTermAcquireSpec PoolDescTermAcquireSpec
+	PoolDescTermAcceptSpec  PoolDescTermAcceptSpec
+	PoolDescTermHireSpec    PoolDescTermHireSpec
+	PoolDescTermApplySpec   PoolDescTermApplySpec
+	PoolDescTermReleaseSpec PoolDescTermReleaseSpec
+	PoolDescTermDetachSpec  PoolDescTermDetachSpec
+	PoolDescTermFireSpec    PoolDescTermFireSpec
+	PoolDescTermQuitSpec    PoolDescTermQuitSpec
+	PoolDescTermSpawnSpec   PoolDescTermSpawnSpec
+}
+
+// PoolDescTermExprSpecSumType is oneOf type of PoolDescTermExprSpecSum.
+type PoolDescTermExprSpecSumType string
+
+// Possible values for PoolDescTermExprSpecSumType.
+const (
+	PoolDescTermAcquireSpecPoolDescTermExprSpecSum PoolDescTermExprSpecSumType = "acquire"
+	PoolDescTermAcceptSpecPoolDescTermExprSpecSum  PoolDescTermExprSpecSumType = "accept"
+	PoolDescTermHireSpecPoolDescTermExprSpecSum    PoolDescTermExprSpecSumType = "hire"
+	PoolDescTermApplySpecPoolDescTermExprSpecSum   PoolDescTermExprSpecSumType = "apply"
+	PoolDescTermReleaseSpecPoolDescTermExprSpecSum PoolDescTermExprSpecSumType = "release"
+	PoolDescTermDetachSpecPoolDescTermExprSpecSum  PoolDescTermExprSpecSumType = "detach"
+	PoolDescTermFireSpecPoolDescTermExprSpecSum    PoolDescTermExprSpecSumType = "fire"
+	PoolDescTermQuitSpecPoolDescTermExprSpecSum    PoolDescTermExprSpecSumType = "quit"
+	PoolDescTermSpawnSpecPoolDescTermExprSpecSum   PoolDescTermExprSpecSumType = "spawn"
+)
+
+// IsPoolDescTermAcquireSpec reports whether PoolDescTermExprSpecSum is PoolDescTermAcquireSpec.
+func (s PoolDescTermExprSpecSum) IsPoolDescTermAcquireSpec() bool {
+	return s.Type == PoolDescTermAcquireSpecPoolDescTermExprSpecSum
+}
+
+// IsPoolDescTermAcceptSpec reports whether PoolDescTermExprSpecSum is PoolDescTermAcceptSpec.
+func (s PoolDescTermExprSpecSum) IsPoolDescTermAcceptSpec() bool {
+	return s.Type == PoolDescTermAcceptSpecPoolDescTermExprSpecSum
+}
+
+// IsPoolDescTermHireSpec reports whether PoolDescTermExprSpecSum is PoolDescTermHireSpec.
+func (s PoolDescTermExprSpecSum) IsPoolDescTermHireSpec() bool {
+	return s.Type == PoolDescTermHireSpecPoolDescTermExprSpecSum
+}
+
+// IsPoolDescTermApplySpec reports whether PoolDescTermExprSpecSum is PoolDescTermApplySpec.
+func (s PoolDescTermExprSpecSum) IsPoolDescTermApplySpec() bool {
+	return s.Type == PoolDescTermApplySpecPoolDescTermExprSpecSum
+}
+
+// IsPoolDescTermReleaseSpec reports whether PoolDescTermExprSpecSum is PoolDescTermReleaseSpec.
+func (s PoolDescTermExprSpecSum) IsPoolDescTermReleaseSpec() bool {
+	return s.Type == PoolDescTermReleaseSpecPoolDescTermExprSpecSum
+}
+
+// IsPoolDescTermDetachSpec reports whether PoolDescTermExprSpecSum is PoolDescTermDetachSpec.
+func (s PoolDescTermExprSpecSum) IsPoolDescTermDetachSpec() bool {
+	return s.Type == PoolDescTermDetachSpecPoolDescTermExprSpecSum
+}
+
+// IsPoolDescTermFireSpec reports whether PoolDescTermExprSpecSum is PoolDescTermFireSpec.
+func (s PoolDescTermExprSpecSum) IsPoolDescTermFireSpec() bool {
+	return s.Type == PoolDescTermFireSpecPoolDescTermExprSpecSum
+}
+
+// IsPoolDescTermQuitSpec reports whether PoolDescTermExprSpecSum is PoolDescTermQuitSpec.
+func (s PoolDescTermExprSpecSum) IsPoolDescTermQuitSpec() bool {
+	return s.Type == PoolDescTermQuitSpecPoolDescTermExprSpecSum
+}
+
+// IsPoolDescTermSpawnSpec reports whether PoolDescTermExprSpecSum is PoolDescTermSpawnSpec.
+func (s PoolDescTermExprSpecSum) IsPoolDescTermSpawnSpec() bool {
+	return s.Type == PoolDescTermSpawnSpecPoolDescTermExprSpecSum
+}
+
+// SetPoolDescTermAcquireSpec sets PoolDescTermExprSpecSum to PoolDescTermAcquireSpec.
+func (s *PoolDescTermExprSpecSum) SetPoolDescTermAcquireSpec(v PoolDescTermAcquireSpec) {
+	s.Type = PoolDescTermAcquireSpecPoolDescTermExprSpecSum
+	s.PoolDescTermAcquireSpec = v
+}
+
+// GetPoolDescTermAcquireSpec returns PoolDescTermAcquireSpec and true boolean if PoolDescTermExprSpecSum is PoolDescTermAcquireSpec.
+func (s PoolDescTermExprSpecSum) GetPoolDescTermAcquireSpec() (v PoolDescTermAcquireSpec, ok bool) {
+	if !s.IsPoolDescTermAcquireSpec() {
+		return v, false
+	}
+	return s.PoolDescTermAcquireSpec, true
+}
+
+// NewPoolDescTermAcquireSpecPoolDescTermExprSpecSum returns new PoolDescTermExprSpecSum from PoolDescTermAcquireSpec.
+func NewPoolDescTermAcquireSpecPoolDescTermExprSpecSum(v PoolDescTermAcquireSpec) PoolDescTermExprSpecSum {
+	var s PoolDescTermExprSpecSum
+	s.SetPoolDescTermAcquireSpec(v)
+	return s
+}
+
+// SetPoolDescTermAcceptSpec sets PoolDescTermExprSpecSum to PoolDescTermAcceptSpec.
+func (s *PoolDescTermExprSpecSum) SetPoolDescTermAcceptSpec(v PoolDescTermAcceptSpec) {
+	s.Type = PoolDescTermAcceptSpecPoolDescTermExprSpecSum
+	s.PoolDescTermAcceptSpec = v
+}
+
+// GetPoolDescTermAcceptSpec returns PoolDescTermAcceptSpec and true boolean if PoolDescTermExprSpecSum is PoolDescTermAcceptSpec.
+func (s PoolDescTermExprSpecSum) GetPoolDescTermAcceptSpec() (v PoolDescTermAcceptSpec, ok bool) {
+	if !s.IsPoolDescTermAcceptSpec() {
+		return v, false
+	}
+	return s.PoolDescTermAcceptSpec, true
+}
+
+// NewPoolDescTermAcceptSpecPoolDescTermExprSpecSum returns new PoolDescTermExprSpecSum from PoolDescTermAcceptSpec.
+func NewPoolDescTermAcceptSpecPoolDescTermExprSpecSum(v PoolDescTermAcceptSpec) PoolDescTermExprSpecSum {
+	var s PoolDescTermExprSpecSum
+	s.SetPoolDescTermAcceptSpec(v)
+	return s
+}
+
+// SetPoolDescTermHireSpec sets PoolDescTermExprSpecSum to PoolDescTermHireSpec.
+func (s *PoolDescTermExprSpecSum) SetPoolDescTermHireSpec(v PoolDescTermHireSpec) {
+	s.Type = PoolDescTermHireSpecPoolDescTermExprSpecSum
+	s.PoolDescTermHireSpec = v
+}
+
+// GetPoolDescTermHireSpec returns PoolDescTermHireSpec and true boolean if PoolDescTermExprSpecSum is PoolDescTermHireSpec.
+func (s PoolDescTermExprSpecSum) GetPoolDescTermHireSpec() (v PoolDescTermHireSpec, ok bool) {
+	if !s.IsPoolDescTermHireSpec() {
+		return v, false
+	}
+	return s.PoolDescTermHireSpec, true
+}
+
+// NewPoolDescTermHireSpecPoolDescTermExprSpecSum returns new PoolDescTermExprSpecSum from PoolDescTermHireSpec.
+func NewPoolDescTermHireSpecPoolDescTermExprSpecSum(v PoolDescTermHireSpec) PoolDescTermExprSpecSum {
+	var s PoolDescTermExprSpecSum
+	s.SetPoolDescTermHireSpec(v)
+	return s
+}
+
+// SetPoolDescTermApplySpec sets PoolDescTermExprSpecSum to PoolDescTermApplySpec.
+func (s *PoolDescTermExprSpecSum) SetPoolDescTermApplySpec(v PoolDescTermApplySpec) {
+	s.Type = PoolDescTermApplySpecPoolDescTermExprSpecSum
+	s.PoolDescTermApplySpec = v
+}
+
+// GetPoolDescTermApplySpec returns PoolDescTermApplySpec and true boolean if PoolDescTermExprSpecSum is PoolDescTermApplySpec.
+func (s PoolDescTermExprSpecSum) GetPoolDescTermApplySpec() (v PoolDescTermApplySpec, ok bool) {
+	if !s.IsPoolDescTermApplySpec() {
+		return v, false
+	}
+	return s.PoolDescTermApplySpec, true
+}
+
+// NewPoolDescTermApplySpecPoolDescTermExprSpecSum returns new PoolDescTermExprSpecSum from PoolDescTermApplySpec.
+func NewPoolDescTermApplySpecPoolDescTermExprSpecSum(v PoolDescTermApplySpec) PoolDescTermExprSpecSum {
+	var s PoolDescTermExprSpecSum
+	s.SetPoolDescTermApplySpec(v)
+	return s
+}
+
+// SetPoolDescTermReleaseSpec sets PoolDescTermExprSpecSum to PoolDescTermReleaseSpec.
+func (s *PoolDescTermExprSpecSum) SetPoolDescTermReleaseSpec(v PoolDescTermReleaseSpec) {
+	s.Type = PoolDescTermReleaseSpecPoolDescTermExprSpecSum
+	s.PoolDescTermReleaseSpec = v
+}
+
+// GetPoolDescTermReleaseSpec returns PoolDescTermReleaseSpec and true boolean if PoolDescTermExprSpecSum is PoolDescTermReleaseSpec.
+func (s PoolDescTermExprSpecSum) GetPoolDescTermReleaseSpec() (v PoolDescTermReleaseSpec, ok bool) {
+	if !s.IsPoolDescTermReleaseSpec() {
+		return v, false
+	}
+	return s.PoolDescTermReleaseSpec, true
+}
+
+// NewPoolDescTermReleaseSpecPoolDescTermExprSpecSum returns new PoolDescTermExprSpecSum from PoolDescTermReleaseSpec.
+func NewPoolDescTermReleaseSpecPoolDescTermExprSpecSum(v PoolDescTermReleaseSpec) PoolDescTermExprSpecSum {
+	var s PoolDescTermExprSpecSum
+	s.SetPoolDescTermReleaseSpec(v)
+	return s
+}
+
+// SetPoolDescTermDetachSpec sets PoolDescTermExprSpecSum to PoolDescTermDetachSpec.
+func (s *PoolDescTermExprSpecSum) SetPoolDescTermDetachSpec(v PoolDescTermDetachSpec) {
+	s.Type = PoolDescTermDetachSpecPoolDescTermExprSpecSum
+	s.PoolDescTermDetachSpec = v
+}
+
+// GetPoolDescTermDetachSpec returns PoolDescTermDetachSpec and true boolean if PoolDescTermExprSpecSum is PoolDescTermDetachSpec.
+func (s PoolDescTermExprSpecSum) GetPoolDescTermDetachSpec() (v PoolDescTermDetachSpec, ok bool) {
+	if !s.IsPoolDescTermDetachSpec() {
+		return v, false
+	}
+	return s.PoolDescTermDetachSpec, true
+}
+
+// NewPoolDescTermDetachSpecPoolDescTermExprSpecSum returns new PoolDescTermExprSpecSum from PoolDescTermDetachSpec.
+func NewPoolDescTermDetachSpecPoolDescTermExprSpecSum(v PoolDescTermDetachSpec) PoolDescTermExprSpecSum {
+	var s PoolDescTermExprSpecSum
+	s.SetPoolDescTermDetachSpec(v)
+	return s
+}
+
+// SetPoolDescTermFireSpec sets PoolDescTermExprSpecSum to PoolDescTermFireSpec.
+func (s *PoolDescTermExprSpecSum) SetPoolDescTermFireSpec(v PoolDescTermFireSpec) {
+	s.Type = PoolDescTermFireSpecPoolDescTermExprSpecSum
+	s.PoolDescTermFireSpec = v
+}
+
+// GetPoolDescTermFireSpec returns PoolDescTermFireSpec and true boolean if PoolDescTermExprSpecSum is PoolDescTermFireSpec.
+func (s PoolDescTermExprSpecSum) GetPoolDescTermFireSpec() (v PoolDescTermFireSpec, ok bool) {
+	if !s.IsPoolDescTermFireSpec() {
+		return v, false
+	}
+	return s.PoolDescTermFireSpec, true
+}
+
+// NewPoolDescTermFireSpecPoolDescTermExprSpecSum returns new PoolDescTermExprSpecSum from PoolDescTermFireSpec.
+func NewPoolDescTermFireSpecPoolDescTermExprSpecSum(v PoolDescTermFireSpec) PoolDescTermExprSpecSum {
+	var s PoolDescTermExprSpecSum
+	s.SetPoolDescTermFireSpec(v)
+	return s
+}
+
+// SetPoolDescTermQuitSpec sets PoolDescTermExprSpecSum to PoolDescTermQuitSpec.
+func (s *PoolDescTermExprSpecSum) SetPoolDescTermQuitSpec(v PoolDescTermQuitSpec) {
+	s.Type = PoolDescTermQuitSpecPoolDescTermExprSpecSum
+	s.PoolDescTermQuitSpec = v
+}
+
+// GetPoolDescTermQuitSpec returns PoolDescTermQuitSpec and true boolean if PoolDescTermExprSpecSum is PoolDescTermQuitSpec.
+func (s PoolDescTermExprSpecSum) GetPoolDescTermQuitSpec() (v PoolDescTermQuitSpec, ok bool) {
+	if !s.IsPoolDescTermQuitSpec() {
+		return v, false
+	}
+	return s.PoolDescTermQuitSpec, true
+}
+
+// NewPoolDescTermQuitSpecPoolDescTermExprSpecSum returns new PoolDescTermExprSpecSum from PoolDescTermQuitSpec.
+func NewPoolDescTermQuitSpecPoolDescTermExprSpecSum(v PoolDescTermQuitSpec) PoolDescTermExprSpecSum {
+	var s PoolDescTermExprSpecSum
+	s.SetPoolDescTermQuitSpec(v)
+	return s
+}
+
+// SetPoolDescTermSpawnSpec sets PoolDescTermExprSpecSum to PoolDescTermSpawnSpec.
+func (s *PoolDescTermExprSpecSum) SetPoolDescTermSpawnSpec(v PoolDescTermSpawnSpec) {
+	s.Type = PoolDescTermSpawnSpecPoolDescTermExprSpecSum
+	s.PoolDescTermSpawnSpec = v
+}
+
+// GetPoolDescTermSpawnSpec returns PoolDescTermSpawnSpec and true boolean if PoolDescTermExprSpecSum is PoolDescTermSpawnSpec.
+func (s PoolDescTermExprSpecSum) GetPoolDescTermSpawnSpec() (v PoolDescTermSpawnSpec, ok bool) {
+	if !s.IsPoolDescTermSpawnSpec() {
+		return v, false
+	}
+	return s.PoolDescTermSpawnSpec, true
+}
+
+// NewPoolDescTermSpawnSpecPoolDescTermExprSpecSum returns new PoolDescTermExprSpecSum from PoolDescTermSpawnSpec.
+func NewPoolDescTermSpawnSpecPoolDescTermExprSpecSum(v PoolDescTermSpawnSpec) PoolDescTermExprSpecSum {
+	var s PoolDescTermExprSpecSum
+	s.SetPoolDescTermSpawnSpec(v)
+	return s
+}
+
+// Ref: #/components/schemas/Pool.Desc.Term.FireSpec
+type PoolDescTermFireSpec struct {
+	CommPh AnySymbol  `json:"comm_ph"`
+	ProcQn AnyUniqsym `json:"proc_qn"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *PoolDescTermFireSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetProcQn returns the value of ProcQn.
+func (s *PoolDescTermFireSpec) GetProcQn() AnyUniqsym {
+	return s.ProcQn
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *PoolDescTermFireSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetProcQn sets the value of ProcQn.
+func (s *PoolDescTermFireSpec) SetProcQn(val AnyUniqsym) {
+	s.ProcQn = val
+}
+
+// Ref: #/components/schemas/Pool.Desc.Term.HireSpec
+type PoolDescTermHireSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ProcQn   AnyUniqsym            `json:"proc_qn"`
+	ContExpr *PoolDescTermExprSpec `json:"cont_expr"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *PoolDescTermHireSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetProcQn returns the value of ProcQn.
+func (s *PoolDescTermHireSpec) GetProcQn() AnyUniqsym {
+	return s.ProcQn
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *PoolDescTermHireSpec) GetContExpr() *PoolDescTermExprSpec {
+	return s.ContExpr
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *PoolDescTermHireSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetProcQn sets the value of ProcQn.
+func (s *PoolDescTermHireSpec) SetProcQn(val AnyUniqsym) {
+	s.ProcQn = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *PoolDescTermHireSpec) SetContExpr(val *PoolDescTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Pool.Desc.Term.QuitSpec
+type PoolDescTermQuitSpec struct {
+	CommPh AnySymbol  `json:"comm_ph"`
+	ProcQn AnyUniqsym `json:"proc_qn"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *PoolDescTermQuitSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetProcQn returns the value of ProcQn.
+func (s *PoolDescTermQuitSpec) GetProcQn() AnyUniqsym {
+	return s.ProcQn
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *PoolDescTermQuitSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetProcQn sets the value of ProcQn.
+func (s *PoolDescTermQuitSpec) SetProcQn(val AnyUniqsym) {
+	s.ProcQn = val
+}
+
+// Ref: #/components/schemas/Pool.Desc.Term.ReleaseSpec
+type PoolDescTermReleaseSpec struct {
+	CommPh AnySymbol `json:"comm_ph"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *PoolDescTermReleaseSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *PoolDescTermReleaseSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// Ref: #/components/schemas/Pool.Desc.Term.SpawnSpec
+type PoolDescTermSpawnSpec struct {
+	ProcQn      AnyUniqsym   `json:"proc_qn"`
+	ProcExecQns []AnyUniqsym `json:"proc_exec_qns"`
+}
+
+// GetProcQn returns the value of ProcQn.
+func (s *PoolDescTermSpawnSpec) GetProcQn() AnyUniqsym {
+	return s.ProcQn
+}
+
+// GetProcExecQns returns the value of ProcExecQns.
+func (s *PoolDescTermSpawnSpec) GetProcExecQns() []AnyUniqsym {
+	return s.ProcExecQns
+}
+
+// SetProcQn sets the value of ProcQn.
+func (s *PoolDescTermSpawnSpec) SetProcQn(val AnyUniqsym) {
+	s.ProcQn = val
+}
+
+// SetProcExecQns sets the value of ProcExecQns.
+func (s *PoolDescTermSpawnSpec) SetProcExecQns(val []AnyUniqsym) {
+	s.ProcExecQns = val
+}
+
+// Ref: #/components/schemas/Pool.Desc.Type.DownSpec
+type PoolDescTypeDownSpec struct {
+	ContExpr *PoolDescTypeExprSpec `json:"cont_expr"`
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *PoolDescTypeDownSpec) GetContExpr() *PoolDescTypeExprSpec {
+	return s.ContExpr
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *PoolDescTypeDownSpec) SetContExpr(val *PoolDescTypeExprSpec) {
+	s.ContExpr = val
+}
+
+// Pool type expression specification. Exactly one variant is serialized inline with its kind
+// discriminator.
+// Ref: #/components/schemas/Pool.Desc.Type.ExprSpec
+type PoolDescTypeExprSpec struct {
+	OneOf PoolDescTypeExprSpecSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *PoolDescTypeExprSpec) GetOneOf() PoolDescTypeExprSpecSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *PoolDescTypeExprSpec) SetOneOf(val PoolDescTypeExprSpecSum) {
+	s.OneOf = val
+}
+
+// PoolDescTypeExprSpecSum represents sum type.
+type PoolDescTypeExprSpecSum struct {
+	// Type selects the active sum variant, switch on this field.
+	Type                 PoolDescTypeExprSpecSumType
+	PoolDescTypeOneSpec  PoolDescTypeOneSpec
+	PoolDescTypeLinkSpec PoolDescTypeLinkSpec
+	PoolDescTypePlusSpec PoolDescTypePlusSpec
+	PoolDescTypeWithSpec PoolDescTypeWithSpec
+	PoolDescTypeUpSpec   PoolDescTypeUpSpec
+	PoolDescTypeDownSpec PoolDescTypeDownSpec
+}
+
+// PoolDescTypeExprSpecSumType is oneOf type of PoolDescTypeExprSpecSum.
+type PoolDescTypeExprSpecSumType string
+
+// Possible values for PoolDescTypeExprSpecSumType.
+const (
+	PoolDescTypeOneSpecPoolDescTypeExprSpecSum  PoolDescTypeExprSpecSumType = "one"
+	PoolDescTypeLinkSpecPoolDescTypeExprSpecSum PoolDescTypeExprSpecSumType = "link"
+	PoolDescTypePlusSpecPoolDescTypeExprSpecSum PoolDescTypeExprSpecSumType = "plus"
+	PoolDescTypeWithSpecPoolDescTypeExprSpecSum PoolDescTypeExprSpecSumType = "with"
+	PoolDescTypeUpSpecPoolDescTypeExprSpecSum   PoolDescTypeExprSpecSumType = "up"
+	PoolDescTypeDownSpecPoolDescTypeExprSpecSum PoolDescTypeExprSpecSumType = "down"
+)
+
+// IsPoolDescTypeOneSpec reports whether PoolDescTypeExprSpecSum is PoolDescTypeOneSpec.
+func (s PoolDescTypeExprSpecSum) IsPoolDescTypeOneSpec() bool {
+	return s.Type == PoolDescTypeOneSpecPoolDescTypeExprSpecSum
+}
+
+// IsPoolDescTypeLinkSpec reports whether PoolDescTypeExprSpecSum is PoolDescTypeLinkSpec.
+func (s PoolDescTypeExprSpecSum) IsPoolDescTypeLinkSpec() bool {
+	return s.Type == PoolDescTypeLinkSpecPoolDescTypeExprSpecSum
+}
+
+// IsPoolDescTypePlusSpec reports whether PoolDescTypeExprSpecSum is PoolDescTypePlusSpec.
+func (s PoolDescTypeExprSpecSum) IsPoolDescTypePlusSpec() bool {
+	return s.Type == PoolDescTypePlusSpecPoolDescTypeExprSpecSum
+}
+
+// IsPoolDescTypeWithSpec reports whether PoolDescTypeExprSpecSum is PoolDescTypeWithSpec.
+func (s PoolDescTypeExprSpecSum) IsPoolDescTypeWithSpec() bool {
+	return s.Type == PoolDescTypeWithSpecPoolDescTypeExprSpecSum
+}
+
+// IsPoolDescTypeUpSpec reports whether PoolDescTypeExprSpecSum is PoolDescTypeUpSpec.
+func (s PoolDescTypeExprSpecSum) IsPoolDescTypeUpSpec() bool {
+	return s.Type == PoolDescTypeUpSpecPoolDescTypeExprSpecSum
+}
+
+// IsPoolDescTypeDownSpec reports whether PoolDescTypeExprSpecSum is PoolDescTypeDownSpec.
+func (s PoolDescTypeExprSpecSum) IsPoolDescTypeDownSpec() bool {
+	return s.Type == PoolDescTypeDownSpecPoolDescTypeExprSpecSum
+}
+
+// SetPoolDescTypeOneSpec sets PoolDescTypeExprSpecSum to PoolDescTypeOneSpec.
+func (s *PoolDescTypeExprSpecSum) SetPoolDescTypeOneSpec(v PoolDescTypeOneSpec) {
+	s.Type = PoolDescTypeOneSpecPoolDescTypeExprSpecSum
+	s.PoolDescTypeOneSpec = v
+}
+
+// GetPoolDescTypeOneSpec returns PoolDescTypeOneSpec and true boolean if PoolDescTypeExprSpecSum is PoolDescTypeOneSpec.
+func (s PoolDescTypeExprSpecSum) GetPoolDescTypeOneSpec() (v PoolDescTypeOneSpec, ok bool) {
+	if !s.IsPoolDescTypeOneSpec() {
+		return v, false
+	}
+	return s.PoolDescTypeOneSpec, true
+}
+
+// NewPoolDescTypeOneSpecPoolDescTypeExprSpecSum returns new PoolDescTypeExprSpecSum from PoolDescTypeOneSpec.
+func NewPoolDescTypeOneSpecPoolDescTypeExprSpecSum(v PoolDescTypeOneSpec) PoolDescTypeExprSpecSum {
+	var s PoolDescTypeExprSpecSum
+	s.SetPoolDescTypeOneSpec(v)
+	return s
+}
+
+// SetPoolDescTypeLinkSpec sets PoolDescTypeExprSpecSum to PoolDescTypeLinkSpec.
+func (s *PoolDescTypeExprSpecSum) SetPoolDescTypeLinkSpec(v PoolDescTypeLinkSpec) {
+	s.Type = PoolDescTypeLinkSpecPoolDescTypeExprSpecSum
+	s.PoolDescTypeLinkSpec = v
+}
+
+// GetPoolDescTypeLinkSpec returns PoolDescTypeLinkSpec and true boolean if PoolDescTypeExprSpecSum is PoolDescTypeLinkSpec.
+func (s PoolDescTypeExprSpecSum) GetPoolDescTypeLinkSpec() (v PoolDescTypeLinkSpec, ok bool) {
+	if !s.IsPoolDescTypeLinkSpec() {
+		return v, false
+	}
+	return s.PoolDescTypeLinkSpec, true
+}
+
+// NewPoolDescTypeLinkSpecPoolDescTypeExprSpecSum returns new PoolDescTypeExprSpecSum from PoolDescTypeLinkSpec.
+func NewPoolDescTypeLinkSpecPoolDescTypeExprSpecSum(v PoolDescTypeLinkSpec) PoolDescTypeExprSpecSum {
+	var s PoolDescTypeExprSpecSum
+	s.SetPoolDescTypeLinkSpec(v)
+	return s
+}
+
+// SetPoolDescTypePlusSpec sets PoolDescTypeExprSpecSum to PoolDescTypePlusSpec.
+func (s *PoolDescTypeExprSpecSum) SetPoolDescTypePlusSpec(v PoolDescTypePlusSpec) {
+	s.Type = PoolDescTypePlusSpecPoolDescTypeExprSpecSum
+	s.PoolDescTypePlusSpec = v
+}
+
+// GetPoolDescTypePlusSpec returns PoolDescTypePlusSpec and true boolean if PoolDescTypeExprSpecSum is PoolDescTypePlusSpec.
+func (s PoolDescTypeExprSpecSum) GetPoolDescTypePlusSpec() (v PoolDescTypePlusSpec, ok bool) {
+	if !s.IsPoolDescTypePlusSpec() {
+		return v, false
+	}
+	return s.PoolDescTypePlusSpec, true
+}
+
+// NewPoolDescTypePlusSpecPoolDescTypeExprSpecSum returns new PoolDescTypeExprSpecSum from PoolDescTypePlusSpec.
+func NewPoolDescTypePlusSpecPoolDescTypeExprSpecSum(v PoolDescTypePlusSpec) PoolDescTypeExprSpecSum {
+	var s PoolDescTypeExprSpecSum
+	s.SetPoolDescTypePlusSpec(v)
+	return s
+}
+
+// SetPoolDescTypeWithSpec sets PoolDescTypeExprSpecSum to PoolDescTypeWithSpec.
+func (s *PoolDescTypeExprSpecSum) SetPoolDescTypeWithSpec(v PoolDescTypeWithSpec) {
+	s.Type = PoolDescTypeWithSpecPoolDescTypeExprSpecSum
+	s.PoolDescTypeWithSpec = v
+}
+
+// GetPoolDescTypeWithSpec returns PoolDescTypeWithSpec and true boolean if PoolDescTypeExprSpecSum is PoolDescTypeWithSpec.
+func (s PoolDescTypeExprSpecSum) GetPoolDescTypeWithSpec() (v PoolDescTypeWithSpec, ok bool) {
+	if !s.IsPoolDescTypeWithSpec() {
+		return v, false
+	}
+	return s.PoolDescTypeWithSpec, true
+}
+
+// NewPoolDescTypeWithSpecPoolDescTypeExprSpecSum returns new PoolDescTypeExprSpecSum from PoolDescTypeWithSpec.
+func NewPoolDescTypeWithSpecPoolDescTypeExprSpecSum(v PoolDescTypeWithSpec) PoolDescTypeExprSpecSum {
+	var s PoolDescTypeExprSpecSum
+	s.SetPoolDescTypeWithSpec(v)
+	return s
+}
+
+// SetPoolDescTypeUpSpec sets PoolDescTypeExprSpecSum to PoolDescTypeUpSpec.
+func (s *PoolDescTypeExprSpecSum) SetPoolDescTypeUpSpec(v PoolDescTypeUpSpec) {
+	s.Type = PoolDescTypeUpSpecPoolDescTypeExprSpecSum
+	s.PoolDescTypeUpSpec = v
+}
+
+// GetPoolDescTypeUpSpec returns PoolDescTypeUpSpec and true boolean if PoolDescTypeExprSpecSum is PoolDescTypeUpSpec.
+func (s PoolDescTypeExprSpecSum) GetPoolDescTypeUpSpec() (v PoolDescTypeUpSpec, ok bool) {
+	if !s.IsPoolDescTypeUpSpec() {
+		return v, false
+	}
+	return s.PoolDescTypeUpSpec, true
+}
+
+// NewPoolDescTypeUpSpecPoolDescTypeExprSpecSum returns new PoolDescTypeExprSpecSum from PoolDescTypeUpSpec.
+func NewPoolDescTypeUpSpecPoolDescTypeExprSpecSum(v PoolDescTypeUpSpec) PoolDescTypeExprSpecSum {
+	var s PoolDescTypeExprSpecSum
+	s.SetPoolDescTypeUpSpec(v)
+	return s
+}
+
+// SetPoolDescTypeDownSpec sets PoolDescTypeExprSpecSum to PoolDescTypeDownSpec.
+func (s *PoolDescTypeExprSpecSum) SetPoolDescTypeDownSpec(v PoolDescTypeDownSpec) {
+	s.Type = PoolDescTypeDownSpecPoolDescTypeExprSpecSum
+	s.PoolDescTypeDownSpec = v
+}
+
+// GetPoolDescTypeDownSpec returns PoolDescTypeDownSpec and true boolean if PoolDescTypeExprSpecSum is PoolDescTypeDownSpec.
+func (s PoolDescTypeExprSpecSum) GetPoolDescTypeDownSpec() (v PoolDescTypeDownSpec, ok bool) {
+	if !s.IsPoolDescTypeDownSpec() {
+		return v, false
+	}
+	return s.PoolDescTypeDownSpec, true
+}
+
+// NewPoolDescTypeDownSpecPoolDescTypeExprSpecSum returns new PoolDescTypeExprSpecSum from PoolDescTypeDownSpec.
+func NewPoolDescTypeDownSpecPoolDescTypeExprSpecSum(v PoolDescTypeDownSpec) PoolDescTypeExprSpecSum {
+	var s PoolDescTypeExprSpecSum
+	s.SetPoolDescTypeDownSpec(v)
+	return s
+}
+
+// Ref: #/components/schemas/Pool.Desc.Type.LinkSpec
+type PoolDescTypeLinkSpec struct {
+	TypeQn AnyUniqsym `json:"type_qn"`
+}
+
+// GetTypeQn returns the value of TypeQn.
+func (s *PoolDescTypeLinkSpec) GetTypeQn() AnyUniqsym {
+	return s.TypeQn
+}
+
+// SetTypeQn sets the value of TypeQn.
+func (s *PoolDescTypeLinkSpec) SetTypeQn(val AnyUniqsym) {
+	s.TypeQn = val
+}
+
+// Ref: #/components/schemas/Pool.Desc.Type.OneSpec
+type PoolDescTypeOneSpec struct{}
+
+// Ref: #/components/schemas/Pool.Desc.Type.PlusSpec
+type PoolDescTypePlusSpec struct {
+	ProcQns  []AnyUniqsym          `json:"proc_qns"`
+	ContExpr *PoolDescTypeExprSpec `json:"cont_expr"`
+}
+
+// GetProcQns returns the value of ProcQns.
+func (s *PoolDescTypePlusSpec) GetProcQns() []AnyUniqsym {
+	return s.ProcQns
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *PoolDescTypePlusSpec) GetContExpr() *PoolDescTypeExprSpec {
+	return s.ContExpr
+}
+
+// SetProcQns sets the value of ProcQns.
+func (s *PoolDescTypePlusSpec) SetProcQns(val []AnyUniqsym) {
+	s.ProcQns = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *PoolDescTypePlusSpec) SetContExpr(val *PoolDescTypeExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Pool.Desc.Type.UpSpec
+type PoolDescTypeUpSpec struct {
+	ContExpr *PoolDescTypeExprSpec `json:"cont_expr"`
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *PoolDescTypeUpSpec) GetContExpr() *PoolDescTypeExprSpec {
+	return s.ContExpr
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *PoolDescTypeUpSpec) SetContExpr(val *PoolDescTypeExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Pool.Desc.Type.WithSpec
+type PoolDescTypeWithSpec struct {
+	ProcQns  []AnyUniqsym          `json:"proc_qns"`
+	ContExpr *PoolDescTypeExprSpec `json:"cont_expr"`
+}
+
+// GetProcQns returns the value of ProcQns.
+func (s *PoolDescTypeWithSpec) GetProcQns() []AnyUniqsym {
+	return s.ProcQns
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *PoolDescTypeWithSpec) GetContExpr() *PoolDescTypeExprSpec {
+	return s.ContExpr
+}
+
+// SetProcQns sets the value of ProcQns.
+func (s *PoolDescTypeWithSpec) SetProcQns(val []AnyUniqsym) {
+	s.ProcQns = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *PoolDescTypeWithSpec) SetContExpr(val *PoolDescTypeExprSpec) {
+	s.ContExpr = val
+}
+
+// A process execution step carries an execution-scoped expression.
 // Ref: #/components/schemas/Pool.Exec.StepSpec
 type PoolExecStepSpec struct {
-	RootRef  AnyExecRootRef    `json:"root_ref"`
-	PoolExpr *PoolTermExprSpec `json:"pool_expr"`
+	RootRef  AnyExecRootRef        `json:"root_ref"`
+	PoolExpr *PoolExecTermExprSpec `json:"pool_expr"`
 }
 
 // GetRootRef returns the value of RootRef.
@@ -1123,7 +2204,7 @@ func (s *PoolExecStepSpec) GetRootRef() AnyExecRootRef {
 }
 
 // GetPoolExpr returns the value of PoolExpr.
-func (s *PoolExecStepSpec) GetPoolExpr() *PoolTermExprSpec {
+func (s *PoolExecStepSpec) GetPoolExpr() *PoolExecTermExprSpec {
 	return s.PoolExpr
 }
 
@@ -1133,1121 +2214,606 @@ func (s *PoolExecStepSpec) SetRootRef(val AnyExecRootRef) {
 }
 
 // SetPoolExpr sets the value of PoolExpr.
-func (s *PoolExecStepSpec) SetPoolExpr(val *PoolTermExprSpec) {
+func (s *PoolExecStepSpec) SetPoolExpr(val *PoolExecTermExprSpec) {
 	s.PoolExpr = val
 }
 
-// Ref: #/components/schemas/Pool.Term.AcceptSpec
-type PoolTermAcceptSpec struct {
-	CommPh   AnySymbol         `json:"comm_ph"`
-	ContExpr *PoolTermExprSpec `json:"cont_expr"`
+// Ref: #/components/schemas/Pool.Exec.Term.AcceptSpec
+type PoolExecTermAcceptSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ContExpr *PoolExecTermExprSpec `json:"cont_expr"`
 }
 
 // GetCommPh returns the value of CommPh.
-func (s *PoolTermAcceptSpec) GetCommPh() AnySymbol {
+func (s *PoolExecTermAcceptSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
 // GetContExpr returns the value of ContExpr.
-func (s *PoolTermAcceptSpec) GetContExpr() *PoolTermExprSpec {
+func (s *PoolExecTermAcceptSpec) GetContExpr() *PoolExecTermExprSpec {
 	return s.ContExpr
 }
 
 // SetCommPh sets the value of CommPh.
-func (s *PoolTermAcceptSpec) SetCommPh(val AnySymbol) {
+func (s *PoolExecTermAcceptSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
 // SetContExpr sets the value of ContExpr.
-func (s *PoolTermAcceptSpec) SetContExpr(val *PoolTermExprSpec) {
+func (s *PoolExecTermAcceptSpec) SetContExpr(val *PoolExecTermExprSpec) {
 	s.ContExpr = val
 }
 
-// Ref: #/components/schemas/Pool.Term.AcquireSpec
-type PoolTermAcquireSpec struct {
-	CommPh   AnySymbol         `json:"comm_ph"`
-	ContExpr *PoolTermExprSpec `json:"cont_expr"`
+// Ref: #/components/schemas/Pool.Exec.Term.AcquireSpec
+type PoolExecTermAcquireSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ContExpr *PoolExecTermExprSpec `json:"cont_expr"`
 }
 
 // GetCommPh returns the value of CommPh.
-func (s *PoolTermAcquireSpec) GetCommPh() AnySymbol {
+func (s *PoolExecTermAcquireSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
 // GetContExpr returns the value of ContExpr.
-func (s *PoolTermAcquireSpec) GetContExpr() *PoolTermExprSpec {
+func (s *PoolExecTermAcquireSpec) GetContExpr() *PoolExecTermExprSpec {
 	return s.ContExpr
 }
 
 // SetCommPh sets the value of CommPh.
-func (s *PoolTermAcquireSpec) SetCommPh(val AnySymbol) {
+func (s *PoolExecTermAcquireSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
 // SetContExpr sets the value of ContExpr.
-func (s *PoolTermAcquireSpec) SetContExpr(val *PoolTermExprSpec) {
+func (s *PoolExecTermAcquireSpec) SetContExpr(val *PoolExecTermExprSpec) {
 	s.ContExpr = val
 }
 
-// Ref: #/components/schemas/Pool.Term.ApplySpec
-type PoolTermApplySpec struct {
-	CommPh   AnySymbol         `json:"comm_ph"`
-	ProcQn   AnyUniqsym        `json:"proc_qn"`
-	ContExpr *PoolTermExprSpec `json:"cont_expr"`
+// Ref: #/components/schemas/Pool.Exec.Term.ApplySpec
+type PoolExecTermApplySpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ProcQn   AnyUniqsym            `json:"proc_qn"`
+	ContExpr *PoolExecTermExprSpec `json:"cont_expr"`
 }
 
 // GetCommPh returns the value of CommPh.
-func (s *PoolTermApplySpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetProcQn returns the value of ProcQn.
-func (s *PoolTermApplySpec) GetProcQn() AnyUniqsym {
-	return s.ProcQn
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *PoolTermApplySpec) GetContExpr() *PoolTermExprSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *PoolTermApplySpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetProcQn sets the value of ProcQn.
-func (s *PoolTermApplySpec) SetProcQn(val AnyUniqsym) {
-	s.ProcQn = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *PoolTermApplySpec) SetContExpr(val *PoolTermExprSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Pool.Term.DecSnap
-type PoolTermDecSnap struct {
-	TermID  AnyIdentity     `json:"term_id"`
-	DescPtr AnyDescRootPtr  `json:"desc_ptr"`
-	Spec    PoolTermDecSpec `json:"spec"`
-}
-
-// GetTermID returns the value of TermID.
-func (s *PoolTermDecSnap) GetTermID() AnyIdentity {
-	return s.TermID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *PoolTermDecSnap) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// GetSpec returns the value of Spec.
-func (s *PoolTermDecSnap) GetSpec() PoolTermDecSpec {
-	return s.Spec
-}
-
-// SetTermID sets the value of TermID.
-func (s *PoolTermDecSnap) SetTermID(val AnyIdentity) {
-	s.TermID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *PoolTermDecSnap) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
-// SetSpec sets the value of Spec.
-func (s *PoolTermDecSnap) SetSpec(val PoolTermDecSpec) {
-	s.Spec = val
-}
-
-// Ref: #/components/schemas/Pool.Term.DecSpec
-type PoolTermDecSpec struct {
-	TermName  AnySymbol        `json:"term_name"`
-	LiabVar   AnyTermVarSpec   `json:"liab_var"`
-	AssetVars []AnyTermVarSpec `json:"asset_vars"`
-}
-
-// GetTermName returns the value of TermName.
-func (s *PoolTermDecSpec) GetTermName() AnySymbol {
-	return s.TermName
-}
-
-// GetLiabVar returns the value of LiabVar.
-func (s *PoolTermDecSpec) GetLiabVar() AnyTermVarSpec {
-	return s.LiabVar
-}
-
-// GetAssetVars returns the value of AssetVars.
-func (s *PoolTermDecSpec) GetAssetVars() []AnyTermVarSpec {
-	return s.AssetVars
-}
-
-// SetTermName sets the value of TermName.
-func (s *PoolTermDecSpec) SetTermName(val AnySymbol) {
-	s.TermName = val
-}
-
-// SetLiabVar sets the value of LiabVar.
-func (s *PoolTermDecSpec) SetLiabVar(val AnyTermVarSpec) {
-	s.LiabVar = val
-}
-
-// SetAssetVars sets the value of AssetVars.
-func (s *PoolTermDecSpec) SetAssetVars(val []AnyTermVarSpec) {
-	s.AssetVars = val
-}
-
-// Ref: #/components/schemas/Pool.Term.DefAcceptSpec
-type PoolTermDefAcceptSpec struct {
-	CommPh   AnySymbol        `json:"comm_ph"`
-	ContExpr *PoolTermDefSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *PoolTermDefAcceptSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *PoolTermDefAcceptSpec) GetContExpr() *PoolTermDefSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *PoolTermDefAcceptSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *PoolTermDefAcceptSpec) SetContExpr(val *PoolTermDefSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Pool.Term.DefAcquireSpec
-type PoolTermDefAcquireSpec struct {
-	CommPh   AnySymbol        `json:"comm_ph"`
-	ContExpr *PoolTermDefSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *PoolTermDefAcquireSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *PoolTermDefAcquireSpec) GetContExpr() *PoolTermDefSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *PoolTermDefAcquireSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *PoolTermDefAcquireSpec) SetContExpr(val *PoolTermDefSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Pool.Term.DefApplySpec
-type PoolTermDefApplySpec struct {
-	CommPh   AnySymbol        `json:"comm_ph"`
-	ProcQn   AnyUniqsym       `json:"proc_qn"`
-	ContExpr *PoolTermDefSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *PoolTermDefApplySpec) GetCommPh() AnySymbol {
+func (s *PoolExecTermApplySpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
 // GetProcQn returns the value of ProcQn.
-func (s *PoolTermDefApplySpec) GetProcQn() AnyUniqsym {
+func (s *PoolExecTermApplySpec) GetProcQn() AnyUniqsym {
 	return s.ProcQn
 }
 
 // GetContExpr returns the value of ContExpr.
-func (s *PoolTermDefApplySpec) GetContExpr() *PoolTermDefSpec {
+func (s *PoolExecTermApplySpec) GetContExpr() *PoolExecTermExprSpec {
 	return s.ContExpr
 }
 
 // SetCommPh sets the value of CommPh.
-func (s *PoolTermDefApplySpec) SetCommPh(val AnySymbol) {
+func (s *PoolExecTermApplySpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
 // SetProcQn sets the value of ProcQn.
-func (s *PoolTermDefApplySpec) SetProcQn(val AnyUniqsym) {
+func (s *PoolExecTermApplySpec) SetProcQn(val AnyUniqsym) {
 	s.ProcQn = val
 }
 
 // SetContExpr sets the value of ContExpr.
-func (s *PoolTermDefApplySpec) SetContExpr(val *PoolTermDefSpec) {
+func (s *PoolExecTermApplySpec) SetContExpr(val *PoolExecTermExprSpec) {
 	s.ContExpr = val
 }
 
-// Ref: #/components/schemas/Pool.Term.DefDetachSpec
-type PoolTermDefDetachSpec struct {
+// Ref: #/components/schemas/Pool.Exec.Term.DetachSpec
+type PoolExecTermDetachSpec struct {
 	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // GetCommPh returns the value of CommPh.
-func (s *PoolTermDefDetachSpec) GetCommPh() AnySymbol {
+func (s *PoolExecTermDetachSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
 // SetCommPh sets the value of CommPh.
-func (s *PoolTermDefDetachSpec) SetCommPh(val AnySymbol) {
+func (s *PoolExecTermDetachSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
-// Ref: #/components/schemas/Pool.Term.DefFireSpec
-type PoolTermDefFireSpec struct {
-	CommPh AnySymbol  `json:"comm_ph"`
-	ProcQn AnyUniqsym `json:"proc_qn"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *PoolTermDefFireSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetProcQn returns the value of ProcQn.
-func (s *PoolTermDefFireSpec) GetProcQn() AnyUniqsym {
-	return s.ProcQn
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *PoolTermDefFireSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetProcQn sets the value of ProcQn.
-func (s *PoolTermDefFireSpec) SetProcQn(val AnyUniqsym) {
-	s.ProcQn = val
-}
-
-// Ref: #/components/schemas/Pool.Term.DefHireSpec
-type PoolTermDefHireSpec struct {
-	CommPh   AnySymbol        `json:"comm_ph"`
-	ProcQn   AnyUniqsym       `json:"proc_qn"`
-	ContExpr *PoolTermDefSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *PoolTermDefHireSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetProcQn returns the value of ProcQn.
-func (s *PoolTermDefHireSpec) GetProcQn() AnyUniqsym {
-	return s.ProcQn
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *PoolTermDefHireSpec) GetContExpr() *PoolTermDefSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *PoolTermDefHireSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetProcQn sets the value of ProcQn.
-func (s *PoolTermDefHireSpec) SetProcQn(val AnyUniqsym) {
-	s.ProcQn = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *PoolTermDefHireSpec) SetContExpr(val *PoolTermDefSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Pool.Term.DefQuitSpec
-type PoolTermDefQuitSpec struct {
-	CommPh AnySymbol  `json:"comm_ph"`
-	ProcQn AnyUniqsym `json:"proc_qn"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *PoolTermDefQuitSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetProcQn returns the value of ProcQn.
-func (s *PoolTermDefQuitSpec) GetProcQn() AnyUniqsym {
-	return s.ProcQn
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *PoolTermDefQuitSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetProcQn sets the value of ProcQn.
-func (s *PoolTermDefQuitSpec) SetProcQn(val AnyUniqsym) {
-	s.ProcQn = val
-}
-
-// Ref: #/components/schemas/Pool.Term.DefReleaseSpec
-type PoolTermDefReleaseSpec struct {
-	CommPh AnySymbol `json:"comm_ph"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *PoolTermDefReleaseSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *PoolTermDefReleaseSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// Ref: #/components/schemas/Pool.Term.DefSpawnSpec
-type PoolTermDefSpawnSpec struct {
-	ProcQn      AnyUniqsym   `json:"proc_qn"`
-	ProcExecQns []AnyUniqsym `json:"proc_exec_qns"`
-}
-
-// GetProcQn returns the value of ProcQn.
-func (s *PoolTermDefSpawnSpec) GetProcQn() AnyUniqsym {
-	return s.ProcQn
-}
-
-// GetProcExecQns returns the value of ProcExecQns.
-func (s *PoolTermDefSpawnSpec) GetProcExecQns() []AnyUniqsym {
-	return s.ProcExecQns
-}
-
-// SetProcQn sets the value of ProcQn.
-func (s *PoolTermDefSpawnSpec) SetProcQn(val AnyUniqsym) {
-	s.ProcQn = val
-}
-
-// SetProcExecQns sets the value of ProcExecQns.
-func (s *PoolTermDefSpawnSpec) SetProcExecQns(val []AnyUniqsym) {
-	s.ProcExecQns = val
-}
-
-// Declarative pool term Definition persisted independently from execution expressions.
-// Ref: #/components/schemas/Pool.Term.DefSpec
-type PoolTermDefSpec struct {
-	OneOf PoolTermDefSpecSum
-}
-
-// GetOneOf returns the value of OneOf.
-func (s *PoolTermDefSpec) GetOneOf() PoolTermDefSpecSum {
-	return s.OneOf
-}
-
-// SetOneOf sets the value of OneOf.
-func (s *PoolTermDefSpec) SetOneOf(val PoolTermDefSpecSum) {
-	s.OneOf = val
-}
-
-// PoolTermDefSpecSum represents sum type.
-type PoolTermDefSpecSum struct {
-	// Type selects the active sum variant, switch on this field.
-	Type                   PoolTermDefSpecSumType
-	PoolTermDefAcquireSpec PoolTermDefAcquireSpec
-	PoolTermDefAcceptSpec  PoolTermDefAcceptSpec
-	PoolTermDefHireSpec    PoolTermDefHireSpec
-	PoolTermDefApplySpec   PoolTermDefApplySpec
-	PoolTermDefReleaseSpec PoolTermDefReleaseSpec
-	PoolTermDefDetachSpec  PoolTermDefDetachSpec
-	PoolTermDefFireSpec    PoolTermDefFireSpec
-	PoolTermDefQuitSpec    PoolTermDefQuitSpec
-	PoolTermDefSpawnSpec   PoolTermDefSpawnSpec
-}
-
-// PoolTermDefSpecSumType is oneOf type of PoolTermDefSpecSum.
-type PoolTermDefSpecSumType string
-
-// Possible values for PoolTermDefSpecSumType.
-const (
-	PoolTermDefAcquireSpecPoolTermDefSpecSum PoolTermDefSpecSumType = "acquire"
-	PoolTermDefAcceptSpecPoolTermDefSpecSum  PoolTermDefSpecSumType = "accept"
-	PoolTermDefHireSpecPoolTermDefSpecSum    PoolTermDefSpecSumType = "hire"
-	PoolTermDefApplySpecPoolTermDefSpecSum   PoolTermDefSpecSumType = "apply"
-	PoolTermDefReleaseSpecPoolTermDefSpecSum PoolTermDefSpecSumType = "release"
-	PoolTermDefDetachSpecPoolTermDefSpecSum  PoolTermDefSpecSumType = "detach"
-	PoolTermDefFireSpecPoolTermDefSpecSum    PoolTermDefSpecSumType = "fire"
-	PoolTermDefQuitSpecPoolTermDefSpecSum    PoolTermDefSpecSumType = "quit"
-	PoolTermDefSpawnSpecPoolTermDefSpecSum   PoolTermDefSpecSumType = "spawn"
-)
-
-// IsPoolTermDefAcquireSpec reports whether PoolTermDefSpecSum is PoolTermDefAcquireSpec.
-func (s PoolTermDefSpecSum) IsPoolTermDefAcquireSpec() bool {
-	return s.Type == PoolTermDefAcquireSpecPoolTermDefSpecSum
-}
-
-// IsPoolTermDefAcceptSpec reports whether PoolTermDefSpecSum is PoolTermDefAcceptSpec.
-func (s PoolTermDefSpecSum) IsPoolTermDefAcceptSpec() bool {
-	return s.Type == PoolTermDefAcceptSpecPoolTermDefSpecSum
-}
-
-// IsPoolTermDefHireSpec reports whether PoolTermDefSpecSum is PoolTermDefHireSpec.
-func (s PoolTermDefSpecSum) IsPoolTermDefHireSpec() bool {
-	return s.Type == PoolTermDefHireSpecPoolTermDefSpecSum
-}
-
-// IsPoolTermDefApplySpec reports whether PoolTermDefSpecSum is PoolTermDefApplySpec.
-func (s PoolTermDefSpecSum) IsPoolTermDefApplySpec() bool {
-	return s.Type == PoolTermDefApplySpecPoolTermDefSpecSum
-}
-
-// IsPoolTermDefReleaseSpec reports whether PoolTermDefSpecSum is PoolTermDefReleaseSpec.
-func (s PoolTermDefSpecSum) IsPoolTermDefReleaseSpec() bool {
-	return s.Type == PoolTermDefReleaseSpecPoolTermDefSpecSum
-}
-
-// IsPoolTermDefDetachSpec reports whether PoolTermDefSpecSum is PoolTermDefDetachSpec.
-func (s PoolTermDefSpecSum) IsPoolTermDefDetachSpec() bool {
-	return s.Type == PoolTermDefDetachSpecPoolTermDefSpecSum
-}
-
-// IsPoolTermDefFireSpec reports whether PoolTermDefSpecSum is PoolTermDefFireSpec.
-func (s PoolTermDefSpecSum) IsPoolTermDefFireSpec() bool {
-	return s.Type == PoolTermDefFireSpecPoolTermDefSpecSum
-}
-
-// IsPoolTermDefQuitSpec reports whether PoolTermDefSpecSum is PoolTermDefQuitSpec.
-func (s PoolTermDefSpecSum) IsPoolTermDefQuitSpec() bool {
-	return s.Type == PoolTermDefQuitSpecPoolTermDefSpecSum
-}
-
-// IsPoolTermDefSpawnSpec reports whether PoolTermDefSpecSum is PoolTermDefSpawnSpec.
-func (s PoolTermDefSpecSum) IsPoolTermDefSpawnSpec() bool {
-	return s.Type == PoolTermDefSpawnSpecPoolTermDefSpecSum
-}
-
-// SetPoolTermDefAcquireSpec sets PoolTermDefSpecSum to PoolTermDefAcquireSpec.
-func (s *PoolTermDefSpecSum) SetPoolTermDefAcquireSpec(v PoolTermDefAcquireSpec) {
-	s.Type = PoolTermDefAcquireSpecPoolTermDefSpecSum
-	s.PoolTermDefAcquireSpec = v
-}
-
-// GetPoolTermDefAcquireSpec returns PoolTermDefAcquireSpec and true boolean if PoolTermDefSpecSum is PoolTermDefAcquireSpec.
-func (s PoolTermDefSpecSum) GetPoolTermDefAcquireSpec() (v PoolTermDefAcquireSpec, ok bool) {
-	if !s.IsPoolTermDefAcquireSpec() {
-		return v, false
-	}
-	return s.PoolTermDefAcquireSpec, true
-}
-
-// NewPoolTermDefAcquireSpecPoolTermDefSpecSum returns new PoolTermDefSpecSum from PoolTermDefAcquireSpec.
-func NewPoolTermDefAcquireSpecPoolTermDefSpecSum(v PoolTermDefAcquireSpec) PoolTermDefSpecSum {
-	var s PoolTermDefSpecSum
-	s.SetPoolTermDefAcquireSpec(v)
-	return s
-}
-
-// SetPoolTermDefAcceptSpec sets PoolTermDefSpecSum to PoolTermDefAcceptSpec.
-func (s *PoolTermDefSpecSum) SetPoolTermDefAcceptSpec(v PoolTermDefAcceptSpec) {
-	s.Type = PoolTermDefAcceptSpecPoolTermDefSpecSum
-	s.PoolTermDefAcceptSpec = v
-}
-
-// GetPoolTermDefAcceptSpec returns PoolTermDefAcceptSpec and true boolean if PoolTermDefSpecSum is PoolTermDefAcceptSpec.
-func (s PoolTermDefSpecSum) GetPoolTermDefAcceptSpec() (v PoolTermDefAcceptSpec, ok bool) {
-	if !s.IsPoolTermDefAcceptSpec() {
-		return v, false
-	}
-	return s.PoolTermDefAcceptSpec, true
-}
-
-// NewPoolTermDefAcceptSpecPoolTermDefSpecSum returns new PoolTermDefSpecSum from PoolTermDefAcceptSpec.
-func NewPoolTermDefAcceptSpecPoolTermDefSpecSum(v PoolTermDefAcceptSpec) PoolTermDefSpecSum {
-	var s PoolTermDefSpecSum
-	s.SetPoolTermDefAcceptSpec(v)
-	return s
-}
-
-// SetPoolTermDefHireSpec sets PoolTermDefSpecSum to PoolTermDefHireSpec.
-func (s *PoolTermDefSpecSum) SetPoolTermDefHireSpec(v PoolTermDefHireSpec) {
-	s.Type = PoolTermDefHireSpecPoolTermDefSpecSum
-	s.PoolTermDefHireSpec = v
-}
-
-// GetPoolTermDefHireSpec returns PoolTermDefHireSpec and true boolean if PoolTermDefSpecSum is PoolTermDefHireSpec.
-func (s PoolTermDefSpecSum) GetPoolTermDefHireSpec() (v PoolTermDefHireSpec, ok bool) {
-	if !s.IsPoolTermDefHireSpec() {
-		return v, false
-	}
-	return s.PoolTermDefHireSpec, true
-}
-
-// NewPoolTermDefHireSpecPoolTermDefSpecSum returns new PoolTermDefSpecSum from PoolTermDefHireSpec.
-func NewPoolTermDefHireSpecPoolTermDefSpecSum(v PoolTermDefHireSpec) PoolTermDefSpecSum {
-	var s PoolTermDefSpecSum
-	s.SetPoolTermDefHireSpec(v)
-	return s
-}
-
-// SetPoolTermDefApplySpec sets PoolTermDefSpecSum to PoolTermDefApplySpec.
-func (s *PoolTermDefSpecSum) SetPoolTermDefApplySpec(v PoolTermDefApplySpec) {
-	s.Type = PoolTermDefApplySpecPoolTermDefSpecSum
-	s.PoolTermDefApplySpec = v
-}
-
-// GetPoolTermDefApplySpec returns PoolTermDefApplySpec and true boolean if PoolTermDefSpecSum is PoolTermDefApplySpec.
-func (s PoolTermDefSpecSum) GetPoolTermDefApplySpec() (v PoolTermDefApplySpec, ok bool) {
-	if !s.IsPoolTermDefApplySpec() {
-		return v, false
-	}
-	return s.PoolTermDefApplySpec, true
-}
-
-// NewPoolTermDefApplySpecPoolTermDefSpecSum returns new PoolTermDefSpecSum from PoolTermDefApplySpec.
-func NewPoolTermDefApplySpecPoolTermDefSpecSum(v PoolTermDefApplySpec) PoolTermDefSpecSum {
-	var s PoolTermDefSpecSum
-	s.SetPoolTermDefApplySpec(v)
-	return s
-}
-
-// SetPoolTermDefReleaseSpec sets PoolTermDefSpecSum to PoolTermDefReleaseSpec.
-func (s *PoolTermDefSpecSum) SetPoolTermDefReleaseSpec(v PoolTermDefReleaseSpec) {
-	s.Type = PoolTermDefReleaseSpecPoolTermDefSpecSum
-	s.PoolTermDefReleaseSpec = v
-}
-
-// GetPoolTermDefReleaseSpec returns PoolTermDefReleaseSpec and true boolean if PoolTermDefSpecSum is PoolTermDefReleaseSpec.
-func (s PoolTermDefSpecSum) GetPoolTermDefReleaseSpec() (v PoolTermDefReleaseSpec, ok bool) {
-	if !s.IsPoolTermDefReleaseSpec() {
-		return v, false
-	}
-	return s.PoolTermDefReleaseSpec, true
-}
-
-// NewPoolTermDefReleaseSpecPoolTermDefSpecSum returns new PoolTermDefSpecSum from PoolTermDefReleaseSpec.
-func NewPoolTermDefReleaseSpecPoolTermDefSpecSum(v PoolTermDefReleaseSpec) PoolTermDefSpecSum {
-	var s PoolTermDefSpecSum
-	s.SetPoolTermDefReleaseSpec(v)
-	return s
-}
-
-// SetPoolTermDefDetachSpec sets PoolTermDefSpecSum to PoolTermDefDetachSpec.
-func (s *PoolTermDefSpecSum) SetPoolTermDefDetachSpec(v PoolTermDefDetachSpec) {
-	s.Type = PoolTermDefDetachSpecPoolTermDefSpecSum
-	s.PoolTermDefDetachSpec = v
-}
-
-// GetPoolTermDefDetachSpec returns PoolTermDefDetachSpec and true boolean if PoolTermDefSpecSum is PoolTermDefDetachSpec.
-func (s PoolTermDefSpecSum) GetPoolTermDefDetachSpec() (v PoolTermDefDetachSpec, ok bool) {
-	if !s.IsPoolTermDefDetachSpec() {
-		return v, false
-	}
-	return s.PoolTermDefDetachSpec, true
-}
-
-// NewPoolTermDefDetachSpecPoolTermDefSpecSum returns new PoolTermDefSpecSum from PoolTermDefDetachSpec.
-func NewPoolTermDefDetachSpecPoolTermDefSpecSum(v PoolTermDefDetachSpec) PoolTermDefSpecSum {
-	var s PoolTermDefSpecSum
-	s.SetPoolTermDefDetachSpec(v)
-	return s
-}
-
-// SetPoolTermDefFireSpec sets PoolTermDefSpecSum to PoolTermDefFireSpec.
-func (s *PoolTermDefSpecSum) SetPoolTermDefFireSpec(v PoolTermDefFireSpec) {
-	s.Type = PoolTermDefFireSpecPoolTermDefSpecSum
-	s.PoolTermDefFireSpec = v
-}
-
-// GetPoolTermDefFireSpec returns PoolTermDefFireSpec and true boolean if PoolTermDefSpecSum is PoolTermDefFireSpec.
-func (s PoolTermDefSpecSum) GetPoolTermDefFireSpec() (v PoolTermDefFireSpec, ok bool) {
-	if !s.IsPoolTermDefFireSpec() {
-		return v, false
-	}
-	return s.PoolTermDefFireSpec, true
-}
-
-// NewPoolTermDefFireSpecPoolTermDefSpecSum returns new PoolTermDefSpecSum from PoolTermDefFireSpec.
-func NewPoolTermDefFireSpecPoolTermDefSpecSum(v PoolTermDefFireSpec) PoolTermDefSpecSum {
-	var s PoolTermDefSpecSum
-	s.SetPoolTermDefFireSpec(v)
-	return s
-}
-
-// SetPoolTermDefQuitSpec sets PoolTermDefSpecSum to PoolTermDefQuitSpec.
-func (s *PoolTermDefSpecSum) SetPoolTermDefQuitSpec(v PoolTermDefQuitSpec) {
-	s.Type = PoolTermDefQuitSpecPoolTermDefSpecSum
-	s.PoolTermDefQuitSpec = v
-}
-
-// GetPoolTermDefQuitSpec returns PoolTermDefQuitSpec and true boolean if PoolTermDefSpecSum is PoolTermDefQuitSpec.
-func (s PoolTermDefSpecSum) GetPoolTermDefQuitSpec() (v PoolTermDefQuitSpec, ok bool) {
-	if !s.IsPoolTermDefQuitSpec() {
-		return v, false
-	}
-	return s.PoolTermDefQuitSpec, true
-}
-
-// NewPoolTermDefQuitSpecPoolTermDefSpecSum returns new PoolTermDefSpecSum from PoolTermDefQuitSpec.
-func NewPoolTermDefQuitSpecPoolTermDefSpecSum(v PoolTermDefQuitSpec) PoolTermDefSpecSum {
-	var s PoolTermDefSpecSum
-	s.SetPoolTermDefQuitSpec(v)
-	return s
-}
-
-// SetPoolTermDefSpawnSpec sets PoolTermDefSpecSum to PoolTermDefSpawnSpec.
-func (s *PoolTermDefSpecSum) SetPoolTermDefSpawnSpec(v PoolTermDefSpawnSpec) {
-	s.Type = PoolTermDefSpawnSpecPoolTermDefSpecSum
-	s.PoolTermDefSpawnSpec = v
-}
-
-// GetPoolTermDefSpawnSpec returns PoolTermDefSpawnSpec and true boolean if PoolTermDefSpecSum is PoolTermDefSpawnSpec.
-func (s PoolTermDefSpecSum) GetPoolTermDefSpawnSpec() (v PoolTermDefSpawnSpec, ok bool) {
-	if !s.IsPoolTermDefSpawnSpec() {
-		return v, false
-	}
-	return s.PoolTermDefSpawnSpec, true
-}
-
-// NewPoolTermDefSpawnSpecPoolTermDefSpecSum returns new PoolTermDefSpecSum from PoolTermDefSpawnSpec.
-func NewPoolTermDefSpawnSpecPoolTermDefSpecSum(v PoolTermDefSpawnSpec) PoolTermDefSpecSum {
-	var s PoolTermDefSpecSum
-	s.SetPoolTermDefSpawnSpec(v)
-	return s
-}
-
-// Ref: #/components/schemas/Pool.Term.DetachSpec
-type PoolTermDetachSpec struct {
-	CommPh AnySymbol `json:"comm_ph"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *PoolTermDetachSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *PoolTermDetachSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// Pool term expression specification. Exactly one variant is serialized inline with its kind
+// Pool execution term expression. Exactly one variant is serialized inline with its kind
 // discriminator.
-// Ref: #/components/schemas/Pool.Term.ExprSpec
-type PoolTermExprSpec struct {
-	OneOf PoolTermExprSpecSum
+// Ref: #/components/schemas/Pool.Exec.Term.ExprSpec
+type PoolExecTermExprSpec struct {
+	OneOf PoolExecTermExprSpecSum
 }
 
 // GetOneOf returns the value of OneOf.
-func (s *PoolTermExprSpec) GetOneOf() PoolTermExprSpecSum {
+func (s *PoolExecTermExprSpec) GetOneOf() PoolExecTermExprSpecSum {
 	return s.OneOf
 }
 
 // SetOneOf sets the value of OneOf.
-func (s *PoolTermExprSpec) SetOneOf(val PoolTermExprSpecSum) {
+func (s *PoolExecTermExprSpec) SetOneOf(val PoolExecTermExprSpecSum) {
 	s.OneOf = val
 }
 
-// PoolTermExprSpecSum represents sum type.
-type PoolTermExprSpecSum struct {
+// PoolExecTermExprSpecSum represents sum type.
+type PoolExecTermExprSpecSum struct {
 	// Type selects the active sum variant, switch on this field.
-	Type                PoolTermExprSpecSumType
-	PoolTermHireSpec    PoolTermHireSpec
-	PoolTermFireSpec    PoolTermFireSpec
-	PoolTermApplySpec   PoolTermApplySpec
-	PoolTermQuitSpec    PoolTermQuitSpec
-	PoolTermAcquireSpec PoolTermAcquireSpec
-	PoolTermReleaseSpec PoolTermReleaseSpec
-	PoolTermAcceptSpec  PoolTermAcceptSpec
-	PoolTermDetachSpec  PoolTermDetachSpec
-	PoolTermSpawnSpec   PoolTermSpawnSpec
+	Type                    PoolExecTermExprSpecSumType
+	PoolExecTermHireSpec    PoolExecTermHireSpec
+	PoolExecTermFireSpec    PoolExecTermFireSpec
+	PoolExecTermApplySpec   PoolExecTermApplySpec
+	PoolExecTermQuitSpec    PoolExecTermQuitSpec
+	PoolExecTermAcquireSpec PoolExecTermAcquireSpec
+	PoolExecTermReleaseSpec PoolExecTermReleaseSpec
+	PoolExecTermAcceptSpec  PoolExecTermAcceptSpec
+	PoolExecTermDetachSpec  PoolExecTermDetachSpec
+	PoolExecTermSpawnSpec   PoolExecTermSpawnSpec
 }
 
-// PoolTermExprSpecSumType is oneOf type of PoolTermExprSpecSum.
-type PoolTermExprSpecSumType string
+// PoolExecTermExprSpecSumType is oneOf type of PoolExecTermExprSpecSum.
+type PoolExecTermExprSpecSumType string
 
-// Possible values for PoolTermExprSpecSumType.
+// Possible values for PoolExecTermExprSpecSumType.
 const (
-	PoolTermHireSpecPoolTermExprSpecSum    PoolTermExprSpecSumType = "hire"
-	PoolTermFireSpecPoolTermExprSpecSum    PoolTermExprSpecSumType = "fire"
-	PoolTermApplySpecPoolTermExprSpecSum   PoolTermExprSpecSumType = "apply"
-	PoolTermQuitSpecPoolTermExprSpecSum    PoolTermExprSpecSumType = "quit"
-	PoolTermAcquireSpecPoolTermExprSpecSum PoolTermExprSpecSumType = "acquire"
-	PoolTermReleaseSpecPoolTermExprSpecSum PoolTermExprSpecSumType = "release"
-	PoolTermAcceptSpecPoolTermExprSpecSum  PoolTermExprSpecSumType = "accept"
-	PoolTermDetachSpecPoolTermExprSpecSum  PoolTermExprSpecSumType = "detach"
-	PoolTermSpawnSpecPoolTermExprSpecSum   PoolTermExprSpecSumType = "spawn"
+	PoolExecTermHireSpecPoolExecTermExprSpecSum    PoolExecTermExprSpecSumType = "hire"
+	PoolExecTermFireSpecPoolExecTermExprSpecSum    PoolExecTermExprSpecSumType = "fire"
+	PoolExecTermApplySpecPoolExecTermExprSpecSum   PoolExecTermExprSpecSumType = "apply"
+	PoolExecTermQuitSpecPoolExecTermExprSpecSum    PoolExecTermExprSpecSumType = "quit"
+	PoolExecTermAcquireSpecPoolExecTermExprSpecSum PoolExecTermExprSpecSumType = "acquire"
+	PoolExecTermReleaseSpecPoolExecTermExprSpecSum PoolExecTermExprSpecSumType = "release"
+	PoolExecTermAcceptSpecPoolExecTermExprSpecSum  PoolExecTermExprSpecSumType = "accept"
+	PoolExecTermDetachSpecPoolExecTermExprSpecSum  PoolExecTermExprSpecSumType = "detach"
+	PoolExecTermSpawnSpecPoolExecTermExprSpecSum   PoolExecTermExprSpecSumType = "spawn"
 )
 
-// IsPoolTermHireSpec reports whether PoolTermExprSpecSum is PoolTermHireSpec.
-func (s PoolTermExprSpecSum) IsPoolTermHireSpec() bool {
-	return s.Type == PoolTermHireSpecPoolTermExprSpecSum
+// IsPoolExecTermHireSpec reports whether PoolExecTermExprSpecSum is PoolExecTermHireSpec.
+func (s PoolExecTermExprSpecSum) IsPoolExecTermHireSpec() bool {
+	return s.Type == PoolExecTermHireSpecPoolExecTermExprSpecSum
 }
 
-// IsPoolTermFireSpec reports whether PoolTermExprSpecSum is PoolTermFireSpec.
-func (s PoolTermExprSpecSum) IsPoolTermFireSpec() bool {
-	return s.Type == PoolTermFireSpecPoolTermExprSpecSum
+// IsPoolExecTermFireSpec reports whether PoolExecTermExprSpecSum is PoolExecTermFireSpec.
+func (s PoolExecTermExprSpecSum) IsPoolExecTermFireSpec() bool {
+	return s.Type == PoolExecTermFireSpecPoolExecTermExprSpecSum
 }
 
-// IsPoolTermApplySpec reports whether PoolTermExprSpecSum is PoolTermApplySpec.
-func (s PoolTermExprSpecSum) IsPoolTermApplySpec() bool {
-	return s.Type == PoolTermApplySpecPoolTermExprSpecSum
+// IsPoolExecTermApplySpec reports whether PoolExecTermExprSpecSum is PoolExecTermApplySpec.
+func (s PoolExecTermExprSpecSum) IsPoolExecTermApplySpec() bool {
+	return s.Type == PoolExecTermApplySpecPoolExecTermExprSpecSum
 }
 
-// IsPoolTermQuitSpec reports whether PoolTermExprSpecSum is PoolTermQuitSpec.
-func (s PoolTermExprSpecSum) IsPoolTermQuitSpec() bool {
-	return s.Type == PoolTermQuitSpecPoolTermExprSpecSum
+// IsPoolExecTermQuitSpec reports whether PoolExecTermExprSpecSum is PoolExecTermQuitSpec.
+func (s PoolExecTermExprSpecSum) IsPoolExecTermQuitSpec() bool {
+	return s.Type == PoolExecTermQuitSpecPoolExecTermExprSpecSum
 }
 
-// IsPoolTermAcquireSpec reports whether PoolTermExprSpecSum is PoolTermAcquireSpec.
-func (s PoolTermExprSpecSum) IsPoolTermAcquireSpec() bool {
-	return s.Type == PoolTermAcquireSpecPoolTermExprSpecSum
+// IsPoolExecTermAcquireSpec reports whether PoolExecTermExprSpecSum is PoolExecTermAcquireSpec.
+func (s PoolExecTermExprSpecSum) IsPoolExecTermAcquireSpec() bool {
+	return s.Type == PoolExecTermAcquireSpecPoolExecTermExprSpecSum
 }
 
-// IsPoolTermReleaseSpec reports whether PoolTermExprSpecSum is PoolTermReleaseSpec.
-func (s PoolTermExprSpecSum) IsPoolTermReleaseSpec() bool {
-	return s.Type == PoolTermReleaseSpecPoolTermExprSpecSum
+// IsPoolExecTermReleaseSpec reports whether PoolExecTermExprSpecSum is PoolExecTermReleaseSpec.
+func (s PoolExecTermExprSpecSum) IsPoolExecTermReleaseSpec() bool {
+	return s.Type == PoolExecTermReleaseSpecPoolExecTermExprSpecSum
 }
 
-// IsPoolTermAcceptSpec reports whether PoolTermExprSpecSum is PoolTermAcceptSpec.
-func (s PoolTermExprSpecSum) IsPoolTermAcceptSpec() bool {
-	return s.Type == PoolTermAcceptSpecPoolTermExprSpecSum
+// IsPoolExecTermAcceptSpec reports whether PoolExecTermExprSpecSum is PoolExecTermAcceptSpec.
+func (s PoolExecTermExprSpecSum) IsPoolExecTermAcceptSpec() bool {
+	return s.Type == PoolExecTermAcceptSpecPoolExecTermExprSpecSum
 }
 
-// IsPoolTermDetachSpec reports whether PoolTermExprSpecSum is PoolTermDetachSpec.
-func (s PoolTermExprSpecSum) IsPoolTermDetachSpec() bool {
-	return s.Type == PoolTermDetachSpecPoolTermExprSpecSum
+// IsPoolExecTermDetachSpec reports whether PoolExecTermExprSpecSum is PoolExecTermDetachSpec.
+func (s PoolExecTermExprSpecSum) IsPoolExecTermDetachSpec() bool {
+	return s.Type == PoolExecTermDetachSpecPoolExecTermExprSpecSum
 }
 
-// IsPoolTermSpawnSpec reports whether PoolTermExprSpecSum is PoolTermSpawnSpec.
-func (s PoolTermExprSpecSum) IsPoolTermSpawnSpec() bool {
-	return s.Type == PoolTermSpawnSpecPoolTermExprSpecSum
+// IsPoolExecTermSpawnSpec reports whether PoolExecTermExprSpecSum is PoolExecTermSpawnSpec.
+func (s PoolExecTermExprSpecSum) IsPoolExecTermSpawnSpec() bool {
+	return s.Type == PoolExecTermSpawnSpecPoolExecTermExprSpecSum
 }
 
-// SetPoolTermHireSpec sets PoolTermExprSpecSum to PoolTermHireSpec.
-func (s *PoolTermExprSpecSum) SetPoolTermHireSpec(v PoolTermHireSpec) {
-	s.Type = PoolTermHireSpecPoolTermExprSpecSum
-	s.PoolTermHireSpec = v
+// SetPoolExecTermHireSpec sets PoolExecTermExprSpecSum to PoolExecTermHireSpec.
+func (s *PoolExecTermExprSpecSum) SetPoolExecTermHireSpec(v PoolExecTermHireSpec) {
+	s.Type = PoolExecTermHireSpecPoolExecTermExprSpecSum
+	s.PoolExecTermHireSpec = v
 }
 
-// GetPoolTermHireSpec returns PoolTermHireSpec and true boolean if PoolTermExprSpecSum is PoolTermHireSpec.
-func (s PoolTermExprSpecSum) GetPoolTermHireSpec() (v PoolTermHireSpec, ok bool) {
-	if !s.IsPoolTermHireSpec() {
+// GetPoolExecTermHireSpec returns PoolExecTermHireSpec and true boolean if PoolExecTermExprSpecSum is PoolExecTermHireSpec.
+func (s PoolExecTermExprSpecSum) GetPoolExecTermHireSpec() (v PoolExecTermHireSpec, ok bool) {
+	if !s.IsPoolExecTermHireSpec() {
 		return v, false
 	}
-	return s.PoolTermHireSpec, true
+	return s.PoolExecTermHireSpec, true
 }
 
-// NewPoolTermHireSpecPoolTermExprSpecSum returns new PoolTermExprSpecSum from PoolTermHireSpec.
-func NewPoolTermHireSpecPoolTermExprSpecSum(v PoolTermHireSpec) PoolTermExprSpecSum {
-	var s PoolTermExprSpecSum
-	s.SetPoolTermHireSpec(v)
+// NewPoolExecTermHireSpecPoolExecTermExprSpecSum returns new PoolExecTermExprSpecSum from PoolExecTermHireSpec.
+func NewPoolExecTermHireSpecPoolExecTermExprSpecSum(v PoolExecTermHireSpec) PoolExecTermExprSpecSum {
+	var s PoolExecTermExprSpecSum
+	s.SetPoolExecTermHireSpec(v)
 	return s
 }
 
-// SetPoolTermFireSpec sets PoolTermExprSpecSum to PoolTermFireSpec.
-func (s *PoolTermExprSpecSum) SetPoolTermFireSpec(v PoolTermFireSpec) {
-	s.Type = PoolTermFireSpecPoolTermExprSpecSum
-	s.PoolTermFireSpec = v
+// SetPoolExecTermFireSpec sets PoolExecTermExprSpecSum to PoolExecTermFireSpec.
+func (s *PoolExecTermExprSpecSum) SetPoolExecTermFireSpec(v PoolExecTermFireSpec) {
+	s.Type = PoolExecTermFireSpecPoolExecTermExprSpecSum
+	s.PoolExecTermFireSpec = v
 }
 
-// GetPoolTermFireSpec returns PoolTermFireSpec and true boolean if PoolTermExprSpecSum is PoolTermFireSpec.
-func (s PoolTermExprSpecSum) GetPoolTermFireSpec() (v PoolTermFireSpec, ok bool) {
-	if !s.IsPoolTermFireSpec() {
+// GetPoolExecTermFireSpec returns PoolExecTermFireSpec and true boolean if PoolExecTermExprSpecSum is PoolExecTermFireSpec.
+func (s PoolExecTermExprSpecSum) GetPoolExecTermFireSpec() (v PoolExecTermFireSpec, ok bool) {
+	if !s.IsPoolExecTermFireSpec() {
 		return v, false
 	}
-	return s.PoolTermFireSpec, true
+	return s.PoolExecTermFireSpec, true
 }
 
-// NewPoolTermFireSpecPoolTermExprSpecSum returns new PoolTermExprSpecSum from PoolTermFireSpec.
-func NewPoolTermFireSpecPoolTermExprSpecSum(v PoolTermFireSpec) PoolTermExprSpecSum {
-	var s PoolTermExprSpecSum
-	s.SetPoolTermFireSpec(v)
+// NewPoolExecTermFireSpecPoolExecTermExprSpecSum returns new PoolExecTermExprSpecSum from PoolExecTermFireSpec.
+func NewPoolExecTermFireSpecPoolExecTermExprSpecSum(v PoolExecTermFireSpec) PoolExecTermExprSpecSum {
+	var s PoolExecTermExprSpecSum
+	s.SetPoolExecTermFireSpec(v)
 	return s
 }
 
-// SetPoolTermApplySpec sets PoolTermExprSpecSum to PoolTermApplySpec.
-func (s *PoolTermExprSpecSum) SetPoolTermApplySpec(v PoolTermApplySpec) {
-	s.Type = PoolTermApplySpecPoolTermExprSpecSum
-	s.PoolTermApplySpec = v
+// SetPoolExecTermApplySpec sets PoolExecTermExprSpecSum to PoolExecTermApplySpec.
+func (s *PoolExecTermExprSpecSum) SetPoolExecTermApplySpec(v PoolExecTermApplySpec) {
+	s.Type = PoolExecTermApplySpecPoolExecTermExprSpecSum
+	s.PoolExecTermApplySpec = v
 }
 
-// GetPoolTermApplySpec returns PoolTermApplySpec and true boolean if PoolTermExprSpecSum is PoolTermApplySpec.
-func (s PoolTermExprSpecSum) GetPoolTermApplySpec() (v PoolTermApplySpec, ok bool) {
-	if !s.IsPoolTermApplySpec() {
+// GetPoolExecTermApplySpec returns PoolExecTermApplySpec and true boolean if PoolExecTermExprSpecSum is PoolExecTermApplySpec.
+func (s PoolExecTermExprSpecSum) GetPoolExecTermApplySpec() (v PoolExecTermApplySpec, ok bool) {
+	if !s.IsPoolExecTermApplySpec() {
 		return v, false
 	}
-	return s.PoolTermApplySpec, true
+	return s.PoolExecTermApplySpec, true
 }
 
-// NewPoolTermApplySpecPoolTermExprSpecSum returns new PoolTermExprSpecSum from PoolTermApplySpec.
-func NewPoolTermApplySpecPoolTermExprSpecSum(v PoolTermApplySpec) PoolTermExprSpecSum {
-	var s PoolTermExprSpecSum
-	s.SetPoolTermApplySpec(v)
+// NewPoolExecTermApplySpecPoolExecTermExprSpecSum returns new PoolExecTermExprSpecSum from PoolExecTermApplySpec.
+func NewPoolExecTermApplySpecPoolExecTermExprSpecSum(v PoolExecTermApplySpec) PoolExecTermExprSpecSum {
+	var s PoolExecTermExprSpecSum
+	s.SetPoolExecTermApplySpec(v)
 	return s
 }
 
-// SetPoolTermQuitSpec sets PoolTermExprSpecSum to PoolTermQuitSpec.
-func (s *PoolTermExprSpecSum) SetPoolTermQuitSpec(v PoolTermQuitSpec) {
-	s.Type = PoolTermQuitSpecPoolTermExprSpecSum
-	s.PoolTermQuitSpec = v
+// SetPoolExecTermQuitSpec sets PoolExecTermExprSpecSum to PoolExecTermQuitSpec.
+func (s *PoolExecTermExprSpecSum) SetPoolExecTermQuitSpec(v PoolExecTermQuitSpec) {
+	s.Type = PoolExecTermQuitSpecPoolExecTermExprSpecSum
+	s.PoolExecTermQuitSpec = v
 }
 
-// GetPoolTermQuitSpec returns PoolTermQuitSpec and true boolean if PoolTermExprSpecSum is PoolTermQuitSpec.
-func (s PoolTermExprSpecSum) GetPoolTermQuitSpec() (v PoolTermQuitSpec, ok bool) {
-	if !s.IsPoolTermQuitSpec() {
+// GetPoolExecTermQuitSpec returns PoolExecTermQuitSpec and true boolean if PoolExecTermExprSpecSum is PoolExecTermQuitSpec.
+func (s PoolExecTermExprSpecSum) GetPoolExecTermQuitSpec() (v PoolExecTermQuitSpec, ok bool) {
+	if !s.IsPoolExecTermQuitSpec() {
 		return v, false
 	}
-	return s.PoolTermQuitSpec, true
+	return s.PoolExecTermQuitSpec, true
 }
 
-// NewPoolTermQuitSpecPoolTermExprSpecSum returns new PoolTermExprSpecSum from PoolTermQuitSpec.
-func NewPoolTermQuitSpecPoolTermExprSpecSum(v PoolTermQuitSpec) PoolTermExprSpecSum {
-	var s PoolTermExprSpecSum
-	s.SetPoolTermQuitSpec(v)
+// NewPoolExecTermQuitSpecPoolExecTermExprSpecSum returns new PoolExecTermExprSpecSum from PoolExecTermQuitSpec.
+func NewPoolExecTermQuitSpecPoolExecTermExprSpecSum(v PoolExecTermQuitSpec) PoolExecTermExprSpecSum {
+	var s PoolExecTermExprSpecSum
+	s.SetPoolExecTermQuitSpec(v)
 	return s
 }
 
-// SetPoolTermAcquireSpec sets PoolTermExprSpecSum to PoolTermAcquireSpec.
-func (s *PoolTermExprSpecSum) SetPoolTermAcquireSpec(v PoolTermAcquireSpec) {
-	s.Type = PoolTermAcquireSpecPoolTermExprSpecSum
-	s.PoolTermAcquireSpec = v
+// SetPoolExecTermAcquireSpec sets PoolExecTermExprSpecSum to PoolExecTermAcquireSpec.
+func (s *PoolExecTermExprSpecSum) SetPoolExecTermAcquireSpec(v PoolExecTermAcquireSpec) {
+	s.Type = PoolExecTermAcquireSpecPoolExecTermExprSpecSum
+	s.PoolExecTermAcquireSpec = v
 }
 
-// GetPoolTermAcquireSpec returns PoolTermAcquireSpec and true boolean if PoolTermExprSpecSum is PoolTermAcquireSpec.
-func (s PoolTermExprSpecSum) GetPoolTermAcquireSpec() (v PoolTermAcquireSpec, ok bool) {
-	if !s.IsPoolTermAcquireSpec() {
+// GetPoolExecTermAcquireSpec returns PoolExecTermAcquireSpec and true boolean if PoolExecTermExprSpecSum is PoolExecTermAcquireSpec.
+func (s PoolExecTermExprSpecSum) GetPoolExecTermAcquireSpec() (v PoolExecTermAcquireSpec, ok bool) {
+	if !s.IsPoolExecTermAcquireSpec() {
 		return v, false
 	}
-	return s.PoolTermAcquireSpec, true
+	return s.PoolExecTermAcquireSpec, true
 }
 
-// NewPoolTermAcquireSpecPoolTermExprSpecSum returns new PoolTermExprSpecSum from PoolTermAcquireSpec.
-func NewPoolTermAcquireSpecPoolTermExprSpecSum(v PoolTermAcquireSpec) PoolTermExprSpecSum {
-	var s PoolTermExprSpecSum
-	s.SetPoolTermAcquireSpec(v)
+// NewPoolExecTermAcquireSpecPoolExecTermExprSpecSum returns new PoolExecTermExprSpecSum from PoolExecTermAcquireSpec.
+func NewPoolExecTermAcquireSpecPoolExecTermExprSpecSum(v PoolExecTermAcquireSpec) PoolExecTermExprSpecSum {
+	var s PoolExecTermExprSpecSum
+	s.SetPoolExecTermAcquireSpec(v)
 	return s
 }
 
-// SetPoolTermReleaseSpec sets PoolTermExprSpecSum to PoolTermReleaseSpec.
-func (s *PoolTermExprSpecSum) SetPoolTermReleaseSpec(v PoolTermReleaseSpec) {
-	s.Type = PoolTermReleaseSpecPoolTermExprSpecSum
-	s.PoolTermReleaseSpec = v
+// SetPoolExecTermReleaseSpec sets PoolExecTermExprSpecSum to PoolExecTermReleaseSpec.
+func (s *PoolExecTermExprSpecSum) SetPoolExecTermReleaseSpec(v PoolExecTermReleaseSpec) {
+	s.Type = PoolExecTermReleaseSpecPoolExecTermExprSpecSum
+	s.PoolExecTermReleaseSpec = v
 }
 
-// GetPoolTermReleaseSpec returns PoolTermReleaseSpec and true boolean if PoolTermExprSpecSum is PoolTermReleaseSpec.
-func (s PoolTermExprSpecSum) GetPoolTermReleaseSpec() (v PoolTermReleaseSpec, ok bool) {
-	if !s.IsPoolTermReleaseSpec() {
+// GetPoolExecTermReleaseSpec returns PoolExecTermReleaseSpec and true boolean if PoolExecTermExprSpecSum is PoolExecTermReleaseSpec.
+func (s PoolExecTermExprSpecSum) GetPoolExecTermReleaseSpec() (v PoolExecTermReleaseSpec, ok bool) {
+	if !s.IsPoolExecTermReleaseSpec() {
 		return v, false
 	}
-	return s.PoolTermReleaseSpec, true
+	return s.PoolExecTermReleaseSpec, true
 }
 
-// NewPoolTermReleaseSpecPoolTermExprSpecSum returns new PoolTermExprSpecSum from PoolTermReleaseSpec.
-func NewPoolTermReleaseSpecPoolTermExprSpecSum(v PoolTermReleaseSpec) PoolTermExprSpecSum {
-	var s PoolTermExprSpecSum
-	s.SetPoolTermReleaseSpec(v)
+// NewPoolExecTermReleaseSpecPoolExecTermExprSpecSum returns new PoolExecTermExprSpecSum from PoolExecTermReleaseSpec.
+func NewPoolExecTermReleaseSpecPoolExecTermExprSpecSum(v PoolExecTermReleaseSpec) PoolExecTermExprSpecSum {
+	var s PoolExecTermExprSpecSum
+	s.SetPoolExecTermReleaseSpec(v)
 	return s
 }
 
-// SetPoolTermAcceptSpec sets PoolTermExprSpecSum to PoolTermAcceptSpec.
-func (s *PoolTermExprSpecSum) SetPoolTermAcceptSpec(v PoolTermAcceptSpec) {
-	s.Type = PoolTermAcceptSpecPoolTermExprSpecSum
-	s.PoolTermAcceptSpec = v
+// SetPoolExecTermAcceptSpec sets PoolExecTermExprSpecSum to PoolExecTermAcceptSpec.
+func (s *PoolExecTermExprSpecSum) SetPoolExecTermAcceptSpec(v PoolExecTermAcceptSpec) {
+	s.Type = PoolExecTermAcceptSpecPoolExecTermExprSpecSum
+	s.PoolExecTermAcceptSpec = v
 }
 
-// GetPoolTermAcceptSpec returns PoolTermAcceptSpec and true boolean if PoolTermExprSpecSum is PoolTermAcceptSpec.
-func (s PoolTermExprSpecSum) GetPoolTermAcceptSpec() (v PoolTermAcceptSpec, ok bool) {
-	if !s.IsPoolTermAcceptSpec() {
+// GetPoolExecTermAcceptSpec returns PoolExecTermAcceptSpec and true boolean if PoolExecTermExprSpecSum is PoolExecTermAcceptSpec.
+func (s PoolExecTermExprSpecSum) GetPoolExecTermAcceptSpec() (v PoolExecTermAcceptSpec, ok bool) {
+	if !s.IsPoolExecTermAcceptSpec() {
 		return v, false
 	}
-	return s.PoolTermAcceptSpec, true
+	return s.PoolExecTermAcceptSpec, true
 }
 
-// NewPoolTermAcceptSpecPoolTermExprSpecSum returns new PoolTermExprSpecSum from PoolTermAcceptSpec.
-func NewPoolTermAcceptSpecPoolTermExprSpecSum(v PoolTermAcceptSpec) PoolTermExprSpecSum {
-	var s PoolTermExprSpecSum
-	s.SetPoolTermAcceptSpec(v)
+// NewPoolExecTermAcceptSpecPoolExecTermExprSpecSum returns new PoolExecTermExprSpecSum from PoolExecTermAcceptSpec.
+func NewPoolExecTermAcceptSpecPoolExecTermExprSpecSum(v PoolExecTermAcceptSpec) PoolExecTermExprSpecSum {
+	var s PoolExecTermExprSpecSum
+	s.SetPoolExecTermAcceptSpec(v)
 	return s
 }
 
-// SetPoolTermDetachSpec sets PoolTermExprSpecSum to PoolTermDetachSpec.
-func (s *PoolTermExprSpecSum) SetPoolTermDetachSpec(v PoolTermDetachSpec) {
-	s.Type = PoolTermDetachSpecPoolTermExprSpecSum
-	s.PoolTermDetachSpec = v
+// SetPoolExecTermDetachSpec sets PoolExecTermExprSpecSum to PoolExecTermDetachSpec.
+func (s *PoolExecTermExprSpecSum) SetPoolExecTermDetachSpec(v PoolExecTermDetachSpec) {
+	s.Type = PoolExecTermDetachSpecPoolExecTermExprSpecSum
+	s.PoolExecTermDetachSpec = v
 }
 
-// GetPoolTermDetachSpec returns PoolTermDetachSpec and true boolean if PoolTermExprSpecSum is PoolTermDetachSpec.
-func (s PoolTermExprSpecSum) GetPoolTermDetachSpec() (v PoolTermDetachSpec, ok bool) {
-	if !s.IsPoolTermDetachSpec() {
+// GetPoolExecTermDetachSpec returns PoolExecTermDetachSpec and true boolean if PoolExecTermExprSpecSum is PoolExecTermDetachSpec.
+func (s PoolExecTermExprSpecSum) GetPoolExecTermDetachSpec() (v PoolExecTermDetachSpec, ok bool) {
+	if !s.IsPoolExecTermDetachSpec() {
 		return v, false
 	}
-	return s.PoolTermDetachSpec, true
+	return s.PoolExecTermDetachSpec, true
 }
 
-// NewPoolTermDetachSpecPoolTermExprSpecSum returns new PoolTermExprSpecSum from PoolTermDetachSpec.
-func NewPoolTermDetachSpecPoolTermExprSpecSum(v PoolTermDetachSpec) PoolTermExprSpecSum {
-	var s PoolTermExprSpecSum
-	s.SetPoolTermDetachSpec(v)
+// NewPoolExecTermDetachSpecPoolExecTermExprSpecSum returns new PoolExecTermExprSpecSum from PoolExecTermDetachSpec.
+func NewPoolExecTermDetachSpecPoolExecTermExprSpecSum(v PoolExecTermDetachSpec) PoolExecTermExprSpecSum {
+	var s PoolExecTermExprSpecSum
+	s.SetPoolExecTermDetachSpec(v)
 	return s
 }
 
-// SetPoolTermSpawnSpec sets PoolTermExprSpecSum to PoolTermSpawnSpec.
-func (s *PoolTermExprSpecSum) SetPoolTermSpawnSpec(v PoolTermSpawnSpec) {
-	s.Type = PoolTermSpawnSpecPoolTermExprSpecSum
-	s.PoolTermSpawnSpec = v
+// SetPoolExecTermSpawnSpec sets PoolExecTermExprSpecSum to PoolExecTermSpawnSpec.
+func (s *PoolExecTermExprSpecSum) SetPoolExecTermSpawnSpec(v PoolExecTermSpawnSpec) {
+	s.Type = PoolExecTermSpawnSpecPoolExecTermExprSpecSum
+	s.PoolExecTermSpawnSpec = v
 }
 
-// GetPoolTermSpawnSpec returns PoolTermSpawnSpec and true boolean if PoolTermExprSpecSum is PoolTermSpawnSpec.
-func (s PoolTermExprSpecSum) GetPoolTermSpawnSpec() (v PoolTermSpawnSpec, ok bool) {
-	if !s.IsPoolTermSpawnSpec() {
+// GetPoolExecTermSpawnSpec returns PoolExecTermSpawnSpec and true boolean if PoolExecTermExprSpecSum is PoolExecTermSpawnSpec.
+func (s PoolExecTermExprSpecSum) GetPoolExecTermSpawnSpec() (v PoolExecTermSpawnSpec, ok bool) {
+	if !s.IsPoolExecTermSpawnSpec() {
 		return v, false
 	}
-	return s.PoolTermSpawnSpec, true
+	return s.PoolExecTermSpawnSpec, true
 }
 
-// NewPoolTermSpawnSpecPoolTermExprSpecSum returns new PoolTermExprSpecSum from PoolTermSpawnSpec.
-func NewPoolTermSpawnSpecPoolTermExprSpecSum(v PoolTermSpawnSpec) PoolTermExprSpecSum {
-	var s PoolTermExprSpecSum
-	s.SetPoolTermSpawnSpec(v)
+// NewPoolExecTermSpawnSpecPoolExecTermExprSpecSum returns new PoolExecTermExprSpecSum from PoolExecTermSpawnSpec.
+func NewPoolExecTermSpawnSpecPoolExecTermExprSpecSum(v PoolExecTermSpawnSpec) PoolExecTermExprSpecSum {
+	var s PoolExecTermExprSpecSum
+	s.SetPoolExecTermSpawnSpec(v)
 	return s
 }
 
-// Ref: #/components/schemas/Pool.Term.FireSpec
-type PoolTermFireSpec struct {
+// Ref: #/components/schemas/Pool.Exec.Term.FireSpec
+type PoolExecTermFireSpec struct {
 	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // GetCommPh returns the value of CommPh.
-func (s *PoolTermFireSpec) GetCommPh() AnySymbol {
+func (s *PoolExecTermFireSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
 // SetCommPh sets the value of CommPh.
-func (s *PoolTermFireSpec) SetCommPh(val AnySymbol) {
+func (s *PoolExecTermFireSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
-// Ref: #/components/schemas/Pool.Term.HireSpec
-type PoolTermHireSpec struct {
-	CommPh   AnySymbol         `json:"comm_ph"`
-	ProcQn   AnyUniqsym        `json:"proc_qn"`
-	ContExpr *PoolTermExprSpec `json:"cont_expr"`
+// Ref: #/components/schemas/Pool.Exec.Term.HireSpec
+type PoolExecTermHireSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ProcQn   AnyUniqsym            `json:"proc_qn"`
+	ContExpr *PoolExecTermExprSpec `json:"cont_expr"`
 }
 
 // GetCommPh returns the value of CommPh.
-func (s *PoolTermHireSpec) GetCommPh() AnySymbol {
+func (s *PoolExecTermHireSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
 // GetProcQn returns the value of ProcQn.
-func (s *PoolTermHireSpec) GetProcQn() AnyUniqsym {
+func (s *PoolExecTermHireSpec) GetProcQn() AnyUniqsym {
 	return s.ProcQn
 }
 
 // GetContExpr returns the value of ContExpr.
-func (s *PoolTermHireSpec) GetContExpr() *PoolTermExprSpec {
+func (s *PoolExecTermHireSpec) GetContExpr() *PoolExecTermExprSpec {
 	return s.ContExpr
 }
 
 // SetCommPh sets the value of CommPh.
-func (s *PoolTermHireSpec) SetCommPh(val AnySymbol) {
+func (s *PoolExecTermHireSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
 // SetProcQn sets the value of ProcQn.
-func (s *PoolTermHireSpec) SetProcQn(val AnyUniqsym) {
+func (s *PoolExecTermHireSpec) SetProcQn(val AnyUniqsym) {
 	s.ProcQn = val
 }
 
 // SetContExpr sets the value of ContExpr.
-func (s *PoolTermHireSpec) SetContExpr(val *PoolTermExprSpec) {
+func (s *PoolExecTermHireSpec) SetContExpr(val *PoolExecTermExprSpec) {
 	s.ContExpr = val
 }
 
-// Ref: #/components/schemas/Pool.Term.QuitSpec
-type PoolTermQuitSpec struct {
+// Ref: #/components/schemas/Pool.Exec.Term.QuitSpec
+type PoolExecTermQuitSpec struct {
 	CommPh AnySymbol  `json:"comm_ph"`
 	ProcQn AnyUniqsym `json:"proc_qn"`
 }
 
 // GetCommPh returns the value of CommPh.
-func (s *PoolTermQuitSpec) GetCommPh() AnySymbol {
+func (s *PoolExecTermQuitSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
 // GetProcQn returns the value of ProcQn.
-func (s *PoolTermQuitSpec) GetProcQn() AnyUniqsym {
+func (s *PoolExecTermQuitSpec) GetProcQn() AnyUniqsym {
 	return s.ProcQn
 }
 
 // SetCommPh sets the value of CommPh.
-func (s *PoolTermQuitSpec) SetCommPh(val AnySymbol) {
+func (s *PoolExecTermQuitSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
 // SetProcQn sets the value of ProcQn.
-func (s *PoolTermQuitSpec) SetProcQn(val AnyUniqsym) {
+func (s *PoolExecTermQuitSpec) SetProcQn(val AnyUniqsym) {
 	s.ProcQn = val
 }
 
-// Ref: #/components/schemas/Pool.Term.ReleaseSpec
-type PoolTermReleaseSpec struct {
+// Ref: #/components/schemas/Pool.Exec.Term.ReleaseSpec
+type PoolExecTermReleaseSpec struct {
 	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // GetCommPh returns the value of CommPh.
-func (s *PoolTermReleaseSpec) GetCommPh() AnySymbol {
+func (s *PoolExecTermReleaseSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
 // SetCommPh sets the value of CommPh.
-func (s *PoolTermReleaseSpec) SetCommPh(val AnySymbol) {
+func (s *PoolExecTermReleaseSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
-// Ref: #/components/schemas/Pool.Term.SpawnSpec
-type PoolTermSpawnSpec struct {
+// Ref: #/components/schemas/Pool.Exec.Term.SpawnSpec
+type PoolExecTermSpawnSpec struct {
 	ProcTermID   AnyIdentity      `json:"proc_term_id"`
 	ProcDescPtr  AnyDescRootPtr   `json:"proc_desc_ptr"`
 	ProcExecRefs []AnyExecRootRef `json:"proc_exec_refs"`
 }
 
 // GetProcTermID returns the value of ProcTermID.
-func (s *PoolTermSpawnSpec) GetProcTermID() AnyIdentity {
+func (s *PoolExecTermSpawnSpec) GetProcTermID() AnyIdentity {
 	return s.ProcTermID
 }
 
 // GetProcDescPtr returns the value of ProcDescPtr.
-func (s *PoolTermSpawnSpec) GetProcDescPtr() AnyDescRootPtr {
+func (s *PoolExecTermSpawnSpec) GetProcDescPtr() AnyDescRootPtr {
 	return s.ProcDescPtr
 }
 
 // GetProcExecRefs returns the value of ProcExecRefs.
-func (s *PoolTermSpawnSpec) GetProcExecRefs() []AnyExecRootRef {
+func (s *PoolExecTermSpawnSpec) GetProcExecRefs() []AnyExecRootRef {
 	return s.ProcExecRefs
 }
 
 // SetProcTermID sets the value of ProcTermID.
-func (s *PoolTermSpawnSpec) SetProcTermID(val AnyIdentity) {
+func (s *PoolExecTermSpawnSpec) SetProcTermID(val AnyIdentity) {
 	s.ProcTermID = val
 }
 
 // SetProcDescPtr sets the value of ProcDescPtr.
-func (s *PoolTermSpawnSpec) SetProcDescPtr(val AnyDescRootPtr) {
+func (s *PoolExecTermSpawnSpec) SetProcDescPtr(val AnyDescRootPtr) {
 	s.ProcDescPtr = val
 }
 
 // SetProcExecRefs sets the value of ProcExecRefs.
-func (s *PoolTermSpawnSpec) SetProcExecRefs(val []AnyExecRootRef) {
+func (s *PoolExecTermSpawnSpec) SetProcExecRefs(val []AnyExecRootRef) {
 	s.ProcExecRefs = val
+}
+
+// Ref: #/components/schemas/Pool.Term.DeclSnap
+type PoolTermDeclSnap struct {
+	TermID  AnyIdentity      `json:"term_id"`
+	DescPtr AnyDescRootPtr   `json:"desc_ptr"`
+	Spec    PoolTermDeclSpec `json:"spec"`
+}
+
+// GetTermID returns the value of TermID.
+func (s *PoolTermDeclSnap) GetTermID() AnyIdentity {
+	return s.TermID
+}
+
+// GetDescPtr returns the value of DescPtr.
+func (s *PoolTermDeclSnap) GetDescPtr() AnyDescRootPtr {
+	return s.DescPtr
+}
+
+// GetSpec returns the value of Spec.
+func (s *PoolTermDeclSnap) GetSpec() PoolTermDeclSpec {
+	return s.Spec
+}
+
+// SetTermID sets the value of TermID.
+func (s *PoolTermDeclSnap) SetTermID(val AnyIdentity) {
+	s.TermID = val
+}
+
+// SetDescPtr sets the value of DescPtr.
+func (s *PoolTermDeclSnap) SetDescPtr(val AnyDescRootPtr) {
+	s.DescPtr = val
+}
+
+// SetSpec sets the value of Spec.
+func (s *PoolTermDeclSnap) SetSpec(val PoolTermDeclSpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/Pool.Term.DeclSpec
+type PoolTermDeclSpec struct {
+	TermName  AnySymbol        `json:"term_name"`
+	LiabVar   AnyTermVarSpec   `json:"liab_var"`
+	AssetVars []AnyTermVarSpec `json:"asset_vars"`
+}
+
+// GetTermName returns the value of TermName.
+func (s *PoolTermDeclSpec) GetTermName() AnySymbol {
+	return s.TermName
+}
+
+// GetLiabVar returns the value of LiabVar.
+func (s *PoolTermDeclSpec) GetLiabVar() AnyTermVarSpec {
+	return s.LiabVar
+}
+
+// GetAssetVars returns the value of AssetVars.
+func (s *PoolTermDeclSpec) GetAssetVars() []AnyTermVarSpec {
+	return s.AssetVars
+}
+
+// SetTermName sets the value of TermName.
+func (s *PoolTermDeclSpec) SetTermName(val AnySymbol) {
+	s.TermName = val
+}
+
+// SetLiabVar sets the value of LiabVar.
+func (s *PoolTermDeclSpec) SetLiabVar(val AnyTermVarSpec) {
+	s.LiabVar = val
+}
+
+// SetAssetVars sets the value of AssetVars.
+func (s *PoolTermDeclSpec) SetAssetVars(val []AnyTermVarSpec) {
+	s.AssetVars = val
 }
 
 // A Term declaration and/or definition included in an aggregate edit.
 // Ref: #/components/schemas/Pool.Term.TermSpec
 type PoolTermTermSpec struct {
-	TermName AnySymbol          `json:"term_name"`
-	Decl     OptPoolTermDecSpec `json:"decl"`
-	Def      *PoolTermDefSpec   `json:"def"`
+	TermName AnySymbol             `json:"term_name"`
+	Decl     OptPoolTermDeclSpec   `json:"decl"`
+	Def      *PoolDescTermExprSpec `json:"def"`
 }
 
 // GetTermName returns the value of TermName.
@@ -2256,12 +2822,12 @@ func (s *PoolTermTermSpec) GetTermName() AnySymbol {
 }
 
 // GetDecl returns the value of Decl.
-func (s *PoolTermTermSpec) GetDecl() OptPoolTermDecSpec {
+func (s *PoolTermTermSpec) GetDecl() OptPoolTermDeclSpec {
 	return s.Decl
 }
 
 // GetDef returns the value of Def.
-func (s *PoolTermTermSpec) GetDef() *PoolTermDefSpec {
+func (s *PoolTermTermSpec) GetDef() *PoolDescTermExprSpec {
 	return s.Def
 }
 
@@ -2271,17 +2837,17 @@ func (s *PoolTermTermSpec) SetTermName(val AnySymbol) {
 }
 
 // SetDecl sets the value of Decl.
-func (s *PoolTermTermSpec) SetDecl(val OptPoolTermDecSpec) {
+func (s *PoolTermTermSpec) SetDecl(val OptPoolTermDeclSpec) {
 	s.Decl = val
 }
 
 // SetDef sets the value of Def.
-func (s *PoolTermTermSpec) SetDef(val *PoolTermDefSpec) {
+func (s *PoolTermTermSpec) SetDef(val *PoolDescTermExprSpec) {
 	s.Def = val
 }
 
-// Ref: #/components/schemas/Pool.Type.DecSnap
-type PoolTypeDecSnap struct {
+// Ref: #/components/schemas/Pool.Type.DeclSnap
+type PoolTypeDeclSnap struct {
 	TypeID  AnyIdentity     `json:"type_id"`
 	DescPtr AnyDescRootPtr  `json:"desc_ptr"`
 	SigCk   AnyContkey      `json:"sig_ck"`
@@ -2289,50 +2855,50 @@ type PoolTypeDecSnap struct {
 }
 
 // GetTypeID returns the value of TypeID.
-func (s *PoolTypeDecSnap) GetTypeID() AnyIdentity {
+func (s *PoolTypeDeclSnap) GetTypeID() AnyIdentity {
 	return s.TypeID
 }
 
 // GetDescPtr returns the value of DescPtr.
-func (s *PoolTypeDecSnap) GetDescPtr() AnyDescRootPtr {
+func (s *PoolTypeDeclSnap) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
 // GetSigCk returns the value of SigCk.
-func (s *PoolTypeDecSnap) GetSigCk() AnyContkey {
+func (s *PoolTypeDeclSnap) GetSigCk() AnyContkey {
 	return s.SigCk
 }
 
 // GetSpec returns the value of Spec.
-func (s *PoolTypeDecSnap) GetSpec() PoolTypeSigSpec {
+func (s *PoolTypeDeclSnap) GetSpec() PoolTypeSigSpec {
 	return s.Spec
 }
 
 // SetTypeID sets the value of TypeID.
-func (s *PoolTypeDecSnap) SetTypeID(val AnyIdentity) {
+func (s *PoolTypeDeclSnap) SetTypeID(val AnyIdentity) {
 	s.TypeID = val
 }
 
 // SetDescPtr sets the value of DescPtr.
-func (s *PoolTypeDecSnap) SetDescPtr(val AnyDescRootPtr) {
+func (s *PoolTypeDeclSnap) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
 // SetSigCk sets the value of SigCk.
-func (s *PoolTypeDecSnap) SetSigCk(val AnyContkey) {
+func (s *PoolTypeDeclSnap) SetSigCk(val AnyContkey) {
 	s.SigCk = val
 }
 
 // SetSpec sets the value of Spec.
-func (s *PoolTypeDecSnap) SetSpec(val PoolTypeSigSpec) {
+func (s *PoolTypeDeclSnap) SetSpec(val PoolTypeSigSpec) {
 	s.Spec = val
 }
 
 // Ref: #/components/schemas/Pool.Type.DefSnap
 type PoolTypeDefSnap struct {
-	TypeID  AnyIdentity       `json:"type_id"`
-	DescPtr AnyDescRootPtr    `json:"desc_ptr"`
-	Expr    *PoolTypeExprSpec `json:"expr"`
+	TypeID  AnyIdentity          `json:"type_id"`
+	DescPtr AnyDescRootPtr       `json:"desc_ptr"`
+	Expr    PoolDescTypeExprSpec `json:"expr"`
 }
 
 // GetTypeID returns the value of TypeID.
@@ -2346,7 +2912,7 @@ func (s *PoolTypeDefSnap) GetDescPtr() AnyDescRootPtr {
 }
 
 // GetExpr returns the value of Expr.
-func (s *PoolTypeDefSnap) GetExpr() *PoolTypeExprSpec {
+func (s *PoolTypeDefSnap) GetExpr() PoolDescTypeExprSpec {
 	return s.Expr
 }
 
@@ -2361,14 +2927,14 @@ func (s *PoolTypeDefSnap) SetDescPtr(val AnyDescRootPtr) {
 }
 
 // SetExpr sets the value of Expr.
-func (s *PoolTypeDefSnap) SetExpr(val *PoolTypeExprSpec) {
+func (s *PoolTypeDefSnap) SetExpr(val PoolDescTypeExprSpec) {
 	s.Expr = val
 }
 
 // Ref: #/components/schemas/Pool.Type.DefSpec
 type PoolTypeDefSpec struct {
-	TypeName AnySymbol         `json:"type_name"`
-	Expr     *PoolTypeExprSpec `json:"expr"`
+	TypeName AnySymbol            `json:"type_name"`
+	Expr     PoolDescTypeExprSpec `json:"expr"`
 }
 
 // GetTypeName returns the value of TypeName.
@@ -2377,7 +2943,7 @@ func (s *PoolTypeDefSpec) GetTypeName() AnySymbol {
 }
 
 // GetExpr returns the value of Expr.
-func (s *PoolTypeDefSpec) GetExpr() *PoolTypeExprSpec {
+func (s *PoolTypeDefSpec) GetExpr() PoolDescTypeExprSpec {
 	return s.Expr
 }
 
@@ -2387,281 +2953,8 @@ func (s *PoolTypeDefSpec) SetTypeName(val AnySymbol) {
 }
 
 // SetExpr sets the value of Expr.
-func (s *PoolTypeDefSpec) SetExpr(val *PoolTypeExprSpec) {
+func (s *PoolTypeDefSpec) SetExpr(val PoolDescTypeExprSpec) {
 	s.Expr = val
-}
-
-// Ref: #/components/schemas/Pool.Type.DownSpec
-type PoolTypeDownSpec struct {
-	ContExpr *PoolTypeExprSpec `json:"cont_expr"`
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *PoolTypeDownSpec) GetContExpr() *PoolTypeExprSpec {
-	return s.ContExpr
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *PoolTypeDownSpec) SetContExpr(val *PoolTypeExprSpec) {
-	s.ContExpr = val
-}
-
-// Pool type expression specification. Exactly one variant is serialized inline with its kind
-// discriminator.
-// Ref: #/components/schemas/Pool.Type.ExprSpec
-type PoolTypeExprSpec struct {
-	OneOf PoolTypeExprSpecSum
-}
-
-// GetOneOf returns the value of OneOf.
-func (s *PoolTypeExprSpec) GetOneOf() PoolTypeExprSpecSum {
-	return s.OneOf
-}
-
-// SetOneOf sets the value of OneOf.
-func (s *PoolTypeExprSpec) SetOneOf(val PoolTypeExprSpecSum) {
-	s.OneOf = val
-}
-
-// PoolTypeExprSpecSum represents sum type.
-type PoolTypeExprSpecSum struct {
-	// Type selects the active sum variant, switch on this field.
-	Type             PoolTypeExprSpecSumType
-	PoolTypeOneSpec  PoolTypeOneSpec
-	PoolTypeLinkSpec PoolTypeLinkSpec
-	PoolTypePlusSpec PoolTypePlusSpec
-	PoolTypeWithSpec PoolTypeWithSpec
-	PoolTypeUpSpec   PoolTypeUpSpec
-	PoolTypeDownSpec PoolTypeDownSpec
-}
-
-// PoolTypeExprSpecSumType is oneOf type of PoolTypeExprSpecSum.
-type PoolTypeExprSpecSumType string
-
-// Possible values for PoolTypeExprSpecSumType.
-const (
-	PoolTypeOneSpecPoolTypeExprSpecSum  PoolTypeExprSpecSumType = "one"
-	PoolTypeLinkSpecPoolTypeExprSpecSum PoolTypeExprSpecSumType = "link"
-	PoolTypePlusSpecPoolTypeExprSpecSum PoolTypeExprSpecSumType = "plus"
-	PoolTypeWithSpecPoolTypeExprSpecSum PoolTypeExprSpecSumType = "with"
-	PoolTypeUpSpecPoolTypeExprSpecSum   PoolTypeExprSpecSumType = "up"
-	PoolTypeDownSpecPoolTypeExprSpecSum PoolTypeExprSpecSumType = "down"
-)
-
-// IsPoolTypeOneSpec reports whether PoolTypeExprSpecSum is PoolTypeOneSpec.
-func (s PoolTypeExprSpecSum) IsPoolTypeOneSpec() bool {
-	return s.Type == PoolTypeOneSpecPoolTypeExprSpecSum
-}
-
-// IsPoolTypeLinkSpec reports whether PoolTypeExprSpecSum is PoolTypeLinkSpec.
-func (s PoolTypeExprSpecSum) IsPoolTypeLinkSpec() bool {
-	return s.Type == PoolTypeLinkSpecPoolTypeExprSpecSum
-}
-
-// IsPoolTypePlusSpec reports whether PoolTypeExprSpecSum is PoolTypePlusSpec.
-func (s PoolTypeExprSpecSum) IsPoolTypePlusSpec() bool {
-	return s.Type == PoolTypePlusSpecPoolTypeExprSpecSum
-}
-
-// IsPoolTypeWithSpec reports whether PoolTypeExprSpecSum is PoolTypeWithSpec.
-func (s PoolTypeExprSpecSum) IsPoolTypeWithSpec() bool {
-	return s.Type == PoolTypeWithSpecPoolTypeExprSpecSum
-}
-
-// IsPoolTypeUpSpec reports whether PoolTypeExprSpecSum is PoolTypeUpSpec.
-func (s PoolTypeExprSpecSum) IsPoolTypeUpSpec() bool {
-	return s.Type == PoolTypeUpSpecPoolTypeExprSpecSum
-}
-
-// IsPoolTypeDownSpec reports whether PoolTypeExprSpecSum is PoolTypeDownSpec.
-func (s PoolTypeExprSpecSum) IsPoolTypeDownSpec() bool {
-	return s.Type == PoolTypeDownSpecPoolTypeExprSpecSum
-}
-
-// SetPoolTypeOneSpec sets PoolTypeExprSpecSum to PoolTypeOneSpec.
-func (s *PoolTypeExprSpecSum) SetPoolTypeOneSpec(v PoolTypeOneSpec) {
-	s.Type = PoolTypeOneSpecPoolTypeExprSpecSum
-	s.PoolTypeOneSpec = v
-}
-
-// GetPoolTypeOneSpec returns PoolTypeOneSpec and true boolean if PoolTypeExprSpecSum is PoolTypeOneSpec.
-func (s PoolTypeExprSpecSum) GetPoolTypeOneSpec() (v PoolTypeOneSpec, ok bool) {
-	if !s.IsPoolTypeOneSpec() {
-		return v, false
-	}
-	return s.PoolTypeOneSpec, true
-}
-
-// NewPoolTypeOneSpecPoolTypeExprSpecSum returns new PoolTypeExprSpecSum from PoolTypeOneSpec.
-func NewPoolTypeOneSpecPoolTypeExprSpecSum(v PoolTypeOneSpec) PoolTypeExprSpecSum {
-	var s PoolTypeExprSpecSum
-	s.SetPoolTypeOneSpec(v)
-	return s
-}
-
-// SetPoolTypeLinkSpec sets PoolTypeExprSpecSum to PoolTypeLinkSpec.
-func (s *PoolTypeExprSpecSum) SetPoolTypeLinkSpec(v PoolTypeLinkSpec) {
-	s.Type = PoolTypeLinkSpecPoolTypeExprSpecSum
-	s.PoolTypeLinkSpec = v
-}
-
-// GetPoolTypeLinkSpec returns PoolTypeLinkSpec and true boolean if PoolTypeExprSpecSum is PoolTypeLinkSpec.
-func (s PoolTypeExprSpecSum) GetPoolTypeLinkSpec() (v PoolTypeLinkSpec, ok bool) {
-	if !s.IsPoolTypeLinkSpec() {
-		return v, false
-	}
-	return s.PoolTypeLinkSpec, true
-}
-
-// NewPoolTypeLinkSpecPoolTypeExprSpecSum returns new PoolTypeExprSpecSum from PoolTypeLinkSpec.
-func NewPoolTypeLinkSpecPoolTypeExprSpecSum(v PoolTypeLinkSpec) PoolTypeExprSpecSum {
-	var s PoolTypeExprSpecSum
-	s.SetPoolTypeLinkSpec(v)
-	return s
-}
-
-// SetPoolTypePlusSpec sets PoolTypeExprSpecSum to PoolTypePlusSpec.
-func (s *PoolTypeExprSpecSum) SetPoolTypePlusSpec(v PoolTypePlusSpec) {
-	s.Type = PoolTypePlusSpecPoolTypeExprSpecSum
-	s.PoolTypePlusSpec = v
-}
-
-// GetPoolTypePlusSpec returns PoolTypePlusSpec and true boolean if PoolTypeExprSpecSum is PoolTypePlusSpec.
-func (s PoolTypeExprSpecSum) GetPoolTypePlusSpec() (v PoolTypePlusSpec, ok bool) {
-	if !s.IsPoolTypePlusSpec() {
-		return v, false
-	}
-	return s.PoolTypePlusSpec, true
-}
-
-// NewPoolTypePlusSpecPoolTypeExprSpecSum returns new PoolTypeExprSpecSum from PoolTypePlusSpec.
-func NewPoolTypePlusSpecPoolTypeExprSpecSum(v PoolTypePlusSpec) PoolTypeExprSpecSum {
-	var s PoolTypeExprSpecSum
-	s.SetPoolTypePlusSpec(v)
-	return s
-}
-
-// SetPoolTypeWithSpec sets PoolTypeExprSpecSum to PoolTypeWithSpec.
-func (s *PoolTypeExprSpecSum) SetPoolTypeWithSpec(v PoolTypeWithSpec) {
-	s.Type = PoolTypeWithSpecPoolTypeExprSpecSum
-	s.PoolTypeWithSpec = v
-}
-
-// GetPoolTypeWithSpec returns PoolTypeWithSpec and true boolean if PoolTypeExprSpecSum is PoolTypeWithSpec.
-func (s PoolTypeExprSpecSum) GetPoolTypeWithSpec() (v PoolTypeWithSpec, ok bool) {
-	if !s.IsPoolTypeWithSpec() {
-		return v, false
-	}
-	return s.PoolTypeWithSpec, true
-}
-
-// NewPoolTypeWithSpecPoolTypeExprSpecSum returns new PoolTypeExprSpecSum from PoolTypeWithSpec.
-func NewPoolTypeWithSpecPoolTypeExprSpecSum(v PoolTypeWithSpec) PoolTypeExprSpecSum {
-	var s PoolTypeExprSpecSum
-	s.SetPoolTypeWithSpec(v)
-	return s
-}
-
-// SetPoolTypeUpSpec sets PoolTypeExprSpecSum to PoolTypeUpSpec.
-func (s *PoolTypeExprSpecSum) SetPoolTypeUpSpec(v PoolTypeUpSpec) {
-	s.Type = PoolTypeUpSpecPoolTypeExprSpecSum
-	s.PoolTypeUpSpec = v
-}
-
-// GetPoolTypeUpSpec returns PoolTypeUpSpec and true boolean if PoolTypeExprSpecSum is PoolTypeUpSpec.
-func (s PoolTypeExprSpecSum) GetPoolTypeUpSpec() (v PoolTypeUpSpec, ok bool) {
-	if !s.IsPoolTypeUpSpec() {
-		return v, false
-	}
-	return s.PoolTypeUpSpec, true
-}
-
-// NewPoolTypeUpSpecPoolTypeExprSpecSum returns new PoolTypeExprSpecSum from PoolTypeUpSpec.
-func NewPoolTypeUpSpecPoolTypeExprSpecSum(v PoolTypeUpSpec) PoolTypeExprSpecSum {
-	var s PoolTypeExprSpecSum
-	s.SetPoolTypeUpSpec(v)
-	return s
-}
-
-// SetPoolTypeDownSpec sets PoolTypeExprSpecSum to PoolTypeDownSpec.
-func (s *PoolTypeExprSpecSum) SetPoolTypeDownSpec(v PoolTypeDownSpec) {
-	s.Type = PoolTypeDownSpecPoolTypeExprSpecSum
-	s.PoolTypeDownSpec = v
-}
-
-// GetPoolTypeDownSpec returns PoolTypeDownSpec and true boolean if PoolTypeExprSpecSum is PoolTypeDownSpec.
-func (s PoolTypeExprSpecSum) GetPoolTypeDownSpec() (v PoolTypeDownSpec, ok bool) {
-	if !s.IsPoolTypeDownSpec() {
-		return v, false
-	}
-	return s.PoolTypeDownSpec, true
-}
-
-// NewPoolTypeDownSpecPoolTypeExprSpecSum returns new PoolTypeExprSpecSum from PoolTypeDownSpec.
-func NewPoolTypeDownSpecPoolTypeExprSpecSum(v PoolTypeDownSpec) PoolTypeExprSpecSum {
-	var s PoolTypeExprSpecSum
-	s.SetPoolTypeDownSpec(v)
-	return s
-}
-
-// Ref: #/components/schemas/Pool.Type.LinkSpec
-type PoolTypeLinkSpec struct {
-	TypeQn AnyUniqsym `json:"type_qn"`
-}
-
-// GetTypeQn returns the value of TypeQn.
-func (s *PoolTypeLinkSpec) GetTypeQn() AnyUniqsym {
-	return s.TypeQn
-}
-
-// SetTypeQn sets the value of TypeQn.
-func (s *PoolTypeLinkSpec) SetTypeQn(val AnyUniqsym) {
-	s.TypeQn = val
-}
-
-// Request to replace the current immutable Definition expression.
-// Ref: #/components/schemas/Pool.Type.ModifyTypeDefReq
-type PoolTypeModifyTypeDefReq struct {
-	Expr *PoolTypeExprSpec `json:"expr"`
-}
-
-// GetExpr returns the value of Expr.
-func (s *PoolTypeModifyTypeDefReq) GetExpr() *PoolTypeExprSpec {
-	return s.Expr
-}
-
-// SetExpr sets the value of Expr.
-func (s *PoolTypeModifyTypeDefReq) SetExpr(val *PoolTypeExprSpec) {
-	s.Expr = val
-}
-
-// Ref: #/components/schemas/Pool.Type.OneSpec
-type PoolTypeOneSpec struct{}
-
-// Ref: #/components/schemas/Pool.Type.PlusSpec
-type PoolTypePlusSpec struct {
-	ProcQns  []AnyUniqsym      `json:"proc_qns"`
-	ContExpr *PoolTypeExprSpec `json:"cont_expr"`
-}
-
-// GetProcQns returns the value of ProcQns.
-func (s *PoolTypePlusSpec) GetProcQns() []AnyUniqsym {
-	return s.ProcQns
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *PoolTypePlusSpec) GetContExpr() *PoolTypeExprSpec {
-	return s.ContExpr
-}
-
-// SetProcQns sets the value of ProcQns.
-func (s *PoolTypePlusSpec) SetProcQns(val []AnyUniqsym) {
-	s.ProcQns = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *PoolTypePlusSpec) SetContExpr(val *PoolTypeExprSpec) {
-	s.ContExpr = val
 }
 
 // Ref: #/components/schemas/Pool.Type.SigSpec
@@ -2717,244 +3010,6 @@ func (s *PoolTypeTypeSpec) SetDef(val *PoolTypeDefSpec) {
 	s.Def = val
 }
 
-// Ref: #/components/schemas/Pool.Type.UpSpec
-type PoolTypeUpSpec struct {
-	ContExpr *PoolTypeExprSpec `json:"cont_expr"`
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *PoolTypeUpSpec) GetContExpr() *PoolTypeExprSpec {
-	return s.ContExpr
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *PoolTypeUpSpec) SetContExpr(val *PoolTypeExprSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Pool.Type.WithSpec
-type PoolTypeWithSpec struct {
-	ProcQns  []AnyUniqsym      `json:"proc_qns"`
-	ContExpr *PoolTypeExprSpec `json:"cont_expr"`
-}
-
-// GetProcQns returns the value of ProcQns.
-func (s *PoolTypeWithSpec) GetProcQns() []AnyUniqsym {
-	return s.ProcQns
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *PoolTypeWithSpec) GetContExpr() *PoolTypeExprSpec {
-	return s.ContExpr
-}
-
-// SetProcQns sets the value of ProcQns.
-func (s *PoolTypeWithSpec) SetProcQns(val []AnyUniqsym) {
-	s.ProcQns = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *PoolTypeWithSpec) SetContExpr(val *PoolTypeExprSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Proc.CreateTermDecReq
-type ProcCreateTermDecReq struct {
-	TermName  AnySymbol        `json:"term_name"`
-	LiabVar   AnyTermVarSpec   `json:"liab_var"`
-	AssetVars []AnyTermVarSpec `json:"asset_vars"`
-}
-
-// GetTermName returns the value of TermName.
-func (s *ProcCreateTermDecReq) GetTermName() AnySymbol {
-	return s.TermName
-}
-
-// GetLiabVar returns the value of LiabVar.
-func (s *ProcCreateTermDecReq) GetLiabVar() AnyTermVarSpec {
-	return s.LiabVar
-}
-
-// GetAssetVars returns the value of AssetVars.
-func (s *ProcCreateTermDecReq) GetAssetVars() []AnyTermVarSpec {
-	return s.AssetVars
-}
-
-// SetTermName sets the value of TermName.
-func (s *ProcCreateTermDecReq) SetTermName(val AnySymbol) {
-	s.TermName = val
-}
-
-// SetLiabVar sets the value of LiabVar.
-func (s *ProcCreateTermDecReq) SetLiabVar(val AnyTermVarSpec) {
-	s.LiabVar = val
-}
-
-// SetAssetVars sets the value of AssetVars.
-func (s *ProcCreateTermDecReq) SetAssetVars(val []AnyTermVarSpec) {
-	s.AssetVars = val
-}
-
-// Ref: #/components/schemas/Proc.CreateTermDecResp
-type ProcCreateTermDecResp struct {
-	TermID  AnyIdentity    `json:"term_id"`
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-}
-
-// GetTermID returns the value of TermID.
-func (s *ProcCreateTermDecResp) GetTermID() AnyIdentity {
-	return s.TermID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *ProcCreateTermDecResp) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// SetTermID sets the value of TermID.
-func (s *ProcCreateTermDecResp) SetTermID(val AnyIdentity) {
-	s.TermID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *ProcCreateTermDecResp) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
-// Ref: #/components/schemas/Proc.CreateTermDefReq
-type ProcCreateTermDefReq struct {
-	TermName AnySymbol        `json:"term_name"`
-	Spec     *ProcTermDefSpec `json:"spec"`
-}
-
-// GetTermName returns the value of TermName.
-func (s *ProcCreateTermDefReq) GetTermName() AnySymbol {
-	return s.TermName
-}
-
-// GetSpec returns the value of Spec.
-func (s *ProcCreateTermDefReq) GetSpec() *ProcTermDefSpec {
-	return s.Spec
-}
-
-// SetTermName sets the value of TermName.
-func (s *ProcCreateTermDefReq) SetTermName(val AnySymbol) {
-	s.TermName = val
-}
-
-// SetSpec sets the value of Spec.
-func (s *ProcCreateTermDefReq) SetSpec(val *ProcTermDefSpec) {
-	s.Spec = val
-}
-
-// Ref: #/components/schemas/Proc.CreateTermDefResp
-type ProcCreateTermDefResp struct {
-	TermID  AnyIdentity    `json:"term_id"`
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-}
-
-// GetTermID returns the value of TermID.
-func (s *ProcCreateTermDefResp) GetTermID() AnyIdentity {
-	return s.TermID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *ProcCreateTermDefResp) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// SetTermID sets the value of TermID.
-func (s *ProcCreateTermDefResp) SetTermID(val AnyIdentity) {
-	s.TermID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *ProcCreateTermDefResp) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
-// Ref: #/components/schemas/Proc.CreateTypeDecReq
-type ProcCreateTypeDecReq struct {
-	Spec ProcTypeSigSpec `json:"spec"`
-}
-
-// GetSpec returns the value of Spec.
-func (s *ProcCreateTypeDecReq) GetSpec() ProcTypeSigSpec {
-	return s.Spec
-}
-
-// SetSpec sets the value of Spec.
-func (s *ProcCreateTypeDecReq) SetSpec(val ProcTypeSigSpec) {
-	s.Spec = val
-}
-
-// Ref: #/components/schemas/Proc.CreateTypeDecResp
-type ProcCreateTypeDecResp struct {
-	TypeID  AnyIdentity    `json:"type_id"`
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-}
-
-// GetTypeID returns the value of TypeID.
-func (s *ProcCreateTypeDecResp) GetTypeID() AnyIdentity {
-	return s.TypeID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *ProcCreateTypeDecResp) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// SetTypeID sets the value of TypeID.
-func (s *ProcCreateTypeDecResp) SetTypeID(val AnyIdentity) {
-	s.TypeID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *ProcCreateTypeDecResp) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
-// Ref: #/components/schemas/Proc.CreateTypeDefReq
-type ProcCreateTypeDefReq struct {
-	Spec *ProcTypeDefSpec `json:"spec"`
-}
-
-// GetSpec returns the value of Spec.
-func (s *ProcCreateTypeDefReq) GetSpec() *ProcTypeDefSpec {
-	return s.Spec
-}
-
-// SetSpec sets the value of Spec.
-func (s *ProcCreateTypeDefReq) SetSpec(val *ProcTypeDefSpec) {
-	s.Spec = val
-}
-
-// Ref: #/components/schemas/Proc.CreateTypeDefResp
-type ProcCreateTypeDefResp struct {
-	TypeID  AnyIdentity    `json:"type_id"`
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
-}
-
-// GetTypeID returns the value of TypeID.
-func (s *ProcCreateTypeDefResp) GetTypeID() AnyIdentity {
-	return s.TypeID
-}
-
-// GetDescPtr returns the value of DescPtr.
-func (s *ProcCreateTypeDefResp) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
-}
-
-// SetTypeID sets the value of TypeID.
-func (s *ProcCreateTypeDefResp) SetTypeID(val AnyIdentity) {
-	s.TypeID = val
-}
-
-// SetDescPtr sets the value of DescPtr.
-func (s *ProcCreateTypeDefResp) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
-}
-
 // Proc-specific batch of Type and Term changes.
 // Ref: #/components/schemas/Proc.Desc.DefSpec
 type ProcDescDefSpec struct {
@@ -2982,46 +3037,1261 @@ func (s *ProcDescDefSpec) SetTerms(val []ProcTermTermSpec) {
 	s.Terms = val
 }
 
-// Changes applied atomically to a Proc Description.
-// Ref: #/components/schemas/Proc.EditDescReq
-type ProcEditDescReq struct {
-	Decl OptAnyDescDeclSpec `json:"decl"`
-	Def  OptProcDescDefSpec `json:"def"`
+// Ref: #/components/schemas/Proc.Desc.Term.AcceptSpec
+type ProcDescTermAcceptSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ContExpr *ProcDescTermExprSpec `json:"cont_expr"`
 }
 
-// GetDecl returns the value of Decl.
-func (s *ProcEditDescReq) GetDecl() OptAnyDescDeclSpec {
-	return s.Decl
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermAcceptSpec) GetCommPh() AnySymbol {
+	return s.CommPh
 }
 
-// GetDef returns the value of Def.
-func (s *ProcEditDescReq) GetDef() OptProcDescDefSpec {
-	return s.Def
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTermAcceptSpec) GetContExpr() *ProcDescTermExprSpec {
+	return s.ContExpr
 }
 
-// SetDecl sets the value of Decl.
-func (s *ProcEditDescReq) SetDecl(val OptAnyDescDeclSpec) {
-	s.Decl = val
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermAcceptSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
 }
 
-// SetDef sets the value of Def.
-func (s *ProcEditDescReq) SetDef(val OptProcDescDefSpec) {
-	s.Def = val
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTermAcceptSpec) SetContExpr(val *ProcDescTermExprSpec) {
+	s.ContExpr = val
 }
 
-// Ref: #/components/schemas/Proc.EditDescResp
-type ProcEditDescResp struct {
-	DescPtr AnyDescRootPtr `json:"desc_ptr"`
+// Ref: #/components/schemas/Proc.Desc.Term.AcquireSpec
+type ProcDescTermAcquireSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ContExpr *ProcDescTermExprSpec `json:"cont_expr"`
 }
 
-// GetDescPtr returns the value of DescPtr.
-func (s *ProcEditDescResp) GetDescPtr() AnyDescRootPtr {
-	return s.DescPtr
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermAcquireSpec) GetCommPh() AnySymbol {
+	return s.CommPh
 }
 
-// SetDescPtr sets the value of DescPtr.
-func (s *ProcEditDescResp) SetDescPtr(val AnyDescRootPtr) {
-	s.DescPtr = val
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTermAcquireSpec) GetContExpr() *ProcDescTermExprSpec {
+	return s.ContExpr
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermAcquireSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTermAcquireSpec) SetContExpr(val *ProcDescTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.CallSpec
+type ProcDescTermCallSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	NewPh    AnySymbol             `json:"new_ph"`
+	ProcQn   AnyUniqsym            `json:"proc_qn"`
+	ValPhs   []AnySymbol           `json:"val_phs"`
+	ContExpr *ProcDescTermExprSpec `json:"cont_expr"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermCallSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetNewPh returns the value of NewPh.
+func (s *ProcDescTermCallSpec) GetNewPh() AnySymbol {
+	return s.NewPh
+}
+
+// GetProcQn returns the value of ProcQn.
+func (s *ProcDescTermCallSpec) GetProcQn() AnyUniqsym {
+	return s.ProcQn
+}
+
+// GetValPhs returns the value of ValPhs.
+func (s *ProcDescTermCallSpec) GetValPhs() []AnySymbol {
+	return s.ValPhs
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTermCallSpec) GetContExpr() *ProcDescTermExprSpec {
+	return s.ContExpr
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermCallSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetNewPh sets the value of NewPh.
+func (s *ProcDescTermCallSpec) SetNewPh(val AnySymbol) {
+	s.NewPh = val
+}
+
+// SetProcQn sets the value of ProcQn.
+func (s *ProcDescTermCallSpec) SetProcQn(val AnyUniqsym) {
+	s.ProcQn = val
+}
+
+// SetValPhs sets the value of ValPhs.
+func (s *ProcDescTermCallSpec) SetValPhs(val []AnySymbol) {
+	s.ValPhs = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTermCallSpec) SetContExpr(val *ProcDescTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.CaseSpec
+type ProcDescTermCaseSpec struct {
+	CommPh    AnySymbol                     `json:"comm_ph"`
+	ContExprs ProcDescTermCaseSpecContExprs `json:"cont_exprs"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermCaseSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetContExprs returns the value of ContExprs.
+func (s *ProcDescTermCaseSpec) GetContExprs() ProcDescTermCaseSpecContExprs {
+	return s.ContExprs
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermCaseSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetContExprs sets the value of ContExprs.
+func (s *ProcDescTermCaseSpec) SetContExprs(val ProcDescTermCaseSpecContExprs) {
+	s.ContExprs = val
+}
+
+type ProcDescTermCaseSpecContExprs map[string]ProcDescTermExprSpec
+
+func (s *ProcDescTermCaseSpecContExprs) init() ProcDescTermCaseSpecContExprs {
+	m := *s
+	if m == nil {
+		m = map[string]ProcDescTermExprSpec{}
+		*s = m
+	}
+	return m
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.CloseSpec
+type ProcDescTermCloseSpec struct {
+	ContPh AnySymbol `json:"cont_ph"`
+}
+
+// GetContPh returns the value of ContPh.
+func (s *ProcDescTermCloseSpec) GetContPh() AnySymbol {
+	return s.ContPh
+}
+
+// SetContPh sets the value of ContPh.
+func (s *ProcDescTermCloseSpec) SetContPh(val AnySymbol) {
+	s.ContPh = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.DetachSpec
+type ProcDescTermDetachSpec struct {
+	CommPh AnySymbol `json:"comm_ph"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermDetachSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermDetachSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// Declarative process term expression persisted in a Description.
+// Ref: #/components/schemas/Proc.Desc.Term.ExprSpec
+type ProcDescTermExprSpec struct {
+	OneOf ProcDescTermExprSpecSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *ProcDescTermExprSpec) GetOneOf() ProcDescTermExprSpecSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *ProcDescTermExprSpec) SetOneOf(val ProcDescTermExprSpecSum) {
+	s.OneOf = val
+}
+
+// ProcDescTermExprSpecSum represents sum type.
+type ProcDescTermExprSpecSum struct {
+	// Type selects the active sum variant, switch on this field.
+	Type                    ProcDescTermExprSpecSumType
+	ProcDescTermCloseSpec   ProcDescTermCloseSpec
+	ProcDescTermWaitSpec    ProcDescTermWaitSpec
+	ProcDescTermSendSpec    ProcDescTermSendSpec
+	ProcDescTermRecvSpec    ProcDescTermRecvSpec
+	ProcDescTermLabSpec     ProcDescTermLabSpec
+	ProcDescTermCaseSpec    ProcDescTermCaseSpec
+	ProcDescTermLinkSpec    ProcDescTermLinkSpec
+	ProcDescTermFwdSpec     ProcDescTermFwdSpec
+	ProcDescTermCallSpec    ProcDescTermCallSpec
+	ProcDescTermSpawnSpec   ProcDescTermSpawnSpec
+	ProcDescTermAcquireSpec ProcDescTermAcquireSpec
+	ProcDescTermAcceptSpec  ProcDescTermAcceptSpec
+	ProcDescTermDetachSpec  ProcDescTermDetachSpec
+	ProcDescTermReleaseSpec ProcDescTermReleaseSpec
+}
+
+// ProcDescTermExprSpecSumType is oneOf type of ProcDescTermExprSpecSum.
+type ProcDescTermExprSpecSumType string
+
+// Possible values for ProcDescTermExprSpecSumType.
+const (
+	ProcDescTermCloseSpecProcDescTermExprSpecSum   ProcDescTermExprSpecSumType = "close"
+	ProcDescTermWaitSpecProcDescTermExprSpecSum    ProcDescTermExprSpecSumType = "wait"
+	ProcDescTermSendSpecProcDescTermExprSpecSum    ProcDescTermExprSpecSumType = "send"
+	ProcDescTermRecvSpecProcDescTermExprSpecSum    ProcDescTermExprSpecSumType = "recv"
+	ProcDescTermLabSpecProcDescTermExprSpecSum     ProcDescTermExprSpecSumType = "lab"
+	ProcDescTermCaseSpecProcDescTermExprSpecSum    ProcDescTermExprSpecSumType = "case"
+	ProcDescTermLinkSpecProcDescTermExprSpecSum    ProcDescTermExprSpecSumType = "link"
+	ProcDescTermFwdSpecProcDescTermExprSpecSum     ProcDescTermExprSpecSumType = "fwd"
+	ProcDescTermCallSpecProcDescTermExprSpecSum    ProcDescTermExprSpecSumType = "call"
+	ProcDescTermSpawnSpecProcDescTermExprSpecSum   ProcDescTermExprSpecSumType = "spawn"
+	ProcDescTermAcquireSpecProcDescTermExprSpecSum ProcDescTermExprSpecSumType = "acquire"
+	ProcDescTermAcceptSpecProcDescTermExprSpecSum  ProcDescTermExprSpecSumType = "accept"
+	ProcDescTermDetachSpecProcDescTermExprSpecSum  ProcDescTermExprSpecSumType = "detach"
+	ProcDescTermReleaseSpecProcDescTermExprSpecSum ProcDescTermExprSpecSumType = "release"
+)
+
+// IsProcDescTermCloseSpec reports whether ProcDescTermExprSpecSum is ProcDescTermCloseSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermCloseSpec() bool {
+	return s.Type == ProcDescTermCloseSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermWaitSpec reports whether ProcDescTermExprSpecSum is ProcDescTermWaitSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermWaitSpec() bool {
+	return s.Type == ProcDescTermWaitSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermSendSpec reports whether ProcDescTermExprSpecSum is ProcDescTermSendSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermSendSpec() bool {
+	return s.Type == ProcDescTermSendSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermRecvSpec reports whether ProcDescTermExprSpecSum is ProcDescTermRecvSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermRecvSpec() bool {
+	return s.Type == ProcDescTermRecvSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermLabSpec reports whether ProcDescTermExprSpecSum is ProcDescTermLabSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermLabSpec() bool {
+	return s.Type == ProcDescTermLabSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermCaseSpec reports whether ProcDescTermExprSpecSum is ProcDescTermCaseSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermCaseSpec() bool {
+	return s.Type == ProcDescTermCaseSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermLinkSpec reports whether ProcDescTermExprSpecSum is ProcDescTermLinkSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermLinkSpec() bool {
+	return s.Type == ProcDescTermLinkSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermFwdSpec reports whether ProcDescTermExprSpecSum is ProcDescTermFwdSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermFwdSpec() bool {
+	return s.Type == ProcDescTermFwdSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermCallSpec reports whether ProcDescTermExprSpecSum is ProcDescTermCallSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermCallSpec() bool {
+	return s.Type == ProcDescTermCallSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermSpawnSpec reports whether ProcDescTermExprSpecSum is ProcDescTermSpawnSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermSpawnSpec() bool {
+	return s.Type == ProcDescTermSpawnSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermAcquireSpec reports whether ProcDescTermExprSpecSum is ProcDescTermAcquireSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermAcquireSpec() bool {
+	return s.Type == ProcDescTermAcquireSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermAcceptSpec reports whether ProcDescTermExprSpecSum is ProcDescTermAcceptSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermAcceptSpec() bool {
+	return s.Type == ProcDescTermAcceptSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermDetachSpec reports whether ProcDescTermExprSpecSum is ProcDescTermDetachSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermDetachSpec() bool {
+	return s.Type == ProcDescTermDetachSpecProcDescTermExprSpecSum
+}
+
+// IsProcDescTermReleaseSpec reports whether ProcDescTermExprSpecSum is ProcDescTermReleaseSpec.
+func (s ProcDescTermExprSpecSum) IsProcDescTermReleaseSpec() bool {
+	return s.Type == ProcDescTermReleaseSpecProcDescTermExprSpecSum
+}
+
+// SetProcDescTermCloseSpec sets ProcDescTermExprSpecSum to ProcDescTermCloseSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermCloseSpec(v ProcDescTermCloseSpec) {
+	s.Type = ProcDescTermCloseSpecProcDescTermExprSpecSum
+	s.ProcDescTermCloseSpec = v
+}
+
+// GetProcDescTermCloseSpec returns ProcDescTermCloseSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermCloseSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermCloseSpec() (v ProcDescTermCloseSpec, ok bool) {
+	if !s.IsProcDescTermCloseSpec() {
+		return v, false
+	}
+	return s.ProcDescTermCloseSpec, true
+}
+
+// NewProcDescTermCloseSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermCloseSpec.
+func NewProcDescTermCloseSpecProcDescTermExprSpecSum(v ProcDescTermCloseSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermCloseSpec(v)
+	return s
+}
+
+// SetProcDescTermWaitSpec sets ProcDescTermExprSpecSum to ProcDescTermWaitSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermWaitSpec(v ProcDescTermWaitSpec) {
+	s.Type = ProcDescTermWaitSpecProcDescTermExprSpecSum
+	s.ProcDescTermWaitSpec = v
+}
+
+// GetProcDescTermWaitSpec returns ProcDescTermWaitSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermWaitSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermWaitSpec() (v ProcDescTermWaitSpec, ok bool) {
+	if !s.IsProcDescTermWaitSpec() {
+		return v, false
+	}
+	return s.ProcDescTermWaitSpec, true
+}
+
+// NewProcDescTermWaitSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermWaitSpec.
+func NewProcDescTermWaitSpecProcDescTermExprSpecSum(v ProcDescTermWaitSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermWaitSpec(v)
+	return s
+}
+
+// SetProcDescTermSendSpec sets ProcDescTermExprSpecSum to ProcDescTermSendSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermSendSpec(v ProcDescTermSendSpec) {
+	s.Type = ProcDescTermSendSpecProcDescTermExprSpecSum
+	s.ProcDescTermSendSpec = v
+}
+
+// GetProcDescTermSendSpec returns ProcDescTermSendSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermSendSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermSendSpec() (v ProcDescTermSendSpec, ok bool) {
+	if !s.IsProcDescTermSendSpec() {
+		return v, false
+	}
+	return s.ProcDescTermSendSpec, true
+}
+
+// NewProcDescTermSendSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermSendSpec.
+func NewProcDescTermSendSpecProcDescTermExprSpecSum(v ProcDescTermSendSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermSendSpec(v)
+	return s
+}
+
+// SetProcDescTermRecvSpec sets ProcDescTermExprSpecSum to ProcDescTermRecvSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermRecvSpec(v ProcDescTermRecvSpec) {
+	s.Type = ProcDescTermRecvSpecProcDescTermExprSpecSum
+	s.ProcDescTermRecvSpec = v
+}
+
+// GetProcDescTermRecvSpec returns ProcDescTermRecvSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermRecvSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermRecvSpec() (v ProcDescTermRecvSpec, ok bool) {
+	if !s.IsProcDescTermRecvSpec() {
+		return v, false
+	}
+	return s.ProcDescTermRecvSpec, true
+}
+
+// NewProcDescTermRecvSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermRecvSpec.
+func NewProcDescTermRecvSpecProcDescTermExprSpecSum(v ProcDescTermRecvSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermRecvSpec(v)
+	return s
+}
+
+// SetProcDescTermLabSpec sets ProcDescTermExprSpecSum to ProcDescTermLabSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermLabSpec(v ProcDescTermLabSpec) {
+	s.Type = ProcDescTermLabSpecProcDescTermExprSpecSum
+	s.ProcDescTermLabSpec = v
+}
+
+// GetProcDescTermLabSpec returns ProcDescTermLabSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermLabSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermLabSpec() (v ProcDescTermLabSpec, ok bool) {
+	if !s.IsProcDescTermLabSpec() {
+		return v, false
+	}
+	return s.ProcDescTermLabSpec, true
+}
+
+// NewProcDescTermLabSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermLabSpec.
+func NewProcDescTermLabSpecProcDescTermExprSpecSum(v ProcDescTermLabSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermLabSpec(v)
+	return s
+}
+
+// SetProcDescTermCaseSpec sets ProcDescTermExprSpecSum to ProcDescTermCaseSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermCaseSpec(v ProcDescTermCaseSpec) {
+	s.Type = ProcDescTermCaseSpecProcDescTermExprSpecSum
+	s.ProcDescTermCaseSpec = v
+}
+
+// GetProcDescTermCaseSpec returns ProcDescTermCaseSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermCaseSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermCaseSpec() (v ProcDescTermCaseSpec, ok bool) {
+	if !s.IsProcDescTermCaseSpec() {
+		return v, false
+	}
+	return s.ProcDescTermCaseSpec, true
+}
+
+// NewProcDescTermCaseSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermCaseSpec.
+func NewProcDescTermCaseSpecProcDescTermExprSpecSum(v ProcDescTermCaseSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermCaseSpec(v)
+	return s
+}
+
+// SetProcDescTermLinkSpec sets ProcDescTermExprSpecSum to ProcDescTermLinkSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermLinkSpec(v ProcDescTermLinkSpec) {
+	s.Type = ProcDescTermLinkSpecProcDescTermExprSpecSum
+	s.ProcDescTermLinkSpec = v
+}
+
+// GetProcDescTermLinkSpec returns ProcDescTermLinkSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermLinkSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermLinkSpec() (v ProcDescTermLinkSpec, ok bool) {
+	if !s.IsProcDescTermLinkSpec() {
+		return v, false
+	}
+	return s.ProcDescTermLinkSpec, true
+}
+
+// NewProcDescTermLinkSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermLinkSpec.
+func NewProcDescTermLinkSpecProcDescTermExprSpecSum(v ProcDescTermLinkSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermLinkSpec(v)
+	return s
+}
+
+// SetProcDescTermFwdSpec sets ProcDescTermExprSpecSum to ProcDescTermFwdSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermFwdSpec(v ProcDescTermFwdSpec) {
+	s.Type = ProcDescTermFwdSpecProcDescTermExprSpecSum
+	s.ProcDescTermFwdSpec = v
+}
+
+// GetProcDescTermFwdSpec returns ProcDescTermFwdSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermFwdSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermFwdSpec() (v ProcDescTermFwdSpec, ok bool) {
+	if !s.IsProcDescTermFwdSpec() {
+		return v, false
+	}
+	return s.ProcDescTermFwdSpec, true
+}
+
+// NewProcDescTermFwdSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermFwdSpec.
+func NewProcDescTermFwdSpecProcDescTermExprSpecSum(v ProcDescTermFwdSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermFwdSpec(v)
+	return s
+}
+
+// SetProcDescTermCallSpec sets ProcDescTermExprSpecSum to ProcDescTermCallSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermCallSpec(v ProcDescTermCallSpec) {
+	s.Type = ProcDescTermCallSpecProcDescTermExprSpecSum
+	s.ProcDescTermCallSpec = v
+}
+
+// GetProcDescTermCallSpec returns ProcDescTermCallSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermCallSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermCallSpec() (v ProcDescTermCallSpec, ok bool) {
+	if !s.IsProcDescTermCallSpec() {
+		return v, false
+	}
+	return s.ProcDescTermCallSpec, true
+}
+
+// NewProcDescTermCallSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermCallSpec.
+func NewProcDescTermCallSpecProcDescTermExprSpecSum(v ProcDescTermCallSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermCallSpec(v)
+	return s
+}
+
+// SetProcDescTermSpawnSpec sets ProcDescTermExprSpecSum to ProcDescTermSpawnSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermSpawnSpec(v ProcDescTermSpawnSpec) {
+	s.Type = ProcDescTermSpawnSpecProcDescTermExprSpecSum
+	s.ProcDescTermSpawnSpec = v
+}
+
+// GetProcDescTermSpawnSpec returns ProcDescTermSpawnSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermSpawnSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermSpawnSpec() (v ProcDescTermSpawnSpec, ok bool) {
+	if !s.IsProcDescTermSpawnSpec() {
+		return v, false
+	}
+	return s.ProcDescTermSpawnSpec, true
+}
+
+// NewProcDescTermSpawnSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermSpawnSpec.
+func NewProcDescTermSpawnSpecProcDescTermExprSpecSum(v ProcDescTermSpawnSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermSpawnSpec(v)
+	return s
+}
+
+// SetProcDescTermAcquireSpec sets ProcDescTermExprSpecSum to ProcDescTermAcquireSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermAcquireSpec(v ProcDescTermAcquireSpec) {
+	s.Type = ProcDescTermAcquireSpecProcDescTermExprSpecSum
+	s.ProcDescTermAcquireSpec = v
+}
+
+// GetProcDescTermAcquireSpec returns ProcDescTermAcquireSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermAcquireSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermAcquireSpec() (v ProcDescTermAcquireSpec, ok bool) {
+	if !s.IsProcDescTermAcquireSpec() {
+		return v, false
+	}
+	return s.ProcDescTermAcquireSpec, true
+}
+
+// NewProcDescTermAcquireSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermAcquireSpec.
+func NewProcDescTermAcquireSpecProcDescTermExprSpecSum(v ProcDescTermAcquireSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermAcquireSpec(v)
+	return s
+}
+
+// SetProcDescTermAcceptSpec sets ProcDescTermExprSpecSum to ProcDescTermAcceptSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermAcceptSpec(v ProcDescTermAcceptSpec) {
+	s.Type = ProcDescTermAcceptSpecProcDescTermExprSpecSum
+	s.ProcDescTermAcceptSpec = v
+}
+
+// GetProcDescTermAcceptSpec returns ProcDescTermAcceptSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermAcceptSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermAcceptSpec() (v ProcDescTermAcceptSpec, ok bool) {
+	if !s.IsProcDescTermAcceptSpec() {
+		return v, false
+	}
+	return s.ProcDescTermAcceptSpec, true
+}
+
+// NewProcDescTermAcceptSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermAcceptSpec.
+func NewProcDescTermAcceptSpecProcDescTermExprSpecSum(v ProcDescTermAcceptSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermAcceptSpec(v)
+	return s
+}
+
+// SetProcDescTermDetachSpec sets ProcDescTermExprSpecSum to ProcDescTermDetachSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermDetachSpec(v ProcDescTermDetachSpec) {
+	s.Type = ProcDescTermDetachSpecProcDescTermExprSpecSum
+	s.ProcDescTermDetachSpec = v
+}
+
+// GetProcDescTermDetachSpec returns ProcDescTermDetachSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermDetachSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermDetachSpec() (v ProcDescTermDetachSpec, ok bool) {
+	if !s.IsProcDescTermDetachSpec() {
+		return v, false
+	}
+	return s.ProcDescTermDetachSpec, true
+}
+
+// NewProcDescTermDetachSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermDetachSpec.
+func NewProcDescTermDetachSpecProcDescTermExprSpecSum(v ProcDescTermDetachSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermDetachSpec(v)
+	return s
+}
+
+// SetProcDescTermReleaseSpec sets ProcDescTermExprSpecSum to ProcDescTermReleaseSpec.
+func (s *ProcDescTermExprSpecSum) SetProcDescTermReleaseSpec(v ProcDescTermReleaseSpec) {
+	s.Type = ProcDescTermReleaseSpecProcDescTermExprSpecSum
+	s.ProcDescTermReleaseSpec = v
+}
+
+// GetProcDescTermReleaseSpec returns ProcDescTermReleaseSpec and true boolean if ProcDescTermExprSpecSum is ProcDescTermReleaseSpec.
+func (s ProcDescTermExprSpecSum) GetProcDescTermReleaseSpec() (v ProcDescTermReleaseSpec, ok bool) {
+	if !s.IsProcDescTermReleaseSpec() {
+		return v, false
+	}
+	return s.ProcDescTermReleaseSpec, true
+}
+
+// NewProcDescTermReleaseSpecProcDescTermExprSpecSum returns new ProcDescTermExprSpecSum from ProcDescTermReleaseSpec.
+func NewProcDescTermReleaseSpecProcDescTermExprSpecSum(v ProcDescTermReleaseSpec) ProcDescTermExprSpecSum {
+	var s ProcDescTermExprSpecSum
+	s.SetProcDescTermReleaseSpec(v)
+	return s
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.FwdSpec
+type ProcDescTermFwdSpec struct {
+	CommPh AnySymbol `json:"comm_ph"`
+	ContPh AnySymbol `json:"cont_ph"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermFwdSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetContPh returns the value of ContPh.
+func (s *ProcDescTermFwdSpec) GetContPh() AnySymbol {
+	return s.ContPh
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermFwdSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetContPh sets the value of ContPh.
+func (s *ProcDescTermFwdSpec) SetContPh(val AnySymbol) {
+	s.ContPh = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.LabSpec
+type ProcDescTermLabSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ValLabQn AnyUniqsym            `json:"val_lab_qn"`
+	ContExpr *ProcDescTermExprSpec `json:"cont_expr"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermLabSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetValLabQn returns the value of ValLabQn.
+func (s *ProcDescTermLabSpec) GetValLabQn() AnyUniqsym {
+	return s.ValLabQn
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTermLabSpec) GetContExpr() *ProcDescTermExprSpec {
+	return s.ContExpr
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermLabSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetValLabQn sets the value of ValLabQn.
+func (s *ProcDescTermLabSpec) SetValLabQn(val AnyUniqsym) {
+	s.ValLabQn = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTermLabSpec) SetContExpr(val *ProcDescTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.LinkSpec
+type ProcDescTermLinkSpec struct {
+	ProcQn AnyUniqsym  `json:"proc_qn"`
+	X      AnySymbol   `json:"x"`
+	Ys     []AnySymbol `json:"ys"`
+}
+
+// GetProcQn returns the value of ProcQn.
+func (s *ProcDescTermLinkSpec) GetProcQn() AnyUniqsym {
+	return s.ProcQn
+}
+
+// GetX returns the value of X.
+func (s *ProcDescTermLinkSpec) GetX() AnySymbol {
+	return s.X
+}
+
+// GetYs returns the value of Ys.
+func (s *ProcDescTermLinkSpec) GetYs() []AnySymbol {
+	return s.Ys
+}
+
+// SetProcQn sets the value of ProcQn.
+func (s *ProcDescTermLinkSpec) SetProcQn(val AnyUniqsym) {
+	s.ProcQn = val
+}
+
+// SetX sets the value of X.
+func (s *ProcDescTermLinkSpec) SetX(val AnySymbol) {
+	s.X = val
+}
+
+// SetYs sets the value of Ys.
+func (s *ProcDescTermLinkSpec) SetYs(val []AnySymbol) {
+	s.Ys = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.RecvSpec
+type ProcDescTermRecvSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	NewPh    AnySymbol             `json:"new_ph"`
+	ContExpr *ProcDescTermExprSpec `json:"cont_expr"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermRecvSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetNewPh returns the value of NewPh.
+func (s *ProcDescTermRecvSpec) GetNewPh() AnySymbol {
+	return s.NewPh
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTermRecvSpec) GetContExpr() *ProcDescTermExprSpec {
+	return s.ContExpr
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermRecvSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetNewPh sets the value of NewPh.
+func (s *ProcDescTermRecvSpec) SetNewPh(val AnySymbol) {
+	s.NewPh = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTermRecvSpec) SetContExpr(val *ProcDescTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.ReleaseSpec
+type ProcDescTermReleaseSpec struct {
+	CommPh AnySymbol `json:"comm_ph"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermReleaseSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermReleaseSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.SendSpec
+type ProcDescTermSendSpec struct {
+	CommPh AnySymbol `json:"comm_ph"`
+	ValPh  AnySymbol `json:"val_ph"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermSendSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetValPh returns the value of ValPh.
+func (s *ProcDescTermSendSpec) GetValPh() AnySymbol {
+	return s.ValPh
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermSendSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetValPh sets the value of ValPh.
+func (s *ProcDescTermSendSpec) SetValPh(val AnySymbol) {
+	s.ValPh = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.SpawnSpec
+type ProcDescTermSpawnSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ProcQn   AnyUniqsym            `json:"proc_qn"`
+	NewPhs   []AnySymbol           `json:"new_phs"`
+	ContExpr *ProcDescTermExprSpec `json:"cont_expr"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcDescTermSpawnSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetProcQn returns the value of ProcQn.
+func (s *ProcDescTermSpawnSpec) GetProcQn() AnyUniqsym {
+	return s.ProcQn
+}
+
+// GetNewPhs returns the value of NewPhs.
+func (s *ProcDescTermSpawnSpec) GetNewPhs() []AnySymbol {
+	return s.NewPhs
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTermSpawnSpec) GetContExpr() *ProcDescTermExprSpec {
+	return s.ContExpr
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcDescTermSpawnSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetProcQn sets the value of ProcQn.
+func (s *ProcDescTermSpawnSpec) SetProcQn(val AnyUniqsym) {
+	s.ProcQn = val
+}
+
+// SetNewPhs sets the value of NewPhs.
+func (s *ProcDescTermSpawnSpec) SetNewPhs(val []AnySymbol) {
+	s.NewPhs = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTermSpawnSpec) SetContExpr(val *ProcDescTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Term.WaitSpec
+type ProcDescTermWaitSpec struct {
+	ContPh   AnySymbol             `json:"cont_ph"`
+	ContExpr *ProcDescTermExprSpec `json:"cont_expr"`
+}
+
+// GetContPh returns the value of ContPh.
+func (s *ProcDescTermWaitSpec) GetContPh() AnySymbol {
+	return s.ContPh
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTermWaitSpec) GetContExpr() *ProcDescTermExprSpec {
+	return s.ContExpr
+}
+
+// SetContPh sets the value of ContPh.
+func (s *ProcDescTermWaitSpec) SetContPh(val AnySymbol) {
+	s.ContPh = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTermWaitSpec) SetContExpr(val *ProcDescTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Type.DownSpec
+type ProcDescTypeDownSpec struct {
+	ContExpr *ProcDescTypeExprSpec `json:"cont_expr"`
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTypeDownSpec) GetContExpr() *ProcDescTypeExprSpec {
+	return s.ContExpr
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTypeDownSpec) SetContExpr(val *ProcDescTypeExprSpec) {
+	s.ContExpr = val
+}
+
+// Process type expression specification. Exactly one variant is serialized inline with its kind
+// discriminator.
+// Ref: #/components/schemas/Proc.Desc.Type.ExprSpec
+type ProcDescTypeExprSpec struct {
+	OneOf ProcDescTypeExprSpecSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *ProcDescTypeExprSpec) GetOneOf() ProcDescTypeExprSpecSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *ProcDescTypeExprSpec) SetOneOf(val ProcDescTypeExprSpecSum) {
+	s.OneOf = val
+}
+
+// ProcDescTypeExprSpecSum represents sum type.
+type ProcDescTypeExprSpecSum struct {
+	// Type selects the active sum variant, switch on this field.
+	Type                   ProcDescTypeExprSpecSumType
+	ProcDescTypeOneSpec    ProcDescTypeOneSpec
+	ProcDescTypeLinkSpec   ProcDescTypeLinkSpec
+	ProcDescTypeTensorSpec ProcDescTypeTensorSpec
+	ProcDescTypeLolliSpec  ProcDescTypeLolliSpec
+	ProcDescTypePlusSpec   ProcDescTypePlusSpec
+	ProcDescTypeWithSpec   ProcDescTypeWithSpec
+	ProcDescTypeUpSpec     ProcDescTypeUpSpec
+	ProcDescTypeDownSpec   ProcDescTypeDownSpec
+}
+
+// ProcDescTypeExprSpecSumType is oneOf type of ProcDescTypeExprSpecSum.
+type ProcDescTypeExprSpecSumType string
+
+// Possible values for ProcDescTypeExprSpecSumType.
+const (
+	ProcDescTypeOneSpecProcDescTypeExprSpecSum    ProcDescTypeExprSpecSumType = "one"
+	ProcDescTypeLinkSpecProcDescTypeExprSpecSum   ProcDescTypeExprSpecSumType = "link"
+	ProcDescTypeTensorSpecProcDescTypeExprSpecSum ProcDescTypeExprSpecSumType = "tensor"
+	ProcDescTypeLolliSpecProcDescTypeExprSpecSum  ProcDescTypeExprSpecSumType = "lolli"
+	ProcDescTypePlusSpecProcDescTypeExprSpecSum   ProcDescTypeExprSpecSumType = "plus"
+	ProcDescTypeWithSpecProcDescTypeExprSpecSum   ProcDescTypeExprSpecSumType = "with"
+	ProcDescTypeUpSpecProcDescTypeExprSpecSum     ProcDescTypeExprSpecSumType = "up"
+	ProcDescTypeDownSpecProcDescTypeExprSpecSum   ProcDescTypeExprSpecSumType = "down"
+)
+
+// IsProcDescTypeOneSpec reports whether ProcDescTypeExprSpecSum is ProcDescTypeOneSpec.
+func (s ProcDescTypeExprSpecSum) IsProcDescTypeOneSpec() bool {
+	return s.Type == ProcDescTypeOneSpecProcDescTypeExprSpecSum
+}
+
+// IsProcDescTypeLinkSpec reports whether ProcDescTypeExprSpecSum is ProcDescTypeLinkSpec.
+func (s ProcDescTypeExprSpecSum) IsProcDescTypeLinkSpec() bool {
+	return s.Type == ProcDescTypeLinkSpecProcDescTypeExprSpecSum
+}
+
+// IsProcDescTypeTensorSpec reports whether ProcDescTypeExprSpecSum is ProcDescTypeTensorSpec.
+func (s ProcDescTypeExprSpecSum) IsProcDescTypeTensorSpec() bool {
+	return s.Type == ProcDescTypeTensorSpecProcDescTypeExprSpecSum
+}
+
+// IsProcDescTypeLolliSpec reports whether ProcDescTypeExprSpecSum is ProcDescTypeLolliSpec.
+func (s ProcDescTypeExprSpecSum) IsProcDescTypeLolliSpec() bool {
+	return s.Type == ProcDescTypeLolliSpecProcDescTypeExprSpecSum
+}
+
+// IsProcDescTypePlusSpec reports whether ProcDescTypeExprSpecSum is ProcDescTypePlusSpec.
+func (s ProcDescTypeExprSpecSum) IsProcDescTypePlusSpec() bool {
+	return s.Type == ProcDescTypePlusSpecProcDescTypeExprSpecSum
+}
+
+// IsProcDescTypeWithSpec reports whether ProcDescTypeExprSpecSum is ProcDescTypeWithSpec.
+func (s ProcDescTypeExprSpecSum) IsProcDescTypeWithSpec() bool {
+	return s.Type == ProcDescTypeWithSpecProcDescTypeExprSpecSum
+}
+
+// IsProcDescTypeUpSpec reports whether ProcDescTypeExprSpecSum is ProcDescTypeUpSpec.
+func (s ProcDescTypeExprSpecSum) IsProcDescTypeUpSpec() bool {
+	return s.Type == ProcDescTypeUpSpecProcDescTypeExprSpecSum
+}
+
+// IsProcDescTypeDownSpec reports whether ProcDescTypeExprSpecSum is ProcDescTypeDownSpec.
+func (s ProcDescTypeExprSpecSum) IsProcDescTypeDownSpec() bool {
+	return s.Type == ProcDescTypeDownSpecProcDescTypeExprSpecSum
+}
+
+// SetProcDescTypeOneSpec sets ProcDescTypeExprSpecSum to ProcDescTypeOneSpec.
+func (s *ProcDescTypeExprSpecSum) SetProcDescTypeOneSpec(v ProcDescTypeOneSpec) {
+	s.Type = ProcDescTypeOneSpecProcDescTypeExprSpecSum
+	s.ProcDescTypeOneSpec = v
+}
+
+// GetProcDescTypeOneSpec returns ProcDescTypeOneSpec and true boolean if ProcDescTypeExprSpecSum is ProcDescTypeOneSpec.
+func (s ProcDescTypeExprSpecSum) GetProcDescTypeOneSpec() (v ProcDescTypeOneSpec, ok bool) {
+	if !s.IsProcDescTypeOneSpec() {
+		return v, false
+	}
+	return s.ProcDescTypeOneSpec, true
+}
+
+// NewProcDescTypeOneSpecProcDescTypeExprSpecSum returns new ProcDescTypeExprSpecSum from ProcDescTypeOneSpec.
+func NewProcDescTypeOneSpecProcDescTypeExprSpecSum(v ProcDescTypeOneSpec) ProcDescTypeExprSpecSum {
+	var s ProcDescTypeExprSpecSum
+	s.SetProcDescTypeOneSpec(v)
+	return s
+}
+
+// SetProcDescTypeLinkSpec sets ProcDescTypeExprSpecSum to ProcDescTypeLinkSpec.
+func (s *ProcDescTypeExprSpecSum) SetProcDescTypeLinkSpec(v ProcDescTypeLinkSpec) {
+	s.Type = ProcDescTypeLinkSpecProcDescTypeExprSpecSum
+	s.ProcDescTypeLinkSpec = v
+}
+
+// GetProcDescTypeLinkSpec returns ProcDescTypeLinkSpec and true boolean if ProcDescTypeExprSpecSum is ProcDescTypeLinkSpec.
+func (s ProcDescTypeExprSpecSum) GetProcDescTypeLinkSpec() (v ProcDescTypeLinkSpec, ok bool) {
+	if !s.IsProcDescTypeLinkSpec() {
+		return v, false
+	}
+	return s.ProcDescTypeLinkSpec, true
+}
+
+// NewProcDescTypeLinkSpecProcDescTypeExprSpecSum returns new ProcDescTypeExprSpecSum from ProcDescTypeLinkSpec.
+func NewProcDescTypeLinkSpecProcDescTypeExprSpecSum(v ProcDescTypeLinkSpec) ProcDescTypeExprSpecSum {
+	var s ProcDescTypeExprSpecSum
+	s.SetProcDescTypeLinkSpec(v)
+	return s
+}
+
+// SetProcDescTypeTensorSpec sets ProcDescTypeExprSpecSum to ProcDescTypeTensorSpec.
+func (s *ProcDescTypeExprSpecSum) SetProcDescTypeTensorSpec(v ProcDescTypeTensorSpec) {
+	s.Type = ProcDescTypeTensorSpecProcDescTypeExprSpecSum
+	s.ProcDescTypeTensorSpec = v
+}
+
+// GetProcDescTypeTensorSpec returns ProcDescTypeTensorSpec and true boolean if ProcDescTypeExprSpecSum is ProcDescTypeTensorSpec.
+func (s ProcDescTypeExprSpecSum) GetProcDescTypeTensorSpec() (v ProcDescTypeTensorSpec, ok bool) {
+	if !s.IsProcDescTypeTensorSpec() {
+		return v, false
+	}
+	return s.ProcDescTypeTensorSpec, true
+}
+
+// NewProcDescTypeTensorSpecProcDescTypeExprSpecSum returns new ProcDescTypeExprSpecSum from ProcDescTypeTensorSpec.
+func NewProcDescTypeTensorSpecProcDescTypeExprSpecSum(v ProcDescTypeTensorSpec) ProcDescTypeExprSpecSum {
+	var s ProcDescTypeExprSpecSum
+	s.SetProcDescTypeTensorSpec(v)
+	return s
+}
+
+// SetProcDescTypeLolliSpec sets ProcDescTypeExprSpecSum to ProcDescTypeLolliSpec.
+func (s *ProcDescTypeExprSpecSum) SetProcDescTypeLolliSpec(v ProcDescTypeLolliSpec) {
+	s.Type = ProcDescTypeLolliSpecProcDescTypeExprSpecSum
+	s.ProcDescTypeLolliSpec = v
+}
+
+// GetProcDescTypeLolliSpec returns ProcDescTypeLolliSpec and true boolean if ProcDescTypeExprSpecSum is ProcDescTypeLolliSpec.
+func (s ProcDescTypeExprSpecSum) GetProcDescTypeLolliSpec() (v ProcDescTypeLolliSpec, ok bool) {
+	if !s.IsProcDescTypeLolliSpec() {
+		return v, false
+	}
+	return s.ProcDescTypeLolliSpec, true
+}
+
+// NewProcDescTypeLolliSpecProcDescTypeExprSpecSum returns new ProcDescTypeExprSpecSum from ProcDescTypeLolliSpec.
+func NewProcDescTypeLolliSpecProcDescTypeExprSpecSum(v ProcDescTypeLolliSpec) ProcDescTypeExprSpecSum {
+	var s ProcDescTypeExprSpecSum
+	s.SetProcDescTypeLolliSpec(v)
+	return s
+}
+
+// SetProcDescTypePlusSpec sets ProcDescTypeExprSpecSum to ProcDescTypePlusSpec.
+func (s *ProcDescTypeExprSpecSum) SetProcDescTypePlusSpec(v ProcDescTypePlusSpec) {
+	s.Type = ProcDescTypePlusSpecProcDescTypeExprSpecSum
+	s.ProcDescTypePlusSpec = v
+}
+
+// GetProcDescTypePlusSpec returns ProcDescTypePlusSpec and true boolean if ProcDescTypeExprSpecSum is ProcDescTypePlusSpec.
+func (s ProcDescTypeExprSpecSum) GetProcDescTypePlusSpec() (v ProcDescTypePlusSpec, ok bool) {
+	if !s.IsProcDescTypePlusSpec() {
+		return v, false
+	}
+	return s.ProcDescTypePlusSpec, true
+}
+
+// NewProcDescTypePlusSpecProcDescTypeExprSpecSum returns new ProcDescTypeExprSpecSum from ProcDescTypePlusSpec.
+func NewProcDescTypePlusSpecProcDescTypeExprSpecSum(v ProcDescTypePlusSpec) ProcDescTypeExprSpecSum {
+	var s ProcDescTypeExprSpecSum
+	s.SetProcDescTypePlusSpec(v)
+	return s
+}
+
+// SetProcDescTypeWithSpec sets ProcDescTypeExprSpecSum to ProcDescTypeWithSpec.
+func (s *ProcDescTypeExprSpecSum) SetProcDescTypeWithSpec(v ProcDescTypeWithSpec) {
+	s.Type = ProcDescTypeWithSpecProcDescTypeExprSpecSum
+	s.ProcDescTypeWithSpec = v
+}
+
+// GetProcDescTypeWithSpec returns ProcDescTypeWithSpec and true boolean if ProcDescTypeExprSpecSum is ProcDescTypeWithSpec.
+func (s ProcDescTypeExprSpecSum) GetProcDescTypeWithSpec() (v ProcDescTypeWithSpec, ok bool) {
+	if !s.IsProcDescTypeWithSpec() {
+		return v, false
+	}
+	return s.ProcDescTypeWithSpec, true
+}
+
+// NewProcDescTypeWithSpecProcDescTypeExprSpecSum returns new ProcDescTypeExprSpecSum from ProcDescTypeWithSpec.
+func NewProcDescTypeWithSpecProcDescTypeExprSpecSum(v ProcDescTypeWithSpec) ProcDescTypeExprSpecSum {
+	var s ProcDescTypeExprSpecSum
+	s.SetProcDescTypeWithSpec(v)
+	return s
+}
+
+// SetProcDescTypeUpSpec sets ProcDescTypeExprSpecSum to ProcDescTypeUpSpec.
+func (s *ProcDescTypeExprSpecSum) SetProcDescTypeUpSpec(v ProcDescTypeUpSpec) {
+	s.Type = ProcDescTypeUpSpecProcDescTypeExprSpecSum
+	s.ProcDescTypeUpSpec = v
+}
+
+// GetProcDescTypeUpSpec returns ProcDescTypeUpSpec and true boolean if ProcDescTypeExprSpecSum is ProcDescTypeUpSpec.
+func (s ProcDescTypeExprSpecSum) GetProcDescTypeUpSpec() (v ProcDescTypeUpSpec, ok bool) {
+	if !s.IsProcDescTypeUpSpec() {
+		return v, false
+	}
+	return s.ProcDescTypeUpSpec, true
+}
+
+// NewProcDescTypeUpSpecProcDescTypeExprSpecSum returns new ProcDescTypeExprSpecSum from ProcDescTypeUpSpec.
+func NewProcDescTypeUpSpecProcDescTypeExprSpecSum(v ProcDescTypeUpSpec) ProcDescTypeExprSpecSum {
+	var s ProcDescTypeExprSpecSum
+	s.SetProcDescTypeUpSpec(v)
+	return s
+}
+
+// SetProcDescTypeDownSpec sets ProcDescTypeExprSpecSum to ProcDescTypeDownSpec.
+func (s *ProcDescTypeExprSpecSum) SetProcDescTypeDownSpec(v ProcDescTypeDownSpec) {
+	s.Type = ProcDescTypeDownSpecProcDescTypeExprSpecSum
+	s.ProcDescTypeDownSpec = v
+}
+
+// GetProcDescTypeDownSpec returns ProcDescTypeDownSpec and true boolean if ProcDescTypeExprSpecSum is ProcDescTypeDownSpec.
+func (s ProcDescTypeExprSpecSum) GetProcDescTypeDownSpec() (v ProcDescTypeDownSpec, ok bool) {
+	if !s.IsProcDescTypeDownSpec() {
+		return v, false
+	}
+	return s.ProcDescTypeDownSpec, true
+}
+
+// NewProcDescTypeDownSpecProcDescTypeExprSpecSum returns new ProcDescTypeExprSpecSum from ProcDescTypeDownSpec.
+func NewProcDescTypeDownSpecProcDescTypeExprSpecSum(v ProcDescTypeDownSpec) ProcDescTypeExprSpecSum {
+	var s ProcDescTypeExprSpecSum
+	s.SetProcDescTypeDownSpec(v)
+	return s
+}
+
+// Ref: #/components/schemas/Proc.Desc.Type.LinkSpec
+type ProcDescTypeLinkSpec struct {
+	TypeQn AnyUniqsym `json:"type_qn"`
+}
+
+// GetTypeQn returns the value of TypeQn.
+func (s *ProcDescTypeLinkSpec) GetTypeQn() AnyUniqsym {
+	return s.TypeQn
+}
+
+// SetTypeQn sets the value of TypeQn.
+func (s *ProcDescTypeLinkSpec) SetTypeQn(val AnyUniqsym) {
+	s.TypeQn = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Type.LolliSpec
+type ProcDescTypeLolliSpec struct {
+	ValExpr  *ProcDescTypeExprSpec `json:"val_expr"`
+	ContExpr *ProcDescTypeExprSpec `json:"cont_expr"`
+}
+
+// GetValExpr returns the value of ValExpr.
+func (s *ProcDescTypeLolliSpec) GetValExpr() *ProcDescTypeExprSpec {
+	return s.ValExpr
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTypeLolliSpec) GetContExpr() *ProcDescTypeExprSpec {
+	return s.ContExpr
+}
+
+// SetValExpr sets the value of ValExpr.
+func (s *ProcDescTypeLolliSpec) SetValExpr(val *ProcDescTypeExprSpec) {
+	s.ValExpr = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTypeLolliSpec) SetContExpr(val *ProcDescTypeExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Type.OneSpec
+type ProcDescTypeOneSpec struct{}
+
+// Ref: #/components/schemas/Proc.Desc.Type.PlusSpec
+type ProcDescTypePlusSpec struct {
+	Choices ProcDescTypePlusSpecChoices `json:"choices"`
+}
+
+// GetChoices returns the value of Choices.
+func (s *ProcDescTypePlusSpec) GetChoices() ProcDescTypePlusSpecChoices {
+	return s.Choices
+}
+
+// SetChoices sets the value of Choices.
+func (s *ProcDescTypePlusSpec) SetChoices(val ProcDescTypePlusSpecChoices) {
+	s.Choices = val
+}
+
+type ProcDescTypePlusSpecChoices map[string]ProcDescTypeExprSpec
+
+func (s *ProcDescTypePlusSpecChoices) init() ProcDescTypePlusSpecChoices {
+	m := *s
+	if m == nil {
+		m = map[string]ProcDescTypeExprSpec{}
+		*s = m
+	}
+	return m
+}
+
+// Ref: #/components/schemas/Proc.Desc.Type.TensorSpec
+type ProcDescTypeTensorSpec struct {
+	ValExpr  *ProcDescTypeExprSpec `json:"val_expr"`
+	ContExpr *ProcDescTypeExprSpec `json:"cont_expr"`
+}
+
+// GetValExpr returns the value of ValExpr.
+func (s *ProcDescTypeTensorSpec) GetValExpr() *ProcDescTypeExprSpec {
+	return s.ValExpr
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTypeTensorSpec) GetContExpr() *ProcDescTypeExprSpec {
+	return s.ContExpr
+}
+
+// SetValExpr sets the value of ValExpr.
+func (s *ProcDescTypeTensorSpec) SetValExpr(val *ProcDescTypeExprSpec) {
+	s.ValExpr = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTypeTensorSpec) SetContExpr(val *ProcDescTypeExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Type.UpSpec
+type ProcDescTypeUpSpec struct {
+	ContExpr *ProcDescTypeExprSpec `json:"cont_expr"`
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTypeUpSpec) GetContExpr() *ProcDescTypeExprSpec {
+	return s.ContExpr
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTypeUpSpec) SetContExpr(val *ProcDescTypeExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Desc.Type.WithSpec
+type ProcDescTypeWithSpec struct {
+	Choices ProcDescTypeWithSpecChoices `json:"choices"`
+}
+
+// GetChoices returns the value of Choices.
+func (s *ProcDescTypeWithSpec) GetChoices() ProcDescTypeWithSpecChoices {
+	return s.Choices
+}
+
+// SetChoices sets the value of Choices.
+func (s *ProcDescTypeWithSpec) SetChoices(val ProcDescTypeWithSpecChoices) {
+	s.Choices = val
+}
+
+type ProcDescTypeWithSpecChoices map[string]ProcDescTypeExprSpec
+
+func (s *ProcDescTypeWithSpecChoices) init() ProcDescTypeWithSpecChoices {
+	m := *s
+	if m == nil {
+		m = map[string]ProcDescTypeExprSpec{}
+		*s = m
+	}
+	return m
 }
 
 // Execution aggregate snapshot.
@@ -3040,138 +4310,599 @@ func (s *ProcExecExecSnap) SetRootRef(val AnyExecRootRef) {
 	s.RootRef = val
 }
 
+// A process execution step carries an execution-scoped expression.
 // Ref: #/components/schemas/Proc.Exec.StepSpec
 type ProcExecStepSpec struct {
-	ProcExpr *ProcTermExprSpec `json:"proc_expr"`
+	ProcExpr *ProcExecTermExprSpec `json:"proc_expr"`
 }
 
 // GetProcExpr returns the value of ProcExpr.
-func (s *ProcExecStepSpec) GetProcExpr() *ProcTermExprSpec {
+func (s *ProcExecStepSpec) GetProcExpr() *ProcExecTermExprSpec {
 	return s.ProcExpr
 }
 
 // SetProcExpr sets the value of ProcExpr.
-func (s *ProcExecStepSpec) SetProcExpr(val *ProcTermExprSpec) {
+func (s *ProcExecStepSpec) SetProcExpr(val *ProcExecTermExprSpec) {
 	s.ProcExpr = val
 }
 
-// Ref: #/components/schemas/Proc.Term.BranchSpec
-type ProcTermBranchSpec struct {
-	PatternQn AnyUniqsym        `json:"pattern_qn"`
-	ContExpr  *ProcTermExprSpec `json:"cont_expr"`
+// Ref: #/components/schemas/Proc.Exec.Term.BranchSpec
+type ProcExecTermBranchSpec struct {
+	PatternQn AnyUniqsym            `json:"pattern_qn"`
+	ContExpr  *ProcExecTermExprSpec `json:"cont_expr"`
 }
 
 // GetPatternQn returns the value of PatternQn.
-func (s *ProcTermBranchSpec) GetPatternQn() AnyUniqsym {
+func (s *ProcExecTermBranchSpec) GetPatternQn() AnyUniqsym {
 	return s.PatternQn
 }
 
 // GetContExpr returns the value of ContExpr.
-func (s *ProcTermBranchSpec) GetContExpr() *ProcTermExprSpec {
+func (s *ProcExecTermBranchSpec) GetContExpr() *ProcExecTermExprSpec {
 	return s.ContExpr
 }
 
 // SetPatternQn sets the value of PatternQn.
-func (s *ProcTermBranchSpec) SetPatternQn(val AnyUniqsym) {
+func (s *ProcExecTermBranchSpec) SetPatternQn(val AnyUniqsym) {
 	s.PatternQn = val
 }
 
 // SetContExpr sets the value of ContExpr.
-func (s *ProcTermBranchSpec) SetContExpr(val *ProcTermExprSpec) {
+func (s *ProcExecTermBranchSpec) SetContExpr(val *ProcExecTermExprSpec) {
 	s.ContExpr = val
 }
 
-// Ref: #/components/schemas/Proc.Term.CallSpec
-type ProcTermCallSpec struct {
-	BindPh   AnySymbol         `json:"bind_ph"`
-	ProcQn   AnyUniqsym        `json:"proc_qn"`
-	ValPhs   []AnySymbol       `json:"val_phs"`
-	ContExpr *ProcTermExprSpec `json:"cont_expr"`
+// Ref: #/components/schemas/Proc.Exec.Term.CallSpec
+type ProcExecTermCallSpec struct {
+	BindPh   AnySymbol             `json:"bind_ph"`
+	ProcQn   AnyUniqsym            `json:"proc_qn"`
+	ValPhs   []AnySymbol           `json:"val_phs"`
+	ContExpr *ProcExecTermExprSpec `json:"cont_expr"`
 }
 
 // GetBindPh returns the value of BindPh.
-func (s *ProcTermCallSpec) GetBindPh() AnySymbol {
+func (s *ProcExecTermCallSpec) GetBindPh() AnySymbol {
 	return s.BindPh
 }
 
 // GetProcQn returns the value of ProcQn.
-func (s *ProcTermCallSpec) GetProcQn() AnyUniqsym {
+func (s *ProcExecTermCallSpec) GetProcQn() AnyUniqsym {
 	return s.ProcQn
 }
 
 // GetValPhs returns the value of ValPhs.
-func (s *ProcTermCallSpec) GetValPhs() []AnySymbol {
+func (s *ProcExecTermCallSpec) GetValPhs() []AnySymbol {
 	return s.ValPhs
 }
 
 // GetContExpr returns the value of ContExpr.
-func (s *ProcTermCallSpec) GetContExpr() *ProcTermExprSpec {
+func (s *ProcExecTermCallSpec) GetContExpr() *ProcExecTermExprSpec {
 	return s.ContExpr
 }
 
 // SetBindPh sets the value of BindPh.
-func (s *ProcTermCallSpec) SetBindPh(val AnySymbol) {
+func (s *ProcExecTermCallSpec) SetBindPh(val AnySymbol) {
 	s.BindPh = val
 }
 
 // SetProcQn sets the value of ProcQn.
-func (s *ProcTermCallSpec) SetProcQn(val AnyUniqsym) {
+func (s *ProcExecTermCallSpec) SetProcQn(val AnyUniqsym) {
 	s.ProcQn = val
 }
 
 // SetValPhs sets the value of ValPhs.
-func (s *ProcTermCallSpec) SetValPhs(val []AnySymbol) {
+func (s *ProcExecTermCallSpec) SetValPhs(val []AnySymbol) {
 	s.ValPhs = val
 }
 
 // SetContExpr sets the value of ContExpr.
-func (s *ProcTermCallSpec) SetContExpr(val *ProcTermExprSpec) {
+func (s *ProcExecTermCallSpec) SetContExpr(val *ProcExecTermExprSpec) {
 	s.ContExpr = val
 }
 
-// Ref: #/components/schemas/Proc.Term.CaseSpec
-type ProcTermCaseSpec struct {
-	CommPh   AnySymbol            `json:"comm_ph"`
-	ContBses []ProcTermBranchSpec `json:"cont_bses"`
+// Ref: #/components/schemas/Proc.Exec.Term.CaseSpec
+type ProcExecTermCaseSpec struct {
+	CommPh   AnySymbol                `json:"comm_ph"`
+	Branches []ProcExecTermBranchSpec `json:"branches"`
 }
 
 // GetCommPh returns the value of CommPh.
-func (s *ProcTermCaseSpec) GetCommPh() AnySymbol {
+func (s *ProcExecTermCaseSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
-// GetContBses returns the value of ContBses.
-func (s *ProcTermCaseSpec) GetContBses() []ProcTermBranchSpec {
-	return s.ContBses
+// GetBranches returns the value of Branches.
+func (s *ProcExecTermCaseSpec) GetBranches() []ProcExecTermBranchSpec {
+	return s.Branches
 }
 
 // SetCommPh sets the value of CommPh.
-func (s *ProcTermCaseSpec) SetCommPh(val AnySymbol) {
+func (s *ProcExecTermCaseSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
-// SetContBses sets the value of ContBses.
-func (s *ProcTermCaseSpec) SetContBses(val []ProcTermBranchSpec) {
-	s.ContBses = val
+// SetBranches sets the value of Branches.
+func (s *ProcExecTermCaseSpec) SetBranches(val []ProcExecTermBranchSpec) {
+	s.Branches = val
 }
 
-// Ref: #/components/schemas/Proc.Term.CloseSpec
-type ProcTermCloseSpec struct {
+// Ref: #/components/schemas/Proc.Exec.Term.CloseSpec
+type ProcExecTermCloseSpec struct {
 	CommPh AnySymbol `json:"comm_ph"`
 }
 
 // GetCommPh returns the value of CommPh.
-func (s *ProcTermCloseSpec) GetCommPh() AnySymbol {
+func (s *ProcExecTermCloseSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
 // SetCommPh sets the value of CommPh.
-func (s *ProcTermCloseSpec) SetCommPh(val AnySymbol) {
+func (s *ProcExecTermCloseSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
-// Ref: #/components/schemas/Proc.Term.DecSnap
-type ProcTermDecSnap struct {
+// Process execution term expression. Exactly one variant is serialized inline with its kind
+// discriminator.
+// Ref: #/components/schemas/Proc.Exec.Term.ExprSpec
+type ProcExecTermExprSpec struct {
+	OneOf ProcExecTermExprSpecSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *ProcExecTermExprSpec) GetOneOf() ProcExecTermExprSpecSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *ProcExecTermExprSpec) SetOneOf(val ProcExecTermExprSpecSum) {
+	s.OneOf = val
+}
+
+// ProcExecTermExprSpecSum represents sum type.
+type ProcExecTermExprSpecSum struct {
+	// Type selects the active sum variant, switch on this field.
+	Type                  ProcExecTermExprSpecSumType
+	ProcExecTermCloseSpec ProcExecTermCloseSpec
+	ProcExecTermWaitSpec  ProcExecTermWaitSpec
+	ProcExecTermSendSpec  ProcExecTermSendSpec
+	ProcExecTermRecvSpec  ProcExecTermRecvSpec
+	ProcExecTermLabSpec   ProcExecTermLabSpec
+	ProcExecTermCaseSpec  ProcExecTermCaseSpec
+	ProcExecTermLinkSpec  ProcExecTermLinkSpec
+	ProcExecTermFwdSpec   ProcExecTermFwdSpec
+	ProcExecTermCallSpec  ProcExecTermCallSpec
+}
+
+// ProcExecTermExprSpecSumType is oneOf type of ProcExecTermExprSpecSum.
+type ProcExecTermExprSpecSumType string
+
+// Possible values for ProcExecTermExprSpecSumType.
+const (
+	ProcExecTermCloseSpecProcExecTermExprSpecSum ProcExecTermExprSpecSumType = "close"
+	ProcExecTermWaitSpecProcExecTermExprSpecSum  ProcExecTermExprSpecSumType = "wait"
+	ProcExecTermSendSpecProcExecTermExprSpecSum  ProcExecTermExprSpecSumType = "send"
+	ProcExecTermRecvSpecProcExecTermExprSpecSum  ProcExecTermExprSpecSumType = "recv"
+	ProcExecTermLabSpecProcExecTermExprSpecSum   ProcExecTermExprSpecSumType = "lab"
+	ProcExecTermCaseSpecProcExecTermExprSpecSum  ProcExecTermExprSpecSumType = "case"
+	ProcExecTermLinkSpecProcExecTermExprSpecSum  ProcExecTermExprSpecSumType = "link"
+	ProcExecTermFwdSpecProcExecTermExprSpecSum   ProcExecTermExprSpecSumType = "fwd"
+	ProcExecTermCallSpecProcExecTermExprSpecSum  ProcExecTermExprSpecSumType = "call"
+)
+
+// IsProcExecTermCloseSpec reports whether ProcExecTermExprSpecSum is ProcExecTermCloseSpec.
+func (s ProcExecTermExprSpecSum) IsProcExecTermCloseSpec() bool {
+	return s.Type == ProcExecTermCloseSpecProcExecTermExprSpecSum
+}
+
+// IsProcExecTermWaitSpec reports whether ProcExecTermExprSpecSum is ProcExecTermWaitSpec.
+func (s ProcExecTermExprSpecSum) IsProcExecTermWaitSpec() bool {
+	return s.Type == ProcExecTermWaitSpecProcExecTermExprSpecSum
+}
+
+// IsProcExecTermSendSpec reports whether ProcExecTermExprSpecSum is ProcExecTermSendSpec.
+func (s ProcExecTermExprSpecSum) IsProcExecTermSendSpec() bool {
+	return s.Type == ProcExecTermSendSpecProcExecTermExprSpecSum
+}
+
+// IsProcExecTermRecvSpec reports whether ProcExecTermExprSpecSum is ProcExecTermRecvSpec.
+func (s ProcExecTermExprSpecSum) IsProcExecTermRecvSpec() bool {
+	return s.Type == ProcExecTermRecvSpecProcExecTermExprSpecSum
+}
+
+// IsProcExecTermLabSpec reports whether ProcExecTermExprSpecSum is ProcExecTermLabSpec.
+func (s ProcExecTermExprSpecSum) IsProcExecTermLabSpec() bool {
+	return s.Type == ProcExecTermLabSpecProcExecTermExprSpecSum
+}
+
+// IsProcExecTermCaseSpec reports whether ProcExecTermExprSpecSum is ProcExecTermCaseSpec.
+func (s ProcExecTermExprSpecSum) IsProcExecTermCaseSpec() bool {
+	return s.Type == ProcExecTermCaseSpecProcExecTermExprSpecSum
+}
+
+// IsProcExecTermLinkSpec reports whether ProcExecTermExprSpecSum is ProcExecTermLinkSpec.
+func (s ProcExecTermExprSpecSum) IsProcExecTermLinkSpec() bool {
+	return s.Type == ProcExecTermLinkSpecProcExecTermExprSpecSum
+}
+
+// IsProcExecTermFwdSpec reports whether ProcExecTermExprSpecSum is ProcExecTermFwdSpec.
+func (s ProcExecTermExprSpecSum) IsProcExecTermFwdSpec() bool {
+	return s.Type == ProcExecTermFwdSpecProcExecTermExprSpecSum
+}
+
+// IsProcExecTermCallSpec reports whether ProcExecTermExprSpecSum is ProcExecTermCallSpec.
+func (s ProcExecTermExprSpecSum) IsProcExecTermCallSpec() bool {
+	return s.Type == ProcExecTermCallSpecProcExecTermExprSpecSum
+}
+
+// SetProcExecTermCloseSpec sets ProcExecTermExprSpecSum to ProcExecTermCloseSpec.
+func (s *ProcExecTermExprSpecSum) SetProcExecTermCloseSpec(v ProcExecTermCloseSpec) {
+	s.Type = ProcExecTermCloseSpecProcExecTermExprSpecSum
+	s.ProcExecTermCloseSpec = v
+}
+
+// GetProcExecTermCloseSpec returns ProcExecTermCloseSpec and true boolean if ProcExecTermExprSpecSum is ProcExecTermCloseSpec.
+func (s ProcExecTermExprSpecSum) GetProcExecTermCloseSpec() (v ProcExecTermCloseSpec, ok bool) {
+	if !s.IsProcExecTermCloseSpec() {
+		return v, false
+	}
+	return s.ProcExecTermCloseSpec, true
+}
+
+// NewProcExecTermCloseSpecProcExecTermExprSpecSum returns new ProcExecTermExprSpecSum from ProcExecTermCloseSpec.
+func NewProcExecTermCloseSpecProcExecTermExprSpecSum(v ProcExecTermCloseSpec) ProcExecTermExprSpecSum {
+	var s ProcExecTermExprSpecSum
+	s.SetProcExecTermCloseSpec(v)
+	return s
+}
+
+// SetProcExecTermWaitSpec sets ProcExecTermExprSpecSum to ProcExecTermWaitSpec.
+func (s *ProcExecTermExprSpecSum) SetProcExecTermWaitSpec(v ProcExecTermWaitSpec) {
+	s.Type = ProcExecTermWaitSpecProcExecTermExprSpecSum
+	s.ProcExecTermWaitSpec = v
+}
+
+// GetProcExecTermWaitSpec returns ProcExecTermWaitSpec and true boolean if ProcExecTermExprSpecSum is ProcExecTermWaitSpec.
+func (s ProcExecTermExprSpecSum) GetProcExecTermWaitSpec() (v ProcExecTermWaitSpec, ok bool) {
+	if !s.IsProcExecTermWaitSpec() {
+		return v, false
+	}
+	return s.ProcExecTermWaitSpec, true
+}
+
+// NewProcExecTermWaitSpecProcExecTermExprSpecSum returns new ProcExecTermExprSpecSum from ProcExecTermWaitSpec.
+func NewProcExecTermWaitSpecProcExecTermExprSpecSum(v ProcExecTermWaitSpec) ProcExecTermExprSpecSum {
+	var s ProcExecTermExprSpecSum
+	s.SetProcExecTermWaitSpec(v)
+	return s
+}
+
+// SetProcExecTermSendSpec sets ProcExecTermExprSpecSum to ProcExecTermSendSpec.
+func (s *ProcExecTermExprSpecSum) SetProcExecTermSendSpec(v ProcExecTermSendSpec) {
+	s.Type = ProcExecTermSendSpecProcExecTermExprSpecSum
+	s.ProcExecTermSendSpec = v
+}
+
+// GetProcExecTermSendSpec returns ProcExecTermSendSpec and true boolean if ProcExecTermExprSpecSum is ProcExecTermSendSpec.
+func (s ProcExecTermExprSpecSum) GetProcExecTermSendSpec() (v ProcExecTermSendSpec, ok bool) {
+	if !s.IsProcExecTermSendSpec() {
+		return v, false
+	}
+	return s.ProcExecTermSendSpec, true
+}
+
+// NewProcExecTermSendSpecProcExecTermExprSpecSum returns new ProcExecTermExprSpecSum from ProcExecTermSendSpec.
+func NewProcExecTermSendSpecProcExecTermExprSpecSum(v ProcExecTermSendSpec) ProcExecTermExprSpecSum {
+	var s ProcExecTermExprSpecSum
+	s.SetProcExecTermSendSpec(v)
+	return s
+}
+
+// SetProcExecTermRecvSpec sets ProcExecTermExprSpecSum to ProcExecTermRecvSpec.
+func (s *ProcExecTermExprSpecSum) SetProcExecTermRecvSpec(v ProcExecTermRecvSpec) {
+	s.Type = ProcExecTermRecvSpecProcExecTermExprSpecSum
+	s.ProcExecTermRecvSpec = v
+}
+
+// GetProcExecTermRecvSpec returns ProcExecTermRecvSpec and true boolean if ProcExecTermExprSpecSum is ProcExecTermRecvSpec.
+func (s ProcExecTermExprSpecSum) GetProcExecTermRecvSpec() (v ProcExecTermRecvSpec, ok bool) {
+	if !s.IsProcExecTermRecvSpec() {
+		return v, false
+	}
+	return s.ProcExecTermRecvSpec, true
+}
+
+// NewProcExecTermRecvSpecProcExecTermExprSpecSum returns new ProcExecTermExprSpecSum from ProcExecTermRecvSpec.
+func NewProcExecTermRecvSpecProcExecTermExprSpecSum(v ProcExecTermRecvSpec) ProcExecTermExprSpecSum {
+	var s ProcExecTermExprSpecSum
+	s.SetProcExecTermRecvSpec(v)
+	return s
+}
+
+// SetProcExecTermLabSpec sets ProcExecTermExprSpecSum to ProcExecTermLabSpec.
+func (s *ProcExecTermExprSpecSum) SetProcExecTermLabSpec(v ProcExecTermLabSpec) {
+	s.Type = ProcExecTermLabSpecProcExecTermExprSpecSum
+	s.ProcExecTermLabSpec = v
+}
+
+// GetProcExecTermLabSpec returns ProcExecTermLabSpec and true boolean if ProcExecTermExprSpecSum is ProcExecTermLabSpec.
+func (s ProcExecTermExprSpecSum) GetProcExecTermLabSpec() (v ProcExecTermLabSpec, ok bool) {
+	if !s.IsProcExecTermLabSpec() {
+		return v, false
+	}
+	return s.ProcExecTermLabSpec, true
+}
+
+// NewProcExecTermLabSpecProcExecTermExprSpecSum returns new ProcExecTermExprSpecSum from ProcExecTermLabSpec.
+func NewProcExecTermLabSpecProcExecTermExprSpecSum(v ProcExecTermLabSpec) ProcExecTermExprSpecSum {
+	var s ProcExecTermExprSpecSum
+	s.SetProcExecTermLabSpec(v)
+	return s
+}
+
+// SetProcExecTermCaseSpec sets ProcExecTermExprSpecSum to ProcExecTermCaseSpec.
+func (s *ProcExecTermExprSpecSum) SetProcExecTermCaseSpec(v ProcExecTermCaseSpec) {
+	s.Type = ProcExecTermCaseSpecProcExecTermExprSpecSum
+	s.ProcExecTermCaseSpec = v
+}
+
+// GetProcExecTermCaseSpec returns ProcExecTermCaseSpec and true boolean if ProcExecTermExprSpecSum is ProcExecTermCaseSpec.
+func (s ProcExecTermExprSpecSum) GetProcExecTermCaseSpec() (v ProcExecTermCaseSpec, ok bool) {
+	if !s.IsProcExecTermCaseSpec() {
+		return v, false
+	}
+	return s.ProcExecTermCaseSpec, true
+}
+
+// NewProcExecTermCaseSpecProcExecTermExprSpecSum returns new ProcExecTermExprSpecSum from ProcExecTermCaseSpec.
+func NewProcExecTermCaseSpecProcExecTermExprSpecSum(v ProcExecTermCaseSpec) ProcExecTermExprSpecSum {
+	var s ProcExecTermExprSpecSum
+	s.SetProcExecTermCaseSpec(v)
+	return s
+}
+
+// SetProcExecTermLinkSpec sets ProcExecTermExprSpecSum to ProcExecTermLinkSpec.
+func (s *ProcExecTermExprSpecSum) SetProcExecTermLinkSpec(v ProcExecTermLinkSpec) {
+	s.Type = ProcExecTermLinkSpecProcExecTermExprSpecSum
+	s.ProcExecTermLinkSpec = v
+}
+
+// GetProcExecTermLinkSpec returns ProcExecTermLinkSpec and true boolean if ProcExecTermExprSpecSum is ProcExecTermLinkSpec.
+func (s ProcExecTermExprSpecSum) GetProcExecTermLinkSpec() (v ProcExecTermLinkSpec, ok bool) {
+	if !s.IsProcExecTermLinkSpec() {
+		return v, false
+	}
+	return s.ProcExecTermLinkSpec, true
+}
+
+// NewProcExecTermLinkSpecProcExecTermExprSpecSum returns new ProcExecTermExprSpecSum from ProcExecTermLinkSpec.
+func NewProcExecTermLinkSpecProcExecTermExprSpecSum(v ProcExecTermLinkSpec) ProcExecTermExprSpecSum {
+	var s ProcExecTermExprSpecSum
+	s.SetProcExecTermLinkSpec(v)
+	return s
+}
+
+// SetProcExecTermFwdSpec sets ProcExecTermExprSpecSum to ProcExecTermFwdSpec.
+func (s *ProcExecTermExprSpecSum) SetProcExecTermFwdSpec(v ProcExecTermFwdSpec) {
+	s.Type = ProcExecTermFwdSpecProcExecTermExprSpecSum
+	s.ProcExecTermFwdSpec = v
+}
+
+// GetProcExecTermFwdSpec returns ProcExecTermFwdSpec and true boolean if ProcExecTermExprSpecSum is ProcExecTermFwdSpec.
+func (s ProcExecTermExprSpecSum) GetProcExecTermFwdSpec() (v ProcExecTermFwdSpec, ok bool) {
+	if !s.IsProcExecTermFwdSpec() {
+		return v, false
+	}
+	return s.ProcExecTermFwdSpec, true
+}
+
+// NewProcExecTermFwdSpecProcExecTermExprSpecSum returns new ProcExecTermExprSpecSum from ProcExecTermFwdSpec.
+func NewProcExecTermFwdSpecProcExecTermExprSpecSum(v ProcExecTermFwdSpec) ProcExecTermExprSpecSum {
+	var s ProcExecTermExprSpecSum
+	s.SetProcExecTermFwdSpec(v)
+	return s
+}
+
+// SetProcExecTermCallSpec sets ProcExecTermExprSpecSum to ProcExecTermCallSpec.
+func (s *ProcExecTermExprSpecSum) SetProcExecTermCallSpec(v ProcExecTermCallSpec) {
+	s.Type = ProcExecTermCallSpecProcExecTermExprSpecSum
+	s.ProcExecTermCallSpec = v
+}
+
+// GetProcExecTermCallSpec returns ProcExecTermCallSpec and true boolean if ProcExecTermExprSpecSum is ProcExecTermCallSpec.
+func (s ProcExecTermExprSpecSum) GetProcExecTermCallSpec() (v ProcExecTermCallSpec, ok bool) {
+	if !s.IsProcExecTermCallSpec() {
+		return v, false
+	}
+	return s.ProcExecTermCallSpec, true
+}
+
+// NewProcExecTermCallSpecProcExecTermExprSpecSum returns new ProcExecTermExprSpecSum from ProcExecTermCallSpec.
+func NewProcExecTermCallSpecProcExecTermExprSpecSum(v ProcExecTermCallSpec) ProcExecTermExprSpecSum {
+	var s ProcExecTermExprSpecSum
+	s.SetProcExecTermCallSpec(v)
+	return s
+}
+
+// Ref: #/components/schemas/Proc.Exec.Term.FwdSpec
+type ProcExecTermFwdSpec struct {
+	CommPh AnySymbol `json:"comm_ph"`
+	ContPh AnySymbol `json:"cont_ph"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcExecTermFwdSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetContPh returns the value of ContPh.
+func (s *ProcExecTermFwdSpec) GetContPh() AnySymbol {
+	return s.ContPh
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcExecTermFwdSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetContPh sets the value of ContPh.
+func (s *ProcExecTermFwdSpec) SetContPh(val AnySymbol) {
+	s.ContPh = val
+}
+
+// Ref: #/components/schemas/Proc.Exec.Term.LabSpec
+type ProcExecTermLabSpec struct {
+	CommPh    AnySymbol  `json:"comm_ph"`
+	PatternQn AnyUniqsym `json:"pattern_qn"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcExecTermLabSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetPatternQn returns the value of PatternQn.
+func (s *ProcExecTermLabSpec) GetPatternQn() AnyUniqsym {
+	return s.PatternQn
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcExecTermLabSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetPatternQn sets the value of PatternQn.
+func (s *ProcExecTermLabSpec) SetPatternQn(val AnyUniqsym) {
+	s.PatternQn = val
+}
+
+// Ref: #/components/schemas/Proc.Exec.Term.LinkSpec
+type ProcExecTermLinkSpec struct {
+	ProcQn AnyUniqsym  `json:"proc_qn"`
+	X      AnySymbol   `json:"x"`
+	Ys     []AnySymbol `json:"ys"`
+}
+
+// GetProcQn returns the value of ProcQn.
+func (s *ProcExecTermLinkSpec) GetProcQn() AnyUniqsym {
+	return s.ProcQn
+}
+
+// GetX returns the value of X.
+func (s *ProcExecTermLinkSpec) GetX() AnySymbol {
+	return s.X
+}
+
+// GetYs returns the value of Ys.
+func (s *ProcExecTermLinkSpec) GetYs() []AnySymbol {
+	return s.Ys
+}
+
+// SetProcQn sets the value of ProcQn.
+func (s *ProcExecTermLinkSpec) SetProcQn(val AnyUniqsym) {
+	s.ProcQn = val
+}
+
+// SetX sets the value of X.
+func (s *ProcExecTermLinkSpec) SetX(val AnySymbol) {
+	s.X = val
+}
+
+// SetYs sets the value of Ys.
+func (s *ProcExecTermLinkSpec) SetYs(val []AnySymbol) {
+	s.Ys = val
+}
+
+// Ref: #/components/schemas/Proc.Exec.Term.RecvSpec
+type ProcExecTermRecvSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	BindPh   AnySymbol             `json:"bind_ph"`
+	ContExpr *ProcExecTermExprSpec `json:"cont_expr"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcExecTermRecvSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetBindPh returns the value of BindPh.
+func (s *ProcExecTermRecvSpec) GetBindPh() AnySymbol {
+	return s.BindPh
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcExecTermRecvSpec) GetContExpr() *ProcExecTermExprSpec {
+	return s.ContExpr
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcExecTermRecvSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetBindPh sets the value of BindPh.
+func (s *ProcExecTermRecvSpec) SetBindPh(val AnySymbol) {
+	s.BindPh = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcExecTermRecvSpec) SetContExpr(val *ProcExecTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Exec.Term.SendSpec
+type ProcExecTermSendSpec struct {
+	CommPh AnySymbol `json:"comm_ph"`
+	ValPh  AnySymbol `json:"val_ph"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcExecTermSendSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetValPh returns the value of ValPh.
+func (s *ProcExecTermSendSpec) GetValPh() AnySymbol {
+	return s.ValPh
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcExecTermSendSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetValPh sets the value of ValPh.
+func (s *ProcExecTermSendSpec) SetValPh(val AnySymbol) {
+	s.ValPh = val
+}
+
+// Ref: #/components/schemas/Proc.Exec.Term.WaitSpec
+type ProcExecTermWaitSpec struct {
+	CommPh   AnySymbol             `json:"comm_ph"`
+	ContExpr *ProcExecTermExprSpec `json:"cont_expr"`
+}
+
+// GetCommPh returns the value of CommPh.
+func (s *ProcExecTermWaitSpec) GetCommPh() AnySymbol {
+	return s.CommPh
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcExecTermWaitSpec) GetContExpr() *ProcExecTermExprSpec {
+	return s.ContExpr
+}
+
+// SetCommPh sets the value of CommPh.
+func (s *ProcExecTermWaitSpec) SetCommPh(val AnySymbol) {
+	s.CommPh = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcExecTermWaitSpec) SetContExpr(val *ProcExecTermExprSpec) {
+	s.ContExpr = val
+}
+
+// Ref: #/components/schemas/Proc.Term.DeclSnap
+type ProcTermDeclSnap struct {
 	TermID  AnyIdentity    `json:"term_id"`
 	DescPtr AnyDescRootPtr `json:"desc_ptr"`
 	TermQn  AnyUniqsym     `json:"term_qn"`
@@ -3179,1374 +4910,88 @@ type ProcTermDecSnap struct {
 }
 
 // GetTermID returns the value of TermID.
-func (s *ProcTermDecSnap) GetTermID() AnyIdentity {
+func (s *ProcTermDeclSnap) GetTermID() AnyIdentity {
 	return s.TermID
 }
 
 // GetDescPtr returns the value of DescPtr.
-func (s *ProcTermDecSnap) GetDescPtr() AnyDescRootPtr {
+func (s *ProcTermDeclSnap) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
 // GetTermQn returns the value of TermQn.
-func (s *ProcTermDecSnap) GetTermQn() AnyUniqsym {
+func (s *ProcTermDeclSnap) GetTermQn() AnyUniqsym {
 	return s.TermQn
 }
 
 // GetSigCk returns the value of SigCk.
-func (s *ProcTermDecSnap) GetSigCk() AnyContkey {
+func (s *ProcTermDeclSnap) GetSigCk() AnyContkey {
 	return s.SigCk
 }
 
 // SetTermID sets the value of TermID.
-func (s *ProcTermDecSnap) SetTermID(val AnyIdentity) {
+func (s *ProcTermDeclSnap) SetTermID(val AnyIdentity) {
 	s.TermID = val
 }
 
 // SetDescPtr sets the value of DescPtr.
-func (s *ProcTermDecSnap) SetDescPtr(val AnyDescRootPtr) {
+func (s *ProcTermDeclSnap) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
 // SetTermQn sets the value of TermQn.
-func (s *ProcTermDecSnap) SetTermQn(val AnyUniqsym) {
+func (s *ProcTermDeclSnap) SetTermQn(val AnyUniqsym) {
 	s.TermQn = val
 }
 
 // SetSigCk sets the value of SigCk.
-func (s *ProcTermDecSnap) SetSigCk(val AnyContkey) {
+func (s *ProcTermDeclSnap) SetSigCk(val AnyContkey) {
 	s.SigCk = val
 }
 
-// Ref: #/components/schemas/Proc.Term.DecSpec
-type ProcTermDecSpec struct {
+// Ref: #/components/schemas/Proc.Term.DeclSpec
+type ProcTermDeclSpec struct {
 	TermName  AnySymbol        `json:"term_name"`
 	LiabVar   AnyTermVarSpec   `json:"liab_var"`
 	AssetVars []AnyTermVarSpec `json:"asset_vars"`
 }
 
 // GetTermName returns the value of TermName.
-func (s *ProcTermDecSpec) GetTermName() AnySymbol {
+func (s *ProcTermDeclSpec) GetTermName() AnySymbol {
 	return s.TermName
 }
 
 // GetLiabVar returns the value of LiabVar.
-func (s *ProcTermDecSpec) GetLiabVar() AnyTermVarSpec {
+func (s *ProcTermDeclSpec) GetLiabVar() AnyTermVarSpec {
 	return s.LiabVar
 }
 
 // GetAssetVars returns the value of AssetVars.
-func (s *ProcTermDecSpec) GetAssetVars() []AnyTermVarSpec {
+func (s *ProcTermDeclSpec) GetAssetVars() []AnyTermVarSpec {
 	return s.AssetVars
 }
 
 // SetTermName sets the value of TermName.
-func (s *ProcTermDecSpec) SetTermName(val AnySymbol) {
+func (s *ProcTermDeclSpec) SetTermName(val AnySymbol) {
 	s.TermName = val
 }
 
 // SetLiabVar sets the value of LiabVar.
-func (s *ProcTermDecSpec) SetLiabVar(val AnyTermVarSpec) {
+func (s *ProcTermDeclSpec) SetLiabVar(val AnyTermVarSpec) {
 	s.LiabVar = val
 }
 
 // SetAssetVars sets the value of AssetVars.
-func (s *ProcTermDecSpec) SetAssetVars(val []AnyTermVarSpec) {
+func (s *ProcTermDeclSpec) SetAssetVars(val []AnyTermVarSpec) {
 	s.AssetVars = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefAcceptSpec
-type ProcTermDefAcceptSpec struct {
-	CommPh   AnySymbol        `json:"comm_ph"`
-	ContExpr *ProcTermDefSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefAcceptSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTermDefAcceptSpec) GetContExpr() *ProcTermDefSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefAcceptSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTermDefAcceptSpec) SetContExpr(val *ProcTermDefSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefAcquireSpec
-type ProcTermDefAcquireSpec struct {
-	CommPh   AnySymbol        `json:"comm_ph"`
-	ContExpr *ProcTermDefSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefAcquireSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTermDefAcquireSpec) GetContExpr() *ProcTermDefSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefAcquireSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTermDefAcquireSpec) SetContExpr(val *ProcTermDefSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefCallSpec
-type ProcTermDefCallSpec struct {
-	CommPh   AnySymbol        `json:"comm_ph"`
-	NewPh    AnySymbol        `json:"new_ph"`
-	ProcQn   AnyUniqsym       `json:"proc_qn"`
-	ValPhs   []AnySymbol      `json:"val_phs"`
-	ContExpr *ProcTermDefSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefCallSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetNewPh returns the value of NewPh.
-func (s *ProcTermDefCallSpec) GetNewPh() AnySymbol {
-	return s.NewPh
-}
-
-// GetProcQn returns the value of ProcQn.
-func (s *ProcTermDefCallSpec) GetProcQn() AnyUniqsym {
-	return s.ProcQn
-}
-
-// GetValPhs returns the value of ValPhs.
-func (s *ProcTermDefCallSpec) GetValPhs() []AnySymbol {
-	return s.ValPhs
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTermDefCallSpec) GetContExpr() *ProcTermDefSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefCallSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetNewPh sets the value of NewPh.
-func (s *ProcTermDefCallSpec) SetNewPh(val AnySymbol) {
-	s.NewPh = val
-}
-
-// SetProcQn sets the value of ProcQn.
-func (s *ProcTermDefCallSpec) SetProcQn(val AnyUniqsym) {
-	s.ProcQn = val
-}
-
-// SetValPhs sets the value of ValPhs.
-func (s *ProcTermDefCallSpec) SetValPhs(val []AnySymbol) {
-	s.ValPhs = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTermDefCallSpec) SetContExpr(val *ProcTermDefSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefCaseSpec
-type ProcTermDefCaseSpec struct {
-	CommPh   AnySymbol                   `json:"comm_ph"`
-	ContExps ProcTermDefCaseSpecContExps `json:"cont_exps"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefCaseSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetContExps returns the value of ContExps.
-func (s *ProcTermDefCaseSpec) GetContExps() ProcTermDefCaseSpecContExps {
-	return s.ContExps
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefCaseSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetContExps sets the value of ContExps.
-func (s *ProcTermDefCaseSpec) SetContExps(val ProcTermDefCaseSpecContExps) {
-	s.ContExps = val
-}
-
-type ProcTermDefCaseSpecContExps map[string]ProcTermDefSpec
-
-func (s *ProcTermDefCaseSpecContExps) init() ProcTermDefCaseSpecContExps {
-	m := *s
-	if m == nil {
-		m = map[string]ProcTermDefSpec{}
-		*s = m
-	}
-	return m
-}
-
-// Ref: #/components/schemas/Proc.Term.DefCloseSpec
-type ProcTermDefCloseSpec struct {
-	ContPh AnySymbol `json:"cont_ph"`
-}
-
-// GetContPh returns the value of ContPh.
-func (s *ProcTermDefCloseSpec) GetContPh() AnySymbol {
-	return s.ContPh
-}
-
-// SetContPh sets the value of ContPh.
-func (s *ProcTermDefCloseSpec) SetContPh(val AnySymbol) {
-	s.ContPh = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefDetachSpec
-type ProcTermDefDetachSpec struct {
-	CommPh AnySymbol `json:"comm_ph"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefDetachSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefDetachSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefFwdSpec
-type ProcTermDefFwdSpec struct {
-	CommPh AnySymbol `json:"comm_ph"`
-	ContPh AnySymbol `json:"cont_ph"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefFwdSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetContPh returns the value of ContPh.
-func (s *ProcTermDefFwdSpec) GetContPh() AnySymbol {
-	return s.ContPh
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefFwdSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetContPh sets the value of ContPh.
-func (s *ProcTermDefFwdSpec) SetContPh(val AnySymbol) {
-	s.ContPh = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefLabSpec
-type ProcTermDefLabSpec struct {
-	CommPh   AnySymbol        `json:"comm_ph"`
-	ValLabQn AnyUniqsym       `json:"val_lab_qn"`
-	ContExpr *ProcTermDefSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefLabSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetValLabQn returns the value of ValLabQn.
-func (s *ProcTermDefLabSpec) GetValLabQn() AnyUniqsym {
-	return s.ValLabQn
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTermDefLabSpec) GetContExpr() *ProcTermDefSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefLabSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetValLabQn sets the value of ValLabQn.
-func (s *ProcTermDefLabSpec) SetValLabQn(val AnyUniqsym) {
-	s.ValLabQn = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTermDefLabSpec) SetContExpr(val *ProcTermDefSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefLinkSpec
-type ProcTermDefLinkSpec struct {
-	ProcQn AnyUniqsym  `json:"proc_qn"`
-	X      AnySymbol   `json:"x"`
-	Ys     []AnySymbol `json:"ys"`
-}
-
-// GetProcQn returns the value of ProcQn.
-func (s *ProcTermDefLinkSpec) GetProcQn() AnyUniqsym {
-	return s.ProcQn
-}
-
-// GetX returns the value of X.
-func (s *ProcTermDefLinkSpec) GetX() AnySymbol {
-	return s.X
-}
-
-// GetYs returns the value of Ys.
-func (s *ProcTermDefLinkSpec) GetYs() []AnySymbol {
-	return s.Ys
-}
-
-// SetProcQn sets the value of ProcQn.
-func (s *ProcTermDefLinkSpec) SetProcQn(val AnyUniqsym) {
-	s.ProcQn = val
-}
-
-// SetX sets the value of X.
-func (s *ProcTermDefLinkSpec) SetX(val AnySymbol) {
-	s.X = val
-}
-
-// SetYs sets the value of Ys.
-func (s *ProcTermDefLinkSpec) SetYs(val []AnySymbol) {
-	s.Ys = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefRecvSpec
-type ProcTermDefRecvSpec struct {
-	CommPh   AnySymbol        `json:"comm_ph"`
-	NewPh    AnySymbol        `json:"new_ph"`
-	ContExpr *ProcTermDefSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefRecvSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetNewPh returns the value of NewPh.
-func (s *ProcTermDefRecvSpec) GetNewPh() AnySymbol {
-	return s.NewPh
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTermDefRecvSpec) GetContExpr() *ProcTermDefSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefRecvSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetNewPh sets the value of NewPh.
-func (s *ProcTermDefRecvSpec) SetNewPh(val AnySymbol) {
-	s.NewPh = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTermDefRecvSpec) SetContExpr(val *ProcTermDefSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefReleaseSpec
-type ProcTermDefReleaseSpec struct {
-	CommPh AnySymbol `json:"comm_ph"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefReleaseSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefReleaseSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefSendSpec
-type ProcTermDefSendSpec struct {
-	CommPh AnySymbol `json:"comm_ph"`
-	ValPh  AnySymbol `json:"val_ph"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefSendSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetValPh returns the value of ValPh.
-func (s *ProcTermDefSendSpec) GetValPh() AnySymbol {
-	return s.ValPh
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefSendSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetValPh sets the value of ValPh.
-func (s *ProcTermDefSendSpec) SetValPh(val AnySymbol) {
-	s.ValPh = val
-}
-
-// Ref: #/components/schemas/Proc.Term.DefSpawnSpec
-type ProcTermDefSpawnSpec struct {
-	CommPh   AnySymbol        `json:"comm_ph"`
-	ProcQn   AnyUniqsym       `json:"proc_qn"`
-	NewPhs   []AnySymbol      `json:"new_phs"`
-	ContExpr *ProcTermDefSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermDefSpawnSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetProcQn returns the value of ProcQn.
-func (s *ProcTermDefSpawnSpec) GetProcQn() AnyUniqsym {
-	return s.ProcQn
-}
-
-// GetNewPhs returns the value of NewPhs.
-func (s *ProcTermDefSpawnSpec) GetNewPhs() []AnySymbol {
-	return s.NewPhs
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTermDefSpawnSpec) GetContExpr() *ProcTermDefSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermDefSpawnSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetProcQn sets the value of ProcQn.
-func (s *ProcTermDefSpawnSpec) SetProcQn(val AnyUniqsym) {
-	s.ProcQn = val
-}
-
-// SetNewPhs sets the value of NewPhs.
-func (s *ProcTermDefSpawnSpec) SetNewPhs(val []AnySymbol) {
-	s.NewPhs = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTermDefSpawnSpec) SetContExpr(val *ProcTermDefSpec) {
-	s.ContExpr = val
-}
-
-// Declarative process term Definition persisted independently from execution expressions.
-// Ref: #/components/schemas/Proc.Term.DefSpec
-type ProcTermDefSpec struct {
-	OneOf ProcTermDefSpecSum
-}
-
-// GetOneOf returns the value of OneOf.
-func (s *ProcTermDefSpec) GetOneOf() ProcTermDefSpecSum {
-	return s.OneOf
-}
-
-// SetOneOf sets the value of OneOf.
-func (s *ProcTermDefSpec) SetOneOf(val ProcTermDefSpecSum) {
-	s.OneOf = val
-}
-
-// ProcTermDefSpecSum represents sum type.
-type ProcTermDefSpecSum struct {
-	// Type selects the active sum variant, switch on this field.
-	Type                   ProcTermDefSpecSumType
-	ProcTermDefCloseSpec   ProcTermDefCloseSpec
-	ProcTermDefWaitSpec    ProcTermDefWaitSpec
-	ProcTermDefSendSpec    ProcTermDefSendSpec
-	ProcTermDefRecvSpec    ProcTermDefRecvSpec
-	ProcTermDefLabSpec     ProcTermDefLabSpec
-	ProcTermDefCaseSpec    ProcTermDefCaseSpec
-	ProcTermDefLinkSpec    ProcTermDefLinkSpec
-	ProcTermDefFwdSpec     ProcTermDefFwdSpec
-	ProcTermDefCallSpec    ProcTermDefCallSpec
-	ProcTermDefSpawnSpec   ProcTermDefSpawnSpec
-	ProcTermDefAcquireSpec ProcTermDefAcquireSpec
-	ProcTermDefAcceptSpec  ProcTermDefAcceptSpec
-	ProcTermDefDetachSpec  ProcTermDefDetachSpec
-	ProcTermDefReleaseSpec ProcTermDefReleaseSpec
-}
-
-// ProcTermDefSpecSumType is oneOf type of ProcTermDefSpecSum.
-type ProcTermDefSpecSumType string
-
-// Possible values for ProcTermDefSpecSumType.
-const (
-	ProcTermDefCloseSpecProcTermDefSpecSum   ProcTermDefSpecSumType = "close"
-	ProcTermDefWaitSpecProcTermDefSpecSum    ProcTermDefSpecSumType = "wait"
-	ProcTermDefSendSpecProcTermDefSpecSum    ProcTermDefSpecSumType = "send"
-	ProcTermDefRecvSpecProcTermDefSpecSum    ProcTermDefSpecSumType = "recv"
-	ProcTermDefLabSpecProcTermDefSpecSum     ProcTermDefSpecSumType = "lab"
-	ProcTermDefCaseSpecProcTermDefSpecSum    ProcTermDefSpecSumType = "case"
-	ProcTermDefLinkSpecProcTermDefSpecSum    ProcTermDefSpecSumType = "link"
-	ProcTermDefFwdSpecProcTermDefSpecSum     ProcTermDefSpecSumType = "fwd"
-	ProcTermDefCallSpecProcTermDefSpecSum    ProcTermDefSpecSumType = "call"
-	ProcTermDefSpawnSpecProcTermDefSpecSum   ProcTermDefSpecSumType = "spawn"
-	ProcTermDefAcquireSpecProcTermDefSpecSum ProcTermDefSpecSumType = "acquire"
-	ProcTermDefAcceptSpecProcTermDefSpecSum  ProcTermDefSpecSumType = "accept"
-	ProcTermDefDetachSpecProcTermDefSpecSum  ProcTermDefSpecSumType = "detach"
-	ProcTermDefReleaseSpecProcTermDefSpecSum ProcTermDefSpecSumType = "release"
-)
-
-// IsProcTermDefCloseSpec reports whether ProcTermDefSpecSum is ProcTermDefCloseSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefCloseSpec() bool {
-	return s.Type == ProcTermDefCloseSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefWaitSpec reports whether ProcTermDefSpecSum is ProcTermDefWaitSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefWaitSpec() bool {
-	return s.Type == ProcTermDefWaitSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefSendSpec reports whether ProcTermDefSpecSum is ProcTermDefSendSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefSendSpec() bool {
-	return s.Type == ProcTermDefSendSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefRecvSpec reports whether ProcTermDefSpecSum is ProcTermDefRecvSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefRecvSpec() bool {
-	return s.Type == ProcTermDefRecvSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefLabSpec reports whether ProcTermDefSpecSum is ProcTermDefLabSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefLabSpec() bool {
-	return s.Type == ProcTermDefLabSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefCaseSpec reports whether ProcTermDefSpecSum is ProcTermDefCaseSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefCaseSpec() bool {
-	return s.Type == ProcTermDefCaseSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefLinkSpec reports whether ProcTermDefSpecSum is ProcTermDefLinkSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefLinkSpec() bool {
-	return s.Type == ProcTermDefLinkSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefFwdSpec reports whether ProcTermDefSpecSum is ProcTermDefFwdSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefFwdSpec() bool {
-	return s.Type == ProcTermDefFwdSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefCallSpec reports whether ProcTermDefSpecSum is ProcTermDefCallSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefCallSpec() bool {
-	return s.Type == ProcTermDefCallSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefSpawnSpec reports whether ProcTermDefSpecSum is ProcTermDefSpawnSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefSpawnSpec() bool {
-	return s.Type == ProcTermDefSpawnSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefAcquireSpec reports whether ProcTermDefSpecSum is ProcTermDefAcquireSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefAcquireSpec() bool {
-	return s.Type == ProcTermDefAcquireSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefAcceptSpec reports whether ProcTermDefSpecSum is ProcTermDefAcceptSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefAcceptSpec() bool {
-	return s.Type == ProcTermDefAcceptSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefDetachSpec reports whether ProcTermDefSpecSum is ProcTermDefDetachSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefDetachSpec() bool {
-	return s.Type == ProcTermDefDetachSpecProcTermDefSpecSum
-}
-
-// IsProcTermDefReleaseSpec reports whether ProcTermDefSpecSum is ProcTermDefReleaseSpec.
-func (s ProcTermDefSpecSum) IsProcTermDefReleaseSpec() bool {
-	return s.Type == ProcTermDefReleaseSpecProcTermDefSpecSum
-}
-
-// SetProcTermDefCloseSpec sets ProcTermDefSpecSum to ProcTermDefCloseSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefCloseSpec(v ProcTermDefCloseSpec) {
-	s.Type = ProcTermDefCloseSpecProcTermDefSpecSum
-	s.ProcTermDefCloseSpec = v
-}
-
-// GetProcTermDefCloseSpec returns ProcTermDefCloseSpec and true boolean if ProcTermDefSpecSum is ProcTermDefCloseSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefCloseSpec() (v ProcTermDefCloseSpec, ok bool) {
-	if !s.IsProcTermDefCloseSpec() {
-		return v, false
-	}
-	return s.ProcTermDefCloseSpec, true
-}
-
-// NewProcTermDefCloseSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefCloseSpec.
-func NewProcTermDefCloseSpecProcTermDefSpecSum(v ProcTermDefCloseSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefCloseSpec(v)
-	return s
-}
-
-// SetProcTermDefWaitSpec sets ProcTermDefSpecSum to ProcTermDefWaitSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefWaitSpec(v ProcTermDefWaitSpec) {
-	s.Type = ProcTermDefWaitSpecProcTermDefSpecSum
-	s.ProcTermDefWaitSpec = v
-}
-
-// GetProcTermDefWaitSpec returns ProcTermDefWaitSpec and true boolean if ProcTermDefSpecSum is ProcTermDefWaitSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefWaitSpec() (v ProcTermDefWaitSpec, ok bool) {
-	if !s.IsProcTermDefWaitSpec() {
-		return v, false
-	}
-	return s.ProcTermDefWaitSpec, true
-}
-
-// NewProcTermDefWaitSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefWaitSpec.
-func NewProcTermDefWaitSpecProcTermDefSpecSum(v ProcTermDefWaitSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefWaitSpec(v)
-	return s
-}
-
-// SetProcTermDefSendSpec sets ProcTermDefSpecSum to ProcTermDefSendSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefSendSpec(v ProcTermDefSendSpec) {
-	s.Type = ProcTermDefSendSpecProcTermDefSpecSum
-	s.ProcTermDefSendSpec = v
-}
-
-// GetProcTermDefSendSpec returns ProcTermDefSendSpec and true boolean if ProcTermDefSpecSum is ProcTermDefSendSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefSendSpec() (v ProcTermDefSendSpec, ok bool) {
-	if !s.IsProcTermDefSendSpec() {
-		return v, false
-	}
-	return s.ProcTermDefSendSpec, true
-}
-
-// NewProcTermDefSendSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefSendSpec.
-func NewProcTermDefSendSpecProcTermDefSpecSum(v ProcTermDefSendSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefSendSpec(v)
-	return s
-}
-
-// SetProcTermDefRecvSpec sets ProcTermDefSpecSum to ProcTermDefRecvSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefRecvSpec(v ProcTermDefRecvSpec) {
-	s.Type = ProcTermDefRecvSpecProcTermDefSpecSum
-	s.ProcTermDefRecvSpec = v
-}
-
-// GetProcTermDefRecvSpec returns ProcTermDefRecvSpec and true boolean if ProcTermDefSpecSum is ProcTermDefRecvSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefRecvSpec() (v ProcTermDefRecvSpec, ok bool) {
-	if !s.IsProcTermDefRecvSpec() {
-		return v, false
-	}
-	return s.ProcTermDefRecvSpec, true
-}
-
-// NewProcTermDefRecvSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefRecvSpec.
-func NewProcTermDefRecvSpecProcTermDefSpecSum(v ProcTermDefRecvSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefRecvSpec(v)
-	return s
-}
-
-// SetProcTermDefLabSpec sets ProcTermDefSpecSum to ProcTermDefLabSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefLabSpec(v ProcTermDefLabSpec) {
-	s.Type = ProcTermDefLabSpecProcTermDefSpecSum
-	s.ProcTermDefLabSpec = v
-}
-
-// GetProcTermDefLabSpec returns ProcTermDefLabSpec and true boolean if ProcTermDefSpecSum is ProcTermDefLabSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefLabSpec() (v ProcTermDefLabSpec, ok bool) {
-	if !s.IsProcTermDefLabSpec() {
-		return v, false
-	}
-	return s.ProcTermDefLabSpec, true
-}
-
-// NewProcTermDefLabSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefLabSpec.
-func NewProcTermDefLabSpecProcTermDefSpecSum(v ProcTermDefLabSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefLabSpec(v)
-	return s
-}
-
-// SetProcTermDefCaseSpec sets ProcTermDefSpecSum to ProcTermDefCaseSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefCaseSpec(v ProcTermDefCaseSpec) {
-	s.Type = ProcTermDefCaseSpecProcTermDefSpecSum
-	s.ProcTermDefCaseSpec = v
-}
-
-// GetProcTermDefCaseSpec returns ProcTermDefCaseSpec and true boolean if ProcTermDefSpecSum is ProcTermDefCaseSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefCaseSpec() (v ProcTermDefCaseSpec, ok bool) {
-	if !s.IsProcTermDefCaseSpec() {
-		return v, false
-	}
-	return s.ProcTermDefCaseSpec, true
-}
-
-// NewProcTermDefCaseSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefCaseSpec.
-func NewProcTermDefCaseSpecProcTermDefSpecSum(v ProcTermDefCaseSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefCaseSpec(v)
-	return s
-}
-
-// SetProcTermDefLinkSpec sets ProcTermDefSpecSum to ProcTermDefLinkSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefLinkSpec(v ProcTermDefLinkSpec) {
-	s.Type = ProcTermDefLinkSpecProcTermDefSpecSum
-	s.ProcTermDefLinkSpec = v
-}
-
-// GetProcTermDefLinkSpec returns ProcTermDefLinkSpec and true boolean if ProcTermDefSpecSum is ProcTermDefLinkSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefLinkSpec() (v ProcTermDefLinkSpec, ok bool) {
-	if !s.IsProcTermDefLinkSpec() {
-		return v, false
-	}
-	return s.ProcTermDefLinkSpec, true
-}
-
-// NewProcTermDefLinkSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefLinkSpec.
-func NewProcTermDefLinkSpecProcTermDefSpecSum(v ProcTermDefLinkSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefLinkSpec(v)
-	return s
-}
-
-// SetProcTermDefFwdSpec sets ProcTermDefSpecSum to ProcTermDefFwdSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefFwdSpec(v ProcTermDefFwdSpec) {
-	s.Type = ProcTermDefFwdSpecProcTermDefSpecSum
-	s.ProcTermDefFwdSpec = v
-}
-
-// GetProcTermDefFwdSpec returns ProcTermDefFwdSpec and true boolean if ProcTermDefSpecSum is ProcTermDefFwdSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefFwdSpec() (v ProcTermDefFwdSpec, ok bool) {
-	if !s.IsProcTermDefFwdSpec() {
-		return v, false
-	}
-	return s.ProcTermDefFwdSpec, true
-}
-
-// NewProcTermDefFwdSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefFwdSpec.
-func NewProcTermDefFwdSpecProcTermDefSpecSum(v ProcTermDefFwdSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefFwdSpec(v)
-	return s
-}
-
-// SetProcTermDefCallSpec sets ProcTermDefSpecSum to ProcTermDefCallSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefCallSpec(v ProcTermDefCallSpec) {
-	s.Type = ProcTermDefCallSpecProcTermDefSpecSum
-	s.ProcTermDefCallSpec = v
-}
-
-// GetProcTermDefCallSpec returns ProcTermDefCallSpec and true boolean if ProcTermDefSpecSum is ProcTermDefCallSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefCallSpec() (v ProcTermDefCallSpec, ok bool) {
-	if !s.IsProcTermDefCallSpec() {
-		return v, false
-	}
-	return s.ProcTermDefCallSpec, true
-}
-
-// NewProcTermDefCallSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefCallSpec.
-func NewProcTermDefCallSpecProcTermDefSpecSum(v ProcTermDefCallSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefCallSpec(v)
-	return s
-}
-
-// SetProcTermDefSpawnSpec sets ProcTermDefSpecSum to ProcTermDefSpawnSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefSpawnSpec(v ProcTermDefSpawnSpec) {
-	s.Type = ProcTermDefSpawnSpecProcTermDefSpecSum
-	s.ProcTermDefSpawnSpec = v
-}
-
-// GetProcTermDefSpawnSpec returns ProcTermDefSpawnSpec and true boolean if ProcTermDefSpecSum is ProcTermDefSpawnSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefSpawnSpec() (v ProcTermDefSpawnSpec, ok bool) {
-	if !s.IsProcTermDefSpawnSpec() {
-		return v, false
-	}
-	return s.ProcTermDefSpawnSpec, true
-}
-
-// NewProcTermDefSpawnSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefSpawnSpec.
-func NewProcTermDefSpawnSpecProcTermDefSpecSum(v ProcTermDefSpawnSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefSpawnSpec(v)
-	return s
-}
-
-// SetProcTermDefAcquireSpec sets ProcTermDefSpecSum to ProcTermDefAcquireSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefAcquireSpec(v ProcTermDefAcquireSpec) {
-	s.Type = ProcTermDefAcquireSpecProcTermDefSpecSum
-	s.ProcTermDefAcquireSpec = v
-}
-
-// GetProcTermDefAcquireSpec returns ProcTermDefAcquireSpec and true boolean if ProcTermDefSpecSum is ProcTermDefAcquireSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefAcquireSpec() (v ProcTermDefAcquireSpec, ok bool) {
-	if !s.IsProcTermDefAcquireSpec() {
-		return v, false
-	}
-	return s.ProcTermDefAcquireSpec, true
-}
-
-// NewProcTermDefAcquireSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefAcquireSpec.
-func NewProcTermDefAcquireSpecProcTermDefSpecSum(v ProcTermDefAcquireSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefAcquireSpec(v)
-	return s
-}
-
-// SetProcTermDefAcceptSpec sets ProcTermDefSpecSum to ProcTermDefAcceptSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefAcceptSpec(v ProcTermDefAcceptSpec) {
-	s.Type = ProcTermDefAcceptSpecProcTermDefSpecSum
-	s.ProcTermDefAcceptSpec = v
-}
-
-// GetProcTermDefAcceptSpec returns ProcTermDefAcceptSpec and true boolean if ProcTermDefSpecSum is ProcTermDefAcceptSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefAcceptSpec() (v ProcTermDefAcceptSpec, ok bool) {
-	if !s.IsProcTermDefAcceptSpec() {
-		return v, false
-	}
-	return s.ProcTermDefAcceptSpec, true
-}
-
-// NewProcTermDefAcceptSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefAcceptSpec.
-func NewProcTermDefAcceptSpecProcTermDefSpecSum(v ProcTermDefAcceptSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefAcceptSpec(v)
-	return s
-}
-
-// SetProcTermDefDetachSpec sets ProcTermDefSpecSum to ProcTermDefDetachSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefDetachSpec(v ProcTermDefDetachSpec) {
-	s.Type = ProcTermDefDetachSpecProcTermDefSpecSum
-	s.ProcTermDefDetachSpec = v
-}
-
-// GetProcTermDefDetachSpec returns ProcTermDefDetachSpec and true boolean if ProcTermDefSpecSum is ProcTermDefDetachSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefDetachSpec() (v ProcTermDefDetachSpec, ok bool) {
-	if !s.IsProcTermDefDetachSpec() {
-		return v, false
-	}
-	return s.ProcTermDefDetachSpec, true
-}
-
-// NewProcTermDefDetachSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefDetachSpec.
-func NewProcTermDefDetachSpecProcTermDefSpecSum(v ProcTermDefDetachSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefDetachSpec(v)
-	return s
-}
-
-// SetProcTermDefReleaseSpec sets ProcTermDefSpecSum to ProcTermDefReleaseSpec.
-func (s *ProcTermDefSpecSum) SetProcTermDefReleaseSpec(v ProcTermDefReleaseSpec) {
-	s.Type = ProcTermDefReleaseSpecProcTermDefSpecSum
-	s.ProcTermDefReleaseSpec = v
-}
-
-// GetProcTermDefReleaseSpec returns ProcTermDefReleaseSpec and true boolean if ProcTermDefSpecSum is ProcTermDefReleaseSpec.
-func (s ProcTermDefSpecSum) GetProcTermDefReleaseSpec() (v ProcTermDefReleaseSpec, ok bool) {
-	if !s.IsProcTermDefReleaseSpec() {
-		return v, false
-	}
-	return s.ProcTermDefReleaseSpec, true
-}
-
-// NewProcTermDefReleaseSpecProcTermDefSpecSum returns new ProcTermDefSpecSum from ProcTermDefReleaseSpec.
-func NewProcTermDefReleaseSpecProcTermDefSpecSum(v ProcTermDefReleaseSpec) ProcTermDefSpecSum {
-	var s ProcTermDefSpecSum
-	s.SetProcTermDefReleaseSpec(v)
-	return s
-}
-
-// Ref: #/components/schemas/Proc.Term.DefWaitSpec
-type ProcTermDefWaitSpec struct {
-	ContPh   AnySymbol        `json:"cont_ph"`
-	ContExpr *ProcTermDefSpec `json:"cont_expr"`
-}
-
-// GetContPh returns the value of ContPh.
-func (s *ProcTermDefWaitSpec) GetContPh() AnySymbol {
-	return s.ContPh
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTermDefWaitSpec) GetContExpr() *ProcTermDefSpec {
-	return s.ContExpr
-}
-
-// SetContPh sets the value of ContPh.
-func (s *ProcTermDefWaitSpec) SetContPh(val AnySymbol) {
-	s.ContPh = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTermDefWaitSpec) SetContExpr(val *ProcTermDefSpec) {
-	s.ContExpr = val
-}
-
-// Process term expression specification. Exactly one variant is serialized inline with its kind
-// discriminator.
-// Ref: #/components/schemas/Proc.Term.ExprSpec
-type ProcTermExprSpec struct {
-	OneOf ProcTermExprSpecSum
-}
-
-// GetOneOf returns the value of OneOf.
-func (s *ProcTermExprSpec) GetOneOf() ProcTermExprSpecSum {
-	return s.OneOf
-}
-
-// SetOneOf sets the value of OneOf.
-func (s *ProcTermExprSpec) SetOneOf(val ProcTermExprSpecSum) {
-	s.OneOf = val
-}
-
-// ProcTermExprSpecSum represents sum type.
-type ProcTermExprSpecSum struct {
-	// Type selects the active sum variant, switch on this field.
-	Type              ProcTermExprSpecSumType
-	ProcTermCloseSpec ProcTermCloseSpec
-	ProcTermWaitSpec  ProcTermWaitSpec
-	ProcTermSendSpec  ProcTermSendSpec
-	ProcTermRecvSpec  ProcTermRecvSpec
-	ProcTermLabSpec   ProcTermLabSpec
-	ProcTermCaseSpec  ProcTermCaseSpec
-	ProcTermLinkSpec  ProcTermLinkSpec
-	ProcTermFwdSpec   ProcTermFwdSpec
-	ProcTermCallSpec  ProcTermCallSpec
-}
-
-// ProcTermExprSpecSumType is oneOf type of ProcTermExprSpecSum.
-type ProcTermExprSpecSumType string
-
-// Possible values for ProcTermExprSpecSumType.
-const (
-	ProcTermCloseSpecProcTermExprSpecSum ProcTermExprSpecSumType = "close"
-	ProcTermWaitSpecProcTermExprSpecSum  ProcTermExprSpecSumType = "wait"
-	ProcTermSendSpecProcTermExprSpecSum  ProcTermExprSpecSumType = "send"
-	ProcTermRecvSpecProcTermExprSpecSum  ProcTermExprSpecSumType = "recv"
-	ProcTermLabSpecProcTermExprSpecSum   ProcTermExprSpecSumType = "lab"
-	ProcTermCaseSpecProcTermExprSpecSum  ProcTermExprSpecSumType = "case"
-	ProcTermLinkSpecProcTermExprSpecSum  ProcTermExprSpecSumType = "link"
-	ProcTermFwdSpecProcTermExprSpecSum   ProcTermExprSpecSumType = "fwd"
-	ProcTermCallSpecProcTermExprSpecSum  ProcTermExprSpecSumType = "call"
-)
-
-// IsProcTermCloseSpec reports whether ProcTermExprSpecSum is ProcTermCloseSpec.
-func (s ProcTermExprSpecSum) IsProcTermCloseSpec() bool {
-	return s.Type == ProcTermCloseSpecProcTermExprSpecSum
-}
-
-// IsProcTermWaitSpec reports whether ProcTermExprSpecSum is ProcTermWaitSpec.
-func (s ProcTermExprSpecSum) IsProcTermWaitSpec() bool {
-	return s.Type == ProcTermWaitSpecProcTermExprSpecSum
-}
-
-// IsProcTermSendSpec reports whether ProcTermExprSpecSum is ProcTermSendSpec.
-func (s ProcTermExprSpecSum) IsProcTermSendSpec() bool {
-	return s.Type == ProcTermSendSpecProcTermExprSpecSum
-}
-
-// IsProcTermRecvSpec reports whether ProcTermExprSpecSum is ProcTermRecvSpec.
-func (s ProcTermExprSpecSum) IsProcTermRecvSpec() bool {
-	return s.Type == ProcTermRecvSpecProcTermExprSpecSum
-}
-
-// IsProcTermLabSpec reports whether ProcTermExprSpecSum is ProcTermLabSpec.
-func (s ProcTermExprSpecSum) IsProcTermLabSpec() bool {
-	return s.Type == ProcTermLabSpecProcTermExprSpecSum
-}
-
-// IsProcTermCaseSpec reports whether ProcTermExprSpecSum is ProcTermCaseSpec.
-func (s ProcTermExprSpecSum) IsProcTermCaseSpec() bool {
-	return s.Type == ProcTermCaseSpecProcTermExprSpecSum
-}
-
-// IsProcTermLinkSpec reports whether ProcTermExprSpecSum is ProcTermLinkSpec.
-func (s ProcTermExprSpecSum) IsProcTermLinkSpec() bool {
-	return s.Type == ProcTermLinkSpecProcTermExprSpecSum
-}
-
-// IsProcTermFwdSpec reports whether ProcTermExprSpecSum is ProcTermFwdSpec.
-func (s ProcTermExprSpecSum) IsProcTermFwdSpec() bool {
-	return s.Type == ProcTermFwdSpecProcTermExprSpecSum
-}
-
-// IsProcTermCallSpec reports whether ProcTermExprSpecSum is ProcTermCallSpec.
-func (s ProcTermExprSpecSum) IsProcTermCallSpec() bool {
-	return s.Type == ProcTermCallSpecProcTermExprSpecSum
-}
-
-// SetProcTermCloseSpec sets ProcTermExprSpecSum to ProcTermCloseSpec.
-func (s *ProcTermExprSpecSum) SetProcTermCloseSpec(v ProcTermCloseSpec) {
-	s.Type = ProcTermCloseSpecProcTermExprSpecSum
-	s.ProcTermCloseSpec = v
-}
-
-// GetProcTermCloseSpec returns ProcTermCloseSpec and true boolean if ProcTermExprSpecSum is ProcTermCloseSpec.
-func (s ProcTermExprSpecSum) GetProcTermCloseSpec() (v ProcTermCloseSpec, ok bool) {
-	if !s.IsProcTermCloseSpec() {
-		return v, false
-	}
-	return s.ProcTermCloseSpec, true
-}
-
-// NewProcTermCloseSpecProcTermExprSpecSum returns new ProcTermExprSpecSum from ProcTermCloseSpec.
-func NewProcTermCloseSpecProcTermExprSpecSum(v ProcTermCloseSpec) ProcTermExprSpecSum {
-	var s ProcTermExprSpecSum
-	s.SetProcTermCloseSpec(v)
-	return s
-}
-
-// SetProcTermWaitSpec sets ProcTermExprSpecSum to ProcTermWaitSpec.
-func (s *ProcTermExprSpecSum) SetProcTermWaitSpec(v ProcTermWaitSpec) {
-	s.Type = ProcTermWaitSpecProcTermExprSpecSum
-	s.ProcTermWaitSpec = v
-}
-
-// GetProcTermWaitSpec returns ProcTermWaitSpec and true boolean if ProcTermExprSpecSum is ProcTermWaitSpec.
-func (s ProcTermExprSpecSum) GetProcTermWaitSpec() (v ProcTermWaitSpec, ok bool) {
-	if !s.IsProcTermWaitSpec() {
-		return v, false
-	}
-	return s.ProcTermWaitSpec, true
-}
-
-// NewProcTermWaitSpecProcTermExprSpecSum returns new ProcTermExprSpecSum from ProcTermWaitSpec.
-func NewProcTermWaitSpecProcTermExprSpecSum(v ProcTermWaitSpec) ProcTermExprSpecSum {
-	var s ProcTermExprSpecSum
-	s.SetProcTermWaitSpec(v)
-	return s
-}
-
-// SetProcTermSendSpec sets ProcTermExprSpecSum to ProcTermSendSpec.
-func (s *ProcTermExprSpecSum) SetProcTermSendSpec(v ProcTermSendSpec) {
-	s.Type = ProcTermSendSpecProcTermExprSpecSum
-	s.ProcTermSendSpec = v
-}
-
-// GetProcTermSendSpec returns ProcTermSendSpec and true boolean if ProcTermExprSpecSum is ProcTermSendSpec.
-func (s ProcTermExprSpecSum) GetProcTermSendSpec() (v ProcTermSendSpec, ok bool) {
-	if !s.IsProcTermSendSpec() {
-		return v, false
-	}
-	return s.ProcTermSendSpec, true
-}
-
-// NewProcTermSendSpecProcTermExprSpecSum returns new ProcTermExprSpecSum from ProcTermSendSpec.
-func NewProcTermSendSpecProcTermExprSpecSum(v ProcTermSendSpec) ProcTermExprSpecSum {
-	var s ProcTermExprSpecSum
-	s.SetProcTermSendSpec(v)
-	return s
-}
-
-// SetProcTermRecvSpec sets ProcTermExprSpecSum to ProcTermRecvSpec.
-func (s *ProcTermExprSpecSum) SetProcTermRecvSpec(v ProcTermRecvSpec) {
-	s.Type = ProcTermRecvSpecProcTermExprSpecSum
-	s.ProcTermRecvSpec = v
-}
-
-// GetProcTermRecvSpec returns ProcTermRecvSpec and true boolean if ProcTermExprSpecSum is ProcTermRecvSpec.
-func (s ProcTermExprSpecSum) GetProcTermRecvSpec() (v ProcTermRecvSpec, ok bool) {
-	if !s.IsProcTermRecvSpec() {
-		return v, false
-	}
-	return s.ProcTermRecvSpec, true
-}
-
-// NewProcTermRecvSpecProcTermExprSpecSum returns new ProcTermExprSpecSum from ProcTermRecvSpec.
-func NewProcTermRecvSpecProcTermExprSpecSum(v ProcTermRecvSpec) ProcTermExprSpecSum {
-	var s ProcTermExprSpecSum
-	s.SetProcTermRecvSpec(v)
-	return s
-}
-
-// SetProcTermLabSpec sets ProcTermExprSpecSum to ProcTermLabSpec.
-func (s *ProcTermExprSpecSum) SetProcTermLabSpec(v ProcTermLabSpec) {
-	s.Type = ProcTermLabSpecProcTermExprSpecSum
-	s.ProcTermLabSpec = v
-}
-
-// GetProcTermLabSpec returns ProcTermLabSpec and true boolean if ProcTermExprSpecSum is ProcTermLabSpec.
-func (s ProcTermExprSpecSum) GetProcTermLabSpec() (v ProcTermLabSpec, ok bool) {
-	if !s.IsProcTermLabSpec() {
-		return v, false
-	}
-	return s.ProcTermLabSpec, true
-}
-
-// NewProcTermLabSpecProcTermExprSpecSum returns new ProcTermExprSpecSum from ProcTermLabSpec.
-func NewProcTermLabSpecProcTermExprSpecSum(v ProcTermLabSpec) ProcTermExprSpecSum {
-	var s ProcTermExprSpecSum
-	s.SetProcTermLabSpec(v)
-	return s
-}
-
-// SetProcTermCaseSpec sets ProcTermExprSpecSum to ProcTermCaseSpec.
-func (s *ProcTermExprSpecSum) SetProcTermCaseSpec(v ProcTermCaseSpec) {
-	s.Type = ProcTermCaseSpecProcTermExprSpecSum
-	s.ProcTermCaseSpec = v
-}
-
-// GetProcTermCaseSpec returns ProcTermCaseSpec and true boolean if ProcTermExprSpecSum is ProcTermCaseSpec.
-func (s ProcTermExprSpecSum) GetProcTermCaseSpec() (v ProcTermCaseSpec, ok bool) {
-	if !s.IsProcTermCaseSpec() {
-		return v, false
-	}
-	return s.ProcTermCaseSpec, true
-}
-
-// NewProcTermCaseSpecProcTermExprSpecSum returns new ProcTermExprSpecSum from ProcTermCaseSpec.
-func NewProcTermCaseSpecProcTermExprSpecSum(v ProcTermCaseSpec) ProcTermExprSpecSum {
-	var s ProcTermExprSpecSum
-	s.SetProcTermCaseSpec(v)
-	return s
-}
-
-// SetProcTermLinkSpec sets ProcTermExprSpecSum to ProcTermLinkSpec.
-func (s *ProcTermExprSpecSum) SetProcTermLinkSpec(v ProcTermLinkSpec) {
-	s.Type = ProcTermLinkSpecProcTermExprSpecSum
-	s.ProcTermLinkSpec = v
-}
-
-// GetProcTermLinkSpec returns ProcTermLinkSpec and true boolean if ProcTermExprSpecSum is ProcTermLinkSpec.
-func (s ProcTermExprSpecSum) GetProcTermLinkSpec() (v ProcTermLinkSpec, ok bool) {
-	if !s.IsProcTermLinkSpec() {
-		return v, false
-	}
-	return s.ProcTermLinkSpec, true
-}
-
-// NewProcTermLinkSpecProcTermExprSpecSum returns new ProcTermExprSpecSum from ProcTermLinkSpec.
-func NewProcTermLinkSpecProcTermExprSpecSum(v ProcTermLinkSpec) ProcTermExprSpecSum {
-	var s ProcTermExprSpecSum
-	s.SetProcTermLinkSpec(v)
-	return s
-}
-
-// SetProcTermFwdSpec sets ProcTermExprSpecSum to ProcTermFwdSpec.
-func (s *ProcTermExprSpecSum) SetProcTermFwdSpec(v ProcTermFwdSpec) {
-	s.Type = ProcTermFwdSpecProcTermExprSpecSum
-	s.ProcTermFwdSpec = v
-}
-
-// GetProcTermFwdSpec returns ProcTermFwdSpec and true boolean if ProcTermExprSpecSum is ProcTermFwdSpec.
-func (s ProcTermExprSpecSum) GetProcTermFwdSpec() (v ProcTermFwdSpec, ok bool) {
-	if !s.IsProcTermFwdSpec() {
-		return v, false
-	}
-	return s.ProcTermFwdSpec, true
-}
-
-// NewProcTermFwdSpecProcTermExprSpecSum returns new ProcTermExprSpecSum from ProcTermFwdSpec.
-func NewProcTermFwdSpecProcTermExprSpecSum(v ProcTermFwdSpec) ProcTermExprSpecSum {
-	var s ProcTermExprSpecSum
-	s.SetProcTermFwdSpec(v)
-	return s
-}
-
-// SetProcTermCallSpec sets ProcTermExprSpecSum to ProcTermCallSpec.
-func (s *ProcTermExprSpecSum) SetProcTermCallSpec(v ProcTermCallSpec) {
-	s.Type = ProcTermCallSpecProcTermExprSpecSum
-	s.ProcTermCallSpec = v
-}
-
-// GetProcTermCallSpec returns ProcTermCallSpec and true boolean if ProcTermExprSpecSum is ProcTermCallSpec.
-func (s ProcTermExprSpecSum) GetProcTermCallSpec() (v ProcTermCallSpec, ok bool) {
-	if !s.IsProcTermCallSpec() {
-		return v, false
-	}
-	return s.ProcTermCallSpec, true
-}
-
-// NewProcTermCallSpecProcTermExprSpecSum returns new ProcTermExprSpecSum from ProcTermCallSpec.
-func NewProcTermCallSpecProcTermExprSpecSum(v ProcTermCallSpec) ProcTermExprSpecSum {
-	var s ProcTermExprSpecSum
-	s.SetProcTermCallSpec(v)
-	return s
-}
-
-// Ref: #/components/schemas/Proc.Term.FwdSpec
-type ProcTermFwdSpec struct {
-	CommPh AnySymbol `json:"comm_ph"`
-	ContPh AnySymbol `json:"cont_ph"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermFwdSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetContPh returns the value of ContPh.
-func (s *ProcTermFwdSpec) GetContPh() AnySymbol {
-	return s.ContPh
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermFwdSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetContPh sets the value of ContPh.
-func (s *ProcTermFwdSpec) SetContPh(val AnySymbol) {
-	s.ContPh = val
-}
-
-// Ref: #/components/schemas/Proc.Term.LabSpec
-type ProcTermLabSpec struct {
-	CommPh    AnySymbol  `json:"comm_ph"`
-	PatternQn AnyUniqsym `json:"pattern_qn"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermLabSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetPatternQn returns the value of PatternQn.
-func (s *ProcTermLabSpec) GetPatternQn() AnyUniqsym {
-	return s.PatternQn
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermLabSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetPatternQn sets the value of PatternQn.
-func (s *ProcTermLabSpec) SetPatternQn(val AnyUniqsym) {
-	s.PatternQn = val
-}
-
-// Link references channels by symbol; runtime resolution produces a LinkRec with concrete identities.
-// Ref: #/components/schemas/Proc.Term.LinkSpec
-type ProcTermLinkSpec struct {
-	ProcQn AnyUniqsym  `json:"proc_qn"`
-	X      AnySymbol   `json:"x"`
-	Ys     []AnySymbol `json:"ys"`
-}
-
-// GetProcQn returns the value of ProcQn.
-func (s *ProcTermLinkSpec) GetProcQn() AnyUniqsym {
-	return s.ProcQn
-}
-
-// GetX returns the value of X.
-func (s *ProcTermLinkSpec) GetX() AnySymbol {
-	return s.X
-}
-
-// GetYs returns the value of Ys.
-func (s *ProcTermLinkSpec) GetYs() []AnySymbol {
-	return s.Ys
-}
-
-// SetProcQn sets the value of ProcQn.
-func (s *ProcTermLinkSpec) SetProcQn(val AnyUniqsym) {
-	s.ProcQn = val
-}
-
-// SetX sets the value of X.
-func (s *ProcTermLinkSpec) SetX(val AnySymbol) {
-	s.X = val
-}
-
-// SetYs sets the value of Ys.
-func (s *ProcTermLinkSpec) SetYs(val []AnySymbol) {
-	s.Ys = val
-}
-
-// Ref: #/components/schemas/Proc.Term.RecvSpec
-type ProcTermRecvSpec struct {
-	CommPh   AnySymbol         `json:"comm_ph"`
-	BindPh   AnySymbol         `json:"bind_ph"`
-	ContExpr *ProcTermExprSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermRecvSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetBindPh returns the value of BindPh.
-func (s *ProcTermRecvSpec) GetBindPh() AnySymbol {
-	return s.BindPh
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTermRecvSpec) GetContExpr() *ProcTermExprSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermRecvSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetBindPh sets the value of BindPh.
-func (s *ProcTermRecvSpec) SetBindPh(val AnySymbol) {
-	s.BindPh = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTermRecvSpec) SetContExpr(val *ProcTermExprSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Term.SendSpec
-type ProcTermSendSpec struct {
-	CommPh AnySymbol `json:"comm_ph"`
-	ValPh  AnySymbol `json:"val_ph"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermSendSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetValPh returns the value of ValPh.
-func (s *ProcTermSendSpec) GetValPh() AnySymbol {
-	return s.ValPh
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermSendSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetValPh sets the value of ValPh.
-func (s *ProcTermSendSpec) SetValPh(val AnySymbol) {
-	s.ValPh = val
 }
 
 // A Term declaration and/or definition included in an aggregate edit.
 // Ref: #/components/schemas/Proc.Term.TermSpec
 type ProcTermTermSpec struct {
-	TermName AnySymbol          `json:"term_name"`
-	Decl     OptProcTermDecSpec `json:"decl"`
-	Def      *ProcTermDefSpec   `json:"def"`
+	TermName AnySymbol             `json:"term_name"`
+	Decl     OptProcTermDeclSpec   `json:"decl"`
+	Def      *ProcDescTermExprSpec `json:"def"`
 }
 
 // GetTermName returns the value of TermName.
@@ -4555,12 +5000,12 @@ func (s *ProcTermTermSpec) GetTermName() AnySymbol {
 }
 
 // GetDecl returns the value of Decl.
-func (s *ProcTermTermSpec) GetDecl() OptProcTermDecSpec {
+func (s *ProcTermTermSpec) GetDecl() OptProcTermDeclSpec {
 	return s.Decl
 }
 
 // GetDef returns the value of Def.
-func (s *ProcTermTermSpec) GetDef() *ProcTermDefSpec {
+func (s *ProcTermTermSpec) GetDef() *ProcDescTermExprSpec {
 	return s.Def
 }
 
@@ -4570,43 +5015,17 @@ func (s *ProcTermTermSpec) SetTermName(val AnySymbol) {
 }
 
 // SetDecl sets the value of Decl.
-func (s *ProcTermTermSpec) SetDecl(val OptProcTermDecSpec) {
+func (s *ProcTermTermSpec) SetDecl(val OptProcTermDeclSpec) {
 	s.Decl = val
 }
 
 // SetDef sets the value of Def.
-func (s *ProcTermTermSpec) SetDef(val *ProcTermDefSpec) {
+func (s *ProcTermTermSpec) SetDef(val *ProcDescTermExprSpec) {
 	s.Def = val
 }
 
-// Ref: #/components/schemas/Proc.Term.WaitSpec
-type ProcTermWaitSpec struct {
-	CommPh   AnySymbol         `json:"comm_ph"`
-	ContExpr *ProcTermExprSpec `json:"cont_expr"`
-}
-
-// GetCommPh returns the value of CommPh.
-func (s *ProcTermWaitSpec) GetCommPh() AnySymbol {
-	return s.CommPh
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTermWaitSpec) GetContExpr() *ProcTermExprSpec {
-	return s.ContExpr
-}
-
-// SetCommPh sets the value of CommPh.
-func (s *ProcTermWaitSpec) SetCommPh(val AnySymbol) {
-	s.CommPh = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTermWaitSpec) SetContExpr(val *ProcTermExprSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Type.DecSnap
-type ProcTypeDecSnap struct {
+// Ref: #/components/schemas/Proc.Type.DeclSnap
+type ProcTypeDeclSnap struct {
 	TypeID  AnyIdentity     `json:"type_id"`
 	DescPtr AnyDescRootPtr  `json:"desc_ptr"`
 	SigCk   AnyContkey      `json:"sig_ck"`
@@ -4614,50 +5033,50 @@ type ProcTypeDecSnap struct {
 }
 
 // GetTypeID returns the value of TypeID.
-func (s *ProcTypeDecSnap) GetTypeID() AnyIdentity {
+func (s *ProcTypeDeclSnap) GetTypeID() AnyIdentity {
 	return s.TypeID
 }
 
 // GetDescPtr returns the value of DescPtr.
-func (s *ProcTypeDecSnap) GetDescPtr() AnyDescRootPtr {
+func (s *ProcTypeDeclSnap) GetDescPtr() AnyDescRootPtr {
 	return s.DescPtr
 }
 
 // GetSigCk returns the value of SigCk.
-func (s *ProcTypeDecSnap) GetSigCk() AnyContkey {
+func (s *ProcTypeDeclSnap) GetSigCk() AnyContkey {
 	return s.SigCk
 }
 
 // GetSpec returns the value of Spec.
-func (s *ProcTypeDecSnap) GetSpec() ProcTypeSigSpec {
+func (s *ProcTypeDeclSnap) GetSpec() ProcTypeSigSpec {
 	return s.Spec
 }
 
 // SetTypeID sets the value of TypeID.
-func (s *ProcTypeDecSnap) SetTypeID(val AnyIdentity) {
+func (s *ProcTypeDeclSnap) SetTypeID(val AnyIdentity) {
 	s.TypeID = val
 }
 
 // SetDescPtr sets the value of DescPtr.
-func (s *ProcTypeDecSnap) SetDescPtr(val AnyDescRootPtr) {
+func (s *ProcTypeDeclSnap) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
 // SetSigCk sets the value of SigCk.
-func (s *ProcTypeDecSnap) SetSigCk(val AnyContkey) {
+func (s *ProcTypeDeclSnap) SetSigCk(val AnyContkey) {
 	s.SigCk = val
 }
 
 // SetSpec sets the value of Spec.
-func (s *ProcTypeDecSnap) SetSpec(val ProcTypeSigSpec) {
+func (s *ProcTypeDeclSnap) SetSpec(val ProcTypeSigSpec) {
 	s.Spec = val
 }
 
 // Ref: #/components/schemas/Proc.Type.DefSnap
 type ProcTypeDefSnap struct {
-	TypeID  AnyIdentity      `json:"type_id"`
-	DescPtr AnyDescRootPtr   `json:"desc_ptr"`
-	Spec    *ProcTypeDefSpec `json:"spec"`
+	TypeID  AnyIdentity     `json:"type_id"`
+	DescPtr AnyDescRootPtr  `json:"desc_ptr"`
+	Spec    ProcTypeDefSpec `json:"spec"`
 }
 
 // GetTypeID returns the value of TypeID.
@@ -4671,7 +5090,7 @@ func (s *ProcTypeDefSnap) GetDescPtr() AnyDescRootPtr {
 }
 
 // GetSpec returns the value of Spec.
-func (s *ProcTypeDefSnap) GetSpec() *ProcTypeDefSpec {
+func (s *ProcTypeDefSnap) GetSpec() ProcTypeDefSpec {
 	return s.Spec
 }
 
@@ -4686,14 +5105,14 @@ func (s *ProcTypeDefSnap) SetDescPtr(val AnyDescRootPtr) {
 }
 
 // SetSpec sets the value of Spec.
-func (s *ProcTypeDefSnap) SetSpec(val *ProcTypeDefSpec) {
+func (s *ProcTypeDefSnap) SetSpec(val ProcTypeDefSpec) {
 	s.Spec = val
 }
 
 // Ref: #/components/schemas/Proc.Type.DefSpec
 type ProcTypeDefSpec struct {
-	TypeName AnySymbol         `json:"type_name"`
-	TypeExpr *ProcTypeExprSpec `json:"type_expr"`
+	TypeName AnySymbol            `json:"type_name"`
+	TypeExpr ProcDescTypeExprSpec `json:"type_expr"`
 }
 
 // GetTypeName returns the value of TypeName.
@@ -4702,7 +5121,7 @@ func (s *ProcTypeDefSpec) GetTypeName() AnySymbol {
 }
 
 // GetTypeExpr returns the value of TypeExpr.
-func (s *ProcTypeDefSpec) GetTypeExpr() *ProcTypeExprSpec {
+func (s *ProcTypeDefSpec) GetTypeExpr() ProcDescTypeExprSpec {
 	return s.TypeExpr
 }
 
@@ -4712,363 +5131,8 @@ func (s *ProcTypeDefSpec) SetTypeName(val AnySymbol) {
 }
 
 // SetTypeExpr sets the value of TypeExpr.
-func (s *ProcTypeDefSpec) SetTypeExpr(val *ProcTypeExprSpec) {
+func (s *ProcTypeDefSpec) SetTypeExpr(val ProcDescTypeExprSpec) {
 	s.TypeExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Type.DownSpec
-type ProcTypeDownSpec struct {
-	ContExpr *ProcTypeExprSpec `json:"cont_expr"`
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTypeDownSpec) GetContExpr() *ProcTypeExprSpec {
-	return s.ContExpr
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTypeDownSpec) SetContExpr(val *ProcTypeExprSpec) {
-	s.ContExpr = val
-}
-
-// Process type expression specification. Exactly one variant is serialized inline with its kind
-// discriminator.
-// Ref: #/components/schemas/Proc.Type.ExprSpec
-type ProcTypeExprSpec struct {
-	OneOf ProcTypeExprSpecSum
-}
-
-// GetOneOf returns the value of OneOf.
-func (s *ProcTypeExprSpec) GetOneOf() ProcTypeExprSpecSum {
-	return s.OneOf
-}
-
-// SetOneOf sets the value of OneOf.
-func (s *ProcTypeExprSpec) SetOneOf(val ProcTypeExprSpecSum) {
-	s.OneOf = val
-}
-
-// ProcTypeExprSpecSum represents sum type.
-type ProcTypeExprSpecSum struct {
-	// Type selects the active sum variant, switch on this field.
-	Type               ProcTypeExprSpecSumType
-	ProcTypeOneSpec    ProcTypeOneSpec
-	ProcTypeLinkSpec   ProcTypeLinkSpec
-	ProcTypeTensorSpec ProcTypeTensorSpec
-	ProcTypeLolliSpec  ProcTypeLolliSpec
-	ProcTypePlusSpec   ProcTypePlusSpec
-	ProcTypeWithSpec   ProcTypeWithSpec
-	ProcTypeUpSpec     ProcTypeUpSpec
-	ProcTypeDownSpec   ProcTypeDownSpec
-}
-
-// ProcTypeExprSpecSumType is oneOf type of ProcTypeExprSpecSum.
-type ProcTypeExprSpecSumType string
-
-// Possible values for ProcTypeExprSpecSumType.
-const (
-	ProcTypeOneSpecProcTypeExprSpecSum    ProcTypeExprSpecSumType = "one"
-	ProcTypeLinkSpecProcTypeExprSpecSum   ProcTypeExprSpecSumType = "link"
-	ProcTypeTensorSpecProcTypeExprSpecSum ProcTypeExprSpecSumType = "tensor"
-	ProcTypeLolliSpecProcTypeExprSpecSum  ProcTypeExprSpecSumType = "lolli"
-	ProcTypePlusSpecProcTypeExprSpecSum   ProcTypeExprSpecSumType = "plus"
-	ProcTypeWithSpecProcTypeExprSpecSum   ProcTypeExprSpecSumType = "with"
-	ProcTypeUpSpecProcTypeExprSpecSum     ProcTypeExprSpecSumType = "up"
-	ProcTypeDownSpecProcTypeExprSpecSum   ProcTypeExprSpecSumType = "down"
-)
-
-// IsProcTypeOneSpec reports whether ProcTypeExprSpecSum is ProcTypeOneSpec.
-func (s ProcTypeExprSpecSum) IsProcTypeOneSpec() bool {
-	return s.Type == ProcTypeOneSpecProcTypeExprSpecSum
-}
-
-// IsProcTypeLinkSpec reports whether ProcTypeExprSpecSum is ProcTypeLinkSpec.
-func (s ProcTypeExprSpecSum) IsProcTypeLinkSpec() bool {
-	return s.Type == ProcTypeLinkSpecProcTypeExprSpecSum
-}
-
-// IsProcTypeTensorSpec reports whether ProcTypeExprSpecSum is ProcTypeTensorSpec.
-func (s ProcTypeExprSpecSum) IsProcTypeTensorSpec() bool {
-	return s.Type == ProcTypeTensorSpecProcTypeExprSpecSum
-}
-
-// IsProcTypeLolliSpec reports whether ProcTypeExprSpecSum is ProcTypeLolliSpec.
-func (s ProcTypeExprSpecSum) IsProcTypeLolliSpec() bool {
-	return s.Type == ProcTypeLolliSpecProcTypeExprSpecSum
-}
-
-// IsProcTypePlusSpec reports whether ProcTypeExprSpecSum is ProcTypePlusSpec.
-func (s ProcTypeExprSpecSum) IsProcTypePlusSpec() bool {
-	return s.Type == ProcTypePlusSpecProcTypeExprSpecSum
-}
-
-// IsProcTypeWithSpec reports whether ProcTypeExprSpecSum is ProcTypeWithSpec.
-func (s ProcTypeExprSpecSum) IsProcTypeWithSpec() bool {
-	return s.Type == ProcTypeWithSpecProcTypeExprSpecSum
-}
-
-// IsProcTypeUpSpec reports whether ProcTypeExprSpecSum is ProcTypeUpSpec.
-func (s ProcTypeExprSpecSum) IsProcTypeUpSpec() bool {
-	return s.Type == ProcTypeUpSpecProcTypeExprSpecSum
-}
-
-// IsProcTypeDownSpec reports whether ProcTypeExprSpecSum is ProcTypeDownSpec.
-func (s ProcTypeExprSpecSum) IsProcTypeDownSpec() bool {
-	return s.Type == ProcTypeDownSpecProcTypeExprSpecSum
-}
-
-// SetProcTypeOneSpec sets ProcTypeExprSpecSum to ProcTypeOneSpec.
-func (s *ProcTypeExprSpecSum) SetProcTypeOneSpec(v ProcTypeOneSpec) {
-	s.Type = ProcTypeOneSpecProcTypeExprSpecSum
-	s.ProcTypeOneSpec = v
-}
-
-// GetProcTypeOneSpec returns ProcTypeOneSpec and true boolean if ProcTypeExprSpecSum is ProcTypeOneSpec.
-func (s ProcTypeExprSpecSum) GetProcTypeOneSpec() (v ProcTypeOneSpec, ok bool) {
-	if !s.IsProcTypeOneSpec() {
-		return v, false
-	}
-	return s.ProcTypeOneSpec, true
-}
-
-// NewProcTypeOneSpecProcTypeExprSpecSum returns new ProcTypeExprSpecSum from ProcTypeOneSpec.
-func NewProcTypeOneSpecProcTypeExprSpecSum(v ProcTypeOneSpec) ProcTypeExprSpecSum {
-	var s ProcTypeExprSpecSum
-	s.SetProcTypeOneSpec(v)
-	return s
-}
-
-// SetProcTypeLinkSpec sets ProcTypeExprSpecSum to ProcTypeLinkSpec.
-func (s *ProcTypeExprSpecSum) SetProcTypeLinkSpec(v ProcTypeLinkSpec) {
-	s.Type = ProcTypeLinkSpecProcTypeExprSpecSum
-	s.ProcTypeLinkSpec = v
-}
-
-// GetProcTypeLinkSpec returns ProcTypeLinkSpec and true boolean if ProcTypeExprSpecSum is ProcTypeLinkSpec.
-func (s ProcTypeExprSpecSum) GetProcTypeLinkSpec() (v ProcTypeLinkSpec, ok bool) {
-	if !s.IsProcTypeLinkSpec() {
-		return v, false
-	}
-	return s.ProcTypeLinkSpec, true
-}
-
-// NewProcTypeLinkSpecProcTypeExprSpecSum returns new ProcTypeExprSpecSum from ProcTypeLinkSpec.
-func NewProcTypeLinkSpecProcTypeExprSpecSum(v ProcTypeLinkSpec) ProcTypeExprSpecSum {
-	var s ProcTypeExprSpecSum
-	s.SetProcTypeLinkSpec(v)
-	return s
-}
-
-// SetProcTypeTensorSpec sets ProcTypeExprSpecSum to ProcTypeTensorSpec.
-func (s *ProcTypeExprSpecSum) SetProcTypeTensorSpec(v ProcTypeTensorSpec) {
-	s.Type = ProcTypeTensorSpecProcTypeExprSpecSum
-	s.ProcTypeTensorSpec = v
-}
-
-// GetProcTypeTensorSpec returns ProcTypeTensorSpec and true boolean if ProcTypeExprSpecSum is ProcTypeTensorSpec.
-func (s ProcTypeExprSpecSum) GetProcTypeTensorSpec() (v ProcTypeTensorSpec, ok bool) {
-	if !s.IsProcTypeTensorSpec() {
-		return v, false
-	}
-	return s.ProcTypeTensorSpec, true
-}
-
-// NewProcTypeTensorSpecProcTypeExprSpecSum returns new ProcTypeExprSpecSum from ProcTypeTensorSpec.
-func NewProcTypeTensorSpecProcTypeExprSpecSum(v ProcTypeTensorSpec) ProcTypeExprSpecSum {
-	var s ProcTypeExprSpecSum
-	s.SetProcTypeTensorSpec(v)
-	return s
-}
-
-// SetProcTypeLolliSpec sets ProcTypeExprSpecSum to ProcTypeLolliSpec.
-func (s *ProcTypeExprSpecSum) SetProcTypeLolliSpec(v ProcTypeLolliSpec) {
-	s.Type = ProcTypeLolliSpecProcTypeExprSpecSum
-	s.ProcTypeLolliSpec = v
-}
-
-// GetProcTypeLolliSpec returns ProcTypeLolliSpec and true boolean if ProcTypeExprSpecSum is ProcTypeLolliSpec.
-func (s ProcTypeExprSpecSum) GetProcTypeLolliSpec() (v ProcTypeLolliSpec, ok bool) {
-	if !s.IsProcTypeLolliSpec() {
-		return v, false
-	}
-	return s.ProcTypeLolliSpec, true
-}
-
-// NewProcTypeLolliSpecProcTypeExprSpecSum returns new ProcTypeExprSpecSum from ProcTypeLolliSpec.
-func NewProcTypeLolliSpecProcTypeExprSpecSum(v ProcTypeLolliSpec) ProcTypeExprSpecSum {
-	var s ProcTypeExprSpecSum
-	s.SetProcTypeLolliSpec(v)
-	return s
-}
-
-// SetProcTypePlusSpec sets ProcTypeExprSpecSum to ProcTypePlusSpec.
-func (s *ProcTypeExprSpecSum) SetProcTypePlusSpec(v ProcTypePlusSpec) {
-	s.Type = ProcTypePlusSpecProcTypeExprSpecSum
-	s.ProcTypePlusSpec = v
-}
-
-// GetProcTypePlusSpec returns ProcTypePlusSpec and true boolean if ProcTypeExprSpecSum is ProcTypePlusSpec.
-func (s ProcTypeExprSpecSum) GetProcTypePlusSpec() (v ProcTypePlusSpec, ok bool) {
-	if !s.IsProcTypePlusSpec() {
-		return v, false
-	}
-	return s.ProcTypePlusSpec, true
-}
-
-// NewProcTypePlusSpecProcTypeExprSpecSum returns new ProcTypeExprSpecSum from ProcTypePlusSpec.
-func NewProcTypePlusSpecProcTypeExprSpecSum(v ProcTypePlusSpec) ProcTypeExprSpecSum {
-	var s ProcTypeExprSpecSum
-	s.SetProcTypePlusSpec(v)
-	return s
-}
-
-// SetProcTypeWithSpec sets ProcTypeExprSpecSum to ProcTypeWithSpec.
-func (s *ProcTypeExprSpecSum) SetProcTypeWithSpec(v ProcTypeWithSpec) {
-	s.Type = ProcTypeWithSpecProcTypeExprSpecSum
-	s.ProcTypeWithSpec = v
-}
-
-// GetProcTypeWithSpec returns ProcTypeWithSpec and true boolean if ProcTypeExprSpecSum is ProcTypeWithSpec.
-func (s ProcTypeExprSpecSum) GetProcTypeWithSpec() (v ProcTypeWithSpec, ok bool) {
-	if !s.IsProcTypeWithSpec() {
-		return v, false
-	}
-	return s.ProcTypeWithSpec, true
-}
-
-// NewProcTypeWithSpecProcTypeExprSpecSum returns new ProcTypeExprSpecSum from ProcTypeWithSpec.
-func NewProcTypeWithSpecProcTypeExprSpecSum(v ProcTypeWithSpec) ProcTypeExprSpecSum {
-	var s ProcTypeExprSpecSum
-	s.SetProcTypeWithSpec(v)
-	return s
-}
-
-// SetProcTypeUpSpec sets ProcTypeExprSpecSum to ProcTypeUpSpec.
-func (s *ProcTypeExprSpecSum) SetProcTypeUpSpec(v ProcTypeUpSpec) {
-	s.Type = ProcTypeUpSpecProcTypeExprSpecSum
-	s.ProcTypeUpSpec = v
-}
-
-// GetProcTypeUpSpec returns ProcTypeUpSpec and true boolean if ProcTypeExprSpecSum is ProcTypeUpSpec.
-func (s ProcTypeExprSpecSum) GetProcTypeUpSpec() (v ProcTypeUpSpec, ok bool) {
-	if !s.IsProcTypeUpSpec() {
-		return v, false
-	}
-	return s.ProcTypeUpSpec, true
-}
-
-// NewProcTypeUpSpecProcTypeExprSpecSum returns new ProcTypeExprSpecSum from ProcTypeUpSpec.
-func NewProcTypeUpSpecProcTypeExprSpecSum(v ProcTypeUpSpec) ProcTypeExprSpecSum {
-	var s ProcTypeExprSpecSum
-	s.SetProcTypeUpSpec(v)
-	return s
-}
-
-// SetProcTypeDownSpec sets ProcTypeExprSpecSum to ProcTypeDownSpec.
-func (s *ProcTypeExprSpecSum) SetProcTypeDownSpec(v ProcTypeDownSpec) {
-	s.Type = ProcTypeDownSpecProcTypeExprSpecSum
-	s.ProcTypeDownSpec = v
-}
-
-// GetProcTypeDownSpec returns ProcTypeDownSpec and true boolean if ProcTypeExprSpecSum is ProcTypeDownSpec.
-func (s ProcTypeExprSpecSum) GetProcTypeDownSpec() (v ProcTypeDownSpec, ok bool) {
-	if !s.IsProcTypeDownSpec() {
-		return v, false
-	}
-	return s.ProcTypeDownSpec, true
-}
-
-// NewProcTypeDownSpecProcTypeExprSpecSum returns new ProcTypeExprSpecSum from ProcTypeDownSpec.
-func NewProcTypeDownSpecProcTypeExprSpecSum(v ProcTypeDownSpec) ProcTypeExprSpecSum {
-	var s ProcTypeExprSpecSum
-	s.SetProcTypeDownSpec(v)
-	return s
-}
-
-// Ref: #/components/schemas/Proc.Type.LinkSpec
-type ProcTypeLinkSpec struct {
-	TypeQn AnyUniqsym `json:"type_qn"`
-}
-
-// GetTypeQn returns the value of TypeQn.
-func (s *ProcTypeLinkSpec) GetTypeQn() AnyUniqsym {
-	return s.TypeQn
-}
-
-// SetTypeQn sets the value of TypeQn.
-func (s *ProcTypeLinkSpec) SetTypeQn(val AnyUniqsym) {
-	s.TypeQn = val
-}
-
-// Ref: #/components/schemas/Proc.Type.LolliSpec
-type ProcTypeLolliSpec struct {
-	ValExpr  *ProcTypeExprSpec `json:"val_expr"`
-	ContExpr *ProcTypeExprSpec `json:"cont_expr"`
-}
-
-// GetValExpr returns the value of ValExpr.
-func (s *ProcTypeLolliSpec) GetValExpr() *ProcTypeExprSpec {
-	return s.ValExpr
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTypeLolliSpec) GetContExpr() *ProcTypeExprSpec {
-	return s.ContExpr
-}
-
-// SetValExpr sets the value of ValExpr.
-func (s *ProcTypeLolliSpec) SetValExpr(val *ProcTypeExprSpec) {
-	s.ValExpr = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTypeLolliSpec) SetContExpr(val *ProcTypeExprSpec) {
-	s.ContExpr = val
-}
-
-// Request to replace the current immutable Definition expression.
-// Ref: #/components/schemas/Proc.Type.ModifyTypeDefReq
-type ProcTypeModifyTypeDefReq struct {
-	TypeExpr *ProcTypeExprSpec `json:"type_expr"`
-}
-
-// GetTypeExpr returns the value of TypeExpr.
-func (s *ProcTypeModifyTypeDefReq) GetTypeExpr() *ProcTypeExprSpec {
-	return s.TypeExpr
-}
-
-// SetTypeExpr sets the value of TypeExpr.
-func (s *ProcTypeModifyTypeDefReq) SetTypeExpr(val *ProcTypeExprSpec) {
-	s.TypeExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Type.OneSpec
-type ProcTypeOneSpec struct{}
-
-// Ref: #/components/schemas/Proc.Type.PlusSpec
-type ProcTypePlusSpec struct {
-	Choices ProcTypePlusSpecChoices `json:"choices"`
-}
-
-// GetChoices returns the value of Choices.
-func (s *ProcTypePlusSpec) GetChoices() ProcTypePlusSpecChoices {
-	return s.Choices
-}
-
-// SetChoices sets the value of Choices.
-func (s *ProcTypePlusSpec) SetChoices(val ProcTypePlusSpecChoices) {
-	s.Choices = val
-}
-
-type ProcTypePlusSpecChoices map[string]ProcTypeExprSpec
-
-func (s *ProcTypePlusSpecChoices) init() ProcTypePlusSpecChoices {
-	m := *s
-	if m == nil {
-		m = map[string]ProcTypeExprSpec{}
-		*s = m
-	}
-	return m
 }
 
 // Ref: #/components/schemas/Proc.Type.SigSpec
@@ -5097,32 +5161,6 @@ func (s *ProcTypeSigSpec) SetVars(val []AnyTypeVarSpec) {
 	s.Vars = val
 }
 
-// Ref: #/components/schemas/Proc.Type.TensorSpec
-type ProcTypeTensorSpec struct {
-	ValExpr  *ProcTypeExprSpec `json:"val_expr"`
-	ContExpr *ProcTypeExprSpec `json:"cont_expr"`
-}
-
-// GetValExpr returns the value of ValExpr.
-func (s *ProcTypeTensorSpec) GetValExpr() *ProcTypeExprSpec {
-	return s.ValExpr
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTypeTensorSpec) GetContExpr() *ProcTypeExprSpec {
-	return s.ContExpr
-}
-
-// SetValExpr sets the value of ValExpr.
-func (s *ProcTypeTensorSpec) SetValExpr(val *ProcTypeExprSpec) {
-	s.ValExpr = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTypeTensorSpec) SetContExpr(val *ProcTypeExprSpec) {
-	s.ContExpr = val
-}
-
 // Type declaration and/or definition included in an aggregate edit.
 // Ref: #/components/schemas/Proc.Type.TypeSpec
 type ProcTypeTypeSpec struct {
@@ -5148,47 +5186,6 @@ func (s *ProcTypeTypeSpec) SetDecl(val OptProcTypeSigSpec) {
 // SetDef sets the value of Def.
 func (s *ProcTypeTypeSpec) SetDef(val *ProcTypeDefSpec) {
 	s.Def = val
-}
-
-// Ref: #/components/schemas/Proc.Type.UpSpec
-type ProcTypeUpSpec struct {
-	ContExpr *ProcTypeExprSpec `json:"cont_expr"`
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcTypeUpSpec) GetContExpr() *ProcTypeExprSpec {
-	return s.ContExpr
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcTypeUpSpec) SetContExpr(val *ProcTypeExprSpec) {
-	s.ContExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Type.WithSpec
-type ProcTypeWithSpec struct {
-	Choices ProcTypeWithSpecChoices `json:"choices"`
-}
-
-// GetChoices returns the value of Choices.
-func (s *ProcTypeWithSpec) GetChoices() ProcTypeWithSpecChoices {
-	return s.Choices
-}
-
-// SetChoices sets the value of Choices.
-func (s *ProcTypeWithSpec) SetChoices(val ProcTypeWithSpecChoices) {
-	s.Choices = val
-}
-
-type ProcTypeWithSpecChoices map[string]ProcTypeExprSpec
-
-func (s *ProcTypeWithSpecChoices) init() ProcTypeWithSpecChoices {
-	m := *s
-	if m == nil {
-		m = map[string]ProcTypeExprSpec{}
-		*s = m
-	}
-	return m
 }
 
 // StepPoolExecutionNoContent is response for StepPoolExecution operation.

@@ -48,22 +48,22 @@ func poolTypeQNsToOgen(values []uniqsym.ADT) []ogenapi.AnyUniqsym {
 	return out
 }
 
-func poolTypeExprFromOgen(dto *ogenapi.PoolTypeExprSpec) (desctype.ExprSpec, error) {
+func poolTypeExprFromOgen(dto *ogenapi.PoolDescTypeExprSpec) (desctype.ExprSpec, error) {
 	if dto == nil {
 		return nil, errors.New("type expression is required")
 	}
 	sum := dto.OneOf
 	switch sum.Type {
-	case ogenapi.PoolTypeOneSpecPoolTypeExprSpecSum:
+	case ogenapi.PoolDescTypeOneSpecPoolDescTypeExprSpecSum:
 		return desctype.OneSpec{}, nil
-	case ogenapi.PoolTypeLinkSpecPoolTypeExprSpecSum:
-		qn, err := uniqsym.ConvertFromString(string(sum.PoolTypeLinkSpec.TypeQn))
+	case ogenapi.PoolDescTypeLinkSpecPoolDescTypeExprSpecSum:
+		qn, err := uniqsym.ConvertFromString(string(sum.PoolDescTypeLinkSpec.TypeQn))
 		if err != nil {
 			return nil, err
 		}
 		return desctype.LinkSpec{TypeQN: qn}, nil
-	case ogenapi.PoolTypePlusSpecPoolTypeExprSpecSum:
-		v := sum.PoolTypePlusSpec
+	case ogenapi.PoolDescTypePlusSpecPoolDescTypeExprSpecSum:
+		v := sum.PoolDescTypePlusSpec
 		qns, err := poolTypeQNsFromOgen(v.ProcQns)
 		if err != nil {
 			return nil, err
@@ -73,8 +73,8 @@ func poolTypeExprFromOgen(dto *ogenapi.PoolTypeExprSpec) (desctype.ExprSpec, err
 			return nil, err
 		}
 		return desctype.PlusSpec{ProcQNs: qns, ContExpr: cont}, nil
-	case ogenapi.PoolTypeWithSpecPoolTypeExprSpecSum:
-		v := sum.PoolTypeWithSpec
+	case ogenapi.PoolDescTypeWithSpecPoolDescTypeExprSpecSum:
+		v := sum.PoolDescTypeWithSpec
 		qns, err := poolTypeQNsFromOgen(v.ProcQns)
 		if err != nil {
 			return nil, err
@@ -84,14 +84,14 @@ func poolTypeExprFromOgen(dto *ogenapi.PoolTypeExprSpec) (desctype.ExprSpec, err
 			return nil, err
 		}
 		return desctype.WithSpec{ProcQNs: qns, ContExpr: cont}, nil
-	case ogenapi.PoolTypeUpSpecPoolTypeExprSpecSum:
-		cont, err := poolTypeExprFromOgen(sum.PoolTypeUpSpec.ContExpr)
+	case ogenapi.PoolDescTypeUpSpecPoolDescTypeExprSpecSum:
+		cont, err := poolTypeExprFromOgen(sum.PoolDescTypeUpSpec.ContExpr)
 		if err != nil {
 			return nil, err
 		}
 		return desctype.UpSpec{ContExpr: cont}, nil
-	case ogenapi.PoolTypeDownSpecPoolTypeExprSpecSum:
-		cont, err := poolTypeExprFromOgen(sum.PoolTypeDownSpec.ContExpr)
+	case ogenapi.PoolDescTypeDownSpecPoolDescTypeExprSpecSum:
+		cont, err := poolTypeExprFromOgen(sum.PoolDescTypeDownSpec.ContExpr)
 		if err != nil {
 			return nil, err
 		}
@@ -101,41 +101,41 @@ func poolTypeExprFromOgen(dto *ogenapi.PoolTypeExprSpec) (desctype.ExprSpec, err
 	}
 }
 
-func poolTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.PoolTypeExprSpec, error) {
-	var sum ogenapi.PoolTypeExprSpecSum
+func poolTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.PoolDescTypeExprSpec, error) {
+	var sum ogenapi.PoolDescTypeExprSpecSum
 	switch v := spec.(type) {
 	case desctype.OneSpec:
-		sum.SetPoolTypeOneSpec(ogenapi.PoolTypeOneSpec{})
+		sum.SetPoolDescTypeOneSpec(ogenapi.PoolDescTypeOneSpec{})
 	case desctype.LinkSpec:
-		sum.SetPoolTypeLinkSpec(ogenapi.PoolTypeLinkSpec{TypeQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.TypeQN))})
+		sum.SetPoolDescTypeLinkSpec(ogenapi.PoolDescTypeLinkSpec{TypeQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.TypeQN))})
 	case desctype.PlusSpec:
 		cont, err := poolTypeExprToOgen(v.ContExpr)
 		if err != nil {
 			return nil, err
 		}
-		sum.SetPoolTypePlusSpec(ogenapi.PoolTypePlusSpec{ProcQns: poolTypeQNsToOgen(v.ProcQNs), ContExpr: cont})
+		sum.SetPoolDescTypePlusSpec(ogenapi.PoolDescTypePlusSpec{ProcQns: poolTypeQNsToOgen(v.ProcQNs), ContExpr: cont})
 	case desctype.WithSpec:
 		cont, err := poolTypeExprToOgen(v.ContExpr)
 		if err != nil {
 			return nil, err
 		}
-		sum.SetPoolTypeWithSpec(ogenapi.PoolTypeWithSpec{ProcQns: poolTypeQNsToOgen(v.ProcQNs), ContExpr: cont})
+		sum.SetPoolDescTypeWithSpec(ogenapi.PoolDescTypeWithSpec{ProcQns: poolTypeQNsToOgen(v.ProcQNs), ContExpr: cont})
 	case desctype.UpSpec:
 		cont, err := poolTypeExprToOgen(v.ContExpr)
 		if err != nil {
 			return nil, err
 		}
-		sum.SetPoolTypeUpSpec(ogenapi.PoolTypeUpSpec{ContExpr: cont})
+		sum.SetPoolDescTypeUpSpec(ogenapi.PoolDescTypeUpSpec{ContExpr: cont})
 	case desctype.DownSpec:
 		cont, err := poolTypeExprToOgen(v.ContExpr)
 		if err != nil {
 			return nil, err
 		}
-		sum.SetPoolTypeDownSpec(ogenapi.PoolTypeDownSpec{ContExpr: cont})
+		sum.SetPoolDescTypeDownSpec(ogenapi.PoolDescTypeDownSpec{ContExpr: cont})
 	default:
 		return nil, fmt.Errorf("unsupported pool type expression %T", spec)
 	}
-	return &ogenapi.PoolTypeExprSpec{OneOf: sum}, nil
+	return &ogenapi.PoolDescTypeExprSpec{OneOf: sum}, nil
 }
 
 // TypeDefinitionSpecFromOgen converts an aggregate Type definition DTO.
@@ -144,7 +144,7 @@ func TypeDefinitionSpecFromOgen(dto ogenapi.PoolTypeDefSpec) (desctype.DefSpec, 
 	if err != nil {
 		return desctype.DefSpec{}, err
 	}
-	expr, err := poolTypeExprFromOgen(dto.Expr)
+	expr, err := poolTypeExprFromOgen(&dto.Expr)
 	if err != nil {
 		return desctype.DefSpec{}, err
 	}

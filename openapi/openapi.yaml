@@ -244,7 +244,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.Type.DefSnap'
+                $ref: '#/components/schemas/ModifyPoolTypeDefResp'
       requestBody:
         required: true
         content:
@@ -510,7 +510,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.Type.DefSnap'
+                $ref: '#/components/schemas/ModifyProcTypeDefResp'
       requestBody:
         required: true
         content:
@@ -907,9 +907,9 @@ components:
     Any.Type.VarSpec:
       type: object
       required:
-        - name
+        - var_name
       properties:
-        name:
+        var_name:
           $ref: '#/components/schemas/Any.Symbol'
       description: A Type signature variable.
     Any.Uniqsym:
@@ -947,11 +947,11 @@ components:
       type: object
       required:
         - term_name
-        - spec
+        - term_expr
       properties:
         term_name:
           $ref: '#/components/schemas/Any.Symbol'
-        spec:
+        term_expr:
           $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
     CreatePoolTermDefResp:
       type: object
@@ -966,9 +966,9 @@ components:
     CreatePoolTypeDeclReq:
       type: object
       required:
-        - spec
+        - type_decl
       properties:
-        spec:
+        type_decl:
           $ref: '#/components/schemas/Pool.Type.SigSpec'
     CreatePoolTypeDeclResp:
       type: object
@@ -983,9 +983,9 @@ components:
     CreatePoolTypeDefReq:
       type: object
       required:
-        - spec
+        - type_def
       properties:
-        spec:
+        type_def:
           $ref: '#/components/schemas/Pool.Type.DefSpec'
     CreatePoolTypeDefResp:
       type: object
@@ -1026,11 +1026,11 @@ components:
       type: object
       required:
         - term_name
-        - spec
+        - term_expr
       properties:
         term_name:
           $ref: '#/components/schemas/Any.Symbol'
-        spec:
+        term_expr:
           $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
     CreateProcTermDefResp:
       type: object
@@ -1045,9 +1045,9 @@ components:
     CreateProcTypeDeclReq:
       type: object
       required:
-        - spec
+        - type_decl
       properties:
-        spec:
+        type_decl:
           $ref: '#/components/schemas/Proc.Type.SigSpec'
     CreateProcTypeDeclResp:
       type: object
@@ -1062,9 +1062,9 @@ components:
     CreateProcTypeDefReq:
       type: object
       required:
-        - spec
+        - type_def
       properties:
-        spec:
+        type_def:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
     CreateProcTypeDefResp:
       type: object
@@ -1122,9 +1122,9 @@ components:
     EditPoolDescReq:
       type: object
       properties:
-        decl:
+        desc_decl:
           $ref: '#/components/schemas/Any.Desc.DeclSpec'
-        def:
+        desc_def:
           $ref: '#/components/schemas/Pool.Desc.DefSpec'
     EditPoolDescResp:
       type: object
@@ -1136,9 +1136,9 @@ components:
     EditProcDescReq:
       type: object
       properties:
-        decl:
+        desc_decl:
           $ref: '#/components/schemas/Any.Desc.DeclSpec'
-        def:
+        desc_def:
           $ref: '#/components/schemas/Proc.Desc.DefSpec'
     EditProcDescResp:
       type: object
@@ -1150,9 +1150,22 @@ components:
     ModifyPoolTypeDefReq:
       type: object
       required:
-        - expr
+        - type_expr
       properties:
-        expr:
+        type_expr:
+          $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
+    ModifyPoolTypeDefResp:
+      type: object
+      required:
+        - type_id
+        - desc_ptr
+        - type_expr
+      properties:
+        type_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+        type_expr:
           $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
     ModifyProcTypeDefReq:
       type: object
@@ -1161,14 +1174,27 @@ components:
       properties:
         type_expr:
           $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+    ModifyProcTypeDefResp:
+      type: object
+      required:
+        - type_id
+        - desc_ptr
+        - type_def
+      properties:
+        type_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+        type_def:
+          $ref: '#/components/schemas/Proc.Type.DefSpec'
     Pool.Desc.DefSpec:
       type: object
       properties:
-        types:
+        type_specs:
           type: array
           items:
             $ref: '#/components/schemas/Pool.Type.TypeSpec'
-        terms:
+        term_specs:
           type: array
           items:
             $ref: '#/components/schemas/Pool.Term.TermSpec'
@@ -1527,9 +1553,9 @@ components:
       properties:
         term_name:
           $ref: '#/components/schemas/Any.Symbol'
-        decl:
+        term_decl:
           $ref: '#/components/schemas/Pool.Term.DeclSpec'
-        def:
+        term_def:
           $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
       description: A Term declaration and/or definition included in an aggregate edit.
     Pool.Type.DeclSnap:
@@ -1538,7 +1564,7 @@ components:
         - type_id
         - desc_ptr
         - sig_ck
-        - spec
+        - type_decl
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
@@ -1546,49 +1572,49 @@ components:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
         sig_ck:
           $ref: '#/components/schemas/Any.Contkey'
-        spec:
+        type_decl:
           $ref: '#/components/schemas/Pool.Type.SigSpec'
     Pool.Type.DefSnap:
       type: object
       required:
         - type_id
         - desc_ptr
-        - expr
+        - type_expr
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-        expr:
+        type_expr:
           $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
     Pool.Type.DefSpec:
       type: object
       required:
         - type_name
-        - expr
+        - type_expr
       properties:
         type_name:
           $ref: '#/components/schemas/Any.Symbol'
-        expr:
+        type_expr:
           $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
     Pool.Type.SigSpec:
       type: object
       required:
         - type_name
-        - vars
+        - type_vars
       properties:
         type_name:
           $ref: '#/components/schemas/Any.Symbol'
-        vars:
+        type_vars:
           type: array
           items:
             $ref: '#/components/schemas/Any.Type.VarSpec'
     Pool.Type.TypeSpec:
       type: object
       properties:
-        decl:
+        type_decl:
           $ref: '#/components/schemas/Pool.Type.SigSpec'
-        def:
+        type_def:
           $ref: '#/components/schemas/Pool.Type.DefSpec'
       description: Type declaration and/or definition included in an aggregate edit.
     ProblemDetails:
@@ -1623,11 +1649,11 @@ components:
     Proc.Desc.DefSpec:
       type: object
       properties:
-        types:
+        type_specs:
           type: array
           items:
             $ref: '#/components/schemas/Proc.Type.TypeSpec'
-        terms:
+        term_specs:
           type: array
           items:
             $ref: '#/components/schemas/Proc.Term.TermSpec'
@@ -1882,9 +1908,9 @@ components:
     Proc.Desc.Type.PlusSpec:
       type: object
       required:
-        - choices
+        - choice_exprs
       properties:
-        choices:
+        choice_exprs:
           type: object
           additionalProperties:
             $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
@@ -1908,9 +1934,9 @@ components:
     Proc.Desc.Type.WithSpec:
       type: object
       required:
-        - choices
+        - choice_exprs
       properties:
-        choices:
+        choice_exprs:
           type: object
           additionalProperties:
             $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
@@ -1962,11 +1988,11 @@ components:
       type: object
       required:
         - comm_ph
-        - branches
+        - case_branches
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
-        branches:
+        case_branches:
           type: array
           items:
             $ref: '#/components/schemas/Proc.Exec.Term.BranchSpec'
@@ -2108,9 +2134,9 @@ components:
       properties:
         term_name:
           $ref: '#/components/schemas/Any.Symbol'
-        decl:
+        term_decl:
           $ref: '#/components/schemas/Proc.Term.DeclSpec'
-        def:
+        term_def:
           $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
       description: A Term declaration and/or definition included in an aggregate edit.
     Proc.Type.DeclSnap:
@@ -2119,7 +2145,7 @@ components:
         - type_id
         - desc_ptr
         - sig_ck
-        - spec
+        - type_decl
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
@@ -2127,20 +2153,20 @@ components:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
         sig_ck:
           $ref: '#/components/schemas/Any.Contkey'
-        spec:
+        type_decl:
           $ref: '#/components/schemas/Proc.Type.SigSpec'
     Proc.Type.DefSnap:
       type: object
       required:
         - type_id
         - desc_ptr
-        - spec
+        - type_def
       properties:
         type_id:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-        spec:
+        type_def:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
     Proc.Type.DefSpec:
       type: object
@@ -2156,20 +2182,20 @@ components:
       type: object
       required:
         - type_name
-        - vars
+        - type_vars
       properties:
         type_name:
           $ref: '#/components/schemas/Any.Symbol'
-        vars:
+        type_vars:
           type: array
           items:
             $ref: '#/components/schemas/Any.Type.VarSpec'
     Proc.Type.TypeSpec:
       type: object
       properties:
-        decl:
+        type_decl:
           $ref: '#/components/schemas/Proc.Type.SigSpec'
-        def:
+        type_def:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
       description: Type declaration and/or definition included in an aggregate edit.
 servers:

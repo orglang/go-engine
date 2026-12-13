@@ -99,9 +99,9 @@ func (h *controllerOgen) GetProcessTypeDeclaration(ctx context.Context, params o
 		return nil, err
 	}
 	return &ogenapi.ProcTypeDeclSnap{
-		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
-		DescPtr: procDescPtrToOgen(snap.RootPtr),
-		SigCk:   ogenapi.AnyContkey(snap.SigCK),
+		TypeID:   ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
+		DescPtr:  procDescPtrToOgen(snap.RootPtr),
+		SigCk:    ogenapi.AnyContkey(snap.SigCK),
 		TypeDecl: procTypeSigToOgen(snap.Sig),
 	}, nil
 }

@@ -112,7 +112,7 @@ type PoolInvoker interface {
 	// ModifyPoolTypeDefinition invokes modifyPoolTypeDefinition operation.
 	//
 	// PATCH /api/v1/pools/types/{id}
-	ModifyPoolTypeDefinition(ctx context.Context, request *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (*PoolTypeDefSnap, error)
+	ModifyPoolTypeDefinition(ctx context.Context, request *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (*ModifyPoolTypeDefResp, error)
 	// SpawnPoolExecution invokes spawnPoolExecution operation.
 	//
 	// Spawn a child execution from a pool execution and return its identity.
@@ -212,7 +212,7 @@ type ProcessInvoker interface {
 	// ModifyProcessTypeDefinition invokes modifyProcessTypeDefinition operation.
 	//
 	// PATCH /api/v1/processes/types/{id}
-	ModifyProcessTypeDefinition(ctx context.Context, request *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ProcTypeDefSnap, error)
+	ModifyProcessTypeDefinition(ctx context.Context, request *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ModifyProcTypeDefResp, error)
 	// StepProcessExecution invokes stepProcessExecution operation.
 	//
 	// Apply one step to a process execution.
@@ -3355,12 +3355,12 @@ func (c *Client) sendListProcessExecutions(ctx context.Context, params ListProce
 // ModifyPoolTypeDefinition invokes modifyPoolTypeDefinition operation.
 //
 // PATCH /api/v1/pools/types/{id}
-func (c *Client) ModifyPoolTypeDefinition(ctx context.Context, request *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (*PoolTypeDefSnap, error) {
+func (c *Client) ModifyPoolTypeDefinition(ctx context.Context, request *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (*ModifyPoolTypeDefResp, error) {
 	res, err := c.sendModifyPoolTypeDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendModifyPoolTypeDefinition(ctx context.Context, request *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (res *PoolTypeDefSnap, err error) {
+func (c *Client) sendModifyPoolTypeDefinition(ctx context.Context, request *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (res *ModifyPoolTypeDefResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("modifyPoolTypeDefinition"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
@@ -3478,12 +3478,12 @@ func (c *Client) sendModifyPoolTypeDefinition(ctx context.Context, request *Modi
 // ModifyProcessTypeDefinition invokes modifyProcessTypeDefinition operation.
 //
 // PATCH /api/v1/processes/types/{id}
-func (c *Client) ModifyProcessTypeDefinition(ctx context.Context, request *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ProcTypeDefSnap, error) {
+func (c *Client) ModifyProcessTypeDefinition(ctx context.Context, request *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ModifyProcTypeDefResp, error) {
 	res, err := c.sendModifyProcessTypeDefinition(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendModifyProcessTypeDefinition(ctx context.Context, request *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (res *ProcTypeDefSnap, err error) {
+func (c *Client) sendModifyProcessTypeDefinition(ctx context.Context, request *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (res *ModifyProcTypeDefResp, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("modifyProcessTypeDefinition"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),

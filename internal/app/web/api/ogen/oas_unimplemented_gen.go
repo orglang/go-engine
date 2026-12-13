@@ -250,14 +250,14 @@ func (UnimplementedHandler) ListProcessExecutions(ctx context.Context, params Li
 // ModifyPoolTypeDefinition implements modifyPoolTypeDefinition operation.
 //
 // PATCH /api/v1/pools/types/{id}
-func (UnimplementedHandler) ModifyPoolTypeDefinition(ctx context.Context, req *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (r *PoolTypeDefSnap, _ error) {
+func (UnimplementedHandler) ModifyPoolTypeDefinition(ctx context.Context, req *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (r *ModifyPoolTypeDefResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
 // ModifyProcessTypeDefinition implements modifyProcessTypeDefinition operation.
 //
 // PATCH /api/v1/processes/types/{id}
-func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (r *ProcTypeDefSnap, _ error) {
+func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (r *ModifyProcTypeDefResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

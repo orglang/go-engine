@@ -1323,7 +1323,7 @@ func decodeListProcessExecutionsResponse(resp *http.Response) (res []AnyExecRoot
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeModifyPoolTypeDefinitionResponse(resp *http.Response) (res *PoolTypeDefSnap, _ error) {
+func decodeModifyPoolTypeDefinitionResponse(resp *http.Response) (res *ModifyPoolTypeDefResp, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -1339,7 +1339,7 @@ func decodeModifyPoolTypeDefinitionResponse(resp *http.Response) (res *PoolTypeD
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response PoolTypeDefSnap
+			var response ModifyPoolTypeDefResp
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1373,7 +1373,7 @@ func decodeModifyPoolTypeDefinitionResponse(resp *http.Response) (res *PoolTypeD
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeModifyProcessTypeDefinitionResponse(resp *http.Response) (res *ProcTypeDefSnap, _ error) {
+func decodeModifyProcessTypeDefinitionResponse(resp *http.Response) (res *ModifyProcTypeDefResp, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -1389,7 +1389,7 @@ func decodeModifyProcessTypeDefinitionResponse(resp *http.Response) (res *ProcTy
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response ProcTypeDefSnap
+			var response ModifyProcTypeDefResp
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err

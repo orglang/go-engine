@@ -953,13 +953,13 @@ func (s *AnyTypeVarSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *AnyTypeVarSpec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("name")
-		s.Name.Encode(e)
+		e.FieldStart("var_name")
+		s.VarName.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfAnyTypeVarSpec = [1]string{
-	0: "name",
+	0: "var_name",
 }
 
 // Decode decodes AnyTypeVarSpec from json.
@@ -971,15 +971,15 @@ func (s *AnyTypeVarSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "name":
+		case "var_name":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.Name.Decode(d); err != nil {
+				if err := s.VarName.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
+				return errors.Wrap(err, "decode field \"var_name\"")
 			}
 		default:
 			return d.Skip()
@@ -1336,16 +1336,16 @@ func (s *CreatePoolTermDefReq) encodeFields(e *jx.Encoder) {
 		s.TermName.Encode(e)
 	}
 	{
-		if s.Spec != nil {
-			e.FieldStart("spec")
-			s.Spec.Encode(e)
+		if s.TermExpr != nil {
+			e.FieldStart("term_expr")
+			s.TermExpr.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfCreatePoolTermDefReq = [2]string{
 	0: "term_name",
-	1: "spec",
+	1: "term_expr",
 }
 
 // Decode decodes CreatePoolTermDefReq from json.
@@ -1367,18 +1367,18 @@ func (s *CreatePoolTermDefReq) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"term_name\"")
 			}
-		case "spec":
+		case "term_expr":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				s.Spec = nil
+				s.TermExpr = nil
 				var elem PoolDescTermExprSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
-				s.Spec = &elem
+				s.TermExpr = &elem
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"spec\"")
+				return errors.Wrap(err, "decode field \"term_expr\"")
 			}
 		default:
 			return d.Skip()
@@ -1555,13 +1555,13 @@ func (s *CreatePoolTypeDeclReq) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreatePoolTypeDeclReq) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("spec")
-		s.Spec.Encode(e)
+		e.FieldStart("type_decl")
+		s.TypeDecl.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfCreatePoolTypeDeclReq = [1]string{
-	0: "spec",
+	0: "type_decl",
 }
 
 // Decode decodes CreatePoolTypeDeclReq from json.
@@ -1573,15 +1573,15 @@ func (s *CreatePoolTypeDeclReq) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "spec":
+		case "type_decl":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.Spec.Decode(d); err != nil {
+				if err := s.TypeDecl.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"spec\"")
+				return errors.Wrap(err, "decode field \"type_decl\"")
 			}
 		default:
 			return d.Skip()
@@ -1758,15 +1758,15 @@ func (s *CreatePoolTypeDefReq) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreatePoolTypeDefReq) encodeFields(e *jx.Encoder) {
 	{
-		if s.Spec != nil {
-			e.FieldStart("spec")
-			s.Spec.Encode(e)
+		if s.TypeDef != nil {
+			e.FieldStart("type_def")
+			s.TypeDef.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfCreatePoolTypeDefReq = [1]string{
-	0: "spec",
+	0: "type_def",
 }
 
 // Decode decodes CreatePoolTypeDefReq from json.
@@ -1778,18 +1778,18 @@ func (s *CreatePoolTypeDefReq) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "spec":
+		case "type_def":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Spec = nil
+				s.TypeDef = nil
 				var elem PoolTypeDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
-				s.Spec = &elem
+				s.TypeDef = &elem
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"spec\"")
+				return errors.Wrap(err, "decode field \"type_def\"")
 			}
 		default:
 			return d.Skip()
@@ -2215,16 +2215,16 @@ func (s *CreateProcTermDefReq) encodeFields(e *jx.Encoder) {
 		s.TermName.Encode(e)
 	}
 	{
-		if s.Spec != nil {
-			e.FieldStart("spec")
-			s.Spec.Encode(e)
+		if s.TermExpr != nil {
+			e.FieldStart("term_expr")
+			s.TermExpr.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfCreateProcTermDefReq = [2]string{
 	0: "term_name",
-	1: "spec",
+	1: "term_expr",
 }
 
 // Decode decodes CreateProcTermDefReq from json.
@@ -2246,18 +2246,18 @@ func (s *CreateProcTermDefReq) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"term_name\"")
 			}
-		case "spec":
+		case "term_expr":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				s.Spec = nil
+				s.TermExpr = nil
 				var elem ProcDescTermExprSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
-				s.Spec = &elem
+				s.TermExpr = &elem
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"spec\"")
+				return errors.Wrap(err, "decode field \"term_expr\"")
 			}
 		default:
 			return d.Skip()
@@ -2434,13 +2434,13 @@ func (s *CreateProcTypeDeclReq) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateProcTypeDeclReq) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("spec")
-		s.Spec.Encode(e)
+		e.FieldStart("type_decl")
+		s.TypeDecl.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfCreateProcTypeDeclReq = [1]string{
-	0: "spec",
+	0: "type_decl",
 }
 
 // Decode decodes CreateProcTypeDeclReq from json.
@@ -2452,15 +2452,15 @@ func (s *CreateProcTypeDeclReq) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "spec":
+		case "type_decl":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.Spec.Decode(d); err != nil {
+				if err := s.TypeDecl.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"spec\"")
+				return errors.Wrap(err, "decode field \"type_decl\"")
 			}
 		default:
 			return d.Skip()
@@ -2637,15 +2637,15 @@ func (s *CreateProcTypeDefReq) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateProcTypeDefReq) encodeFields(e *jx.Encoder) {
 	{
-		if s.Spec != nil {
-			e.FieldStart("spec")
-			s.Spec.Encode(e)
+		if s.TypeDef != nil {
+			e.FieldStart("type_def")
+			s.TypeDef.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfCreateProcTypeDefReq = [1]string{
-	0: "spec",
+	0: "type_def",
 }
 
 // Decode decodes CreateProcTypeDefReq from json.
@@ -2657,18 +2657,18 @@ func (s *CreateProcTypeDefReq) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "spec":
+		case "type_def":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Spec = nil
+				s.TypeDef = nil
 				var elem ProcTypeDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
-				s.Spec = &elem
+				s.TypeDef = &elem
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"spec\"")
+				return errors.Wrap(err, "decode field \"type_def\"")
 			}
 		default:
 			return d.Skip()
@@ -2845,22 +2845,22 @@ func (s *EditPoolDescReq) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *EditPoolDescReq) encodeFields(e *jx.Encoder) {
 	{
-		if s.Decl.Set {
-			e.FieldStart("decl")
-			s.Decl.Encode(e)
+		if s.DescDecl.Set {
+			e.FieldStart("desc_decl")
+			s.DescDecl.Encode(e)
 		}
 	}
 	{
-		if s.Def.Set {
-			e.FieldStart("def")
-			s.Def.Encode(e)
+		if s.DescDef.Set {
+			e.FieldStart("desc_def")
+			s.DescDef.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfEditPoolDescReq = [2]string{
-	0: "decl",
-	1: "def",
+	0: "desc_decl",
+	1: "desc_def",
 }
 
 // Decode decodes EditPoolDescReq from json.
@@ -2871,25 +2871,25 @@ func (s *EditPoolDescReq) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "decl":
+		case "desc_decl":
 			if err := func() error {
-				s.Decl.Reset()
-				if err := s.Decl.Decode(d); err != nil {
+				s.DescDecl.Reset()
+				if err := s.DescDecl.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"decl\"")
+				return errors.Wrap(err, "decode field \"desc_decl\"")
 			}
-		case "def":
+		case "desc_def":
 			if err := func() error {
-				s.Def.Reset()
-				if err := s.Def.Decode(d); err != nil {
+				s.DescDef.Reset()
+				if err := s.DescDef.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"def\"")
+				return errors.Wrap(err, "decode field \"desc_def\"")
 			}
 		default:
 			return d.Skip()
@@ -3019,22 +3019,22 @@ func (s *EditProcDescReq) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *EditProcDescReq) encodeFields(e *jx.Encoder) {
 	{
-		if s.Decl.Set {
-			e.FieldStart("decl")
-			s.Decl.Encode(e)
+		if s.DescDecl.Set {
+			e.FieldStart("desc_decl")
+			s.DescDecl.Encode(e)
 		}
 	}
 	{
-		if s.Def.Set {
-			e.FieldStart("def")
-			s.Def.Encode(e)
+		if s.DescDef.Set {
+			e.FieldStart("desc_def")
+			s.DescDef.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfEditProcDescReq = [2]string{
-	0: "decl",
-	1: "def",
+	0: "desc_decl",
+	1: "desc_def",
 }
 
 // Decode decodes EditProcDescReq from json.
@@ -3045,25 +3045,25 @@ func (s *EditProcDescReq) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "decl":
+		case "desc_decl":
 			if err := func() error {
-				s.Decl.Reset()
-				if err := s.Decl.Decode(d); err != nil {
+				s.DescDecl.Reset()
+				if err := s.DescDecl.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"decl\"")
+				return errors.Wrap(err, "decode field \"desc_decl\"")
 			}
-		case "def":
+		case "desc_def":
 			if err := func() error {
-				s.Def.Reset()
-				if err := s.Def.Decode(d); err != nil {
+				s.DescDef.Reset()
+				if err := s.DescDef.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"def\"")
+				return errors.Wrap(err, "decode field \"desc_def\"")
 			}
 		default:
 			return d.Skip()
@@ -3193,15 +3193,15 @@ func (s *ModifyPoolTypeDefReq) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *ModifyPoolTypeDefReq) encodeFields(e *jx.Encoder) {
 	{
-		if s.Expr != nil {
-			e.FieldStart("expr")
-			s.Expr.Encode(e)
+		if s.TypeExpr != nil {
+			e.FieldStart("type_expr")
+			s.TypeExpr.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfModifyPoolTypeDefReq = [1]string{
-	0: "expr",
+	0: "type_expr",
 }
 
 // Decode decodes ModifyPoolTypeDefReq from json.
@@ -3213,18 +3213,18 @@ func (s *ModifyPoolTypeDefReq) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "expr":
+		case "type_expr":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Expr = nil
+				s.TypeExpr = nil
 				var elem PoolDescTypeExprSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
-				s.Expr = &elem
+				s.TypeExpr = &elem
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"expr\"")
+				return errors.Wrap(err, "decode field \"type_expr\"")
 			}
 		default:
 			return d.Skip()
@@ -3278,6 +3278,135 @@ func (s *ModifyPoolTypeDefReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *ModifyPoolTypeDefReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ModifyPoolTypeDefResp) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ModifyPoolTypeDefResp) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("type_id")
+		s.TypeID.Encode(e)
+	}
+	{
+		e.FieldStart("desc_ptr")
+		s.DescPtr.Encode(e)
+	}
+	{
+		if s.TypeExpr != nil {
+			e.FieldStart("type_expr")
+			s.TypeExpr.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfModifyPoolTypeDefResp = [3]string{
+	0: "type_id",
+	1: "desc_ptr",
+	2: "type_expr",
+}
+
+// Decode decodes ModifyPoolTypeDefResp from json.
+func (s *ModifyPoolTypeDefResp) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ModifyPoolTypeDefResp to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "type_id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.TypeID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type_id\"")
+			}
+		case "desc_ptr":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.DescPtr.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"desc_ptr\"")
+			}
+		case "type_expr":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				s.TypeExpr = nil
+				var elem PoolDescTypeExprSpec
+				if err := elem.Decode(d); err != nil {
+					return err
+				}
+				s.TypeExpr = &elem
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type_expr\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ModifyPoolTypeDefResp")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfModifyPoolTypeDefResp) {
+					name = jsonFieldsNameOfModifyPoolTypeDefResp[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ModifyPoolTypeDefResp) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ModifyPoolTypeDefResp) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -3377,6 +3506,135 @@ func (s *ModifyProcTypeDefReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *ModifyProcTypeDefReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ModifyProcTypeDefResp) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ModifyProcTypeDefResp) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("type_id")
+		s.TypeID.Encode(e)
+	}
+	{
+		e.FieldStart("desc_ptr")
+		s.DescPtr.Encode(e)
+	}
+	{
+		if s.TypeDef != nil {
+			e.FieldStart("type_def")
+			s.TypeDef.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfModifyProcTypeDefResp = [3]string{
+	0: "type_id",
+	1: "desc_ptr",
+	2: "type_def",
+}
+
+// Decode decodes ModifyProcTypeDefResp from json.
+func (s *ModifyProcTypeDefResp) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ModifyProcTypeDefResp to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "type_id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.TypeID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type_id\"")
+			}
+		case "desc_ptr":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.DescPtr.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"desc_ptr\"")
+			}
+		case "type_def":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				s.TypeDef = nil
+				var elem ProcTypeDefSpec
+				if err := elem.Decode(d); err != nil {
+					return err
+				}
+				s.TypeDef = &elem
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type_def\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ModifyProcTypeDefResp")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfModifyProcTypeDefResp) {
+					name = jsonFieldsNameOfModifyProcTypeDefResp[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ModifyProcTypeDefResp) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ModifyProcTypeDefResp) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -3911,20 +4169,20 @@ func (s *PoolDescDefSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *PoolDescDefSpec) encodeFields(e *jx.Encoder) {
 	{
-		if s.Types != nil {
-			e.FieldStart("types")
+		if s.TypeSpecs != nil {
+			e.FieldStart("type_specs")
 			e.ArrStart()
-			for _, elem := range s.Types {
+			for _, elem := range s.TypeSpecs {
 				elem.Encode(e)
 			}
 			e.ArrEnd()
 		}
 	}
 	{
-		if s.Terms != nil {
-			e.FieldStart("terms")
+		if s.TermSpecs != nil {
+			e.FieldStart("term_specs")
 			e.ArrStart()
-			for _, elem := range s.Terms {
+			for _, elem := range s.TermSpecs {
 				elem.Encode(e)
 			}
 			e.ArrEnd()
@@ -3933,8 +4191,8 @@ func (s *PoolDescDefSpec) encodeFields(e *jx.Encoder) {
 }
 
 var jsonFieldsNameOfPoolDescDefSpec = [2]string{
-	0: "types",
-	1: "terms",
+	0: "type_specs",
+	1: "term_specs",
 }
 
 // Decode decodes PoolDescDefSpec from json.
@@ -3945,39 +4203,39 @@ func (s *PoolDescDefSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "types":
+		case "type_specs":
 			if err := func() error {
-				s.Types = make([]PoolTypeTypeSpec, 0)
+				s.TypeSpecs = make([]PoolTypeTypeSpec, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem PoolTypeTypeSpec
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.Types = append(s.Types, elem)
+					s.TypeSpecs = append(s.TypeSpecs, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"types\"")
+				return errors.Wrap(err, "decode field \"type_specs\"")
 			}
-		case "terms":
+		case "term_specs":
 			if err := func() error {
-				s.Terms = make([]PoolTermTermSpec, 0)
+				s.TermSpecs = make([]PoolTermTermSpec, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem PoolTermTermSpec
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.Terms = append(s.Terms, elem)
+					s.TermSpecs = append(s.TermSpecs, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"terms\"")
+				return errors.Wrap(err, "decode field \"term_specs\"")
 			}
 		default:
 			return d.Skip()
@@ -7880,23 +8138,23 @@ func (s *PoolTermTermSpec) encodeFields(e *jx.Encoder) {
 		s.TermName.Encode(e)
 	}
 	{
-		if s.Decl.Set {
-			e.FieldStart("decl")
-			s.Decl.Encode(e)
+		if s.TermDecl.Set {
+			e.FieldStart("term_decl")
+			s.TermDecl.Encode(e)
 		}
 	}
 	{
-		if s.Def != nil {
-			e.FieldStart("def")
-			s.Def.Encode(e)
+		if s.TermDef != nil {
+			e.FieldStart("term_def")
+			s.TermDef.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfPoolTermTermSpec = [3]string{
 	0: "term_name",
-	1: "decl",
-	2: "def",
+	1: "term_decl",
+	2: "term_def",
 }
 
 // Decode decodes PoolTermTermSpec from json.
@@ -7918,27 +8176,27 @@ func (s *PoolTermTermSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"term_name\"")
 			}
-		case "decl":
+		case "term_decl":
 			if err := func() error {
-				s.Decl.Reset()
-				if err := s.Decl.Decode(d); err != nil {
+				s.TermDecl.Reset()
+				if err := s.TermDecl.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"decl\"")
+				return errors.Wrap(err, "decode field \"term_decl\"")
 			}
-		case "def":
+		case "term_def":
 			if err := func() error {
-				s.Def = nil
+				s.TermDef = nil
 				var elem PoolDescTermExprSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
-				s.Def = &elem
+				s.TermDef = &elem
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"def\"")
+				return errors.Wrap(err, "decode field \"term_def\"")
 			}
 		default:
 			return d.Skip()
@@ -8018,8 +8276,8 @@ func (s *PoolTypeDeclSnap) encodeFields(e *jx.Encoder) {
 		s.SigCk.Encode(e)
 	}
 	{
-		e.FieldStart("spec")
-		s.Spec.Encode(e)
+		e.FieldStart("type_decl")
+		s.TypeDecl.Encode(e)
 	}
 }
 
@@ -8027,7 +8285,7 @@ var jsonFieldsNameOfPoolTypeDeclSnap = [4]string{
 	0: "type_id",
 	1: "desc_ptr",
 	2: "sig_ck",
-	3: "spec",
+	3: "type_decl",
 }
 
 // Decode decodes PoolTypeDeclSnap from json.
@@ -8069,15 +8327,15 @@ func (s *PoolTypeDeclSnap) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sig_ck\"")
 			}
-		case "spec":
+		case "type_decl":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				if err := s.Spec.Decode(d); err != nil {
+				if err := s.TypeDecl.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"spec\"")
+				return errors.Wrap(err, "decode field \"type_decl\"")
 			}
 		default:
 			return d.Skip()
@@ -8153,15 +8411,15 @@ func (s *PoolTypeDefSnap) encodeFields(e *jx.Encoder) {
 		s.DescPtr.Encode(e)
 	}
 	{
-		e.FieldStart("expr")
-		s.Expr.Encode(e)
+		e.FieldStart("type_expr")
+		s.TypeExpr.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfPoolTypeDefSnap = [3]string{
 	0: "type_id",
 	1: "desc_ptr",
-	2: "expr",
+	2: "type_expr",
 }
 
 // Decode decodes PoolTypeDefSnap from json.
@@ -8193,15 +8451,15 @@ func (s *PoolTypeDefSnap) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"desc_ptr\"")
 			}
-		case "expr":
+		case "type_expr":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				if err := s.Expr.Decode(d); err != nil {
+				if err := s.TypeExpr.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"expr\"")
+				return errors.Wrap(err, "decode field \"type_expr\"")
 			}
 		default:
 			return d.Skip()
@@ -8273,14 +8531,14 @@ func (s *PoolTypeDefSpec) encodeFields(e *jx.Encoder) {
 		s.TypeName.Encode(e)
 	}
 	{
-		e.FieldStart("expr")
-		s.Expr.Encode(e)
+		e.FieldStart("type_expr")
+		s.TypeExpr.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfPoolTypeDefSpec = [2]string{
 	0: "type_name",
-	1: "expr",
+	1: "type_expr",
 }
 
 // Decode decodes PoolTypeDefSpec from json.
@@ -8302,15 +8560,15 @@ func (s *PoolTypeDefSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"type_name\"")
 			}
-		case "expr":
+		case "type_expr":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				if err := s.Expr.Decode(d); err != nil {
+				if err := s.TypeExpr.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"expr\"")
+				return errors.Wrap(err, "decode field \"type_expr\"")
 			}
 		default:
 			return d.Skip()
@@ -8382,9 +8640,9 @@ func (s *PoolTypeSigSpec) encodeFields(e *jx.Encoder) {
 		s.TypeName.Encode(e)
 	}
 	{
-		e.FieldStart("vars")
+		e.FieldStart("type_vars")
 		e.ArrStart()
-		for _, elem := range s.Vars {
+		for _, elem := range s.TypeVars {
 			elem.Encode(e)
 		}
 		e.ArrEnd()
@@ -8393,7 +8651,7 @@ func (s *PoolTypeSigSpec) encodeFields(e *jx.Encoder) {
 
 var jsonFieldsNameOfPoolTypeSigSpec = [2]string{
 	0: "type_name",
-	1: "vars",
+	1: "type_vars",
 }
 
 // Decode decodes PoolTypeSigSpec from json.
@@ -8415,23 +8673,23 @@ func (s *PoolTypeSigSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"type_name\"")
 			}
-		case "vars":
+		case "type_vars":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				s.Vars = make([]AnyTypeVarSpec, 0)
+				s.TypeVars = make([]AnyTypeVarSpec, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem AnyTypeVarSpec
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.Vars = append(s.Vars, elem)
+					s.TypeVars = append(s.TypeVars, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"vars\"")
+				return errors.Wrap(err, "decode field \"type_vars\"")
 			}
 		default:
 			return d.Skip()
@@ -8499,22 +8757,22 @@ func (s *PoolTypeTypeSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *PoolTypeTypeSpec) encodeFields(e *jx.Encoder) {
 	{
-		if s.Decl.Set {
-			e.FieldStart("decl")
-			s.Decl.Encode(e)
+		if s.TypeDecl.Set {
+			e.FieldStart("type_decl")
+			s.TypeDecl.Encode(e)
 		}
 	}
 	{
-		if s.Def != nil {
-			e.FieldStart("def")
-			s.Def.Encode(e)
+		if s.TypeDef != nil {
+			e.FieldStart("type_def")
+			s.TypeDef.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfPoolTypeTypeSpec = [2]string{
-	0: "decl",
-	1: "def",
+	0: "type_decl",
+	1: "type_def",
 }
 
 // Decode decodes PoolTypeTypeSpec from json.
@@ -8525,27 +8783,27 @@ func (s *PoolTypeTypeSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "decl":
+		case "type_decl":
 			if err := func() error {
-				s.Decl.Reset()
-				if err := s.Decl.Decode(d); err != nil {
+				s.TypeDecl.Reset()
+				if err := s.TypeDecl.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"decl\"")
+				return errors.Wrap(err, "decode field \"type_decl\"")
 			}
-		case "def":
+		case "type_def":
 			if err := func() error {
-				s.Def = nil
+				s.TypeDef = nil
 				var elem PoolTypeDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
-				s.Def = &elem
+				s.TypeDef = &elem
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"def\"")
+				return errors.Wrap(err, "decode field \"type_def\"")
 			}
 		default:
 			return d.Skip()
@@ -8581,20 +8839,20 @@ func (s *ProcDescDefSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *ProcDescDefSpec) encodeFields(e *jx.Encoder) {
 	{
-		if s.Types != nil {
-			e.FieldStart("types")
+		if s.TypeSpecs != nil {
+			e.FieldStart("type_specs")
 			e.ArrStart()
-			for _, elem := range s.Types {
+			for _, elem := range s.TypeSpecs {
 				elem.Encode(e)
 			}
 			e.ArrEnd()
 		}
 	}
 	{
-		if s.Terms != nil {
-			e.FieldStart("terms")
+		if s.TermSpecs != nil {
+			e.FieldStart("term_specs")
 			e.ArrStart()
-			for _, elem := range s.Terms {
+			for _, elem := range s.TermSpecs {
 				elem.Encode(e)
 			}
 			e.ArrEnd()
@@ -8603,8 +8861,8 @@ func (s *ProcDescDefSpec) encodeFields(e *jx.Encoder) {
 }
 
 var jsonFieldsNameOfProcDescDefSpec = [2]string{
-	0: "types",
-	1: "terms",
+	0: "type_specs",
+	1: "term_specs",
 }
 
 // Decode decodes ProcDescDefSpec from json.
@@ -8615,39 +8873,39 @@ func (s *ProcDescDefSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "types":
+		case "type_specs":
 			if err := func() error {
-				s.Types = make([]ProcTypeTypeSpec, 0)
+				s.TypeSpecs = make([]ProcTypeTypeSpec, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem ProcTypeTypeSpec
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.Types = append(s.Types, elem)
+					s.TypeSpecs = append(s.TypeSpecs, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"types\"")
+				return errors.Wrap(err, "decode field \"type_specs\"")
 			}
-		case "terms":
+		case "term_specs":
 			if err := func() error {
-				s.Terms = make([]ProcTermTermSpec, 0)
+				s.TermSpecs = make([]ProcTermTermSpec, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem ProcTermTermSpec
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.Terms = append(s.Terms, elem)
+					s.TermSpecs = append(s.TermSpecs, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"terms\"")
+				return errors.Wrap(err, "decode field \"term_specs\"")
 			}
 		default:
 			return d.Skip()
@@ -11070,8 +11328,8 @@ func (s ProcDescTypeExprSpecSum) encodeFields(e *jx.Encoder) {
 		{
 			s := s.ProcDescTypePlusSpec
 			{
-				e.FieldStart("choices")
-				s.Choices.Encode(e)
+				e.FieldStart("choice_exprs")
+				s.ChoiceExprs.Encode(e)
 			}
 		}
 	case ProcDescTypeWithSpecProcDescTypeExprSpecSum:
@@ -11080,8 +11338,8 @@ func (s ProcDescTypeExprSpecSum) encodeFields(e *jx.Encoder) {
 		{
 			s := s.ProcDescTypeWithSpec
 			{
-				e.FieldStart("choices")
-				s.Choices.Encode(e)
+				e.FieldStart("choice_exprs")
+				s.ChoiceExprs.Encode(e)
 			}
 		}
 	case ProcDescTypeUpSpecProcDescTypeExprSpecSum:
@@ -11490,13 +11748,13 @@ func (s *ProcDescTypePlusSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *ProcDescTypePlusSpec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("choices")
-		s.Choices.Encode(e)
+		e.FieldStart("choice_exprs")
+		s.ChoiceExprs.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfProcDescTypePlusSpec = [1]string{
-	0: "choices",
+	0: "choice_exprs",
 }
 
 // Decode decodes ProcDescTypePlusSpec from json.
@@ -11508,15 +11766,15 @@ func (s *ProcDescTypePlusSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "choices":
+		case "choice_exprs":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.Choices.Decode(d); err != nil {
+				if err := s.ChoiceExprs.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"choices\"")
+				return errors.Wrap(err, "decode field \"choice_exprs\"")
 			}
 		default:
 			return d.Skip()
@@ -11575,14 +11833,14 @@ func (s *ProcDescTypePlusSpec) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ProcDescTypePlusSpecChoices) Encode(e *jx.Encoder) {
+func (s ProcDescTypePlusSpecChoiceExprs) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields implements json.Marshaler.
-func (s ProcDescTypePlusSpecChoices) encodeFields(e *jx.Encoder) {
+func (s ProcDescTypePlusSpecChoiceExprs) encodeFields(e *jx.Encoder) {
 	for k, elem := range s {
 		e.FieldStart(k)
 
@@ -11590,10 +11848,10 @@ func (s ProcDescTypePlusSpecChoices) encodeFields(e *jx.Encoder) {
 	}
 }
 
-// Decode decodes ProcDescTypePlusSpecChoices from json.
-func (s *ProcDescTypePlusSpecChoices) Decode(d *jx.Decoder) error {
+// Decode decodes ProcDescTypePlusSpecChoiceExprs from json.
+func (s *ProcDescTypePlusSpecChoiceExprs) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode ProcDescTypePlusSpecChoices to nil")
+		return errors.New("invalid: unable to decode ProcDescTypePlusSpecChoiceExprs to nil")
 	}
 	m := s.init()
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
@@ -11609,21 +11867,21 @@ func (s *ProcDescTypePlusSpecChoices) Decode(d *jx.Decoder) error {
 		m[string(k)] = elem
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode ProcDescTypePlusSpecChoices")
+		return errors.Wrap(err, "decode ProcDescTypePlusSpecChoiceExprs")
 	}
 
 	return nil
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ProcDescTypePlusSpecChoices) MarshalJSON() ([]byte, error) {
+func (s ProcDescTypePlusSpecChoiceExprs) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ProcDescTypePlusSpecChoices) UnmarshalJSON(data []byte) error {
+func (s *ProcDescTypePlusSpecChoiceExprs) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -11856,13 +12114,13 @@ func (s *ProcDescTypeWithSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *ProcDescTypeWithSpec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("choices")
-		s.Choices.Encode(e)
+		e.FieldStart("choice_exprs")
+		s.ChoiceExprs.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfProcDescTypeWithSpec = [1]string{
-	0: "choices",
+	0: "choice_exprs",
 }
 
 // Decode decodes ProcDescTypeWithSpec from json.
@@ -11874,15 +12132,15 @@ func (s *ProcDescTypeWithSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "choices":
+		case "choice_exprs":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.Choices.Decode(d); err != nil {
+				if err := s.ChoiceExprs.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"choices\"")
+				return errors.Wrap(err, "decode field \"choice_exprs\"")
 			}
 		default:
 			return d.Skip()
@@ -11941,14 +12199,14 @@ func (s *ProcDescTypeWithSpec) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ProcDescTypeWithSpecChoices) Encode(e *jx.Encoder) {
+func (s ProcDescTypeWithSpecChoiceExprs) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields implements json.Marshaler.
-func (s ProcDescTypeWithSpecChoices) encodeFields(e *jx.Encoder) {
+func (s ProcDescTypeWithSpecChoiceExprs) encodeFields(e *jx.Encoder) {
 	for k, elem := range s {
 		e.FieldStart(k)
 
@@ -11956,10 +12214,10 @@ func (s ProcDescTypeWithSpecChoices) encodeFields(e *jx.Encoder) {
 	}
 }
 
-// Decode decodes ProcDescTypeWithSpecChoices from json.
-func (s *ProcDescTypeWithSpecChoices) Decode(d *jx.Decoder) error {
+// Decode decodes ProcDescTypeWithSpecChoiceExprs from json.
+func (s *ProcDescTypeWithSpecChoiceExprs) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode ProcDescTypeWithSpecChoices to nil")
+		return errors.New("invalid: unable to decode ProcDescTypeWithSpecChoiceExprs to nil")
 	}
 	m := s.init()
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
@@ -11975,21 +12233,21 @@ func (s *ProcDescTypeWithSpecChoices) Decode(d *jx.Decoder) error {
 		m[string(k)] = elem
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode ProcDescTypeWithSpecChoices")
+		return errors.Wrap(err, "decode ProcDescTypeWithSpecChoiceExprs")
 	}
 
 	return nil
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ProcDescTypeWithSpecChoices) MarshalJSON() ([]byte, error) {
+func (s ProcDescTypeWithSpecChoiceExprs) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ProcDescTypeWithSpecChoices) UnmarshalJSON(data []byte) error {
+func (s *ProcDescTypeWithSpecChoiceExprs) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -12471,9 +12729,9 @@ func (s *ProcExecTermCaseSpec) encodeFields(e *jx.Encoder) {
 		s.CommPh.Encode(e)
 	}
 	{
-		e.FieldStart("branches")
+		e.FieldStart("case_branches")
 		e.ArrStart()
-		for _, elem := range s.Branches {
+		for _, elem := range s.CaseBranches {
 			elem.Encode(e)
 		}
 		e.ArrEnd()
@@ -12482,7 +12740,7 @@ func (s *ProcExecTermCaseSpec) encodeFields(e *jx.Encoder) {
 
 var jsonFieldsNameOfProcExecTermCaseSpec = [2]string{
 	0: "comm_ph",
-	1: "branches",
+	1: "case_branches",
 }
 
 // Decode decodes ProcExecTermCaseSpec from json.
@@ -12504,23 +12762,23 @@ func (s *ProcExecTermCaseSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"comm_ph\"")
 			}
-		case "branches":
+		case "case_branches":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				s.Branches = make([]ProcExecTermBranchSpec, 0)
+				s.CaseBranches = make([]ProcExecTermBranchSpec, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem ProcExecTermBranchSpec
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.Branches = append(s.Branches, elem)
+					s.CaseBranches = append(s.CaseBranches, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"branches\"")
+				return errors.Wrap(err, "decode field \"case_branches\"")
 			}
 		default:
 			return d.Skip()
@@ -12815,9 +13073,9 @@ func (s ProcExecTermExprSpecSum) encodeFields(e *jx.Encoder) {
 				s.CommPh.Encode(e)
 			}
 			{
-				e.FieldStart("branches")
+				e.FieldStart("case_branches")
 				e.ArrStart()
-				for _, elem := range s.Branches {
+				for _, elem := range s.CaseBranches {
 					elem.Encode(e)
 				}
 				e.ArrEnd()
@@ -14004,23 +14262,23 @@ func (s *ProcTermTermSpec) encodeFields(e *jx.Encoder) {
 		s.TermName.Encode(e)
 	}
 	{
-		if s.Decl.Set {
-			e.FieldStart("decl")
-			s.Decl.Encode(e)
+		if s.TermDecl.Set {
+			e.FieldStart("term_decl")
+			s.TermDecl.Encode(e)
 		}
 	}
 	{
-		if s.Def != nil {
-			e.FieldStart("def")
-			s.Def.Encode(e)
+		if s.TermDef != nil {
+			e.FieldStart("term_def")
+			s.TermDef.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfProcTermTermSpec = [3]string{
 	0: "term_name",
-	1: "decl",
-	2: "def",
+	1: "term_decl",
+	2: "term_def",
 }
 
 // Decode decodes ProcTermTermSpec from json.
@@ -14042,27 +14300,27 @@ func (s *ProcTermTermSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"term_name\"")
 			}
-		case "decl":
+		case "term_decl":
 			if err := func() error {
-				s.Decl.Reset()
-				if err := s.Decl.Decode(d); err != nil {
+				s.TermDecl.Reset()
+				if err := s.TermDecl.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"decl\"")
+				return errors.Wrap(err, "decode field \"term_decl\"")
 			}
-		case "def":
+		case "term_def":
 			if err := func() error {
-				s.Def = nil
+				s.TermDef = nil
 				var elem ProcDescTermExprSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
-				s.Def = &elem
+				s.TermDef = &elem
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"def\"")
+				return errors.Wrap(err, "decode field \"term_def\"")
 			}
 		default:
 			return d.Skip()
@@ -14142,8 +14400,8 @@ func (s *ProcTypeDeclSnap) encodeFields(e *jx.Encoder) {
 		s.SigCk.Encode(e)
 	}
 	{
-		e.FieldStart("spec")
-		s.Spec.Encode(e)
+		e.FieldStart("type_decl")
+		s.TypeDecl.Encode(e)
 	}
 }
 
@@ -14151,7 +14409,7 @@ var jsonFieldsNameOfProcTypeDeclSnap = [4]string{
 	0: "type_id",
 	1: "desc_ptr",
 	2: "sig_ck",
-	3: "spec",
+	3: "type_decl",
 }
 
 // Decode decodes ProcTypeDeclSnap from json.
@@ -14193,15 +14451,15 @@ func (s *ProcTypeDeclSnap) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sig_ck\"")
 			}
-		case "spec":
+		case "type_decl":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				if err := s.Spec.Decode(d); err != nil {
+				if err := s.TypeDecl.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"spec\"")
+				return errors.Wrap(err, "decode field \"type_decl\"")
 			}
 		default:
 			return d.Skip()
@@ -14277,15 +14535,15 @@ func (s *ProcTypeDefSnap) encodeFields(e *jx.Encoder) {
 		s.DescPtr.Encode(e)
 	}
 	{
-		e.FieldStart("spec")
-		s.Spec.Encode(e)
+		e.FieldStart("type_def")
+		s.TypeDef.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfProcTypeDefSnap = [3]string{
 	0: "type_id",
 	1: "desc_ptr",
-	2: "spec",
+	2: "type_def",
 }
 
 // Decode decodes ProcTypeDefSnap from json.
@@ -14317,15 +14575,15 @@ func (s *ProcTypeDefSnap) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"desc_ptr\"")
 			}
-		case "spec":
+		case "type_def":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				if err := s.Spec.Decode(d); err != nil {
+				if err := s.TypeDef.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"spec\"")
+				return errors.Wrap(err, "decode field \"type_def\"")
 			}
 		default:
 			return d.Skip()
@@ -14506,9 +14764,9 @@ func (s *ProcTypeSigSpec) encodeFields(e *jx.Encoder) {
 		s.TypeName.Encode(e)
 	}
 	{
-		e.FieldStart("vars")
+		e.FieldStart("type_vars")
 		e.ArrStart()
-		for _, elem := range s.Vars {
+		for _, elem := range s.TypeVars {
 			elem.Encode(e)
 		}
 		e.ArrEnd()
@@ -14517,7 +14775,7 @@ func (s *ProcTypeSigSpec) encodeFields(e *jx.Encoder) {
 
 var jsonFieldsNameOfProcTypeSigSpec = [2]string{
 	0: "type_name",
-	1: "vars",
+	1: "type_vars",
 }
 
 // Decode decodes ProcTypeSigSpec from json.
@@ -14539,23 +14797,23 @@ func (s *ProcTypeSigSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"type_name\"")
 			}
-		case "vars":
+		case "type_vars":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				s.Vars = make([]AnyTypeVarSpec, 0)
+				s.TypeVars = make([]AnyTypeVarSpec, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem AnyTypeVarSpec
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.Vars = append(s.Vars, elem)
+					s.TypeVars = append(s.TypeVars, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"vars\"")
+				return errors.Wrap(err, "decode field \"type_vars\"")
 			}
 		default:
 			return d.Skip()
@@ -14623,22 +14881,22 @@ func (s *ProcTypeTypeSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *ProcTypeTypeSpec) encodeFields(e *jx.Encoder) {
 	{
-		if s.Decl.Set {
-			e.FieldStart("decl")
-			s.Decl.Encode(e)
+		if s.TypeDecl.Set {
+			e.FieldStart("type_decl")
+			s.TypeDecl.Encode(e)
 		}
 	}
 	{
-		if s.Def != nil {
-			e.FieldStart("def")
-			s.Def.Encode(e)
+		if s.TypeDef != nil {
+			e.FieldStart("type_def")
+			s.TypeDef.Encode(e)
 		}
 	}
 }
 
 var jsonFieldsNameOfProcTypeTypeSpec = [2]string{
-	0: "decl",
-	1: "def",
+	0: "type_decl",
+	1: "type_def",
 }
 
 // Decode decodes ProcTypeTypeSpec from json.
@@ -14649,27 +14907,27 @@ func (s *ProcTypeTypeSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "decl":
+		case "type_decl":
 			if err := func() error {
-				s.Decl.Reset()
-				if err := s.Decl.Decode(d); err != nil {
+				s.TypeDecl.Reset()
+				if err := s.TypeDecl.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"decl\"")
+				return errors.Wrap(err, "decode field \"type_decl\"")
 			}
-		case "def":
+		case "type_def":
 			if err := func() error {
-				s.Def = nil
+				s.TypeDef = nil
 				var elem ProcTypeDefSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
-				s.Def = &elem
+				s.TypeDef = &elem
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"def\"")
+				return errors.Wrap(err, "decode field \"type_def\"")
 			}
 		default:
 			return d.Skip()

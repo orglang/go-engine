@@ -125,7 +125,11 @@ func TestMCPProcDescEditRejectsInvalidRootReference(t *testing.T) {
 	if err != nil {
 		t.Fatalf("connect MCP client: %v", err)
 	}
-	defer session.Close()
+	defer func() {
+		if err := session.Close(); err != nil {
+			t.Errorf("close MCP session: %v", err)
+		}
+	}()
 
 	result, err := session.CallTool(ctx, &mcp.CallToolParams{
 		Name: "proc_desc_edit",

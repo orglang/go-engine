@@ -15,11 +15,11 @@ import (
 )
 
 type PoolTypeOgenHandler interface {
-	CreatePoolTypeDeclaration(context.Context, *ogenapi.PoolTypeDeclReq, ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.PoolTypeDeclResp, error)
-	CreatePoolTypeDefinition(context.Context, *ogenapi.PoolTypeDefReq, ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.PoolTypeDefResp, error)
+	CreatePoolTypeDeclaration(context.Context, *ogenapi.PoolCreateTypeDecReq, ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.PoolCreateTypeDecResp, error)
+	CreatePoolTypeDefinition(context.Context, *ogenapi.PoolCreateTypeDefReq, ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.PoolCreateTypeDefResp, error)
 	GetPoolTypeDeclaration(context.Context, ogenapi.GetPoolTypeDeclarationParams) (*ogenapi.PoolTypeDeclSnap, error)
 	GetPoolTypeDefinition(context.Context, ogenapi.GetPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error)
-	ModifyPoolTypeDefinition(context.Context, *ogenapi.PoolTypeDefModifyReq, ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error)
+	ModifyPoolTypeDefinition(context.Context, *ogenapi.PoolTypeModifyTypeDefReq, ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error)
 }
 
 var _ PoolTypeOgenHandler = (*controllerOgen)(nil)
@@ -33,7 +33,7 @@ func newControllerOgen(api desctype.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{api: api, log: log.With(slog.String("name", "controllerOgen"))}
 }
 
-func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *ogenapi.PoolTypeDeclReq, params ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.PoolTypeDeclResp, error) {
+func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *ogenapi.PoolCreateTypeDecReq, params ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.PoolCreateTypeDecResp, error) {
 	if req == nil {
 		return nil, errors.New("pool type declaration request is required")
 	}
@@ -52,13 +52,13 @@ func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *oge
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.PoolTypeDeclResp{
+	return &ogenapi.PoolCreateTypeDecResp{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
 		DescPtr: descPtrToOgen(ref.RootPtr),
 	}, nil
 }
 
-func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogenapi.PoolTypeDefReq, params ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.PoolTypeDefResp, error) {
+func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogenapi.PoolCreateTypeDefReq, params ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.PoolCreateTypeDefResp, error) {
 	if req == nil {
 		return nil, errors.New("pool type definition request is required")
 	}
@@ -81,13 +81,13 @@ func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogen
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.PoolTypeDefResp{
+	return &ogenapi.PoolCreateTypeDefResp{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TypeID)),
 		DescPtr: descPtrToOgen(ref.RootPtr),
 	}, nil
 }
 
-func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogenapi.PoolTypeDefModifyReq, params ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error) {
+func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogenapi.PoolTypeModifyTypeDefReq, params ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error) {
 	if req == nil {
 		return nil, errors.New("pool type definition modification request is required")
 	}

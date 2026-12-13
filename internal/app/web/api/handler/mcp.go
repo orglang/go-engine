@@ -301,11 +301,11 @@ func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.S
 		return &schema, nil
 	}
 
-	proc, err := build("Proc.EditDescReq")
+	proc, err := build("EditProcDescReq")
 	if err != nil {
 		return nil, nil, err
 	}
-	pool, err := build("Pool.EditDescReq")
+	pool, err := build("EditPoolDescReq")
 	if err != nil {
 		return nil, nil, err
 	}

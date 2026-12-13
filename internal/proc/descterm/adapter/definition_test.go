@@ -16,14 +16,14 @@ func TestDefinitionToOgenPreservesNestedContinuation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := dto.OneOf.Type; got != ogenapi.ProcDescWaitSpecProcDescExprSpecSum {
+	if got := dto.OneOf.Type; got != ogenapi.ProcDescTermWaitSpecProcDescExprSpecSum {
 		t.Fatalf("unexpected root variant: got %q", got)
 	}
-	cont := dto.OneOf.ProcDescWaitSpec.ContExpr
+	cont := dto.OneOf.ProcDescTermWaitSpec.ContExpr
 	if cont == nil {
 		t.Fatal("missing wait continuation")
 	}
-	if got := cont.OneOf.Type; got != ogenapi.ProcDescCloseSpecProcDescExprSpecSum {
+	if got := cont.OneOf.Type; got != ogenapi.ProcDescTermCloseSpecProcDescExprSpecSum {
 		t.Fatalf("unexpected continuation variant: got %q", got)
 	}
 }

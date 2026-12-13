@@ -1,0 +1,3 @@
+generator:
+  # This API uses explicit application/problem+json error responses.
+  convenient_errors: off

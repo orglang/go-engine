@@ -13,7 +13,7 @@ Go, Task, and the Go code-generation tools:
 ```sh
 mise install
 mise run deps:install
-task specs:generate
+mise run specs:generate
 ```
 
 The `deps:install` task runs `npm ci` in this directory alongside downloading
@@ -21,7 +21,7 @@ Go modules. It installs the exact TypeSpec dependency versions from
 `package-lock.json`.
 
 The CI workflow installs dependencies once per job before running
-`task specs:check`.
+`mise run specs:gate`.
 
 ## Generate the Go HTTP client and server
 

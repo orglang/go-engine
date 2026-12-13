@@ -199,6 +199,8 @@ func rewriteSchemaJSONValue(data []byte) ([]byte, error) {
 				return nil, fmt.Errorf("rewrite schema keyword %q: %w", keyword, err)
 			}
 			schema[keyword] = rewritten
+		default:
+			continue
 		}
 	}
 
@@ -227,13 +229,14 @@ func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.S
 		return nil, nil, fmt.Errorf("rewrite OpenAPI component references: %w", err)
 	}
 
+	var defs map[string]json.RawMessage
+	if err := json.Unmarshal(definitions, &defs); err != nil {
+		return nil, nil, fmt.Errorf("decode OpenAPI component schemas: %w", err)
+	}
+
 	build := func(component string) (*jsonschema.Schema, error) {
-		if _, ok := doc.Components.Schemas[component]; !ok {
+		if _, ok := defs[component]; !ok {
 			return nil, fmt.Errorf("OpenAPI component %q does not exist", component)
-		}
-		var defs map[string]json.RawMessage
-		if err := json.Unmarshal(definitions, &defs); err != nil {
-			return nil, fmt.Errorf("decode OpenAPI component schemas: %w", err)
 		}
 
 		root := map[string]any{

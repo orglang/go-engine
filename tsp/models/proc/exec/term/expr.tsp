@@ -11,7 +11,7 @@ union ExprSpec {
   wait: WaitSpec,
   send: SendSpec,
   recv: RecvSpec,
-  lab: DataSpec,
+  data: DataSpec,
   case: CaseSpec,
   link: LinkSpec,
   fwd: FwdSpec,

@@ -152,6 +152,7 @@ func TypeDefinitionSpecFromOgen(dto ogenapi.PoolTypeDefSpec) (desctype.DefSpec, 
 	return desctype.DefSpec{TypeName: name, TypeExpr: expr}, nil
 }
 
+// OgenTypeVarToCore converts a generated type variable DTO into a domain specification.
 func OgenTypeVarToCore(dto ogenapi.AnyTypeVarSpec) (typevar.VarSpec, error) {
 	name, err := symbol.ConvertFromString(string(dto.VarName))
 	if err != nil {

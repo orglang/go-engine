@@ -1,4 +1,5 @@
-// These tests stay in handler to exercise private service wiring and the MCP HTTP boundary without a database.\npackage handler
+// These tests stay in handler to exercise private service wiring and the MCP HTTP boundary without a database.
+package handler
 
 import (
 	"context"

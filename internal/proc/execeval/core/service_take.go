@@ -397,7 +397,7 @@ func (s *service) takeWith(
 		default:
 			panic(commact.ErrRecTypeUnexpected(sending.ValExpr))
 		}
-	case commact.LabSpec:
+	case commact.DataSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			err := descterm.ErrMissingInCfg(termExpr.CommChnlPH)

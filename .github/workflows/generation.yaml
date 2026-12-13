@@ -1,5 +1,8 @@
 name: Generation
 
+env:
+  DIAGNOSTIC_LEVEL: ${{ vars.DIAGNOSTIC_LEVEL || 'info' }}
+
 on:
   pull_request:
     types:
@@ -53,7 +56,22 @@ jobs:
         run: mise run specs:lock
 
       - name: Install dependencies
+        if: ${{ env.DIAGNOSTIC_LEVEL != 'debug' }}
         run: mise run deps:install
+
+      - name: Show working tree before task (debug)
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: git status --short
+
+      - name: Install dependencies (debug)
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        env:
+          MISE_LOG_LEVEL: debug
+        run: mise run --task-cache-explain --task-cache-stats deps:install
+
+      - name: Show working tree after task (debug)
+        if: ${{ always() && env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: git status --short
 
       # Match specs:gate so OpenAPI is generated from formatted TypeSpec sources.
       - name: Format specs

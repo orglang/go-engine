@@ -1,5 +1,8 @@
 name: Distros
 
+env:
+  DIAGNOSTIC_LEVEL: ${{ vars.DIAGNOSTIC_LEVEL || 'info' }}
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -63,7 +66,22 @@ jobs:
         uses: crazy-max/ghaction-github-runtime@v4
 
       - name: Run Distros gate
+        if: ${{ env.DIAGNOSTIC_LEVEL != 'debug' }}
         run: mise run //:distros:gate commons
+
+      - name: Show working tree before task (debug)
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: git status --short
+
+      - name: Run Distros gate (debug)
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        env:
+          MISE_LOG_LEVEL: debug
+        run: mise run --task-cache-explain --task-cache-stats //:distros:gate commons
+
+      - name: Show working tree after task (debug)
+        if: ${{ always() && env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: git status --short
 
       - name: PostgreSQL logs
         if: ${{ failure() }}

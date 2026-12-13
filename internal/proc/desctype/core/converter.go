@@ -1,8 +1,8 @@
 package core
 
 import (
-	"slices"
-	"strings"
+	
+	
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -63,13 +63,11 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		}
 		return LolliRec{ExprCK: key, Val: val, Cont: cont}, nil
 	case WithSpec:
-		conts := make(map[uniqsym.ADT]ExprRec, len(spec.Choices))
-		for lab, choiceSpec := range spec.Choices {
-			cont, err := ConvertSpecToRec(choiceSpec)
-			if err != nil {
-				return nil, err
-			}
-			conts[lab] = cont
+		conts := make([]MatchRec, len(spec.Choices))
+		for i, match := range spec.Choices {
+			cont, err := ConvertSpecToRec(match.ContExpr)
+			if err != nil { return nil, err }
+			conts[i] = MatchRec{PatExpr: match.PatExpr, ContExpr: cont}
 		}
 		key, err := choiceExprKey("with", conts)
 		if err != nil {
@@ -77,13 +75,11 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		}
 		return WithRec{ExprCK: key, Choices: conts}, nil
 	case PlusSpec:
-		conts := make(map[uniqsym.ADT]ExprRec, len(spec.Choices))
-		for lab, choiceSpec := range spec.Choices {
-			cont, err := ConvertSpecToRec(choiceSpec)
-			if err != nil {
-				return nil, err
-			}
-			conts[lab] = cont
+		conts := make([]MatchRec, len(spec.Choices))
+		for i, match := range spec.Choices {
+			cont, err := ConvertSpecToRec(match.ContExpr)
+			if err != nil { return nil, err }
+			conts[i] = MatchRec{PatExpr: match.PatExpr, ContExpr: cont}
 		}
 		key, err := choiceExprKey("plus", conts)
 		if err != nil {
@@ -95,19 +91,12 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 	}
 }
 
-func choiceExprKey(kind string, choices map[uniqsym.ADT]ExprRec) (contkey.ADT, error) {
-	labels := make([]uniqsym.ADT, 0, len(choices))
-	for label := range choices {
-		labels = append(labels, label)
-	}
-	slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
-		return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
-	})
-	values := make([]choiceContentKey, 0, len(labels))
-	for _, label := range labels {
+func choiceExprKey(kind string, choices []MatchRec) (contkey.ADT, error) {
+	values := make([]choiceContentKey, 0, len(choices))
+	for _, match := range choices {
 		values = append(values, choiceContentKey{
-			Label:  uniqsym.ConvertToString(label),
-			ExprCK: int64(choices[label].Key()),
+			Label: string(match.PatExpr),
+			ExprCK: int64(match.ContExpr.Key()),
 		})
 	}
 	key, _, err := contkey.HashJSON(struct {
@@ -137,16 +126,12 @@ func ConvertRecToSpec(r ExprRec) ExprSpec {
 			Cont: ConvertRecToSpec(rec.Cont),
 		}
 	case WithRec:
-		choices := make(map[uniqsym.ADT]ExprSpec, len(rec.Choices))
-		for lab, cont := range rec.Choices {
-			choices[lab] = ConvertRecToSpec(cont)
-		}
+		choices := make([]MatchSpec, len(rec.Choices))
+		for i, match := range rec.Choices { choices[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)} }
 		return WithSpec{Choices: choices}
 	case PlusRec:
-		choices := make(map[uniqsym.ADT]ExprSpec, len(rec.Choices))
-		for lab, cont := range rec.Choices {
-			choices[lab] = ConvertRecToSpec(cont)
-		}
+		choices := make([]MatchSpec, len(rec.Choices))
+		for i, match := range rec.Choices { choices[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)} }
 		return PlusSpec{Choices: choices}
 	default:
 		panic(ErrUnexpectedExprRecType(rec))

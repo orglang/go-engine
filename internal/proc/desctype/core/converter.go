@@ -91,7 +91,7 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		}
 		return PlusRec{ExprCK: key, Choices: conts}, nil
 	default:
-		panic(ErrSpecTypeUnexpected(spec))
+		panic(ErrUnexpectedExprSpecType(spec))
 	}
 }
 
@@ -149,6 +149,6 @@ func ConvertRecToSpec(r ExprRec) ExprSpec {
 		}
 		return PlusSpec{Choices: choices}
 	default:
-		panic(ErrRecTypeUnexpected(rec))
+		panic(ErrUnexpectedExprRecType(rec))
 	}
 }

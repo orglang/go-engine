@@ -3870,13 +3870,13 @@ func (s *ProcDescTypePlusSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.ChoiceExprs.Validate(); err != nil {
+		if err := s.ContExprs.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "choice_exprs",
+			Name:  "cont_exprs",
 			Error: err,
 		})
 	}
@@ -3886,7 +3886,7 @@ func (s *ProcDescTypePlusSpec) Validate() error {
 	return nil
 }
 
-func (s ProcDescTypePlusSpecChoiceExprs) Validate() error {
+func (s ProcDescTypePlusSpecContExprs) Validate() error {
 	var failures []validate.FieldError
 	for key, elem := range s {
 		if err := func() error {
@@ -3996,13 +3996,13 @@ func (s *ProcDescTypeWithSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.ChoiceExprs.Validate(); err != nil {
+		if err := s.ContExprs.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "choice_exprs",
+			Name:  "cont_exprs",
 			Error: err,
 		})
 	}
@@ -4012,7 +4012,7 @@ func (s *ProcDescTypeWithSpec) Validate() error {
 	return nil
 }
 
-func (s ProcDescTypeWithSpecChoiceExprs) Validate() error {
+func (s ProcDescTypeWithSpecContExprs) Validate() error {
 	var failures []validate.FieldError
 	for key, elem := range s {
 		if err := func() error {
@@ -4229,11 +4229,11 @@ func (s *ProcExecTermCaseSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.CaseBranches == nil {
+		if s.ContExprs == nil {
 			return errors.New("nil is invalid value")
 		}
 		var failures []validate.FieldError
-		for i, elem := range s.CaseBranches {
+		for i, elem := range s.ContExprs {
 			if err := func() error {
 				if err := elem.Validate(); err != nil {
 					return err
@@ -4252,7 +4252,7 @@ func (s *ProcExecTermCaseSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "case_branches",
+			Name:  "cont_exprs",
 			Error: err,
 		})
 	}

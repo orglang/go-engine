@@ -4277,22 +4277,22 @@ type ProcDescTypeOneSpec struct{}
 
 // Ref: #/components/schemas/Proc.Desc.Type.PlusSpec
 type ProcDescTypePlusSpec struct {
-	ChoiceExprs ProcDescTypePlusSpecChoiceExprs `json:"choice_exprs"`
+	ContExprs ProcDescTypePlusSpecContExprs `json:"cont_exprs"`
 }
 
-// GetChoiceExprs returns the value of ChoiceExprs.
-func (s *ProcDescTypePlusSpec) GetChoiceExprs() ProcDescTypePlusSpecChoiceExprs {
-	return s.ChoiceExprs
+// GetContExprs returns the value of ContExprs.
+func (s *ProcDescTypePlusSpec) GetContExprs() ProcDescTypePlusSpecContExprs {
+	return s.ContExprs
 }
 
-// SetChoiceExprs sets the value of ChoiceExprs.
-func (s *ProcDescTypePlusSpec) SetChoiceExprs(val ProcDescTypePlusSpecChoiceExprs) {
-	s.ChoiceExprs = val
+// SetContExprs sets the value of ContExprs.
+func (s *ProcDescTypePlusSpec) SetContExprs(val ProcDescTypePlusSpecContExprs) {
+	s.ContExprs = val
 }
 
-type ProcDescTypePlusSpecChoiceExprs map[string]ProcDescTypeExprSpec
+type ProcDescTypePlusSpecContExprs map[string]ProcDescTypeExprSpec
 
-func (s *ProcDescTypePlusSpecChoiceExprs) init() ProcDescTypePlusSpecChoiceExprs {
+func (s *ProcDescTypePlusSpecContExprs) init() ProcDescTypePlusSpecContExprs {
 	m := *s
 	if m == nil {
 		m = map[string]ProcDescTypeExprSpec{}
@@ -4344,22 +4344,22 @@ func (s *ProcDescTypeUpSpec) SetContExpr(val *ProcDescTypeExprSpec) {
 
 // Ref: #/components/schemas/Proc.Desc.Type.WithSpec
 type ProcDescTypeWithSpec struct {
-	ChoiceExprs ProcDescTypeWithSpecChoiceExprs `json:"choice_exprs"`
+	ContExprs ProcDescTypeWithSpecContExprs `json:"cont_exprs"`
 }
 
-// GetChoiceExprs returns the value of ChoiceExprs.
-func (s *ProcDescTypeWithSpec) GetChoiceExprs() ProcDescTypeWithSpecChoiceExprs {
-	return s.ChoiceExprs
+// GetContExprs returns the value of ContExprs.
+func (s *ProcDescTypeWithSpec) GetContExprs() ProcDescTypeWithSpecContExprs {
+	return s.ContExprs
 }
 
-// SetChoiceExprs sets the value of ChoiceExprs.
-func (s *ProcDescTypeWithSpec) SetChoiceExprs(val ProcDescTypeWithSpecChoiceExprs) {
-	s.ChoiceExprs = val
+// SetContExprs sets the value of ContExprs.
+func (s *ProcDescTypeWithSpec) SetContExprs(val ProcDescTypeWithSpecContExprs) {
+	s.ContExprs = val
 }
 
-type ProcDescTypeWithSpecChoiceExprs map[string]ProcDescTypeExprSpec
+type ProcDescTypeWithSpecContExprs map[string]ProcDescTypeExprSpec
 
-func (s *ProcDescTypeWithSpecChoiceExprs) init() ProcDescTypeWithSpecChoiceExprs {
+func (s *ProcDescTypeWithSpecContExprs) init() ProcDescTypeWithSpecContExprs {
 	m := *s
 	if m == nil {
 		m = map[string]ProcDescTypeExprSpec{}
@@ -4476,8 +4476,8 @@ func (s *ProcExecTermCallSpec) SetContExpr(val *ProcExecTermExprSpec) {
 
 // Ref: #/components/schemas/Proc.Exec.Term.CaseSpec
 type ProcExecTermCaseSpec struct {
-	CommPh       AnySymbol                `json:"comm_ph"`
-	CaseBranches []ProcExecTermBranchSpec `json:"case_branches"`
+	CommPh    AnySymbol                `json:"comm_ph"`
+	ContExprs []ProcExecTermBranchSpec `json:"cont_exprs"`
 }
 
 // GetCommPh returns the value of CommPh.
@@ -4485,9 +4485,9 @@ func (s *ProcExecTermCaseSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
-// GetCaseBranches returns the value of CaseBranches.
-func (s *ProcExecTermCaseSpec) GetCaseBranches() []ProcExecTermBranchSpec {
-	return s.CaseBranches
+// GetContExprs returns the value of ContExprs.
+func (s *ProcExecTermCaseSpec) GetContExprs() []ProcExecTermBranchSpec {
+	return s.ContExprs
 }
 
 // SetCommPh sets the value of CommPh.
@@ -4495,9 +4495,9 @@ func (s *ProcExecTermCaseSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
-// SetCaseBranches sets the value of CaseBranches.
-func (s *ProcExecTermCaseSpec) SetCaseBranches(val []ProcExecTermBranchSpec) {
-	s.CaseBranches = val
+// SetContExprs sets the value of ContExprs.
+func (s *ProcExecTermCaseSpec) SetContExprs(val []ProcExecTermBranchSpec) {
+	s.ContExprs = val
 }
 
 // Ref: #/components/schemas/Proc.Exec.Term.CloseSpec

@@ -11328,8 +11328,8 @@ func (s ProcDescTypeExprSpecSum) encodeFields(e *jx.Encoder) {
 		{
 			s := s.ProcDescTypePlusSpec
 			{
-				e.FieldStart("choice_exprs")
-				s.ChoiceExprs.Encode(e)
+				e.FieldStart("cont_exprs")
+				s.ContExprs.Encode(e)
 			}
 		}
 	case ProcDescTypeWithSpecProcDescTypeExprSpecSum:
@@ -11338,8 +11338,8 @@ func (s ProcDescTypeExprSpecSum) encodeFields(e *jx.Encoder) {
 		{
 			s := s.ProcDescTypeWithSpec
 			{
-				e.FieldStart("choice_exprs")
-				s.ChoiceExprs.Encode(e)
+				e.FieldStart("cont_exprs")
+				s.ContExprs.Encode(e)
 			}
 		}
 	case ProcDescTypeUpSpecProcDescTypeExprSpecSum:
@@ -11748,13 +11748,13 @@ func (s *ProcDescTypePlusSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *ProcDescTypePlusSpec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("choice_exprs")
-		s.ChoiceExprs.Encode(e)
+		e.FieldStart("cont_exprs")
+		s.ContExprs.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfProcDescTypePlusSpec = [1]string{
-	0: "choice_exprs",
+	0: "cont_exprs",
 }
 
 // Decode decodes ProcDescTypePlusSpec from json.
@@ -11766,15 +11766,15 @@ func (s *ProcDescTypePlusSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "choice_exprs":
+		case "cont_exprs":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.ChoiceExprs.Decode(d); err != nil {
+				if err := s.ContExprs.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"choice_exprs\"")
+				return errors.Wrap(err, "decode field \"cont_exprs\"")
 			}
 		default:
 			return d.Skip()
@@ -11833,14 +11833,14 @@ func (s *ProcDescTypePlusSpec) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ProcDescTypePlusSpecChoiceExprs) Encode(e *jx.Encoder) {
+func (s ProcDescTypePlusSpecContExprs) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields implements json.Marshaler.
-func (s ProcDescTypePlusSpecChoiceExprs) encodeFields(e *jx.Encoder) {
+func (s ProcDescTypePlusSpecContExprs) encodeFields(e *jx.Encoder) {
 	for k, elem := range s {
 		e.FieldStart(k)
 
@@ -11848,10 +11848,10 @@ func (s ProcDescTypePlusSpecChoiceExprs) encodeFields(e *jx.Encoder) {
 	}
 }
 
-// Decode decodes ProcDescTypePlusSpecChoiceExprs from json.
-func (s *ProcDescTypePlusSpecChoiceExprs) Decode(d *jx.Decoder) error {
+// Decode decodes ProcDescTypePlusSpecContExprs from json.
+func (s *ProcDescTypePlusSpecContExprs) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode ProcDescTypePlusSpecChoiceExprs to nil")
+		return errors.New("invalid: unable to decode ProcDescTypePlusSpecContExprs to nil")
 	}
 	m := s.init()
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
@@ -11867,21 +11867,21 @@ func (s *ProcDescTypePlusSpecChoiceExprs) Decode(d *jx.Decoder) error {
 		m[string(k)] = elem
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode ProcDescTypePlusSpecChoiceExprs")
+		return errors.Wrap(err, "decode ProcDescTypePlusSpecContExprs")
 	}
 
 	return nil
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ProcDescTypePlusSpecChoiceExprs) MarshalJSON() ([]byte, error) {
+func (s ProcDescTypePlusSpecContExprs) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ProcDescTypePlusSpecChoiceExprs) UnmarshalJSON(data []byte) error {
+func (s *ProcDescTypePlusSpecContExprs) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -12114,13 +12114,13 @@ func (s *ProcDescTypeWithSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *ProcDescTypeWithSpec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("choice_exprs")
-		s.ChoiceExprs.Encode(e)
+		e.FieldStart("cont_exprs")
+		s.ContExprs.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfProcDescTypeWithSpec = [1]string{
-	0: "choice_exprs",
+	0: "cont_exprs",
 }
 
 // Decode decodes ProcDescTypeWithSpec from json.
@@ -12132,15 +12132,15 @@ func (s *ProcDescTypeWithSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "choice_exprs":
+		case "cont_exprs":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.ChoiceExprs.Decode(d); err != nil {
+				if err := s.ContExprs.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"choice_exprs\"")
+				return errors.Wrap(err, "decode field \"cont_exprs\"")
 			}
 		default:
 			return d.Skip()
@@ -12199,14 +12199,14 @@ func (s *ProcDescTypeWithSpec) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ProcDescTypeWithSpecChoiceExprs) Encode(e *jx.Encoder) {
+func (s ProcDescTypeWithSpecContExprs) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields implements json.Marshaler.
-func (s ProcDescTypeWithSpecChoiceExprs) encodeFields(e *jx.Encoder) {
+func (s ProcDescTypeWithSpecContExprs) encodeFields(e *jx.Encoder) {
 	for k, elem := range s {
 		e.FieldStart(k)
 
@@ -12214,10 +12214,10 @@ func (s ProcDescTypeWithSpecChoiceExprs) encodeFields(e *jx.Encoder) {
 	}
 }
 
-// Decode decodes ProcDescTypeWithSpecChoiceExprs from json.
-func (s *ProcDescTypeWithSpecChoiceExprs) Decode(d *jx.Decoder) error {
+// Decode decodes ProcDescTypeWithSpecContExprs from json.
+func (s *ProcDescTypeWithSpecContExprs) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode ProcDescTypeWithSpecChoiceExprs to nil")
+		return errors.New("invalid: unable to decode ProcDescTypeWithSpecContExprs to nil")
 	}
 	m := s.init()
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
@@ -12233,21 +12233,21 @@ func (s *ProcDescTypeWithSpecChoiceExprs) Decode(d *jx.Decoder) error {
 		m[string(k)] = elem
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode ProcDescTypeWithSpecChoiceExprs")
+		return errors.Wrap(err, "decode ProcDescTypeWithSpecContExprs")
 	}
 
 	return nil
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ProcDescTypeWithSpecChoiceExprs) MarshalJSON() ([]byte, error) {
+func (s ProcDescTypeWithSpecContExprs) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ProcDescTypeWithSpecChoiceExprs) UnmarshalJSON(data []byte) error {
+func (s *ProcDescTypeWithSpecContExprs) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -12729,9 +12729,9 @@ func (s *ProcExecTermCaseSpec) encodeFields(e *jx.Encoder) {
 		s.CommPh.Encode(e)
 	}
 	{
-		e.FieldStart("case_branches")
+		e.FieldStart("cont_exprs")
 		e.ArrStart()
-		for _, elem := range s.CaseBranches {
+		for _, elem := range s.ContExprs {
 			elem.Encode(e)
 		}
 		e.ArrEnd()
@@ -12740,7 +12740,7 @@ func (s *ProcExecTermCaseSpec) encodeFields(e *jx.Encoder) {
 
 var jsonFieldsNameOfProcExecTermCaseSpec = [2]string{
 	0: "comm_ph",
-	1: "case_branches",
+	1: "cont_exprs",
 }
 
 // Decode decodes ProcExecTermCaseSpec from json.
@@ -12762,23 +12762,23 @@ func (s *ProcExecTermCaseSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"comm_ph\"")
 			}
-		case "case_branches":
+		case "cont_exprs":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				s.CaseBranches = make([]ProcExecTermBranchSpec, 0)
+				s.ContExprs = make([]ProcExecTermBranchSpec, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem ProcExecTermBranchSpec
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.CaseBranches = append(s.CaseBranches, elem)
+					s.ContExprs = append(s.ContExprs, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"case_branches\"")
+				return errors.Wrap(err, "decode field \"cont_exprs\"")
 			}
 		default:
 			return d.Skip()
@@ -13073,9 +13073,9 @@ func (s ProcExecTermExprSpecSum) encodeFields(e *jx.Encoder) {
 				s.CommPh.Encode(e)
 			}
 			{
-				e.FieldStart("case_branches")
+				e.FieldStart("cont_exprs")
 				e.ArrStart()
-				for _, elem := range s.CaseBranches {
+				for _, elem := range s.ContExprs {
 					elem.Encode(e)
 				}
 				e.ArrEnd()

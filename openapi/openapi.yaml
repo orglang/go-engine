@@ -1908,9 +1908,9 @@ components:
     Proc.Desc.Type.PlusSpec:
       type: object
       required:
-        - choice_exprs
+        - cont_exprs
       properties:
-        choice_exprs:
+        cont_exprs:
           type: object
           additionalProperties:
             $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
@@ -1934,9 +1934,9 @@ components:
     Proc.Desc.Type.WithSpec:
       type: object
       required:
-        - choice_exprs
+        - cont_exprs
       properties:
-        choice_exprs:
+        cont_exprs:
           type: object
           additionalProperties:
             $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
@@ -1988,11 +1988,11 @@ components:
       type: object
       required:
         - comm_ph
-        - case_branches
+        - cont_exprs
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
-        case_branches:
+        cont_exprs:
           type: array
           items:
             $ref: '#/components/schemas/Proc.Exec.Term.BranchSpec'

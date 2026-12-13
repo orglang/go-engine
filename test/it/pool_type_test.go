@@ -94,9 +94,9 @@ type typeDeclarationSnapshot struct {
 
 type typeSignatureSpec struct {
 	TypeName string             `json:"type_name"`
-	Vars     []typeVariableSpec `json:"vars"`
+	Vars     []typeVariableSpec `json:"type_vars"`
 }
 
 type typeVariableSpec struct {
-	Name string `json:"name"`
+	Name string `json:"var_name"`
 }

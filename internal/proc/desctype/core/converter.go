@@ -95,8 +95,8 @@ func choiceExprKey(kind string, choices []MatchRec) (contkey.ADT, error) {
 	values := make([]choiceContentKey, 0, len(choices))
 	for _, match := range choices {
 		values = append(values, choiceContentKey{
-			Label:  string(match.PatExpr),
-			ExprCK: int64(match.ContExpr.Key()),
+			PatExpr:    string(match.PatExpr),
+			ContExprCK: int64(match.ContExpr.Key()),
 		})
 	}
 	key, _, err := contkey.HashJSON(struct {

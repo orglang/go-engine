@@ -1,7 +1,7 @@
 # Coding Standards
 
 These standards apply to Go source code in this repository. They complement the architecture decisions documented in [ADRs](adr/).
-For identifier naming, prefer established clipped forms (for example, `config` for `configuration`, `repo` for `repository`, and `param` for `parameter`) over full terms when their meaning is clear and unambiguous.
+For identifier naming, prefer established clipped forms (for example, `config` for `configuration`, `repo` for `repository`, `param` for `parameter`, and `ptr` for `pointer`) over full terms when their meaning is clear and unambiguous.
 
 ## Data type design
 

@@ -70,6 +70,10 @@ jobs:
         if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
         run: mise run --task-cache-explain --task-cache-stats deps:install
 
+      - name: Explain task cache keys (debug)
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: mise run --dry-run --task-cache-explain-json deps:install
+
       - name: Show working tree after task (debug)
         if: ${{ always() && env.DIAGNOSTIC_LEVEL == 'debug' }}
         run: git status --short

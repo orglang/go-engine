@@ -36,7 +36,7 @@ func (UnimplementedHandler) CreatePoolExecution(ctx context.Context, req *AnyEva
 // Add a Term Declaration to an existing Pool Description using its expected revision.
 //
 // POST /api/v1/pools/descriptions/{descId}/term-declarations
-func (UnimplementedHandler) CreatePoolTermDeclaration(ctx context.Context, req *PoolCreateTermDeclarationRequest, params CreatePoolTermDeclarationParams) (r *PoolCreateTermDeclarationResponse, _ error) {
+func (UnimplementedHandler) CreatePoolTermDeclaration(ctx context.Context, req *PoolCreateTermDecReq, params CreatePoolTermDeclarationParams) (r *PoolCreateTermDecResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -45,7 +45,7 @@ func (UnimplementedHandler) CreatePoolTermDeclaration(ctx context.Context, req *
 // Create the initial Definition for a Term in an existing Pool Description.
 //
 // POST /api/v1/pools/descriptions/{descId}/term-definitions
-func (UnimplementedHandler) CreatePoolTermDefinition(ctx context.Context, req *PoolCreateTermDefinitionRequest, params CreatePoolTermDefinitionParams) (r *PoolCreateTermDefinitionResponse, _ error) {
+func (UnimplementedHandler) CreatePoolTermDefinition(ctx context.Context, req *PoolCreateTermDefReq, params CreatePoolTermDefinitionParams) (r *PoolCreateTermDefResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -54,7 +54,7 @@ func (UnimplementedHandler) CreatePoolTermDefinition(ctx context.Context, req *P
 // Add a Type Declaration to an existing Pool Description using its expected revision.
 //
 // POST /api/v1/pools/descriptions/{descId}/type-declarations
-func (UnimplementedHandler) CreatePoolTypeDeclaration(ctx context.Context, req *PoolCreateTypeDeclarationRequest, params CreatePoolTypeDeclarationParams) (r *PoolCreateTypeDeclarationResponse, _ error) {
+func (UnimplementedHandler) CreatePoolTypeDeclaration(ctx context.Context, req *PoolCreateTypeDecReq, params CreatePoolTypeDeclarationParams) (r *PoolCreateTypeDecResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -63,7 +63,7 @@ func (UnimplementedHandler) CreatePoolTypeDeclaration(ctx context.Context, req *
 // Add a Type Definition to an existing Pool Description using its expected revision.
 //
 // POST /api/v1/pools/descriptions/{descId}/type-definitions
-func (UnimplementedHandler) CreatePoolTypeDefinition(ctx context.Context, req *PoolCreateTypeDefinitionRequest, params CreatePoolTypeDefinitionParams) (r *PoolCreateTypeDefinitionResponse, _ error) {
+func (UnimplementedHandler) CreatePoolTypeDefinition(ctx context.Context, req *PoolCreateTypeDefReq, params CreatePoolTypeDefinitionParams) (r *PoolCreateTypeDefResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -72,7 +72,7 @@ func (UnimplementedHandler) CreatePoolTypeDefinition(ctx context.Context, req *P
 // Add a Term Declaration to an existing Proc Description using its expected revision.
 //
 // POST /api/v1/procs/descriptions/{descId}/term-declarations
-func (UnimplementedHandler) CreateProcessTermDeclaration(ctx context.Context, req *ProcCreateTermDeclarationRequest, params CreateProcessTermDeclarationParams) (r *ProcCreateTermDeclarationResponse, _ error) {
+func (UnimplementedHandler) CreateProcessTermDeclaration(ctx context.Context, req *ProcCreateTermDecReq, params CreateProcessTermDeclarationParams) (r *ProcCreateTermDecResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -81,7 +81,7 @@ func (UnimplementedHandler) CreateProcessTermDeclaration(ctx context.Context, re
 // Create the initial Definition for a Term in an existing Proc Description.
 //
 // POST /api/v1/procs/descriptions/{descId}/term-definitions
-func (UnimplementedHandler) CreateProcessTermDefinition(ctx context.Context, req *ProcCreateTermDefinitionRequest, params CreateProcessTermDefinitionParams) (r *ProcCreateTermDefinitionResponse, _ error) {
+func (UnimplementedHandler) CreateProcessTermDefinition(ctx context.Context, req *ProcCreateTermDefReq, params CreateProcessTermDefinitionParams) (r *ProcCreateTermDefResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -90,7 +90,7 @@ func (UnimplementedHandler) CreateProcessTermDefinition(ctx context.Context, req
 // Add a Type Declaration to an existing Proc Description using its expected revision.
 //
 // POST /api/v1/procs/descriptions/{descId}/type-declarations
-func (UnimplementedHandler) CreateProcessTypeDeclaration(ctx context.Context, req *ProcCreateTypeDeclarationRequest, params CreateProcessTypeDeclarationParams) (r *ProcCreateTypeDeclarationResponse, _ error) {
+func (UnimplementedHandler) CreateProcessTypeDeclaration(ctx context.Context, req *ProcCreateTypeDecReq, params CreateProcessTypeDeclarationParams) (r *ProcCreateTypeDecResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -99,7 +99,7 @@ func (UnimplementedHandler) CreateProcessTypeDeclaration(ctx context.Context, re
 // Add a Type Definition to an existing Proc Description using its expected revision.
 //
 // POST /api/v1/procs/descriptions/{descId}/type-definitions
-func (UnimplementedHandler) CreateProcessTypeDefinition(ctx context.Context, req *ProcCreateTypeDefinitionRequest, params CreateProcessTypeDefinitionParams) (r *ProcCreateTypeDefinitionResponse, _ error) {
+func (UnimplementedHandler) CreateProcessTypeDefinition(ctx context.Context, req *ProcCreateTypeDefReq, params CreateProcessTypeDefinitionParams) (r *ProcCreateTypeDefResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -108,7 +108,7 @@ func (UnimplementedHandler) CreateProcessTypeDefinition(ctx context.Context, req
 // Atomically edit a Pool Description aggregate using its expected revision.
 //
 // PATCH /api/v1/pools/descriptions
-func (UnimplementedHandler) EditPoolDescription(ctx context.Context, req *PoolEditDescriptionRequest, params EditPoolDescriptionParams) (r *PoolEditDescriptionResponse, _ error) {
+func (UnimplementedHandler) EditPoolDescription(ctx context.Context, req *PoolEditDescReq, params EditPoolDescriptionParams) (r *PoolEditDescResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -117,7 +117,7 @@ func (UnimplementedHandler) EditPoolDescription(ctx context.Context, req *PoolEd
 // Atomically edit a Proc Description aggregate using its expected revision.
 //
 // PATCH /api/v1/processes/descriptions
-func (UnimplementedHandler) EditProcDescription(ctx context.Context, req *ProcEditDescriptionRequest, params EditProcDescriptionParams) (r *ProcEditDescriptionResponse, _ error) {
+func (UnimplementedHandler) EditProcDescription(ctx context.Context, req *ProcEditDescReq, params EditProcDescriptionParams) (r *ProcEditDescResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -250,14 +250,14 @@ func (UnimplementedHandler) ListProcessExecutions(ctx context.Context, params Li
 // ModifyPoolTypeDefinition implements modifyPoolTypeDefinition operation.
 //
 // PATCH /api/v1/pools/types/{id}
-func (UnimplementedHandler) ModifyPoolTypeDefinition(ctx context.Context, req *PoolTypeModifyTypeDefinitionRequest, params ModifyPoolTypeDefinitionParams) (r *PoolTypeDefSnap, _ error) {
+func (UnimplementedHandler) ModifyPoolTypeDefinition(ctx context.Context, req *PoolTypeModifyTypeDefReq, params ModifyPoolTypeDefinitionParams) (r *PoolTypeDefSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
 // ModifyProcessTypeDefinition implements modifyProcessTypeDefinition operation.
 //
 // PATCH /api/v1/processes/types/{id}
-func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req *ProcTypeModifyTypeDefinitionRequest, params ModifyProcessTypeDefinitionParams) (r *ProcTypeDefSnap, _ error) {
+func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req *ProcTypeModifyTypeDefReq, params ModifyProcessTypeDefinitionParams) (r *ProcTypeDefSnap, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

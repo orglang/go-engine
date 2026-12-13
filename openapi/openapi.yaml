@@ -42,13 +42,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.EditDescriptionResponse'
+                $ref: '#/components/schemas/Pool.EditDescResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.EditDescriptionRequest'
+              $ref: '#/components/schemas/Pool.EditDescReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/descriptions/{descId}/term-declarations:
     post:
@@ -72,13 +72,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.CreateTermDeclarationResponse'
+                $ref: '#/components/schemas/Pool.CreateTermDecResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.CreateTermDeclarationRequest'
+              $ref: '#/components/schemas/Pool.CreateTermDecReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/descriptions/{descId}/term-definitions:
     post:
@@ -102,13 +102,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.CreateTermDefinitionResponse'
+                $ref: '#/components/schemas/Pool.CreateTermDefResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.CreateTermDefinitionRequest'
+              $ref: '#/components/schemas/Pool.CreateTermDefReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/descriptions/{descId}/type-declarations:
     post:
@@ -132,13 +132,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.CreateTypeDeclarationResponse'
+                $ref: '#/components/schemas/Pool.CreateTypeDecResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.CreateTypeDeclarationRequest'
+              $ref: '#/components/schemas/Pool.CreateTypeDecReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/descriptions/{descId}/type-definitions:
     post:
@@ -162,13 +162,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.CreateTypeDefinitionResponse'
+                $ref: '#/components/schemas/Pool.CreateTypeDefResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.CreateTypeDefinitionRequest'
+              $ref: '#/components/schemas/Pool.CreateTypeDefReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/executions:
     post:
@@ -250,7 +250,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.Type.ModifyTypeDefinitionRequest'
+              $ref: '#/components/schemas/Pool.Type.ModifyTypeDefReq'
       x-ogen-operation-group: Pool
     get:
       operationId: getPoolTypeDefinition
@@ -437,13 +437,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.EditDescriptionResponse'
+                $ref: '#/components/schemas/Proc.EditDescResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.EditDescriptionRequest'
+              $ref: '#/components/schemas/Proc.EditDescReq'
       x-ogen-operation-group: Process
   /api/v1/processes/executions/{id}:
     get:
@@ -516,7 +516,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.Type.ModifyTypeDefinitionRequest'
+              $ref: '#/components/schemas/Proc.Type.ModifyTypeDefReq'
       x-ogen-operation-group: Process
     get:
       operationId: getProcessTypeDefinition
@@ -678,13 +678,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.CreateTermDeclarationResponse'
+                $ref: '#/components/schemas/Proc.CreateTermDecResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.CreateTermDeclarationRequest'
+              $ref: '#/components/schemas/Proc.CreateTermDecReq'
       x-ogen-operation-group: Process
   /api/v1/procs/descriptions/{descId}/term-definitions:
     post:
@@ -708,13 +708,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.CreateTermDefinitionResponse'
+                $ref: '#/components/schemas/Proc.CreateTermDefResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.CreateTermDefinitionRequest'
+              $ref: '#/components/schemas/Proc.CreateTermDefReq'
       x-ogen-operation-group: Process
   /api/v1/procs/descriptions/{descId}/type-declarations:
     post:
@@ -738,13 +738,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.CreateTypeDeclarationResponse'
+                $ref: '#/components/schemas/Proc.CreateTypeDecResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.CreateTypeDeclarationRequest'
+              $ref: '#/components/schemas/Proc.CreateTypeDecReq'
       x-ogen-operation-group: Process
   /api/v1/procs/descriptions/{descId}/type-definitions:
     post:
@@ -768,13 +768,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.CreateTypeDefinitionResponse'
+                $ref: '#/components/schemas/Proc.CreateTypeDefResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.CreateTypeDefinitionRequest'
+              $ref: '#/components/schemas/Proc.CreateTypeDefReq'
       x-ogen-operation-group: Process
 components:
   schemas:
@@ -961,7 +961,7 @@ components:
         parentIndex:
           type: integer
           format: int32
-    Pool.CreateTermDeclarationRequest:
+    Pool.CreateTermDecReq:
       type: object
       required:
         - term_name
@@ -976,7 +976,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Term.VarSpec'
-    Pool.CreateTermDeclarationResponse:
+    Pool.CreateTermDecResp:
       type: object
       required:
         - term_id
@@ -986,7 +986,7 @@ components:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Pool.CreateTermDefinitionRequest:
+    Pool.CreateTermDefReq:
       type: object
       required:
         - term_name
@@ -996,7 +996,7 @@ components:
           $ref: '#/components/schemas/Any.Symbol'
         spec:
           $ref: '#/components/schemas/Pool.Term.DefSpec'
-    Pool.CreateTermDefinitionResponse:
+    Pool.CreateTermDefResp:
       type: object
       required:
         - term_id
@@ -1006,14 +1006,14 @@ components:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Pool.CreateTypeDeclarationRequest:
+    Pool.CreateTypeDecReq:
       type: object
       required:
         - spec
       properties:
         spec:
           $ref: '#/components/schemas/Pool.Type.SigSpec'
-    Pool.CreateTypeDeclarationResponse:
+    Pool.CreateTypeDecResp:
       type: object
       required:
         - type_id
@@ -1023,14 +1023,14 @@ components:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Pool.CreateTypeDefinitionRequest:
+    Pool.CreateTypeDefReq:
       type: object
       required:
         - spec
       properties:
         spec:
           $ref: '#/components/schemas/Pool.Type.DefSpec'
-    Pool.CreateTypeDefinitionResponse:
+    Pool.CreateTypeDefResp:
       type: object
       required:
         - type_id
@@ -1052,7 +1052,7 @@ components:
           items:
             $ref: '#/components/schemas/Pool.Term.TermSpec'
       description: Pool-specific batch of Type and Term changes.
-    Pool.EditDescriptionRequest:
+    Pool.EditDescReq:
       type: object
       properties:
         decl:
@@ -1060,7 +1060,7 @@ components:
         def:
           $ref: '#/components/schemas/Pool.Desc.DefSpec'
       description: Changes applied atomically to a Pool Description.
-    Pool.EditDescriptionResponse:
+    Pool.EditDescResp:
       type: object
       required:
         - desc_ptr
@@ -1431,7 +1431,7 @@ components:
       properties:
         type_qn:
           $ref: '#/components/schemas/Any.Uniqsym'
-    Pool.Type.ModifyTypeDefinitionRequest:
+    Pool.Type.ModifyTypeDefReq:
       type: object
       required:
         - expr
@@ -1514,14 +1514,14 @@ components:
           items:
             $ref: '#/components/schemas/DiagnosticSpan'
       description: RFC 9457 Problem Details with an optional request-scoped diagnostic trace.
-    ProblemDetailsResponse:
+    ProblemDetailsResp:
       type: object
       required:
         - body
       properties:
         body:
           $ref: '#/components/schemas/ProblemDetails'
-    Proc.CreateTermDeclarationRequest:
+    Proc.CreateTermDecReq:
       type: object
       required:
         - term_name
@@ -1536,7 +1536,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Term.VarSpec'
-    Proc.CreateTermDeclarationResponse:
+    Proc.CreateTermDecResp:
       type: object
       required:
         - term_id
@@ -1546,7 +1546,7 @@ components:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Proc.CreateTermDefinitionRequest:
+    Proc.CreateTermDefReq:
       type: object
       required:
         - term_name
@@ -1556,7 +1556,7 @@ components:
           $ref: '#/components/schemas/Any.Symbol'
         spec:
           $ref: '#/components/schemas/Proc.Term.DefSpec'
-    Proc.CreateTermDefinitionResponse:
+    Proc.CreateTermDefResp:
       type: object
       required:
         - term_id
@@ -1566,14 +1566,14 @@ components:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Proc.CreateTypeDeclarationRequest:
+    Proc.CreateTypeDecReq:
       type: object
       required:
         - spec
       properties:
         spec:
           $ref: '#/components/schemas/Proc.Type.SigSpec'
-    Proc.CreateTypeDeclarationResponse:
+    Proc.CreateTypeDecResp:
       type: object
       required:
         - type_id
@@ -1583,14 +1583,14 @@ components:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Proc.CreateTypeDefinitionRequest:
+    Proc.CreateTypeDefReq:
       type: object
       required:
         - spec
       properties:
         spec:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
-    Proc.CreateTypeDefinitionResponse:
+    Proc.CreateTypeDefResp:
       type: object
       required:
         - type_id
@@ -1612,7 +1612,7 @@ components:
           items:
             $ref: '#/components/schemas/Proc.Term.TermSpec'
       description: Proc-specific batch of Type and Term changes.
-    Proc.EditDescriptionRequest:
+    Proc.EditDescReq:
       type: object
       properties:
         decl:
@@ -1620,7 +1620,7 @@ components:
         def:
           $ref: '#/components/schemas/Proc.Desc.DefSpec'
       description: Changes applied atomically to a Proc Description.
-    Proc.EditDescriptionResponse:
+    Proc.EditDescResp:
       type: object
       required:
         - desc_ptr
@@ -2110,7 +2110,7 @@ components:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
         cont_expr:
           $ref: '#/components/schemas/Proc.Type.ExprSpec'
-    Proc.Type.ModifyTypeDefinitionRequest:
+    Proc.Type.ModifyTypeDefReq:
       type: object
       required:
         - type_expr

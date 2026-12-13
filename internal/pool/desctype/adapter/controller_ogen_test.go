@@ -63,7 +63,7 @@ func TestControllerOgenCreatePoolTypeDeclarationUsesOgenDTO(t *testing.T) {
 	api := &poolTypeAPISpy{createdTypePtr: desctype.TypePtr{RootPtr: rootPtr, TypeID: typeID}}
 	handler := newPoolTypeController(api)
 
-	got, err := handler.CreatePoolTypeDeclaration(context.Background(), &ogenapi.PoolCreateTypeDeclarationRequest{
+	got, err := handler.CreatePoolTypeDeclaration(context.Background(), &ogenapi.PoolCreateTypeDecReq{
 		Spec: ogenapi.PoolTypeSigSpec{
 			TypeName: ogenapi.AnySymbol("Currency"),
 			Vars: []ogenapi.AnyTypeVarSpec{

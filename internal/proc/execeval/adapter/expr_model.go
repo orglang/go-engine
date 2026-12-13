@@ -21,7 +21,7 @@ type ExprSpec struct {
 	Wait  *WaitSpec  `json:"wait,omitempty"`
 	Send  *SendSpec  `json:"send,omitempty"`
 	Recv  *RecvSpec  `json:"recv,omitempty"`
-	Lab   *LabSpec   `json:"lab,omitempty"`
+	Lab   *DataSpec   `json:"lab,omitempty"`
 	Case  *CaseSpec  `json:"case,omitempty"`
 	Fwd   *FwdSpec   `json:"fwd,omitempty"`
 }
@@ -77,7 +77,7 @@ type RecvRec struct {
 	ContES ExprSpec `json:"cont"`
 }
 
-type LabSpec struct {
+type DataSpec struct {
 	X       string   `json:"x"`
 	ValExpr string   `json:"val_expr"`
 	ContES  ExprSpec `json:"cont"`

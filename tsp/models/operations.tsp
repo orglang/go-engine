@@ -58,6 +58,11 @@ model EditProcDescResp {
 model ModifyProcTypeDefReq {
   type_expr: Proc.Desc.Type.ExprSpec;
 }
+model ModifyProcTypeDefResp {
+  type_id: Any.Identity;
+  desc_ptr: Any.Desc.RootPtr;
+  spec: Proc.Type.DefSpec;
+}
 
 // Pool Description operations
 model CreatePoolTypeDeclReq {
@@ -99,5 +104,10 @@ model EditPoolDescResp {
   desc_ptr: Any.Desc.RootPtr;
 }
 model ModifyPoolTypeDefReq {
+  expr: Pool.Desc.Type.ExprSpec;
+}
+model ModifyPoolTypeDefResp {
+  type_id: Any.Identity;
+  desc_ptr: Any.Desc.RootPtr;
   expr: Pool.Desc.Type.ExprSpec;
 }

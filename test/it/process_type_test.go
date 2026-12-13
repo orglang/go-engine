@@ -113,7 +113,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	// A Type Declaration must exist before its Definition and before Terms can reference it.
 	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	createdTypeDec, err := client.CreateProcessTypeDeclaration(t.Context(), &ogen.CreateProcTypeDeclReq{
-		TypeDecl: ogen.ProcTypeSigSpec{TypeName: "Provider", TypeTypeVars: []ogen.AnyTypeVarSpec{}},
+		TypeDecl: ogen.ProcTypeSigSpec{TypeName: "Provider", TypeVars: []ogen.AnyTypeVarSpec{}},
 	}, ogen.CreateProcessTypeDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(1)})
 	require.NoError(t, err)
 	typeDec, err := harness.DecodeJSON[struct {

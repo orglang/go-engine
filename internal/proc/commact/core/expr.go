@@ -148,7 +148,7 @@ type SendRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
 	ValChnlID  identity.ADT
-	DataExprCK  contkey.ADT
+	ValExprCK  contkey.ADT
 	CommID     identity.ADT
 }
 
@@ -170,7 +170,7 @@ func (RecvRec) IsExprRec() {}
 type LabRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
-	DataExprCK  contkey.ADT
+	ValExprCK  contkey.ADT
 	DataExpr    symbol.ADT
 }
 

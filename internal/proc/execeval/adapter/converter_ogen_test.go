@@ -9,14 +9,14 @@ import (
 )
 
 func TestProcessExprFromOgenNestedWait(t *testing.T) {
-	closeExpr := &ogenapi.ProcExecExprSpec{
+	closeExpr := &ogenapi.ProcExecTermExprSpec{
 		OneOf: ogenapi.NewProcExecCloseSpecProcExecExprSpecSum(
-			ogenapi.ProcExecCloseSpec{CommPh: "done"},
+			ogenapi.ProcExecTermCloseSpec{CommPh: "done"},
 		),
 	}
-	input := &ogenapi.ProcExecExprSpec{
+	input := &ogenapi.ProcExecTermExprSpec{
 		OneOf: ogenapi.NewProcExecWaitSpecProcExecExprSpecSum(
-			ogenapi.ProcExecWaitSpec{CommPh: "next", ContExpr: closeExpr},
+			ogenapi.ProcExecTermWaitSpec{CommPh: "next", ContExpr: closeExpr},
 		),
 	}
 
@@ -42,9 +42,9 @@ func TestProcessExprFromOgenNestedWait(t *testing.T) {
 
 func TestProcessExprFromOgenLinkUsesSymbolFields(t *testing.T) {
 	x, y := symbol.New("x"), symbol.New("y")
-	input := &ogenapi.ProcExecExprSpec{
+	input := &ogenapi.ProcExecTermExprSpec{
 		OneOf: ogenapi.NewProcExecLinkSpecProcExecExprSpecSum(
-			ogenapi.ProcExecLinkSpec{
+			ogenapi.ProcExecTermLinkSpec{
 				ProcQn: "example.process",
 				X:      ogenapi.AnySymbol(x),
 				Ys:     []ogenapi.AnySymbol{ogenapi.AnySymbol(y)},
@@ -66,9 +66,9 @@ func TestProcessExprFromOgenLinkUsesSymbolFields(t *testing.T) {
 }
 
 func TestProcessExprFromOgenLinkAcceptsSymbolFields(t *testing.T) {
-	input := &ogenapi.ProcExecExprSpec{
+	input := &ogenapi.ProcExecTermExprSpec{
 		OneOf: ogenapi.NewProcExecLinkSpecProcExecExprSpecSum(
-			ogenapi.ProcExecLinkSpec{ProcQn: "example.process", X: "x", Ys: []ogenapi.AnySymbol{"y"}},
+			ogenapi.ProcExecTermLinkSpec{ProcQn: "example.process", X: "x", Ys: []ogenapi.AnySymbol{"y"}},
 		),
 	}
 

@@ -9,7 +9,7 @@ namespace OrgLang.Pool;
 namespace Desc {
   /** Pool-specific batch of Type and Term changes. */
   model DefSpec {
-    types?: OrgLang.Pool.Type.TypeSpec[];
-    terms?: OrgLang.Pool.Term.TermSpec[];
+    type_specs?: OrgLang.Pool.Type.TypeSpec[];
+    term_specs?: OrgLang.Pool.Term.TermSpec[];
   }
 }

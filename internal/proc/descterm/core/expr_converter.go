@@ -35,15 +35,13 @@ func ConvertSpecToRec(spec ExprSpec) (ExprRec, error) {
 		}
 		return ExprLabRec{key, s.CommChnlPH, s.ValLabQN, c}, nil
 	case ExprCaseSpec:
-		cs := make(map[uniqsym.ADT]ExprRec, len(s.ContExprs))
-		for q, v := range s.ContExprs {
-			c, e := ConvertSpecToRec(v)
-			if e != nil {
-				return nil, e
-			}
-			cs[q] = c
+		matches := make([]MatchRec, len(s.MatchExprs))
+		for i, match := range s.MatchExprs {
+			child, err := ConvertSpecToRec(match.ContExpr)
+			if err != nil { return nil, fmt.Errorf("match_exprs[%d]: %w", i, err) }
+			matches[i] = MatchRec{PatExpr: match.PatExpr, ContExpr: child}
 		}
-		return ExprCaseRec{key, s.CommChnlPH, cs}, nil
+		return ExprCaseRec{key, s.CommChnlPH, matches}, nil
 	case ExprLinkSpec:
 		return ExprLinkRec{key, s.ProcTermQN, s.X, s.Ys}, nil
 	case ExprFwdSpec:
@@ -94,11 +92,11 @@ func ConvertRecToSpec(rec ExprRec) ExprSpec {
 	case ExprLabRec:
 		return ExprLabSpec{r.CommChnlPH, r.ValLabQN, ConvertRecToSpec(r.ContExpr)}
 	case ExprCaseRec:
-		cs := make(map[uniqsym.ADT]ExprSpec, len(r.ContExprs))
-		for q, v := range r.ContExprs {
-			cs[q] = ConvertRecToSpec(v)
+		matches := make([]MatchSpec, len(r.MatchExprs))
+		for i, match := range r.MatchExprs {
+			matches[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)}
 		}
-		return ExprCaseSpec{r.CommChnlPH, cs}
+		return ExprCaseSpec{r.CommChnlPH, matches}
 	case ExprLinkRec:
 		return ExprLinkSpec{r.ProcTermQN, r.X, r.Ys}
 	case ExprFwdRec:

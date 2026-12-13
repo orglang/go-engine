@@ -18,7 +18,7 @@ import (
 func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 	id := identity.New()
 	otherID := identity.New()
-	okLabel := mustUniqsym(t, "labels.ok")
+	okLabel := symbol.New("ok")
 	okPattern := symbol.New("ok")
 	failPattern := symbol.New("fail")
 	processQN := mustUniqsym(t, "process.target")
@@ -27,7 +27,7 @@ func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 		"wait":  descterm.ExprWaitSpec{ContChnlPH: symbol.ADT("next"), ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"send":  descterm.ExprSendSpec{CommChnlPH: symbol.ADT("comm"), ValChnlPH: symbol.ADT("value")},
 		"recv":  descterm.ExprRecvSpec{CommChnlPH: symbol.ADT("comm"), NewChnlPH: symbol.ADT("new"), ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
-		"lab":   descterm.ExprLabSpec{CommChnlPH: symbol.ADT("comm"), ValLabQN: okLabel, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
+		"lab":   descterm.ExprLabSpec{CommChnlPH: symbol.ADT("comm"), ValExpr: okLabel, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"case": descterm.ExprCaseSpec{CommChnlPH: symbol.ADT("comm"), MatchExprs: []descterm.MatchSpec{
 			{PatExpr: okPattern, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("ok")}},
 			{PatExpr: failPattern, ContExpr: descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("fail")}},
@@ -151,11 +151,8 @@ func processExprSpecsEqual(got, want descterm.ExprSpec) bool {
 	return true
 }
 
-func TestPatternExprFromOgenRejectsInvalidSymbol(t *testing.T) {
-	var sum ogenapi.AnyPatternExprSpecSum
-	sum.SetAnyPatternSymbolSpec(ogenapi.AnyPatternSymbolSpec{Value: ogenapi.AnySymbol("not.a.symbol")})
-	dto := ogenapi.AnyPatternExprSpec{OneOf: sum}
-	if err := dto.Validate(); err == nil {
-		t.Fatal("expected invalid pattern expression to be rejected by API validation")
+func TestPatternExprUsesAnySymbolValidation(t *testing.T) {
+	if err := ogenapi.AnySymbol("not.a.symbol").Validate(); err == nil {
+		t.Fatal("expected invalid symbol to be rejected")
 	}
 }

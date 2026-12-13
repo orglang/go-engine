@@ -17,8 +17,8 @@ import "./models/proc/type/decl.tsp";
 import "./models/proc/type.tsp";
 import "./models/proc/type/def.tsp";
 import "./models/proc/term.tsp";
-import "./models/proc/desc/expr.tsp";
-import "./models/proc/exec/expr.tsp";
+import "./models/proc/desc/term/expr.tsp";
+import "./models/proc/exec/term/expr.tsp";
 
 import "./models/proc/term/decl.tsp";
 import "./models/proc/exec/root.tsp";
@@ -28,8 +28,8 @@ import "./models/pool/type/decl.tsp";
 import "./models/pool/type.tsp";
 import "./models/pool/type/def.tsp";
 import "./models/pool/term.tsp";
-import "./models/pool/desc/expr.tsp";
-import "./models/pool/exec/expr.tsp";
+import "./models/pool/desc/term/expr.tsp";
+import "./models/pool/exec/term/expr.tsp";
 
 import "./models/pool/term/decl.tsp";
 import "./models/pool/exec/root.tsp";
@@ -301,7 +301,7 @@ op getProcessTypeDefinition(
 op getProcessDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): Ok<Proc.Desc.ExprSpec>;
+): Ok<Proc.Desc.Term.ExprSpec>;
 /** Extend a process term Definition using the expected Description revision. */
 @patch
 @route("/processes/{id}/definition")
@@ -309,7 +309,7 @@ op getProcessDefinition(
 op extendProcessDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
-  @body extension: Proc.Desc.ExprSpec,
+  @body extension: Proc.Desc.Term.ExprSpec,
 ): Ok<Any.Desc.RootPtr>;
 
 // Pool declarations and executions
@@ -328,7 +328,7 @@ op getPoolAssociatedDeclaration(
 op getPoolDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): Ok<Pool.Desc.ExprSpec>;
+): Ok<Pool.Desc.Term.ExprSpec>;
 /** Extend a pool term Definition using the expected Description revision. */
 @patch
 @route("/pools/{id}/definition")
@@ -336,7 +336,7 @@ op getPoolDefinition(
 op extendPoolDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
-  @body extension: Pool.Desc.ExprSpec,
+  @body extension: Pool.Desc.Term.ExprSpec,
 ): Ok<Any.Desc.RootPtr>;
 /** List execution identities associated with a pool. */
 @get

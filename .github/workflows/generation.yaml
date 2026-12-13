@@ -11,6 +11,7 @@ on:
       - ".mise/tasks/sources.toml"
       - ".mise/conf.d/sources.toml"
       - "internal/app/web/api/**"
+      # Goverter loads these packages while preparing generated sources.
       - "internal/pool/desctype/adapter/controller_ogen.go"
       - "internal/proc/desctype/adapter/controller_ogen.go"
       - "internal/proc/ent/schema/**"

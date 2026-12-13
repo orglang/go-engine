@@ -72,3 +72,55 @@ func TestPoolDescEditInputDecodesIntoOgenModel(t *testing.T) {
 		t.Fatalf("ogen request validation: %v", err)
 	}
 }
+
+
+func TestRewriteOpenAPIComponentRefsOnlyChangesRefValues(t *testing.T) {
+	input := []byte(`{
+		"$ref": "#/components/schemas/Root",
+		"description": "#/components/schemas/Description must remain literal",
+		"examples": ["#/components/schemas/Example"],
+		"properties": {
+			"nested": {
+				"$ref": "#/components/schemas/Nested",
+				"description": "See #/components/schemas/Nested"
+			},
+			"external": {"$ref": "https://example.com/schema.json"}
+		}
+	}`)
+
+	got, err := rewriteOpenAPIComponentRefs(input)
+	if err != nil {
+		t.Fatalf("rewriteOpenAPIComponentRefs() error = %v", err)
+	}
+
+	var schema struct {
+		Ref         string   `json:"$ref"`
+		Description string   `json:"description"`
+		Examples    []string `json:"examples"`
+		Properties  map[string]struct {
+			Ref         string `json:"$ref"`
+			Description string `json:"description"`
+		} `json:"properties"`
+	}
+	if err := json.Unmarshal(got, &schema); err != nil {
+		t.Fatalf("decode rewritten schema: %v", err)
+	}
+	if schema.Ref != "#/$defs/Root" {
+		t.Errorf("root $ref = %q, want #/$defs/Root", schema.Ref)
+	}
+	if schema.Properties["nested"].Ref != "#/$defs/Nested" {
+		t.Errorf("nested $ref = %q, want #/$defs/Nested", schema.Properties["nested"].Ref)
+	}
+	if schema.Properties["external"].Ref != "https://example.com/schema.json" {
+		t.Errorf("external $ref changed unexpectedly: %q", schema.Properties["external"].Ref)
+	}
+	if schema.Description != "#/components/schemas/Description must remain literal" {
+		t.Errorf("description changed unexpectedly: %q", schema.Description)
+	}
+	if schema.Properties["nested"].Description != "See #/components/schemas/Nested" {
+		t.Errorf("nested description changed unexpectedly: %q", schema.Properties["nested"].Description)
+	}
+	if len(schema.Examples) != 1 || schema.Examples[0] != "#/components/schemas/Example" {
+		t.Errorf("examples changed unexpectedly: %#v", schema.Examples)
+	}
+}

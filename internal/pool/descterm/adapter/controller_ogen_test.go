@@ -58,7 +58,7 @@ func TestDefinitionSpecFromOgen(t *testing.T) {
 	}
 }
 
-func TestPoolTermDecSnapToOgen(t *testing.T) {
+func TestPoolTermDeclSnapToOgen(t *testing.T) {
 	termID, descID, assetTypeID, liabilityTypeID := identity.New(), identity.New(), identity.New(), identity.New()
 	assetPH, _ := symbol.ConvertFromString("asset")
 	liabilityPH, _ := symbol.ConvertFromString("liability")

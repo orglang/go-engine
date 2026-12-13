@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"orglang/go-engine/internal/adt/symbol"
+	contkey "orglang/go-engine/internal/adt/contkey/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
@@ -78,5 +79,22 @@ func TestConvertSpecToRecPreservesMatchOrderAndDuplicatePatterns(t *testing.T) {
 	}
 	if first.Key() == second.Key() {
 		t.Fatal("reordered match expressions must have different content keys")
+	}
+}
+
+func TestSumRecSelectsFirstMatchingPattern(t *testing.T) {
+	pattern := symbol.New("same")
+	first := OneRec{ExprCK: contkey.ADT(11)}
+	second := OneRec{ExprCK: contkey.ADT(12)}
+	choices := []MatchRec{
+		{PatExpr: pattern, ContExpr: first},
+		{PatExpr: pattern, ContExpr: second},
+	}
+	label := uniqsym.New(pattern)
+	if got := (PlusRec{Choices: choices}).Next(label); got != first.Key() {
+		t.Fatalf("PlusRec.Next() = %v, want first continuation %v", got, first.Key())
+	}
+	if got := (WithRec{Choices: choices}).Next(label); got != first.Key() {
+		t.Fatalf("WithRec.Next() = %v, want first continuation %v", got, first.Key())
 	}
 }

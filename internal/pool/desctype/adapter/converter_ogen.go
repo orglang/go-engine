@@ -144,7 +144,7 @@ func TypeDefinitionSpecFromOgen(dto ogenapi.PoolTypeDefSpec) (desctype.DefSpec, 
 	if err != nil {
 		return desctype.DefSpec{}, err
 	}
-	expr, err := poolTypeExprFromOgen(dto.Expr)
+	expr, err := poolTypeExprFromOgen(&dto.Expr)
 	if err != nil {
 		return desctype.DefSpec{}, err
 	}

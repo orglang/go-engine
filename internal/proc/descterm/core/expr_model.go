@@ -37,13 +37,13 @@ type ExprRecvSpec struct {
 
 func (ExprRecvSpec) exprSpec() {}
 
-type ExprLabSpec struct {
+type ExprDataSpec struct {
 	CommChnlPH symbol.ADT
 	ValExpr    symbol.ADT
 	ContExpr   ExprSpec
 }
 
-func (ExprLabSpec) exprSpec() {}
+func (ExprDataSpec) exprSpec() {}
 
 type MatchSpec struct {
 	PatExpr  symbol.ADT

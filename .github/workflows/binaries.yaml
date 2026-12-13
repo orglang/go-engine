@@ -53,10 +53,6 @@ jobs:
         if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
         run: git status --short
 
-      - name: Show diff summary before task (debug)
-        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
-        run: git diff --stat
-
       - name: Run Binaries gate (debug)
         if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
         run: mise run --task-cache-explain --task-cache-stats binaries:gate
@@ -64,10 +60,6 @@ jobs:
       - name: Show working tree after task (debug)
         if: ${{ always() && env.DIAGNOSTIC_LEVEL == 'debug' }}
         run: git status --short
-
-      - name: Show diff summary after task (debug)
-        if: ${{ always() && env.DIAGNOSTIC_LEVEL == 'debug' }}
-        run: git diff --stat
 
       - name: Report generated source drift
         if: failure()

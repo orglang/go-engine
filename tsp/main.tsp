@@ -143,7 +143,7 @@ op modifyPoolTypeDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
   @body request: ModifyPoolTypeDefReq,
-): Ok<Pool.Type.DefSnap>;
+): Ok<ModifyPoolTypeDefResp>;
 
 /** Get a Pool Type Declaration and its signature by logical Type identity. */
 @get
@@ -252,7 +252,7 @@ op modifyProcessTypeDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
   @body request: ModifyProcTypeDefReq,
-): Ok<Proc.Type.DefSnap>;
+): Ok<ModifyProcTypeDefResp>;
 
 /** Get a Proc Type Declaration and its signature by logical Type identity. */
 @get

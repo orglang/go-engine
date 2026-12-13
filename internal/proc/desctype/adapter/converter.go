@@ -9,6 +9,7 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
+	"orglang/go-engine/internal/adt/typevar"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
@@ -202,4 +203,12 @@ func TypeDefinitionSpecFromOgen(dto ogenapi.ProcTypeDefSpec) (desctype.DefSpec, 
 		return desctype.DefSpec{}, err
 	}
 	return desctype.DefSpec{TypeName: name, TypeExpr: expr}, nil
+}
+
+func OgenTypeVarToCore(dto ogenapi.AnyTypeVarSpec) (typevar.VarSpec, error) {
+	name, err := symbol.ConvertFromString(string(dto.VarName))
+	if err != nil {
+		return typevar.VarSpec{}, err
+	}
+	return typevar.VarSpec{Name: name}, nil
 }

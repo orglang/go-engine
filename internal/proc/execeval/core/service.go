@@ -25,7 +25,7 @@ import (
 
 type API interface {
 	Take(context.Context, execstep.StepSpec) error
-	RetrieveSnap(context.Context, execroot.RootRef) (EvalSnap, error)
+	RetrieveSnap(context.Context, execroot.RootRef) (EvalVarsSnap, error)
 	ListExecutions(context.Context, identity.ADT) ([]execroot.RootRef, error)
 }
 type service struct {
@@ -44,14 +44,14 @@ func NewService(execEvalRepo Repo, commRepo execcomm.Repo, termRepo descterm.Ter
 	name := slog.String("name", reflect.TypeFor[service]().Name())
 	return &service{execEvalRepo: execEvalRepo, commRepo: commRepo, termRepo: termRepo, decRepo: decRepo, typeRepo: typeRepo, exprRepo: exprRepo, transactor: transactor, log: log.With(name)}
 }
-func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootRef) (EvalSnap, error) {
-	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalVarsSnapRec, error) {
+func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootRef) (EvalVarsSnap, error) {
+	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalVarsSnap, error) {
 		return s.execEvalRepo.GetSnapByRef(txCtx, conn, ref)
 	})
 	if err != nil {
-		return EvalSnap{}, err
+		return EvalVarsSnap{}, err
 	}
-	return EvalSnap{
+	return EvalVarsSnap{
 		RootRef:    rec.RootRef,
 		LinearVars: execvar.IndexValuesByKey(ChnlPH, rec.LinearVars),
 	}, nil

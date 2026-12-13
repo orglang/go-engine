@@ -37,11 +37,11 @@ func CheckSpec(got, want ExprSpec) error {
 		if !ok {
 			return ErrSpecTypeMismatch(got, want)
 		}
-		if len(gotSpec.Choices) != len(wantSpec.Choices) {
-			return fmt.Errorf("choices mismatch: want %v items, got %v items", len(wantSpec.Choices), len(gotSpec.Choices))
+		if len(gotSpec.Matches) != len(wantSpec.Matches) {
+			return fmt.Errorf("matches mismatch: want %v items, got %v items", len(wantSpec.Matches), len(gotSpec.Matches))
 		}
-		for i, wantMatch := range wantSpec.Choices {
-			gotMatch := gotSpec.Choices[i]
+		for i, wantMatch := range wantSpec.Matches {
+			gotMatch := gotSpec.Matches[i]
 			if gotMatch.PatExpr != wantMatch.PatExpr {
 				return fmt.Errorf("pattern mismatch at index %d: want %q, got %q", i, wantMatch.PatExpr, gotMatch.PatExpr)
 			}
@@ -55,11 +55,11 @@ func CheckSpec(got, want ExprSpec) error {
 		if !ok {
 			return ErrSpecTypeMismatch(got, want)
 		}
-		if len(gotSpec.Choices) != len(wantSpec.Choices) {
-			return fmt.Errorf("choices mismatch: want %v items, got %v items", len(wantSpec.Choices), len(gotSpec.Choices))
+		if len(gotSpec.Matches) != len(wantSpec.Matches) {
+			return fmt.Errorf("matches mismatch: want %v items, got %v items", len(wantSpec.Matches), len(gotSpec.Matches))
 		}
-		for i, wantMatch := range wantSpec.Choices {
-			gotMatch := gotSpec.Choices[i]
+		for i, wantMatch := range wantSpec.Matches {
+			gotMatch := gotSpec.Matches[i]
 			if gotMatch.PatExpr != wantMatch.PatExpr {
 				return fmt.Errorf("pattern mismatch at index %d: want %q, got %q", i, wantMatch.PatExpr, gotMatch.PatExpr)
 			}
@@ -107,11 +107,11 @@ func CheckRec(got, want ExprRec) error {
 		if !ok {
 			return ErrSnapTypeMismatch(got, want)
 		}
-		if len(gotRec.Choices) != len(wantRec.Choices) {
-			return fmt.Errorf("choices mismatch: want %v items, got %v items", len(wantRec.Choices), len(gotRec.Choices))
+		if len(gotRec.Matches) != len(wantRec.Matches) {
+			return fmt.Errorf("matches mismatch: want %v items, got %v items", len(wantRec.Matches), len(gotRec.Matches))
 		}
-		for i, wantMatch := range wantRec.Choices {
-			gotMatch := gotRec.Choices[i]
+		for i, wantMatch := range wantRec.Matches {
+			gotMatch := gotRec.Matches[i]
 			if gotMatch.PatExpr != wantMatch.PatExpr {
 				return fmt.Errorf("pattern mismatch at index %d: want %q, got %q", i, wantMatch.PatExpr, gotMatch.PatExpr)
 			}
@@ -125,11 +125,11 @@ func CheckRec(got, want ExprRec) error {
 		if !ok {
 			return ErrSnapTypeMismatch(got, want)
 		}
-		if len(gotRec.Choices) != len(wantRec.Choices) {
-			return fmt.Errorf("choices mismatch: want %v items, got %v items", len(wantRec.Choices), len(gotRec.Choices))
+		if len(gotRec.Matches) != len(wantRec.Matches) {
+			return fmt.Errorf("matches mismatch: want %v items, got %v items", len(wantRec.Matches), len(gotRec.Matches))
 		}
-		for i, wantMatch := range wantRec.Choices {
-			gotMatch := gotRec.Choices[i]
+		for i, wantMatch := range wantRec.Matches {
+			gotMatch := gotRec.Matches[i]
 			if gotMatch.PatExpr != wantMatch.PatExpr {
 				return fmt.Errorf("pattern mismatch at index %d: want %q, got %q", i, wantMatch.PatExpr, gotMatch.PatExpr)
 			}

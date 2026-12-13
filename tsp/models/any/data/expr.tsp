@@ -1,6 +1,6 @@
 import "../identifiers.tsp";
 
-namespace OrgLang.Any.Value;
+namespace OrgLang.Any.Data;
 
 /** Value expression carried by process label operations. */
 union ExprSpec {

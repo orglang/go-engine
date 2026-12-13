@@ -4,7 +4,7 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 )
 
-type choiceContentKey struct {
+type matchContentKey struct {
 	PatExpr    string `json:"pat_expr"`
 	ContExprCK int64  `json:"cont_expr_ck"`
 }
@@ -59,50 +59,50 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		}
 		return LolliRec{ExprCK: key, Val: val, Cont: cont}, nil
 	case WithSpec:
-		conts := make([]MatchRec, len(spec.Choices))
-		for i, match := range spec.Choices {
+		conts := make([]MatchRec, len(spec.Matches))
+		for i, match := range spec.Matches {
 			cont, err := ConvertSpecToRec(match.ContExpr)
 			if err != nil {
 				return nil, err
 			}
 			conts[i] = MatchRec{PatExpr: match.PatExpr, ContExpr: cont}
 		}
-		key, err := choiceExprKey("with", conts)
+		key, err := matchExprKey("with", conts)
 		if err != nil {
 			return nil, err
 		}
-		return WithRec{ExprCK: key, Choices: conts}, nil
+		return WithRec{ExprCK: key, Matches: conts}, nil
 	case PlusSpec:
-		conts := make([]MatchRec, len(spec.Choices))
-		for i, match := range spec.Choices {
+		conts := make([]MatchRec, len(spec.Matches))
+		for i, match := range spec.Matches {
 			cont, err := ConvertSpecToRec(match.ContExpr)
 			if err != nil {
 				return nil, err
 			}
 			conts[i] = MatchRec{PatExpr: match.PatExpr, ContExpr: cont}
 		}
-		key, err := choiceExprKey("plus", conts)
+		key, err := matchExprKey("plus", conts)
 		if err != nil {
 			return nil, err
 		}
-		return PlusRec{ExprCK: key, Choices: conts}, nil
+		return PlusRec{ExprCK: key, Matches: conts}, nil
 	default:
 		panic(ErrUnexpectedExprSpecType(spec))
 	}
 }
 
-func choiceExprKey(kind string, choices []MatchRec) (contkey.ADT, error) {
-	values := make([]choiceContentKey, 0, len(choices))
-	for _, match := range choices {
-		values = append(values, choiceContentKey{
+func matchExprKey(kind string, matches []MatchRec) (contkey.ADT, error) {
+	values := make([]matchContentKey, 0, len(matches))
+	for _, match := range matches {
+		values = append(values, matchContentKey{
 			PatExpr:    string(match.PatExpr),
 			ContExprCK: int64(match.ContExpr.Key()),
 		})
 	}
 	key, _, err := contkey.HashJSON(struct {
 		Kind    string             `json:"kind"`
-		Choices []choiceContentKey `json:"choices"`
-	}{Kind: kind, Choices: values})
+		Matches []matchContentKey `json:"matches"`
+	}{Kind: kind, Matches: values})
 	return key, err
 }
 
@@ -126,17 +126,17 @@ func ConvertRecToSpec(r ExprRec) ExprSpec {
 			Cont: ConvertRecToSpec(rec.Cont),
 		}
 	case WithRec:
-		choices := make([]MatchSpec, len(rec.Choices))
-		for i, match := range rec.Choices {
-			choices[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)}
+		matches := make([]MatchSpec, len(rec.Matches))
+		for i, match := range rec.Matches {
+			matches[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)}
 		}
-		return WithSpec{Choices: choices}
+		return WithSpec{Matches: matches}
 	case PlusRec:
-		choices := make([]MatchSpec, len(rec.Choices))
-		for i, match := range rec.Choices {
-			choices[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)}
+		matches := make([]MatchSpec, len(rec.Matches))
+		for i, match := range rec.Matches {
+			matches[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)}
 		}
-		return PlusSpec{Choices: choices}
+		return PlusSpec{Matches: matches}
 	default:
 		panic(ErrUnexpectedExprRecType(rec))
 	}

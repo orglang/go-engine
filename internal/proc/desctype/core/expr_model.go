@@ -43,14 +43,14 @@ type MatchSpec struct {
 }
 
 type PlusSpec struct {
-	Choices []MatchSpec
+	Matches []MatchSpec
 }
 
 func (PlusSpec) spec() {}
 
 // aka External Choice
 type WithSpec struct {
-	Choices []MatchSpec
+	Matches []MatchSpec
 }
 
 func (WithSpec) spec() {}
@@ -163,7 +163,7 @@ func (LinkRec) Pol() polarity.ADT { return polarity.Zero }
 // aka Internal Choice
 type PlusRec struct {
 	ExprCK  contkey.ADT
-	Choices []MatchRec
+	Matches []MatchRec
 }
 
 func (PlusRec) spec() {}
@@ -171,7 +171,7 @@ func (PlusRec) spec() {}
 func (r PlusRec) Key() contkey.ADT { return r.ExprCK }
 
 func (r PlusRec) Next(pat symbol.ADT) contkey.ADT {
-	for _, match := range r.Choices {
+	for _, match := range r.Matches {
 		if string(match.PatExpr) == string(pat) {
 			return match.ContExpr.Key()
 		}
@@ -184,7 +184,7 @@ func (PlusRec) Pol() polarity.ADT { return polarity.Pos }
 // aka External Choice
 type WithRec struct {
 	ExprCK  contkey.ADT
-	Choices []MatchRec
+	Matches []MatchRec
 }
 
 func (WithRec) spec() {}
@@ -192,7 +192,7 @@ func (WithRec) spec() {}
 func (r WithRec) Key() contkey.ADT { return r.ExprCK }
 
 func (r WithRec) Next(pat symbol.ADT) contkey.ADT {
-	for _, match := range r.Choices {
+	for _, match := range r.Matches {
 		if string(match.PatExpr) == string(pat) {
 			return match.ContExpr.Key()
 		}

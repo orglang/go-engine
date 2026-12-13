@@ -3,7 +3,6 @@ package adapter
 import (
 	"errors"
 	"fmt"
-	"slices"
 
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
@@ -70,13 +69,13 @@ func procTypeExprFromOgen(dto *ogenapi.ProcDescTypeExprSpec) (desctype.ExprSpec,
 		}
 		return desctype.LolliSpec{Val: value, Cont: cont}, nil
 	case ogenapi.ProcDescTypePlusSpecProcDescTypeExprSpecSum:
-		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypePlusSpec.ContExprs)
+		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypePlusSpec.MatchExprs)
 		if err != nil {
 			return nil, err
 		}
 		return desctype.PlusSpec{Choices: choices}, nil
 	case ogenapi.ProcDescTypeWithSpecProcDescTypeExprSpecSum:
-		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypeWithSpec.ContExprs)
+		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypeWithSpec.MatchExprs)
 		if err != nil {
 			return nil, err
 		}
@@ -98,25 +97,14 @@ func procTypeExprFromOgen(dto *ogenapi.ProcDescTypeExprSpec) (desctype.ExprSpec,
 	}
 }
 
-func procTypeChoicesFromOgen(values map[string]ogenapi.ProcDescTypeExprSpec) (map[uniqsym.ADT]desctype.ExprSpec, error) {
-	labels := make([]string, 0, len(values))
-	for label := range values {
-		labels = append(labels, label)
-	}
-	slices.Sort(labels)
-
-	choices := make(map[uniqsym.ADT]desctype.ExprSpec, len(values))
-	for _, labelText := range labels {
-		label, err := uniqsym.ConvertFromString(labelText)
-		if err != nil {
-			return nil, fmt.Errorf("choice %q: %w", labelText, err)
-		}
-		value := values[labelText]
-		expr, err := procTypeExprFromOgen(&value)
-		if err != nil {
-			return nil, fmt.Errorf("choice %q: %w", labelText, err)
-		}
-		choices[label] = expr
+func procTypeChoicesFromOgen(values []ogenapi.ProcDescTypeMatchSpec) ([]desctype.MatchSpec, error) {
+	choices := make([]desctype.MatchSpec, len(values))
+	for i, match := range values {
+		label, err := procPatternFromOgen(match.PatExpr)
+		if err != nil { return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, err) }
+		expr, err := procTypeExprFromOgen(match.ContExpr)
+		if err != nil { return nil, fmt.Errorf("match_exprs[%d].cont_expr: %w", i, err) }
+		choices[i] = desctype.MatchSpec{PatExpr: label, ContExpr: expr}
 	}
 	return choices, nil
 }
@@ -155,13 +143,13 @@ func procTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.ProcDescTypeExprSpec, 
 		if err != nil {
 			return nil, err
 		}
-		sum.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{ContExprs: choices})
+		sum.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{MatchExprs: choices})
 	case desctype.WithSpec:
 		choices, err := procTypeChoicesToOgen(value.Choices)
 		if err != nil {
 			return nil, err
 		}
-		sum.SetProcDescTypeWithSpec(ogenapi.ProcDescTypeWithSpec{ContExprs: choices})
+		sum.SetProcDescTypeWithSpec(ogenapi.ProcDescTypeWithSpec{MatchExprs: choices})
 	case desctype.UpSpec:
 		cont, err := procTypeExprToOgen(value.Cont)
 		if err != nil {
@@ -180,14 +168,14 @@ func procTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.ProcDescTypeExprSpec, 
 	return &ogenapi.ProcDescTypeExprSpec{OneOf: sum}, nil
 }
 
-func procTypeChoicesToOgen(values map[uniqsym.ADT]desctype.ExprSpec) (map[string]ogenapi.ProcDescTypeExprSpec, error) {
-	choices := make(map[string]ogenapi.ProcDescTypeExprSpec, len(values))
-	for label, spec := range values {
-		expr, err := procTypeExprToOgen(spec)
-		if err != nil {
-			return nil, fmt.Errorf("choice %q: %w", uniqsym.ConvertToString(label), err)
-		}
-		choices[uniqsym.ConvertToString(label)] = *expr
+func procTypeChoicesToOgen(values []desctype.MatchSpec) ([]ogenapi.ProcDescTypeMatchSpec, error) {
+	choices := make([]ogenapi.ProcDescTypeMatchSpec, len(values))
+	for i, match := range values {
+		pat, err := procPatternToOgen(match.PatExpr)
+		if err != nil { return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, err) }
+		expr, err := procTypeExprToOgen(match.ContExpr)
+		if err != nil { return nil, fmt.Errorf("match_exprs[%d].cont_expr: %w", i, err) }
+		choices[i] = ogenapi.ProcDescTypeMatchSpec{PatExpr: pat, ContExpr: expr}
 	}
 	return choices, nil
 }
@@ -212,4 +200,22 @@ func OgenTypeVarToCore(dto ogenapi.AnyTypeVarSpec) (typevar.VarSpec, error) {
 		return typevar.VarSpec{}, err
 	}
 	return typevar.VarSpec{Name: name}, nil
+}
+
+
+func procPatternFromOgen(dto ogenapi.AnyPatternExprSpec) (symbol.ADT, error) {
+	switch dto.OneOf.Type {
+	case ogenapi.AnyPatternSymbolSpecAnyPatternExprSpecSum:
+		return symbol.ConvertFromString(string(dto.OneOf.AnyPatternSymbolSpec.Value))
+	default:
+		return "", fmt.Errorf("unsupported pattern expression kind %q", dto.OneOf.Type)
+	}
+}
+
+func procPatternToOgen(pattern symbol.ADT) (ogenapi.AnyPatternExprSpec, error) {
+	value, err := symbol.ConvertFromString(string(pattern))
+	if err != nil { return ogenapi.AnyPatternExprSpec{}, err }
+	var sum ogenapi.AnyPatternExprSpecSum
+	sum.SetAnyPatternSymbolSpec(ogenapi.AnyPatternSymbolSpec{Value: ogenapi.AnySymbol(symbol.ConvertToString(value))})
+	return ogenapi.AnyPatternExprSpec{OneOf: sum}, nil
 }

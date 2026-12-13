@@ -117,34 +117,26 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 		}
 		return desctype.LolliRec{ExprCK: exprCK, Val: val, Cont: cont}, nil
 	case PlusKind:
-		choices := make(map[uniqsym.ADT]desctype.ExprRec, len(st.Spec.Plus))
-		for _, choiceSpec := range st.Spec.Plus {
+		choices := make([]desctype.MatchRec, len(st.Spec.Plus))
+		for i, choiceSpec := range st.Spec.Plus {
 			choice, err := statesToExprRec(states, states[choiceSpec.ContExprCK])
-			if err != nil {
-				return nil, err
-			}
-			label, err := uniqsym.ConvertFromString(choiceSpec.LabQN)
-			if err != nil {
-				return nil, err
-			}
-			choices[label] = choice
+			if err != nil { return nil, err }
+			label, err := symbol.ConvertFromString(choiceSpec.LabQN)
+			if err != nil { return nil, err }
+			choices[i] = desctype.MatchRec{PatExpr: label, ContExpr: choice}
 		}
 		if len(choices) == 0 {
 			return nil, fmt.Errorf("plus expression %d has no choices", st.ExprCK)
 		}
 		return desctype.PlusRec{ExprCK: exprCK, Choices: choices}, nil
 	case WithKind:
-		choices := make(map[uniqsym.ADT]desctype.ExprRec, len(st.Spec.With))
-		for _, choiceSpec := range st.Spec.With {
+		choices := make([]desctype.MatchRec, len(st.Spec.With))
+		for i, choiceSpec := range st.Spec.With {
 			choice, err := statesToExprRec(states, states[choiceSpec.ContExprCK])
-			if err != nil {
-				return nil, err
-			}
-			label, err := uniqsym.ConvertFromString(choiceSpec.LabQN)
-			if err != nil {
-				return nil, err
-			}
-			choices[label] = choice
+			if err != nil { return nil, err }
+			label, err := symbol.ConvertFromString(choiceSpec.LabQN)
+			if err != nil { return nil, err }
+			choices[i] = desctype.MatchRec{PatExpr: label, ContExpr: choice}
 		}
 		if len(choices) == 0 {
 			return nil, fmt.Errorf("with expression %d has no choices", st.ExprCK)
@@ -175,10 +167,10 @@ func statesFromExprRec(fromID int64, r desctype.ExprRec, dto *ExprRec) int64 {
 		dto.States = append(dto.States, State{ExprCK: exprCK, K: LolliKind, SupExprCK: fromID, Spec: ExprSpec{Lolli: &Prod{ValExprCK: val, ContExprCK: cont}}})
 		return exprCK
 	case desctype.PlusRec:
-		var choices []Sum
-		for label, choice := range rec.Choices {
-			cont := statesFromExprRec(exprCK, choice, dto)
-			choices = append(choices, Sum{LabQN: uniqsym.ConvertToString(label), ContExprCK: cont})
+		choices := make([]Sum, len(rec.Choices))
+		for i, match := range rec.Choices {
+			cont := statesFromExprRec(exprCK, match.ContExpr, dto)
+			choices[i] = Sum{LabQN: string(match.PatExpr), ContExprCK: cont}
 		}
 		dto.States = append(dto.States, State{ExprCK: exprCK, K: PlusKind, SupExprCK: fromID, Spec: ExprSpec{Plus: choices}})
 		return exprCK

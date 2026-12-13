@@ -51,16 +51,9 @@ func statesFromExprRec(parent int64, rec descterm.ExprRec, dto *ExprData) int64 
 	case descterm.ExprCaseRec:
 		kind = CaseKind
 		d.CommChnlPH = string(r.CommChnlPH)
-		d.ContExprCKs = make(map[string]int64, len(r.ContExprs))
-		labels := make([]uniqsym.ADT, 0, len(r.ContExprs))
-		for q := range r.ContExprs {
-			labels = append(labels, q)
-		}
-		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
-			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
-		})
-		for _, q := range labels {
-			d.ContExprCKs[uniqsym.ConvertToString(q)] = child(r.ContExprs[q])
+		d.MatchExprs = make([]MatchData, len(r.MatchExprs))
+		for i, match := range r.MatchExprs {
+			d.MatchExprs[i] = MatchData{PatExpr: string(match.PatExpr), ContExprCK: child(match.ContExpr)}
 		}
 	case descterm.ExprLinkRec:
 		kind = LinkKind
@@ -208,19 +201,15 @@ func statesToExprRec(states map[int64]ExprState, st ExprState, visiting, visited
 		if e != nil {
 			return nil, e
 		}
-		cs := make(map[uniqsym.ADT]descterm.ExprRec, len(d.ContExprCKs))
-		for name, ck := range d.ContExprCKs {
-			q, e := uniqsym.ConvertFromString(name)
-			if e != nil {
-				return nil, e
-			}
-			c, e := child(ck)
-			if e != nil {
-				return nil, e
-			}
-			cs[q] = c
+		matches := make([]descterm.MatchRec, len(d.MatchExprs))
+		for i, match := range d.MatchExprs {
+			pat, e := symbol.ConvertFromString(match.PatExpr)
+			if e != nil { return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, e) }
+			cont, e := child(match.ContExprCK)
+			if e != nil { return nil, e }
+			matches[i] = descterm.MatchRec{PatExpr: pat, ContExpr: cont}
 		}
-		return descterm.ExprCaseRec{ExprCK: key, CommChnlPH: x, ContExprs: cs}, nil
+		return descterm.ExprCaseRec{ExprCK: key, CommChnlPH: x, MatchExprs: matches}, nil
 	case LinkKind:
 		q, e := uniqsym.ConvertFromString(d.ProcTermQN)
 		if e != nil {

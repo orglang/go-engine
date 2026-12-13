@@ -94,19 +94,15 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 		if err != nil {
 			return nil, fmt.Errorf("case.comm_ph: %w", err)
 		}
-		branches := make(map[uniqsym.ADT]commact.ExprSpec, len(v.ContExprs))
-		for i, branch := range v.ContExprs {
-			label, err := qn(branch.PatternQn)
-			if err != nil {
-				return nil, fmt.Errorf("case.cont_exprs[%d].pattern_qn: %w", i, err)
-			}
-			next, err := processExprFromOgen(branch.ContExpr)
-			if err != nil {
-				return nil, fmt.Errorf("case.cont_exprs[%d].cont_expr: %w", i, err)
-			}
-			branches[label] = next
+		matches := make([]commact.MatchSpec, len(v.MatchExprs))
+		for i, match := range v.MatchExprs {
+			label, err := processPatternFromOgen(match.PatExpr)
+			if err != nil { return nil, fmt.Errorf("case.match_exprs[%d].pat_expr: %w", i, err) }
+			next, err := processExprFromOgen(match.ContExpr)
+			if err != nil { return nil, fmt.Errorf("case.match_exprs[%d].cont_expr: %w", i, err) }
+			matches[i] = commact.MatchSpec{PatExpr: label, ContExpr: next}
 		}
-		return commact.CaseSpec{CommChnlPH: channel, ContExprs: branches}, nil
+		return commact.CaseSpec{CommChnlPH: channel, MatchExprs: matches}, nil
 	case ogenapi.ProcExecTermLinkSpecProcExecTermExprSpecSum:
 		v := sum.ProcExecTermLinkSpec
 		proc, err := qn(v.ProcQn)
@@ -160,5 +156,15 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 		return commact.CallSpec{NewChnlPH: bind, ProcTermQN: proc, ValChnlPHs: values, ContExpr: next}, nil
 	default:
 		return nil, fmt.Errorf("unsupported process expression kind %q", sum.Type)
+	}
+}
+
+
+func processPatternFromOgen(dto ogenapi.AnyPatternExprSpec) (symbol.ADT, error) {
+	switch dto.OneOf.Type {
+	case ogenapi.AnyPatternSymbolSpecAnyPatternExprSpecSum:
+		return symbol.ConvertFromString(string(dto.OneOf.AnyPatternSymbolSpec.Value))
+	default:
+		return "", fmt.Errorf("unsupported pattern expression kind %q", dto.OneOf.Type)
 	}
 }

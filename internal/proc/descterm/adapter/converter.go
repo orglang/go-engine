@@ -99,19 +99,15 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcDescTermExprSpec) (descterm.ExprSpec
 		if err != nil {
 			return nil, err
 		}
-		branches := make(map[uniqsym.ADT]descterm.ExprSpec, len(v.ContExprs))
-		for label, child := range v.ContExprs {
-			qn, err := uniqsym.ConvertFromString(label)
-			if err != nil {
-				return nil, fmt.Errorf("case label %q: %w", label, err)
-			}
-			converted, err := DefinitionSpecFromOgen(child)
-			if err != nil {
-				return nil, fmt.Errorf("case branch %q: %w", label, err)
-			}
-			branches[qn] = converted
+		matches := make([]descterm.MatchSpec, len(v.MatchExprs))
+		for i, match := range v.MatchExprs {
+			pat, err := patternExprFromOgen(match.PatExpr)
+			if err != nil { return nil, fmt.Errorf("case.match_exprs[%d].pat_expr: %w", i, err) }
+			converted, err := definitionSpecFromOgenPtr(match.ContExpr)
+			if err != nil { return nil, fmt.Errorf("case.match_exprs[%d].cont_expr: %w", i, err) }
+			matches[i] = descterm.MatchSpec{PatExpr: pat, ContExpr: converted}
 		}
-		return descterm.ExprCaseSpec{CommChnlPH: comm, ContExprs: branches}, nil
+		return descterm.ExprCaseSpec{CommChnlPH: comm, MatchExprs: matches}, nil
 	case ogenapi.ProcDescTermLinkSpecProcDescTermExprSpecSum:
 		v := sum.ProcDescTermLinkSpec
 		qn, err := uniqsym.ConvertFromString(string(v.ProcQn))
@@ -253,22 +249,15 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescTermExprSpec, error) {
 		}
 		sum.SetProcDescTermLabSpec(ogenapi.ProcDescTermLabSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ValLabQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ValLabQN)), ContExpr: cont})
 	case descterm.ExprCaseSpec:
-		branches := make(ogenapi.ProcDescTermCaseSpecContExprs, len(v.ContExprs))
-		labels := make([]uniqsym.ADT, 0, len(v.ContExprs))
-		for label := range v.ContExprs {
-			labels = append(labels, label)
+		matches := make([]ogenapi.ProcDescTermMatchSpec, len(v.MatchExprs))
+		for i, match := range v.MatchExprs {
+			pat, err := patternExprToOgen(match.PatExpr)
+			if err != nil { return out, fmt.Errorf("case.match_exprs[%d].pat_expr: %w", i, err) }
+			cont, err := exprToOgen(match.ContExpr)
+			if err != nil { return out, fmt.Errorf("case.match_exprs[%d].cont_expr: %w", i, err) }
+			matches[i] = ogenapi.ProcDescTermMatchSpec{PatExpr: pat, ContExpr: &cont}
 		}
-		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
-			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
-		})
-		for _, label := range labels {
-			converted, err := exprToOgen(v.ContExprs[label])
-			if err != nil {
-				return out, fmt.Errorf("case branch %q: %w", label, err)
-			}
-			branches[uniqsym.ConvertToString(label)] = converted
-		}
-		sum.SetProcDescTermCaseSpec(ogenapi.ProcDescTermCaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExprs: branches})
+		sum.SetProcDescTermCaseSpec(ogenapi.ProcDescTermCaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), MatchExprs: matches})
 	case descterm.ExprLinkSpec:
 		ys := make([]ogenapi.AnySymbol, len(v.Ys))
 		for i, value := range v.Ys {
@@ -318,4 +307,22 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescTermExprSpec, error) {
 	}
 	out.OneOf = sum
 	return out, nil
+}
+
+
+func patternExprFromOgen(dto ogenapi.AnyPatternExprSpec) (symbol.ADT, error) {
+	switch dto.OneOf.Type {
+	case ogenapi.AnyPatternSymbolSpecAnyPatternExprSpecSum:
+		return symbol.ConvertFromString(string(dto.OneOf.AnyPatternSymbolSpec.Value))
+	default:
+		return "", fmt.Errorf("unsupported pattern expression kind %q", dto.OneOf.Type)
+	}
+}
+
+func patternExprToOgen(pattern symbol.ADT) (ogenapi.AnyPatternExprSpec, error) {
+	value, err := symbol.ConvertFromString(string(pattern))
+	if err != nil { return ogenapi.AnyPatternExprSpec{}, err }
+	var sum ogenapi.AnyPatternExprSpecSum
+	sum.SetAnyPatternSymbolSpec(ogenapi.AnyPatternSymbolSpec{Value: ogenapi.AnySymbol(symbol.ConvertToString(value))})
+	return ogenapi.AnyPatternExprSpec{OneOf: sum}, nil
 }

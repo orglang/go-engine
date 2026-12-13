@@ -18,7 +18,7 @@ import (
 	openapispec "orglang/go-engine/openapi"
 )
 
-type descriptionEditInput[T any] struct {
+type descInput[T any] struct {
 	RootRef ogenapi.AnyDescRootRef `json:"root_ref"`
 	Spec    T                      `json:"spec"`
 }
@@ -36,13 +36,13 @@ func (h *Handler) MCPHandler() (http.Handler, error) {
 		Version: "0.0.0",
 	}, nil)
 
-	mcp.AddTool[descriptionEditInput[ogenapi.ProcEditDescriptionRequest], any](server, &mcp.Tool{
+	mcp.AddTool[descInput[ogenapi.ProcEditDescriptionRequest], any](server, &mcp.Tool{
 		Name:        "proc_desc_edit",
 		Description: "Atomically create or edit a Process Description using its expected revision.",
 		InputSchema: procSchema,
 	}, h.procDescEditTool)
 
-	mcp.AddTool[descriptionEditInput[ogenapi.PoolEditDescriptionRequest], any](server, &mcp.Tool{
+	mcp.AddTool[descInput[ogenapi.PoolEditDescriptionRequest], any](server, &mcp.Tool{
 		Name:        "pool_desc_edit",
 		Description: "Atomically create or edit a Pool Description using its expected revision.",
 		InputSchema: poolSchema,
@@ -57,7 +57,7 @@ func (h *Handler) MCPHandler() (http.Handler, error) {
 func (h *Handler) procDescEditTool(
 	ctx context.Context,
 	_ *mcp.CallToolRequest,
-	input descriptionEditInput[ogenapi.ProcEditDescriptionRequest],
+	input descInput[ogenapi.ProcEditDescriptionRequest],
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editProcDescriptionAggregate(ctx, &input.Spec, ogenapi.EditProcDescriptionParams{
@@ -74,7 +74,7 @@ func (h *Handler) procDescEditTool(
 func (h *Handler) poolDescEditTool(
 	ctx context.Context,
 	_ *mcp.CallToolRequest,
-	input descriptionEditInput[ogenapi.PoolEditDescriptionRequest],
+	input descInput[ogenapi.PoolEditDescriptionRequest],
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editPoolDescriptionAggregate(ctx, &input.Spec, ogenapi.EditPoolDescriptionParams{

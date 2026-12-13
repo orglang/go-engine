@@ -38,7 +38,7 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 				A:         identity.ConvertToString(rec.ContChnlID),
 				B:         identity.ConvertToString(rec.ValChnlID),
 				CommID:    commID,
-				ValExprCK: int64(rec.ValExprCK),
+				DataExprCK: int64(rec.DataExprCK),
 			},
 		}, nil
 	case commact.RecvRec:
@@ -62,7 +62,7 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 				X:         symbol.ConvertToString(rec.CommChnlPH),
 				A:         identity.ConvertToString(rec.ContChnlID),
 				DataExpr:   symbol.ConvertToString(rec.DataExpr),
-				ValExprCK: int64(rec.ValExprCK),
+				DataExprCK: int64(rec.DataExprCK),
 			},
 		}, nil
 	case commact.CaseRec:
@@ -168,7 +168,7 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 		if err != nil {
 			return nil, err
 		}
-		return commact.DataRec{CommChnlPH: a, ContChnlID: contID, ValExprCK: contkey.ADT(dto.Data.ValExprCK), DataExpr: label}, nil
+		return commact.DataRec{CommChnlPH: a, ContChnlID: contID, DataExprCK: contkey.ADT(dto.Data.DataExprCK), DataExpr: label}, nil
 	case CaseExpr:
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {

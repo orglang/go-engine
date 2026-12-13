@@ -97,9 +97,13 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 		matches := make([]commact.MatchSpec, len(v.MatchExprs))
 		for i, match := range v.MatchExprs {
 			label, err := processPatternFromOgen(match.PatExpr)
-			if err != nil { return nil, fmt.Errorf("case.match_exprs[%d].pat_expr: %w", i, err) }
+			if err != nil {
+				return nil, fmt.Errorf("case.match_exprs[%d].pat_expr: %w", i, err)
+			}
 			next, err := processExprFromOgen(match.ContExpr)
-			if err != nil { return nil, fmt.Errorf("case.match_exprs[%d].cont_expr: %w", i, err) }
+			if err != nil {
+				return nil, fmt.Errorf("case.match_exprs[%d].cont_expr: %w", i, err)
+			}
 			matches[i] = commact.MatchSpec{PatExpr: label, ContExpr: next}
 		}
 		return commact.CaseSpec{CommChnlPH: channel, MatchExprs: matches}, nil
@@ -158,7 +162,6 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 		return nil, fmt.Errorf("unsupported process expression kind %q", sum.Type)
 	}
 }
-
 
 func processPatternFromOgen(dto ogenapi.AnyPatternExprSpec) (symbol.ADT, error) {
 	switch dto.OneOf.Type {

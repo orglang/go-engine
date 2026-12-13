@@ -202,9 +202,13 @@ func statesToExprRec(states map[int64]ExprState, st ExprState, visiting, visited
 		matches := make([]descterm.MatchRec, len(d.MatchExprs))
 		for i, match := range d.MatchExprs {
 			pat, e := symbol.ConvertFromString(match.PatExpr)
-			if e != nil { return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, e) }
+			if e != nil {
+				return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, e)
+			}
 			cont, e := child(match.ContExprCK)
-			if e != nil { return nil, e }
+			if e != nil {
+				return nil, e
+			}
 			matches[i] = descterm.MatchRec{PatExpr: pat, ContExpr: cont}
 		}
 		return descterm.ExprCaseRec{ExprCK: key, CommChnlPH: x, MatchExprs: matches}, nil

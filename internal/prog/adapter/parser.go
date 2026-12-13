@@ -7,8 +7,8 @@ import (
 	"github.com/alecthomas/participle/v2"
 	"github.com/alecthomas/participle/v2/lexer"
 
-	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/adt/symbol"
+	"orglang/go-engine/internal/adt/uniqsym"
 	pooldesctype "orglang/go-engine/internal/pool/desctype/core"
 	procdesctype "orglang/go-engine/internal/proc/desctype/core"
 	coreprog "orglang/go-engine/internal/prog/core"
@@ -234,9 +234,13 @@ func procExprToCore(ast procExprAST) (procdesctype.ExprSpec, error) {
 		choices := make([]procdesctype.MatchSpec, len(sum.Choices))
 		for i, choice := range sum.Choices {
 			label, err := symbol.ConvertFromString(choice.Label)
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			cont, err := procExprToCore(choice.Cont)
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			choices[i] = procdesctype.MatchSpec{PatExpr: label, ContExpr: cont}
 		}
 		if ast.Kind == "plus" {

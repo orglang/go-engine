@@ -64,13 +64,15 @@ func (s LabSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 }
 func (s CaseSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 	type matchKey struct {
-		PatExpr string `json:"pat_expr"`
-		ContExprCK int64 `json:"cont_expr_ck"`
+		PatExpr    string `json:"pat_expr"`
+		ContExprCK int64  `json:"cont_expr_ck"`
 	}
 	matches := make([]matchKey, len(s.MatchExprs))
 	for i, match := range s.MatchExprs {
 		ck, err := childExprContentKey(match.ContExpr)
-		if err != nil { return fmt.Errorf("case.match_exprs[%d]: %w", i, err) }
+		if err != nil {
+			return fmt.Errorf("case.match_exprs[%d]: %w", i, err)
+		}
 		matches[i] = matchKey{PatExpr: string(match.PatExpr), ContExprCK: ck}
 	}
 	return marshalTaggedSpec(enc, "case", map[string]any{"comm_chnl_ph": string(s.CommChnlPH), "match_exprs": matches})

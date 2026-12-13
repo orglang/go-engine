@@ -181,6 +181,78 @@ func (s *AnyImpVarSpec) SetAliasName(val AnySymbol) {
 	s.AliasName = val
 }
 
+// Pattern expression accepted by process matches.
+// Ref: #/components/schemas/Any.Pattern.ExprSpec
+type AnyPatternExprSpec struct {
+	OneOf AnyPatternExprSpecSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *AnyPatternExprSpec) GetOneOf() AnyPatternExprSpecSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *AnyPatternExprSpec) SetOneOf(val AnyPatternExprSpecSum) {
+	s.OneOf = val
+}
+
+// AnyPatternExprSpecSum represents sum type.
+type AnyPatternExprSpecSum struct {
+	// Type selects the active sum variant, switch on this field.
+	Type                 AnyPatternExprSpecSumType
+	AnyPatternSymbolSpec AnyPatternSymbolSpec
+}
+
+// AnyPatternExprSpecSumType is oneOf type of AnyPatternExprSpecSum.
+type AnyPatternExprSpecSumType string
+
+// Possible values for AnyPatternExprSpecSumType.
+const (
+	AnyPatternSymbolSpecAnyPatternExprSpecSum AnyPatternExprSpecSumType = "symbol"
+)
+
+// IsAnyPatternSymbolSpec reports whether AnyPatternExprSpecSum is AnyPatternSymbolSpec.
+func (s AnyPatternExprSpecSum) IsAnyPatternSymbolSpec() bool {
+	return s.Type == AnyPatternSymbolSpecAnyPatternExprSpecSum
+}
+
+// SetAnyPatternSymbolSpec sets AnyPatternExprSpecSum to AnyPatternSymbolSpec.
+func (s *AnyPatternExprSpecSum) SetAnyPatternSymbolSpec(v AnyPatternSymbolSpec) {
+	s.Type = AnyPatternSymbolSpecAnyPatternExprSpecSum
+	s.AnyPatternSymbolSpec = v
+}
+
+// GetAnyPatternSymbolSpec returns AnyPatternSymbolSpec and true boolean if AnyPatternExprSpecSum is AnyPatternSymbolSpec.
+func (s AnyPatternExprSpecSum) GetAnyPatternSymbolSpec() (v AnyPatternSymbolSpec, ok bool) {
+	if !s.IsAnyPatternSymbolSpec() {
+		return v, false
+	}
+	return s.AnyPatternSymbolSpec, true
+}
+
+// NewAnyPatternSymbolSpecAnyPatternExprSpecSum returns new AnyPatternExprSpecSum from AnyPatternSymbolSpec.
+func NewAnyPatternSymbolSpecAnyPatternExprSpecSum(v AnyPatternSymbolSpec) AnyPatternExprSpecSum {
+	var s AnyPatternExprSpecSum
+	s.SetAnyPatternSymbolSpec(v)
+	return s
+}
+
+// Ref: #/components/schemas/Any.Pattern.SymbolSpec
+type AnyPatternSymbolSpec struct {
+	Value AnySymbol `json:"value"`
+}
+
+// GetValue returns the value of Value.
+func (s *AnyPatternSymbolSpec) GetValue() AnySymbol {
+	return s.Value
+}
+
+// SetValue sets the value of Value.
+func (s *AnyPatternSymbolSpec) SetValue(val AnySymbol) {
+	s.Value = val
+}
+
 type AnyRevnum int64
 
 type AnySymbol string
@@ -3224,8 +3296,8 @@ func (s *ProcDescTermCallSpec) SetContExpr(val *ProcDescTermExprSpec) {
 
 // Ref: #/components/schemas/Proc.Desc.Term.CaseSpec
 type ProcDescTermCaseSpec struct {
-	CommPh    AnySymbol                     `json:"comm_ph"`
-	ContExprs ProcDescTermCaseSpecContExprs `json:"cont_exprs"`
+	CommPh     AnySymbol               `json:"comm_ph"`
+	MatchExprs []ProcDescTermMatchSpec `json:"match_exprs"`
 }
 
 // GetCommPh returns the value of CommPh.
@@ -3233,9 +3305,9 @@ func (s *ProcDescTermCaseSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
-// GetContExprs returns the value of ContExprs.
-func (s *ProcDescTermCaseSpec) GetContExprs() ProcDescTermCaseSpecContExprs {
-	return s.ContExprs
+// GetMatchExprs returns the value of MatchExprs.
+func (s *ProcDescTermCaseSpec) GetMatchExprs() []ProcDescTermMatchSpec {
+	return s.MatchExprs
 }
 
 // SetCommPh sets the value of CommPh.
@@ -3243,20 +3315,9 @@ func (s *ProcDescTermCaseSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
-// SetContExprs sets the value of ContExprs.
-func (s *ProcDescTermCaseSpec) SetContExprs(val ProcDescTermCaseSpecContExprs) {
-	s.ContExprs = val
-}
-
-type ProcDescTermCaseSpecContExprs map[string]ProcDescTermExprSpec
-
-func (s *ProcDescTermCaseSpecContExprs) init() ProcDescTermCaseSpecContExprs {
-	m := *s
-	if m == nil {
-		m = map[string]ProcDescTermExprSpec{}
-		*s = m
-	}
-	return m
+// SetMatchExprs sets the value of MatchExprs.
+func (s *ProcDescTermCaseSpec) SetMatchExprs(val []ProcDescTermMatchSpec) {
+	s.MatchExprs = val
 }
 
 // Ref: #/components/schemas/Proc.Desc.Term.CloseSpec
@@ -3810,6 +3871,32 @@ func (s *ProcDescTermLinkSpec) SetYs(val []AnySymbol) {
 	s.Ys = val
 }
 
+// Ref: #/components/schemas/Proc.Desc.Term.MatchSpec
+type ProcDescTermMatchSpec struct {
+	PatExpr  AnyPatternExprSpec    `json:"pat_expr"`
+	ContExpr *ProcDescTermExprSpec `json:"cont_expr"`
+}
+
+// GetPatExpr returns the value of PatExpr.
+func (s *ProcDescTermMatchSpec) GetPatExpr() AnyPatternExprSpec {
+	return s.PatExpr
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTermMatchSpec) GetContExpr() *ProcDescTermExprSpec {
+	return s.ContExpr
+}
+
+// SetPatExpr sets the value of PatExpr.
+func (s *ProcDescTermMatchSpec) SetPatExpr(val AnyPatternExprSpec) {
+	s.PatExpr = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTermMatchSpec) SetContExpr(val *ProcDescTermExprSpec) {
+	s.ContExpr = val
+}
+
 // Ref: #/components/schemas/Proc.Desc.Term.RecvSpec
 type ProcDescTermRecvSpec struct {
 	CommPh   AnySymbol             `json:"comm_ph"`
@@ -4272,33 +4359,48 @@ func (s *ProcDescTypeLolliSpec) SetContExpr(val *ProcDescTypeExprSpec) {
 	s.ContExpr = val
 }
 
+// Ref: #/components/schemas/Proc.Desc.Type.MatchSpec
+type ProcDescTypeMatchSpec struct {
+	PatExpr  AnyPatternExprSpec    `json:"pat_expr"`
+	ContExpr *ProcDescTypeExprSpec `json:"cont_expr"`
+}
+
+// GetPatExpr returns the value of PatExpr.
+func (s *ProcDescTypeMatchSpec) GetPatExpr() AnyPatternExprSpec {
+	return s.PatExpr
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcDescTypeMatchSpec) GetContExpr() *ProcDescTypeExprSpec {
+	return s.ContExpr
+}
+
+// SetPatExpr sets the value of PatExpr.
+func (s *ProcDescTypeMatchSpec) SetPatExpr(val AnyPatternExprSpec) {
+	s.PatExpr = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcDescTypeMatchSpec) SetContExpr(val *ProcDescTypeExprSpec) {
+	s.ContExpr = val
+}
+
 // Ref: #/components/schemas/Proc.Desc.Type.OneSpec
 type ProcDescTypeOneSpec struct{}
 
 // Ref: #/components/schemas/Proc.Desc.Type.PlusSpec
 type ProcDescTypePlusSpec struct {
-	ContExprs ProcDescTypePlusSpecContExprs `json:"cont_exprs"`
+	MatchExprs []ProcDescTypeMatchSpec `json:"match_exprs"`
 }
 
-// GetContExprs returns the value of ContExprs.
-func (s *ProcDescTypePlusSpec) GetContExprs() ProcDescTypePlusSpecContExprs {
-	return s.ContExprs
+// GetMatchExprs returns the value of MatchExprs.
+func (s *ProcDescTypePlusSpec) GetMatchExprs() []ProcDescTypeMatchSpec {
+	return s.MatchExprs
 }
 
-// SetContExprs sets the value of ContExprs.
-func (s *ProcDescTypePlusSpec) SetContExprs(val ProcDescTypePlusSpecContExprs) {
-	s.ContExprs = val
-}
-
-type ProcDescTypePlusSpecContExprs map[string]ProcDescTypeExprSpec
-
-func (s *ProcDescTypePlusSpecContExprs) init() ProcDescTypePlusSpecContExprs {
-	m := *s
-	if m == nil {
-		m = map[string]ProcDescTypeExprSpec{}
-		*s = m
-	}
-	return m
+// SetMatchExprs sets the value of MatchExprs.
+func (s *ProcDescTypePlusSpec) SetMatchExprs(val []ProcDescTypeMatchSpec) {
+	s.MatchExprs = val
 }
 
 // Ref: #/components/schemas/Proc.Desc.Type.TensorSpec
@@ -4344,28 +4446,17 @@ func (s *ProcDescTypeUpSpec) SetContExpr(val *ProcDescTypeExprSpec) {
 
 // Ref: #/components/schemas/Proc.Desc.Type.WithSpec
 type ProcDescTypeWithSpec struct {
-	ContExprs ProcDescTypeWithSpecContExprs `json:"cont_exprs"`
+	MatchExprs []ProcDescTypeMatchSpec `json:"match_exprs"`
 }
 
-// GetContExprs returns the value of ContExprs.
-func (s *ProcDescTypeWithSpec) GetContExprs() ProcDescTypeWithSpecContExprs {
-	return s.ContExprs
+// GetMatchExprs returns the value of MatchExprs.
+func (s *ProcDescTypeWithSpec) GetMatchExprs() []ProcDescTypeMatchSpec {
+	return s.MatchExprs
 }
 
-// SetContExprs sets the value of ContExprs.
-func (s *ProcDescTypeWithSpec) SetContExprs(val ProcDescTypeWithSpecContExprs) {
-	s.ContExprs = val
-}
-
-type ProcDescTypeWithSpecContExprs map[string]ProcDescTypeExprSpec
-
-func (s *ProcDescTypeWithSpecContExprs) init() ProcDescTypeWithSpecContExprs {
-	m := *s
-	if m == nil {
-		m = map[string]ProcDescTypeExprSpec{}
-		*s = m
-	}
-	return m
+// SetMatchExprs sets the value of MatchExprs.
+func (s *ProcDescTypeWithSpec) SetMatchExprs(val []ProcDescTypeMatchSpec) {
+	s.MatchExprs = val
 }
 
 // Execution aggregate snapshot.
@@ -4398,32 +4489,6 @@ func (s *ProcExecStepSpec) GetProcExpr() *ProcExecTermExprSpec {
 // SetProcExpr sets the value of ProcExpr.
 func (s *ProcExecStepSpec) SetProcExpr(val *ProcExecTermExprSpec) {
 	s.ProcExpr = val
-}
-
-// Ref: #/components/schemas/Proc.Exec.Term.BranchSpec
-type ProcExecTermBranchSpec struct {
-	PatternQn AnyUniqsym            `json:"pattern_qn"`
-	ContExpr  *ProcExecTermExprSpec `json:"cont_expr"`
-}
-
-// GetPatternQn returns the value of PatternQn.
-func (s *ProcExecTermBranchSpec) GetPatternQn() AnyUniqsym {
-	return s.PatternQn
-}
-
-// GetContExpr returns the value of ContExpr.
-func (s *ProcExecTermBranchSpec) GetContExpr() *ProcExecTermExprSpec {
-	return s.ContExpr
-}
-
-// SetPatternQn sets the value of PatternQn.
-func (s *ProcExecTermBranchSpec) SetPatternQn(val AnyUniqsym) {
-	s.PatternQn = val
-}
-
-// SetContExpr sets the value of ContExpr.
-func (s *ProcExecTermBranchSpec) SetContExpr(val *ProcExecTermExprSpec) {
-	s.ContExpr = val
 }
 
 // Ref: #/components/schemas/Proc.Exec.Term.CallSpec
@@ -4476,8 +4541,8 @@ func (s *ProcExecTermCallSpec) SetContExpr(val *ProcExecTermExprSpec) {
 
 // Ref: #/components/schemas/Proc.Exec.Term.CaseSpec
 type ProcExecTermCaseSpec struct {
-	CommPh    AnySymbol                `json:"comm_ph"`
-	ContExprs []ProcExecTermBranchSpec `json:"cont_exprs"`
+	CommPh     AnySymbol               `json:"comm_ph"`
+	MatchExprs []ProcExecTermMatchSpec `json:"match_exprs"`
 }
 
 // GetCommPh returns the value of CommPh.
@@ -4485,9 +4550,9 @@ func (s *ProcExecTermCaseSpec) GetCommPh() AnySymbol {
 	return s.CommPh
 }
 
-// GetContExprs returns the value of ContExprs.
-func (s *ProcExecTermCaseSpec) GetContExprs() []ProcExecTermBranchSpec {
-	return s.ContExprs
+// GetMatchExprs returns the value of MatchExprs.
+func (s *ProcExecTermCaseSpec) GetMatchExprs() []ProcExecTermMatchSpec {
+	return s.MatchExprs
 }
 
 // SetCommPh sets the value of CommPh.
@@ -4495,9 +4560,9 @@ func (s *ProcExecTermCaseSpec) SetCommPh(val AnySymbol) {
 	s.CommPh = val
 }
 
-// SetContExprs sets the value of ContExprs.
-func (s *ProcExecTermCaseSpec) SetContExprs(val []ProcExecTermBranchSpec) {
-	s.ContExprs = val
+// SetMatchExprs sets the value of MatchExprs.
+func (s *ProcExecTermCaseSpec) SetMatchExprs(val []ProcExecTermMatchSpec) {
+	s.MatchExprs = val
 }
 
 // Ref: #/components/schemas/Proc.Exec.Term.CloseSpec
@@ -4884,6 +4949,32 @@ func (s *ProcExecTermLinkSpec) SetX(val AnySymbol) {
 // SetYs sets the value of Ys.
 func (s *ProcExecTermLinkSpec) SetYs(val []AnySymbol) {
 	s.Ys = val
+}
+
+// Ref: #/components/schemas/Proc.Exec.Term.MatchSpec
+type ProcExecTermMatchSpec struct {
+	PatExpr  AnyPatternExprSpec    `json:"pat_expr"`
+	ContExpr *ProcExecTermExprSpec `json:"cont_expr"`
+}
+
+// GetPatExpr returns the value of PatExpr.
+func (s *ProcExecTermMatchSpec) GetPatExpr() AnyPatternExprSpec {
+	return s.PatExpr
+}
+
+// GetContExpr returns the value of ContExpr.
+func (s *ProcExecTermMatchSpec) GetContExpr() *ProcExecTermExprSpec {
+	return s.ContExpr
+}
+
+// SetPatExpr sets the value of PatExpr.
+func (s *ProcExecTermMatchSpec) SetPatExpr(val AnyPatternExprSpec) {
+	s.PatExpr = val
+}
+
+// SetContExpr sets the value of ContExpr.
+func (s *ProcExecTermMatchSpec) SetContExpr(val *ProcExecTermExprSpec) {
+	s.ContExpr = val
 }
 
 // Ref: #/components/schemas/Proc.Exec.Term.RecvSpec

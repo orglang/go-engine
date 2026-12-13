@@ -30,11 +30,11 @@ type VarRec interface {
 }
 
 type LinearRec struct {
-	RootRef execroot.RootRef
-	CommID  identity.ADT
-	ChnlID  identity.ADT
-	ChnlPH  symbol.ADT
-	ChnlSide  side
+	RootRef  execroot.RootRef
+	CommID   identity.ADT
+	ChnlID   identity.ADT
+	ChnlPH   symbol.ADT
+	ChnlSide side
 
 	// Ссылка на выражение описания (aka текущий тип канала).
 	//
@@ -55,11 +55,11 @@ func (r LinearRec) GetChnlPH() symbol.ADT { return r.ChnlPH }
 func (r LinearRec) GetExprCK() contkey.ADT { return r.ExprCK }
 
 type StructRec struct {
-	RootRef execroot.RootRef
-	CommID  identity.ADT
-	ChnlID  identity.ADT
-	ChnlPH  symbol.ADT
-	ChnlSide  side
+	RootRef  execroot.RootRef
+	CommID   identity.ADT
+	ChnlID   identity.ADT
+	ChnlPH   symbol.ADT
+	ChnlSide side
 
 	// Ссылка на выражение описания (aka текущий тип канала).
 	//

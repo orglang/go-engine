@@ -22,8 +22,12 @@ func validateExprSpec(spec ExprSpec) error {
 		return validateExprSpec(s.ContExpr)
 	case CaseSpec:
 		for i, match := range s.MatchExprs {
-			if _, err := symbol.ConvertFromString(string(match.PatExpr)); err != nil { return fmt.Errorf("case.match_exprs[%d].pat_expr: %w", i, err) }
-			if err := validateExprSpec(match.ContExpr); err != nil { return fmt.Errorf("case.match_exprs[%d].cont_expr: %w", i, err) }
+			if _, err := symbol.ConvertFromString(string(match.PatExpr)); err != nil {
+				return fmt.Errorf("case.match_exprs[%d].pat_expr: %w", i, err)
+			}
+			if err := validateExprSpec(match.ContExpr); err != nil {
+				return fmt.Errorf("case.match_exprs[%d].cont_expr: %w", i, err)
+			}
 		}
 		return nil
 	case CallSpec:

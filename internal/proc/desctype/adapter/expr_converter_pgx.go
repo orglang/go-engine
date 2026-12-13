@@ -121,9 +121,13 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 		choices := make([]desctype.MatchRec, len(st.Spec.Plus))
 		for i, choiceSpec := range st.Spec.Plus {
 			choice, err := statesToExprRec(states, states[choiceSpec.ContExprCK])
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			label, err := symbol.ConvertFromString(choiceSpec.LabQN)
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			choices[i] = desctype.MatchRec{PatExpr: label, ContExpr: choice}
 		}
 		if len(choices) == 0 {
@@ -134,9 +138,13 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 		choices := make([]desctype.MatchRec, len(st.Spec.With))
 		for i, choiceSpec := range st.Spec.With {
 			choice, err := statesToExprRec(states, states[choiceSpec.ContExprCK])
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			label, err := symbol.ConvertFromString(choiceSpec.LabQN)
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			choices[i] = desctype.MatchRec{PatExpr: label, ContExpr: choice}
 		}
 		if len(choices) == 0 {

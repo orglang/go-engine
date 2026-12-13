@@ -101,9 +101,13 @@ func procTypeChoicesFromOgen(values []ogenapi.ProcDescTypeMatchSpec) ([]desctype
 	choices := make([]desctype.MatchSpec, len(values))
 	for i, match := range values {
 		label, err := procPatternFromOgen(match.PatExpr)
-		if err != nil { return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, err) }
+		if err != nil {
+			return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, err)
+		}
 		expr, err := procTypeExprFromOgen(match.ContExpr)
-		if err != nil { return nil, fmt.Errorf("match_exprs[%d].cont_expr: %w", i, err) }
+		if err != nil {
+			return nil, fmt.Errorf("match_exprs[%d].cont_expr: %w", i, err)
+		}
 		choices[i] = desctype.MatchSpec{PatExpr: label, ContExpr: expr}
 	}
 	return choices, nil
@@ -172,9 +176,13 @@ func procTypeChoicesToOgen(values []desctype.MatchSpec) ([]ogenapi.ProcDescTypeM
 	choices := make([]ogenapi.ProcDescTypeMatchSpec, len(values))
 	for i, match := range values {
 		pat, err := procPatternToOgen(match.PatExpr)
-		if err != nil { return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, err) }
+		if err != nil {
+			return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, err)
+		}
 		expr, err := procTypeExprToOgen(match.ContExpr)
-		if err != nil { return nil, fmt.Errorf("match_exprs[%d].cont_expr: %w", i, err) }
+		if err != nil {
+			return nil, fmt.Errorf("match_exprs[%d].cont_expr: %w", i, err)
+		}
 		choices[i] = ogenapi.ProcDescTypeMatchSpec{PatExpr: pat, ContExpr: expr}
 	}
 	return choices, nil
@@ -202,7 +210,6 @@ func OgenTypeVarToCore(dto ogenapi.AnyTypeVarSpec) (typevar.VarSpec, error) {
 	return typevar.VarSpec{Name: name}, nil
 }
 
-
 func procPatternFromOgen(dto ogenapi.AnyPatternExprSpec) (symbol.ADT, error) {
 	switch dto.OneOf.Type {
 	case ogenapi.AnyPatternSymbolSpecAnyPatternExprSpecSum:
@@ -214,7 +221,9 @@ func procPatternFromOgen(dto ogenapi.AnyPatternExprSpec) (symbol.ADT, error) {
 
 func procPatternToOgen(pattern symbol.ADT) (ogenapi.AnyPatternExprSpec, error) {
 	value, err := symbol.ConvertFromString(string(pattern))
-	if err != nil { return ogenapi.AnyPatternExprSpec{}, err }
+	if err != nil {
+		return ogenapi.AnyPatternExprSpec{}, err
+	}
 	var sum ogenapi.AnyPatternExprSpecSum
 	sum.SetAnyPatternSymbolSpec(ogenapi.AnyPatternSymbolSpec{Value: ogenapi.AnySymbol(symbol.ConvertToString(value))})
 	return ogenapi.AnyPatternExprSpec{OneOf: sum}, nil

@@ -3,8 +3,8 @@ package core
 import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	polarity "orglang/go-engine/internal/adt/polarity/core"
-	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/adt/symbol"
+	"orglang/go-engine/internal/adt/uniqsym"
 )
 
 type ExprSpec interface {
@@ -171,7 +171,11 @@ func (PlusRec) spec() {}
 func (r PlusRec) Key() contkey.ADT { return r.ExprCK }
 
 func (r PlusRec) Next(pat uniqsym.ADT) contkey.ADT {
-	for _, match := range r.Choices { if string(match.PatExpr) == uniqsym.ConvertToString(pat) { return match.ContExpr.Key() } }
+	for _, match := range r.Choices {
+		if string(match.PatExpr) == uniqsym.ConvertToString(pat) {
+			return match.ContExpr.Key()
+		}
+	}
 	return contkey.Zero
 }
 
@@ -188,7 +192,11 @@ func (WithRec) spec() {}
 func (r WithRec) Key() contkey.ADT { return r.ExprCK }
 
 func (r WithRec) Next(pat uniqsym.ADT) contkey.ADT {
-	for _, match := range r.Choices { if string(match.PatExpr) == uniqsym.ConvertToString(pat) { return match.ContExpr.Key() } }
+	for _, match := range r.Choices {
+		if string(match.PatExpr) == uniqsym.ConvertToString(pat) {
+			return match.ContExpr.Key()
+		}
+	}
 	return contkey.Zero
 }
 

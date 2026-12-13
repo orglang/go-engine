@@ -70,14 +70,16 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 		matches := make([]MatchRec, len(rec.MatchExprs))
 		for i, match := range rec.MatchExprs {
 			dto, err := dataFromExprSpec(match.ContExpr)
-			if err != nil { return ExprRec{}, err }
+			if err != nil {
+				return ExprRec{}, err
+			}
 			matches[i] = MatchRec{PatExpr: string(match.PatExpr), ContES: dto}
 		}
 		return ExprRec{
 			K: CaseExpr,
 			Case: &CaseRec{
-				X:        symbol.ConvertToString(rec.CommChnlPH),
-				A:        identity.ConvertToString(rec.ContChnlID),
+				X:          symbol.ConvertToString(rec.CommChnlPH),
+				A:          identity.ConvertToString(rec.ContChnlID),
 				MatchExprs: matches,
 			},
 		}, nil
@@ -180,9 +182,13 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 		matches := make([]commact.MatchSpec, len(dto.Case.MatchExprs))
 		for i, match := range dto.Case.MatchExprs {
 			cont, err := dataToExprSpec(match.ContES)
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			label, err := symbol.ConvertFromString(match.PatExpr)
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			matches[i] = commact.MatchSpec{PatExpr: label, ContExpr: cont}
 		}
 		return commact.CaseRec{CommChnlPH: x, ContChnlID: contID, MatchExprs: matches}, nil
@@ -258,13 +264,15 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 		matches := make([]MatchSpec, len(spec.MatchExprs))
 		for i, match := range spec.MatchExprs {
 			dto, err := dataFromExprSpec(match.ContExpr)
-			if err != nil { return ExprSpec{}, err }
+			if err != nil {
+				return ExprSpec{}, err
+			}
 			matches[i] = MatchSpec{PatExpr: string(match.PatExpr), ContES: dto}
 		}
 		return ExprSpec{
 			K: CaseExpr,
 			Case: &CaseSpec{
-				X:        symbol.ConvertToString(spec.CommChnlPH),
+				X:          symbol.ConvertToString(spec.CommChnlPH),
 				MatchExprs: matches,
 			},
 		}, nil
@@ -345,9 +353,13 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		matches := make([]commact.MatchSpec, len(dto.Case.MatchExprs))
 		for i, match := range dto.Case.MatchExprs {
 			cont, err := dataToExprSpec(match.ContES)
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			label, err := symbol.ConvertFromString(match.PatExpr)
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			matches[i] = commact.MatchSpec{PatExpr: label, ContExpr: cont}
 		}
 		return commact.CaseSpec{CommChnlPH: x, MatchExprs: matches}, nil

@@ -2,7 +2,6 @@ package core
 
 import (
 	"fmt"
-
 )
 
 func ConvertSpecToRec(spec ExprSpec) (ExprRec, error) {
@@ -37,7 +36,9 @@ func ConvertSpecToRec(spec ExprSpec) (ExprRec, error) {
 		matches := make([]MatchRec, len(s.MatchExprs))
 		for i, match := range s.MatchExprs {
 			child, err := ConvertSpecToRec(match.ContExpr)
-			if err != nil { return nil, fmt.Errorf("match_exprs[%d]: %w", i, err) }
+			if err != nil {
+				return nil, fmt.Errorf("match_exprs[%d]: %w", i, err)
+			}
 			matches[i] = MatchRec{PatExpr: match.PatExpr, ContExpr: child}
 		}
 		return ExprCaseRec{key, s.CommChnlPH, matches}, nil

@@ -38,13 +38,15 @@ func exprContentValue(spec ExprSpec) (any, error) {
 		return map[string]any{"kind": "lab", "comm_chnl_ph": string(s.CommChnlPH), "val_lab_qn": uniqsym.ConvertToString(s.ValLabQN), "cont_expr_ck": k}, e
 	case ExprCaseSpec:
 		type matchKey struct {
-			PatExpr string `json:"pat_expr"`
-			ContExprCK int64 `json:"cont_expr_ck"`
+			PatExpr    string `json:"pat_expr"`
+			ContExprCK int64  `json:"cont_expr_ck"`
 		}
 		matches := make([]matchKey, len(s.MatchExprs))
 		for i, match := range s.MatchExprs {
 			k, err := child(match.ContExpr)
-			if err != nil { return nil, fmt.Errorf("match_exprs[%d]: %w", i, err) }
+			if err != nil {
+				return nil, fmt.Errorf("match_exprs[%d]: %w", i, err)
+			}
 			matches[i] = matchKey{PatExpr: string(match.PatExpr), ContExprCK: k}
 		}
 		return map[string]any{"kind": "case", "comm_chnl_ph": string(s.CommChnlPH), "match_exprs": matches}, nil

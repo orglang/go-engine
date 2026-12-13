@@ -135,11 +135,20 @@ func (s *service) checkProvider(
 		}
 		// check label
 		var choice desctype.ExprRec
-		for _, match := range wantVia.Choices { if string(match.PatExpr) == uniqsym.ConvertToString(exprSpec.ValLabQN) { choice = match.ContExpr; break } }
+		for _, match := range wantVia.Choices {
+			if string(match.PatExpr) == uniqsym.ConvertToString(exprSpec.ValLabQN) {
+				choice = match.ContExpr
+				break
+			}
+		}
 		if choice == nil {
-			labels := make([]string, len(wantVia.Choices)); for i, match := range wantVia.Choices { labels[i] = string(match.PatExpr) }
+			labels := make([]string, len(wantVia.Choices))
+			for i, match := range wantVia.Choices {
+				labels[i] = string(match.PatExpr)
+			}
 			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValLabQN)
-			s.log.Error("checking failed"); return err
+			s.log.Error("checking failed")
+			return err
 		}
 		// no cont to check
 		procCtx.Liabs[exprSpec.CommChnlPH] = choice
@@ -166,7 +175,9 @@ func (s *service) checkProvider(
 		}
 		for i, match := range exprSpec.MatchExprs {
 			if i >= len(wantVia.Choices) || match.PatExpr != wantVia.Choices[i].PatExpr {
-				err := fmt.Errorf("match mismatch at index %d", i); s.log.Error("checking failed"); return err
+				err := fmt.Errorf("match mismatch at index %d", i)
+				s.log.Error("checking failed")
+				return err
 			}
 			procCtx.Liabs[exprSpec.CommChnlPH] = wantVia.Choices[i].ContExpr
 			err := s.checkType(procEnv, procCtx, procCfg, match.ContExpr)
@@ -315,8 +326,21 @@ func (s *service) checkClient(
 		}
 		// check label
 		var choice desctype.ExprRec
-		for _, match := range wantVia.Choices { if string(match.PatExpr) == uniqsym.ConvertToString(exprSpec.ValLabQN) { choice = match.ContExpr; break } }
-		if choice == nil { labels := make([]string, len(wantVia.Choices)); for i, match := range wantVia.Choices { labels[i] = string(match.PatExpr) }; err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValLabQN); s.log.Error("checking failed"); return err }
+		for _, match := range wantVia.Choices {
+			if string(match.PatExpr) == uniqsym.ConvertToString(exprSpec.ValLabQN) {
+				choice = match.ContExpr
+				break
+			}
+		}
+		if choice == nil {
+			labels := make([]string, len(wantVia.Choices))
+			for i, match := range wantVia.Choices {
+				labels[i] = string(match.PatExpr)
+			}
+			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValLabQN)
+			s.log.Error("checking failed")
+			return err
+		}
 		procCtx.Assets[exprSpec.CommChnlPH] = choice
 		return nil
 	case commact.CaseSpec:
@@ -341,7 +365,9 @@ func (s *service) checkClient(
 		}
 		for i, match := range exprSpec.MatchExprs {
 			if i >= len(wantVia.Choices) || match.PatExpr != wantVia.Choices[i].PatExpr {
-				err := fmt.Errorf("match mismatch at index %d", i); s.log.Error("checking failed"); return err
+				err := fmt.Errorf("match mismatch at index %d", i)
+				s.log.Error("checking failed")
+				return err
 			}
 			procCtx.Assets[exprSpec.CommChnlPH] = wantVia.Choices[i].ContExpr
 			err := s.checkType(procEnv, procCtx, procCfg, match.ContExpr)

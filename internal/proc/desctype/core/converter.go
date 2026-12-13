@@ -62,7 +62,9 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		conts := make([]MatchRec, len(spec.Choices))
 		for i, match := range spec.Choices {
 			cont, err := ConvertSpecToRec(match.ContExpr)
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			conts[i] = MatchRec{PatExpr: match.PatExpr, ContExpr: cont}
 		}
 		key, err := choiceExprKey("with", conts)
@@ -74,7 +76,9 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		conts := make([]MatchRec, len(spec.Choices))
 		for i, match := range spec.Choices {
 			cont, err := ConvertSpecToRec(match.ContExpr)
-			if err != nil { return nil, err }
+			if err != nil {
+				return nil, err
+			}
 			conts[i] = MatchRec{PatExpr: match.PatExpr, ContExpr: cont}
 		}
 		key, err := choiceExprKey("plus", conts)
@@ -91,7 +95,7 @@ func choiceExprKey(kind string, choices []MatchRec) (contkey.ADT, error) {
 	values := make([]choiceContentKey, 0, len(choices))
 	for _, match := range choices {
 		values = append(values, choiceContentKey{
-			Label: string(match.PatExpr),
+			Label:  string(match.PatExpr),
 			ExprCK: int64(match.ContExpr.Key()),
 		})
 	}
@@ -123,11 +127,15 @@ func ConvertRecToSpec(r ExprRec) ExprSpec {
 		}
 	case WithRec:
 		choices := make([]MatchSpec, len(rec.Choices))
-		for i, match := range rec.Choices { choices[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)} }
+		for i, match := range rec.Choices {
+			choices[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)}
+		}
 		return WithSpec{Choices: choices}
 	case PlusRec:
 		choices := make([]MatchSpec, len(rec.Choices))
-		for i, match := range rec.Choices { choices[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)} }
+		for i, match := range rec.Choices {
+			choices[i] = MatchSpec{PatExpr: match.PatExpr, ContExpr: ConvertRecToSpec(match.ContExpr)}
+		}
 		return PlusSpec{Choices: choices}
 	default:
 		panic(ErrUnexpectedExprRecType(rec))

@@ -95,9 +95,9 @@ type CaseSpec struct {
 	MatchExprs []MatchSpec `json:"match_exprs"`
 }
 type CaseRec struct {
-	X          string      `json:"x"`
-	A          string      `json:"a"`
-	MatchExprs []MatchRec  `json:"match_exprs"`
+	X          string     `json:"x"`
+	A          string     `json:"a"`
+	MatchExprs []MatchRec `json:"match_exprs"`
 }
 
 type MatchSpec struct {

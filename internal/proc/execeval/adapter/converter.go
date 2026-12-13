@@ -12,7 +12,7 @@ func DataFromMod(source execeval.EvalMod) (EvalMod, error) {
 		return EvalMod{}, err
 	}
 	return EvalMod{
-		ExecRootRefs:   execRefs,
-		LinearVars: execvaradapter.DataFromLinearRecs(source.LinearVars),
+		ExecRootRefs: execRefs,
+		LinearVars:   execvaradapter.DataFromLinearRecs(source.LinearVars),
 	}, nil
 }

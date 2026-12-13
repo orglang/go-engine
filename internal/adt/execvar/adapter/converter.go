@@ -25,24 +25,24 @@ func DataFromVarRec(rec execvar.VarRec) VarRec {
 
 func DataFromStructRec(rec execvar.StructRec) VarRec {
 	return VarRec{
-		ExecID: identityadapter.ConvertToNullString(rec.RootRef.ExecID),
-		ExecRN: seqnumadapter.ConvertToNullInt(rec.RootRef.ExecRN),
-		CommID: identityadapter.ConvertToNullString(rec.CommID),
-		ChnlID: identityadapter.ConvertToNullString(rec.ChnlID),
-		ChnlPH: symboladapter.ConvertToNullString(rec.ChnlPH),
-		ExprCK: contkeyadapter.ConvertToNullInt(rec.ExprCK),
+		ExecID:   identityadapter.ConvertToNullString(rec.RootRef.ExecID),
+		ExecRN:   seqnumadapter.ConvertToNullInt(rec.RootRef.ExecRN),
+		CommID:   identityadapter.ConvertToNullString(rec.CommID),
+		ChnlID:   identityadapter.ConvertToNullString(rec.ChnlID),
+		ChnlPH:   symboladapter.ConvertToNullString(rec.ChnlPH),
+		ExprCK:   contkeyadapter.ConvertToNullInt(rec.ExprCK),
 		ChnlSide: ConvertSideToNullInt(rec.ChnlSide),
 	}
 }
 
 func DataFromLinearRec(rec execvar.LinearRec) VarRec {
 	return VarRec{
-		ExecID: identityadapter.ConvertToNullString(rec.RootRef.ExecID),
-		ExecRN: seqnumadapter.ConvertToNullInt(rec.RootRef.ExecRN),
-		CommID: identityadapter.ConvertToNullString(rec.CommID),
-		ChnlID: identityadapter.ConvertToNullString(rec.ChnlID),
-		ChnlPH: symboladapter.ConvertToNullString(rec.ChnlPH),
-		ExprCK: contkeyadapter.ConvertToNullInt(rec.ExprCK),
+		ExecID:   identityadapter.ConvertToNullString(rec.RootRef.ExecID),
+		ExecRN:   seqnumadapter.ConvertToNullInt(rec.RootRef.ExecRN),
+		CommID:   identityadapter.ConvertToNullString(rec.CommID),
+		ChnlID:   identityadapter.ConvertToNullString(rec.ChnlID),
+		ChnlPH:   symboladapter.ConvertToNullString(rec.ChnlPH),
+		ExprCK:   contkeyadapter.ConvertToNullInt(rec.ExprCK),
 		ChnlSide: ConvertSideToNullInt(rec.ChnlSide),
 	}
 }
@@ -105,12 +105,12 @@ func DataToStructRec(dto VarRec) (execvar.StructRec, error) {
 		return execvar.StructRec{}, err
 	}
 	return execvar.StructRec{
-		RootRef: ref,
-		CommID:  commID,
-		ChnlID:  chnlID,
-		ChnlPH:  chnlPH,
-		ChnlSide:  ConvertSideFromNullInt(dto.ChnlSide),
-		ExprCK:  contkeyadapter.ConvertFromNullInt(dto.ExprCK),
+		RootRef:  ref,
+		CommID:   commID,
+		ChnlID:   chnlID,
+		ChnlPH:   chnlPH,
+		ChnlSide: ConvertSideFromNullInt(dto.ChnlSide),
+		ExprCK:   contkeyadapter.ConvertFromNullInt(dto.ExprCK),
 	}, nil
 }
 
@@ -132,12 +132,12 @@ func DataToLinearRec(dto VarRec) (execvar.LinearRec, error) {
 		return execvar.LinearRec{}, err
 	}
 	return execvar.LinearRec{
-		RootRef: ref,
-		CommID:  commID,
-		ChnlID:  chnlID,
-		ChnlPH:  chnlPH,
-		ChnlSide:  ConvertSideFromNullInt(dto.ChnlSide),
-		ExprCK:  contkeyadapter.ConvertFromNullInt(dto.ExprCK),
+		RootRef:  ref,
+		CommID:   commID,
+		ChnlID:   chnlID,
+		ChnlPH:   chnlPH,
+		ChnlSide: ConvertSideFromNullInt(dto.ChnlSide),
+		ExprCK:   contkeyadapter.ConvertFromNullInt(dto.ExprCK),
 	}, nil
 }
 

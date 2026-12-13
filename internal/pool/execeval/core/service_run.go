@@ -63,12 +63,12 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 	// The Communication record itself is created when a client execution attaches.
 	newCommID := identity.New()
 	newLiabVar := execvar.StructRec{
-		RootRef: newEval.RootRef,
-		CommID:  newCommID,
-		ChnlID:  identity.New(),
-		ChnlPH:  spec.LiabVar.ChnlPH,
-		ChnlSide:  execvar.LiabSide,
-		ExprCK:  liabExprCK,
+		RootRef:  newEval.RootRef,
+		CommID:   newCommID,
+		ChnlID:   identity.New(),
+		ChnlPH:   spec.LiabVar.ChnlPH,
+		ChnlSide: execvar.LiabSide,
+		ExprCK:   liabExprCK,
 	}
 	newAssetVars := make([]execvar.VarRec, 0, len(spec.AssetVars)+1)
 	// Materialize a Communication row for each attached asset endpoint.
@@ -101,12 +101,12 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 			})
 		}
 		newAssetVars = append(newAssetVars, execvar.StructRec{
-			RootRef: newEval.RootRef,
-			CommID:  commID,
-			ChnlID:  chnlID,
-			ChnlPH:  assetVar.ChnlPH,
-			ChnlSide:  execvar.AssetSide,
-			ExprCK:  exprCK,
+			RootRef:  newEval.RootRef,
+			CommID:   commID,
+			ChnlID:   chnlID,
+			ChnlPH:   assetVar.ChnlPH,
+			ChnlSide: execvar.AssetSide,
+			ExprCK:   exprCK,
 		})
 	}
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {

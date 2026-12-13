@@ -883,6 +883,22 @@ components:
         alias_name:
           $ref: '#/components/schemas/Any.Symbol'
       description: Import a Description namespace under a local alias.
+    Any.Pattern.ExprSpec:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/Any.Pattern.SymbolSpec'
+      discriminator:
+        propertyName: kind
+        mapping:
+          symbol: '#/components/schemas/Any.Pattern.SymbolSpec'
+      description: Pattern expression accepted by process matches.
+    Any.Pattern.SymbolSpec:
+      type: object
+      required:
+        - value
+      properties:
+        value:
+          $ref: '#/components/schemas/Any.Symbol'
     Any.Revnum:
       type: integer
       format: int64
@@ -1703,14 +1719,14 @@ components:
       type: object
       required:
         - comm_ph
-        - cont_exprs
+        - match_exprs
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
-        cont_exprs:
-          type: object
-          additionalProperties:
-            $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+        match_exprs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Proc.Desc.Term.MatchSpec'
     Proc.Desc.Term.CloseSpec:
       type: object
       required:
@@ -1798,6 +1814,16 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Symbol'
+    Proc.Desc.Term.MatchSpec:
+      type: object
+      required:
+        - pat_expr
+        - cont_expr
+      properties:
+        pat_expr:
+          $ref: '#/components/schemas/Any.Pattern.ExprSpec'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
     Proc.Desc.Term.RecvSpec:
       type: object
       required:
@@ -1903,17 +1929,27 @@ components:
           $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
         cont_expr:
           $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+    Proc.Desc.Type.MatchSpec:
+      type: object
+      required:
+        - pat_expr
+        - cont_expr
+      properties:
+        pat_expr:
+          $ref: '#/components/schemas/Any.Pattern.ExprSpec'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
     Proc.Desc.Type.OneSpec:
       type: object
     Proc.Desc.Type.PlusSpec:
       type: object
       required:
-        - cont_exprs
+        - match_exprs
       properties:
-        cont_exprs:
-          type: object
-          additionalProperties:
-            $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+        match_exprs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Proc.Desc.Type.MatchSpec'
     Proc.Desc.Type.TensorSpec:
       type: object
       required:
@@ -1934,12 +1970,12 @@ components:
     Proc.Desc.Type.WithSpec:
       type: object
       required:
-        - cont_exprs
+        - match_exprs
       properties:
-        cont_exprs:
-          type: object
-          additionalProperties:
-            $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+        match_exprs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Proc.Desc.Type.MatchSpec'
     Proc.Exec.ExecSnap:
       type: object
       required:
@@ -1956,16 +1992,6 @@ components:
         proc_expr:
           $ref: '#/components/schemas/Proc.Exec.Term.ExprSpec'
       description: A process execution step carries an execution-scoped expression.
-    Proc.Exec.Term.BranchSpec:
-      type: object
-      required:
-        - pattern_qn
-        - cont_expr
-      properties:
-        pattern_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Exec.Term.ExprSpec'
     Proc.Exec.Term.CallSpec:
       type: object
       required:
@@ -1988,14 +2014,14 @@ components:
       type: object
       required:
         - comm_ph
-        - cont_exprs
+        - match_exprs
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
-        cont_exprs:
+        match_exprs:
           type: array
           items:
-            $ref: '#/components/schemas/Proc.Exec.Term.BranchSpec'
+            $ref: '#/components/schemas/Proc.Exec.Term.MatchSpec'
     Proc.Exec.Term.CloseSpec:
       type: object
       required:
@@ -2063,6 +2089,16 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Symbol'
+    Proc.Exec.Term.MatchSpec:
+      type: object
+      required:
+        - pat_expr
+        - cont_expr
+      properties:
+        pat_expr:
+          $ref: '#/components/schemas/Any.Pattern.ExprSpec'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Exec.Term.ExprSpec'
     Proc.Exec.Term.RecvSpec:
       type: object
       required:

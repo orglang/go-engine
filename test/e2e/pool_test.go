@@ -89,7 +89,7 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 	genSpec := ogen.PoolTypeDefSpec{
 		TypeName: ogen.AnySymbol(typeSpec.TypeName),
-		Expr:     genExpr,
+		TypeExpr: genExpr,
 	}
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDesc, err := s.api.EditPoolDescription(t.Context(), &ogen.EditPoolDescReq{}, ogen.EditPoolDescriptionParams{
@@ -114,7 +114,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	_, err = s.api.CreatePoolTypeDeclaration(
 		t.Context(),
-		&ogen.CreatePoolTypeDeclReq{Spec: ogen.PoolTypeSigSpec{TypeName: ogen.AnySymbol(typeName), Vars: []ogen.AnyTypeVarSpec{}}},
+		&ogen.CreatePoolTypeDeclReq{TypeDecl: ogen.PoolTypeSigSpec{TypeName: ogen.AnySymbol(typeName), TypeVars: []ogen.AnyTypeVarSpec{}}},
 		ogen.CreatePoolTypeDeclarationParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: ogen.AnyRevnum(gotDesc.DescPtr.DescRN)},
 	)
 	if err != nil {
@@ -124,7 +124,7 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := s.api.CreatePoolTypeDefinition(
 		t.Context(),
-		&ogen.CreatePoolTypeDefReq{Spec: &genSpec},
+		&ogen.CreatePoolTypeDefReq{TypeDef: &genSpec},
 		ogen.CreatePoolTypeDefinitionParams{DescId: ogen.AnyIdentity(gotDesc.DescPtr.DescID), Rn: ogen.AnyRevnum(gotDesc.DescPtr.DescRN + 1)},
 	)
 	if err != nil {

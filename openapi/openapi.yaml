@@ -798,6 +798,9 @@ components:
       type: integer
       format: int64
       description: API contract scalar for a content key.
+    Any.Data.ExprSpec:
+      $ref: '#/components/schemas/Any.Symbol'
+      description: Value expression carried by process label operations.
     Any.Desc.DeclSpec:
       type: object
       properties:
@@ -921,9 +924,6 @@ components:
       maxLength: 512
       pattern: ^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$
       description: API contract scalar for a non-empty, dot-separated unique symbol.
-    Any.Value.ExprSpec:
-      $ref: '#/components/schemas/Any.Symbol'
-      description: Value expression carried by process label operations.
     CreatePoolTermDeclReq:
       type: object
       required:
@@ -1786,7 +1786,7 @@ components:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
         val_expr:
-          $ref: '#/components/schemas/Any.Value.ExprSpec'
+          $ref: '#/components/schemas/Any.Data.ExprSpec'
         cont_expr:
           $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
     Proc.Desc.Term.LinkSpec:
@@ -2063,7 +2063,7 @@ components:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
         val_expr:
-          $ref: '#/components/schemas/Any.Value.ExprSpec'
+          $ref: '#/components/schemas/Any.Data.ExprSpec'
     Proc.Exec.Term.LinkSpec:
       type: object
       required:

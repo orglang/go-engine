@@ -100,7 +100,7 @@ func matchExprKey(kind string, matches []MatchRec) (contkey.ADT, error) {
 		})
 	}
 	key, _, err := contkey.HashJSON(struct {
-		Kind    string             `json:"kind"`
+		Kind    string            `json:"kind"`
 		Matches []matchContentKey `json:"matches"`
 	}{Kind: kind, Matches: values})
 	return key, err

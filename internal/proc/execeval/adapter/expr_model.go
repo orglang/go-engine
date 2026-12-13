@@ -83,10 +83,10 @@ type DataSpec struct {
 	ContES  ExprSpec `json:"cont"`
 }
 type DataRec struct {
-	X       string `json:"x"`
-	A       string `json:"a"`
-	DataExpr string `json:"data_expr"`
-	ValExprCK int64 `json:"val_expr_vk"`
+	X          string `json:"x"`
+	A          string `json:"a"`
+	DataExpr   string `json:"data_expr"`
+	DataExprCK int64  `json:"data_expr_ck"`
 }
 
 type CaseSpec struct {

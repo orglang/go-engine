@@ -38,7 +38,7 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 			CommChnlPH: commChnl,
 			ContChnlID: contID,
 			ValExprCK:  contkey.ADT(9),
-			ValExpr:    label,
+			DataExpr:    label,
 		},
 		commact.CaseRec{
 			CommChnlPH: commChnl,

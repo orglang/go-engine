@@ -10,9 +10,7 @@ import (
 
 func TestProcTypeExprOgenRoundTrip(t *testing.T) {
 	link := &ogenapi.ProcTypeExprSpec{}
-	link.OneOf.SetProcTypeLinkSpec(ogenapi.ProcTypeLinkSpec{
-		Link: ogenapi.AnyTypeLinkSpec{TypeQn: "domain.type"},
-	})
+	link.OneOf.SetProcTypeLinkSpec(ogenapi.ProcTypeLinkSpec{TypeQn: "domain.type"})
 	one := &ogenapi.ProcTypeExprSpec{}
 	one.OneOf.SetProcTypeOneSpec(ogenapi.ProcTypeOneSpec{})
 	tensor := &ogenapi.ProcTypeExprSpec{}

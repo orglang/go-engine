@@ -67,8 +67,8 @@ Description aggregate models live in `proc/desc/root.tsp` and `pool/desc/root.ts
 ## Expression polymorphism
 
 The expression specifications are discriminated unions:
-`Proc.Type.ExprSpec`, `Proc.Desc.Term.ExprSpec`, `Proc.Exec.Term.ExprSpec`,
-`Pool.Type.ExprSpec`, `Pool.Desc.Term.ExprSpec`, and `Pool.Exec.Term.ExprSpec`. Each union has one model per variant and serializes
+`Proc.Desc.Type.ExprSpec`, `Proc.Desc.Term.ExprSpec`, `Proc.Exec.Term.ExprSpec`,
+`Pool.Desc.Type.ExprSpec`, `Pool.Desc.Term.ExprSpec`, and `Pool.Exec.Term.ExprSpec`. Each union has one model per variant and serializes
 the variant discriminator inline as the `kind` property, without an extra
 payload envelope. A request must contain exactly one variant; the `kind`
 value identifies that variant. Variant models are deliberately distinct even

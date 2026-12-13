@@ -16,9 +16,9 @@ import (
 func poolSigSpecToOgen(sig typesig.SigRec) ogenapi.PoolTypeSigSpec {
 	vars := make([]ogenapi.AnyTypeVarSpec, len(sig.Vars))
 	for i, v := range sig.Vars {
-		vars[i] = ogenapi.AnyTypeVarSpec{Name: ogenapi.AnySymbol(symbol.ConvertToString(v.Name))}
+		vars[i] = ogenapi.AnyTypeVarSpec{VarName: ogenapi.AnySymbol(symbol.ConvertToString(v.Name))}
 	}
-	return ogenapi.PoolTypeSigSpec{TypeName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)), Vars: vars}
+	return ogenapi.PoolTypeSigSpec{TypeVarName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)), TypeVars: vars}
 }
 
 func descPtrToOgen(rootPtr descroot.RootPtr) ogenapi.AnyDescRootPtr {
@@ -144,7 +144,7 @@ func TypeDefinitionSpecFromOgen(dto ogenapi.PoolTypeDefSpec) (desctype.DefSpec, 
 	if err != nil {
 		return desctype.DefSpec{}, err
 	}
-	expr, err := poolTypeExprFromOgen(&dto.Expr)
+	expr, err := poolTypeExprFromOgen(&dto.TypeExpr)
 	if err != nil {
 		return desctype.DefSpec{}, err
 	}

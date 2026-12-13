@@ -66,7 +66,7 @@ func TestDefinitionSpecFromOgenRejectsUnknownVariant(t *testing.T) {
 }
 
 func TestOgenProcTermSigToCore(t *testing.T) {
-	got, err := OgenProcTermSigToCore(ogenapi.ProcCreateTermDecReq{
+	got, err := OgenProcTermSigToCore(ogenapi.CreateProcTermDeclReq{
 		TermName: ogenapi.AnySymbol("Payment"),
 		LiabVar: ogenapi.AnyTermVarSpec{
 			CommPh: ogenapi.AnySymbol("request"),

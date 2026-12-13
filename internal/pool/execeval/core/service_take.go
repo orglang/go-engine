@@ -163,7 +163,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
@@ -182,7 +182,7 @@ func (s *service) takeStep(
 				CommID:  acquisition.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
@@ -256,7 +256,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
@@ -275,7 +275,7 @@ func (s *service) takeStep(
 				CommID:  acception.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
@@ -350,7 +350,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
@@ -368,7 +368,7 @@ func (s *service) takeStep(
 				CommID:  hiring.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
@@ -443,7 +443,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
@@ -461,7 +461,7 @@ func (s *service) takeStep(
 				CommID:  application.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
@@ -534,7 +534,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		switch exprRec := detaching.ContExpr.(type) {
@@ -545,7 +545,7 @@ func (s *service) takeStep(
 				CommID:  detaching.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 		default:
@@ -610,7 +610,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		switch exprRec := releasing.ContExpr.(type) {
@@ -621,7 +621,7 @@ func (s *service) takeStep(
 				CommID:  releasing.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 		default:

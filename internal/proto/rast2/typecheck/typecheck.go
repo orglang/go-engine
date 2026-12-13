@@ -102,13 +102,13 @@ func eqTp(env a.Environment, tp1, tp2 a.Stype) bool {
 		if !ok {
 			return false
 		}
-		return eqChoice(env, tp1.Matches, tp2.Matches)
+		return eqChoice(env, tp1.Choices, tp2.Choices)
 	case a.With:
 		tp2, ok := tp2.(a.With)
 		if !ok {
 			return false
 		}
-		return eqChoice(env, tp1.Matches, tp2.Matches)
+		return eqChoice(env, tp1.Choices, tp2.Choices)
 	case a.Tensor:
 		tp2, ok := tp2.(a.Tensor)
 		if !ok {
@@ -159,7 +159,7 @@ func eqTp(env a.Environment, tp1, tp2 a.Stype) bool {
 	}
 }
 
-func eqChoice(env a.Environment, cs1, cs2 a.Matches) bool {
+func eqChoice(env a.Environment, cs1, cs2 a.Choices) bool {
 	return false
 }
 

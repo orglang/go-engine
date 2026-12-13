@@ -18,6 +18,7 @@
 
 ## Naming
 
+- When creating or changing names, apply structural naming rules (especially the two-part naming rule) before abbreviation and shortening rules.
 - Prefer concise, meaningful names. Prefer two-part names built from short, clear terms whenever they preserve the full meaning.
 - Prefer established clipped forms when their meaning is clear and unambiguous; prioritize clarity and precision over brevity.
 

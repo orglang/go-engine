@@ -4,8 +4,6 @@ run = [
   # Persistence adapters are hand-written; no ORM code generation is required.
   # Generate the Ogen transport package from the same TypeSpec-derived contract.
   "ogen --target internal/app/web/api/ogen -package ogen --clean openapi/openapi.yaml",
-  # Populate checksums for every module in the build list before generators load packages.
-  "go mod download all",
   "goverter gen -global 'skipCopySameType' ./...",
 ]
 

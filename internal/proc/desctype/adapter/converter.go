@@ -156,7 +156,7 @@ func procTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.ProcDescTypeExprSpec, 
 		}
 		sum.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{ChoiceExprs: choices})
 	case desctype.WithSpec:
-		choices, err := procTypeChoicesToOgen(value.ChoiceExprs)
+		choices, err := procTypeChoicesToOgen(value.Choices)
 		if err != nil {
 			return nil, err
 		}

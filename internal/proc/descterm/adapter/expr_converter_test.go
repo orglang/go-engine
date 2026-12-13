@@ -70,7 +70,7 @@ func TestDataToExprRecAllowsSharedCaseContinuation(t *testing.T) {
 				ExprCK: 1,
 				K:      CaseKind,
 				Spec: ExprStateSpec{
-					CommChnlPH:  "request",
+					CommChnlPH: "request",
 					MatchExprs: []MatchData{{PatExpr: "accepted", ContExprCK: 2}, {PatExpr: "rejected", ContExprCK: 2}},
 				},
 			},

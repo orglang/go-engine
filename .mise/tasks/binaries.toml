@@ -35,6 +35,7 @@ run = [
   { task = "binaries:unit-test" },
   { task = "binaries:build" },
   { task = "binaries:integration-test" },
+  'echo "go.sum after binaries:gate" && sha256sum go.sum',
 ]
 sources = [
   "@group:common",

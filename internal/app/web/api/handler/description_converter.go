@@ -56,23 +56,23 @@ func poolDescSpecFromOgen(req *ogenapi.EditPoolDescReq, params ogenapi.EditPoolD
 	if req.DescDef.IsSet() {
 		def := req.DescDef.Value
 		spec.Def = &poolroot.DefSpec{}
-		if def.Types != nil {
-			spec.Def.Types = make([]poolroot.TypeSpec, len(def.Types))
+		if def.TypeSpecs != nil {
+			spec.Def.Types = make([]poolroot.TypeSpec, len(def.TypeSpecs))
 		}
-		if def.Terms != nil {
-			spec.Def.Terms = make([]poolroot.TermSpec, len(def.Terms))
+		if def.TermSpecs != nil {
+			spec.Def.Terms = make([]poolroot.TermSpec, len(def.TermSpecs))
 		}
-		for i, item := range def.Types {
+		for i, item := range def.TypeSpecs {
 			var converted poolroot.TypeSpec
-			if item.Decl.IsSet() {
-				sig, err := pooltypea.OgenTypeSigToCore(item.Decl.Value)
+			if item.TypeDecl.IsSet() {
+				sig, err := pooltypea.OgenTypeSigToCore(item.TypeDecl.Value)
 				if err != nil {
 					return ref, spec, fmt.Errorf("types[%d].decl: %w", i, err)
 				}
 				converted.Decl = &sig
 			}
-			if item.Def != nil {
-				value, err := pooltypea.TypeDefinitionSpecFromOgen(*item.Def)
+			if item.TypeDef != nil {
+				value, err := pooltypea.TypeDefinitionSpecFromOgen(*item.TypeDef)
 				if err != nil {
 					return ref, spec, fmt.Errorf("types[%d].def: %w", i, err)
 				}
@@ -80,14 +80,14 @@ func poolDescSpecFromOgen(req *ogenapi.EditPoolDescReq, params ogenapi.EditPoolD
 			}
 			spec.Def.Types[i] = converted
 		}
-		for i, item := range def.Terms {
+		for i, item := range def.TermSpecs {
 			name, err := symbol.ConvertFromString(string(item.TermName))
 			if err != nil {
 				return ref, spec, fmt.Errorf("terms[%d].term_name: %w", i, err)
 			}
 			converted := poolroot.TermSpec{}
-			if item.Decl.IsSet() {
-				dto := item.Decl.Value
+			if item.TermDecl.IsSet() {
+				dto := item.TermDecl.Value
 				declName, err := symbol.ConvertFromString(string(dto.TermName))
 				if err != nil {
 					return ref, spec, fmt.Errorf("terms[%d].decl.term_name: %w", i, err)
@@ -109,8 +109,8 @@ func poolDescSpecFromOgen(req *ogenapi.EditPoolDescReq, params ogenapi.EditPoolD
 				sig := termsig.SigSpec{TermName: name, LiabVar: liability, AssetVars: assets}
 				converted.Decl = &sig
 			}
-			if item.Def != nil {
-				expr, err := poolterma.DefinitionSpecFromOgen(*item.Def)
+			if item.TermDef != nil {
+				expr, err := poolterma.DefinitionSpecFromOgen(*item.TermDef)
 				if err != nil {
 					return ref, spec, fmt.Errorf("terms[%d].def: %w", i, err)
 				}
@@ -157,23 +157,23 @@ func procDescSpecFromOgen(req *ogenapi.EditProcDescReq, params ogenapi.EditProcD
 	if req.DescDef.IsSet() {
 		def := req.DescDef.Value
 		spec.Def = &procroot.DefSpec{}
-		if def.Types != nil {
-			spec.Def.Types = make([]procroot.TypeSpec, len(def.Types))
+		if def.TypeSpecs != nil {
+			spec.Def.Types = make([]procroot.TypeSpec, len(def.TypeSpecs))
 		}
-		if def.Terms != nil {
-			spec.Def.Terms = make([]procroot.TermSpec, len(def.Terms))
+		if def.TermSpecs != nil {
+			spec.Def.Terms = make([]procroot.TermSpec, len(def.TermSpecs))
 		}
-		for i, item := range def.Types {
+		for i, item := range def.TypeSpecs {
 			var converted procroot.TypeSpec
-			if item.Decl.IsSet() {
-				sig, err := proctypea.OgenProcTypeSigToCore(item.Decl.Value)
+			if item.TermDecl.IsSet() {
+				sig, err := proctypea.OgenProcTypeSigToCore(item.TermDecl.Value)
 				if err != nil {
 					return ref, spec, fmt.Errorf("types[%d].decl: %w", i, err)
 				}
 				converted.Decl = &sig
 			}
-			if item.Def != nil {
-				value, err := proctypea.TypeDefinitionSpecFromOgen(*item.Def)
+			if item.TermDef != nil {
+				value, err := proctypea.TypeDefinitionSpecFromOgen(*item.TermDef)
 				if err != nil {
 					return ref, spec, fmt.Errorf("types[%d].def: %w", i, err)
 				}
@@ -181,14 +181,14 @@ func procDescSpecFromOgen(req *ogenapi.EditProcDescReq, params ogenapi.EditProcD
 			}
 			spec.Def.Types[i] = converted
 		}
-		for i, item := range def.Terms {
+		for i, item := range def.TermSpecs {
 			name, err := symbol.ConvertFromString(string(item.TermName))
 			if err != nil {
 				return ref, spec, fmt.Errorf("terms[%d].term_name: %w", i, err)
 			}
 			converted := procroot.TermSpec{}
-			if item.Decl.IsSet() {
-				sig, err := procterma.OgenProcTermSigToCore(ogenapi.CreateProcTermDeclReq{TermName: item.Decl.Value.TermName, LiabVar: item.Decl.Value.LiabVar, AssetVars: item.Decl.Value.AssetVars})
+			if item.TermDecl.IsSet() {
+				sig, err := procterma.OgenProcTermSigToCore(ogenapi.CreateProcTermDeclReq{TermName: item.TermDecl.Value.TermName, LiabVar: item.TermDecl.Value.LiabVar, AssetVars: item.TermDecl.Value.AssetVars})
 				if err != nil {
 					return ref, spec, fmt.Errorf("terms[%d].decl: %w", i, err)
 				}
@@ -197,8 +197,8 @@ func procDescSpecFromOgen(req *ogenapi.EditProcDescReq, params ogenapi.EditProcD
 				}
 				converted.Decl = &sig
 			}
-			if item.Def != nil {
-				expr, err := procterma.DefinitionSpecFromOgen(*item.Def)
+			if item.TermDef != nil {
+				expr, err := procterma.DefinitionSpecFromOgen(*item.TermDef)
 				if err != nil {
 					return ref, spec, fmt.Errorf("terms[%d].def: %w", i, err)
 				}

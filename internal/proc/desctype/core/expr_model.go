@@ -191,9 +191,9 @@ func (WithRec) spec() {}
 
 func (r WithRec) Key() contkey.ADT { return r.ExprCK }
 
-func (r WithRec) Next(pat uniqsym.ADT) contkey.ADT {
+func (r WithRec) Next(pat symbol.ADT) contkey.ADT {
 	for _, match := range r.Choices {
-		if string(match.PatExpr) == uniqsym.ConvertToString(pat) {
+		if string(match.PatExpr) == string(pat) {
 			return match.ContExpr.Key()
 		}
 	}

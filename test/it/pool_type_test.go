@@ -25,7 +25,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	// A Definition belongs to an existing logical Type and therefore follows its Declaration.
 	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	createdTypeDec, err := client.CreatePoolTypeDeclaration(t.Context(), &ogen.CreatePoolTypeDeclReq{
-		Spec: ogen.PoolTypeSigSpec{TypeName: "Provider", Vars: []ogen.AnyTypeVarSpec{{Name: "B"}, {Name: "A"}}},
+		TypeDecl: ogen.PoolTypeSigSpec{TypeName: "Provider", TypeVars: []ogen.AnyTypeVarSpec{{VarName: "B"}, {VarName: "A"}}},
 	}, ogen.CreatePoolTypeDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(descRN)})
 	require.NoError(t, err)
 	typeDec, err := harness.DecodeJSON[struct {
@@ -51,7 +51,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	expr, err := harness.NewPoolDescTypeExprSpec(pool.NewTypeExpr())
 	require.NoError(t, err)
 	typeDefReq := ogen.CreatePoolTypeDefReq{
-		Spec: &ogen.PoolTypeDefSpec{TypeName: "Provider", Expr: expr},
+		TypeDef: &ogen.PoolTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.

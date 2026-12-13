@@ -59,7 +59,7 @@ func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 }
 
 func TestDefinitionSpecFromOgenRejectsUnknownVariant(t *testing.T) {
-	_, err := DefinitionSpecFromOgen(ogenapi.ProcDescExprSpec{})
+	_, err := DefinitionSpecFromOgen(ogenapi.ProcDescTermExprSpec{})
 	if err == nil {
 		t.Fatal("expected an error for an unset expression variant")
 	}

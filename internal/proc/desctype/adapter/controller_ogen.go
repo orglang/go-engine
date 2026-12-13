@@ -18,7 +18,7 @@ type ProcessTypeOgenHandler interface {
 	CreateProcessTypeDefinition(context.Context, *ogenapi.CreateProcTypeDefReq, ogenapi.CreateProcessTypeDefinitionParams) (*ogenapi.CreateProcTypeDefResp, error)
 	GetProcessTypeDeclaration(context.Context, ogenapi.GetProcessTypeDeclarationParams) (*ogenapi.ProcTypeDeclSnap, error)
 	GetProcessTypeDefinition(context.Context, ogenapi.GetProcessTypeDefinitionParams) (*ogenapi.ProcTypeDefSnap, error)
-	ModifyProcessTypeDefinition(context.Context, *ogenapi.ModifyProcTypeDefReq, ogenapi.ModifyProcessTypeDefinitionParams) (*ogenapi.ProcTypeDefSnap, error)
+	ModifyProcessTypeDefinition(context.Context, *ogenapi.ModifyProcTypeDefReq, ogenapi.ModifyProcessTypeDefinitionParams) (*ogenapi.ModifyProcTypeDefResp, error)
 }
 
 var _ ProcessTypeOgenHandler = (*controllerOgen)(nil)
@@ -119,7 +119,7 @@ func (h *controllerOgen) GetProcessTypeDefinition(ctx context.Context, params og
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.ProcTypeDefSnap{
+	return &ogenapi.ModifyProcTypeDefResp{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: procDescPtrToOgen(snap.RootPtr),
 		Spec: ogenapi.ProcTypeDefSpec{
@@ -129,7 +129,7 @@ func (h *controllerOgen) GetProcessTypeDefinition(ctx context.Context, params og
 	}, nil
 }
 
-func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *ogenapi.ModifyProcTypeDefReq, params ogenapi.ModifyProcessTypeDefinitionParams) (*ogenapi.ProcTypeDefSnap, error) {
+func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *ogenapi.ModifyProcTypeDefReq, params ogenapi.ModifyProcessTypeDefinitionParams) (*ogenapi.ModifyProcTypeDefResp, error) {
 	if req == nil {
 		return nil, errors.New("process type definition modification request is required")
 	}

@@ -8,7 +8,7 @@ const (
 	WaitExpr
 	SendExpr
 	RecvExpr
-	LabExpr
+	DataExpr
 	CaseExpr
 	LinkExpr
 	SpawnExpr
@@ -21,7 +21,7 @@ type ExprSpec struct {
 	Wait  *WaitSpec  `json:"wait,omitempty"`
 	Send  *SendSpec  `json:"send,omitempty"`
 	Recv  *RecvSpec  `json:"recv,omitempty"`
-	Lab   *DataSpec   `json:"lab,omitempty"`
+	Data  *DataSpec   `json:"data,omitempty"`
 	Case  *CaseSpec  `json:"case,omitempty"`
 	Fwd   *FwdSpec   `json:"fwd,omitempty"`
 }
@@ -32,7 +32,7 @@ type ExprRec struct {
 	Wait  *WaitRec  `json:"wait,omitempty"`
 	Send  *SendRec  `json:"send,omitempty"`
 	Recv  *RecvRec  `json:"recv,omitempty"`
-	Lab   *LabRec   `json:"lab,omitempty"`
+	Data  *DataRec   `json:"data,omitempty"`
 	Case  *CaseRec  `json:"case,omitempty"`
 	Fwd   *FwdRec   `json:"fwd,omitempty"`
 }
@@ -82,7 +82,7 @@ type DataSpec struct {
 	DataExpr string   `json:"data_expr"`
 	ContES  ExprSpec `json:"cont"`
 }
-type LabRec struct {
+type DataRec struct {
 	X       string `json:"x"`
 	A       string `json:"a"`
 	DataExpr string `json:"data_expr"`

@@ -44,7 +44,7 @@ func (h *controllerOgen) CreatePoolTypeDeclaration(ctx context.Context, req *oge
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	sig, err := OgenTypeSigToCore(req.Spec)
+	sig, err := OgenTypeSigToCore(req.TypeDecl)
 	if err != nil {
 		return nil, err
 	}
@@ -69,11 +69,11 @@ func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogen
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	name, err := symbol.ConvertFromString(string(req.Spec.TypeName))
+	name, err := symbol.ConvertFromString(string(req.TypeDef.TypeName))
 	if err != nil {
 		return nil, err
 	}
-	expr, err := poolTypeExprFromOgen(&req.Spec.Expr)
+	expr, err := poolTypeExprFromOgen(&req.TypeDef.TypeExpr)
 	if err != nil {
 		return nil, err
 	}
@@ -98,7 +98,7 @@ func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogen
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	expr, err := poolTypeExprFromOgen(req.Expr)
+	expr, err := poolTypeExprFromOgen(req.TypeExpr)
 	if err != nil {
 		return nil, err
 	}
@@ -126,7 +126,7 @@ func (h *controllerOgen) GetPoolTypeDeclaration(ctx context.Context, params ogen
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: descPtrToOgen(snap.RootPtr),
 		SigCk:   ogenapi.AnyContkey(contkey.ConvertToInt(snap.SigCK)),
-		Spec:    poolSigSpecToOgen(snap.Sig),
+		TypeDecl: poolSigSpecToOgen(snap.Sig),
 	}, nil
 }
 
@@ -150,7 +150,7 @@ func poolTypeDefToModifyResp(snap desctype.DefSnap) (*ogenapi.ModifyPoolTypeDefR
 	return &ogenapi.ModifyPoolTypeDefResp{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: descPtrToOgen(snap.RootPtr),
-		Expr:    *expr,
+		TypeExpr: *expr,
 	}, nil
 }
 
@@ -162,6 +162,6 @@ func poolTypeDefSnapToOgen(snap desctype.DefSnap) (*ogenapi.PoolTypeDefSnap, err
 	return &ogenapi.PoolTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: descPtrToOgen(snap.RootPtr),
-		Expr:    *expr,
+		TypeExpr: *expr,
 	}, nil
 }

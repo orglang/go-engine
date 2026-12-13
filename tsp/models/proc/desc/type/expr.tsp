@@ -1,4 +1,5 @@
 import "../../../any/identifiers.tsp";
+import "../../../any/pattern/expr.tsp";
 
 namespace OrgLang.Proc.Desc.Type;
 
@@ -16,26 +17,14 @@ union ExprSpec {
 }
 
 model OneSpec {}
-model LinkSpec {
-  type_qn: Any.Uniqsym;
-}
-model TensorSpec {
-  val_expr: ExprSpec;
+model LinkSpec { type_qn: Any.Uniqsym; }
+model TensorSpec { val_expr: ExprSpec; cont_expr: ExprSpec; }
+model LolliSpec { val_expr: ExprSpec; cont_expr: ExprSpec; }
+model PlusSpec { match_exprs: MatchSpec[]; }
+model WithSpec { match_exprs: MatchSpec[]; }
+model MatchSpec {
+  pat_expr: Any.Pattern.ExprSpec;
   cont_expr: ExprSpec;
 }
-model LolliSpec {
-  val_expr: ExprSpec;
-  cont_expr: ExprSpec;
-}
-model PlusSpec {
-  cont_exprs: Record<ExprSpec>;
-}
-model WithSpec {
-  cont_exprs: Record<ExprSpec>;
-}
-model UpSpec {
-  cont_expr: ExprSpec;
-}
-model DownSpec {
-  cont_expr: ExprSpec;
-}
+model UpSpec { cont_expr: ExprSpec; }
+model DownSpec { cont_expr: ExprSpec; }

@@ -79,7 +79,7 @@ type RecvRec struct {
 
 type LabSpec struct {
 	X      string   `json:"x"`
-	Label  string   `json:"lab"`
+	ValExpr string   `json:"val_expr"`
 	ContES ExprSpec `json:"cont"`
 }
 type LabRec struct {

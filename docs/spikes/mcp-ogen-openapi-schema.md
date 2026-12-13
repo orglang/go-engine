@@ -30,7 +30,8 @@ The first implementation is in `internal/app/web/api/handler/mcp.go` and is moun
 
 `internal/app/web/api/handler/mcp_test.go` and `mcp_integration_test.go` cover:
 
-1. Extracted Proc and Pool schemas are self-contained and contain no OpenAPI-local component references.2. Structural reference rewriting updates nested schema `$ref` values while preserving object-valued examples and defaults, descriptions, and external refs.
+1. Extracted Proc and Pool schemas are self-contained and contain no OpenAPI-local component references.
+2. Structural reference rewriting updates nested schema `$ref` values while preserving object-valued examples and defaults, descriptions, and external refs.
 3. MCP JSON arguments decode into the generated ogen models, preserving optional `decl` and `def` state.
 4. Both tools can be called through the official SDK client over Streamable HTTP and reach their corresponding `EditDesc` APIs.
 5. An invalid `root_ref.desc_rn` type is rejected by the SDK schema validation before the application API is called.

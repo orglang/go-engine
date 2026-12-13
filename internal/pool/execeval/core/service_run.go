@@ -67,7 +67,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 		CommID:  newCommID,
 		ChnlID:  identity.New(),
 		ChnlPH:  spec.LiabVar.ChnlPH,
-		ChnlBS:  execvar.LiabSide,
+		ChnlSide:  execvar.LiabSide,
 		ExprCK:  liabExprCK,
 	}
 	newAssetVars := make([]execvar.VarRec, 0, len(spec.AssetVars)+1)
@@ -105,7 +105,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 			CommID:  commID,
 			ChnlID:  chnlID,
 			ChnlPH:  assetVar.ChnlPH,
-			ChnlBS:  execvar.AssetSide,
+			ChnlSide:  execvar.AssetSide,
 			ExprCK:  exprCK,
 		})
 	}

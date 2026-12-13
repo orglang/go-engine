@@ -86,7 +86,15 @@ func TestRewriteOpenAPIComponentRefsOnlyChangesRefValues(t *testing.T) {
 					"description": "See #/components/schemas/Nested"
 				},
 				"external": {"$ref": "https://example.com/schema.json"}
-			}
+			},
+			"discriminator": {
+				"propertyName": "kind",
+				"mapping": {
+					"nested": "#/components/schemas/Nested",
+					"external": "https://example.com/schema.json"
+				}
+			},
+			"x-example": {"mapping": {"nested": "#/components/schemas/Example"}}
 		}
 	}`)
 
@@ -104,6 +112,12 @@ func TestRewriteOpenAPIComponentRefsOnlyChangesRefValues(t *testing.T) {
 			Ref         string `json:"$ref"`
 			Description string `json:"description"`
 		} `json:"properties"`
+		Discriminator struct {
+			Mapping map[string]string `json:"mapping"`
+		} `json:"discriminator"`
+		Example struct {
+			Mapping map[string]string `json:"mapping"`
+		} `json:"x-example"`
 	}
 	if err := json.Unmarshal(got, &components); err != nil {
 		t.Fatalf("decode rewritten components: %v", err)
@@ -117,6 +131,15 @@ func TestRewriteOpenAPIComponentRefsOnlyChangesRefValues(t *testing.T) {
 	}
 	if schema.Properties["external"].Ref != "https://example.com/schema.json" {
 		t.Errorf("external $ref changed unexpectedly: %q", schema.Properties["external"].Ref)
+	}
+	if schema.Discriminator.Mapping["nested"] != "#/$defs/Nested" {
+		t.Errorf("discriminator mapping = %q, want #/$defs/Nested", schema.Discriminator.Mapping["nested"])
+	}
+	if schema.Discriminator.Mapping["external"] != "https://example.com/schema.json" {
+		t.Errorf("external discriminator mapping changed unexpectedly: %q", schema.Discriminator.Mapping["external"])
+	}
+	if schema.Example.Mapping["nested"] != "#/components/schemas/Example" {
+		t.Errorf("non-schema mapping changed unexpectedly: %q", schema.Example.Mapping["nested"])
 	}
 	if schema.Description != "#/components/schemas/Description must remain literal" {
 		t.Errorf("description changed unexpectedly: %q", schema.Description)

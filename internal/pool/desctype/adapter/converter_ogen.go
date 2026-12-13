@@ -57,7 +57,7 @@ func poolTypeExprFromOgen(dto *ogenapi.PoolTypeExprSpec) (desctype.ExprSpec, err
 	case ogenapi.PoolTypeOneSpecPoolTypeExprSpecSum:
 		return desctype.OneSpec{}, nil
 	case ogenapi.PoolTypeLinkSpecPoolTypeExprSpecSum:
-		qn, err := uniqsym.ConvertFromString(string(sum.PoolTypeLinkSpec.Link.TypeQn))
+		qn, err := uniqsym.ConvertFromString(string(sum.PoolTypeLinkSpec.TypeQn))
 		if err != nil {
 			return nil, err
 		}
@@ -107,7 +107,7 @@ func poolTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.PoolTypeExprSpec, erro
 	case desctype.OneSpec:
 		sum.SetPoolTypeOneSpec(ogenapi.PoolTypeOneSpec{})
 	case desctype.LinkSpec:
-		sum.SetPoolTypeLinkSpec(ogenapi.PoolTypeLinkSpec{Link: ogenapi.AnyTypeLinkSpec{TypeQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.TypeQN))}})
+		sum.SetPoolTypeLinkSpec(ogenapi.PoolTypeLinkSpec{TypeQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.TypeQN))})
 	case desctype.PlusSpec:
 		cont, err := poolTypeExprToOgen(v.ContExpr)
 		if err != nil {

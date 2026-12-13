@@ -43,22 +43,19 @@ jobs:
           cache_save_post: true
 
       - name: Run Binaries gate
-        run: |
-          if [[ "$DIAGNOSTIC_LEVEL" != "debug" ]]; then
-            mise run binaries:gate
-            exit $?
-          fi
+        if: ${{ env.DIAGNOSTIC_LEVEL != 'debug' }}
+        run: mise run binaries:gate
 
+      - name: Run Binaries gate (debug)
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: |
           mise --version || true
           echo "Working tree before task:"
           git status --short || true
           git diff --stat || true
 
-          if mise run --task-cache-explain --task-cache-stats binaries:gate; then
-            task_status=0
-          else
-            task_status=$?
-          fi
+          task_status=0
+          mise run --task-cache-explain --task-cache-stats binaries:gate || task_status=$?
 
           echo "Working tree after task:"
           git status --short || true

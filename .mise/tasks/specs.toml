@@ -43,6 +43,7 @@ run = [
 sources = [
   "@group:common",
   "tsp/**",
+  "!tsp/**/node_modules/**",
   "openapi/openapi.yaml",
   ".mise/conf.d/specs.toml",
   ".mise/tasks/specs.toml",

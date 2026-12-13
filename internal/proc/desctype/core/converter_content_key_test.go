@@ -90,7 +90,7 @@ func TestSumRecSelectsFirstMatchingPattern(t *testing.T) {
 		{PatExpr: pattern, ContExpr: first},
 		{PatExpr: pattern, ContExpr: second},
 	}
-	label := uniqsym.New(pattern)
+	label := pattern
 	if got := (PlusRec{Choices: choices}).Next(label); got != first.Key() {
 		t.Fatalf("PlusRec.Next() = %v, want first continuation %v", got, first.Key())
 	}

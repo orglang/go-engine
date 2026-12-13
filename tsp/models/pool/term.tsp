@@ -1,5 +1,5 @@
 import "./term/decl.tsp";
-import "./desc/expr.tsp";
+import "./desc/term/expr.tsp";
 
 namespace OrgLang.Pool.Term;
 
@@ -7,5 +7,5 @@ namespace OrgLang.Pool.Term;
 model TermSpec {
   term_name: Any.Symbol;
   decl?: DeclSpec;
-  def?: Desc.ExprSpec;
+  def?: Desc.Term.ExprSpec;
 }

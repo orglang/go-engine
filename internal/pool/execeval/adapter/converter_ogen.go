@@ -32,7 +32,7 @@ func poolStepSpecFromOgen(dto *ogenapi.PoolExecStepSpec) (execstep.StepSpec, err
 	return execstep.StepSpec{RootRef: execroot.RootRef{ExecID: id, ExecRN: seqnum.ADT(dto.RootRef.ExecRn)}, PoolExpr: expr}, nil
 }
 
-func poolTermExprFromOgen(dto *ogenapi.PoolExecExprSpec) (execeval.ExprSpec, error) {
+func poolTermExprFromOgen(dto *ogenapi.PoolExecTermExprSpec) (execeval.ExprSpec, error) {
 	if dto == nil {
 		return nil, nil
 	}
@@ -40,24 +40,24 @@ func poolTermExprFromOgen(dto *ogenapi.PoolExecExprSpec) (execeval.ExprSpec, err
 	ph := func(v ogenapi.AnySymbol) (symbol.ADT, error) { return symbol.ConvertFromString(string(v)) }
 	qn := func(v ogenapi.AnyUniqsym) (uniqsym.ADT, error) { return uniqsym.ConvertFromString(string(v)) }
 	switch sum.Type {
-	case ogenapi.PoolExecAcquireSpecPoolExecExprSpecSum:
-		v := sum.PoolExecAcquireSpec
+	case ogenapi.PoolExecTermAcquireSpecPoolExecTermExprSpecSum:
+		v := sum.PoolExecTermAcquireSpec
 		p, e := ph(v.CommPh)
 		if e != nil {
 			return nil, e
 		}
 		c, e := poolTermExprFromOgen(v.ContExpr)
 		return execeval.AcquireSpec{CommChnlPH: p, ContExpr: c}, e
-	case ogenapi.PoolExecAcceptSpecPoolExecExprSpecSum:
-		v := sum.PoolExecAcceptSpec
+	case ogenapi.PoolExecTermAcceptSpecPoolExecTermExprSpecSum:
+		v := sum.PoolExecTermAcceptSpec
 		p, e := ph(v.CommPh)
 		if e != nil {
 			return nil, e
 		}
 		c, e := poolTermExprFromOgen(v.ContExpr)
 		return execeval.AcceptSpec{CommChnlPH: p, ContExpr: c}, e
-	case ogenapi.PoolExecHireSpecPoolExecExprSpecSum:
-		v := sum.PoolExecHireSpec
+	case ogenapi.PoolExecTermHireSpecPoolExecTermExprSpecSum:
+		v := sum.PoolExecTermHireSpec
 		p, e := ph(v.CommPh)
 		if e != nil {
 			return nil, e
@@ -68,8 +68,8 @@ func poolTermExprFromOgen(dto *ogenapi.PoolExecExprSpec) (execeval.ExprSpec, err
 		}
 		c, e := poolTermExprFromOgen(v.ContExpr)
 		return execeval.HireSpec{CommChnlPH: p, ProcTermQN: q, ContExpr: c}, e
-	case ogenapi.PoolExecApplySpecPoolExecExprSpecSum:
-		v := sum.PoolExecApplySpec
+	case ogenapi.PoolExecTermApplySpecPoolExecTermExprSpecSum:
+		v := sum.PoolExecTermApplySpec
 		p, e := ph(v.CommPh)
 		if e != nil {
 			return nil, e
@@ -80,25 +80,25 @@ func poolTermExprFromOgen(dto *ogenapi.PoolExecExprSpec) (execeval.ExprSpec, err
 		}
 		c, e := poolTermExprFromOgen(v.ContExpr)
 		return execeval.ApplySpec{CommChnlPH: p, ProcTermQN: q, ContExpr: c}, e
-	case ogenapi.PoolExecReleaseSpecPoolExecExprSpecSum:
-		p, e := ph(sum.PoolExecReleaseSpec.CommPh)
+	case ogenapi.PoolExecTermReleaseSpecPoolExecTermExprSpecSum:
+		p, e := ph(sum.PoolExecTermReleaseSpec.CommPh)
 		return execeval.ReleaseSpec{CommChnlPH: p}, e
-	case ogenapi.PoolExecDetachSpecPoolExecExprSpecSum:
-		p, e := ph(sum.PoolExecDetachSpec.CommPh)
+	case ogenapi.PoolExecTermDetachSpecPoolExecTermExprSpecSum:
+		p, e := ph(sum.PoolExecTermDetachSpec.CommPh)
 		return execeval.DetachSpec{CommChnlPH: p}, e
-	case ogenapi.PoolExecFireSpecPoolExecExprSpecSum:
-		p, e := ph(sum.PoolExecFireSpec.CommPh)
+	case ogenapi.PoolExecTermFireSpecPoolExecTermExprSpecSum:
+		p, e := ph(sum.PoolExecTermFireSpec.CommPh)
 		return execeval.FireSpec{CommChnlPH: p}, e
-	case ogenapi.PoolExecQuitSpecPoolExecExprSpecSum:
-		v := sum.PoolExecQuitSpec
+	case ogenapi.PoolExecTermQuitSpecPoolExecTermExprSpecSum:
+		v := sum.PoolExecTermQuitSpec
 		p, e := ph(v.CommPh)
 		if e != nil {
 			return nil, e
 		}
 		q, e := qn(v.ProcQn)
 		return execeval.QuitSpec{CommChnlPH: p, ProcTermQN: q}, e
-	case ogenapi.PoolExecSpawnSpecPoolExecExprSpecSum:
-		v := sum.PoolExecSpawnSpec
+	case ogenapi.PoolExecTermSpawnSpecPoolExecTermExprSpecSum:
+		v := sum.PoolExecTermSpawnSpec
 		termID, e := identity.ConvertFromString(string(v.ProcTermID))
 		if e != nil {
 			return nil, e

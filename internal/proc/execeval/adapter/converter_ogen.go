@@ -94,15 +94,15 @@ func processExprFromOgen(dto *ogenapi.ProcTermExprSpec) (commact.ExprSpec, error
 		if err != nil {
 			return nil, fmt.Errorf("case.comm_ph: %w", err)
 		}
-		branches := make(map[uniqsym.ADT]commact.ExprSpec, len(v.ContBses))
-		for i, branch := range v.ContBses {
+		branches := make(map[uniqsym.ADT]commact.ExprSpec, len(v.Branches))
+		for i, branch := range v.Branches {
 			label, err := qn(branch.PatternQn)
 			if err != nil {
-				return nil, fmt.Errorf("case.cont_bses[%d].pattern_qn: %w", i, err)
+				return nil, fmt.Errorf("case.branches[%d].pattern_qn: %w", i, err)
 			}
 			next, err := processExprFromOgen(branch.ContExpr)
 			if err != nil {
-				return nil, fmt.Errorf("case.cont_bses[%d].cont_expr: %w", i, err)
+				return nil, fmt.Errorf("case.branches[%d].cont_expr: %w", i, err)
 			}
 			branches[label] = next
 		}

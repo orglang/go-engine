@@ -43,7 +43,7 @@ func (s RecvSpec) Via() symbol.ADT { return s.CommChnlPH }
 
 type DataSpec struct {
 	CommChnlPH symbol.ADT
-	ValExpr    symbol.ADT
+	DataExpr    symbol.ADT
 	ContExpr   ExprSpec
 }
 
@@ -148,7 +148,7 @@ type SendRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
 	ValChnlID  identity.ADT
-	ValExprCK  contkey.ADT
+	DataExprCK  contkey.ADT
 	CommID     identity.ADT
 }
 
@@ -170,8 +170,8 @@ func (RecvRec) IsExprRec() {}
 type LabRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
-	ValExprCK  contkey.ADT
-	ValExpr    symbol.ADT
+	DataExprCK  contkey.ADT
+	DataExpr    symbol.ADT
 }
 
 func (r LabRec) Via() symbol.ADT { return r.CommChnlPH }

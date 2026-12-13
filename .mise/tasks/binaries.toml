@@ -1,6 +1,12 @@
 ["binaries:lock"]
 description = "Refresh Go module manifests"
-run = "GOWORK=off go mod tidy"
+run = '''
+echo "go.sum before go mod tidy"
+sha256sum go.sum
+GOWORK=off go mod tidy
+echo "go.sum after go mod tidy"
+sha256sum go.sum
+'''
 
 ["binaries:check"]
 description = "Check Go module manifests"
@@ -29,6 +35,7 @@ run = [
   { task = "binaries:unit-test" },
   { task = "binaries:build" },
   { task = "binaries:integration-test" },
+  'echo "go.sum after binaries:gate" && sha256sum go.sum',
 ]
 sources = [
   "@group:common",

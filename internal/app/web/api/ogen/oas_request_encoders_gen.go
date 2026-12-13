@@ -20,20 +20,6 @@ func encodeCreateDescriptionRequest(
 	return nil
 }
 
-func encodeCreatePoolDescriptionRequest(
-	req *PoolCreateDescriptionRequest,
-	r *http.Request,
-) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
-	}
-	encoded := e.Bytes()
-	ht.SetBody(r, bytes.NewReader(encoded), contentType)
-	return nil
-}
-
 func encodeCreatePoolExecutionRequest(
 	req *AnyEvalSpec,
 	r *http.Request,
@@ -92,20 +78,6 @@ func encodeCreatePoolTypeDeclarationRequest(
 
 func encodeCreatePoolTypeDefinitionRequest(
 	req *PoolCreateTypeDefinitionRequest,
-	r *http.Request,
-) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
-	}
-	encoded := e.Bytes()
-	ht.SetBody(r, bytes.NewReader(encoded), contentType)
-	return nil
-}
-
-func encodeCreateProcDescriptionRequest(
-	req *ProcCreateDescriptionRequest,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"

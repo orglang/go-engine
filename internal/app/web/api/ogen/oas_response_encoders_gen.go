@@ -16,19 +16,6 @@ func encodeCreateDescriptionResponse(response *CreateDescriptionCreated, w http.
 	return nil
 }
 
-func encodeCreatePoolDescriptionResponse(response *PoolCreateDescriptionResponse, w http.ResponseWriter, span trace.Span) error {
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.WriteHeader(201)
-
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
-	}
-
-	return nil
-}
-
 func encodeCreatePoolExecutionResponse(response *AnyExecRootRef, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
@@ -82,19 +69,6 @@ func encodeCreatePoolTypeDeclarationResponse(response *PoolCreateTypeDeclaration
 }
 
 func encodeCreatePoolTypeDefinitionResponse(response *PoolCreateTypeDefinitionResponse, w http.ResponseWriter, span trace.Span) error {
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.WriteHeader(201)
-
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
-	}
-
-	return nil
-}
-
-func encodeCreateProcDescriptionResponse(response *ProcCreateDescriptionResponse, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
 

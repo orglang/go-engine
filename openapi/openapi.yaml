@@ -42,13 +42,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.EditDescResp'
+                $ref: '#/components/schemas/EditPoolDescResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.EditDescReq'
+              $ref: '#/components/schemas/EditPoolDescReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/descriptions/{descId}/term-declarations:
     post:
@@ -72,13 +72,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.CreateTermDecResp'
+                $ref: '#/components/schemas/CreatePoolTermDeclResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.CreateTermDecReq'
+              $ref: '#/components/schemas/CreatePoolTermDeclReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/descriptions/{descId}/term-definitions:
     post:
@@ -102,13 +102,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.CreateTermDefResp'
+                $ref: '#/components/schemas/CreatePoolTermDefResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.CreateTermDefReq'
+              $ref: '#/components/schemas/CreatePoolTermDefReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/descriptions/{descId}/type-declarations:
     post:
@@ -132,13 +132,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.CreateTypeDecResp'
+                $ref: '#/components/schemas/CreatePoolTypeDeclResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.CreateTypeDecReq'
+              $ref: '#/components/schemas/CreatePoolTypeDeclReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/descriptions/{descId}/type-definitions:
     post:
@@ -162,13 +162,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.CreateTypeDefResp'
+                $ref: '#/components/schemas/CreatePoolTypeDefResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.CreateTypeDefReq'
+              $ref: '#/components/schemas/CreatePoolTypeDefReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/executions:
     post:
@@ -250,7 +250,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.Type.ModifyTypeDefReq'
+              $ref: '#/components/schemas/ModifyPoolTypeDefReq'
       x-ogen-operation-group: Pool
     get:
       operationId: getPoolTypeDefinition
@@ -339,7 +339,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Pool.Term.DefSpec'
+                $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
       x-ogen-operation-group: Pool
     patch:
       operationId: extendPoolDefinition
@@ -368,7 +368,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.Term.DefSpec'
+              $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
       x-ogen-operation-group: Pool
   /api/v1/pools/{id}/executions:
     get:
@@ -437,13 +437,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.EditDescResp'
+                $ref: '#/components/schemas/EditProcDescResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.EditDescReq'
+              $ref: '#/components/schemas/EditProcDescReq'
       x-ogen-operation-group: Process
   /api/v1/processes/executions/{id}:
     get:
@@ -516,7 +516,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.Type.ModifyTypeDefReq'
+              $ref: '#/components/schemas/ModifyProcTypeDefReq'
       x-ogen-operation-group: Process
     get:
       operationId: getProcessTypeDefinition
@@ -605,7 +605,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.Term.DefSpec'
+                $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
       x-ogen-operation-group: Process
     patch:
       operationId: extendProcessDefinition
@@ -634,7 +634,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.Term.DefSpec'
+              $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
       x-ogen-operation-group: Process
   /api/v1/processes/{id}/executions:
     get:
@@ -678,13 +678,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.CreateTermDecResp'
+                $ref: '#/components/schemas/CreateProcTermDeclResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.CreateTermDecReq'
+              $ref: '#/components/schemas/CreateProcTermDeclReq'
       x-ogen-operation-group: Process
   /api/v1/procs/descriptions/{descId}/term-definitions:
     post:
@@ -708,13 +708,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.CreateTermDefResp'
+                $ref: '#/components/schemas/CreateProcTermDefResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.CreateTermDefReq'
+              $ref: '#/components/schemas/CreateProcTermDefReq'
       x-ogen-operation-group: Process
   /api/v1/procs/descriptions/{descId}/type-declarations:
     post:
@@ -738,13 +738,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.CreateTypeDecResp'
+                $ref: '#/components/schemas/CreateProcTypeDeclResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.CreateTypeDecReq'
+              $ref: '#/components/schemas/CreateProcTypeDeclReq'
       x-ogen-operation-group: Process
   /api/v1/procs/descriptions/{descId}/type-definitions:
     post:
@@ -768,13 +768,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Proc.CreateTypeDefResp'
+                $ref: '#/components/schemas/CreateProcTypeDefResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.CreateTypeDefReq'
+              $ref: '#/components/schemas/CreateProcTypeDefReq'
       x-ogen-operation-group: Process
 components:
   schemas:
@@ -918,6 +918,164 @@ components:
       maxLength: 512
       pattern: ^[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)*$
       description: API contract scalar for a non-empty, dot-separated unique symbol.
+    CreatePoolTermDeclReq:
+      type: object
+      required:
+        - term_name
+        - liab_var
+        - asset_vars
+      properties:
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        liab_var:
+          $ref: '#/components/schemas/Any.Term.VarSpec'
+        asset_vars:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Term.VarSpec'
+    CreatePoolTermDeclResp:
+      type: object
+      required:
+        - term_id
+        - desc_ptr
+      properties:
+        term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+    CreatePoolTermDefReq:
+      type: object
+      required:
+        - term_name
+        - spec
+      properties:
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        spec:
+          $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
+    CreatePoolTermDefResp:
+      type: object
+      required:
+        - term_id
+        - desc_ptr
+      properties:
+        term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+    CreatePoolTypeDeclReq:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Pool.Type.SigSpec'
+    CreatePoolTypeDeclResp:
+      type: object
+      required:
+        - type_id
+        - desc_ptr
+      properties:
+        type_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+    CreatePoolTypeDefReq:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Pool.Type.DefSpec'
+    CreatePoolTypeDefResp:
+      type: object
+      required:
+        - type_id
+        - desc_ptr
+      properties:
+        type_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+    CreateProcTermDeclReq:
+      type: object
+      required:
+        - term_name
+        - liab_var
+        - asset_vars
+      properties:
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        liab_var:
+          $ref: '#/components/schemas/Any.Term.VarSpec'
+        asset_vars:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Term.VarSpec'
+    CreateProcTermDeclResp:
+      type: object
+      required:
+        - term_id
+        - desc_ptr
+      properties:
+        term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+    CreateProcTermDefReq:
+      type: object
+      required:
+        - term_name
+        - spec
+      properties:
+        term_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        spec:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+    CreateProcTermDefResp:
+      type: object
+      required:
+        - term_id
+        - desc_ptr
+      properties:
+        term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+    CreateProcTypeDeclReq:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Proc.Type.SigSpec'
+    CreateProcTypeDeclResp:
+      type: object
+      required:
+        - type_id
+        - desc_ptr
+      properties:
+        type_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+    CreateProcTypeDefReq:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Proc.Type.DefSpec'
+    CreateProcTypeDefResp:
+      type: object
+      required:
+        - type_id
+        - desc_ptr
+      properties:
+        type_id:
+          $ref: '#/components/schemas/Any.Identity'
+        desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
     DiagnosticEvent:
       type: object
       required:
@@ -961,85 +1119,48 @@ components:
         parentIndex:
           type: integer
           format: int32
-    Pool.CreateTermDecReq:
+    EditPoolDescReq:
       type: object
-      required:
-        - term_name
-        - liab_var
-        - asset_vars
       properties:
-        term_name:
-          $ref: '#/components/schemas/Any.Symbol'
-        liab_var:
-          $ref: '#/components/schemas/Any.Term.VarSpec'
-        asset_vars:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Term.VarSpec'
-    Pool.CreateTermDecResp:
+        decl:
+          $ref: '#/components/schemas/Any.Desc.DeclSpec'
+        def:
+          $ref: '#/components/schemas/Pool.Desc.DefSpec'
+    EditPoolDescResp:
       type: object
       required:
-        - term_id
         - desc_ptr
       properties:
-        term_id:
-          $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Pool.CreateTermDefReq:
+    EditProcDescReq:
       type: object
-      required:
-        - term_name
-        - spec
       properties:
-        term_name:
-          $ref: '#/components/schemas/Any.Symbol'
-        spec:
-          $ref: '#/components/schemas/Pool.Term.DefSpec'
-    Pool.CreateTermDefResp:
+        decl:
+          $ref: '#/components/schemas/Any.Desc.DeclSpec'
+        def:
+          $ref: '#/components/schemas/Proc.Desc.DefSpec'
+    EditProcDescResp:
       type: object
       required:
-        - term_id
         - desc_ptr
       properties:
-        term_id:
-          $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Pool.CreateTypeDecReq:
+    ModifyPoolTypeDefReq:
       type: object
       required:
-        - spec
+        - expr
       properties:
-        spec:
-          $ref: '#/components/schemas/Pool.Type.SigSpec'
-    Pool.CreateTypeDecResp:
+        expr:
+          $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
+    ModifyProcTypeDefReq:
       type: object
       required:
-        - type_id
-        - desc_ptr
+        - type_expr
       properties:
-        type_id:
-          $ref: '#/components/schemas/Any.Identity'
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Pool.CreateTypeDefReq:
-      type: object
-      required:
-        - spec
-      properties:
-        spec:
-          $ref: '#/components/schemas/Pool.Type.DefSpec'
-    Pool.CreateTypeDefResp:
-      type: object
-      required:
-        - type_id
-        - desc_ptr
-      properties:
-        type_id:
-          $ref: '#/components/schemas/Any.Identity'
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
+        type_expr:
+          $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
     Pool.Desc.DefSpec:
       type: object
       properties:
@@ -1052,21 +1173,189 @@ components:
           items:
             $ref: '#/components/schemas/Pool.Term.TermSpec'
       description: Pool-specific batch of Type and Term changes.
-    Pool.EditDescReq:
-      type: object
-      properties:
-        decl:
-          $ref: '#/components/schemas/Any.Desc.DeclSpec'
-        def:
-          $ref: '#/components/schemas/Pool.Desc.DefSpec'
-      description: Changes applied atomically to a Pool Description.
-    Pool.EditDescResp:
+    Pool.Desc.Term.AcceptSpec:
       type: object
       required:
-        - desc_ptr
+        - comm_ph
+        - cont_expr
       properties:
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_expr:
+          $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
+    Pool.Desc.Term.AcquireSpec:
+      type: object
+      required:
+        - comm_ph
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_expr:
+          $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
+    Pool.Desc.Term.ApplySpec:
+      type: object
+      required:
+        - comm_ph
+        - proc_qn
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        cont_expr:
+          $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
+    Pool.Desc.Term.DetachSpec:
+      type: object
+      required:
+        - comm_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Pool.Desc.Term.ExprSpec:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/Pool.Desc.Term.AcquireSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Term.AcceptSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Term.HireSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Term.ApplySpec'
+        - $ref: '#/components/schemas/Pool.Desc.Term.ReleaseSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Term.DetachSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Term.FireSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Term.QuitSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Term.SpawnSpec'
+      discriminator:
+        propertyName: kind
+        mapping:
+          acquire: '#/components/schemas/Pool.Desc.Term.AcquireSpec'
+          accept: '#/components/schemas/Pool.Desc.Term.AcceptSpec'
+          hire: '#/components/schemas/Pool.Desc.Term.HireSpec'
+          apply: '#/components/schemas/Pool.Desc.Term.ApplySpec'
+          release: '#/components/schemas/Pool.Desc.Term.ReleaseSpec'
+          detach: '#/components/schemas/Pool.Desc.Term.DetachSpec'
+          fire: '#/components/schemas/Pool.Desc.Term.FireSpec'
+          quit: '#/components/schemas/Pool.Desc.Term.QuitSpec'
+          spawn: '#/components/schemas/Pool.Desc.Term.SpawnSpec'
+      description: Declarative pool term expression persisted in a Description.
+    Pool.Desc.Term.FireSpec:
+      type: object
+      required:
+        - comm_ph
+        - proc_qn
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+    Pool.Desc.Term.HireSpec:
+      type: object
+      required:
+        - comm_ph
+        - proc_qn
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        cont_expr:
+          $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
+    Pool.Desc.Term.QuitSpec:
+      type: object
+      required:
+        - comm_ph
+        - proc_qn
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+    Pool.Desc.Term.ReleaseSpec:
+      type: object
+      required:
+        - comm_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Pool.Desc.Term.SpawnSpec:
+      type: object
+      required:
+        - proc_qn
+        - proc_exec_qns
+      properties:
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        proc_exec_qns:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Uniqsym'
+    Pool.Desc.Type.DownSpec:
+      type: object
+      required:
+        - cont_expr
+      properties:
+        cont_expr:
+          $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
+    Pool.Desc.Type.ExprSpec:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/Pool.Desc.Type.OneSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Type.LinkSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Type.PlusSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Type.WithSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Type.UpSpec'
+        - $ref: '#/components/schemas/Pool.Desc.Type.DownSpec'
+      discriminator:
+        propertyName: kind
+        mapping:
+          one: '#/components/schemas/Pool.Desc.Type.OneSpec'
+          link: '#/components/schemas/Pool.Desc.Type.LinkSpec'
+          plus: '#/components/schemas/Pool.Desc.Type.PlusSpec'
+          with: '#/components/schemas/Pool.Desc.Type.WithSpec'
+          up: '#/components/schemas/Pool.Desc.Type.UpSpec'
+          down: '#/components/schemas/Pool.Desc.Type.DownSpec'
+      description: Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
+    Pool.Desc.Type.LinkSpec:
+      type: object
+      required:
+        - type_qn
+      properties:
+        type_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+    Pool.Desc.Type.OneSpec:
+      type: object
+    Pool.Desc.Type.PlusSpec:
+      type: object
+      required:
+        - proc_qns
+        - cont_expr
+      properties:
+        proc_qns:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Uniqsym'
+        cont_expr:
+          $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
+    Pool.Desc.Type.UpSpec:
+      type: object
+      required:
+        - cont_expr
+      properties:
+        cont_expr:
+          $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
+    Pool.Desc.Type.WithSpec:
+      type: object
+      required:
+        - proc_qns
+        - cont_expr
+      properties:
+        proc_qns:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Uniqsym'
+        cont_expr:
+          $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
     Pool.Exec.ExecSnap:
       type: object
       required:
@@ -1084,8 +1373,9 @@ components:
         root_ref:
           $ref: '#/components/schemas/Any.Exec.RootRef'
         pool_expr:
-          $ref: '#/components/schemas/Pool.Term.ExprSpec'
-    Pool.Term.AcceptSpec:
+          $ref: '#/components/schemas/Pool.Exec.Term.ExprSpec'
+      description: A process execution step carries an execution-scoped expression.
+    Pool.Exec.Term.AcceptSpec:
       type: object
       required:
         - comm_ph
@@ -1094,8 +1384,8 @@ components:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
-          $ref: '#/components/schemas/Pool.Term.ExprSpec'
-    Pool.Term.AcquireSpec:
+          $ref: '#/components/schemas/Pool.Exec.Term.ExprSpec'
+    Pool.Exec.Term.AcquireSpec:
       type: object
       required:
         - comm_ph
@@ -1104,8 +1394,8 @@ components:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
-          $ref: '#/components/schemas/Pool.Term.ExprSpec'
-    Pool.Term.ApplySpec:
+          $ref: '#/components/schemas/Pool.Exec.Term.ExprSpec'
+    Pool.Exec.Term.ApplySpec:
       type: object
       required:
         - comm_ph
@@ -1117,7 +1407,91 @@ components:
         proc_qn:
           $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
-          $ref: '#/components/schemas/Pool.Term.ExprSpec'
+          $ref: '#/components/schemas/Pool.Exec.Term.ExprSpec'
+    Pool.Exec.Term.DetachSpec:
+      type: object
+      required:
+        - comm_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Pool.Exec.Term.ExprSpec:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/Pool.Exec.Term.HireSpec'
+        - $ref: '#/components/schemas/Pool.Exec.Term.FireSpec'
+        - $ref: '#/components/schemas/Pool.Exec.Term.ApplySpec'
+        - $ref: '#/components/schemas/Pool.Exec.Term.QuitSpec'
+        - $ref: '#/components/schemas/Pool.Exec.Term.AcquireSpec'
+        - $ref: '#/components/schemas/Pool.Exec.Term.ReleaseSpec'
+        - $ref: '#/components/schemas/Pool.Exec.Term.AcceptSpec'
+        - $ref: '#/components/schemas/Pool.Exec.Term.DetachSpec'
+        - $ref: '#/components/schemas/Pool.Exec.Term.SpawnSpec'
+      discriminator:
+        propertyName: kind
+        mapping:
+          hire: '#/components/schemas/Pool.Exec.Term.HireSpec'
+          fire: '#/components/schemas/Pool.Exec.Term.FireSpec'
+          apply: '#/components/schemas/Pool.Exec.Term.ApplySpec'
+          quit: '#/components/schemas/Pool.Exec.Term.QuitSpec'
+          acquire: '#/components/schemas/Pool.Exec.Term.AcquireSpec'
+          release: '#/components/schemas/Pool.Exec.Term.ReleaseSpec'
+          accept: '#/components/schemas/Pool.Exec.Term.AcceptSpec'
+          detach: '#/components/schemas/Pool.Exec.Term.DetachSpec'
+          spawn: '#/components/schemas/Pool.Exec.Term.SpawnSpec'
+      description: Pool execution term expression. Exactly one variant is serialized inline with its kind discriminator.
+    Pool.Exec.Term.FireSpec:
+      type: object
+      required:
+        - comm_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Pool.Exec.Term.HireSpec:
+      type: object
+      required:
+        - comm_ph
+        - proc_qn
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        cont_expr:
+          $ref: '#/components/schemas/Pool.Exec.Term.ExprSpec'
+    Pool.Exec.Term.QuitSpec:
+      type: object
+      required:
+        - comm_ph
+        - proc_qn
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+    Pool.Exec.Term.ReleaseSpec:
+      type: object
+      required:
+        - comm_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Pool.Exec.Term.SpawnSpec:
+      type: object
+      required:
+        - proc_term_id
+        - proc_desc_ptr
+        - proc_exec_refs
+      properties:
+        proc_term_id:
+          $ref: '#/components/schemas/Any.Identity'
+        proc_desc_ptr:
+          $ref: '#/components/schemas/Any.Desc.RootPtr'
+        proc_exec_refs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Exec.RootRef'
     Pool.Term.DeclSnap:
       type: object
       required:
@@ -1146,207 +1520,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Term.VarSpec'
-    Pool.Term.DefAcceptSpec:
-      type: object
-      required:
-        - comm_ph
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Term.DefSpec'
-    Pool.Term.DefAcquireSpec:
-      type: object
-      required:
-        - comm_ph
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Term.DefSpec'
-    Pool.Term.DefApplySpec:
-      type: object
-      required:
-        - comm_ph
-        - proc_qn
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Term.DefSpec'
-    Pool.Term.DefDetachSpec:
-      type: object
-      required:
-        - comm_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Pool.Term.DefFireSpec:
-      type: object
-      required:
-        - comm_ph
-        - proc_qn
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-    Pool.Term.DefHireSpec:
-      type: object
-      required:
-        - comm_ph
-        - proc_qn
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Term.DefSpec'
-    Pool.Term.DefQuitSpec:
-      type: object
-      required:
-        - comm_ph
-        - proc_qn
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-    Pool.Term.DefReleaseSpec:
-      type: object
-      required:
-        - comm_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Pool.Term.DefSpawnSpec:
-      type: object
-      required:
-        - proc_qn
-        - proc_exec_qns
-      properties:
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        proc_exec_qns:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Uniqsym'
-    Pool.Term.DefSpec:
-      type: object
-      oneOf:
-        - $ref: '#/components/schemas/Pool.Term.DefAcquireSpec'
-        - $ref: '#/components/schemas/Pool.Term.DefAcceptSpec'
-        - $ref: '#/components/schemas/Pool.Term.DefHireSpec'
-        - $ref: '#/components/schemas/Pool.Term.DefApplySpec'
-        - $ref: '#/components/schemas/Pool.Term.DefReleaseSpec'
-        - $ref: '#/components/schemas/Pool.Term.DefDetachSpec'
-        - $ref: '#/components/schemas/Pool.Term.DefFireSpec'
-        - $ref: '#/components/schemas/Pool.Term.DefQuitSpec'
-        - $ref: '#/components/schemas/Pool.Term.DefSpawnSpec'
-      discriminator:
-        propertyName: kind
-        mapping:
-          acquire: '#/components/schemas/Pool.Term.DefAcquireSpec'
-          accept: '#/components/schemas/Pool.Term.DefAcceptSpec'
-          hire: '#/components/schemas/Pool.Term.DefHireSpec'
-          apply: '#/components/schemas/Pool.Term.DefApplySpec'
-          release: '#/components/schemas/Pool.Term.DefReleaseSpec'
-          detach: '#/components/schemas/Pool.Term.DefDetachSpec'
-          fire: '#/components/schemas/Pool.Term.DefFireSpec'
-          quit: '#/components/schemas/Pool.Term.DefQuitSpec'
-          spawn: '#/components/schemas/Pool.Term.DefSpawnSpec'
-      description: Declarative pool term Definition persisted independently from execution expressions.
-    Pool.Term.DetachSpec:
-      type: object
-      required:
-        - comm_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Pool.Term.ExprSpec:
-      type: object
-      oneOf:
-        - $ref: '#/components/schemas/Pool.Term.HireSpec'
-        - $ref: '#/components/schemas/Pool.Term.FireSpec'
-        - $ref: '#/components/schemas/Pool.Term.ApplySpec'
-        - $ref: '#/components/schemas/Pool.Term.QuitSpec'
-        - $ref: '#/components/schemas/Pool.Term.AcquireSpec'
-        - $ref: '#/components/schemas/Pool.Term.ReleaseSpec'
-        - $ref: '#/components/schemas/Pool.Term.AcceptSpec'
-        - $ref: '#/components/schemas/Pool.Term.DetachSpec'
-        - $ref: '#/components/schemas/Pool.Term.SpawnSpec'
-      discriminator:
-        propertyName: kind
-        mapping:
-          hire: '#/components/schemas/Pool.Term.HireSpec'
-          fire: '#/components/schemas/Pool.Term.FireSpec'
-          apply: '#/components/schemas/Pool.Term.ApplySpec'
-          quit: '#/components/schemas/Pool.Term.QuitSpec'
-          acquire: '#/components/schemas/Pool.Term.AcquireSpec'
-          release: '#/components/schemas/Pool.Term.ReleaseSpec'
-          accept: '#/components/schemas/Pool.Term.AcceptSpec'
-          detach: '#/components/schemas/Pool.Term.DetachSpec'
-          spawn: '#/components/schemas/Pool.Term.SpawnSpec'
-      description: Pool term expression specification. Exactly one variant is serialized inline with its kind discriminator.
-    Pool.Term.FireSpec:
-      type: object
-      required:
-        - comm_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Pool.Term.HireSpec:
-      type: object
-      required:
-        - comm_ph
-        - proc_qn
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Term.ExprSpec'
-    Pool.Term.QuitSpec:
-      type: object
-      required:
-        - comm_ph
-        - proc_qn
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-    Pool.Term.ReleaseSpec:
-      type: object
-      required:
-        - comm_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Pool.Term.SpawnSpec:
-      type: object
-      required:
-        - proc_term_id
-        - proc_desc_ptr
-        - proc_exec_refs
-      properties:
-        proc_term_id:
-          $ref: '#/components/schemas/Any.Identity'
-        proc_desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
-        proc_exec_refs:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Exec.RootRef'
     Pool.Term.TermSpec:
       type: object
       required:
@@ -1357,7 +1530,7 @@ components:
         decl:
           $ref: '#/components/schemas/Pool.Term.DeclSpec'
         def:
-          $ref: '#/components/schemas/Pool.Term.DefSpec'
+          $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
       description: A Term declaration and/or definition included in an aggregate edit.
     Pool.Type.DeclSnap:
       type: object
@@ -1387,7 +1560,7 @@ components:
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
         expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
+          $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
     Pool.Type.DefSpec:
       type: object
       required:
@@ -1397,62 +1570,7 @@ components:
         type_name:
           $ref: '#/components/schemas/Any.Symbol'
         expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
-    Pool.Type.DownSpec:
-      type: object
-      required:
-        - cont_expr
-      properties:
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
-    Pool.Type.ExprSpec:
-      type: object
-      oneOf:
-        - $ref: '#/components/schemas/Pool.Type.OneSpec'
-        - $ref: '#/components/schemas/Pool.Type.LinkSpec'
-        - $ref: '#/components/schemas/Pool.Type.PlusSpec'
-        - $ref: '#/components/schemas/Pool.Type.WithSpec'
-        - $ref: '#/components/schemas/Pool.Type.UpSpec'
-        - $ref: '#/components/schemas/Pool.Type.DownSpec'
-      discriminator:
-        propertyName: kind
-        mapping:
-          one: '#/components/schemas/Pool.Type.OneSpec'
-          link: '#/components/schemas/Pool.Type.LinkSpec'
-          plus: '#/components/schemas/Pool.Type.PlusSpec'
-          with: '#/components/schemas/Pool.Type.WithSpec'
-          up: '#/components/schemas/Pool.Type.UpSpec'
-          down: '#/components/schemas/Pool.Type.DownSpec'
-      description: Pool type expression specification. Exactly one variant is serialized inline with its kind discriminator.
-    Pool.Type.LinkSpec:
-      type: object
-      required:
-        - type_qn
-      properties:
-        type_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-    Pool.Type.ModifyTypeDefReq:
-      type: object
-      required:
-        - expr
-      properties:
-        expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
-      description: Request to replace the current immutable Definition expression.
-    Pool.Type.OneSpec:
-      type: object
-    Pool.Type.PlusSpec:
-      type: object
-      required:
-        - proc_qns
-        - cont_expr
-      properties:
-        proc_qns:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Uniqsym'
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
+          $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
     Pool.Type.SigSpec:
       type: object
       required:
@@ -1473,25 +1591,6 @@ components:
         def:
           $ref: '#/components/schemas/Pool.Type.DefSpec'
       description: Type declaration and/or definition included in an aggregate edit.
-    Pool.Type.UpSpec:
-      type: object
-      required:
-        - cont_expr
-      properties:
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
-    Pool.Type.WithSpec:
-      type: object
-      required:
-        - proc_qns
-        - cont_expr
-      properties:
-        proc_qns:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Uniqsym'
-        cont_expr:
-          $ref: '#/components/schemas/Pool.Type.ExprSpec'
     ProblemDetails:
       type: object
       required:
@@ -1521,85 +1620,6 @@ components:
       properties:
         body:
           $ref: '#/components/schemas/ProblemDetails'
-    Proc.CreateTermDecReq:
-      type: object
-      required:
-        - term_name
-        - liab_var
-        - asset_vars
-      properties:
-        term_name:
-          $ref: '#/components/schemas/Any.Symbol'
-        liab_var:
-          $ref: '#/components/schemas/Any.Term.VarSpec'
-        asset_vars:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Term.VarSpec'
-    Proc.CreateTermDecResp:
-      type: object
-      required:
-        - term_id
-        - desc_ptr
-      properties:
-        term_id:
-          $ref: '#/components/schemas/Any.Identity'
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Proc.CreateTermDefReq:
-      type: object
-      required:
-        - term_name
-        - spec
-      properties:
-        term_name:
-          $ref: '#/components/schemas/Any.Symbol'
-        spec:
-          $ref: '#/components/schemas/Proc.Term.DefSpec'
-    Proc.CreateTermDefResp:
-      type: object
-      required:
-        - term_id
-        - desc_ptr
-      properties:
-        term_id:
-          $ref: '#/components/schemas/Any.Identity'
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Proc.CreateTypeDecReq:
-      type: object
-      required:
-        - spec
-      properties:
-        spec:
-          $ref: '#/components/schemas/Proc.Type.SigSpec'
-    Proc.CreateTypeDecResp:
-      type: object
-      required:
-        - type_id
-        - desc_ptr
-      properties:
-        type_id:
-          $ref: '#/components/schemas/Any.Identity'
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
-    Proc.CreateTypeDefReq:
-      type: object
-      required:
-        - spec
-      properties:
-        spec:
-          $ref: '#/components/schemas/Proc.Type.DefSpec'
-    Proc.CreateTypeDefResp:
-      type: object
-      required:
-        - type_id
-        - desc_ptr
-      properties:
-        type_id:
-          $ref: '#/components/schemas/Any.Identity'
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
     Proc.Desc.DefSpec:
       type: object
       properties:
@@ -1612,21 +1632,288 @@ components:
           items:
             $ref: '#/components/schemas/Proc.Term.TermSpec'
       description: Proc-specific batch of Type and Term changes.
-    Proc.EditDescReq:
-      type: object
-      properties:
-        decl:
-          $ref: '#/components/schemas/Any.Desc.DeclSpec'
-        def:
-          $ref: '#/components/schemas/Proc.Desc.DefSpec'
-      description: Changes applied atomically to a Proc Description.
-    Proc.EditDescResp:
+    Proc.Desc.Term.AcceptSpec:
       type: object
       required:
-        - desc_ptr
+        - comm_ph
+        - cont_expr
       properties:
-        desc_ptr:
-          $ref: '#/components/schemas/Any.Desc.RootPtr'
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+    Proc.Desc.Term.AcquireSpec:
+      type: object
+      required:
+        - comm_ph
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+    Proc.Desc.Term.CallSpec:
+      type: object
+      required:
+        - comm_ph
+        - new_ph
+        - proc_qn
+        - val_phs
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        new_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        val_phs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Symbol'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+    Proc.Desc.Term.CaseSpec:
+      type: object
+      required:
+        - comm_ph
+        - cont_exprs
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_exprs:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+    Proc.Desc.Term.CloseSpec:
+      type: object
+      required:
+        - cont_ph
+      properties:
+        cont_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Proc.Desc.Term.DetachSpec:
+      type: object
+      required:
+        - comm_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Proc.Desc.Term.ExprSpec:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/Proc.Desc.Term.CloseSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.WaitSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.SendSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.RecvSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.LabSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.CaseSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.LinkSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.FwdSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.CallSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.SpawnSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.AcquireSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.AcceptSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.DetachSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.ReleaseSpec'
+      discriminator:
+        propertyName: kind
+        mapping:
+          close: '#/components/schemas/Proc.Desc.Term.CloseSpec'
+          wait: '#/components/schemas/Proc.Desc.Term.WaitSpec'
+          send: '#/components/schemas/Proc.Desc.Term.SendSpec'
+          recv: '#/components/schemas/Proc.Desc.Term.RecvSpec'
+          lab: '#/components/schemas/Proc.Desc.Term.LabSpec'
+          case: '#/components/schemas/Proc.Desc.Term.CaseSpec'
+          link: '#/components/schemas/Proc.Desc.Term.LinkSpec'
+          fwd: '#/components/schemas/Proc.Desc.Term.FwdSpec'
+          call: '#/components/schemas/Proc.Desc.Term.CallSpec'
+          spawn: '#/components/schemas/Proc.Desc.Term.SpawnSpec'
+          acquire: '#/components/schemas/Proc.Desc.Term.AcquireSpec'
+          accept: '#/components/schemas/Proc.Desc.Term.AcceptSpec'
+          detach: '#/components/schemas/Proc.Desc.Term.DetachSpec'
+          release: '#/components/schemas/Proc.Desc.Term.ReleaseSpec'
+      description: Declarative process term expression persisted in a Description.
+    Proc.Desc.Term.FwdSpec:
+      type: object
+      required:
+        - comm_ph
+        - cont_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Proc.Desc.Term.LabSpec:
+      type: object
+      required:
+        - comm_ph
+        - val_lab_qn
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        val_lab_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+    Proc.Desc.Term.LinkSpec:
+      type: object
+      required:
+        - proc_qn
+        - x
+        - ys
+      properties:
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        x:
+          $ref: '#/components/schemas/Any.Symbol'
+        ys:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Symbol'
+    Proc.Desc.Term.RecvSpec:
+      type: object
+      required:
+        - comm_ph
+        - new_ph
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        new_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+    Proc.Desc.Term.ReleaseSpec:
+      type: object
+      required:
+        - comm_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Proc.Desc.Term.SendSpec:
+      type: object
+      required:
+        - comm_ph
+        - val_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        val_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Proc.Desc.Term.SpawnSpec:
+      type: object
+      required:
+        - comm_ph
+        - proc_qn
+        - new_phs
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        new_phs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Symbol'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+    Proc.Desc.Term.WaitSpec:
+      type: object
+      required:
+        - cont_ph
+        - cont_expr
+      properties:
+        cont_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+    Proc.Desc.Type.DownSpec:
+      type: object
+      required:
+        - cont_expr
+      properties:
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+    Proc.Desc.Type.ExprSpec:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/Proc.Desc.Type.OneSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Type.LinkSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Type.TensorSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Type.LolliSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Type.PlusSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Type.WithSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Type.UpSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Type.DownSpec'
+      discriminator:
+        propertyName: kind
+        mapping:
+          one: '#/components/schemas/Proc.Desc.Type.OneSpec'
+          link: '#/components/schemas/Proc.Desc.Type.LinkSpec'
+          tensor: '#/components/schemas/Proc.Desc.Type.TensorSpec'
+          lolli: '#/components/schemas/Proc.Desc.Type.LolliSpec'
+          plus: '#/components/schemas/Proc.Desc.Type.PlusSpec'
+          with: '#/components/schemas/Proc.Desc.Type.WithSpec'
+          up: '#/components/schemas/Proc.Desc.Type.UpSpec'
+          down: '#/components/schemas/Proc.Desc.Type.DownSpec'
+      description: Process type expression specification. Exactly one variant is serialized inline with its kind discriminator.
+    Proc.Desc.Type.LinkSpec:
+      type: object
+      required:
+        - type_qn
+      properties:
+        type_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+    Proc.Desc.Type.LolliSpec:
+      type: object
+      required:
+        - val_expr
+        - cont_expr
+      properties:
+        val_expr:
+          $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+    Proc.Desc.Type.OneSpec:
+      type: object
+    Proc.Desc.Type.PlusSpec:
+      type: object
+      required:
+        - choices
+      properties:
+        choices:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+    Proc.Desc.Type.TensorSpec:
+      type: object
+      required:
+        - val_expr
+        - cont_expr
+      properties:
+        val_expr:
+          $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+    Proc.Desc.Type.UpSpec:
+      type: object
+      required:
+        - cont_expr
+      properties:
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
+    Proc.Desc.Type.WithSpec:
+      type: object
+      required:
+        - choices
+      properties:
+        choices:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
     Proc.Exec.ExecSnap:
       type: object
       required:
@@ -1641,8 +1928,9 @@ components:
         - proc_expr
       properties:
         proc_expr:
-          $ref: '#/components/schemas/Proc.Term.ExprSpec'
-    Proc.Term.BranchSpec:
+          $ref: '#/components/schemas/Proc.Exec.Term.ExprSpec'
+      description: A process execution step carries an execution-scoped expression.
+    Proc.Exec.Term.BranchSpec:
       type: object
       required:
         - pattern_qn
@@ -1651,8 +1939,8 @@ components:
         pattern_qn:
           $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
-          $ref: '#/components/schemas/Proc.Term.ExprSpec'
-    Proc.Term.CallSpec:
+          $ref: '#/components/schemas/Proc.Exec.Term.ExprSpec'
+    Proc.Exec.Term.CallSpec:
       type: object
       required:
         - bind_ph
@@ -1669,8 +1957,8 @@ components:
           items:
             $ref: '#/components/schemas/Any.Symbol'
         cont_expr:
-          $ref: '#/components/schemas/Proc.Term.ExprSpec'
-    Proc.Term.CaseSpec:
+          $ref: '#/components/schemas/Proc.Exec.Term.ExprSpec'
+    Proc.Exec.Term.CaseSpec:
       type: object
       required:
         - comm_ph
@@ -1681,14 +1969,107 @@ components:
         branches:
           type: array
           items:
-            $ref: '#/components/schemas/Proc.Term.BranchSpec'
-    Proc.Term.CloseSpec:
+            $ref: '#/components/schemas/Proc.Exec.Term.BranchSpec'
+    Proc.Exec.Term.CloseSpec:
       type: object
       required:
         - comm_ph
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
+    Proc.Exec.Term.ExprSpec:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/Proc.Exec.Term.CloseSpec'
+        - $ref: '#/components/schemas/Proc.Exec.Term.WaitSpec'
+        - $ref: '#/components/schemas/Proc.Exec.Term.SendSpec'
+        - $ref: '#/components/schemas/Proc.Exec.Term.RecvSpec'
+        - $ref: '#/components/schemas/Proc.Exec.Term.LabSpec'
+        - $ref: '#/components/schemas/Proc.Exec.Term.CaseSpec'
+        - $ref: '#/components/schemas/Proc.Exec.Term.LinkSpec'
+        - $ref: '#/components/schemas/Proc.Exec.Term.FwdSpec'
+        - $ref: '#/components/schemas/Proc.Exec.Term.CallSpec'
+      discriminator:
+        propertyName: kind
+        mapping:
+          close: '#/components/schemas/Proc.Exec.Term.CloseSpec'
+          wait: '#/components/schemas/Proc.Exec.Term.WaitSpec'
+          send: '#/components/schemas/Proc.Exec.Term.SendSpec'
+          recv: '#/components/schemas/Proc.Exec.Term.RecvSpec'
+          lab: '#/components/schemas/Proc.Exec.Term.LabSpec'
+          case: '#/components/schemas/Proc.Exec.Term.CaseSpec'
+          link: '#/components/schemas/Proc.Exec.Term.LinkSpec'
+          fwd: '#/components/schemas/Proc.Exec.Term.FwdSpec'
+          call: '#/components/schemas/Proc.Exec.Term.CallSpec'
+      description: Process execution term expression. Exactly one variant is serialized inline with its kind discriminator.
+    Proc.Exec.Term.FwdSpec:
+      type: object
+      required:
+        - comm_ph
+        - cont_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Proc.Exec.Term.LabSpec:
+      type: object
+      required:
+        - comm_ph
+        - pattern_qn
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        pattern_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+    Proc.Exec.Term.LinkSpec:
+      type: object
+      required:
+        - proc_qn
+        - x
+        - ys
+      properties:
+        proc_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        x:
+          $ref: '#/components/schemas/Any.Symbol'
+        ys:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Symbol'
+    Proc.Exec.Term.RecvSpec:
+      type: object
+      required:
+        - comm_ph
+        - bind_ph
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        bind_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Exec.Term.ExprSpec'
+    Proc.Exec.Term.SendSpec:
+      type: object
+      required:
+        - comm_ph
+        - val_ph
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        val_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+    Proc.Exec.Term.WaitSpec:
+      type: object
+      required:
+        - comm_ph
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Exec.Term.ExprSpec'
     Proc.Term.DeclSnap:
       type: object
       required:
@@ -1720,288 +2101,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Term.VarSpec'
-    Proc.Term.DefAcceptSpec:
-      type: object
-      required:
-        - comm_ph
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Term.DefSpec'
-    Proc.Term.DefAcquireSpec:
-      type: object
-      required:
-        - comm_ph
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Term.DefSpec'
-    Proc.Term.DefCallSpec:
-      type: object
-      required:
-        - comm_ph
-        - new_ph
-        - proc_qn
-        - val_phs
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        new_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        val_phs:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Symbol'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Term.DefSpec'
-    Proc.Term.DefCaseSpec:
-      type: object
-      required:
-        - comm_ph
-        - cont_exprs
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_exprs:
-          type: object
-          additionalProperties:
-            $ref: '#/components/schemas/Proc.Term.DefSpec'
-    Proc.Term.DefCloseSpec:
-      type: object
-      required:
-        - cont_ph
-      properties:
-        cont_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Proc.Term.DefDetachSpec:
-      type: object
-      required:
-        - comm_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Proc.Term.DefFwdSpec:
-      type: object
-      required:
-        - comm_ph
-        - cont_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Proc.Term.DefLabSpec:
-      type: object
-      required:
-        - comm_ph
-        - val_lab_qn
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        val_lab_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Term.DefSpec'
-    Proc.Term.DefLinkSpec:
-      type: object
-      required:
-        - proc_qn
-        - x
-        - ys
-      properties:
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        x:
-          $ref: '#/components/schemas/Any.Symbol'
-        ys:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Symbol'
-    Proc.Term.DefRecvSpec:
-      type: object
-      required:
-        - comm_ph
-        - new_ph
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        new_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Term.DefSpec'
-    Proc.Term.DefReleaseSpec:
-      type: object
-      required:
-        - comm_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Proc.Term.DefSendSpec:
-      type: object
-      required:
-        - comm_ph
-        - val_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        val_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Proc.Term.DefSpawnSpec:
-      type: object
-      required:
-        - comm_ph
-        - proc_qn
-        - new_phs
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        new_phs:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Symbol'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Term.DefSpec'
-    Proc.Term.DefSpec:
-      type: object
-      oneOf:
-        - $ref: '#/components/schemas/Proc.Term.DefCloseSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefWaitSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefSendSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefRecvSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefLabSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefCaseSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefLinkSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefFwdSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefCallSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefSpawnSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefAcquireSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefAcceptSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefDetachSpec'
-        - $ref: '#/components/schemas/Proc.Term.DefReleaseSpec'
-      discriminator:
-        propertyName: kind
-        mapping:
-          close: '#/components/schemas/Proc.Term.DefCloseSpec'
-          wait: '#/components/schemas/Proc.Term.DefWaitSpec'
-          send: '#/components/schemas/Proc.Term.DefSendSpec'
-          recv: '#/components/schemas/Proc.Term.DefRecvSpec'
-          lab: '#/components/schemas/Proc.Term.DefLabSpec'
-          case: '#/components/schemas/Proc.Term.DefCaseSpec'
-          link: '#/components/schemas/Proc.Term.DefLinkSpec'
-          fwd: '#/components/schemas/Proc.Term.DefFwdSpec'
-          call: '#/components/schemas/Proc.Term.DefCallSpec'
-          spawn: '#/components/schemas/Proc.Term.DefSpawnSpec'
-          acquire: '#/components/schemas/Proc.Term.DefAcquireSpec'
-          accept: '#/components/schemas/Proc.Term.DefAcceptSpec'
-          detach: '#/components/schemas/Proc.Term.DefDetachSpec'
-          release: '#/components/schemas/Proc.Term.DefReleaseSpec'
-      description: Declarative process term Definition persisted independently from execution expressions.
-    Proc.Term.DefWaitSpec:
-      type: object
-      required:
-        - cont_ph
-        - cont_expr
-      properties:
-        cont_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Term.DefSpec'
-    Proc.Term.ExprSpec:
-      type: object
-      oneOf:
-        - $ref: '#/components/schemas/Proc.Term.CloseSpec'
-        - $ref: '#/components/schemas/Proc.Term.WaitSpec'
-        - $ref: '#/components/schemas/Proc.Term.SendSpec'
-        - $ref: '#/components/schemas/Proc.Term.RecvSpec'
-        - $ref: '#/components/schemas/Proc.Term.LabSpec'
-        - $ref: '#/components/schemas/Proc.Term.CaseSpec'
-        - $ref: '#/components/schemas/Proc.Term.LinkSpec'
-        - $ref: '#/components/schemas/Proc.Term.FwdSpec'
-        - $ref: '#/components/schemas/Proc.Term.CallSpec'
-      discriminator:
-        propertyName: kind
-        mapping:
-          close: '#/components/schemas/Proc.Term.CloseSpec'
-          wait: '#/components/schemas/Proc.Term.WaitSpec'
-          send: '#/components/schemas/Proc.Term.SendSpec'
-          recv: '#/components/schemas/Proc.Term.RecvSpec'
-          lab: '#/components/schemas/Proc.Term.LabSpec'
-          case: '#/components/schemas/Proc.Term.CaseSpec'
-          link: '#/components/schemas/Proc.Term.LinkSpec'
-          fwd: '#/components/schemas/Proc.Term.FwdSpec'
-          call: '#/components/schemas/Proc.Term.CallSpec'
-      description: Process term expression specification. Exactly one variant is serialized inline with its kind discriminator.
-    Proc.Term.FwdSpec:
-      type: object
-      required:
-        - comm_ph
-        - cont_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-    Proc.Term.LabSpec:
-      type: object
-      required:
-        - comm_ph
-        - pattern_qn
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        pattern_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-    Proc.Term.LinkSpec:
-      type: object
-      required:
-        - proc_qn
-        - x
-        - ys
-      properties:
-        proc_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-        x:
-          $ref: '#/components/schemas/Any.Symbol'
-        ys:
-          type: array
-          items:
-            $ref: '#/components/schemas/Any.Symbol'
-      description: Link references channels by symbol; runtime resolution produces a LinkRec with concrete identities.
-    Proc.Term.RecvSpec:
-      type: object
-      required:
-        - comm_ph
-        - bind_ph
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        bind_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Term.ExprSpec'
-    Proc.Term.SendSpec:
-      type: object
-      required:
-        - comm_ph
-        - val_ph
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        val_ph:
-          $ref: '#/components/schemas/Any.Symbol'
     Proc.Term.TermSpec:
       type: object
       required:
@@ -2012,18 +2111,8 @@ components:
         decl:
           $ref: '#/components/schemas/Proc.Term.DeclSpec'
         def:
-          $ref: '#/components/schemas/Proc.Term.DefSpec'
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
       description: A Term declaration and/or definition included in an aggregate edit.
-    Proc.Term.WaitSpec:
-      type: object
-      required:
-        - comm_ph
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Term.ExprSpec'
     Proc.Type.DeclSnap:
       type: object
       required:
@@ -2062,73 +2151,7 @@ components:
         type_name:
           $ref: '#/components/schemas/Any.Symbol'
         type_expr:
-          $ref: '#/components/schemas/Proc.Type.ExprSpec'
-    Proc.Type.DownSpec:
-      type: object
-      required:
-        - cont_expr
-      properties:
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Type.ExprSpec'
-    Proc.Type.ExprSpec:
-      type: object
-      oneOf:
-        - $ref: '#/components/schemas/Proc.Type.OneSpec'
-        - $ref: '#/components/schemas/Proc.Type.LinkSpec'
-        - $ref: '#/components/schemas/Proc.Type.TensorSpec'
-        - $ref: '#/components/schemas/Proc.Type.LolliSpec'
-        - $ref: '#/components/schemas/Proc.Type.PlusSpec'
-        - $ref: '#/components/schemas/Proc.Type.WithSpec'
-        - $ref: '#/components/schemas/Proc.Type.UpSpec'
-        - $ref: '#/components/schemas/Proc.Type.DownSpec'
-      discriminator:
-        propertyName: kind
-        mapping:
-          one: '#/components/schemas/Proc.Type.OneSpec'
-          link: '#/components/schemas/Proc.Type.LinkSpec'
-          tensor: '#/components/schemas/Proc.Type.TensorSpec'
-          lolli: '#/components/schemas/Proc.Type.LolliSpec'
-          plus: '#/components/schemas/Proc.Type.PlusSpec'
-          with: '#/components/schemas/Proc.Type.WithSpec'
-          up: '#/components/schemas/Proc.Type.UpSpec'
-          down: '#/components/schemas/Proc.Type.DownSpec'
-      description: Process type expression specification. Exactly one variant is serialized inline with its kind discriminator.
-    Proc.Type.LinkSpec:
-      type: object
-      required:
-        - type_qn
-      properties:
-        type_qn:
-          $ref: '#/components/schemas/Any.Uniqsym'
-    Proc.Type.LolliSpec:
-      type: object
-      required:
-        - val_expr
-        - cont_expr
-      properties:
-        val_expr:
-          $ref: '#/components/schemas/Proc.Type.ExprSpec'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Type.ExprSpec'
-    Proc.Type.ModifyTypeDefReq:
-      type: object
-      required:
-        - type_expr
-      properties:
-        type_expr:
-          $ref: '#/components/schemas/Proc.Type.ExprSpec'
-      description: Request to replace the current immutable Definition expression.
-    Proc.Type.OneSpec:
-      type: object
-    Proc.Type.PlusSpec:
-      type: object
-      required:
-        - choices
-      properties:
-        choices:
-          type: object
-          additionalProperties:
-            $ref: '#/components/schemas/Proc.Type.ExprSpec'
+          $ref: '#/components/schemas/Proc.Desc.Type.ExprSpec'
     Proc.Type.SigSpec:
       type: object
       required:
@@ -2141,16 +2164,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Type.VarSpec'
-    Proc.Type.TensorSpec:
-      type: object
-      required:
-        - val_expr
-        - cont_expr
-      properties:
-        val_expr:
-          $ref: '#/components/schemas/Proc.Type.ExprSpec'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Type.ExprSpec'
     Proc.Type.TypeSpec:
       type: object
       properties:
@@ -2159,22 +2172,6 @@ components:
         def:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
       description: Type declaration and/or definition included in an aggregate edit.
-    Proc.Type.UpSpec:
-      type: object
-      required:
-        - cont_expr
-      properties:
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Type.ExprSpec'
-    Proc.Type.WithSpec:
-      type: object
-      required:
-        - choices
-      properties:
-        choices:
-          type: object
-          additionalProperties:
-            $ref: '#/components/schemas/Proc.Type.ExprSpec'
 servers:
   - url: http://localhost:8080
     description: Local development server

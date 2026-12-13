@@ -59,7 +59,7 @@ func init() {
 		coreTermRec.ExprCK = dataToOptionContKey(source.ExprCK)
 		return coreTermRec, nil
 	}
-	OgenProcTermSigToCore = func(source ogen.ProcCreateTermDecReq) (core1.SigSpec, error) {
+	OgenProcTermSigToCore = func(source ogen.CreateProcTermDeclReq) (core1.SigSpec, error) {
 		var coreSigSpec core1.SigSpec
 		coreSigSpec.TermName = symbol.ADT(source.TermName)
 		termvarVarSpec, err := OgenTermVarToCore(source.LiabVar)

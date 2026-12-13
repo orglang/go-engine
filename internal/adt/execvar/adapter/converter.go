@@ -19,7 +19,7 @@ func DataFromVarRec(rec execvar.VarRec) VarRec {
 	case execvar.LinearRec:
 		return DataFromLinearRec(value)
 	default:
-		panic(execvar.ErrUnexpectedRecType(rec))
+		panic(execvar.ErrUnexpectedVarRecType(rec))
 	}
 }
 

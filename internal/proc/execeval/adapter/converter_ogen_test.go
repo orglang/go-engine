@@ -80,3 +80,47 @@ func TestProcessExprFromOgenLinkAcceptsSymbolFields(t *testing.T) {
 		t.Fatalf("processExprFromOgen() type = %T, want commact.LinkSpec", got)
 	}
 }
+
+func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
+	closeExpr := func(channel string) *ogenapi.ProcExecTermExprSpec {
+		return &ogenapi.ProcExecTermExprSpec{
+			OneOf: ogenapi.NewProcExecTermCloseSpecProcExecTermExprSpecSum(
+				ogenapi.ProcExecTermCloseSpec{CommPh: ogenapi.AnySymbol(channel)},
+			),
+		}
+	}
+	var sum ogenapi.ProcExecTermExprSpecSum
+	sum.SetProcExecTermCaseSpec(ogenapi.ProcExecTermCaseSpec{
+		CommPh: "choice",
+		ContExprs: []ogenapi.ProcExecTermBranchSpec{
+			{PatternQn: "example.left", ContExpr: closeExpr("left")},
+			{PatternQn: "example.right", ContExpr: closeExpr("right")},
+		},
+	})
+	input := &ogenapi.ProcExecTermExprSpec{OneOf: sum}
+
+	got, err := processExprFromOgen(input)
+	if err != nil {
+		t.Fatalf("processExprFromOgen() error = %v", err)
+	}
+	caseSpec, ok := got.(commact.CaseSpec)
+	if !ok {
+		t.Fatalf("processExprFromOgen() type = %T, want commact.CaseSpec", got)
+	}
+	if caseSpec.CommChnlPH != "choice" {
+		t.Fatalf("case channel = %q, want choice", caseSpec.CommChnlPH)
+	}
+	for label, channel := range map[string]string{"example.left": "left", "example.right": "right"} {
+		branch, ok := caseSpec.ContExprs[mustUniqsym(label)]
+		if !ok {
+			t.Fatalf("missing continuation expression %q", label)
+		}
+		closeSpec, ok := branch.(commact.CloseSpec)
+		if !ok {
+			t.Fatalf("continuation %q type = %T, want commact.CloseSpec", label, branch)
+		}
+		if closeSpec.ContChnlPH != symbol.ADT(channel) {
+			t.Fatalf("continuation %q channel = %q, want %q", label, closeSpec.ContChnlPH, channel)
+		}
+	}
+}

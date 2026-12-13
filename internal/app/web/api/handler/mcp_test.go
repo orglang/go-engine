@@ -32,7 +32,7 @@ func TestProcDescEditInputDecodesIntoOgenModels(t *testing.T) {
 		"root_ref": {"desc_ns": "org.test", "desc_rn": 0},
 		"spec": {"decl": {}, "def": {"types": []}}
 	}`)
-	var input descriptionEditInput[ogenapi.ProcEditDescriptionRequest]
+	var input descInput[ogenapi.ProcEditDescriptionRequest]
 	if err := json.Unmarshal(data, &input); err != nil {
 		t.Fatalf("decode MCP arguments: %v", err)
 	}
@@ -58,7 +58,7 @@ func TestPoolDescEditInputDecodesIntoOgenModels(t *testing.T) {
 		"root_ref": {"desc_ns": "org.test", "desc_rn": 2},
 		"spec": {"decl": {"imp_vars": []}}
 	}`)
-	var input descriptionEditInput[ogenapi.PoolEditDescriptionRequest]
+	var input descInput[ogenapi.PoolEditDescriptionRequest]
 	if err := json.Unmarshal(data, &input); err != nil {
 		t.Fatalf("decode MCP arguments: %v", err)
 	}

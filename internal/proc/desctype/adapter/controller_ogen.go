@@ -75,7 +75,7 @@ func (h *controllerOgen) CreateProcessTypeDefinition(ctx context.Context, req *o
 	if err != nil {
 		return nil, err
 	}
-	expr, err := procTypeExprFromOgen(req.Spec.TypeExpr)
+	expr, err := procTypeExprFromOgen(&req.Spec.TypeExpr)
 	if err != nil {
 		return nil, err
 	}
@@ -122,9 +122,9 @@ func (h *controllerOgen) GetProcessTypeDefinition(ctx context.Context, params og
 	return &ogenapi.ProcTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: procDescPtrToOgen(snap.RootPtr),
-		Spec: &ogenapi.ProcTypeDefSpec{
+		Spec: ogenapi.ProcTypeDefSpec{
 			TypeName: ogenapi.AnySymbol(symbol.ConvertToString(snap.TypeQN.Sym())),
-			TypeExpr: expr,
+			TypeExpr: *expr,
 		},
 	}, nil
 }
@@ -162,9 +162,9 @@ func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *o
 	return &ogenapi.ProcTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: procDescPtrToOgen(snap.RootPtr),
-		Spec: &ogenapi.ProcTypeDefSpec{
+		Spec: ogenapi.ProcTypeDefSpec{
 			TypeName: ogenapi.AnySymbol(symbol.ConvertToString(snap.TypeQN.Sym())),
-			TypeExpr: ogenExpr,
+			TypeExpr: *ogenExpr,
 		},
 	}, nil
 }

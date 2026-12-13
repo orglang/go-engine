@@ -1,7 +1,7 @@
 name: Distros
 
 env:
-  DIAGNOSTIC_LEVEL: ${{ vars.DIAGNOSTIC_LEVEL || 'info' }}
+  DIAGNOSTIC_LEVEL: ${{ inputs.diagnostic_level || vars.DIAGNOSTIC_LEVEL || 'info' }}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -15,6 +15,14 @@ on:
         required: true
         default: main
         type: string
+      diagnostic_level:
+        description: Diagnostic verbosity
+        required: false
+        type: choice
+        options:
+          - info
+          - debug
+        default: info
   schedule:
     # GitHub Actions evaluates cron schedules in UTC; avoid the top-of-hour
     # scheduling peak by running daily at 03:42 UTC.

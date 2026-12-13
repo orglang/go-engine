@@ -1,7 +1,7 @@
 name: Binaries
 
 env:
-  DIAGNOSTIC_LEVEL: ${{ vars.DIAGNOSTIC_LEVEL || 'info' }}
+  DIAGNOSTIC_LEVEL: ${{ inputs.diagnostic_level || vars.DIAGNOSTIC_LEVEL || 'info' }}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -9,6 +9,15 @@ concurrency:
 
 on:
   workflow_dispatch:
+    inputs:
+      diagnostic_level:
+        description: Diagnostic verbosity
+        required: false
+        type: choice
+        options:
+          - info
+          - debug
+        default: info
   pull_request:
     branches: [main]
     types:

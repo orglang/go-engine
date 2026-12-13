@@ -1,7 +1,7 @@
 name: Generation
 
 env:
-  DIAGNOSTIC_LEVEL: ${{ vars.DIAGNOSTIC_LEVEL || 'info' }}
+  DIAGNOSTIC_LEVEL: ${{ inputs.diagnostic_level || vars.DIAGNOSTIC_LEVEL || 'info' }}
 
 on:
   pull_request:
@@ -21,6 +21,15 @@ on:
       - "internal/pool/ent/schema/**"
       - ".github/workflows/generation.yaml"
   workflow_dispatch:
+    inputs:
+      diagnostic_level:
+        description: Diagnostic verbosity
+        required: false
+        type: choice
+        options:
+          - info
+          - debug
+        default: info
 
 permissions: {}
 

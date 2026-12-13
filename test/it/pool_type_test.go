@@ -51,7 +51,7 @@ func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	expr, err := harness.NewPoolDescTypeExprSpec(pool.NewTypeExpr())
 	require.NoError(t, err)
 	typeDefReq := ogen.CreatePoolTypeDefReq{
-		Spec: &ogen.PoolTypeDefSpec{TypeName: "Provider", Expr: &expr},
+		Spec: &ogen.PoolTypeDefSpec{TypeName: "Provider", Expr: expr},
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.

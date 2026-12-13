@@ -54,20 +54,10 @@ jobs:
           git status --short || true
           git diff --stat || true
 
-          if mise run --help 2>&1 | grep -q -- '--task-cache-explain' &&
-             mise run --help 2>&1 | grep -q -- '--task-cache-stats'; then
-            if mise run --task-cache-explain --task-cache-stats binaries:gate; then
-              task_status=0
-            else
-              task_status=$?
-            fi
+          if mise run --task-cache-explain --task-cache-stats binaries:gate; then
+            task_status=0
           else
-            echo "::warning::Installed mise does not support both task-cache diagnostic flags; running the task without them."
-            if mise run binaries:gate; then
-              task_status=0
-            else
-              task_status=$?
-            fi
+            task_status=$?
           fi
 
           echo "Working tree after task:"

@@ -819,6 +819,17 @@ components:
         desc_rn:
           $ref: '#/components/schemas/Any.Revnum'
       description: Description aggregate identity and revision.
+    Any.Desc.RootRef:
+      type: object
+      required:
+        - desc_ns
+        - desc_rn
+      properties:
+        desc_ns:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        desc_rn:
+          $ref: '#/components/schemas/Any.Revnum'
+      description: Description aggregate namespace and expected revision.
     Any.Eval.VarSpec:
       type: object
       required:

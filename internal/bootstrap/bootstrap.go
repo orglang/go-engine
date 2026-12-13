@@ -70,6 +70,12 @@ func NewWithPackages(packages ...func(do.Injector)) (*app.App, error) {
 		return stopAfterError(application, err)
 	}
 
+	mcpHandler, err := handler.MCPHandler()
+	if err != nil {
+		return stopAfterError(application, fmt.Errorf("create MCP handler: %w", err))
+	}
+	server.Handle("/mcp", routeMiddleware(mcpHandler))
+
 	webController, err := do.Invoke[web.Controller](injector)
 	if err != nil {
 		return stopAfterError(application, err)

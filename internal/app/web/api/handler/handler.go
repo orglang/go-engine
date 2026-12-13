@@ -113,6 +113,10 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 
 // EditPoolDescription applies the requested changes to a Pool Description aggregate.
 func (h *Handler) EditPoolDescription(ctx context.Context, req *ogenapi.PoolEditDescriptionRequest, params ogenapi.EditPoolDescriptionParams) (*ogenapi.PoolEditDescriptionResponse, error) {
+	return h.editPoolDescriptionAggregate(ctx, req, params)
+}
+
+func (h *Handler) editPoolDescriptionAggregate(ctx context.Context, req *ogenapi.PoolEditDescriptionRequest, params ogenapi.EditPoolDescriptionParams) (*ogenapi.PoolEditDescriptionResponse, error) {
 	if req == nil {
 		return nil, errors.New("pool description edit request is required")
 	}
@@ -135,6 +139,10 @@ func (h *Handler) EditPoolDescription(ctx context.Context, req *ogenapi.PoolEdit
 
 // EditProcDescription applies the requested changes to a Process Description aggregate.
 func (h *Handler) EditProcDescription(ctx context.Context, req *ogenapi.ProcEditDescriptionRequest, params ogenapi.EditProcDescriptionParams) (*ogenapi.ProcEditDescriptionResponse, error) {
+	return h.editProcDescriptionAggregate(ctx, req, params)
+}
+
+func (h *Handler) editProcDescriptionAggregate(ctx context.Context, req *ogenapi.ProcEditDescriptionRequest, params ogenapi.EditProcDescriptionParams) (*ogenapi.ProcEditDescriptionResponse, error) {
 	if req == nil {
 		return nil, errors.New("process description edit request is required")
 	}

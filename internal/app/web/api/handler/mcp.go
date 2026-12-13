@@ -12,8 +12,8 @@ import (
 	"github.com/google/jsonschema-go/jsonschema"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/internal/app/web/api/errormap"
+	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/internal/lib/diagnostic"
 	openapispec "orglang/go-engine/openapi"
 )

@@ -55,10 +55,10 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 				ContES: dto,
 			},
 		}, nil
-	case commact.LabRec:
+	case commact.DataRec:
 		return ExprRec{
-			K: LabExpr,
-			Lab: &LabRec{
+			K: DataExpr,
+			Data: &DataRec{
 				X:         symbol.ConvertToString(rec.CommChnlPH),
 				A:         identity.ConvertToString(rec.ContChnlID),
 				DataExpr:   symbol.ConvertToString(rec.DataExpr),
@@ -155,20 +155,20 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 			return nil, err
 		}
 		return commact.RecvRec{CommChnlPH: x, ContChnlID: a, NewChnlPH: y, ContExpr: cont}, nil
-	case LabExpr:
-		a, err := symbol.ConvertFromString(dto.Lab.X)
+	case DataExpr:
+		a, err := symbol.ConvertFromString(dto.Data.X)
 		if err != nil {
 			return nil, err
 		}
-		contID, err := identity.ConvertFromString(dto.Lab.A)
+		contID, err := identity.ConvertFromString(dto.Data.A)
 		if err != nil {
 			return nil, err
 		}
-		label, err := symbol.ConvertFromString(dto.Lab.DataExpr)
+		label, err := symbol.ConvertFromString(dto.Data.DataExpr)
 		if err != nil {
 			return nil, err
 		}
-		return commact.LabRec{CommChnlPH: a, ContChnlID: contID, ValExprCK: contkey.ADT(dto.Lab.ValExprCK), DataExpr: label}, nil
+		return commact.DataRec{CommChnlPH: a, ContChnlID: contID, ValExprCK: contkey.ADT(dto.Data.ValExprCK), DataExpr: label}, nil
 	case CaseExpr:
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {
@@ -252,7 +252,7 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 			return ExprSpec{}, err
 		}
 		return ExprSpec{
-			K: LabExpr,
+			K: DataExpr,
 			Lab: &DataSpec{
 				X:       symbol.ConvertToString(spec.CommChnlPH),
 				DataExpr: symbol.ConvertToString(spec.DataExpr),
@@ -330,16 +330,16 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 			return nil, err
 		}
 		return commact.RecvSpec{CommChnlPH: x, NewChnlPH: y, ContExpr: cont}, nil
-	case LabExpr:
-		x, err := symbol.ConvertFromString(dto.Lab.X)
+	case DataExpr:
+		x, err := symbol.ConvertFromString(dto.Data.X)
 		if err != nil {
 			return nil, err
 		}
-		label, err := symbol.ConvertFromString(dto.Lab.DataExpr)
+		label, err := symbol.ConvertFromString(dto.Data.DataExpr)
 		if err != nil {
 			return nil, err
 		}
-		cont, err := dataToExprSpec(dto.Lab.ContES)
+		cont, err := dataToExprSpec(dto.Data.ContES)
 		if err != nil {
 			return nil, err
 		}

@@ -69,9 +69,6 @@ jobs:
         if: ${{ env.DIAGNOSTIC_LEVEL != 'debug' }}
         run: mise run //:distros:gate commons
 
-      - name: Show mise version
-        run: mise --version
-
       - name: Show working tree before task (debug)
         if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
         run: git status --short

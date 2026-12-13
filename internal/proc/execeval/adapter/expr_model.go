@@ -62,7 +62,7 @@ type SendRec struct {
 	A         string `json:"a"`
 	B         string `json:"b"`
 	CommID    string `json:"comm_id"`
-	ValExprCK int64  `json:"val_expr_ck"`
+	DataExprCK int64  `json:"val_expr_ck"`
 }
 
 type RecvSpec struct {
@@ -79,15 +79,15 @@ type RecvRec struct {
 
 type DataSpec struct {
 	X       string   `json:"x"`
-	ValExpr string   `json:"val_expr"`
+	DataExpr string   `json:"val_expr"`
 	ContES  ExprSpec `json:"cont"`
 }
 type LabRec struct {
 	X       string `json:"x"`
 	A       string `json:"a"`
-	ValExpr string `json:"val_expr"`
-	// ValExprCK keeps the legacy JSON property for wire compatibility.
-	ValExprCK int64 `json:"val_expr_vk"`
+	DataExpr string `json:"val_expr"`
+	// DataExprCK keeps the legacy JSON property for wire compatibility.
+	DataExprCK int64 `json:"val_expr_vk"`
 }
 
 type CaseSpec struct {

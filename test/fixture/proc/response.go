@@ -34,7 +34,7 @@ func (DescResp) CmpOptions() cmp.Options {
 type TypeDefSnap struct {
 	TypeID  string      `json:"type_id"`
 	DescPtr DescPtr     `json:"desc_ptr"`
-	Spec    TypeDefSpec `json:"spec"`
+	Spec    TypeDefSpec `json:"type_def"`
 }
 
 // CmpOptions returns comparison options for server-generated fields.

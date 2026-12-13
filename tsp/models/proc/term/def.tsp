@@ -44,7 +44,7 @@ model DefLabSpec {
 }
 model DefCaseSpec {
   comm_ph: Any.Symbol;
-  cont_exps: Record<DefSpec>;
+  cont_exprs: Record<DefSpec>;
 }
 model DefLinkSpec {
   proc_qn: Any.Uniqsym;

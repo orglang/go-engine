@@ -8,8 +8,8 @@ import (
 // goverter:variables
 // goverter:output:format assign-variable
 // goverter:extend orglang/go-engine/internal/adt/symbol:Convert.*
+// goverter:extend OgenTypeVarToCore
 var (
 	// goverter:map TypeVars Vars
-	// goverter:extend OgenTypeVarToCore
 	OgenProcTypeSigToCore func(ogenapi.ProcTypeSigSpec) (typesig.SigSpec, error)
 )

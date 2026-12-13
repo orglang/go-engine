@@ -9,30 +9,30 @@ import (
 )
 
 func TestProcTypeExprOgenRoundTrip(t *testing.T) {
-	link := &ogenapi.ProcTypeExprSpec{}
-	link.OneOf.SetProcTypeLinkSpec(ogenapi.ProcTypeLinkSpec{TypeQn: "domain.type"})
-	one := &ogenapi.ProcTypeExprSpec{}
-	one.OneOf.SetProcTypeOneSpec(ogenapi.ProcTypeOneSpec{})
-	tensor := &ogenapi.ProcTypeExprSpec{}
-	tensor.OneOf.SetProcTypeTensorSpec(ogenapi.ProcTypeTensorSpec{ValExpr: one, ContExpr: link})
-	lolli := &ogenapi.ProcTypeExprSpec{}
-	lolli.OneOf.SetProcTypeLolliSpec(ogenapi.ProcTypeLolliSpec{ValExpr: link, ContExpr: one})
-	plus := &ogenapi.ProcTypeExprSpec{}
-	plus.OneOf.SetProcTypePlusSpec(ogenapi.ProcTypePlusSpec{
-		Choices: map[string]ogenapi.ProcTypeExprSpec{"choice.a": *tensor},
+	link := &ogenapi.ProcDescTypeExprSpec{}
+	link.OneOf.SetProcDescTypeLinkSpec(ogenapi.ProcDescTypeLinkSpec{TypeQn: "domain.type"})
+	one := &ogenapi.ProcDescTypeExprSpec{}
+	one.OneOf.SetProcDescTypeOneSpec(ogenapi.ProcDescTypeOneSpec{})
+	tensor := &ogenapi.ProcDescTypeExprSpec{}
+	tensor.OneOf.SetProcDescTypeTensorSpec(ogenapi.ProcDescTypeTensorSpec{ValExpr: one, ContExpr: link})
+	lolli := &ogenapi.ProcDescTypeExprSpec{}
+	lolli.OneOf.SetProcDescTypeLolliSpec(ogenapi.ProcDescTypeLolliSpec{ValExpr: link, ContExpr: one})
+	plus := &ogenapi.ProcDescTypeExprSpec{}
+	plus.OneOf.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{
+		Choices: map[string]ogenapi.ProcDescTypeExprSpec{"choice.a": *tensor},
 	})
-	with := &ogenapi.ProcTypeExprSpec{}
-	with.OneOf.SetProcTypeWithSpec(ogenapi.ProcTypeWithSpec{
-		Choices: map[string]ogenapi.ProcTypeExprSpec{"choice.a": *lolli},
+	with := &ogenapi.ProcDescTypeExprSpec{}
+	with.OneOf.SetProcDescTypeWithSpec(ogenapi.ProcDescTypeWithSpec{
+		Choices: map[string]ogenapi.ProcDescTypeExprSpec{"choice.a": *lolli},
 	})
-	up := &ogenapi.ProcTypeExprSpec{}
-	up.OneOf.SetProcTypeUpSpec(ogenapi.ProcTypeUpSpec{ContExpr: link})
-	down := &ogenapi.ProcTypeExprSpec{}
-	down.OneOf.SetProcTypeDownSpec(ogenapi.ProcTypeDownSpec{ContExpr: one})
+	up := &ogenapi.ProcDescTypeExprSpec{}
+	up.OneOf.SetProcDescTypeUpSpec(ogenapi.ProcDescTypeUpSpec{ContExpr: link})
+	down := &ogenapi.ProcDescTypeExprSpec{}
+	down.OneOf.SetProcDescTypeDownSpec(ogenapi.ProcDescTypeDownSpec{ContExpr: one})
 
 	tests := []struct {
 		name string
-		dto  *ogenapi.ProcTypeExprSpec
+		dto  *ogenapi.ProcDescTypeExprSpec
 		want any
 	}{
 		{name: "one", dto: one, want: desctype.OneSpec{}},
@@ -104,8 +104,8 @@ func TestProcTypeExprFromOgenRejectsMissingAndUnknown(t *testing.T) {
 	if _, err := procTypeExprFromOgen(nil); err == nil {
 		t.Fatal("expected missing expression error")
 	}
-	dto := &ogenapi.ProcTypeExprSpec{}
-	dto.OneOf.Type = ogenapi.ProcTypeExprSpecSumType("unknown")
+	dto := &ogenapi.ProcDescTypeExprSpec{}
+	dto.OneOf.Type = ogenapi.ProcDescTypeExprSpecSumType("unknown")
 	if _, err := procTypeExprFromOgen(dto); err == nil {
 		t.Fatal("expected unsupported expression error")
 	}

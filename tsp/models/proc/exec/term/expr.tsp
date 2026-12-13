@@ -1,4 +1,5 @@
 import "../../../any/identifiers.tsp";
+import "../../../any/pattern/expr.tsp";
 
 namespace OrgLang.Proc.Exec.Term;
 
@@ -38,10 +39,10 @@ model LabSpec {
 }
 model CaseSpec {
   comm_ph: Any.Symbol;
-  cont_exprs: BranchSpec[];
+  match_exprs: MatchSpec[];
 }
-model BranchSpec {
-  pattern_qn: Any.Uniqsym;
+model MatchSpec {
+  pat_expr: Any.Pattern.ExprSpec;
   cont_expr: ExprSpec;
 }
 model LinkSpec {

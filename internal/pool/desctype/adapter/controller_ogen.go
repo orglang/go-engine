@@ -73,7 +73,7 @@ func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogen
 	if err != nil {
 		return nil, err
 	}
-	expr, err := poolTypeExprFromOgen(req.Spec.Expr)
+	expr, err := poolTypeExprFromOgen(&req.Spec.Expr)
 	if err != nil {
 		return nil, err
 	}
@@ -150,6 +150,6 @@ func poolTypeDefSnapToOgen(snap desctype.DefSnap) (*ogenapi.PoolTypeDefSnap, err
 	return &ogenapi.PoolTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: descPtrToOgen(snap.RootPtr),
-		Expr:    expr,
+		Expr:    *expr,
 	}, nil
 }

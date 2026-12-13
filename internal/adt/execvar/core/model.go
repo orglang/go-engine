@@ -34,7 +34,7 @@ type LinearRec struct {
 	CommID  identity.ADT
 	ChnlID  identity.ADT
 	ChnlPH  symbol.ADT
-	ChnlBS  side
+	ChnlSide  side
 
 	// Ссылка на выражение описания (aka текущий тип канала).
 	//
@@ -59,7 +59,7 @@ type StructRec struct {
 	CommID  identity.ADT
 	ChnlID  identity.ADT
 	ChnlPH  symbol.ADT
-	ChnlBS  side
+	ChnlSide  side
 
 	// Ссылка на выражение описания (aka текущий тип канала).
 	//

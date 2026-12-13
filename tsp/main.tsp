@@ -17,8 +17,9 @@ import "./models/proc/type/decl.tsp";
 import "./models/proc/type.tsp";
 import "./models/proc/type/def.tsp";
 import "./models/proc/term.tsp";
-import "./models/proc/term/expr.tsp";
-import "./models/proc/term/def.tsp";
+import "./models/proc/desc/expr.tsp";
+import "./models/proc/exec/expr.tsp";
+
 import "./models/proc/term/decl.tsp";
 import "./models/proc/exec/root.tsp";
 import "./models/proc/exec/step.tsp";
@@ -27,8 +28,9 @@ import "./models/pool/type/decl.tsp";
 import "./models/pool/type.tsp";
 import "./models/pool/type/def.tsp";
 import "./models/pool/term.tsp";
-import "./models/pool/term/expr.tsp";
-import "./models/pool/term/def.tsp";
+import "./models/pool/desc/expr.tsp";
+import "./models/pool/exec/expr.tsp";
+
 import "./models/pool/term/decl.tsp";
 import "./models/pool/exec/root.tsp";
 import "./models/pool/exec/step.tsp";
@@ -299,7 +301,7 @@ op getProcessTypeDefinition(
 op getProcessDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): Ok<Proc.Term.DefSpec>;
+): Ok<Proc.Desc.ExprSpec>;
 /** Extend a process term Definition using the expected Description revision. */
 @patch
 @route("/processes/{id}/definition")
@@ -307,7 +309,7 @@ op getProcessDefinition(
 op extendProcessDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
-  @body extension: Proc.Term.DefSpec,
+  @body extension: Proc.Desc.ExprSpec,
 ): Ok<Any.Desc.RootPtr>;
 
 // Pool declarations and executions
@@ -326,7 +328,7 @@ op getPoolAssociatedDeclaration(
 op getPoolDefinition(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
-): Ok<Pool.Term.DefSpec>;
+): Ok<Pool.Desc.ExprSpec>;
 /** Extend a pool term Definition using the expected Description revision. */
 @patch
 @route("/pools/{id}/definition")
@@ -334,7 +336,7 @@ op getPoolDefinition(
 op extendPoolDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
-  @body extension: Pool.Term.DefSpec,
+  @body extension: Pool.Desc.ExprSpec,
 ): Ok<Any.Desc.RootPtr>;
 /** List execution identities associated with a pool. */
 @get

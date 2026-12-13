@@ -70,7 +70,7 @@ func (h *Handler) procDescEditTool(
 	input procDescEditInput,
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
-	result, err := h.EditProcDescription(ctx, &input.Spec, ogenapi.EditProcDescriptionParams{
+	result, err := h.editProcDescription(ctx, &input.Spec, ogenapi.EditProcDescriptionParams{
 		Ns: input.RootRef.DescNS,
 		Rn: input.RootRef.DescRN,
 	})
@@ -87,7 +87,7 @@ func (h *Handler) poolDescEditTool(
 	input poolDescEditInput,
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
-	result, err := h.EditPoolDescription(ctx, &input.Spec, ogenapi.EditPoolDescriptionParams{
+	result, err := h.editPoolDescription(ctx, &input.Spec, ogenapi.EditPoolDescriptionParams{
 		Ns: input.RootRef.DescNS,
 		Rn: input.RootRef.DescRN,
 	})

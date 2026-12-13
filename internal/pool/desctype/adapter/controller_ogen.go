@@ -19,7 +19,7 @@ type PoolTypeOgenHandler interface {
 	CreatePoolTypeDefinition(context.Context, *ogenapi.CreatePoolTypeDefReq, ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.CreatePoolTypeDefResp, error)
 	GetPoolTypeDeclaration(context.Context, ogenapi.GetPoolTypeDeclarationParams) (*ogenapi.PoolTypeDeclSnap, error)
 	GetPoolTypeDefinition(context.Context, ogenapi.GetPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error)
-	ModifyPoolTypeDefinition(context.Context, *ogenapi.ModifyPoolTypeDefReq, ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error)
+	ModifyPoolTypeDefinition(context.Context, *ogenapi.ModifyPoolTypeDefReq, ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.ModifyPoolTypeDefResp, error)
 }
 
 var _ PoolTypeOgenHandler = (*controllerOgen)(nil)
@@ -87,7 +87,7 @@ func (h *controllerOgen) CreatePoolTypeDefinition(ctx context.Context, req *ogen
 	}, nil
 }
 
-func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogenapi.ModifyPoolTypeDefReq, params ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error) {
+func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogenapi.ModifyPoolTypeDefReq, params ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.ModifyPoolTypeDefResp, error) {
 	if req == nil {
 		return nil, errors.New("pool type definition modification request is required")
 	}
@@ -110,7 +110,7 @@ func (h *controllerOgen) ModifyPoolTypeDefinition(ctx context.Context, req *ogen
 	if err != nil {
 		return nil, err
 	}
-	return poolTypeDefSnapToOgen(snap)
+	return poolTypeDefToModifyResp(snap)
 }
 
 func (h *controllerOgen) GetPoolTypeDeclaration(ctx context.Context, params ogenapi.GetPoolTypeDeclarationParams) (*ogenapi.PoolTypeDeclSnap, error) {
@@ -140,6 +140,18 @@ func (h *controllerOgen) GetPoolTypeDefinition(ctx context.Context, params ogena
 		return nil, err
 	}
 	return poolTypeDefSnapToOgen(snap)
+}
+
+func poolTypeDefToModifyResp(snap desctype.DefSnap) (*ogenapi.ModifyPoolTypeDefResp, error) {
+	expr, err := poolTypeExprToOgen(snap.TypeExpr)
+	if err != nil {
+		return nil, err
+	}
+	return &ogenapi.ModifyPoolTypeDefResp{
+		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
+		DescPtr: descPtrToOgen(snap.RootPtr),
+		Expr:    *expr,
+	}, nil
 }
 
 func poolTypeDefSnapToOgen(snap desctype.DefSnap) (*ogenapi.PoolTypeDefSnap, error) {

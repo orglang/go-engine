@@ -3,6 +3,12 @@ import "../imp/var.tsp";
 
 namespace OrgLang.Any.Desc;
 
+/** Description aggregate namespace and expected revision. */
+model RootRef {
+  desc_ns: Any.Uniqsym;
+  desc_rn: Any.Revnum;
+}
+
 /** Description aggregate identity and revision. */
 model RootPtr {
   desc_id: Any.Identity;

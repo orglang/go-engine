@@ -83,11 +83,11 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 		if err != nil {
 			return nil, fmt.Errorf("lab.comm_ph: %w", err)
 		}
-		label, err := qn(v.PatternQn)
+		label, err := symbol.ConvertFromString(string(v.ValExpr))
 		if err != nil {
-			return nil, fmt.Errorf("lab.pattern_qn: %w", err)
+			return nil, fmt.Errorf("lab.val_expr: %w", err)
 		}
-		return commact.LabSpec{CommChnlPH: channel, ValLabQN: label}, nil
+		return commact.LabSpec{CommChnlPH: channel, ValExpr: label}, nil
 	case ogenapi.ProcExecTermCaseSpecProcExecTermExprSpecSum:
 		v := sum.ProcExecTermCaseSpec
 		channel, err := ph(v.CommPh)
@@ -96,7 +96,7 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 		}
 		matches := make([]commact.MatchSpec, len(v.MatchExprs))
 		for i, match := range v.MatchExprs {
-			label, err := processPatternFromOgen(match.PatExpr)
+			label, err := symbol.ConvertFromString(string(match.PatExpr))
 			if err != nil {
 				return nil, fmt.Errorf("case.match_exprs[%d].pat_expr: %w", i, err)
 			}
@@ -163,11 +163,3 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 	}
 }
 
-func processPatternFromOgen(dto ogenapi.AnyPatternExprSpec) (symbol.ADT, error) {
-	switch dto.OneOf.Type {
-	case ogenapi.AnyPatternSymbolSpecAnyPatternExprSpecSum:
-		return symbol.ConvertFromString(string(dto.OneOf.AnyPatternSymbolSpec.Value))
-	default:
-		return "", fmt.Errorf("unsupported pattern expression kind %q", dto.OneOf.Type)
-	}
-}

@@ -38,7 +38,7 @@ model LabSpec {
 }
 model CaseSpec {
   comm_ph: Any.Symbol;
-  branches: BranchSpec[];
+  case_branches: BranchSpec[];
 }
 model BranchSpec {
   pattern_qn: Any.Uniqsym;

@@ -27,19 +27,19 @@ func TestDescriptionEditInputSchemasAreSelfContained(t *testing.T) {
 	}
 }
 
-func TestProcDescEditInputDecodesIntoOgenModel(t *testing.T) {
+func TestProcDescEditInputDecodesIntoOgenModels(t *testing.T) {
 	data := []byte(`{
 		"root_ref": {"desc_ns": "org.test", "desc_rn": 0},
 		"spec": {"decl": {}, "def": {"types": []}}
 	}`)
-	var input procDescEditInput
+	var input descriptionEditInput[ogenapi.ProcEditDescriptionRequest]
 	if err := json.Unmarshal(data, &input); err != nil {
 		t.Fatalf("decode MCP arguments: %v", err)
 	}
-	if input.RootRef.DescNS != ogenapi.AnyUniqsym("org.test") {
+	if input.RootRef.DescNs != ogenapi.AnyUniqsym("org.test") {
 		t.Fatalf("root_ref.desc_ns = %q", input.RootRef.DescNS)
 	}
-	if input.RootRef.DescRN != ogenapi.AnyRevnum(0) {
+	if input.RootRef.DescRn != ogenapi.AnyRevnum(0) {
 		t.Fatalf("root_ref.desc_rn = %d", input.RootRef.DescRN)
 	}
 	if !input.Spec.Decl.IsSet() {
@@ -53,12 +53,12 @@ func TestProcDescEditInputDecodesIntoOgenModel(t *testing.T) {
 	}
 }
 
-func TestPoolDescEditInputDecodesIntoOgenModel(t *testing.T) {
+func TestPoolDescEditInputDecodesIntoOgenModels(t *testing.T) {
 	data := []byte(`{
 		"root_ref": {"desc_ns": "org.test", "desc_rn": 2},
 		"spec": {"decl": {"imp_vars": []}}
 	}`)
-	var input poolDescEditInput
+	var input descriptionEditInput[ogenapi.PoolEditDescriptionRequest]
 	if err := json.Unmarshal(data, &input); err != nil {
 		t.Fatalf("decode MCP arguments: %v", err)
 	}

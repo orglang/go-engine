@@ -4,7 +4,7 @@ These standards apply to Go source code in this repository. They complement the 
 
 ## Naming
 
-- Prefer concise, meaningful names. Use two-syllable names for types, fields, variables, and parameters whenever possible.
+- Prefer concise, meaningful names. Prefer two-part names built from short, clear terms for types, fields, variables, and parameters whenever possible (for example, `TermDef`, `TypeDef`, `TermExpr`, `type_name`, and `type_expr`).
 - Prefer established abbreviations and clipped forms over longer terms when their meaning is clear and unambiguous (for example, `config` for `configuration`, `repo` for `repository`, `param` for `parameter`, and `ptr` for `pointer`).
 - Keep names as short as possible without sacrificing clarity or precision.
 

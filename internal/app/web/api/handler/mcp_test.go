@@ -96,10 +96,10 @@ func TestRewriteOpenAPIComponentRefsOnlyChangesRefValues(t *testing.T) {
 	}
 
 	var components map[string]struct {
-		Ref         string                     `json:"$ref"`
-		Description string                     `json:"description"`
-		Examples    []map[string]string        `json:"examples"`
-		Default     map[string]string          `json:"default"`
+		Ref         string              `json:"$ref"`
+		Description string              `json:"description"`
+		Examples    []map[string]string `json:"examples"`
+		Default     map[string]string   `json:"default"`
 		Properties  map[string]struct {
 			Ref         string `json:"$ref"`
 			Description string `json:"description"`

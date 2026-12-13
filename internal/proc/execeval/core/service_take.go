@@ -11,7 +11,6 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 	polarity "orglang/go-engine/internal/adt/polarity/core"
-	"orglang/go-engine/internal/adt/uniqsym"
 	commact "orglang/go-engine/internal/proc/commact/core"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"

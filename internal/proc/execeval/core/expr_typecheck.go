@@ -4,7 +4,6 @@ import (
 	"fmt"
 
 	execvar "orglang/go-engine/internal/adt/execvar/core"
-	"orglang/go-engine/internal/adt/uniqsym"
 	commact "orglang/go-engine/internal/proc/commact/core"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"

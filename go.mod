@@ -12,7 +12,7 @@ require (
 	github.com/go-faster/jx v1.2.0
 	github.com/go-ozzo/ozzo-validation/v4 v4.5.0
 	github.com/getkin/kin-openapi v0.153.0
-	github.com/google/jsonschema-go v0.3.0
+	github.com/google/jsonschema-go v0.4.3
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/golang-migrate/migrate/v4 v4.20.1
 	github.com/google/go-cmp v0.7.0

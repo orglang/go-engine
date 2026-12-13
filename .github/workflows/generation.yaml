@@ -46,6 +46,7 @@ jobs:
           # Keep mise-action's default key: custom keys have no restore-key fallback.
           cache: true
           cache_tasks: true
+          cache_tasks_save_on_pull_request: true
           cache_save_post: true
 
       - name: Lock specs dependencies
@@ -66,8 +67,6 @@ jobs:
 
       # Generated Go packages can introduce imports (including Ogen runtime
       # dependencies), so tidy Go modules only after all source generation.
-      # sources:generate runs "go mod download" first so Goverter can load ./...
-      # before this final go.mod/go.sum normalization step.
       - name: Lock Go dependencies
         run: mise run binaries:lock
 

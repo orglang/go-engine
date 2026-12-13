@@ -135,12 +135,18 @@ func mustUniqsym(t *testing.T, value string) uniqsym.ADT {
 
 func processExprSpecsEqual(got, want descterm.ExprSpec) bool {
 	wantCase, isCase := want.(descterm.ExprCaseSpec)
-	if !isCase { return reflect.DeepEqual(got, want) }
+	if !isCase {
+		return reflect.DeepEqual(got, want)
+	}
 	gotCase, ok := got.(descterm.ExprCaseSpec)
-	if !ok || gotCase.CommChnlPH != wantCase.CommChnlPH || len(gotCase.MatchExprs) != len(wantCase.MatchExprs) { return false }
+	if !ok || gotCase.CommChnlPH != wantCase.CommChnlPH || len(gotCase.MatchExprs) != len(wantCase.MatchExprs) {
+		return false
+	}
 	for i, wantMatch := range wantCase.MatchExprs {
 		gotMatch := gotCase.MatchExprs[i]
-		if gotMatch.PatExpr != wantMatch.PatExpr || !reflect.DeepEqual(gotMatch.ContExpr, wantMatch.ContExpr) { return false }
+		if gotMatch.PatExpr != wantMatch.PatExpr || !reflect.DeepEqual(gotMatch.ContExpr, wantMatch.ContExpr) {
+			return false
+		}
 	}
 	return true
 }

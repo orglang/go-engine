@@ -125,7 +125,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 }
 
 func (dao *daoPgx) ListRefsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootRef, error) {
-	rows, err := conn.Pgx.Query(ctx, selectExecRootRefsByTermID, termID.String())
+	rows, err := conn.Pgx.Query(ctx, selectExecRefsByTermID, termID.String())
 	if err != nil {
 		dao.log.ErrorContext(ctx, "execution reference query failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err

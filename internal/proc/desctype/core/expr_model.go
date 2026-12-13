@@ -4,6 +4,7 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	polarity "orglang/go-engine/internal/adt/polarity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
+	"orglang/go-engine/internal/adt/symbol"
 )
 
 type ExprSpec interface {
@@ -36,15 +37,20 @@ type LolliSpec struct {
 func (LolliSpec) spec() {}
 
 // aka Internal Choice
+type MatchSpec struct {
+	PatExpr  symbol.ADT
+	ContExpr ExprSpec
+}
+
 type PlusSpec struct {
-	Choices map[uniqsym.ADT]ExprSpec // conts
+	Choices []MatchSpec
 }
 
 func (PlusSpec) spec() {}
 
 // aka External Choice
 type WithSpec struct {
-	Choices map[uniqsym.ADT]ExprSpec // conts
+	Choices []MatchSpec
 }
 
 func (WithSpec) spec() {}
@@ -123,8 +129,13 @@ type ProdRec interface {
 	Next() contkey.ADT
 }
 
+type MatchRec struct {
+	PatExpr  symbol.ADT
+	ContExpr ExprRec
+}
+
 type SumRec interface {
-	Next(uniqsym.ADT) contkey.ADT
+	Next(symbol.ADT) contkey.ADT
 }
 
 type OneRec struct {
@@ -152,28 +163,34 @@ func (LinkRec) Pol() polarity.ADT { return polarity.Zero }
 // aka Internal Choice
 type PlusRec struct {
 	ExprCK  contkey.ADT
-	Choices map[uniqsym.ADT]ExprRec
+	Choices []MatchRec
 }
 
 func (PlusRec) spec() {}
 
 func (r PlusRec) Key() contkey.ADT { return r.ExprCK }
 
-func (r PlusRec) Next(l uniqsym.ADT) contkey.ADT { return r.Choices[l].Key() }
+func (r PlusRec) Next(pat symbol.ADT) contkey.ADT {
+	for _, match := range r.Choices { if match.PatExpr == pat { return match.ContExpr.Key() } }
+	return contkey.Zero
+}
 
 func (PlusRec) Pol() polarity.ADT { return polarity.Pos }
 
 // aka External Choice
 type WithRec struct {
 	ExprCK  contkey.ADT
-	Choices map[uniqsym.ADT]ExprRec
+	Choices []MatchRec
 }
 
 func (WithRec) spec() {}
 
 func (r WithRec) Key() contkey.ADT { return r.ExprCK }
 
-func (r WithRec) Next(l uniqsym.ADT) contkey.ADT { return r.Choices[l].Key() }
+func (r WithRec) Next(pat symbol.ADT) contkey.ADT {
+	for _, match := range r.Choices { if match.PatExpr == pat { return match.ContExpr.Key() } }
+	return contkey.Zero
+}
 
 func (WithRec) Pol() polarity.ADT { return polarity.Neg }
 

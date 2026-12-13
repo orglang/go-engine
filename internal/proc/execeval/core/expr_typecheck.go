@@ -135,7 +135,7 @@ func (s *service) checkProvider(
 		// check label
 		var continuation desctype.ExprRec
 		for _, match := range wantVia.Matches {
-			if string(match.PatExpr) == string(exprSpec.ValExpr) {
+			if string(match.PatExpr) == string(exprSpec.DataExpr) {
 				continuation = match.ContExpr
 				break
 			}
@@ -145,7 +145,7 @@ func (s *service) checkProvider(
 			for i, match := range wantVia.Matches {
 				labels[i] = string(match.PatExpr)
 			}
-			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValExpr)
+			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.DataExpr)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -326,7 +326,7 @@ func (s *service) checkClient(
 		// check label
 		var continuation desctype.ExprRec
 		for _, match := range wantVia.Matches {
-			if string(match.PatExpr) == string(exprSpec.ValExpr) {
+			if string(match.PatExpr) == string(exprSpec.DataExpr) {
 				continuation = match.ContExpr
 				break
 			}
@@ -336,7 +336,7 @@ func (s *service) checkClient(
 			for i, match := range wantVia.Matches {
 				labels[i] = string(match.PatExpr)
 			}
-			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValExpr)
+			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.DataExpr)
 			s.log.Error("checking failed")
 			return err
 		}

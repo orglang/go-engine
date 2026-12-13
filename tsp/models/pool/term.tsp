@@ -6,6 +6,6 @@ namespace OrgLang.Pool.Term;
 /** A Term declaration and/or definition included in an aggregate edit. */
 model TermSpec {
   term_name: Any.Symbol;
-  decl?: DecSpec;
+  decl?: DeclSpec;
   def?: DefSpec;
 }

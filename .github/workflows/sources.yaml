@@ -55,11 +55,9 @@ jobs:
 
       - name: Run Sources gate (debug)
         if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        env:
+          MISE_LOG_LEVEL: debug
         run: mise run --task-cache-explain --task-cache-stats sources:gate
-
-      - name: Explain task cache keys (debug)
-        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
-        run: mise run --dry-run --task-cache-explain-json sources:gate
 
       - name: Show working tree after task (debug)
         if: ${{ always() && env.DIAGNOSTIC_LEVEL == 'debug' }}

@@ -78,8 +78,8 @@ func (h *Handler) poolDescEditTool(
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editPoolDescriptionAggregate(ctx, &input.Spec, ogenapi.EditPoolDescriptionParams{
-		Ns: input.RootRef.DescNS,
-		Rn: input.RootRef.DescRN,
+		Ns: input.RootRef.DescNs,
+		Rn: input.RootRef.DescRn,
 	})
 	if err != nil {
 		diagnostic.RecordError(ctx, err)

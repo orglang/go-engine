@@ -54,6 +54,6 @@ namespace Desc {
   /** Pool-specific batch of Type and Term changes. */
   model DefSpec {
     types?: Type.TypeSpec[];
-    terms?: Term.TermSpec[];
+    terms?: OrgLang.Pool.Term.TermSpec[];
   }
 }

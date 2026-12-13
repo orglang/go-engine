@@ -26,12 +26,12 @@ func TestCompositeExpressionKindsHaveDistinctContentKeys(t *testing.T) {
 		t.Fatal("Tensor and Lolli expressions must have distinct content keys")
 	}
 
-	choices := []MatchSpec{{PatExpr: label, ContExpr: LinkSpec{TypeQN: qn}}}
-	plus, err := ConvertSpecToRec(PlusSpec{Choices: choices})
+	matches := []MatchSpec{{PatExpr: label, ContExpr: LinkSpec{TypeQN: qn}}}
+	plus, err := ConvertSpecToRec(PlusSpec{Matches: matches})
 	if err != nil {
 		t.Fatal(err)
 	}
-	with, err := ConvertSpecToRec(WithSpec{Choices: choices})
+	with, err := ConvertSpecToRec(WithSpec{Matches: matches})
 	if err != nil {
 		t.Fatal(err)
 	}

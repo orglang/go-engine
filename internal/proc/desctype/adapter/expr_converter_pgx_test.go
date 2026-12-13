@@ -31,8 +31,8 @@ func TestExprRecRoundTrip(t *testing.T) {
 		{name: "link", spec: desctype.LinkSpec{TypeQN: qnA}},
 		{name: "tensor", spec: desctype.TensorSpec{Val: desctype.OneSpec{}, Cont: desctype.LinkSpec{TypeQN: qnA}}},
 		{name: "lolli", spec: desctype.LolliSpec{Val: desctype.LinkSpec{TypeQN: qnB}, Cont: desctype.OneSpec{}}},
-		{name: "plus", spec: desctype.PlusSpec{Choices: []desctype.MatchSpec{{PatExpr: labelA, ContExpr: desctype.OneSpec{}}, {PatExpr: labelB, ContExpr: desctype.LinkSpec{TypeQN: qnA}}}}},
-		{name: "with", spec: desctype.WithSpec{Choices: []desctype.MatchSpec{{PatExpr: labelA, ContExpr: desctype.LinkSpec{TypeQN: qnB}}, {PatExpr: labelB, ContExpr: desctype.OneSpec{}}}}},
+		{name: "plus", spec: desctype.PlusSpec{Matches: []desctype.MatchSpec{{PatExpr: labelA, ContExpr: desctype.OneSpec{}}, {PatExpr: labelB, ContExpr: desctype.LinkSpec{TypeQN: qnA}}}}},
+		{name: "with", spec: desctype.WithSpec{Matches: []desctype.MatchSpec{{PatExpr: labelA, ContExpr: desctype.LinkSpec{TypeQN: qnB}}, {PatExpr: labelB, ContExpr: desctype.OneSpec{}}}}},
 	}
 
 	for _, test := range tests {

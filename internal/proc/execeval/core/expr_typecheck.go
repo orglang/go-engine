@@ -133,16 +133,16 @@ func (s *service) checkProvider(
 			return err
 		}
 		// check label
-		var choice desctype.ExprRec
-		for _, match := range wantVia.Choices {
+		var continuation desctype.ExprRec
+		for _, match := range wantVia.Matches {
 			if string(match.PatExpr) == string(exprSpec.ValExpr) {
-				choice = match.ContExpr
+				continuation = match.ContExpr
 				break
 			}
 		}
-		if choice == nil {
-			labels := make([]string, len(wantVia.Choices))
-			for i, match := range wantVia.Choices {
+		if continuation == nil {
+			labels := make([]string, len(wantVia.Matches))
+			for i, match := range wantVia.Matches {
 				labels[i] = string(match.PatExpr)
 			}
 			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValExpr)
@@ -150,7 +150,7 @@ func (s *service) checkProvider(
 			return err
 		}
 		// no cont to check
-		procCtx.Liabs[exprSpec.CommChnlPH] = choice
+		procCtx.Liabs[exprSpec.CommChnlPH] = continuation
 		return nil
 	case commact.CaseSpec:
 		// check via
@@ -167,18 +167,18 @@ func (s *service) checkProvider(
 			return err
 		}
 		// check conts
-		if len(exprSpec.MatchExprs) != len(wantVia.Choices) {
-			err := fmt.Errorf("state mismatch: want %v choices, got %v conts", len(wantVia.Choices), len(exprSpec.MatchExprs))
+		if len(exprSpec.MatchExprs) != len(wantVia.Matches) {
+			err := fmt.Errorf("state mismatch: want %v matches, got %v conts", len(wantVia.Matches), len(exprSpec.MatchExprs))
 			s.log.Error("checking failed")
 			return err
 		}
 		for i, match := range exprSpec.MatchExprs {
-			if i >= len(wantVia.Choices) || match.PatExpr != wantVia.Choices[i].PatExpr {
+			if i >= len(wantVia.Matches) || match.PatExpr != wantVia.Matches[i].PatExpr {
 				err := fmt.Errorf("match mismatch at index %d", i)
 				s.log.Error("checking failed")
 				return err
 			}
-			procCtx.Liabs[exprSpec.CommChnlPH] = wantVia.Choices[i].ContExpr
+			procCtx.Liabs[exprSpec.CommChnlPH] = wantVia.Matches[i].ContExpr
 			err := s.checkType(procEnv, procCtx, procCfg, match.ContExpr)
 			if err != nil {
 				s.log.Error("checking failed")
@@ -324,23 +324,23 @@ func (s *service) checkClient(
 			return err
 		}
 		// check label
-		var choice desctype.ExprRec
-		for _, match := range wantVia.Choices {
+		var continuation desctype.ExprRec
+		for _, match := range wantVia.Matches {
 			if string(match.PatExpr) == string(exprSpec.ValExpr) {
-				choice = match.ContExpr
+				continuation = match.ContExpr
 				break
 			}
 		}
-		if choice == nil {
-			labels := make([]string, len(wantVia.Choices))
-			for i, match := range wantVia.Choices {
+		if continuation == nil {
+			labels := make([]string, len(wantVia.Matches))
+			for i, match := range wantVia.Matches {
 				labels[i] = string(match.PatExpr)
 			}
 			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValExpr)
 			s.log.Error("checking failed")
 			return err
 		}
-		procCtx.Assets[exprSpec.CommChnlPH] = choice
+		procCtx.Assets[exprSpec.CommChnlPH] = continuation
 		return nil
 	case commact.CaseSpec:
 		// check via
@@ -357,18 +357,18 @@ func (s *service) checkClient(
 			return err
 		}
 		// check conts
-		if len(exprSpec.MatchExprs) != len(wantVia.Choices) {
-			err := fmt.Errorf("state mismatch: want %v choices, got %v conts", len(wantVia.Choices), len(exprSpec.MatchExprs))
+		if len(exprSpec.MatchExprs) != len(wantVia.Matches) {
+			err := fmt.Errorf("state mismatch: want %v matches, got %v conts", len(wantVia.Matches), len(exprSpec.MatchExprs))
 			s.log.Error("checking failed")
 			return err
 		}
 		for i, match := range exprSpec.MatchExprs {
-			if i >= len(wantVia.Choices) || match.PatExpr != wantVia.Choices[i].PatExpr {
+			if i >= len(wantVia.Matches) || match.PatExpr != wantVia.Matches[i].PatExpr {
 				err := fmt.Errorf("match mismatch at index %d", i)
 				s.log.Error("checking failed")
 				return err
 			}
-			procCtx.Assets[exprSpec.CommChnlPH] = wantVia.Choices[i].ContExpr
+			procCtx.Assets[exprSpec.CommChnlPH] = wantVia.Matches[i].ContExpr
 			err := s.checkType(procEnv, procCtx, procCfg, match.ContExpr)
 			if err != nil {
 				s.log.Error("checking failed")

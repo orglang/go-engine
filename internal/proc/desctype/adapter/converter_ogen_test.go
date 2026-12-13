@@ -70,12 +70,12 @@ func TestProcTypeExprOgenRoundTrip(t *testing.T) {
 				}
 			case desctype.PlusSpec:
 				got, ok := spec.(desctype.PlusSpec)
-				if !ok || len(got.Choices) != 1 {
+				if !ok || len(got.Matches) != 1 {
 					t.Fatalf("unexpected plus expression: %#v", spec)
 				}
 			case desctype.WithSpec:
 				got, ok := spec.(desctype.WithSpec)
-				if !ok || len(got.Choices) != 1 {
+				if !ok || len(got.Matches) != 1 {
 					t.Fatalf("unexpected with expression: %#v", spec)
 				}
 			case desctype.UpSpec:

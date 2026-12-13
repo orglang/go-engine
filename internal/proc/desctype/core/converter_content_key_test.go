@@ -8,7 +8,7 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-func TestConvertSpecToRecProducesStableChoiceContentKeys(t *testing.T) {
+func TestConvertSpecToRecProducesStableMatchContentKeys(t *testing.T) {
 	labelA := symbol.New("a")
 	labelB := symbol.New("b")
 
@@ -19,7 +19,7 @@ func TestConvertSpecToRecProducesStableChoiceContentKeys(t *testing.T) {
 		{
 			name: "plus",
 			make: func() ExprSpec {
-				return PlusSpec{Choices: []MatchSpec{
+				return PlusSpec{Matches: []MatchSpec{
 					{PatExpr: labelB, ContExpr: OneSpec{}},
 					{PatExpr: labelA, ContExpr: LinkSpec{TypeQN: uniqsym.New(labelB)}},
 				}}
@@ -28,7 +28,7 @@ func TestConvertSpecToRecProducesStableChoiceContentKeys(t *testing.T) {
 		{
 			name: "with",
 			make: func() ExprSpec {
-				return WithSpec{Choices: []MatchSpec{
+				return WithSpec{Matches: []MatchSpec{
 					{PatExpr: labelA, ContExpr: LinkSpec{TypeQN: uniqsym.New(labelB)}},
 					{PatExpr: labelB, ContExpr: OneSpec{}},
 				}}
@@ -56,26 +56,26 @@ func TestConvertSpecToRecProducesStableChoiceContentKeys(t *testing.T) {
 
 func TestConvertSpecToRecPreservesMatchOrderAndDuplicatePatterns(t *testing.T) {
 	pattern := symbol.New("same")
-	choices := []MatchSpec{
+	matches := []MatchSpec{
 		{PatExpr: pattern, ContExpr: OneSpec{}},
 		{PatExpr: pattern, ContExpr: LinkSpec{TypeQN: uniqsym.New(symbol.New("next"))}},
 	}
-	first, err := ConvertSpecToRec(PlusSpec{Choices: choices})
+	first, err := ConvertSpecToRec(PlusSpec{Matches: matches})
 	if err != nil {
-		t.Fatalf("convert ordered choices: %v", err)
+		t.Fatalf("convert ordered matches: %v", err)
 	}
 	plus, ok := first.(PlusRec)
 	if !ok {
 		t.Fatalf("record type = %T, want PlusRec", first)
 	}
-	if len(plus.Choices) != 2 {
-		t.Fatalf("choices = %d, want 2", len(plus.Choices))
+	if len(plus.Matches) != 2 {
+		t.Fatalf("matches = %d, want 2", len(plus.Matches))
 	}
 
-	reordered := []MatchSpec{choices[1], choices[0]}
-	second, err := ConvertSpecToRec(PlusSpec{Choices: reordered})
+	reordered := []MatchSpec{matches[1], matches[0]}
+	second, err := ConvertSpecToRec(PlusSpec{Matches: reordered})
 	if err != nil {
-		t.Fatalf("convert reordered choices: %v", err)
+		t.Fatalf("convert reordered matches: %v", err)
 	}
 	if first.Key() == second.Key() {
 		t.Fatal("reordered match expressions must have different content keys")
@@ -86,15 +86,15 @@ func TestSumRecSelectsFirstMatchingPattern(t *testing.T) {
 	pattern := symbol.New("same")
 	first := OneRec{ExprCK: contkey.ADT(11)}
 	second := OneRec{ExprCK: contkey.ADT(12)}
-	choices := []MatchRec{
+	matches := []MatchRec{
 		{PatExpr: pattern, ContExpr: first},
 		{PatExpr: pattern, ContExpr: second},
 	}
 	label := pattern
-	if got := (PlusRec{Choices: choices}).Next(label); got != first.Key() {
+	if got := (PlusRec{Matches: matches}).Next(label); got != first.Key() {
 		t.Fatalf("PlusRec.Next() = %v, want first continuation %v", got, first.Key())
 	}
-	if got := (WithRec{Choices: choices}).Next(label); got != first.Key() {
+	if got := (WithRec{Matches: matches}).Next(label); got != first.Key() {
 		t.Fatalf("WithRec.Next() = %v, want first continuation %v", got, first.Key())
 	}
 }

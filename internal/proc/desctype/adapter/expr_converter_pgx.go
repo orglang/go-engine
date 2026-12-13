@@ -118,7 +118,7 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 		}
 		return desctype.LolliRec{ExprCK: exprCK, Val: val, Cont: cont}, nil
 	case PlusKind:
-		choices := make([]desctype.MatchRec, len(st.Spec.Plus))
+		matches := make([]desctype.MatchRec, len(st.Spec.Plus))
 		for i, choiceSpec := range st.Spec.Plus {
 			choice, err := statesToExprRec(states, states[choiceSpec.ContExprCK])
 			if err != nil {
@@ -128,14 +128,14 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 			if err != nil {
 				return nil, err
 			}
-			choices[i] = desctype.MatchRec{PatExpr: label, ContExpr: choice}
+			matches[i] = desctype.MatchRec{PatExpr: label, ContExpr: choice}
 		}
-		if len(choices) == 0 {
-			return nil, fmt.Errorf("plus expression %d has no choices", st.ExprCK)
+		if len(matches) == 0 {
+			return nil, fmt.Errorf("plus expression %d has no matches", st.ExprCK)
 		}
-		return desctype.PlusRec{ExprCK: exprCK, Choices: choices}, nil
+		return desctype.PlusRec{ExprCK: exprCK, Matches: matches}, nil
 	case WithKind:
-		choices := make([]desctype.MatchRec, len(st.Spec.With))
+		matches := make([]desctype.MatchRec, len(st.Spec.With))
 		for i, choiceSpec := range st.Spec.With {
 			choice, err := statesToExprRec(states, states[choiceSpec.ContExprCK])
 			if err != nil {
@@ -145,12 +145,12 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 			if err != nil {
 				return nil, err
 			}
-			choices[i] = desctype.MatchRec{PatExpr: label, ContExpr: choice}
+			matches[i] = desctype.MatchRec{PatExpr: label, ContExpr: choice}
 		}
-		if len(choices) == 0 {
-			return nil, fmt.Errorf("with expression %d has no choices", st.ExprCK)
+		if len(matches) == 0 {
+			return nil, fmt.Errorf("with expression %d has no matches", st.ExprCK)
 		}
-		return desctype.WithRec{ExprCK: exprCK, Choices: choices}, nil
+		return desctype.WithRec{ExprCK: exprCK, Matches: matches}, nil
 	default:
 		return nil, errUnexpectedKind(st.K)
 	}
@@ -176,20 +176,20 @@ func statesFromExprRec(fromID int64, r desctype.ExprRec, dto *ExprRec) int64 {
 		dto.States = append(dto.States, State{ExprCK: exprCK, K: LolliKind, SupExprCK: fromID, Spec: ExprSpec{Lolli: &Prod{ValExprCK: val, ContExprCK: cont}}})
 		return exprCK
 	case desctype.PlusRec:
-		choices := make([]Sum, len(rec.Choices))
-		for i, match := range rec.Choices {
+		matches := make([]Sum, len(rec.Matches))
+		for i, match := range rec.Matches {
 			cont := statesFromExprRec(exprCK, match.ContExpr, dto)
-			choices[i] = Sum{PatExpr: string(match.PatExpr), ContExprCK: cont}
+			matches[i] = Sum{PatExpr: string(match.PatExpr), ContExprCK: cont}
 		}
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: PlusKind, SupExprCK: fromID, Spec: ExprSpec{Plus: choices}})
+		dto.States = append(dto.States, State{ExprCK: exprCK, K: PlusKind, SupExprCK: fromID, Spec: ExprSpec{Plus: matches}})
 		return exprCK
 	case desctype.WithRec:
-		choices := make([]Sum, len(rec.Choices))
-		for i, match := range rec.Choices {
+		matches := make([]Sum, len(rec.Matches))
+		for i, match := range rec.Matches {
 			cont := statesFromExprRec(exprCK, match.ContExpr, dto)
-			choices[i] = Sum{PatExpr: string(match.PatExpr), ContExprCK: cont}
+			matches[i] = Sum{PatExpr: string(match.PatExpr), ContExprCK: cont}
 		}
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: WithKind, SupExprCK: fromID, Spec: ExprSpec{With: choices}})
+		dto.States = append(dto.States, State{ExprCK: exprCK, K: WithKind, SupExprCK: fromID, Spec: ExprSpec{With: matches}})
 		return exprCK
 	default:
 		panic(desctype.ErrUnexpectedExprRecType(r))

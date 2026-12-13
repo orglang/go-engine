@@ -305,7 +305,7 @@ func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.S
 	if err != nil {
 		return nil, nil, err
 	}
-	pool, err := build("Pool.EditDescriptionRequest")
+	pool, err := build("Pool.EditDescReq")
 	if err != nil {
 		return nil, nil, err
 	}

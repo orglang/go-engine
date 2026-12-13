@@ -59,7 +59,7 @@ func getTableName(rec adtexecvar.VarRec) string {
 	case adtexecvar.LinearRec:
 		return poolLinearVars
 	default:
-		panic(adtexecvar.ErrUnexpectedRecType(rec))
+		panic(adtexecvar.ErrUnexpectedVarRecType(rec))
 	}
 }
 

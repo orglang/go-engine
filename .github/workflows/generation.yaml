@@ -56,22 +56,19 @@ jobs:
         run: mise run specs:lock
 
       - name: Install dependencies
-        run: |
-          if [[ "$DIAGNOSTIC_LEVEL" != "debug" ]]; then
-            mise run deps:install
-            exit $?
-          fi
+        if: ${{ env.DIAGNOSTIC_LEVEL != 'debug' }}
+        run: mise run deps:install
 
+      - name: Install dependencies (debug)
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: |
           mise --version || true
           echo "Working tree before task:"
           git status --short || true
           git diff --stat || true
 
-          if mise run --task-cache-explain --task-cache-stats deps:install; then
-            task_status=0
-          else
-            task_status=$?
-          fi
+          task_status=0
+          mise run --task-cache-explain --task-cache-stats deps:install || task_status=$?
 
           echo "Working tree after task:"
           git status --short || true

@@ -3,6 +3,7 @@ package handler
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"strings"
@@ -68,9 +69,7 @@ func (h *Handler) procDescEditTool(
 	_ *mcp.CallToolRequest,
 	input procDescEditInput,
 ) (*mcp.CallToolResult, any, error) {
-	ctx, recorder := diagnostic.StartRequest(ctx, "MCP proc_desc_edit")
-	defer recorder.End(ctx)
-
+	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.EditProcDescription(ctx, &input.Spec, ogenapi.EditProcDescriptionParams{
 		Ns: input.RootRef.DescNS,
 		Rn: input.RootRef.DescRN,
@@ -87,9 +86,7 @@ func (h *Handler) poolDescEditTool(
 	_ *mcp.CallToolRequest,
 	input poolDescEditInput,
 ) (*mcp.CallToolResult, any, error) {
-	ctx, recorder := diagnostic.StartRequest(ctx, "MCP pool_desc_edit")
-	defer recorder.End(ctx)
-
+	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.EditPoolDescription(ctx, &input.Spec, ogenapi.EditPoolDescriptionParams{
 		Ns: input.RootRef.DescNS,
 		Rn: input.RootRef.DescRN,
@@ -115,7 +112,7 @@ func diagnosticToolError(err error, recorder *diagnostic.Recorder) error {
 	if marshalErr != nil {
 		return err
 	}
-	return fmt.Errorf("%s", data)
+	return errors.New(string(data))
 }
 
 func descriptionEditInputSchemas() (*jsonschema.Schema, *jsonschema.Schema, error) {

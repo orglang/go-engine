@@ -131,15 +131,15 @@ op editPoolDescription(
 op createPoolTypeDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Pool.CreateTypeDecReq,
-): Created<Pool.CreateTypeDecResp>;
+  @body request: Pool.CreateTypeDeclReq,
+): Created<Pool.CreateTypeDeclResp>;
 @patch
 @route("/pools/types/{id}")
 @extension("x-ogen-operation-group", "Pool")
 op modifyPoolTypeDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Pool.Type.ModifyTypeDefReq,
+  @body request: Pool.Type.ModifyDefReq,
 ): Ok<Pool.Type.DefSnap>;
 
 /** Get a Pool Type Declaration and its signature by logical Type identity. */
@@ -173,8 +173,8 @@ op createPoolTermDefinition(
 op createPoolTermDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Pool.CreateTermDecReq,
-): Created<Pool.CreateTermDecResp>;
+  @body request: Pool.CreateTermDeclReq,
+): Created<Pool.CreateTermDeclResp>;
 /** Get a pool type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/pools/types/{id}")
@@ -240,15 +240,15 @@ op editProcDescription(
 op createProcessTypeDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Proc.CreateTypeDecReq,
-): Created<Proc.CreateTypeDecResp>;
+  @body request: Proc.CreateTypeDeclReq,
+): Created<Proc.CreateTypeDeclResp>;
 @patch
 @route("/processes/types/{id}")
 @extension("x-ogen-operation-group", "Process")
 op modifyProcessTypeDefinition(
   @path id: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Proc.Type.ModifyTypeDefReq,
+  @body request: Proc.Type.ModifyDefReq,
 ): Ok<Proc.Type.DefSnap>;
 
 /** Get a Proc Type Declaration and its signature by logical Type identity. */
@@ -282,8 +282,8 @@ op createProcessTermDefinition(
 op createProcessTermDeclaration(
   @path descId: Any.Identity,
   @query rn: Any.Revnum,
-  @body request: Proc.CreateTermDecReq,
-): Created<Proc.CreateTermDecResp>;
+  @body request: Proc.CreateTermDeclReq,
+): Created<Proc.CreateTermDeclResp>;
 /** Get a process type definition snapshot; omit rn to select the latest revision. */
 @get
 @route("/processes/types/{id}")

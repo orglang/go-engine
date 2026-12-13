@@ -52,10 +52,10 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
 - `OrgLang.Proc` — process Description commands and aggregate-edit request/response models
 - `OrgLang.Proc.Exec` — process execution snapshots and steps
-- `OrgLang.Proc.Type` / `OrgLang.Proc.Term` — process type and term declarations, definitions, snapshots, and expressions; term declarations live in `Proc.Term.DeclSpec` / `DecSnap`, and type definitions live in `Proc.Type.DefSpec` / `DefSnap`
+- `OrgLang.Proc.Type` / `OrgLang.Proc.Term` — process type and term declarations, definitions, snapshots, and expressions; term declarations live in `Proc.Term.DeclSpec` / `DeclSnap`, and type definitions live in `Proc.Type.DefSpec` / `DefSnap`
 - `OrgLang.Pool` — pool Description commands and aggregate-edit request/response models
 - `OrgLang.Pool.Exec` — pool execution snapshots and steps
-- `OrgLang.Pool.Type` / `OrgLang.Pool.Term` — pool type and term declarations, definitions, snapshots, and expressions; term declarations live in `Pool.Term.DeclSpec` / `DecSnap`, and type definitions live in `Pool.Type.DefSpec` / `DefSnap`
+- `OrgLang.Pool.Type` / `OrgLang.Pool.Term` — pool type and term declarations, definitions, snapshots, and expressions; term declarations live in `Pool.Term.DeclSpec` / `DeclSnap`, and type definitions live in `Pool.Type.DefSpec` / `DefSnap`
 
 The service is named `OrgLang Go Engine API`; `Engine` is not repeated as a namespace segment.
 Description aggregate models live in `proc/desc/root.tsp` and `pool/desc/root.tsp`; execution root models (including `ExecSnap`) live in each context's `exec/root.tsp`, with step requests in `exec/step.tsp`. Declaration source files use `decl.tsp`; model identifiers remain `DeclSpec`/`DeclSnap`. `TypeSpec` and `TermSpec`, the aggregate declaration/definition change models, are defined in `proc/type.tsp` / `pool/type.tsp` and `proc/term.tsp` / `pool/term.tsp`, beside the corresponding model directories. The `type/decl.tsp` and `term/decl.tsp` files contain declaration-specific models such as `DeclSpec` and `DeclSnap`. Type definitions use `Type.DefSpec`/`DefSnap`, and declarative term expressions use `Term.DefSpec`.

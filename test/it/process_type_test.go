@@ -49,7 +49,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	var expr ogen.ProcDescTypeExprSpec
 	var exprSum ogen.ProcDescTypeExprSpecSum
-	exprSum.SetProcTypeOneSpec(ogen.ProcTypeOneSpec{})
+	exprSum.SetProcDescTypeOneSpec(ogen.ProcDescTypeOneSpec{})
 	expr.SetOneOf(exprSum)
 	typeDefReq := ogen.CreateProcTypeDefReq{
 		Spec: &ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
@@ -124,7 +124,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 
 	var expr ogen.ProcDescTypeExprSpec
 	var exprSum ogen.ProcDescTypeExprSpecSum
-	exprSum.SetProcTypeOneSpec(ogen.ProcTypeOneSpec{})
+	exprSum.SetProcDescTypeOneSpec(ogen.ProcDescTypeOneSpec{})
 	expr.SetOneOf(exprSum)
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := client.CreateProcessTypeDefinition(t.Context(), &ogen.CreateProcTypeDefReq{

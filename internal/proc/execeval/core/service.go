@@ -72,7 +72,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 		if len(evalSnap.LinearVars) == 0 {
 			panic("zero channel binds")
 		}
-		decIDs := commact.CollectTypeEnv(exprSpec)
+		decIDs := commact.CollectEnv(exprSpec)
 		typeQNs := make([]uniqsym.ADT, 0, len(decIDs))
 		_, getErr2 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (struct{}, error) {
 			for _, id := range decIDs {
@@ -113,7 +113,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			s.log.Error("step taking failed", execAttr, slog.Any("types", typeQNs))
 			return getErr3
 		}
-		envIDs := desctype.CollectTypeEnv(maps.Values(typeDefs))
+		envIDs := desctype.CollectEnv(maps.Values(typeDefs))
 		ctxIDs := CollectCtx(maps.Values(evalSnap.LinearVars))
 		typeExprs, getErr4 := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (map[contkey.ADT]desctype.ExprRec, error) {
 			result := make(map[contkey.ADT]desctype.ExprRec, len(envIDs)+len(ctxIDs))

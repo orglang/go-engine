@@ -13,7 +13,7 @@ import (
 func (s *service) checkType(
 	procEnv TypeEnv,
 	procCtx desctype.Context,
-	evalSnap EvalSnap,
+	evalSnap EvalVarsSnap,
 	exprSpec commact.ExprSpec,
 ) error {
 	chnlBR, ok := evalSnap.LinearVars[exprSpec.Via()]
@@ -29,7 +29,7 @@ func (s *service) checkType(
 func (s *service) checkProvider(
 	procEnv TypeEnv,
 	procCtx desctype.Context,
-	procCfg EvalSnap,
+	procCfg EvalVarsSnap,
 	es commact.ExprSpec,
 ) error {
 	switch exprSpec := es.(type) {
@@ -217,7 +217,7 @@ func (s *service) checkProvider(
 func (s *service) checkClient(
 	procEnv TypeEnv,
 	procCtx desctype.Context,
-	procCfg EvalSnap,
+	procCfg EvalVarsSnap,
 	es commact.ExprSpec,
 ) error {
 	switch exprSpec := es.(type) {

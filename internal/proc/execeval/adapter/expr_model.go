@@ -85,7 +85,7 @@ type LabSpec struct {
 type LabRec struct {
 	X     string `json:"x"`
 	A     string `json:"a"`
-	Label string `json:"lab"`
+	ValExpr string `json:"val_expr"`
 	// ValExprCK keeps the legacy JSON property for wire compatibility.
 	ValExprCK int64 `json:"val_expr_vk"`
 }

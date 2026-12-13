@@ -18,6 +18,9 @@
 
 ## Coding
 
+- Prefer two-syllable names for types, fields, variables, and parameters.
+- Prefer established clipped forms over full terms when their meaning is clear and unambiguous.
+
 ### Data type design
 
 - Separate `Ref`, `Spec`, and `Rec` structures; use `Snap` optionally.

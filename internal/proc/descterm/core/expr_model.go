@@ -157,7 +157,7 @@ func (r ExprRecvRec) ContentKey() contkey.ADT { return r.ExprCK }
 type ExprLabRec struct {
 	ExprCK     contkey.ADT
 	CommChnlPH symbol.ADT
-	ValExpr   uniqsym.ADT
+	ValExpr   symbol.ADT
 	ContExpr   ExprRec
 }
 

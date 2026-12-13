@@ -44,7 +44,7 @@ func statesFromExprRec(parent int64, rec descterm.ExprRec, dto *ExprData) int64 
 	case descterm.ExprLabRec:
 		kind = LabKind
 		d.CommChnlPH = string(r.CommChnlPH)
-		d.ValExpr = uniqsym.ConvertToString(r.ValExpr)
+		d.ValExpr = symbol.ConvertToString(r.ValExpr)
 		d.ContExprCK = child(r.ContExpr)
 	case descterm.ExprCaseRec:
 		kind = CaseKind

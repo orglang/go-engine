@@ -154,15 +154,15 @@ type ExprRecvRec struct {
 func (ExprRecvRec) exprRec()                  {}
 func (r ExprRecvRec) ContentKey() contkey.ADT { return r.ExprCK }
 
-type ExprLabRec struct {
+type ExprDataRec struct {
 	ExprCK     contkey.ADT
 	CommChnlPH symbol.ADT
 	DataExpr    symbol.ADT
 	ContExpr   ExprRec
 }
 
-func (ExprLabRec) exprRec()                  {}
-func (r ExprLabRec) ContentKey() contkey.ADT { return r.ExprCK }
+func (ExprDataRec) exprRec()                  {}
+func (r ExprDataRec) ContentKey() contkey.ADT { return r.ExprCK }
 
 type MatchRec struct {
 	PatExpr  symbol.ADT

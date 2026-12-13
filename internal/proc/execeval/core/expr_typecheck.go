@@ -136,7 +136,7 @@ func (s *service) checkProvider(
 		// check label
 		var choice desctype.ExprRec
 		for _, match := range wantVia.Choices {
-			if string(match.PatExpr) == uniqsym.ConvertToString(exprSpec.ValLabQN) {
+			if string(match.PatExpr) == string(exprSpec.ValExpr) {
 				choice = match.ContExpr
 				break
 			}
@@ -146,7 +146,7 @@ func (s *service) checkProvider(
 			for i, match := range wantVia.Choices {
 				labels[i] = string(match.PatExpr)
 			}
-			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValLabQN)
+			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValExpr)
 			s.log.Error("checking failed")
 			return err
 		}
@@ -327,7 +327,7 @@ func (s *service) checkClient(
 		// check label
 		var choice desctype.ExprRec
 		for _, match := range wantVia.Choices {
-			if string(match.PatExpr) == uniqsym.ConvertToString(exprSpec.ValLabQN) {
+			if string(match.PatExpr) == string(exprSpec.ValExpr) {
 				choice = match.ContExpr
 				break
 			}
@@ -337,7 +337,7 @@ func (s *service) checkClient(
 			for i, match := range wantVia.Choices {
 				labels[i] = string(match.PatExpr)
 			}
-			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValLabQN)
+			err := fmt.Errorf("label mismatch: want %v, got %v", labels, exprSpec.ValExpr)
 			s.log.Error("checking failed")
 			return err
 		}

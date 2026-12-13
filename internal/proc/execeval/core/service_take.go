@@ -410,7 +410,7 @@ func (s *service) takeWith(
 			s.log.Error("step taking failed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, desctype.ErrMissingInEnv(commChnl.ExprCK)
 		}
-		nextExprCK := typeExpr.(desctype.SumRec).Next(termExpr.ValLabQN)
+		nextExprCK := typeExpr.(desctype.SumRec).Next(termExpr.ValExpr)
 		// получаем снепшот соединения
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -446,7 +446,7 @@ func (s *service) takeWith(
 				ValExpr: commact.LabRec{
 					CommChnlPH: commChnl.ChnlPH,
 					ContChnlID: newChnlID,
-					ValLabQN:   termExpr.ValLabQN,
+					ValExpr:   termExpr.ValExpr,
 				},
 			})
 			s.log.Debug("taking half done", execAttr)
@@ -477,7 +477,7 @@ func (s *service) takeWith(
 				ExprCK: nextExprCK,
 			})
 			for _, match := range contExpr.MatchExprs {
-				if string(match.PatExpr) == uniqsym.ConvertToString(termExpr.ValLabQN) {
+				if string(match.PatExpr) == string(termExpr.ValExpr) {
 					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: following.RootRef, ProcExpr: match.ContExpr})
 					break
 				}
@@ -546,7 +546,7 @@ func (s *service) takeWith(
 				ExprCK: valExpr.ValExprCK,
 			})
 			for _, match := range termExpr.MatchExprs {
-				if string(match.PatExpr) == uniqsym.ConvertToString(valExpr.ValLabQN) {
+				if string(match.PatExpr) == string(valExpr.ValExpr) {
 					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: evalSnap.RootRef, ProcExpr: match.ContExpr})
 					break
 				}

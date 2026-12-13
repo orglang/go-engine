@@ -9,7 +9,7 @@ cp go.sum "$before_file"
 
 before_hash="$(sha256sum go.sum | awk '{print $1}')"
 before_stat="$(stat -c 'mtime=%y size=%s' go.sum)"
-printf 'go.sum before: sha256=%s %s\\n' "$before_hash" "$before_stat"
+printf 'go.sum before: sha256=%s %s\n' "$before_hash" "$before_stat"
 
 if GOWORK=off go mod tidy; then
   tidy_status=0
@@ -19,8 +19,8 @@ fi
 
 after_hash="$(sha256sum go.sum | awk '{print $1}')"
 after_stat="$(stat -c 'mtime=%y size=%s' go.sum)"
-printf 'go.sum after:  sha256=%s %s\\n' "$after_hash" "$after_stat"
-printf 'go mod tidy exit code: %s\\n' "$tidy_status"
+printf 'go.sum after:  sha256=%s %s\n' "$after_hash" "$after_stat"
+printf 'go mod tidy exit code: %s\n' "$tidy_status"
 
 if [ "$before_hash" = "$after_hash" ]; then
   echo 'go.sum content unchanged'

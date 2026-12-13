@@ -141,39 +141,39 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.PoolDescTermExprSpec, error) {
 		if err != nil {
 			return out, err
 		}
-		sum.SetPoolDescAcquireSpec(ogenapi.PoolDescTermAcquireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExpr: &cont})
+		sum.SetPoolDescTermAcquireSpec(ogenapi.PoolDescTermAcquireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExpr: &cont})
 	case descterm.ExprAcceptSpec:
 		cont, err := exprToOgen(v.ContExpr)
 		if err != nil {
 			return out, err
 		}
-		sum.SetPoolDescAcceptSpec(ogenapi.PoolDescTermAcceptSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExpr: &cont})
+		sum.SetPoolDescTermAcceptSpec(ogenapi.PoolDescTermAcceptSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExpr: &cont})
 	case descterm.ExprHireSpec:
 		cont, err := exprToOgen(v.ContExpr)
 		if err != nil {
 			return out, err
 		}
-		sum.SetPoolDescHireSpec(ogenapi.PoolDescTermHireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ContExpr: &cont})
+		sum.SetPoolDescTermHireSpec(ogenapi.PoolDescTermHireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ContExpr: &cont})
 	case descterm.ExprApplySpec:
 		cont, err := exprToOgen(v.ContExpr)
 		if err != nil {
 			return out, err
 		}
-		sum.SetPoolDescApplySpec(ogenapi.PoolDescTermApplySpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ContExpr: &cont})
+		sum.SetPoolDescTermApplySpec(ogenapi.PoolDescTermApplySpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ContExpr: &cont})
 	case descterm.ExprReleaseSpec:
-		sum.SetPoolDescReleaseSpec(ogenapi.PoolDescTermReleaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH))})
+		sum.SetPoolDescTermReleaseSpec(ogenapi.PoolDescTermReleaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH))})
 	case descterm.ExprDetachSpec:
-		sum.SetPoolDescDetachSpec(ogenapi.PoolDescTermDetachSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH))})
+		sum.SetPoolDescTermDetachSpec(ogenapi.PoolDescTermDetachSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH))})
 	case descterm.ExprFireSpec:
-		sum.SetPoolDescFireSpec(ogenapi.PoolDescTermFireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN))})
+		sum.SetPoolDescTermFireSpec(ogenapi.PoolDescTermFireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN))})
 	case descterm.ExprQuitSpec:
-		sum.SetPoolDescQuitSpec(ogenapi.PoolDescTermQuitSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN))})
+		sum.SetPoolDescTermQuitSpec(ogenapi.PoolDescTermQuitSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN))})
 	case descterm.ExprSpawnSpec:
 		qns := make([]ogenapi.AnyUniqsym, len(v.ProcExecQNs))
 		for i, qn := range v.ProcExecQNs {
 			qns[i] = ogenapi.AnyUniqsym(uniqsym.ConvertToString(qn))
 		}
-		sum.SetPoolDescSpawnSpec(ogenapi.PoolDescTermSpawnSpec{ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ProcExecQns: qns})
+		sum.SetPoolDescTermSpawnSpec(ogenapi.PoolDescTermSpawnSpec{ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ProcExecQns: qns})
 	default:
 		return out, fmt.Errorf("unsupported pool Definition spec %T", spec)
 	}

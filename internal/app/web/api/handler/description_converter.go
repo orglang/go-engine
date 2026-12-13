@@ -165,15 +165,15 @@ func procDescSpecFromOgen(req *ogenapi.EditProcDescReq, params ogenapi.EditProcD
 		}
 		for i, item := range def.TypeSpecs {
 			var converted procroot.TypeSpec
-			if item.TermDecl.IsSet() {
-				sig, err := proctypea.OgenProcTypeSigToCore(item.TermDecl.Value)
+			if item.TypeDecl.IsSet() {
+				sig, err := proctypea.OgenProcTypeSigToCore(item.TypeDecl.Value)
 				if err != nil {
 					return ref, spec, fmt.Errorf("types[%d].decl: %w", i, err)
 				}
 				converted.Decl = &sig
 			}
-			if item.TermDef != nil {
-				value, err := proctypea.TypeDefinitionSpecFromOgen(*item.TermDef)
+			if item.TypeDef != nil {
+				value, err := proctypea.TypeDefinitionSpecFromOgen(*item.TypeDef)
 				if err != nil {
 					return ref, spec, fmt.Errorf("types[%d].def: %w", i, err)
 				}

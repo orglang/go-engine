@@ -5,8 +5,8 @@ import (
 )
 
 type choiceContentKey struct {
-	PatExpr     string `json:"pat_expr"`
-	ContExprCK  int64  `json:"cont_expr_ck"`
+	PatExpr    string `json:"pat_expr"`
+	ContExprCK int64  `json:"cont_expr_ck"`
 }
 
 func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {

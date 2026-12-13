@@ -21,7 +21,7 @@ func DataFromExprSpec(s compexpr.ExprSpec) ExprSpec {
 	case compexpr.DetachSpec:
 		return ExprSpec{K: DetachKind, Detach: DataFromDetachSpec(spec)}
 	default:
-		panic(compexpr.ErrSpecTypeUnexpected(s))
+		panic(compexpr.ErrUnexpectedExprSpecType(s))
 	}
 }
 
@@ -59,7 +59,7 @@ func DataFromExprRec(r compexpr.ExprRec) ExprRec {
 	case compexpr.DetachRec:
 		return ExprRec{K: DetachKind, Detach: DataFromDetachRec(rec)}
 	default:
-		panic(compexpr.ErrRecTypeUnexpected(r))
+		panic(compexpr.ErrUnexpectedExprRecType(r))
 	}
 }
 

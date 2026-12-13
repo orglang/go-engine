@@ -193,7 +193,7 @@ func (s *service) takeStep(
 				})
 			}
 		default:
-			panic(ErrRecTypeUnexpected(acquisition.ContExpr))
+			panic(ErrUnexpectedExprRecType(acquisition.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
@@ -286,7 +286,7 @@ func (s *service) takeStep(
 				})
 			}
 		default:
-			panic(ErrRecTypeUnexpected(acception.ContExpr))
+			panic(ErrUnexpectedExprRecType(acception.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
@@ -379,7 +379,7 @@ func (s *service) takeStep(
 				})
 			}
 		default:
-			panic(ErrRecTypeUnexpected(hiring.ContExpr))
+			panic(ErrUnexpectedExprRecType(hiring.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
@@ -472,7 +472,7 @@ func (s *service) takeStep(
 				})
 			}
 		default:
-			panic(ErrRecTypeUnexpected(application.ContExpr))
+			panic(ErrUnexpectedExprRecType(application.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
@@ -549,7 +549,7 @@ func (s *service) takeStep(
 				ExprCK:  nextExprCK,
 			})
 		default:
-			panic(ErrRecTypeUnexpected(detaching.ContExpr))
+			panic(ErrUnexpectedExprRecType(detaching.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
@@ -625,11 +625,11 @@ func (s *service) takeStep(
 				ExprCK:  nextExprCK,
 			})
 		default:
-			panic(ErrRecTypeUnexpected(releasing.ContExpr))
+			panic(ErrUnexpectedExprRecType(releasing.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
 	default:
-		panic(ErrSpecTypeUnexpected(expr))
+		panic(ErrUnexpectedExprSpecType(expr))
 	}
 }

@@ -6,11 +6,11 @@ namespace OrgLang.Pool.Type;
 
 model DefSpec {
   type_name: Any.Symbol;
-  expr: Desc.Type.ExprSpec;
+  type_expr: Desc.Type.ExprSpec;
 }
 
 model DefSnap {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
-  expr: Desc.Type.ExprSpec;
+  type_expr: Desc.Type.ExprSpec;
 }

@@ -1,7 +1,6 @@
 import "../../any/identifiers.tsp";
 import "../../any/desc/root.tsp";
 import "../../any/term/var.tsp";
-import "./def.tsp";
 
 namespace OrgLang.Pool.Term;
 
@@ -15,11 +14,4 @@ model DecSnap {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
   spec: DecSpec;
-}
-
-/** A Term declaration and/or definition included in an aggregate edit. */
-model TermSpec {
-  term_name: Any.Symbol;
-  decl?: DecSpec;
-  def?: DefSpec;
 }

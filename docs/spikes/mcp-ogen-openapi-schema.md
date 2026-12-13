@@ -31,9 +31,9 @@ The first implementation is in `internal/app/web/api/handler/mcp.go` and is moun
 `internal/app/web/api/handler/mcp_test.go` and `mcp_integration_test.go` cover:
 
 1. Extracted Proc and Pool schemas are self-contained and contain no OpenAPI-local component references.\n2. Structural reference rewriting updates nested local `$ref` values without changing matching text in descriptions/examples or external refs.
-2. MCP JSON arguments decode into the generated ogen models, preserving optional `decl` and `def` state.
-3. Both tools can be called through the official SDK client over Streamable HTTP and reach their corresponding `EditDesc` APIs.
-4. An invalid `root_ref.desc_rn` type is rejected by the SDK schema validation before the application API is called.
+3. MCP JSON arguments decode into the generated ogen models, preserving optional `decl` and `def` state.
+4. Both tools can be called through the official SDK client over Streamable HTTP and reach their corresponding `EditDesc` APIs.
+5. An invalid `root_ref.desc_rn` type is rejected by the SDK schema validation before the application API is called.
 
 The package-local transport tests use fake aggregate APIs and do not require a database.
 

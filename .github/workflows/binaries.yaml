@@ -46,21 +46,29 @@ jobs:
         if: ${{ env.DIAGNOSTIC_LEVEL != 'debug' }}
         run: mise run binaries:gate
 
+      - name: Show mise version (debug)
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: mise --version
+
+      - name: Show working tree before task (debug)
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: git status --short
+
+      - name: Show diff summary before task (debug)
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: git diff --stat
+
       - name: Run Binaries gate (debug)
         if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
-        run: |
-          mise --version || true
-          echo "Working tree before task:"
-          git status --short || true
-          git diff --stat || true
+        run: mise run --task-cache-explain --task-cache-stats binaries:gate
 
-          task_status=0
-          mise run --task-cache-explain --task-cache-stats binaries:gate || task_status=$?
+      - name: Show working tree after task (debug)
+        if: ${{ always() && env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: git status --short
 
-          echo "Working tree after task:"
-          git status --short || true
-          git diff --stat || true
-          exit "$task_status"
+      - name: Show diff summary after task (debug)
+        if: ${{ always() && env.DIAGNOSTIC_LEVEL == 'debug' }}
+        run: git diff --stat
 
       - name: Report generated source drift
         if: failure()

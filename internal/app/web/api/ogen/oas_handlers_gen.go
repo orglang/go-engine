@@ -434,7 +434,7 @@ func (s *Server) handleCreatePoolTermDeclarationRequest(args [1]string, argsEsca
 		}
 	}()
 
-	var response *PoolCreateTermDeclarationResponse
+	var response *PoolCreateTermDecResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -458,9 +458,9 @@ func (s *Server) handleCreatePoolTermDeclarationRequest(args [1]string, argsEsca
 		}
 
 		type (
-			Request  = *PoolCreateTermDeclarationRequest
+			Request  = *PoolCreateTermDecReq
 			Params   = CreatePoolTermDeclarationParams
-			Response = *PoolCreateTermDeclarationResponse
+			Response = *PoolCreateTermDecResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -600,7 +600,7 @@ func (s *Server) handleCreatePoolTermDefinitionRequest(args [1]string, argsEscap
 		}
 	}()
 
-	var response *PoolCreateTermDefinitionResponse
+	var response *PoolCreateTermDefResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -624,9 +624,9 @@ func (s *Server) handleCreatePoolTermDefinitionRequest(args [1]string, argsEscap
 		}
 
 		type (
-			Request  = *PoolCreateTermDefinitionRequest
+			Request  = *PoolCreateTermDefReq
 			Params   = CreatePoolTermDefinitionParams
-			Response = *PoolCreateTermDefinitionResponse
+			Response = *PoolCreateTermDefResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -766,7 +766,7 @@ func (s *Server) handleCreatePoolTypeDeclarationRequest(args [1]string, argsEsca
 		}
 	}()
 
-	var response *PoolCreateTypeDeclarationResponse
+	var response *PoolCreateTypeDecResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -790,9 +790,9 @@ func (s *Server) handleCreatePoolTypeDeclarationRequest(args [1]string, argsEsca
 		}
 
 		type (
-			Request  = *PoolCreateTypeDeclarationRequest
+			Request  = *PoolCreateTypeDecReq
 			Params   = CreatePoolTypeDeclarationParams
-			Response = *PoolCreateTypeDeclarationResponse
+			Response = *PoolCreateTypeDecResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -932,7 +932,7 @@ func (s *Server) handleCreatePoolTypeDefinitionRequest(args [1]string, argsEscap
 		}
 	}()
 
-	var response *PoolCreateTypeDefinitionResponse
+	var response *PoolCreateTypeDefResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -956,9 +956,9 @@ func (s *Server) handleCreatePoolTypeDefinitionRequest(args [1]string, argsEscap
 		}
 
 		type (
-			Request  = *PoolCreateTypeDefinitionRequest
+			Request  = *PoolCreateTypeDefReq
 			Params   = CreatePoolTypeDefinitionParams
-			Response = *PoolCreateTypeDefinitionResponse
+			Response = *PoolCreateTypeDefResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -1098,7 +1098,7 @@ func (s *Server) handleCreateProcessTermDeclarationRequest(args [1]string, argsE
 		}
 	}()
 
-	var response *ProcCreateTermDeclarationResponse
+	var response *ProcCreateTermDecResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -1122,9 +1122,9 @@ func (s *Server) handleCreateProcessTermDeclarationRequest(args [1]string, argsE
 		}
 
 		type (
-			Request  = *ProcCreateTermDeclarationRequest
+			Request  = *ProcCreateTermDecReq
 			Params   = CreateProcessTermDeclarationParams
-			Response = *ProcCreateTermDeclarationResponse
+			Response = *ProcCreateTermDecResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -1264,7 +1264,7 @@ func (s *Server) handleCreateProcessTermDefinitionRequest(args [1]string, argsEs
 		}
 	}()
 
-	var response *ProcCreateTermDefinitionResponse
+	var response *ProcCreateTermDefResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -1288,9 +1288,9 @@ func (s *Server) handleCreateProcessTermDefinitionRequest(args [1]string, argsEs
 		}
 
 		type (
-			Request  = *ProcCreateTermDefinitionRequest
+			Request  = *ProcCreateTermDefReq
 			Params   = CreateProcessTermDefinitionParams
-			Response = *ProcCreateTermDefinitionResponse
+			Response = *ProcCreateTermDefResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -1430,7 +1430,7 @@ func (s *Server) handleCreateProcessTypeDeclarationRequest(args [1]string, argsE
 		}
 	}()
 
-	var response *ProcCreateTypeDeclarationResponse
+	var response *ProcCreateTypeDecResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -1454,9 +1454,9 @@ func (s *Server) handleCreateProcessTypeDeclarationRequest(args [1]string, argsE
 		}
 
 		type (
-			Request  = *ProcCreateTypeDeclarationRequest
+			Request  = *ProcCreateTypeDecReq
 			Params   = CreateProcessTypeDeclarationParams
-			Response = *ProcCreateTypeDeclarationResponse
+			Response = *ProcCreateTypeDecResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -1596,7 +1596,7 @@ func (s *Server) handleCreateProcessTypeDefinitionRequest(args [1]string, argsEs
 		}
 	}()
 
-	var response *ProcCreateTypeDefinitionResponse
+	var response *ProcCreateTypeDefResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -1620,9 +1620,9 @@ func (s *Server) handleCreateProcessTypeDefinitionRequest(args [1]string, argsEs
 		}
 
 		type (
-			Request  = *ProcCreateTypeDefinitionRequest
+			Request  = *ProcCreateTypeDefReq
 			Params   = CreateProcessTypeDefinitionParams
-			Response = *ProcCreateTypeDefinitionResponse
+			Response = *ProcCreateTypeDefResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -1762,7 +1762,7 @@ func (s *Server) handleEditPoolDescriptionRequest(args [0]string, argsEscaped bo
 		}
 	}()
 
-	var response *PoolEditDescriptionResponse
+	var response *PoolEditDescResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -1786,9 +1786,9 @@ func (s *Server) handleEditPoolDescriptionRequest(args [0]string, argsEscaped bo
 		}
 
 		type (
-			Request  = *PoolEditDescriptionRequest
+			Request  = *PoolEditDescReq
 			Params   = EditPoolDescriptionParams
-			Response = *PoolEditDescriptionResponse
+			Response = *PoolEditDescResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -1928,7 +1928,7 @@ func (s *Server) handleEditProcDescriptionRequest(args [0]string, argsEscaped bo
 		}
 	}()
 
-	var response *ProcEditDescriptionResponse
+	var response *ProcEditDescResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -1952,9 +1952,9 @@ func (s *Server) handleEditProcDescriptionRequest(args [0]string, argsEscaped bo
 		}
 
 		type (
-			Request  = *ProcEditDescriptionRequest
+			Request  = *ProcEditDescReq
 			Params   = EditProcDescriptionParams
-			Response = *ProcEditDescriptionResponse
+			Response = *ProcEditDescResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -4244,7 +4244,7 @@ func (s *Server) handleModifyPoolTypeDefinitionRequest(args [1]string, argsEscap
 		}
 
 		type (
-			Request  = *PoolTypeModifyTypeDefinitionRequest
+			Request  = *PoolTypeModifyTypeDefReq
 			Params   = ModifyPoolTypeDefinitionParams
 			Response = *PoolTypeDefSnap
 		)
@@ -4408,7 +4408,7 @@ func (s *Server) handleModifyProcessTypeDefinitionRequest(args [1]string, argsEs
 		}
 
 		type (
-			Request  = *ProcTypeModifyTypeDefinitionRequest
+			Request  = *ProcTypeModifyTypeDefReq
 			Params   = ModifyProcessTypeDefinitionParams
 			Response = *ProcTypeDefSnap
 		)

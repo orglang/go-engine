@@ -21,7 +21,7 @@ import (
 	proctypea "orglang/go-engine/internal/proc/desctype/adapter"
 )
 
-func poolDescSpecFromOgen(req *ogenapi.PoolEditDescriptionRequest, params ogenapi.EditPoolDescriptionParams) (descroot.RootRef, poolroot.DescSpec, error) {
+func poolDescSpecFromOgen(req *ogenapi.PoolEditDescReq, params ogenapi.EditPoolDescriptionParams) (descroot.RootRef, poolroot.DescSpec, error) {
 	ns, err := uniqsym.ConvertFromString(string(params.Ns))
 	if err != nil {
 		return descroot.RootRef{}, poolroot.DescSpec{}, err
@@ -122,7 +122,7 @@ func poolDescSpecFromOgen(req *ogenapi.PoolEditDescriptionRequest, params ogenap
 	return ref, spec, nil
 }
 
-func procDescSpecFromOgen(req *ogenapi.ProcEditDescriptionRequest, params ogenapi.EditProcDescriptionParams) (descroot.RootRef, procroot.DescSpec, error) {
+func procDescSpecFromOgen(req *ogenapi.ProcEditDescReq, params ogenapi.EditProcDescriptionParams) (descroot.RootRef, procroot.DescSpec, error) {
 	ns, err := uniqsym.ConvertFromString(string(params.Ns))
 	if err != nil {
 		return descroot.RootRef{}, procroot.DescSpec{}, err
@@ -188,7 +188,7 @@ func procDescSpecFromOgen(req *ogenapi.ProcEditDescriptionRequest, params ogenap
 			}
 			converted := procroot.TermSpec{}
 			if item.Decl.IsSet() {
-				sig, err := procterma.OgenProcTermSigToCore(ogenapi.ProcCreateTermDeclarationRequest{TermName: item.Decl.Value.TermName, LiabVar: item.Decl.Value.LiabVar, AssetVars: item.Decl.Value.AssetVars})
+				sig, err := procterma.OgenProcTermSigToCore(ogenapi.ProcCreateTermDecReq{TermName: item.Decl.Value.TermName, LiabVar: item.Decl.Value.LiabVar, AssetVars: item.Decl.Value.AssetVars})
 				if err != nil {
 					return ref, spec, fmt.Errorf("terms[%d].decl: %w", i, err)
 				}

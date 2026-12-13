@@ -9,45 +9,45 @@ import "../term/decl.tsp";
 
 namespace OrgLang.Proc;
 
-model CreateTypeDeclarationRequest {
+model CreateTypeDecReq {
   spec: Type.SigSpec;
 }
-model CreateTypeDeclarationResponse {
+model CreateTypeDecResp {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
-model CreateTypeDefinitionRequest {
+model CreateTypeDefReq {
   spec: Type.DefSpec;
 }
-model CreateTypeDefinitionResponse {
+model CreateTypeDefResp {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
-model CreateTermDeclarationRequest {
+model CreateTermDecReq {
   term_name: Any.Symbol;
   liab_var: Any.Term.VarSpec;
   asset_vars: Any.Term.VarSpec[];
 }
-model CreateTermDeclarationResponse {
+model CreateTermDecResp {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
 // A term can be created through either a declaration or a definition, in either order.
-model CreateTermDefinitionRequest {
+model CreateTermDefReq {
   term_name: Any.Symbol;
   spec: Term.DefSpec;
 }
-model CreateTermDefinitionResponse {
+model CreateTermDefResp {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
 }
 
 /** Changes applied atomically to a Proc Description. */
-model EditDescriptionRequest {
+model EditDescReq {
   decl?: Any.Desc.DeclSpec;
   def?: Desc.DefSpec;
 }
-model EditDescriptionResponse {
+model EditDescResp {
   desc_ptr: Any.Desc.RootPtr;
 }
 

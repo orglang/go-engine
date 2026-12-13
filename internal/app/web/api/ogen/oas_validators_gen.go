@@ -357,7 +357,7 @@ func (s AnyUniqsym) Validate() error {
 	return nil
 }
 
-func (s *PoolCreateTermDeclarationRequest) Validate() error {
+func (s *PoolCreateTermDecReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -419,7 +419,7 @@ func (s *PoolCreateTermDeclarationRequest) Validate() error {
 	return nil
 }
 
-func (s *PoolCreateTermDeclarationResponse) Validate() error {
+func (s *PoolCreateTermDecResp) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -453,7 +453,7 @@ func (s *PoolCreateTermDeclarationResponse) Validate() error {
 	return nil
 }
 
-func (s *PoolCreateTermDefinitionRequest) Validate() error {
+func (s *PoolCreateTermDefReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -495,7 +495,7 @@ func (s *PoolCreateTermDefinitionRequest) Validate() error {
 	return nil
 }
 
-func (s *PoolCreateTermDefinitionResponse) Validate() error {
+func (s *PoolCreateTermDefResp) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -529,7 +529,7 @@ func (s *PoolCreateTermDefinitionResponse) Validate() error {
 	return nil
 }
 
-func (s *PoolCreateTypeDeclarationRequest) Validate() error {
+func (s *PoolCreateTypeDecReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -552,7 +552,7 @@ func (s *PoolCreateTypeDeclarationRequest) Validate() error {
 	return nil
 }
 
-func (s *PoolCreateTypeDeclarationResponse) Validate() error {
+func (s *PoolCreateTypeDecResp) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -586,7 +586,7 @@ func (s *PoolCreateTypeDeclarationResponse) Validate() error {
 	return nil
 }
 
-func (s *PoolCreateTypeDefinitionRequest) Validate() error {
+func (s *PoolCreateTypeDefReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -617,7 +617,7 @@ func (s *PoolCreateTypeDefinitionRequest) Validate() error {
 	return nil
 }
 
-func (s *PoolCreateTypeDefinitionResponse) Validate() error {
+func (s *PoolCreateTypeDefResp) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -713,7 +713,7 @@ func (s *PoolDescDefSpec) Validate() error {
 	return nil
 }
 
-func (s *PoolEditDescriptionRequest) Validate() error {
+func (s *PoolEditDescReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -761,7 +761,7 @@ func (s *PoolEditDescriptionRequest) Validate() error {
 	return nil
 }
 
-func (s *PoolEditDescriptionResponse) Validate() error {
+func (s *PoolEditDescResp) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2104,7 +2104,7 @@ func (s *PoolTypeLinkSpec) Validate() error {
 	return nil
 }
 
-func (s *PoolTypeModifyTypeDefinitionRequest) Validate() error {
+func (s *PoolTypeModifyTypeDefReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2384,7 +2384,7 @@ func (s *PoolTypeWithSpec) Validate() error {
 	return nil
 }
 
-func (s *ProcCreateTermDeclarationRequest) Validate() error {
+func (s *ProcCreateTermDecReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2446,7 +2446,7 @@ func (s *ProcCreateTermDeclarationRequest) Validate() error {
 	return nil
 }
 
-func (s *ProcCreateTermDeclarationResponse) Validate() error {
+func (s *ProcCreateTermDecResp) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2480,7 +2480,7 @@ func (s *ProcCreateTermDeclarationResponse) Validate() error {
 	return nil
 }
 
-func (s *ProcCreateTermDefinitionRequest) Validate() error {
+func (s *ProcCreateTermDefReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2522,7 +2522,7 @@ func (s *ProcCreateTermDefinitionRequest) Validate() error {
 	return nil
 }
 
-func (s *ProcCreateTermDefinitionResponse) Validate() error {
+func (s *ProcCreateTermDefResp) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2556,7 +2556,7 @@ func (s *ProcCreateTermDefinitionResponse) Validate() error {
 	return nil
 }
 
-func (s *ProcCreateTypeDeclarationRequest) Validate() error {
+func (s *ProcCreateTypeDecReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2579,7 +2579,7 @@ func (s *ProcCreateTypeDeclarationRequest) Validate() error {
 	return nil
 }
 
-func (s *ProcCreateTypeDeclarationResponse) Validate() error {
+func (s *ProcCreateTypeDecResp) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2613,7 +2613,7 @@ func (s *ProcCreateTypeDeclarationResponse) Validate() error {
 	return nil
 }
 
-func (s *ProcCreateTypeDefinitionRequest) Validate() error {
+func (s *ProcCreateTypeDefReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2644,7 +2644,7 @@ func (s *ProcCreateTypeDefinitionRequest) Validate() error {
 	return nil
 }
 
-func (s *ProcCreateTypeDefinitionResponse) Validate() error {
+func (s *ProcCreateTypeDefResp) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2740,7 +2740,7 @@ func (s *ProcDescDefSpec) Validate() error {
 	return nil
 }
 
-func (s *ProcEditDescriptionRequest) Validate() error {
+func (s *ProcEditDescReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2788,7 +2788,7 @@ func (s *ProcEditDescriptionRequest) Validate() error {
 	return nil
 }
 
-func (s *ProcEditDescriptionResponse) Validate() error {
+func (s *ProcEditDescResp) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -4634,7 +4634,7 @@ func (s *ProcTypeLolliSpec) Validate() error {
 	return nil
 }
 
-func (s *ProcTypeModifyTypeDefinitionRequest) Validate() error {
+func (s *ProcTypeModifyTypeDefReq) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}

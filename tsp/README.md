@@ -153,7 +153,7 @@ if that revision is still current; a stale revision is rejected with
 ## Error responses
 
 Runtime HTTP errors use RFC 9457 Problem Details and the
-`application/problem+json` media type. `ProblemDetailsResponse` documents the
+`application/problem+json` media type. `ProblemDetailsResp` documents the
 shared error payload shape. The `diagnostics` extension is omitted unless
 application configuration explicitly enables HTTP diagnostic mode. Its span
 `parentIndex` refers to an entry in the same diagnostics array; trace and span

@@ -16,10 +16,12 @@
 
 - Work through available repository APIs; do not require a local development environment.
 
-## Coding
+## Naming
 
-- Prefer two-syllable names for types, fields, variables, and parameters.
-- Prefer established clipped forms over full terms when their meaning is clear and unambiguous.
+- Prefer concise, meaningful names. Prefer two-part names built from short, clear terms whenever they preserve the full meaning.
+- Prefer established clipped forms when their meaning is clear and unambiguous; prioritize clarity and precision over brevity.
+
+## Coding
 
 ### Data type design
 

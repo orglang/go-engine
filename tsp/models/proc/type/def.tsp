@@ -13,6 +13,6 @@ model DefSnap {
 }
 
 /** Request to replace the current immutable Definition expression. */
-model ModifyTypeDefinitionRequest {
+model ModifyTypeDefReq {
   type_expr: ExprSpec;
 }

@@ -21,12 +21,12 @@
         {{range $i, $ch := .St.Chs}}
             <dt class="row offset-md-0">
                 <div class="col-auto">
-                    {{$lp := printf "%v.choices[%v].label" $.Path $i}}
+                    {{$lp := printf "%v.matches[%v].label" $.Path $i}}
                     <input x-model="{{$lp}}" type="text" class="form-control">
                 </div>
             </dt>
             <dd class="row offset-md-0">
-                {{$sp := printf "%v.choices[%v].session" $.Path $i}}
+                {{$sp := printf "%v.matches[%v].session" $.Path $i}}
                 {{template "st_dl" (dict "St" $ch.S "Root" $.Root "Path" $sp)}}
             </dd>
         {{end}}

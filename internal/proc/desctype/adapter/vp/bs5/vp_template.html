@@ -95,9 +95,9 @@
                         `
                     case "with":
                     case "plus":
-                        let choices = `${path}.${kind}.choices`;
+                        let matches = `${path}.${kind}.matches`;
                         return `
-                            <template x-init="${path}.${kind} = {choices: [{label: '', cont: {kind: 'one'}}]}" x-for="(choice, i) in ${choices}">
+                            <template x-init="${path}.${kind} = {matches: [{label: '', cont: {kind: 'one'}}]}" x-for="(choice, i) in ${matches}">
                                 <li class="list-group-item">
                                     <details open>
                                         <summary onclick="return false">
@@ -112,13 +112,13 @@
                                         </div>
                                     {{range $k := without $kinds "one"}}
                                         <template x-if="choice.cont.kind == '{{$k}}'">
-                                            <ul x-html="render('{{$k}}', '${choices}[' + i + '].cont')" class="list-group list-group-horizontal list-group-flush"></ul>
+                                            <ul x-html="render('{{$k}}', '${matches}[' + i + '].cont')" class="list-group list-group-horizontal list-group-flush"></ul>
                                         </template>
                                     {{end}}
                                     </details>
                                 </li>
                             </template>
-                            <button type="button" @click="${choices}.push({label: '', cont: {kind: 'one'}})" class="btn btn-secondary">Add</button>
+                            <button type="button" @click="${matches}.push({label: '', cont: {kind: 'one'}})" class="btn btn-secondary">Add</button>
                         `
                 };
             }
@@ -145,15 +145,15 @@
     </div>
     {{if eq .St.K "plus"}}
         <ul x-show="{{.Path}}.kind == '{{.St.K}}'" class="list-group list-group-horizontal list-group-flush">
-        {{range $i, $ch := .St.Plus.Choices}}
+        {{range $i, $ch := .St.Plus.Matches}}
             <li class="list-group-item">
                 <details open>
                     <summary>
-                        {{$lp := printf "%v.plus.choices[%v].label" $.Path $i}}
+                        {{$lp := printf "%v.plus.matches[%v].label" $.Path $i}}
                         <input x-model="{{$lp}}" type="text" class="form-control shadow-none">
                     </summary>
                     <div>
-                        {{$cp := printf "%v.plus.choices[%v].cont" $.Path $i}}
+                        {{$cp := printf "%v.plus.matches[%v].cont" $.Path $i}}
                         {{template "st" (dict "St" $ch.Cont "Root" $.Root "Path" $cp)}}
                     </div>
                 </details>
@@ -162,15 +162,15 @@
         </ul>
     {{else if eq .St.K "with"}}
         <ul x-show="{{.Path}}.kind == '{{.St.K}}'" class="list-group list-group-horizontal list-group-flush">
-        {{range $i, $ch := .St.With.Choices}}
+        {{range $i, $ch := .St.With.Matches}}
             <li class="list-group-item">
                 <details open>
                     <summary>
-                        {{$lp := printf "%v.with.choices[%v].label" $.Path $i}}
+                        {{$lp := printf "%v.with.matches[%v].label" $.Path $i}}
                         <input x-model="{{$lp}}" type="text" class="form-control shadow-none">
                     </summary>
                     <div>
-                        {{$cp := printf "%v.with.choices[%v].cont" $.Path $i}}
+                        {{$cp := printf "%v.with.matches[%v].cont" $.Path $i}}
                         {{template "st" (dict "St" $ch.Cont "Root" $.Root "Path" $cp)}}
                     </div>
                 </details>

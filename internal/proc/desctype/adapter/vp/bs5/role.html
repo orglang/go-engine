@@ -38,12 +38,12 @@
                 <details open>
                     <summary class="row" onclick="return false">
                         <div class="col-auto ms-0">
-                            {{$lp := printf "%v.choices[%v].label" $.Path $i}}
+                            {{$lp := printf "%v.matches[%v].label" $.Path $i}}
                             <input x-model="{{$lp}}" type="text" class="form-control">
                         </div>
                     </summary>
                     <ul class="row">
-                        {{$sp := printf "%v.choices[%v].session" $.Path $i}}
+                        {{$sp := printf "%v.matches[%v].session" $.Path $i}}
                         {{template "st" (dict "St" $ch.S "Root" $.Root "Path" $sp)}}
                     </ul>
                 </details>

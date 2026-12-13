@@ -98,7 +98,7 @@ type procProdAST struct {
 }
 
 type procSumAST struct {
-	Choices []procChoiceAST `parser:"'{' @@* '}'"`
+	Matches []procChoiceAST `parser:"'{' @@* '}'"`
 }
 
 type procChoiceAST struct {
@@ -231,8 +231,8 @@ func procExprToCore(ast procExprAST) (procdesctype.ExprSpec, error) {
 		return procdesctype.LolliSpec{Val: val, Cont: cont}, nil
 	case "plus", "with":
 		sum := ast.Sum()
-		choices := make([]procdesctype.MatchSpec, len(sum.Choices))
-		for i, choice := range sum.Choices {
+		matches := make([]procdesctype.MatchSpec, len(sum.Matches))
+		for i, choice := range sum.Matches {
 			label, err := symbol.ConvertFromString(choice.Label)
 			if err != nil {
 				return nil, err
@@ -241,12 +241,12 @@ func procExprToCore(ast procExprAST) (procdesctype.ExprSpec, error) {
 			if err != nil {
 				return nil, err
 			}
-			choices[i] = procdesctype.MatchSpec{PatExpr: label, ContExpr: cont}
+			matches[i] = procdesctype.MatchSpec{PatExpr: label, ContExpr: cont}
 		}
 		if ast.Kind == "plus" {
-			return procdesctype.PlusSpec{Choices: choices}, nil
+			return procdesctype.PlusSpec{Matches: matches}, nil
 		}
-		return procdesctype.WithSpec{Choices: choices}, nil
+		return procdesctype.WithSpec{Matches: matches}, nil
 	default:
 		return nil, fmt.Errorf("unsupported process type expression kind %q", ast.Kind)
 	}

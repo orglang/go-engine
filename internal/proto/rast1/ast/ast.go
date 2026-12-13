@@ -12,11 +12,11 @@ func (One) tp()    {}
 func (TpName) tp() {}
 
 type Plus struct {
-	Choices
+	Matches
 }
 
 type With struct {
-	Choices
+	Matches
 }
 
 type Tensor struct {
@@ -40,7 +40,7 @@ type Label string
 type Tpname string
 type Expname string
 type Channel string
-type Choices map[Label]Tp
+type Matches map[Label]Tp
 
 type ChanTp struct {
 	Ch Channel

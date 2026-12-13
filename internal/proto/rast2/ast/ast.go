@@ -15,7 +15,7 @@ const (
 type Label string
 type Tpname = string
 type Expname = string
-type Choices map[Label]Stype
+type Matches map[Label]Stype
 
 type Chan struct {
 	V string
@@ -36,11 +36,11 @@ func (Up) stype()     {}
 func (Down) stype()   {}
 
 type Plus struct {
-	Choices
+	Matches
 }
 
 type With struct {
-	Choices
+	Matches
 }
 
 type Tensor struct {

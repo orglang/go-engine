@@ -79,8 +79,8 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcDescTermExprSpec) (descterm.ExprSpec
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprRecvSpec{CommChnlPH: comm, NewChnlPH: newPH, ContExpr: cont}, err
-	case ogenapi.ProcDescTermLabSpecProcDescTermExprSpecSum:
-		v := sum.ProcDescTermLabSpec
+	case ogenapi.ProcDescTermDataSpecProcDescTermExprSpecSum:
+		v := sum.ProcDescTermDataSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
@@ -90,7 +90,7 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcDescTermExprSpec) (descterm.ExprSpec
 			return nil, err
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
-		return descterm.ExprLabSpec{CommChnlPH: comm, ValExpr: label, ContExpr: cont}, err
+		return descterm.ExprDataSpec{CommChnlPH: comm, ValExpr: label, ContExpr: cont}, err
 	case ogenapi.ProcDescTermCaseSpecProcDescTermExprSpecSum:
 		v := sum.ProcDescTermCaseSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
@@ -244,12 +244,12 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescTermExprSpec, error) {
 			return out, err
 		}
 		sum.SetProcDescTermRecvSpec(ogenapi.ProcDescTermRecvSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), NewPh: ogenapi.AnySymbol(symbol.ConvertToString(v.NewChnlPH)), ContExpr: cont})
-	case descterm.ExprLabSpec:
+	case descterm.ExprDataSpec:
 		cont, err := child(v.ContExpr)
 		if err != nil {
 			return out, err
 		}
-		sum.SetProcDescTermLabSpec(ogenapi.ProcDescTermLabSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ValExpr: ogenapi.AnySymbol(symbol.ConvertToString(v.ValExpr)), ContExpr: cont})
+		sum.SetProcDescTermDataSpec(ogenapi.ProcDescTermDataSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ValExpr: ogenapi.AnySymbol(symbol.ConvertToString(v.ValExpr)), ContExpr: cont})
 	case descterm.ExprCaseSpec:
 		matches := make([]ogenapi.ProcDescTermMatchSpec, len(v.MatchExprs))
 		for i, match := range v.MatchExprs {

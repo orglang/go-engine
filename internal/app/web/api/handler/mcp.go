@@ -180,6 +180,8 @@ func rewriteSchemaValue(value any) (any, error) {
 				continue
 			}
 		}
+	default:
+		return value, nil
 	}
 	return value, nil
 }

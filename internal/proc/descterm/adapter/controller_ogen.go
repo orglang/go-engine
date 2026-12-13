@@ -14,7 +14,7 @@ import (
 )
 
 type ProcessTermOgenHandler interface {
-	CreateProcessTermDeclaration(context.Context, *ogenapi.ProcCreateTermDecReq, ogenapi.CreateProcessTermDeclarationParams) (*ogenapi.ProcCreateTermDecResp, error)
+	CreateProcessTermDeclaration(context.Context, *ogenapi.ProcCreateTermDeclReq, ogenapi.CreateProcessTermDeclarationParams) (*ogenapi.ProcCreateTermDeclResp, error)
 	CreateProcessTermDefinition(context.Context, *ogenapi.ProcCreateTermDefReq, ogenapi.CreateProcessTermDefinitionParams) (*ogenapi.ProcCreateTermDefResp, error)
 	GetProcessDeclaration(context.Context, ogenapi.GetProcessDeclarationParams) (*ogenapi.ProcTermDeclSnap, error)
 	GetProcessAssociatedDeclaration(context.Context, ogenapi.GetProcessAssociatedDeclarationParams) (*ogenapi.ProcTermDeclSnap, error)
@@ -33,7 +33,7 @@ func newControllerOgen(api descterm.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{api: api, log: log.With(slog.String("name", "controllerOgen"))}
 }
 
-func (h *controllerOgen) CreateProcessTermDeclaration(ctx context.Context, req *ogenapi.ProcCreateTermDecReq, params ogenapi.CreateProcessTermDeclarationParams) (*ogenapi.ProcCreateTermDecResp, error) {
+func (h *controllerOgen) CreateProcessTermDeclaration(ctx context.Context, req *ogenapi.ProcCreateTermDeclReq, params ogenapi.CreateProcessTermDeclarationParams) (*ogenapi.ProcCreateTermDeclResp, error) {
 	if req == nil {
 		return nil, errors.New("process term declaration request is required")
 	}
@@ -53,7 +53,7 @@ func (h *controllerOgen) CreateProcessTermDeclaration(ctx context.Context, req *
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.ProcCreateTermDecResp{
+	return &ogenapi.ProcCreateTermDeclResp{
 		TermID:  ogenapi.AnyIdentity(identity.ConvertToString(ref.TermID)),
 		DescPtr: processDescPtrToOgen(ref.RootPtr),
 	}, nil

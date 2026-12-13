@@ -60,7 +60,7 @@ func (h *Handler) MCPHandler() (http.Handler, error) {
 
 	return mcp.NewStreamableHTTPHandler(
 		func(*http.Request) *mcp.Server { return server },
-		&mcp.StreamableHTTPOptions{},
+		&mcp.StreamableHTTPOptions{Stateless: true},
 	), nil
 }
 

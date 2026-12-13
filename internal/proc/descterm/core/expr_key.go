@@ -35,7 +35,7 @@ func exprContentValue(spec ExprSpec) (any, error) {
 		return map[string]any{"kind": "recv", "comm_chnl_ph": string(s.CommChnlPH), "new_chnl_ph": string(s.NewChnlPH), "cont_expr_ck": k}, e
 	case ExprDataSpec:
 		k, e := child(s.ContExpr)
-		return map[string]any{"kind": "lab", "comm_chnl_ph": string(s.CommChnlPH), "val_expr": string(s.ValExpr), "cont_expr_ck": k}, e
+		return map[string]any{"kind": "lab", "comm_chnl_ph": string(s.CommChnlPH), "data_expr": string(s.DataExpr), "cont_expr_ck": k}, e
 	case ExprCaseSpec:
 		type matchKey struct {
 			PatExpr    string `json:"pat_expr"`

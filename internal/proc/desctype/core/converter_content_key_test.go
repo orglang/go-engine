@@ -63,7 +63,8 @@ func TestConvertSpecToRecPreservesMatchOrderAndDuplicatePatterns(t *testing.T) {
 	if err != nil {
 		t.Fatalf("convert ordered choices: %v", err)
 	}
-	plus := first.(PlusRec)
+	plus, ok := first.(PlusRec)
+	if !ok { t.Fatalf("record type = %T, want PlusRec", first) }
 	if len(plus.Choices) != 2 {
 		t.Fatalf("choices = %d, want 2", len(plus.Choices))
 	}

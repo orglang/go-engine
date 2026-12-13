@@ -77,8 +77,8 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 			return nil, fmt.Errorf("recv.cont_expr: %w", err)
 		}
 		return commact.RecvSpec{CommChnlPH: channel, NewChnlPH: bind, ContExpr: next}, nil
-	case ogenapi.ProcExecTermLabSpecProcExecTermExprSpecSum:
-		v := sum.ProcExecTermLabSpec
+	case ogenapi.ProcExecTermDataSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermDataSpec
 		channel, err := ph(v.CommPh)
 		if err != nil {
 			return nil, fmt.Errorf("lab.comm_ph: %w", err)
@@ -87,7 +87,7 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 		if err != nil {
 			return nil, fmt.Errorf("lab.val_expr: %w", err)
 		}
-		return commact.LabSpec{CommChnlPH: channel, ValExpr: label}, nil
+		return commact.DataSpec{CommChnlPH: channel, ValExpr: label}, nil
 	case ogenapi.ProcExecTermCaseSpecProcExecTermExprSpecSum:
 		v := sum.ProcExecTermCaseSpec
 		channel, err := ph(v.CommPh)

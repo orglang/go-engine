@@ -3,8 +3,6 @@ package adapter
 import (
 	"errors"
 	"fmt"
-	"slices"
-	"strings"
 
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"

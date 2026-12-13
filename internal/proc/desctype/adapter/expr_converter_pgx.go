@@ -175,10 +175,10 @@ func statesFromExprRec(fromID int64, r desctype.ExprRec, dto *ExprRec) int64 {
 		dto.States = append(dto.States, State{ExprCK: exprCK, K: PlusKind, SupExprCK: fromID, Spec: ExprSpec{Plus: choices}})
 		return exprCK
 	case desctype.WithRec:
-		var choices []Sum
-		for label, choice := range rec.Choices {
-			cont := statesFromExprRec(exprCK, choice, dto)
-			choices = append(choices, Sum{LabQN: uniqsym.ConvertToString(label), ContExprCK: cont})
+		choices := make([]Sum, len(rec.Choices))
+		for i, match := range rec.Choices {
+			cont := statesFromExprRec(exprCK, match.ContExpr, dto)
+			choices[i] = Sum{LabQN: string(match.PatExpr), ContExprCK: cont}
 		}
 		dto.States = append(dto.States, State{ExprCK: exprCK, K: WithKind, SupExprCK: fromID, Spec: ExprSpec{With: choices}})
 		return exprCK

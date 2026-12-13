@@ -91,22 +91,22 @@ type LabRec struct {
 }
 
 type CaseSpec struct {
-	X        string       `json:"x"`
-	Branches []BranchSpec `json:"brs"`
+	X          string      `json:"x"`
+	MatchExprs []MatchSpec `json:"match_exprs"`
 }
 type CaseRec struct {
-	X        string      `json:"x"`
-	A        string      `json:"a"`
-	Branches []BranchRec `json:"brs"`
+	X          string      `json:"x"`
+	A          string      `json:"a"`
+	MatchExprs []MatchRec  `json:"match_exprs"`
 }
 
-type BranchSpec struct {
-	Label  string   `json:"lab"`
-	ContES ExprSpec `json:"cont"`
+type MatchSpec struct {
+	PatExpr string   `json:"pat_expr"`
+	ContES  ExprSpec `json:"cont_expr"`
 }
-type BranchRec struct {
-	Label  string   `json:"lab"`
-	ContES ExprSpec `json:"cont"`
+type MatchRec struct {
+	PatExpr string   `json:"pat_expr"`
+	ContES  ExprSpec `json:"cont_expr"`
 }
 
 type FwdSpec struct {

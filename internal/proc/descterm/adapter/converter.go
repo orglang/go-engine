@@ -47,30 +47,30 @@ func processDescPtrToOgen(rootPtr descroot.RootPtr) ogenapi.AnyDescRootPtr {
 }
 
 // DefinitionSpecFromOgen converts the Ogen transport model directly to the domain model.
-func DefinitionSpecFromOgen(dto ogenapi.ProcDescExprSpec) (descterm.ExprSpec, error) {
+func DefinitionSpecFromOgen(dto ogenapi.ProcDescTermExprSpec) (descterm.ExprSpec, error) {
 	sum := dto.OneOf
 	switch sum.Type {
-	case ogenapi.ProcDescCloseSpecProcDescExprSpecSum:
-		ph, err := symbol.ConvertFromString(string(sum.ProcDescCloseSpec.ContPh))
+	case ogenapi.ProcDescTermCloseSpecProcDescExprSpecSum:
+		ph, err := symbol.ConvertFromString(string(sum.ProcDescTermCloseSpec.ContPh))
 		return descterm.ExprCloseSpec{ContChnlPH: ph}, err
-	case ogenapi.ProcDescWaitSpecProcDescExprSpecSum:
-		v := sum.ProcDescWaitSpec
+	case ogenapi.ProcDescTermWaitSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermWaitSpec
 		ph, err := symbol.ConvertFromString(string(v.ContPh))
 		if err != nil {
 			return nil, err
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprWaitSpec{ContChnlPH: ph, ContExpr: cont}, err
-	case ogenapi.ProcDescSendSpecProcDescExprSpecSum:
-		v := sum.ProcDescSendSpec
+	case ogenapi.ProcDescTermSendSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermSendSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
 		}
 		val, err := symbol.ConvertFromString(string(v.ValPh))
 		return descterm.ExprSendSpec{CommChnlPH: comm, ValChnlPH: val}, err
-	case ogenapi.ProcDescRecvSpecProcDescExprSpecSum:
-		v := sum.ProcDescRecvSpec
+	case ogenapi.ProcDescTermRecvSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermRecvSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
@@ -81,8 +81,8 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcDescExprSpec) (descterm.ExprSpec, er
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprRecvSpec{CommChnlPH: comm, NewChnlPH: newPH, ContExpr: cont}, err
-	case ogenapi.ProcDescLabSpecProcDescExprSpecSum:
-		v := sum.ProcDescLabSpec
+	case ogenapi.ProcDescTermLabSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermLabSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
@@ -93,8 +93,8 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcDescExprSpec) (descterm.ExprSpec, er
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprLabSpec{CommChnlPH: comm, ValLabQN: label, ContExpr: cont}, err
-	case ogenapi.ProcDescCaseSpecProcDescExprSpecSum:
-		v := sum.ProcDescCaseSpec
+	case ogenapi.ProcDescTermCaseSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermCaseSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
@@ -112,8 +112,8 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcDescExprSpec) (descterm.ExprSpec, er
 			branches[qn] = converted
 		}
 		return descterm.ExprCaseSpec{CommChnlPH: comm, ContExprs: branches}, nil
-	case ogenapi.ProcDescLinkSpecProcDescExprSpecSum:
-		v := sum.ProcDescLinkSpec
+	case ogenapi.ProcDescTermLinkSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermLinkSpec
 		qn, err := uniqsym.ConvertFromString(string(v.ProcQn))
 		if err != nil {
 			return nil, err
@@ -130,16 +130,16 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcDescExprSpec) (descterm.ExprSpec, er
 			}
 		}
 		return descterm.ExprLinkSpec{ProcTermQN: qn, X: x, Ys: ys}, nil
-	case ogenapi.ProcDescFwdSpecProcDescExprSpecSum:
-		v := sum.ProcDescFwdSpec
+	case ogenapi.ProcDescTermFwdSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermFwdSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
 		}
 		cont, err := symbol.ConvertFromString(string(v.ContPh))
 		return descterm.ExprFwdSpec{CommChnlPH: comm, ContChnlPH: cont}, err
-	case ogenapi.ProcDescCallSpecProcDescExprSpecSum:
-		v := sum.ProcDescCallSpec
+	case ogenapi.ProcDescTermCallSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermCallSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
@@ -161,8 +161,8 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcDescExprSpec) (descterm.ExprSpec, er
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprCallSpec{CommChnlPH: comm, NewChnlPH: newPH, ProcTermQN: qn, ValChnlPHs: valPHs, ContExpr: cont}, err
-	case ogenapi.ProcDescSpawnSpecProcDescExprSpecSum:
-		v := sum.ProcDescSpawnSpec
+	case ogenapi.ProcDescTermSpawnSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermSpawnSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
@@ -180,34 +180,34 @@ func DefinitionSpecFromOgen(dto ogenapi.ProcDescExprSpec) (descterm.ExprSpec, er
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprSpawnSpec{CommChnlPH: comm, ProcTermQN: qn, NewChnlPHs: newPHs, ContExpr: cont}, err
-	case ogenapi.ProcDescAcquireSpecProcDescExprSpecSum:
-		v := sum.ProcDescAcquireSpec
+	case ogenapi.ProcDescTermAcquireSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermAcquireSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprAcquireSpec{CommChnlPH: comm, ContExpr: cont}, err
-	case ogenapi.ProcDescAcceptSpecProcDescExprSpecSum:
-		v := sum.ProcDescAcceptSpec
+	case ogenapi.ProcDescTermAcceptSpecProcDescExprSpecSum:
+		v := sum.ProcDescTermAcceptSpec
 		comm, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprAcceptSpec{CommChnlPH: comm, ContExpr: cont}, err
-	case ogenapi.ProcDescDetachSpecProcDescExprSpecSum:
-		comm, err := symbol.ConvertFromString(string(sum.ProcDescDetachSpec.CommPh))
+	case ogenapi.ProcDescTermDetachSpecProcDescExprSpecSum:
+		comm, err := symbol.ConvertFromString(string(sum.ProcDescTermDetachSpec.CommPh))
 		return descterm.ExprDetachSpec{CommChnlPH: comm}, err
-	case ogenapi.ProcDescReleaseSpecProcDescExprSpecSum:
-		comm, err := symbol.ConvertFromString(string(sum.ProcDescReleaseSpec.CommPh))
+	case ogenapi.ProcDescTermReleaseSpecProcDescExprSpecSum:
+		comm, err := symbol.ConvertFromString(string(sum.ProcDescTermReleaseSpec.CommPh))
 		return descterm.ExprReleaseSpec{CommChnlPH: comm}, err
 	default:
 		return nil, fmt.Errorf("unsupported process Definition kind %q", sum.Type)
 	}
 }
 
-func definitionSpecFromOgenPtr(dto *ogenapi.ProcDescExprSpec) (descterm.ExprSpec, error) {
+func definitionSpecFromOgenPtr(dto *ogenapi.ProcDescTermExprSpec) (descterm.ExprSpec, error) {
 	if dto == nil {
 		return nil, errors.New("nested process Definition expression is required")
 	}
@@ -215,14 +215,14 @@ func definitionSpecFromOgenPtr(dto *ogenapi.ProcDescExprSpec) (descterm.ExprSpec
 }
 
 // DefinitionToOgen converts a domain Definition to the Ogen transport model.
-func DefinitionToOgen(spec descterm.DefSpec) (ogenapi.ProcDescExprSpec, error) {
+func DefinitionToOgen(spec descterm.DefSpec) (ogenapi.ProcDescTermExprSpec, error) {
 	return exprToOgen(spec.TermExpr)
 }
 
-func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescExprSpec, error) {
-	var out ogenapi.ProcDescExprSpec
-	var sum ogenapi.ProcDescExprSpecSum
-	child := func(expr descterm.ExprSpec) (*ogenapi.ProcDescExprSpec, error) {
+func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescTermExprSpec, error) {
+	var out ogenapi.ProcDescTermExprSpec
+	var sum ogenapi.ProcDescTermExprSpecSum
+	child := func(expr descterm.ExprSpec) (*ogenapi.ProcDescTermExprSpec, error) {
 		converted, err := exprToOgen(expr)
 		if err != nil {
 			return nil, err
@@ -231,29 +231,29 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescExprSpec, error) {
 	}
 	switch v := spec.(type) {
 	case descterm.ExprCloseSpec:
-		sum.SetProcDescCloseSpec(ogenapi.ProcDescCloseSpec{ContPh: ogenapi.AnySymbol(symbol.ConvertToString(v.ContChnlPH))})
+		sum.SetProcDescCloseSpec(ogenapi.ProcDescTermCloseSpec{ContPh: ogenapi.AnySymbol(symbol.ConvertToString(v.ContChnlPH))})
 	case descterm.ExprWaitSpec:
 		cont, err := child(v.ContExpr)
 		if err != nil {
 			return out, err
 		}
-		sum.SetProcDescWaitSpec(ogenapi.ProcDescWaitSpec{ContPh: ogenapi.AnySymbol(symbol.ConvertToString(v.ContChnlPH)), ContExpr: cont})
+		sum.SetProcDescWaitSpec(ogenapi.ProcDescTermWaitSpec{ContPh: ogenapi.AnySymbol(symbol.ConvertToString(v.ContChnlPH)), ContExpr: cont})
 	case descterm.ExprSendSpec:
-		sum.SetProcDescSendSpec(ogenapi.ProcDescSendSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ValPh: ogenapi.AnySymbol(symbol.ConvertToString(v.ValChnlPH))})
+		sum.SetProcDescSendSpec(ogenapi.ProcDescTermSendSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ValPh: ogenapi.AnySymbol(symbol.ConvertToString(v.ValChnlPH))})
 	case descterm.ExprRecvSpec:
 		cont, err := child(v.ContExpr)
 		if err != nil {
 			return out, err
 		}
-		sum.SetProcDescRecvSpec(ogenapi.ProcDescRecvSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), NewPh: ogenapi.AnySymbol(symbol.ConvertToString(v.NewChnlPH)), ContExpr: cont})
+		sum.SetProcDescRecvSpec(ogenapi.ProcDescTermRecvSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), NewPh: ogenapi.AnySymbol(symbol.ConvertToString(v.NewChnlPH)), ContExpr: cont})
 	case descterm.ExprLabSpec:
 		cont, err := child(v.ContExpr)
 		if err != nil {
 			return out, err
 		}
-		sum.SetProcDescLabSpec(ogenapi.ProcDescLabSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ValLabQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ValLabQN)), ContExpr: cont})
+		sum.SetProcDescLabSpec(ogenapi.ProcDescTermLabSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ValLabQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ValLabQN)), ContExpr: cont})
 	case descterm.ExprCaseSpec:
-		branches := make(ogenapi.ProcDescCaseSpecContExprs, len(v.ContExprs))
+		branches := make(ogenapi.ProcDescTermCaseSpecContExprs, len(v.ContExprs))
 		labels := make([]uniqsym.ADT, 0, len(v.ContExprs))
 		for label := range v.ContExprs {
 			labels = append(labels, label)
@@ -268,15 +268,15 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescExprSpec, error) {
 			}
 			branches[uniqsym.ConvertToString(label)] = converted
 		}
-		sum.SetProcDescCaseSpec(ogenapi.ProcDescCaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExprs: branches})
+		sum.SetProcDescCaseSpec(ogenapi.ProcDescTermCaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExprs: branches})
 	case descterm.ExprLinkSpec:
 		ys := make([]ogenapi.AnySymbol, len(v.Ys))
 		for i, value := range v.Ys {
 			ys[i] = ogenapi.AnySymbol(identity.ConvertToString(value))
 		}
-		sum.SetProcDescLinkSpec(ogenapi.ProcDescLinkSpec{ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), X: ogenapi.AnySymbol(identity.ConvertToString(v.X)), Ys: ys})
+		sum.SetProcDescLinkSpec(ogenapi.ProcDescTermLinkSpec{ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), X: ogenapi.AnySymbol(identity.ConvertToString(v.X)), Ys: ys})
 	case descterm.ExprFwdSpec:
-		sum.SetProcDescFwdSpec(ogenapi.ProcDescFwdSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContPh: ogenapi.AnySymbol(symbol.ConvertToString(v.ContChnlPH))})
+		sum.SetProcDescFwdSpec(ogenapi.ProcDescTermFwdSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContPh: ogenapi.AnySymbol(symbol.ConvertToString(v.ContChnlPH))})
 	case descterm.ExprCallSpec:
 		cont, err := child(v.ContExpr)
 		if err != nil {
@@ -286,7 +286,7 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescExprSpec, error) {
 		for i, value := range v.ValChnlPHs {
 			valPHs[i] = ogenapi.AnySymbol(symbol.ConvertToString(value))
 		}
-		sum.SetProcDescCallSpec(ogenapi.ProcDescCallSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), NewPh: ogenapi.AnySymbol(symbol.ConvertToString(v.NewChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ValPhs: valPHs, ContExpr: cont})
+		sum.SetProcDescCallSpec(ogenapi.ProcDescTermCallSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), NewPh: ogenapi.AnySymbol(symbol.ConvertToString(v.NewChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ValPhs: valPHs, ContExpr: cont})
 	case descterm.ExprSpawnSpec:
 		cont, err := child(v.ContExpr)
 		if err != nil {
@@ -296,23 +296,23 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.ProcDescExprSpec, error) {
 		for i, value := range v.NewChnlPHs {
 			newPHs[i] = ogenapi.AnySymbol(symbol.ConvertToString(value))
 		}
-		sum.SetProcDescSpawnSpec(ogenapi.ProcDescSpawnSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), NewPhs: newPHs, ContExpr: cont})
+		sum.SetProcDescSpawnSpec(ogenapi.ProcDescTermSpawnSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), NewPhs: newPHs, ContExpr: cont})
 	case descterm.ExprAcquireSpec:
 		cont, err := child(v.ContExpr)
 		if err != nil {
 			return out, err
 		}
-		sum.SetProcDescAcquireSpec(ogenapi.ProcDescAcquireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExpr: cont})
+		sum.SetProcDescAcquireSpec(ogenapi.ProcDescTermAcquireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExpr: cont})
 	case descterm.ExprAcceptSpec:
 		cont, err := child(v.ContExpr)
 		if err != nil {
 			return out, err
 		}
-		sum.SetProcDescAcceptSpec(ogenapi.ProcDescAcceptSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExpr: cont})
+		sum.SetProcDescAcceptSpec(ogenapi.ProcDescTermAcceptSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ContExpr: cont})
 	case descterm.ExprDetachSpec:
-		sum.SetProcDescDetachSpec(ogenapi.ProcDescDetachSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH))})
+		sum.SetProcDescDetachSpec(ogenapi.ProcDescTermDetachSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH))})
 	case descterm.ExprReleaseSpec:
-		sum.SetProcDescReleaseSpec(ogenapi.ProcDescReleaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH))})
+		sum.SetProcDescReleaseSpec(ogenapi.ProcDescTermReleaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH))})
 	default:
 		return out, fmt.Errorf("unsupported process Definition spec %T", spec)
 	}

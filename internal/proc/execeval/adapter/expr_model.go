@@ -79,14 +79,13 @@ type RecvRec struct {
 
 type DataSpec struct {
 	X       string   `json:"x"`
-	DataExpr string   `json:"val_expr"`
+	DataExpr string   `json:"data_expr"`
 	ContES  ExprSpec `json:"cont"`
 }
 type LabRec struct {
 	X       string `json:"x"`
 	A       string `json:"a"`
-	DataExpr string `json:"val_expr"`
-	// ValExprCK keeps the legacy JSON property for wire compatibility.
+	DataExpr string `json:"data_expr"`
 	ValExprCK int64 `json:"val_expr_vk"`
 }
 

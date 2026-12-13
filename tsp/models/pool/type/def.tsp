@@ -14,8 +14,3 @@ model DefSnap {
   desc_ptr: Any.Desc.RootPtr;
   expr: Desc.Type.ExprSpec;
 }
-
-/** Request to replace the current immutable Definition expression. */
-model ModifyDefReq {
-  expr: Desc.Type.ExprSpec;
-}

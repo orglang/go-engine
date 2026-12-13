@@ -119,7 +119,7 @@ func (h *controllerOgen) GetProcessTypeDefinition(ctx context.Context, params og
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.ModifyProcTypeDefResp{
+	return &ogenapi.ProcTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: procDescPtrToOgen(snap.RootPtr),
 		Spec: ogenapi.ProcTypeDefSpec{
@@ -159,7 +159,7 @@ func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *o
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.ProcTypeDefSnap{
+	return &ogenapi.ModifyProcTypeDefResp{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: procDescPtrToOgen(snap.RootPtr),
 		Spec: ogenapi.ProcTypeDefSpec{

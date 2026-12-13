@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"orglang/go-engine/internal/adt/symbol"
+	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	commact "orglang/go-engine/internal/proc/commact/core"
 )
@@ -78,5 +79,55 @@ func TestProcessExprFromOgenLinkAcceptsSymbolFields(t *testing.T) {
 	}
 	if _, ok := got.(commact.LinkSpec); !ok {
 		t.Fatalf("processExprFromOgen() type = %T, want commact.LinkSpec", got)
+	}
+}
+
+func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
+	closeExpr := func(channel string) *ogenapi.ProcExecTermExprSpec {
+		return &ogenapi.ProcExecTermExprSpec{
+			OneOf: ogenapi.NewProcExecTermCloseSpecProcExecTermExprSpecSum(
+				ogenapi.ProcExecTermCloseSpec{CommPh: ogenapi.AnySymbol(channel)},
+			),
+		}
+	}
+	var sum ogenapi.ProcExecTermExprSpecSum
+	sum.SetProcExecTermCaseSpec(ogenapi.ProcExecTermCaseSpec{
+		CommPh: "choice",
+		ContExprs: []ogenapi.ProcExecTermBranchSpec{
+			{PatternQn: "example.left", ContExpr: closeExpr("left")},
+			{PatternQn: "example.right", ContExpr: closeExpr("right")},
+		},
+	})
+	input := &ogenapi.ProcExecTermExprSpec{OneOf: sum}
+
+	got, err := processExprFromOgen(input)
+	if err != nil {
+		t.Fatalf("processExprFromOgen() error = %v", err)
+	}
+	caseSpec, ok := got.(commact.CaseSpec)
+	if !ok {
+		t.Fatalf("processExprFromOgen() type = %T, want commact.CaseSpec", got)
+	}
+	if caseSpec.CommChnlPH != "choice" {
+		t.Fatalf("case channel = %q, want choice", caseSpec.CommChnlPH)
+	}
+	wantChannels := map[string]string{"example.left": "left", "example.right": "right"}
+	for labelQN, branch := range caseSpec.ContExprs {
+		label := uniqsym.ConvertToString(labelQN)
+		channel, ok := wantChannels[label]
+		if !ok {
+			t.Fatalf("unexpected continuation expression %q", label)
+		}
+		closeSpec, ok := branch.(commact.CloseSpec)
+		if !ok {
+			t.Fatalf("continuation %q type = %T, want commact.CloseSpec", label, branch)
+		}
+		if closeSpec.ContChnlPH != symbol.ADT(channel) {
+			t.Fatalf("continuation %q channel = %q, want %q", label, closeSpec.ContChnlPH, channel)
+		}
+		delete(wantChannels, label)
+	}
+	if len(wantChannels) != 0 {
+		t.Fatalf("missing continuation expressions: %v", wantChannels)
 	}
 }

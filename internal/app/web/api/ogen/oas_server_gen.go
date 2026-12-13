@@ -92,7 +92,7 @@ type PoolHandler interface {
 	// ModifyPoolTypeDefinition implements modifyPoolTypeDefinition operation.
 	//
 	// PATCH /api/v1/pools/types/{id}
-	ModifyPoolTypeDefinition(ctx context.Context, req *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (*PoolTypeDefSnap, error)
+	ModifyPoolTypeDefinition(ctx context.Context, req *ModifyPoolTypeDefReq, params ModifyPoolTypeDefinitionParams) (*ModifyPoolTypeDefResp, error)
 	// SpawnPoolExecution implements spawnPoolExecution operation.
 	//
 	// Spawn a child execution from a pool execution and return its identity.
@@ -192,7 +192,7 @@ type ProcessHandler interface {
 	// ModifyProcessTypeDefinition implements modifyProcessTypeDefinition operation.
 	//
 	// PATCH /api/v1/processes/types/{id}
-	ModifyProcessTypeDefinition(ctx context.Context, req *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ProcTypeDefSnap, error)
+	ModifyProcessTypeDefinition(ctx context.Context, req *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ModifyProcTypeDefResp, error)
 	// StepProcessExecution implements stepProcessExecution operation.
 	//
 	// Apply one step to a process execution.

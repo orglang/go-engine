@@ -10,6 +10,7 @@ import (
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/symbol"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
+	"orglang/go-engine/internal/adt/typevar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
@@ -25,11 +26,11 @@ func procDescPtrToOgen(rootPtr descroot.RootPtr) ogenapi.AnyDescRootPtr {
 func procTypeSigToOgen(sig typesig.SigRec) ogenapi.ProcTypeSigSpec {
 	vars := make([]ogenapi.AnyTypeVarSpec, len(sig.Vars))
 	for i, variable := range sig.Vars {
-		vars[i] = ogenapi.AnyTypeVarSpec{Name: ogenapi.AnySymbol(symbol.ConvertToString(variable.Name))}
+		vars[i] = ogenapi.AnyTypeVarSpec{VarName: ogenapi.AnySymbol(symbol.ConvertToString(variable.Name))}
 	}
 	return ogenapi.ProcTypeSigSpec{
 		TypeName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)),
-		Vars:     vars,
+		TypeVars: vars,
 	}
 }
 
@@ -69,13 +70,13 @@ func procTypeExprFromOgen(dto *ogenapi.ProcDescTypeExprSpec) (desctype.ExprSpec,
 		}
 		return desctype.LolliSpec{Val: value, Cont: cont}, nil
 	case ogenapi.ProcDescTypePlusSpecProcDescTypeExprSpecSum:
-		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypePlusSpec.Choices)
+		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypePlusSpec.ContExprs)
 		if err != nil {
 			return nil, err
 		}
 		return desctype.PlusSpec{Choices: choices}, nil
 	case ogenapi.ProcDescTypeWithSpecProcDescTypeExprSpecSum:
-		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypeWithSpec.Choices)
+		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypeWithSpec.ContExprs)
 		if err != nil {
 			return nil, err
 		}
@@ -154,13 +155,13 @@ func procTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.ProcDescTypeExprSpec, 
 		if err != nil {
 			return nil, err
 		}
-		sum.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{Choices: choices})
+		sum.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{ContExprs: choices})
 	case desctype.WithSpec:
 		choices, err := procTypeChoicesToOgen(value.Choices)
 		if err != nil {
 			return nil, err
 		}
-		sum.SetProcDescTypeWithSpec(ogenapi.ProcDescTypeWithSpec{Choices: choices})
+		sum.SetProcDescTypeWithSpec(ogenapi.ProcDescTypeWithSpec{ContExprs: choices})
 	case desctype.UpSpec:
 		cont, err := procTypeExprToOgen(value.Cont)
 		if err != nil {
@@ -202,4 +203,13 @@ func TypeDefinitionSpecFromOgen(dto ogenapi.ProcTypeDefSpec) (desctype.DefSpec, 
 		return desctype.DefSpec{}, err
 	}
 	return desctype.DefSpec{TypeName: name, TypeExpr: expr}, nil
+}
+
+// OgenTypeVarToCore converts a generated type variable DTO into a domain specification.
+func OgenTypeVarToCore(dto ogenapi.AnyTypeVarSpec) (typevar.VarSpec, error) {
+	name, err := symbol.ConvertFromString(string(dto.VarName))
+	if err != nil {
+		return typevar.VarSpec{}, err
+	}
+	return typevar.VarSpec{Name: name}, nil
 }

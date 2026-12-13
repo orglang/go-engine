@@ -8,6 +8,7 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	typesig "orglang/go-engine/internal/adt/typesig/core"
+	"orglang/go-engine/internal/adt/typevar"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
@@ -16,9 +17,9 @@ import (
 func poolSigSpecToOgen(sig typesig.SigRec) ogenapi.PoolTypeSigSpec {
 	vars := make([]ogenapi.AnyTypeVarSpec, len(sig.Vars))
 	for i, v := range sig.Vars {
-		vars[i] = ogenapi.AnyTypeVarSpec{Name: ogenapi.AnySymbol(symbol.ConvertToString(v.Name))}
+		vars[i] = ogenapi.AnyTypeVarSpec{VarName: ogenapi.AnySymbol(symbol.ConvertToString(v.Name))}
 	}
-	return ogenapi.PoolTypeSigSpec{TypeName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)), Vars: vars}
+	return ogenapi.PoolTypeSigSpec{TypeName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)), TypeVars: vars}
 }
 
 func descPtrToOgen(rootPtr descroot.RootPtr) ogenapi.AnyDescRootPtr {
@@ -144,9 +145,18 @@ func TypeDefinitionSpecFromOgen(dto ogenapi.PoolTypeDefSpec) (desctype.DefSpec, 
 	if err != nil {
 		return desctype.DefSpec{}, err
 	}
-	expr, err := poolTypeExprFromOgen(&dto.Expr)
+	expr, err := poolTypeExprFromOgen(&dto.TypeExpr)
 	if err != nil {
 		return desctype.DefSpec{}, err
 	}
 	return desctype.DefSpec{TypeName: name, TypeExpr: expr}, nil
+}
+
+// OgenTypeVarToCore converts a generated type variable DTO into a domain specification.
+func OgenTypeVarToCore(dto ogenapi.AnyTypeVarSpec) (typevar.VarSpec, error) {
+	name, err := symbol.ConvertFromString(string(dto.VarName))
+	if err != nil {
+		return typevar.VarSpec{}, err
+	}
+	return typevar.VarSpec{Name: name}, nil
 }

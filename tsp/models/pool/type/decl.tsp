@@ -6,12 +6,12 @@ namespace OrgLang.Pool.Type;
 
 model SigSpec {
   type_name: Any.Symbol;
-  vars: Any.Type.VarSpec[];
+  type_vars: Any.Type.VarSpec[];
 }
 
 model DeclSnap {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
   sig_ck: Any.Contkey;
-  spec: SigSpec;
+  type_decl: SigSpec;
 }

@@ -9,7 +9,7 @@ namespace OrgLang.Proc;
 namespace Desc {
   /** Proc-specific batch of Type and Term changes. */
   model DefSpec {
-    types?: OrgLang.Proc.Type.TypeSpec[];
-    terms?: OrgLang.Proc.Term.TermSpec[];
+    type_specs?: OrgLang.Proc.Type.TypeSpec[];
+    term_specs?: OrgLang.Proc.Term.TermSpec[];
   }
 }

@@ -24,7 +24,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 
 	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	createdTypeDec, err := client.CreateProcessTypeDeclaration(t.Context(), &ogen.CreateProcTypeDeclReq{
-		Spec: ogen.ProcTypeSigSpec{TypeName: "Provider", Vars: []ogen.AnyTypeVarSpec{{Name: "B"}, {Name: "A"}}},
+		TypeDecl: ogen.ProcTypeSigSpec{TypeName: "Provider", TypeVars: []ogen.AnyTypeVarSpec{{VarName: "B"}, {VarName: "A"}}},
 	}, ogen.CreateProcessTypeDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(descRN)})
 	require.NoError(t, err)
 	typeDec, err := harness.DecodeJSON[struct {
@@ -52,7 +52,7 @@ func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	exprSum.SetProcDescTypeOneSpec(ogen.ProcDescTypeOneSpec{})
 	expr.SetOneOf(exprSum)
 	typeDefReq := ogen.CreateProcTypeDefReq{
-		Spec: &ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
+		TypeDef: &ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
@@ -113,7 +113,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	// A Type Declaration must exist before its Definition and before Terms can reference it.
 	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	createdTypeDec, err := client.CreateProcessTypeDeclaration(t.Context(), &ogen.CreateProcTypeDeclReq{
-		Spec: ogen.ProcTypeSigSpec{TypeName: "Provider", Vars: []ogen.AnyTypeVarSpec{}},
+		TypeDecl: ogen.ProcTypeSigSpec{TypeName: "Provider", TypeVars: []ogen.AnyTypeVarSpec{}},
 	}, ogen.CreateProcessTypeDeclarationParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(1)})
 	require.NoError(t, err)
 	typeDec, err := harness.DecodeJSON[struct {
@@ -128,7 +128,7 @@ func TestIntegrationCreateProcessTermDeclaration(t *testing.T) {
 	expr.SetOneOf(exprSum)
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdTypeDef, err := client.CreateProcessTypeDefinition(t.Context(), &ogen.CreateProcTypeDefReq{
-		Spec: &ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
+		TypeDef: &ogen.ProcTypeDefSpec{TypeName: "Provider", TypeExpr: expr},
 	}, ogen.CreateProcessTypeDefinitionParams{DescId: ogen.AnyIdentity(descID), Rn: ogen.AnyRevnum(typeDec.DescPtr.DescRN)})
 	require.NoError(t, err)
 	gotTypeDef, err := harness.DecodeJSON[procfixture.TypeDefResp](createdTypeDef)

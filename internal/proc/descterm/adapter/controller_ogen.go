@@ -70,7 +70,7 @@ func (h *controllerOgen) CreateProcessTermDefinition(ctx context.Context, req *o
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	if req.Spec == nil {
+	if req.TermExpr == nil {
 		return nil, errors.New("term definition spec is required")
 	}
 
@@ -78,7 +78,7 @@ func (h *controllerOgen) CreateProcessTermDefinition(ctx context.Context, req *o
 	if err != nil {
 		return nil, err
 	}
-	spec, err := DefinitionSpecFromOgen(*req.Spec)
+	spec, err := DefinitionSpecFromOgen(*req.TermExpr)
 	if err != nil {
 		return nil, err
 	}

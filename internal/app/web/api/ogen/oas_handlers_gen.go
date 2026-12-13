@@ -4220,7 +4220,7 @@ func (s *Server) handleModifyPoolTypeDefinitionRequest(args [1]string, argsEscap
 		}
 	}()
 
-	var response *PoolTypeDefSnap
+	var response *ModifyPoolTypeDefResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -4246,7 +4246,7 @@ func (s *Server) handleModifyPoolTypeDefinitionRequest(args [1]string, argsEscap
 		type (
 			Request  = *ModifyPoolTypeDefReq
 			Params   = ModifyPoolTypeDefinitionParams
-			Response = *PoolTypeDefSnap
+			Response = *ModifyPoolTypeDefResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -4384,7 +4384,7 @@ func (s *Server) handleModifyProcessTypeDefinitionRequest(args [1]string, argsEs
 		}
 	}()
 
-	var response *ProcTypeDefSnap
+	var response *ModifyProcTypeDefResp
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -4410,7 +4410,7 @@ func (s *Server) handleModifyProcessTypeDefinitionRequest(args [1]string, argsEs
 		type (
 			Request  = *ModifyProcTypeDefReq
 			Params   = ModifyProcessTypeDefinitionParams
-			Response = *ProcTypeDefSnap
+			Response = *ModifyProcTypeDefResp
 		)
 		response, err = middleware.HookMiddleware[
 			Request,

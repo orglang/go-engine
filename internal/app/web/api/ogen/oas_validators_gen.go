@@ -321,13 +321,13 @@ func (s *AnyTypeVarSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.Name.Validate(); err != nil {
+		if err := s.VarName.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "name",
+			Name:  "var_name",
 			Error: err,
 		})
 	}
@@ -471,11 +471,11 @@ func (s *CreatePoolTermDefReq) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.Spec == nil {
+		if s.TermExpr == nil {
 			return errors.New("nil is invalid value")
 		}
 		if err := func() error {
-			if err := s.Spec.Validate(); err != nil {
+			if err := s.TermExpr.Validate(); err != nil {
 				return err
 			}
 			return nil
@@ -485,7 +485,7 @@ func (s *CreatePoolTermDefReq) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "spec",
+			Name:  "term_expr",
 			Error: err,
 		})
 	}
@@ -536,13 +536,13 @@ func (s *CreatePoolTypeDeclReq) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.Spec.Validate(); err != nil {
+		if err := s.TypeDecl.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "spec",
+			Name:  "type_decl",
 			Error: err,
 		})
 	}
@@ -593,11 +593,11 @@ func (s *CreatePoolTypeDefReq) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.Spec == nil {
+		if s.TypeDef == nil {
 			return errors.New("nil is invalid value")
 		}
 		if err := func() error {
-			if err := s.Spec.Validate(); err != nil {
+			if err := s.TypeDef.Validate(); err != nil {
 				return err
 			}
 			return nil
@@ -607,7 +607,7 @@ func (s *CreatePoolTypeDefReq) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "spec",
+			Name:  "type_def",
 			Error: err,
 		})
 	}
@@ -765,11 +765,11 @@ func (s *CreateProcTermDefReq) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.Spec == nil {
+		if s.TermExpr == nil {
 			return errors.New("nil is invalid value")
 		}
 		if err := func() error {
-			if err := s.Spec.Validate(); err != nil {
+			if err := s.TermExpr.Validate(); err != nil {
 				return err
 			}
 			return nil
@@ -779,7 +779,7 @@ func (s *CreateProcTermDefReq) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "spec",
+			Name:  "term_expr",
 			Error: err,
 		})
 	}
@@ -830,13 +830,13 @@ func (s *CreateProcTypeDeclReq) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.Spec.Validate(); err != nil {
+		if err := s.TypeDecl.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "spec",
+			Name:  "type_decl",
 			Error: err,
 		})
 	}
@@ -887,11 +887,11 @@ func (s *CreateProcTypeDefReq) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.Spec == nil {
+		if s.TypeDef == nil {
 			return errors.New("nil is invalid value")
 		}
 		if err := func() error {
-			if err := s.Spec.Validate(); err != nil {
+			if err := s.TypeDef.Validate(); err != nil {
 				return err
 			}
 			return nil
@@ -901,7 +901,7 @@ func (s *CreateProcTypeDefReq) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "spec",
+			Name:  "type_def",
 			Error: err,
 		})
 	}
@@ -952,7 +952,7 @@ func (s *EditPoolDescReq) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if value, ok := s.Decl.Get(); ok {
+		if value, ok := s.DescDecl.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
 					return err
@@ -965,12 +965,12 @@ func (s *EditPoolDescReq) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "decl",
+			Name:  "desc_decl",
 			Error: err,
 		})
 	}
 	if err := func() error {
-		if value, ok := s.Def.Get(); ok {
+		if value, ok := s.DescDef.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
 					return err
@@ -983,7 +983,7 @@ func (s *EditPoolDescReq) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "def",
+			Name:  "desc_def",
 			Error: err,
 		})
 	}
@@ -1023,7 +1023,7 @@ func (s *EditProcDescReq) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if value, ok := s.Decl.Get(); ok {
+		if value, ok := s.DescDecl.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
 					return err
@@ -1036,12 +1036,12 @@ func (s *EditProcDescReq) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "decl",
+			Name:  "desc_decl",
 			Error: err,
 		})
 	}
 	if err := func() error {
-		if value, ok := s.Def.Get(); ok {
+		if value, ok := s.DescDef.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
 					return err
@@ -1054,7 +1054,7 @@ func (s *EditProcDescReq) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "def",
+			Name:  "desc_def",
 			Error: err,
 		})
 	}
@@ -1094,11 +1094,11 @@ func (s *ModifyPoolTypeDefReq) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.Expr == nil {
+		if s.TypeExpr == nil {
 			return errors.New("nil is invalid value")
 		}
 		if err := func() error {
-			if err := s.Expr.Validate(); err != nil {
+			if err := s.TypeExpr.Validate(); err != nil {
 				return err
 			}
 			return nil
@@ -1108,7 +1108,60 @@ func (s *ModifyPoolTypeDefReq) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "expr",
+			Name:  "type_expr",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ModifyPoolTypeDefResp) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.TypeID.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "type_id",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.DescPtr.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "desc_ptr",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.TypeExpr == nil {
+			return errors.New("nil is invalid value")
+		}
+		if err := func() error {
+			if err := s.TypeExpr.Validate(); err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrap(err, "pointer")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "type_expr",
 			Error: err,
 		})
 	}
@@ -1149,6 +1202,59 @@ func (s *ModifyProcTypeDefReq) Validate() error {
 	return nil
 }
 
+func (s *ModifyProcTypeDefResp) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.TypeID.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "type_id",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.DescPtr.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "desc_ptr",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.TypeDef == nil {
+			return errors.New("nil is invalid value")
+		}
+		if err := func() error {
+			if err := s.TypeDef.Validate(); err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrap(err, "pointer")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "type_def",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
 func (s *PoolDescDefSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -1157,7 +1263,7 @@ func (s *PoolDescDefSpec) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		var failures []validate.FieldError
-		for i, elem := range s.Types {
+		for i, elem := range s.TypeSpecs {
 			if err := func() error {
 				if err := elem.Validate(); err != nil {
 					return err
@@ -1176,13 +1282,13 @@ func (s *PoolDescDefSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "types",
+			Name:  "type_specs",
 			Error: err,
 		})
 	}
 	if err := func() error {
 		var failures []validate.FieldError
-		for i, elem := range s.Terms {
+		for i, elem := range s.TermSpecs {
 			if err := func() error {
 				if err := elem.Validate(); err != nil {
 					return err
@@ -1201,7 +1307,7 @@ func (s *PoolDescDefSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "terms",
+			Name:  "term_specs",
 			Error: err,
 		})
 	}
@@ -2498,7 +2604,7 @@ func (s *PoolTermTermSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if value, ok := s.Decl.Get(); ok {
+		if value, ok := s.TermDecl.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
 					return err
@@ -2511,16 +2617,16 @@ func (s *PoolTermTermSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "decl",
+			Name:  "term_decl",
 			Error: err,
 		})
 	}
 	if err := func() error {
-		if s.Def == nil {
+		if s.TermDef == nil {
 			return nil // optional
 		}
 		if err := func() error {
-			if err := s.Def.Validate(); err != nil {
+			if err := s.TermDef.Validate(); err != nil {
 				return err
 			}
 			return nil
@@ -2530,7 +2636,7 @@ func (s *PoolTermTermSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "def",
+			Name:  "term_def",
 			Error: err,
 		})
 	}
@@ -2569,13 +2675,13 @@ func (s *PoolTypeDeclSnap) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.Spec.Validate(); err != nil {
+		if err := s.TypeDecl.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "spec",
+			Name:  "type_decl",
 			Error: err,
 		})
 	}
@@ -2614,13 +2720,13 @@ func (s *PoolTypeDefSnap) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.Expr.Validate(); err != nil {
+		if err := s.TypeExpr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "expr",
+			Name:  "type_expr",
 			Error: err,
 		})
 	}
@@ -2648,13 +2754,13 @@ func (s *PoolTypeDefSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.Expr.Validate(); err != nil {
+		if err := s.TypeExpr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "expr",
+			Name:  "type_expr",
 			Error: err,
 		})
 	}
@@ -2682,11 +2788,11 @@ func (s *PoolTypeSigSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.Vars == nil {
+		if s.TypeVars == nil {
 			return errors.New("nil is invalid value")
 		}
 		var failures []validate.FieldError
-		for i, elem := range s.Vars {
+		for i, elem := range s.TypeVars {
 			if err := func() error {
 				if err := elem.Validate(); err != nil {
 					return err
@@ -2705,7 +2811,7 @@ func (s *PoolTypeSigSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "vars",
+			Name:  "type_vars",
 			Error: err,
 		})
 	}
@@ -2722,7 +2828,7 @@ func (s *PoolTypeTypeSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if value, ok := s.Decl.Get(); ok {
+		if value, ok := s.TypeDecl.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
 					return err
@@ -2735,16 +2841,16 @@ func (s *PoolTypeTypeSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "decl",
+			Name:  "type_decl",
 			Error: err,
 		})
 	}
 	if err := func() error {
-		if s.Def == nil {
+		if s.TypeDef == nil {
 			return nil // optional
 		}
 		if err := func() error {
-			if err := s.Def.Validate(); err != nil {
+			if err := s.TypeDef.Validate(); err != nil {
 				return err
 			}
 			return nil
@@ -2754,7 +2860,7 @@ func (s *PoolTypeTypeSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "def",
+			Name:  "type_def",
 			Error: err,
 		})
 	}
@@ -2772,7 +2878,7 @@ func (s *ProcDescDefSpec) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		var failures []validate.FieldError
-		for i, elem := range s.Types {
+		for i, elem := range s.TypeSpecs {
 			if err := func() error {
 				if err := elem.Validate(); err != nil {
 					return err
@@ -2791,13 +2897,13 @@ func (s *ProcDescDefSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "types",
+			Name:  "type_specs",
 			Error: err,
 		})
 	}
 	if err := func() error {
 		var failures []validate.FieldError
-		for i, elem := range s.Terms {
+		for i, elem := range s.TermSpecs {
 			if err := func() error {
 				if err := elem.Validate(); err != nil {
 					return err
@@ -2816,7 +2922,7 @@ func (s *ProcDescDefSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "terms",
+			Name:  "term_specs",
 			Error: err,
 		})
 	}
@@ -3764,13 +3870,13 @@ func (s *ProcDescTypePlusSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.Choices.Validate(); err != nil {
+		if err := s.ContExprs.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "choices",
+			Name:  "cont_exprs",
 			Error: err,
 		})
 	}
@@ -3780,7 +3886,7 @@ func (s *ProcDescTypePlusSpec) Validate() error {
 	return nil
 }
 
-func (s ProcDescTypePlusSpecChoices) Validate() error {
+func (s ProcDescTypePlusSpecContExprs) Validate() error {
 	var failures []validate.FieldError
 	for key, elem := range s {
 		if err := func() error {
@@ -3890,13 +3996,13 @@ func (s *ProcDescTypeWithSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.Choices.Validate(); err != nil {
+		if err := s.ContExprs.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "choices",
+			Name:  "cont_exprs",
 			Error: err,
 		})
 	}
@@ -3906,7 +4012,7 @@ func (s *ProcDescTypeWithSpec) Validate() error {
 	return nil
 }
 
-func (s ProcDescTypeWithSpecChoices) Validate() error {
+func (s ProcDescTypeWithSpecContExprs) Validate() error {
 	var failures []validate.FieldError
 	for key, elem := range s {
 		if err := func() error {
@@ -4123,11 +4229,11 @@ func (s *ProcExecTermCaseSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.Branches == nil {
+		if s.ContExprs == nil {
 			return errors.New("nil is invalid value")
 		}
 		var failures []validate.FieldError
-		for i, elem := range s.Branches {
+		for i, elem := range s.ContExprs {
 			if err := func() error {
 				if err := elem.Validate(); err != nil {
 					return err
@@ -4146,7 +4252,7 @@ func (s *ProcExecTermCaseSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "branches",
+			Name:  "cont_exprs",
 			Error: err,
 		})
 	}
@@ -4638,7 +4744,7 @@ func (s *ProcTermTermSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if value, ok := s.Decl.Get(); ok {
+		if value, ok := s.TermDecl.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
 					return err
@@ -4651,16 +4757,16 @@ func (s *ProcTermTermSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "decl",
+			Name:  "term_decl",
 			Error: err,
 		})
 	}
 	if err := func() error {
-		if s.Def == nil {
+		if s.TermDef == nil {
 			return nil // optional
 		}
 		if err := func() error {
-			if err := s.Def.Validate(); err != nil {
+			if err := s.TermDef.Validate(); err != nil {
 				return err
 			}
 			return nil
@@ -4670,7 +4776,7 @@ func (s *ProcTermTermSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "def",
+			Name:  "term_def",
 			Error: err,
 		})
 	}
@@ -4709,13 +4815,13 @@ func (s *ProcTypeDeclSnap) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.Spec.Validate(); err != nil {
+		if err := s.TypeDecl.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "spec",
+			Name:  "type_decl",
 			Error: err,
 		})
 	}
@@ -4754,13 +4860,13 @@ func (s *ProcTypeDefSnap) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.Spec.Validate(); err != nil {
+		if err := s.TypeDef.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "spec",
+			Name:  "type_def",
 			Error: err,
 		})
 	}
@@ -4822,11 +4928,11 @@ func (s *ProcTypeSigSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.Vars == nil {
+		if s.TypeVars == nil {
 			return errors.New("nil is invalid value")
 		}
 		var failures []validate.FieldError
-		for i, elem := range s.Vars {
+		for i, elem := range s.TypeVars {
 			if err := func() error {
 				if err := elem.Validate(); err != nil {
 					return err
@@ -4845,7 +4951,7 @@ func (s *ProcTypeSigSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "vars",
+			Name:  "type_vars",
 			Error: err,
 		})
 	}
@@ -4862,7 +4968,7 @@ func (s *ProcTypeTypeSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if value, ok := s.Decl.Get(); ok {
+		if value, ok := s.TypeDecl.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
 					return err
@@ -4875,16 +4981,16 @@ func (s *ProcTypeTypeSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "decl",
+			Name:  "type_decl",
 			Error: err,
 		})
 	}
 	if err := func() error {
-		if s.Def == nil {
+		if s.TypeDef == nil {
 			return nil // optional
 		}
 		if err := func() error {
-			if err := s.Def.Validate(); err != nil {
+			if err := s.TypeDef.Validate(); err != nil {
 				return err
 			}
 			return nil
@@ -4894,7 +5000,7 @@ func (s *ProcTypeTypeSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "def",
+			Name:  "type_def",
 			Error: err,
 		})
 	}

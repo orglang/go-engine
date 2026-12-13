@@ -349,7 +349,7 @@ func encodeListProcessExecutionsResponse(response []AnyExecRootRef, w http.Respo
 	return nil
 }
 
-func encodeModifyPoolTypeDefinitionResponse(response *PoolTypeDefSnap, w http.ResponseWriter, span trace.Span) error {
+func encodeModifyPoolTypeDefinitionResponse(response *ModifyPoolTypeDefResp, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -362,7 +362,7 @@ func encodeModifyPoolTypeDefinitionResponse(response *PoolTypeDefSnap, w http.Re
 	return nil
 }
 
-func encodeModifyProcessTypeDefinitionResponse(response *ProcTypeDefSnap, w http.ResponseWriter, span trace.Span) error {
+func encodeModifyProcessTypeDefinitionResponse(response *ModifyProcTypeDefResp, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 

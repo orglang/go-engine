@@ -14,17 +14,16 @@ func init() {
 	OgenProcTypeSigToCore = func(source ogen.ProcTypeSigSpec) (core.SigSpec, error) {
 		var coreSigSpec core.SigSpec
 		coreSigSpec.TypeName = symbol.ADT(source.TypeName)
-		if source.Vars != nil {
-			coreSigSpec.Vars = make([]typevar.VarSpec, len(source.Vars))
-			for i := 0; i < len(source.Vars); i++ {
-				coreSigSpec.Vars[i] = ogenAnyTypeVarSpecToTypevarVarSpec(source.Vars[i])
+		if source.TypeVars != nil {
+			coreSigSpec.Vars = make([]typevar.VarSpec, len(source.TypeVars))
+			for i := 0; i < len(source.TypeVars); i++ {
+				typevarVarSpec, err := OgenTypeVarToCore(source.TypeVars[i])
+				if err != nil {
+					return coreSigSpec, err
+				}
+				coreSigSpec.Vars[i] = typevarVarSpec
 			}
 		}
 		return coreSigSpec, nil
 	}
-}
-func ogenAnyTypeVarSpecToTypevarVarSpec(source ogen.AnyTypeVarSpec) typevar.VarSpec {
-	var typevarVarSpec typevar.VarSpec
-	typevarVarSpec.Name = symbol.ADT(source.Name)
-	return typevarVarSpec
 }

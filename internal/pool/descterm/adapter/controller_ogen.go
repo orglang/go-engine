@@ -100,7 +100,7 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	if req.Spec == nil {
+	if req.TermExpr == nil {
 		return nil, errors.New("term definition spec is required")
 	}
 
@@ -108,7 +108,7 @@ func (h *controllerOgen) CreatePoolTermDefinition(ctx context.Context, req *ogen
 	if err != nil {
 		return nil, err
 	}
-	spec, err := DefinitionSpecFromOgen(*req.Spec)
+	spec, err := DefinitionSpecFromOgen(*req.TermExpr)
 	if err != nil {
 		return nil, err
 	}

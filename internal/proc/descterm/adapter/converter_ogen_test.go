@@ -155,5 +155,7 @@ func TestPatternExprFromOgenRejectsInvalidSymbol(t *testing.T) {
 	var sum ogenapi.AnyPatternExprSpecSum
 	sum.SetAnyPatternSymbolSpec(ogenapi.AnyPatternSymbolSpec{Value: ogenapi.AnySymbol("not.a.symbol")})
 	_, err := patternExprFromOgen(ogenapi.AnyPatternExprSpec{OneOf: sum})
-	if err == nil { t.Fatal("expected invalid pattern symbol to be rejected") }
+	if err == nil {
+		t.Fatal("expected invalid pattern symbol to be rejected")
+	}
 }

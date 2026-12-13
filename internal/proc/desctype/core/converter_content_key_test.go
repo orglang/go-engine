@@ -3,8 +3,8 @@ package core
 import (
 	"testing"
 
-	"orglang/go-engine/internal/adt/symbol"
 	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 

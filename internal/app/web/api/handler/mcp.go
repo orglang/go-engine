@@ -18,19 +18,9 @@ import (
 	openapispec "orglang/go-engine/openapi"
 )
 
-type descriptionRootRef struct {
-	DescNS ogenapi.AnyUniqsym `json:"desc_ns"`
-	DescRN ogenapi.AnyRevnum  `json:"desc_rn"`
-}
-
-type procDescEditInput struct {
-	RootRef descriptionRootRef                 `json:"root_ref"`
-	Spec    ogenapi.ProcEditDescriptionRequest `json:"spec"`
-}
-
-type poolDescEditInput struct {
-	RootRef descriptionRootRef                 `json:"root_ref"`
-	Spec    ogenapi.PoolEditDescriptionRequest `json:"spec"`
+type descriptionEditInput[T any] struct {
+	RootRef ogenapi.AnyDescRootRef `json:"root_ref"`
+	Spec    T                      `json:"spec"`
 }
 
 // MCPHandler creates the Streamable HTTP endpoint for Description editing.
@@ -46,13 +36,13 @@ func (h *Handler) MCPHandler() (http.Handler, error) {
 		Version: "0.0.0",
 	}, nil)
 
-	mcp.AddTool[procDescEditInput, any](server, &mcp.Tool{
+	mcp.AddTool[descriptionEditInput[ogenapi.ProcEditDescriptionRequest], any](server, &mcp.Tool{
 		Name:        "proc_desc_edit",
 		Description: "Atomically create or edit a Process Description using its expected revision.",
 		InputSchema: procSchema,
 	}, h.procDescEditTool)
 
-	mcp.AddTool[poolDescEditInput, any](server, &mcp.Tool{
+	mcp.AddTool[descriptionEditInput[ogenapi.PoolEditDescriptionRequest], any](server, &mcp.Tool{
 		Name:        "pool_desc_edit",
 		Description: "Atomically create or edit a Pool Description using its expected revision.",
 		InputSchema: poolSchema,
@@ -67,12 +57,12 @@ func (h *Handler) MCPHandler() (http.Handler, error) {
 func (h *Handler) procDescEditTool(
 	ctx context.Context,
 	_ *mcp.CallToolRequest,
-	input procDescEditInput,
+	input descriptionEditInput[ogenapi.ProcEditDescriptionRequest],
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editProcDescriptionAggregate(ctx, &input.Spec, ogenapi.EditProcDescriptionParams{
-		Ns: input.RootRef.DescNS,
-		Rn: input.RootRef.DescRN,
+		Ns: input.RootRef.DescNs,
+		Rn: input.RootRef.DescRn,
 	})
 	if err != nil {
 		diagnostic.RecordError(ctx, err)
@@ -84,7 +74,7 @@ func (h *Handler) procDescEditTool(
 func (h *Handler) poolDescEditTool(
 	ctx context.Context,
 	_ *mcp.CallToolRequest,
-	input poolDescEditInput,
+	input descriptionEditInput[ogenapi.PoolEditDescriptionRequest],
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editPoolDescriptionAggregate(ctx, &input.Spec, ogenapi.EditPoolDescriptionParams{

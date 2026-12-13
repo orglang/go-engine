@@ -150,9 +150,9 @@ func poolPatchRequest() *ogenapi.EditPoolDescReq {
 		LiabVar:  ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
 	})
 	var typeExpr ogenapi.PoolDescTypeExprSpecSum
-	typeExpr.SetPoolTypeOneSpec(ogenapi.PoolTypeOneSpec{})
+	typeExpr.SetPoolDescTypeOneSpec(ogenapi.PoolDescTypeOneSpec{})
 	var termExpr ogenapi.PoolDescTermExprSpecSum
-	termExpr.SetPoolDescReleaseSpec(ogenapi.PoolDescTermReleaseSpec{CommPh: "y"})
+	termExpr.SetPoolDescTermReleaseSpec(ogenapi.PoolDescTermReleaseSpec{CommPh: "y"})
 	var definition ogenapi.OptPoolDescDefSpec
 	definition.SetTo(ogenapi.PoolDescDefSpec{
 		Types: []ogenapi.PoolTypeTypeSpec{{Decl: typeDecl, Def: &ogenapi.PoolTypeDefSpec{TypeName: "T", Expr: ogenapi.PoolDescTypeExprSpec{OneOf: typeExpr}}}},
@@ -173,9 +173,9 @@ func procPatchRequest() *ogenapi.EditProcDescReq {
 		LiabVar:  ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
 	})
 	var typeExpr ogenapi.ProcDescTypeExprSpecSum
-	typeExpr.SetProcTypeOneSpec(ogenapi.ProcTypeOneSpec{})
+	typeExpr.SetProcDescTypeOneSpec(ogenapi.ProcDescTypeOneSpec{})
 	var termExpr ogenapi.ProcDescTermExprSpecSum
-	termExpr.SetProcDescCloseSpec(ogenapi.ProcDescTermCloseSpec{ContPh: "y"})
+	termExpr.SetProcDescTermCloseSpec(ogenapi.ProcDescTermCloseSpec{ContPh: "y"})
 	var definition ogenapi.OptProcDescDefSpec
 	definition.SetTo(ogenapi.ProcDescDefSpec{
 		Types: []ogenapi.ProcTypeTypeSpec{{Decl: typeDecl, Def: &ogenapi.ProcTypeDefSpec{TypeName: "T", TypeExpr: ogenapi.ProcDescTypeExprSpec{OneOf: typeExpr}}}},

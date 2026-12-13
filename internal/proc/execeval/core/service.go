@@ -53,7 +53,7 @@ func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootRef) (EvalS
 	}
 	return EvalSnap{
 		RootRef:    rec.RootRef,
-		LinearVars: execvar.IndexValuesByKey(ChnlPH, rec.LinearVars),
+		LinearVars: execvar.IndexValuesByKey(ChannelPlaceholder, rec.LinearVars),
 	}, nil
 }
 func ErrMissingChnl(want symbol.ADT) error { return fmt.Errorf("channel missing in cfg: %v", want) }

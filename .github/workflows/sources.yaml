@@ -1,5 +1,8 @@
 name: Sources
 
+env:
+  DIAGNOSTIC_LEVEL: ${{ vars.DIAGNOSTIC_LEVEL || 'info' }}
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -40,4 +43,34 @@ jobs:
           cache_save_post: true
 
       - name: Run Sources gate
-        run: mise run sources:gate
+        run: |
+          if [[ "$DIAGNOSTIC_LEVEL" != "debug" ]]; then
+            mise run sources:gate
+            exit $?
+          fi
+
+          mise --version || true
+          echo "Working tree before task:"
+          git status --short || true
+          git diff --stat || true
+
+          if mise run --help 2>&1 | grep -q -- '--task-cache-explain' &&
+             mise run --help 2>&1 | grep -q -- '--task-cache-stats'; then
+            if mise run --task-cache-explain --task-cache-stats sources:gate; then
+              task_status=0
+            else
+              task_status=$?
+            fi
+          else
+            echo "::warning::Installed mise does not support both task-cache diagnostic flags; running the task without them."
+            if mise run sources:gate; then
+              task_status=0
+            else
+              task_status=$?
+            fi
+          fi
+
+          echo "Working tree after task:"
+          git status --short || true
+          git diff --stat || true
+          exit "$task_status"

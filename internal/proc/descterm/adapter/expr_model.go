@@ -36,7 +36,7 @@ type ExprStateSpec struct {
 	ContChnlPH string      `json:"cont_chnl_ph,omitempty"`
 	CommChnlPH string      `json:"comm_chnl_ph,omitempty"`
 	ValChnlPH  string      `json:"val_chnl_ph,omitempty"`
-	ValLabQN   string      `json:"val_lab_qn,omitempty"`
+	ValExpr    string      `json:"val_expr,omitempty"`
 	NewChnlPH  string      `json:"new_chnl_ph,omitempty"`
 	ContExprCK int64       `json:"cont_expr_ck,omitempty"`
 	MatchExprs []MatchData `json:"match_exprs,omitempty"`

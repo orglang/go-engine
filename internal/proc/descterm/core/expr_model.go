@@ -39,7 +39,7 @@ func (ExprRecvSpec) exprSpec() {}
 
 type ExprLabSpec struct {
 	CommChnlPH symbol.ADT
-	ValLabQN   uniqsym.ADT
+	ValExpr   symbol.ADT
 	ContExpr   ExprSpec
 }
 
@@ -157,7 +157,7 @@ func (r ExprRecvRec) ContentKey() contkey.ADT { return r.ExprCK }
 type ExprLabRec struct {
 	ExprCK     contkey.ADT
 	CommChnlPH symbol.ADT
-	ValLabQN   uniqsym.ADT
+	ValExpr   uniqsym.ADT
 	ContExpr   ExprRec
 }
 

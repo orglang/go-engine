@@ -39,7 +39,7 @@ func (ExprRecvSpec) exprSpec() {}
 
 type ExprDataSpec struct {
 	CommChnlPH symbol.ADT
-	ValExpr    symbol.ADT
+	DataExpr    symbol.ADT
 	ContExpr   ExprSpec
 }
 
@@ -157,7 +157,7 @@ func (r ExprRecvRec) ContentKey() contkey.ADT { return r.ExprCK }
 type ExprLabRec struct {
 	ExprCK     contkey.ADT
 	CommChnlPH symbol.ADT
-	ValExpr    symbol.ADT
+	DataExpr    symbol.ADT
 	ContExpr   ExprRec
 }
 

@@ -19,7 +19,7 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 	commChnl := symbol.ADT("conn")
 	contChnl := symbol.ADT("cont")
 	newChnl := symbol.ADT("new")
-	label := uniqsym.New(symbol.ADT("label"))
+	label := symbol.ADT("label")
 
 	tests := []commact.ExprRec{
 		commact.SendRec{
@@ -39,7 +39,7 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 			CommChnlPH: commChnl,
 			ContChnlID: contID,
 			ValExprCK:  contkey.ADT(9),
-			ValLabQN:   label,
+			ValExpr:   label,
 		},
 		commact.CaseRec{
 			CommChnlPH: commChnl,

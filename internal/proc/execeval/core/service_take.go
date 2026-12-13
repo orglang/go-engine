@@ -475,11 +475,11 @@ func (s *service) takeWith(
 				// TODO значение ChnlSide
 				ExprCK: nextExprCK,
 			})
-			if contExpr.ContExprs[termExpr.ValLabQN] != nil {
-				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					RootRef:  following.RootRef,
-					ProcExpr: contExpr.ContExprs[termExpr.ValLabQN],
-				})
+			for _, match := range contExpr.MatchExprs {
+				if string(match.PatExpr) == string(termExpr.ValLabQN) {
+					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: following.RootRef, ProcExpr: match.ContExpr})
+					break
+				}
 			}
 			s.log.Debug("step taking succeed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
@@ -523,7 +523,7 @@ func (s *service) takeWith(
 				ContExpr: commact.CaseRec{
 					CommChnlPH: commChnl.ChnlPH,
 					ContChnlID: newChnlID,
-					ContExprs:  termExpr.ContExprs,
+					MatchExprs: termExpr.MatchExprs,
 				},
 			})
 			s.log.Debug("taking half done", execAttr)
@@ -544,11 +544,11 @@ func (s *service) takeWith(
 				// TODO значение ChnlSide
 				ExprCK: valExpr.ValExprCK,
 			})
-			if termExpr.ContExprs[valExpr.ValLabQN] != nil {
-				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					RootRef:  evalSnap.RootRef,
-					ProcExpr: termExpr.ContExprs[valExpr.ValLabQN],
-				})
+			for _, match := range termExpr.MatchExprs {
+				if string(match.PatExpr) == string(valExpr.ValLabQN) {
+					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: evalSnap.RootRef, ProcExpr: match.ContExpr})
+					break
+				}
 			}
 			s.log.Debug("step taking succeed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil

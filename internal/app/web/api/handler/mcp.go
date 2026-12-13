@@ -227,7 +227,7 @@ func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.S
 		return nil, nil, fmt.Errorf("rewrite OpenAPI component references: %w", err)
 	}
 
-	var defs map[string]json.RawMessage
+	var defs map[string]jsontext.Value
 	if err := jsonv2.Unmarshal(definitions, &defs); err != nil {
 		return nil, nil, fmt.Errorf("decode OpenAPI component schemas: %w", err)
 	}

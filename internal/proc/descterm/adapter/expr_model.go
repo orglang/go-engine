@@ -5,7 +5,7 @@ const (
 	WaitKind
 	SendKind
 	RecvKind
-	LabKind
+	DataKind
 	CaseKind
 	LinkKind
 	FwdKind

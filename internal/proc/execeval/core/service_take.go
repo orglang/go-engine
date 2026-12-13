@@ -384,7 +384,7 @@ func (s *service) takeWith(
 				ChnlID:   valExpr.ValChnlID,
 				ChnlPH:   termExpr.NewChnlPH,
 				ChnlSide: execvar.AssetSide,
-				ExprCK:   valExpr.ValExprCK,
+				ExprCK:   valExpr.DataExprCK,
 			})
 			if termExpr.ContExpr != nil {
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
@@ -542,10 +542,10 @@ func (s *service) takeWith(
 				ChnlID:  valExpr.ContChnlID,
 				ChnlPH:  commChnl.ChnlPH,
 				// TODO значение ChnlSide
-				ExprCK: valExpr.ValExprCK,
+				ExprCK: valExpr.DataExprCK,
 			})
 			for _, match := range termExpr.MatchExprs {
-				if string(match.PatExpr) == string(valExpr.ValExpr) {
+				if string(match.PatExpr) == string(valExpr.DataExpr) {
 					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: evalSnap.RootRef, ProcExpr: match.ContExpr})
 					break
 				}

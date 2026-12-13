@@ -75,15 +75,18 @@ func TestPoolDescEditInputDecodesIntoOgenModel(t *testing.T) {
 
 func TestRewriteOpenAPIComponentRefsOnlyChangesRefValues(t *testing.T) {
 	input := []byte(`{
-		"$ref": "#/components/schemas/Root",
-		"description": "#/components/schemas/Description must remain literal",
-		"examples": ["#/components/schemas/Example"],
-		"properties": {
-			"nested": {
-				"$ref": "#/components/schemas/Nested",
-				"description": "See #/components/schemas/Nested"
-			},
-			"external": {"$ref": "https://example.com/schema.json"}
+		"Root": {
+			"$ref": "#/components/schemas/Root",
+			"description": "#/components/schemas/Description must remain literal",
+			"examples": [{"$ref": "#/components/schemas/Example"}],
+			"default": {"$ref": "#/components/schemas/Default"},
+			"properties": {
+				"nested": {
+					"$ref": "#/components/schemas/Nested",
+					"description": "See #/components/schemas/Nested"
+				},
+				"external": {"$ref": "https://example.com/schema.json"}
+			}
 		}
 	}`)
 
@@ -92,18 +95,20 @@ func TestRewriteOpenAPIComponentRefsOnlyChangesRefValues(t *testing.T) {
 		t.Fatalf("rewriteOpenAPIComponentRefs() error = %v", err)
 	}
 
-	var schema struct {
-		Ref         string   `json:"$ref"`
-		Description string   `json:"description"`
-		Examples    []string `json:"examples"`
+	var components map[string]struct {
+		Ref         string                     `json:"$ref"`
+		Description string                     `json:"description"`
+		Examples    []map[string]string        `json:"examples"`
+		Default     map[string]string          `json:"default"`
 		Properties  map[string]struct {
 			Ref         string `json:"$ref"`
 			Description string `json:"description"`
 		} `json:"properties"`
 	}
-	if err := json.Unmarshal(got, &schema); err != nil {
-		t.Fatalf("decode rewritten schema: %v", err)
+	if err := json.Unmarshal(got, &components); err != nil {
+		t.Fatalf("decode rewritten components: %v", err)
 	}
+	schema := components["Root"]
 	if schema.Ref != "#/$defs/Root" {
 		t.Errorf("root $ref = %q, want #/$defs/Root", schema.Ref)
 	}
@@ -119,7 +124,10 @@ func TestRewriteOpenAPIComponentRefsOnlyChangesRefValues(t *testing.T) {
 	if schema.Properties["nested"].Description != "See #/components/schemas/Nested" {
 		t.Errorf("nested description changed unexpectedly: %q", schema.Properties["nested"].Description)
 	}
-	if len(schema.Examples) != 1 || schema.Examples[0] != "#/components/schemas/Example" {
-		t.Errorf("examples changed unexpectedly: %#v", schema.Examples)
+	if len(schema.Examples) != 1 || schema.Examples[0]["$ref"] != "#/components/schemas/Example" {
+		t.Errorf("example instance data changed unexpectedly: %#v", schema.Examples)
+	}
+	if schema.Default["$ref"] != "#/components/schemas/Default" {
+		t.Errorf("default instance data changed unexpectedly: %#v", schema.Default)
 	}
 }

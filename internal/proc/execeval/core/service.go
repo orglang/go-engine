@@ -25,7 +25,7 @@ import (
 
 type API interface {
 	Take(context.Context, execstep.StepSpec) error
-	RetrieveSnap(context.Context, execroot.RootRef) (EvalSnap, error)
+	RetrieveSnap(context.Context, execroot.RootRef) (EvalVarsSnap, error)
 	ListExecutions(context.Context, identity.ADT) ([]execroot.RootRef, error)
 }
 type service struct {
@@ -44,16 +44,16 @@ func NewService(execEvalRepo Repo, commRepo execcomm.Repo, termRepo descterm.Ter
 	name := slog.String("name", reflect.TypeFor[service]().Name())
 	return &service{execEvalRepo: execEvalRepo, commRepo: commRepo, termRepo: termRepo, decRepo: decRepo, typeRepo: typeRepo, exprRepo: exprRepo, transactor: transactor, log: log.With(name)}
 }
-func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootRef) (EvalSnap, error) {
-	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalSnapRec, error) {
+func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootRef) (EvalVarsSnap, error) {
+	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalSnap, error) {
 		return s.execEvalRepo.GetSnapByRef(txCtx, conn, ref)
 	})
 	if err != nil {
-		return EvalSnap{}, err
+		return EvalVarsSnap{}, err
 	}
-	return EvalSnap{
+	return EvalVarsSnap{
 		RootRef:    rec.RootRef,
-		LinearVars: execvar.IndexBy(ChnlPH, rec.LinearVars),
+		LinearVars: execvar.IndexValuesByKey(ChnlPH, rec.LinearVars),
 	}, nil
 }
 func ErrMissingChnl(want symbol.ADT) error { return fmt.Errorf("channel missing in cfg: %v", want) }
@@ -134,13 +134,13 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			s.log.Error("step taking failed", execAttr, slog.Any("env", envIDs), slog.Any("ctx", ctxIDs))
 			return getErr4
 		}
-		procEnv := Env{TypeDefs: typeDefs, TypeExprs: typeExprs}
+		procTypeEnv := TypeEnv{TypeDefs: typeDefs, TypeExprs: typeExprs}
 		procCtx := convertToCtx(maps.Values(evalSnap.LinearVars), typeExprs)
-		if err = s.checkType(procEnv, procCtx, evalSnap, exprSpec); err != nil {
+		if err = s.checkType(procTypeEnv, procCtx, evalSnap, exprSpec); err != nil {
 			s.log.Error("step taking failed", execAttr)
 			return err
 		}
-		result, e := s.takeWith(ctx, procEnv, evalSnap, exprSpec)
+		result, e := s.takeWith(ctx, procTypeEnv, evalSnap, exprSpec)
 		if e != nil {
 			s.log.Error("step taking failed", execAttr)
 			return e
@@ -152,7 +152,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 					return fmt.Errorf("provider execution root snapshot changed: expected revision %v, got %v", providerExecRef.ExecRN, evalSnap.RootRef.ExecRN)
 				}
 			} else {
-				result.Mod.ExecRefs = append(result.Mod.ExecRefs, providerExecRef)
+				result.Mod.ExecRootRefs = append(result.Mod.ExecRootRefs, providerExecRef)
 			}
 		}
 		err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -194,7 +194,7 @@ func convertToCtx(chnlBinds iter.Seq[execvar.LinearRec], typeExprs map[contkey.A
 	assets := make(map[symbol.ADT]desctype.ExprRec, 1)
 	liabs := make(map[symbol.ADT]desctype.ExprRec, 1)
 	for bind := range chnlBinds {
-		if bind.ChnlBS == execvar.LiabSide {
+		if bind.ChnlSide == execvar.LiabSide {
 			liabs[bind.ChnlPH] = typeExprs[bind.ExprCK]
 		} else {
 			assets[bind.ChnlPH] = typeExprs[bind.ExprCK]

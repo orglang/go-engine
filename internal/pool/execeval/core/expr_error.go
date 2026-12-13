@@ -4,11 +4,11 @@ import (
 	"fmt"
 )
 
-func ErrSpecTypeUnexpected(got ExprSpec) error {
+func ErrUnexpectedExprSpecType(got ExprSpec) error {
 	return fmt.Errorf("expr spec unexpected: %T%+v", got, got)
 }
 
-func ErrRecTypeUnexpected(got ExprRec) error {
+func ErrUnexpectedExprRecType(got ExprRec) error {
 	return fmt.Errorf("expr rec unexpected: %T%+v", got, got)
 }
 

@@ -13,7 +13,7 @@ type EvalRec struct {
 }
 
 type EvalMod struct {
-	ExecRefs   []execrootadapter.RootRef
+	ExecRootRefs   []execrootadapter.RootRef
 	LinearVars []execvaradapter.VarRec
 }
 

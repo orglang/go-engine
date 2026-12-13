@@ -12,6 +12,6 @@ func SampleVarRec() LinearRec {
 		ChnlID:  identity.New(),
 		ChnlPH:  "chnl-1",
 		ExprCK:  1,
-		ChnlBS:  LiabSide,
+		ChnlSide:  LiabSide,
 	}
 }

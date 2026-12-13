@@ -35,7 +35,7 @@ func (dao *daoPgx) AddRecs(ctx context.Context, conn tx.Conn, recs []adtexecvar.
 	batch := pgx.Batch{}
 	for _, rec := range recs {
 		dto := execvaradapter.DataFromVarRec(rec)
-		batch.Queue(insertRec(getTableName(rec)), dto.ExecID, dto.ExecRN, dto.CommID, dto.ChnlID, dto.ChnlPH, dto.ExprCK, dto.ChnlBS)
+		batch.Queue(insertRec(getTableName(rec)), dto.ExecID, dto.ExecRN, dto.CommID, dto.ChnlID, dto.ChnlPH, dto.ExprCK, dto.ChnlSide)
 	}
 	br := conn.Pgx.SendBatch(ctx, &batch)
 	defer func() {
@@ -59,7 +59,7 @@ func getTableName(rec adtexecvar.VarRec) string {
 	case adtexecvar.LinearRec:
 		return poolLinearVars
 	default:
-		panic(adtexecvar.ErrUnexpectedRecType(rec))
+		panic(adtexecvar.ErrUnexpectedVarRecType(rec))
 	}
 }
 

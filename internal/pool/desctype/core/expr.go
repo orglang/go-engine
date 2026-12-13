@@ -170,15 +170,15 @@ func (r DownRec) Next() contkey.ADT { return r.ContExpr.Key() }
 
 func (DownRec) Pol() polarity.ADT { return polarity.Zero }
 
-func ErrSpecTypeUnexpected(got ExprSpec) error {
+func ErrUnexpectedExprSpecType(got ExprSpec) error {
 	return fmt.Errorf("spec type unexpected: %T", got)
 }
 
-func ErrRefTypeUnexpected(got ExprRef) error {
+func ErrUnexpectedExprRefType(got ExprRef) error {
 	return fmt.Errorf("ref type unexpected: %T", got)
 }
 
-func ErrRecTypeUnexpected(got ExprRec) error {
+func ErrUnexpectedExprRecType(got ExprRec) error {
 	return fmt.Errorf("rec type unexpected: %T", got)
 }
 

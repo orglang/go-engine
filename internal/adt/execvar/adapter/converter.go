@@ -19,7 +19,7 @@ func DataFromVarRec(rec execvar.VarRec) VarRec {
 	case execvar.LinearRec:
 		return DataFromLinearRec(value)
 	default:
-		panic(execvar.ErrUnexpectedRecType(rec))
+		panic(execvar.ErrUnexpectedVarRecType(rec))
 	}
 }
 
@@ -31,7 +31,7 @@ func DataFromStructRec(rec execvar.StructRec) VarRec {
 		ChnlID: identityadapter.ConvertToNullString(rec.ChnlID),
 		ChnlPH: symboladapter.ConvertToNullString(rec.ChnlPH),
 		ExprCK: contkeyadapter.ConvertToNullInt(rec.ExprCK),
-		ChnlBS: ConvertSideToNullInt(rec.ChnlBS),
+		ChnlSide: ConvertSideToNullInt(rec.ChnlSide),
 	}
 }
 
@@ -43,7 +43,7 @@ func DataFromLinearRec(rec execvar.LinearRec) VarRec {
 		ChnlID: identityadapter.ConvertToNullString(rec.ChnlID),
 		ChnlPH: symboladapter.ConvertToNullString(rec.ChnlPH),
 		ExprCK: contkeyadapter.ConvertToNullInt(rec.ExprCK),
-		ChnlBS: ConvertSideToNullInt(rec.ChnlBS),
+		ChnlSide: ConvertSideToNullInt(rec.ChnlSide),
 	}
 }
 
@@ -109,7 +109,7 @@ func DataToStructRec(dto VarRec) (execvar.StructRec, error) {
 		CommID:  commID,
 		ChnlID:  chnlID,
 		ChnlPH:  chnlPH,
-		ChnlBS:  ConvertSideFromNullInt(dto.ChnlBS),
+		ChnlSide:  ConvertSideFromNullInt(dto.ChnlSide),
 		ExprCK:  contkeyadapter.ConvertFromNullInt(dto.ExprCK),
 	}, nil
 }
@@ -136,7 +136,7 @@ func DataToLinearRec(dto VarRec) (execvar.LinearRec, error) {
 		CommID:  commID,
 		ChnlID:  chnlID,
 		ChnlPH:  chnlPH,
-		ChnlBS:  ConvertSideFromNullInt(dto.ChnlBS),
+		ChnlSide:  ConvertSideFromNullInt(dto.ChnlSide),
 		ExprCK:  contkeyadapter.ConvertFromNullInt(dto.ExprCK),
 	}, nil
 }

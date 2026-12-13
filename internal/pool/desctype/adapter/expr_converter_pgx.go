@@ -24,7 +24,7 @@ func dataFromExprRef(ref desctype.ExprRef) ExprRef {
 	case desctype.WithRef, desctype.WithRec:
 		return ExprRef{K: WithKind, ExprCK: exprCK}
 	default:
-		panic(desctype.ErrRefTypeUnexpected(ref))
+		panic(desctype.ErrUnexpectedExprRefType(ref))
 	}
 }
 
@@ -160,7 +160,7 @@ func statesFromExprRec(supExprCK int64, r desctype.ExprRec, dto *ExprRec) int64 
 		dto.States = append(dto.States, st)
 		return exprCK
 	default:
-		panic(desctype.ErrRecTypeUnexpected(r))
+		panic(desctype.ErrUnexpectedExprRecType(r))
 	}
 }
 

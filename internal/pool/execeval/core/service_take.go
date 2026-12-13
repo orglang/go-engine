@@ -163,7 +163,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
@@ -182,7 +182,7 @@ func (s *service) takeStep(
 				CommID:  acquisition.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
@@ -193,7 +193,7 @@ func (s *service) takeStep(
 				})
 			}
 		default:
-			panic(ErrRecTypeUnexpected(acquisition.ContExpr))
+			panic(ErrUnexpectedExprRecType(acquisition.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
@@ -256,7 +256,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
@@ -275,7 +275,7 @@ func (s *service) takeStep(
 				CommID:  acception.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
@@ -286,7 +286,7 @@ func (s *service) takeStep(
 				})
 			}
 		default:
-			panic(ErrRecTypeUnexpected(acception.ContExpr))
+			panic(ErrUnexpectedExprRecType(acception.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
@@ -350,7 +350,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
@@ -368,7 +368,7 @@ func (s *service) takeStep(
 				CommID:  hiring.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
@@ -379,7 +379,7 @@ func (s *service) takeStep(
 				})
 			}
 		default:
-			panic(ErrRecTypeUnexpected(hiring.ContExpr))
+			panic(ErrUnexpectedExprRecType(hiring.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
@@ -443,7 +443,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
@@ -461,7 +461,7 @@ func (s *service) takeStep(
 				CommID:  application.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
@@ -472,7 +472,7 @@ func (s *service) takeStep(
 				})
 			}
 		default:
-			panic(ErrRecTypeUnexpected(application.ContExpr))
+			panic(ErrUnexpectedExprRecType(application.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
@@ -534,7 +534,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		switch exprRec := detaching.ContExpr.(type) {
@@ -545,11 +545,11 @@ func (s *service) takeStep(
 				CommID:  detaching.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 		default:
-			panic(ErrRecTypeUnexpected(detaching.ContExpr))
+			panic(ErrUnexpectedExprRecType(detaching.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
@@ -610,7 +610,7 @@ func (s *service) takeStep(
 			CommID:  commChnl.CommID,
 			ChnlID:  newChnlID,
 			ChnlPH:  commChnl.ChnlPH,
-			ChnlBS:  commChnl.ChnlBS,
+			ChnlSide:  commChnl.ChnlSide,
 			ExprCK:  nextExprCK,
 		})
 		switch exprRec := releasing.ContExpr.(type) {
@@ -621,15 +621,15 @@ func (s *service) takeStep(
 				CommID:  releasing.CommID,
 				ChnlID:  newChnlID,
 				ChnlPH:  exprRec.ContChnlPH,
-				ChnlBS:  commChnl.ChnlBS,
+				ChnlSide:  commChnl.ChnlSide,
 				ExprCK:  nextExprCK,
 			})
 		default:
-			panic(ErrRecTypeUnexpected(releasing.ContExpr))
+			panic(ErrUnexpectedExprRecType(releasing.ContExpr))
 		}
 		s.log.Debug("step taking succeed", execAttr, commAttr)
 		return evalMod, evalEff, commMod, nil
 	default:
-		panic(ErrSpecTypeUnexpected(expr))
+		panic(ErrUnexpectedExprSpecType(expr))
 	}
 }

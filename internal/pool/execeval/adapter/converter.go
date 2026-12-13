@@ -34,6 +34,6 @@ func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 		}
 		return execeval.EvalSnap1{RootRef: ref, LiabVar: rec}, nil
 	default:
-		panic(execvar.ErrUnexpectedMode(mode))
+		panic(execvar.ErrUnexpectedVarMode(mode))
 	}
 }

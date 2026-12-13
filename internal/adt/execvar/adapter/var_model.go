@@ -9,5 +9,5 @@ type VarRec struct {
 	ChnlID sql.NullString `db:"chnl_id"`
 	ChnlPH sql.NullString `db:"chnl_ph"`
 	ExprCK sql.NullInt64  `db:"expr_ck"`
-	ChnlBS sql.NullInt16  `db:"side"`
+	ChnlSide sql.NullInt16  `db:"side"`
 }

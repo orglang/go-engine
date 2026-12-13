@@ -78,7 +78,7 @@ func ConvertSpecToRec(s ExprSpec) (ExprRec, error) {
 		}
 		return DownRec{ExprCK: exprCK, ContExpr: contExpr}, nil
 	default:
-		panic(ErrSpecTypeUnexpected(spec))
+		panic(ErrUnexpectedExprSpecType(spec))
 	}
 }
 
@@ -113,6 +113,6 @@ func ConvertRecToSpec(r ExprRec) ExprSpec {
 	case DownRec:
 		return DownSpec{ContExpr: ConvertRecToSpec(rec.ContExpr)}
 	default:
-		panic(ErrRecTypeUnexpected(rec))
+		panic(ErrUnexpectedExprRecType(rec))
 	}
 }

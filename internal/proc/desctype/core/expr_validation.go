@@ -71,7 +71,7 @@ func CheckSpec(got, want ExprSpec) error {
 		}
 		return nil
 	default:
-		panic(ErrSpecTypeUnexpected(want))
+		panic(ErrUnexpectedExprSpecType(want))
 	}
 }
 
@@ -143,19 +143,19 @@ func CheckRec(got, want ExprRec) error {
 		}
 		return nil
 	default:
-		panic(ErrRecTypeUnexpected(want))
+		panic(ErrUnexpectedExprRecType(want))
 	}
 }
 
-func ErrSpecTypeUnexpected(got ExprSpec) error {
+func ErrUnexpectedExprSpecType(got ExprSpec) error {
 	return fmt.Errorf("spec type unexpected: %T", got)
 }
 
-func ErrRefTypeUnexpected(got ExprRef) error {
+func ErrUnexpectedExprRefType(got ExprRef) error {
 	return fmt.Errorf("ref type unexpected: %T", got)
 }
 
-func ErrRecTypeUnexpected(got ExprRec) error {
+func ErrUnexpectedExprRecType(got ExprRec) error {
 	return fmt.Errorf("rec type unexpected: %T", got)
 }
 

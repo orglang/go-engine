@@ -12,7 +12,7 @@ import (
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 )
 
-func EvalSnapToOgen(snap execeval.EvalSnap) *ogenapi.ProcExecExecSnap {
+func EvalSnapToOgen(snap execeval.EvalVarsSnap) *ogenapi.ProcExecExecSnap {
 	return &ogenapi.ProcExecExecSnap{
 		RootRef: ogenapi.AnyExecRootRef{
 			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(snap.RootRef.ExecID)),

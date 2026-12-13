@@ -18,7 +18,7 @@ type EvalRec struct {
 }
 
 type EvalMod struct {
-	ExecRefs   []execroot.RootRef
+	ExecRootRefs   []execroot.RootRef
 	LinearVars []execvar.LinearRec
 }
 
@@ -32,17 +32,17 @@ type takeResult struct {
 	Communication execcomm.CommMod
 }
 
-type EvalSnapRec struct {
+type EvalSnap struct {
 	RootRef    execroot.RootRef
 	LinearVars []execvar.LinearRec
 }
 
-type EvalSnap struct {
+type EvalVarsSnap struct {
 	RootRef    execroot.RootRef
 	LinearVars map[symbol.ADT]execvar.LinearRec
 }
 
-type Env struct {
+type TypeEnv struct {
 	TypeDefs  map[uniqsym.ADT]desctype.DefRec
 	TypeExprs map[contkey.ADT]desctype.ExprRec
 }

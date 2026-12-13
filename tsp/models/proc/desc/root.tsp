@@ -55,6 +55,6 @@ namespace Desc {
   /** Proc-specific batch of Type and Term changes. */
   model DefSpec {
     types?: Type.TypeSpec[];
-    terms?: Term.TermSpec[];
+    terms?: OrgLang.Proc.Term.TermSpec[];
   }
 }

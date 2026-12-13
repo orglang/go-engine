@@ -22,15 +22,6 @@ func (UnimplementedHandler) CreateDescription(ctx context.Context, req CreateDes
 	return ht.ErrNotImplemented
 }
 
-// CreatePoolDescription implements createPoolDescription operation.
-//
-// Create a Pool Description independently from its Type Definition.
-//
-// POST /api/v1/pools/descriptions
-func (UnimplementedHandler) CreatePoolDescription(ctx context.Context, req *PoolCreateDescriptionRequest) (r *PoolCreateDescriptionResponse, _ error) {
-	return r, ht.ErrNotImplemented
-}
-
 // CreatePoolExecution implements createPoolExecution operation.
 //
 // Create a pool execution and return its identity.
@@ -73,15 +64,6 @@ func (UnimplementedHandler) CreatePoolTypeDeclaration(ctx context.Context, req *
 //
 // POST /api/v1/pools/descriptions/{descId}/type-definitions
 func (UnimplementedHandler) CreatePoolTypeDefinition(ctx context.Context, req *PoolCreateTypeDefinitionRequest, params CreatePoolTypeDefinitionParams) (r *PoolCreateTypeDefinitionResponse, _ error) {
-	return r, ht.ErrNotImplemented
-}
-
-// CreateProcDescription implements createProcDescription operation.
-//
-// Create a Proc Description independently from its Type Definition.
-//
-// POST /api/v1/procs/descriptions
-func (UnimplementedHandler) CreateProcDescription(ctx context.Context, req *ProcCreateDescriptionRequest) (r *ProcCreateDescriptionResponse, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

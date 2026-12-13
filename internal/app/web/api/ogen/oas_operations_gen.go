@@ -7,13 +7,11 @@ type OperationName = string
 
 const (
 	CreateDescriptionOperation               OperationName = "CreateDescription"
-	CreatePoolDescriptionOperation           OperationName = "CreatePoolDescription"
 	CreatePoolExecutionOperation             OperationName = "CreatePoolExecution"
 	CreatePoolTermDeclarationOperation       OperationName = "CreatePoolTermDeclaration"
 	CreatePoolTermDefinitionOperation        OperationName = "CreatePoolTermDefinition"
 	CreatePoolTypeDeclarationOperation       OperationName = "CreatePoolTypeDeclaration"
 	CreatePoolTypeDefinitionOperation        OperationName = "CreatePoolTypeDefinition"
-	CreateProcDescriptionOperation           OperationName = "CreateProcDescription"
 	CreateProcessTermDeclarationOperation    OperationName = "CreateProcessTermDeclaration"
 	CreateProcessTermDefinitionOperation     OperationName = "CreateProcessTermDefinition"
 	CreateProcessTypeDeclarationOperation    OperationName = "CreateProcessTypeDeclaration"

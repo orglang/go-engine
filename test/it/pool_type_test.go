@@ -13,24 +13,6 @@ import (
 	"orglang/go-engine/test/harness"
 )
 
-func TestIntegrationCreatePoolDescription(t *testing.T) {
-	t.Parallel()
-	h := newTestHarness(t)
-	client, err := ogen.NewClient(h.BaseURL, ogen.WithClient(h.Client))
-	require.NoError(t, err)
-
-	descNS := fmt.Sprintf("integration.pool.%s", xid.New().String())
-	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := client.CreatePoolDescription(t.Context(), &ogen.PoolCreateDescriptionRequest{DescNs: ogen.AnyUniqsym(descNS)})
-	require.NoError(t, err)
-
-	got, err := harness.DecodeJSON[pool.DescResp](createdDesc)
-	require.NoError(t, err)
-	require.NotEmpty(t, got.DescPtr.DescID)
-	want := pool.NewDescResp(pool.WithDescRespRef(pool.NewDescPtr(pool.WithDescRN(1))))
-	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
-}
-
 func TestIntegrationCreatePoolTypeDefinition(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
@@ -91,7 +73,10 @@ func createPoolDescription(t *testing.T, client *ogen.Client, descNS string) (st
 	t.Helper()
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := client.CreatePoolDescription(t.Context(), &ogen.PoolCreateDescriptionRequest{DescNs: ogen.AnyUniqsym(descNS)})
+	createdDesc, err := client.EditPoolDescription(t.Context(), &ogen.PoolEditDescriptionRequest{}, ogen.EditPoolDescriptionParams{
+		Ns: ogen.AnyUniqsym(descNS),
+		Rn: ogen.AnyRevnum(0),
+	})
 	require.NoError(t, err)
 
 	got, err := harness.DecodeJSON[pool.DescResp](createdDesc)

@@ -115,13 +115,6 @@ model ProblemDetailsResponse {
 op createDescription(@body source: string): CreatedNoBody;
 
 // Pool Descriptions
-/** Create a Pool Description independently from its Type Definition. */
-@post
-@route("/pools/descriptions")
-@extension("x-ogen-operation-group", "Pool")
-op createPoolDescription(
-  @body request: Pool.CreateDescriptionRequest,
-): Created<Pool.CreateDescriptionResponse>;
 /** Atomically edit a Pool Description aggregate using its expected revision. */
 @patch
 @route("/pools/descriptions")
@@ -231,13 +224,6 @@ op stepProcessExecution(
 ): OkNoBody;
 
 // Process Descriptions
-/** Create a Proc Description independently from its Type Definition. */
-@post
-@route("/procs/descriptions")
-@extension("x-ogen-operation-group", "Process")
-op createProcDescription(
-  @body request: Proc.CreateDescriptionRequest,
-): Created<Proc.CreateDescriptionResponse>;
 /** Atomically edit a Proc Description aggregate using its expected revision. */
 @patch
 @route("/processes/descriptions")

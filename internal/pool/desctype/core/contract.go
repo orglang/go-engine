@@ -11,7 +11,6 @@ import (
 )
 
 type API interface {
-	CreateDesc(context.Context, uniqsym.ADT) (descroot.RootPtr, error)
 	RetrieveTypeIDs(context.Context) ([]identity.ADT, error)
 	CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (TypePtr, error)
 	RetrieveDecByID(context.Context, identity.ADT) (DecRec, error)

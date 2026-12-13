@@ -13,24 +13,6 @@ import (
 	"orglang/go-engine/test/harness"
 )
 
-func TestIntegrationCreateProcessDescription(t *testing.T) {
-	t.Parallel()
-	h := newTestHarness(t)
-	client, err := ogen.NewClient(h.BaseURL, ogen.WithClient(h.Client))
-	require.NoError(t, err)
-
-	descNS := fmt.Sprintf("integration.process.%s", xid.New().String())
-	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := client.CreateProcDescription(t.Context(), &ogen.ProcCreateDescriptionRequest{DescNs: ogen.AnyUniqsym(descNS)})
-	require.NoError(t, err)
-
-	got, err := harness.DecodeJSON[procfixture.DescResp](createdDesc)
-	require.NoError(t, err)
-	require.NotEmpty(t, got.DescPtr.DescID)
-	want := procfixture.NewDescResp(procfixture.WithDescRespRef(procfixture.NewDescPtr(procfixture.WithDescRN(1))))
-	require.Empty(t, cmp.Diff(want, got, got.CmpOptions()...))
-}
-
 func TestIntegrationCreateProcessTypeDefinition(t *testing.T) {
 	t.Parallel()
 	h := newTestHarness(t)
@@ -105,7 +87,10 @@ func createProcessDescription(t *testing.T, client *ogen.Client, descNS string) 
 	t.Helper()
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdDesc, err := client.CreateProcDescription(t.Context(), &ogen.ProcCreateDescriptionRequest{DescNs: ogen.AnyUniqsym(descNS)})
+	createdDesc, err := client.EditProcDescription(t.Context(), &ogen.ProcEditDescriptionRequest{}, ogen.EditProcDescriptionParams{
+		Ns: ogen.AnyUniqsym(descNS),
+		Rn: ogen.AnyRevnum(0),
+	})
 	require.NoError(t, err)
 
 	got, err := harness.DecodeJSON[procfixture.DescResp](createdDesc)

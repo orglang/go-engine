@@ -47,7 +47,7 @@ func TestDescriptionEditInputSchemasAreSelfContained(t *testing.T) {
 func TestProcDescEditInputDecodesIntoOgenModels(t *testing.T) {
 	data := []byte(`{
 		"root_ref": {"desc_ns": "org.test", "desc_rn": 0},
-		"spec": {"decl": {}, "def": {"types": []}}
+		"spec": {"desc_decl": {}, "desc_def": {"type_specs": []}}
 	}`)
 	var input descInput[ogenapi.EditProcDescReq]
 	if err := json.Unmarshal(data, &input); err != nil {
@@ -59,11 +59,11 @@ func TestProcDescEditInputDecodesIntoOgenModels(t *testing.T) {
 	if input.RootRef.DescRn != ogenapi.AnyRevnum(0) {
 		t.Fatalf("root_ref.desc_rn = %d", input.RootRef.DescRn)
 	}
-	if !input.Spec.Decl.IsSet() {
-		t.Fatal("spec.decl was not preserved as set")
+	if !input.Spec.DescDecl.IsSet() {
+		t.Fatal("spec.desc_decl was not preserved as set")
 	}
-	if !input.Spec.Def.IsSet() {
-		t.Fatal("spec.def was not preserved as set")
+	if !input.Spec.DescDef.IsSet() {
+		t.Fatal("spec.desc_def was not preserved as set")
 	}
 	if err := input.Spec.Validate(); err != nil {
 		t.Fatalf("ogen request validation: %v", err)
@@ -73,7 +73,7 @@ func TestProcDescEditInputDecodesIntoOgenModels(t *testing.T) {
 func TestPoolDescEditInputDecodesIntoOgenModels(t *testing.T) {
 	data := []byte(`{
 		"root_ref": {"desc_ns": "org.test", "desc_rn": 2},
-		"spec": {"decl": {"imp_vars": []}}
+		"spec": {"desc_decl": {"imp_vars": []}}
 	}`)
 	var input descInput[ogenapi.EditPoolDescReq]
 	if err := json.Unmarshal(data, &input); err != nil {
@@ -82,8 +82,8 @@ func TestPoolDescEditInputDecodesIntoOgenModels(t *testing.T) {
 	if input.RootRef.DescRn != ogenapi.AnyRevnum(2) {
 		t.Fatalf("root_ref.desc_rn = %d", input.RootRef.DescRn)
 	}
-	if !input.Spec.Decl.IsSet() {
-		t.Fatal("spec.decl was not preserved as set")
+	if !input.Spec.DescDecl.IsSet() {
+		t.Fatal("spec.desc_decl was not preserved as set")
 	}
 	if err := input.Spec.Validate(); err != nil {
 		t.Fatalf("ogen request validation: %v", err)

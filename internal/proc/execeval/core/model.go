@@ -47,4 +47,4 @@ type Env struct {
 	TypeExprs map[contkey.ADT]desctype.ExprRec
 }
 
-func ChnlPH(rec execvar.LinearRec) symbol.ADT { return rec.ChnlPH }
+func ChannelPlaceholder(rec execvar.LinearRec) symbol.ADT { return rec.ChnlPH }

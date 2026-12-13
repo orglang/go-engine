@@ -44,9 +44,9 @@ func TestTermVarFromOgen(t *testing.T) {
 }
 
 func TestDefinitionSpecFromOgen(t *testing.T) {
-	dto := ogenapi.PoolDescExprSpec{
+	dto := ogenapi.PoolDescTermExprSpec{
 		OneOf: ogenapi.NewPoolDescReleaseSpecPoolDescExprSpecSum(
-			ogenapi.PoolDescReleaseSpec{CommPh: ogenapi.AnySymbol("payment")},
+			ogenapi.PoolDescTermReleaseSpec{CommPh: ogenapi.AnySymbol("payment")},
 		),
 	}
 	got, err := DefinitionSpecFromOgen(dto)

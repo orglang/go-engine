@@ -149,6 +149,9 @@ func rewriteSchemaValue(value jsontext.Value) (jsontext.Value, error) {
 		}
 
 		if ref, ok := schema["$ref"]; ok {
+			if ref.Kind() != jsontext.KindString {
+				return nil, errors.New("schema $ref must be a string")
+			}
 			var refValue string
 			if err := jsonv2.Unmarshal(ref, &refValue); err != nil {
 				return nil, errors.New("schema $ref must be a string")
@@ -165,11 +168,11 @@ func rewriteSchemaValue(value jsontext.Value) (jsontext.Value, error) {
 		for keyword, raw := range schema {
 			switch keyword {
 			case "$defs", "definitions", "properties", "patternProperties", "dependentSchemas":
+				if raw.Kind() == jsontext.KindNull {
+					continue
+				}
 				var children map[string]jsontext.Value
 				if err := jsonv2.Unmarshal(raw, &children); err != nil {
-					if raw.Kind() == jsontext.KindNull {
-						continue
-					}
 					return nil, fmt.Errorf("schema keyword %q must be an object: %w", keyword, err)
 				}
 				for name, child := range children {

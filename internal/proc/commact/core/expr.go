@@ -170,7 +170,7 @@ func (RecvRec) IsExprRec() {}
 type DataRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
-	ValExprCK  contkey.ADT
+	DataExprCK contkey.ADT
 	DataExpr    symbol.ADT
 }
 

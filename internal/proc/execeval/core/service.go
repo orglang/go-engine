@@ -45,7 +45,7 @@ func NewService(execEvalRepo Repo, commRepo execcomm.Repo, termRepo descterm.Ter
 	return &service{execEvalRepo: execEvalRepo, commRepo: commRepo, termRepo: termRepo, decRepo: decRepo, typeRepo: typeRepo, exprRepo: exprRepo, transactor: transactor, log: log.With(name)}
 }
 func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootRef) (EvalVarsSnap, error) {
-	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalVarsSnap, error) {
+	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalSnap, error) {
 		return s.execEvalRepo.GetSnapByRef(txCtx, conn, ref)
 	})
 	if err != nil {

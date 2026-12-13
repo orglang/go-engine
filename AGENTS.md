@@ -18,8 +18,8 @@
 
 ## Coding
 
-- Prefer two-syllable names for types, fields, variables, and parameters.
-- Prefer established clipped forms over full terms when their meaning is clear and unambiguous.
+- Prefer concise names, using two-syllable forms whenever possible.
+- Prefer established clipped forms when their meaning is clear; never sacrifice clarity or precision for brevity.
 
 ### Data type design
 

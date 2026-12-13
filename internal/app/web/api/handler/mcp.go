@@ -115,6 +115,66 @@ func diagnosticToolError(err error, recorder *diagnostic.Recorder) error {
 	return errors.New(string(data))
 }
 
+const openAPIComponentRefPrefix = "#/components/schemas/"
+const jsonSchemaDefRefPrefix = "#/$defs/"
+
+// rewriteOpenAPIComponentRefs rewrites only $ref values. In particular, it
+// leaves descriptions, examples, defaults, and other arbitrary strings intact.
+func rewriteOpenAPIComponentRefs(data []byte) ([]byte, error) {
+	return rewriteSchemaJSONValue(data)
+}
+
+func rewriteSchemaJSONValue(data []byte) ([]byte, error) {
+	trimmed := strings.TrimSpace(string(data))
+	if trimmed == "" {
+		return data, nil
+	}
+
+	switch trimmed[0] {
+	case '{':
+		var object map[string]json.RawMessage
+		if err := json.Unmarshal(data, &object); err != nil {
+			return nil, err
+		}
+		for key, value := range object {
+			if key == "$ref" {
+				var ref string
+				if err := json.Unmarshal(value, &ref); err != nil {
+					return nil, fmt.Errorf("decode schema $ref: %w", err)
+				}
+				ref = strings.Replace(ref, openAPIComponentRefPrefix, jsonSchemaDefRefPrefix, 1)
+				rewritten, err := json.Marshal(ref)
+				if err != nil {
+					return nil, err
+				}
+				object[key] = rewritten
+				continue
+			}
+			rewritten, err := rewriteSchemaJSONValue(value)
+			if err != nil {
+				return nil, err
+			}
+			object[key] = rewritten
+		}
+		return json.Marshal(object)
+	case '[':
+		var array []json.RawMessage
+		if err := json.Unmarshal(data, &array); err != nil {
+			return nil, err
+		}
+		for i, value := range array {
+			rewritten, err := rewriteSchemaJSONValue(value)
+			if err != nil {
+				return nil, err
+			}
+			array[i] = rewritten
+		}
+		return json.Marshal(array)
+	default:
+		return data, nil
+	}
+}
+
 func descriptionEditInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.Schema, err error) {
 	loader := openapi3.NewLoader()
 	doc, err := loader.LoadFromData(openapispec.Spec)
@@ -132,11 +192,10 @@ func descriptionEditInputSchemas() (procSchema *jsonschema.Schema, poolSchema *j
 	if err != nil {
 		return nil, nil, fmt.Errorf("marshal OpenAPI component schemas: %w", err)
 	}
-	definitions = []byte(strings.ReplaceAll(
-		string(definitions),
-		"#/components/schemas/",
-		"#/$defs/",
-	))
+	definitions, err = rewriteOpenAPIComponentRefs(definitions)
+	if err != nil {
+		return nil, nil, fmt.Errorf("rewrite OpenAPI component references: %w", err)
+	}
 
 	build := func(component string) (*jsonschema.Schema, error) {
 		if _, ok := doc.Components.Schemas[component]; !ok {

@@ -15,7 +15,6 @@ import (
 )
 
 type ProcessTypeOgenHandler interface {
-	CreateProcDescription(context.Context, *ogenapi.ProcCreateDescriptionRequest) (*ogenapi.ProcCreateDescriptionResponse, error)
 	CreateProcessTypeDeclaration(context.Context, *ogenapi.ProcCreateTypeDeclarationRequest, ogenapi.CreateProcessTypeDeclarationParams) (*ogenapi.ProcCreateTypeDeclarationResponse, error)
 	CreateProcessTypeDefinition(context.Context, *ogenapi.ProcCreateTypeDefinitionRequest, ogenapi.CreateProcessTypeDefinitionParams) (*ogenapi.ProcCreateTypeDefinitionResponse, error)
 	GetProcessTypeDeclaration(context.Context, ogenapi.GetProcessTypeDeclarationParams) (*ogenapi.ProcTypeDecSnap, error)
@@ -32,24 +31,6 @@ type controllerOgen struct {
 
 func newControllerOgen(api desctype.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{api: api, log: log.With(slog.String("name", "controllerOgen"))}
-}
-
-func (h *controllerOgen) CreateProcDescription(ctx context.Context, req *ogenapi.ProcCreateDescriptionRequest) (*ogenapi.ProcCreateDescriptionResponse, error) {
-	if req == nil {
-		return nil, errors.New("process description request is required")
-	}
-	if err := req.Validate(); err != nil {
-		return nil, err
-	}
-	ns, err := uniqsym.ConvertFromString(string(req.DescNs))
-	if err != nil {
-		return nil, err
-	}
-	ref, err := h.api.CreateDescription(ctx, ns)
-	if err != nil {
-		return nil, err
-	}
-	return &ogenapi.ProcCreateDescriptionResponse{DescPtr: procDescPtrToOgen(ref)}, nil
 }
 
 func (h *controllerOgen) CreateProcessTypeDeclaration(ctx context.Context, req *ogenapi.ProcCreateTypeDeclarationRequest, params ogenapi.CreateProcessTypeDeclarationParams) (*ogenapi.ProcCreateTypeDeclarationResponse, error) {

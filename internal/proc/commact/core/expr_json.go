@@ -63,19 +63,17 @@ func (s LabSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 	return marshalTaggedSpec(enc, "lab", map[string]any{"comm_chnl_ph": string(s.CommChnlPH), "val_lab_qn": uniqsym.ConvertToString(s.ValLabQN), "cont_expr_ck": ck})
 }
 func (s CaseSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
-	branches := make(map[string]int64, len(s.ContExprs))
-	for qn, child := range s.ContExprs {
-		name := uniqsym.ConvertToString(qn)
-		if _, exists := branches[name]; exists {
-			return fmt.Errorf("duplicate case label %q", name)
-		}
-		ck, err := childExprContentKey(child)
-		if err != nil {
-			return fmt.Errorf("case[%s]: %w", name, err)
-		}
-		branches[name] = ck
+	type matchKey struct {
+		PatExpr string `json:"pat_expr"`
+		ContExprCK int64 `json:"cont_expr_ck"`
 	}
-	return marshalTaggedSpec(enc, "case", map[string]any{"comm_chnl_ph": string(s.CommChnlPH), "cont_expr_cks": branches})
+	matches := make([]matchKey, len(s.MatchExprs))
+	for i, match := range s.MatchExprs {
+		ck, err := childExprContentKey(match.ContExpr)
+		if err != nil { return fmt.Errorf("case.match_exprs[%d]: %w", i, err) }
+		matches[i] = matchKey{PatExpr: string(match.PatExpr), ContExprCK: ck}
+	}
+	return marshalTaggedSpec(enc, "case", map[string]any{"comm_chnl_ph": string(s.CommChnlPH), "match_exprs": matches})
 }
 func (s LinkSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 	ys := make([]string, len(s.Ys))

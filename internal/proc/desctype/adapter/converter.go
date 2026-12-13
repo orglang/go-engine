@@ -43,7 +43,7 @@ func procTypeExprFromOgen(dto *ogenapi.ProcTypeExprSpec) (desctype.ExprSpec, err
 	case ogenapi.ProcTypeOneSpecProcTypeExprSpecSum:
 		return desctype.OneSpec{}, nil
 	case ogenapi.ProcTypeLinkSpecProcTypeExprSpecSum:
-		qn, err := uniqsym.ConvertFromString(string(sum.ProcTypeLinkSpec.Link.TypeQn))
+		qn, err := uniqsym.ConvertFromString(string(sum.ProcTypeLinkSpec.TypeQn))
 		if err != nil {
 			return nil, err
 		}
@@ -127,7 +127,7 @@ func procTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.ProcTypeExprSpec, erro
 		sum.SetProcTypeOneSpec(ogenapi.ProcTypeOneSpec{})
 	case desctype.LinkSpec:
 		sum.SetProcTypeLinkSpec(ogenapi.ProcTypeLinkSpec{
-			Link: ogenapi.AnyTypeLinkSpec{TypeQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(value.TypeQN))},
+			TypeQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(value.TypeQN)),
 		})
 	case desctype.TensorSpec:
 		val, err := procTypeExprToOgen(value.Val)

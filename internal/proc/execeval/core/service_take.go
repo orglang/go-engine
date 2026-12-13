@@ -442,7 +442,7 @@ func (s *service) takeWith(
 				CommID:  commSnap.CommID,
 				RootRef: evalSnap.RootRef,
 				ChnlID:  commChnl.ChnlID,
-				ValExpr: commact.LabRec{
+				ValExpr: commact.DataRec{
 					CommChnlPH: commChnl.ChnlPH,
 					ContChnlID: newChnlID,
 					DataExpr:   termExpr.DataExpr,
@@ -534,7 +534,7 @@ func (s *service) takeWith(
 			panic(commact.ErrActRecTypeUnexpected(publication))
 		}
 		switch valExpr := decision.ValExpr.(type) {
-		case commact.LabRec:
+		case commact.DataRec:
 			// вяжем продолжение последователя
 			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
 				RootRef: commChnl.RootRef,

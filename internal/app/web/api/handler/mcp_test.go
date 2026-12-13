@@ -73,7 +73,6 @@ func TestPoolDescEditInputDecodesIntoOgenModel(t *testing.T) {
 	}
 }
 
-
 func TestRewriteOpenAPIComponentRefsOnlyChangesRefValues(t *testing.T) {
 	input := []byte(`{
 		"$ref": "#/components/schemas/Root",

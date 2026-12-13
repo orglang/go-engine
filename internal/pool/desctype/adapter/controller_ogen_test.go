@@ -105,7 +105,7 @@ func TestControllerOgenGetPoolTypeDefinitionUsesOgenDTO(t *testing.T) {
 	if got.TypeID != ogenapi.AnyIdentity(identity.ConvertToString(typeID)) || got.DescPtr.DescRn != ogenapi.AnyRevnum(7) {
 		t.Fatalf("unexpected definition snapshot: %#v", got)
 	}
-	if got.Expr == nil || got.Expr.OneOf.Type != ogenapi.PoolDescTypeOneSpecPoolDescTypeExprSpecSum {
+	if got.Expr.OneOf.Type != ogenapi.PoolDescTypeOneSpecPoolDescTypeExprSpecSum {
 		t.Fatalf("unexpected definition expression: %#v", got.Expr)
 	}
 }

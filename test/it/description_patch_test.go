@@ -64,7 +64,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 		require.Equal(t, created.DescPtr, unchanged.DescPtr)
 
 		renamedNS := ogenapi.AnyUniqsym("org.test.pool_patch_renamed_" + xid.New().String())
-		renameRequest := &ogenapi.PoolEditDescReq{}
+		renameRequest := &ogenapi.EditPoolDescReq{}
 		renameRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: ogenapi.OptAnyUniqsym{Value: renamedNS, Set: true}})
 		renamed, err := client.EditPoolDescription(t.Context(), renameRequest, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
@@ -76,7 +76,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 
 		// Imports are part of the description aggregate and are edited through the API.
 		importerNS := ogenapi.AnyUniqsym("org.test.pool_importer_" + xid.New().String())
-		importRequest := &ogenapi.PoolEditDescReq{}
+		importRequest := &ogenapi.EditPoolDescReq{}
 		importRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{
 			ImpVars: []ogenapi.AnyImpVarSpec{{DescNs: renamedNS, AliasName: "shared"}},
 		})
@@ -111,7 +111,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 		require.Equal(t, created.DescPtr, unchanged.DescPtr)
 
 		renamedNS := ogenapi.AnyUniqsym("org.test.proc_patch_renamed_" + xid.New().String())
-		renameRequest := &ogenapi.ProcEditDescReq{}
+		renameRequest := &ogenapi.EditProcDescReq{}
 		renameRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: ogenapi.OptAnyUniqsym{Value: renamedNS, Set: true}})
 		renamed, err := client.EditProcDescription(t.Context(), renameRequest, ogenapi.EditProcDescriptionParams{
 			Ns: ns,
@@ -123,7 +123,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 
 		// Imports are part of the description aggregate and are edited through the API.
 		importerNS := ogenapi.AnyUniqsym("org.test.proc_importer_" + xid.New().String())
-		importRequest := &ogenapi.ProcEditDescReq{}
+		importRequest := &ogenapi.EditProcDescReq{}
 		importRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{
 			ImpVars: []ogenapi.AnyImpVarSpec{{DescNs: renamedNS, AliasName: "shared"}},
 		})
@@ -141,7 +141,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 	})
 }
 
-func poolPatchRequest() *ogenapi.PoolEditDescReq {
+func poolPatchRequest() *ogenapi.EditPoolDescReq {
 	var typeDecl ogenapi.OptPoolTypeSigSpec
 	typeDecl.SetTo(ogenapi.PoolTypeSigSpec{TypeName: "T"})
 	var termDecl ogenapi.OptPoolTermDeclSpec
@@ -149,22 +149,22 @@ func poolPatchRequest() *ogenapi.PoolEditDescReq {
 		TermName: "run",
 		LiabVar:  ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
 	})
-	var typeExpr ogenapi.PoolTypeExprSpecSum
+	var typeExpr ogenapi.PoolDescTypeExprSpecSum
 	typeExpr.SetPoolTypeOneSpec(ogenapi.PoolTypeOneSpec{})
 	var termExpr ogenapi.PoolDescTermExprSpecSum
 	termExpr.SetPoolDescReleaseSpec(ogenapi.PoolDescTermReleaseSpec{CommPh: "y"})
 	var definition ogenapi.OptPoolDescDefSpec
 	definition.SetTo(ogenapi.PoolDescDefSpec{
-		Types: []ogenapi.PoolTypeTypeSpec{{Decl: typeDecl, Def: &ogenapi.PoolTypeDefSpec{TypeName: "T", Expr: &ogenapi.PoolTypeExprSpec{OneOf: typeExpr}}}},
+		Types: []ogenapi.PoolTypeTypeSpec{{Decl: typeDecl, Def: &ogenapi.PoolTypeDefSpec{TypeName: "T", Expr: &ogenapi.PoolDescTypeExprSpec{OneOf: typeExpr}}}},
 		Terms: []ogenapi.PoolTermTermSpec{
 			{TermName: "run", Decl: termDecl},
 			{TermName: "definitionOnly", Def: &ogenapi.PoolDescTermExprSpec{OneOf: termExpr}},
 		},
 	})
-	return &ogenapi.PoolEditDescReq{Def: definition}
+	return &ogenapi.EditPoolDescReq{Def: definition}
 }
 
-func procPatchRequest() *ogenapi.ProcEditDescReq {
+func procPatchRequest() *ogenapi.EditProcDescReq {
 	var typeDecl ogenapi.OptProcTypeSigSpec
 	typeDecl.SetTo(ogenapi.ProcTypeSigSpec{TypeName: "T"})
 	var termDecl ogenapi.OptProcTermDeclSpec
@@ -172,17 +172,17 @@ func procPatchRequest() *ogenapi.ProcEditDescReq {
 		TermName: "run",
 		LiabVar:  ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
 	})
-	var typeExpr ogenapi.ProcTypeExprSpecSum
+	var typeExpr ogenapi.ProcDescTypeExprSpecSum
 	typeExpr.SetProcTypeOneSpec(ogenapi.ProcTypeOneSpec{})
 	var termExpr ogenapi.ProcDescTermExprSpecSum
 	termExpr.SetProcDescCloseSpec(ogenapi.ProcDescTermCloseSpec{ContPh: "y"})
 	var definition ogenapi.OptProcDescDefSpec
 	definition.SetTo(ogenapi.ProcDescDefSpec{
-		Types: []ogenapi.ProcTypeTypeSpec{{Decl: typeDecl, Def: &ogenapi.ProcTypeDefSpec{TypeName: "T", TypeExpr: &ogenapi.ProcTypeExprSpec{OneOf: typeExpr}}}},
+		Types: []ogenapi.ProcTypeTypeSpec{{Decl: typeDecl, Def: &ogenapi.ProcTypeDefSpec{TypeName: "T", TypeExpr: &ogenapi.ProcDescTypeExprSpec{OneOf: typeExpr}}}},
 		Terms: []ogenapi.ProcTermTermSpec{
 			{TermName: "run", Decl: termDecl},
 			{TermName: "definitionOnly", Def: &ogenapi.ProcDescTermExprSpec{OneOf: termExpr}},
 		},
 	})
-	return &ogenapi.ProcEditDescReq{Def: definition}
+	return &ogenapi.EditProcDescReq{Def: definition}
 }

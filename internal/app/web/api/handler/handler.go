@@ -112,11 +112,11 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 }
 
 // EditPoolDescription applies the requested changes to a Pool Description aggregate.
-func (h *Handler) EditPoolDescription(ctx context.Context, req *ogenapi.PoolEditDescReq, params ogenapi.EditPoolDescriptionParams) (*ogenapi.PoolEditDescResp, error) {
+func (h *Handler) EditPoolDescription(ctx context.Context, req *ogenapi.EditPoolDescReq, params ogenapi.EditPoolDescriptionParams) (*ogenapi.EditPoolDescResp, error) {
 	return h.editPoolDescriptionAggregate(ctx, req, params)
 }
 
-func (h *Handler) editPoolDescriptionAggregate(ctx context.Context, req *ogenapi.PoolEditDescReq, params ogenapi.EditPoolDescriptionParams) (*ogenapi.PoolEditDescResp, error) {
+func (h *Handler) editPoolDescriptionAggregate(ctx context.Context, req *ogenapi.EditPoolDescReq, params ogenapi.EditPoolDescriptionParams) (*ogenapi.EditPoolDescResp, error) {
 	if req == nil {
 		return nil, errors.New("pool description edit request is required")
 	}
@@ -131,18 +131,18 @@ func (h *Handler) editPoolDescriptionAggregate(ctx context.Context, req *ogenapi
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.PoolEditDescResp{DescPtr: ogenapi.AnyDescRootPtr{
+	return &ogenapi.EditPoolDescResp{DescPtr: ogenapi.AnyDescRootPtr{
 		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ptr.DescID)),
 		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.DescRN)),
 	}}, nil
 }
 
 // EditProcDescription applies the requested changes to a Process Description aggregate.
-func (h *Handler) EditProcDescription(ctx context.Context, req *ogenapi.ProcEditDescReq, params ogenapi.EditProcDescriptionParams) (*ogenapi.ProcEditDescResp, error) {
+func (h *Handler) EditProcDescription(ctx context.Context, req *ogenapi.EditProcDescReq, params ogenapi.EditProcDescriptionParams) (*ogenapi.EditProcDescResp, error) {
 	return h.editProcDescriptionAggregate(ctx, req, params)
 }
 
-func (h *Handler) editProcDescriptionAggregate(ctx context.Context, req *ogenapi.ProcEditDescReq, params ogenapi.EditProcDescriptionParams) (*ogenapi.ProcEditDescResp, error) {
+func (h *Handler) editProcDescriptionAggregate(ctx context.Context, req *ogenapi.EditProcDescReq, params ogenapi.EditProcDescriptionParams) (*ogenapi.EditProcDescResp, error) {
 	if req == nil {
 		return nil, errors.New("process description edit request is required")
 	}
@@ -157,7 +157,7 @@ func (h *Handler) editProcDescriptionAggregate(ctx context.Context, req *ogenapi
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.ProcEditDescResp{DescPtr: ogenapi.AnyDescRootPtr{
+	return &ogenapi.EditProcDescResp{DescPtr: ogenapi.AnyDescRootPtr{
 		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ptr.DescID)),
 		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.DescRN)),
 	}}, nil

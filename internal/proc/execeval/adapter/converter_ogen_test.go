@@ -129,4 +129,5 @@ func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
 	}
 	if len(wantChannels) != 0 {
 		t.Fatalf("missing continuation expressions: %v", wantChannels)
-	}}
+	}
+}

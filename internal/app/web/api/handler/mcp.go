@@ -12,6 +12,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
+	"orglang/go-engine/internal/app/web/api/errormap"
 	"orglang/go-engine/internal/lib/diagnostic"
 	openapispec "orglang/go-engine/openapi"
 )
@@ -106,7 +107,7 @@ func diagnosticToolError(err error, recorder *diagnostic.Recorder) error {
 	problem := diagnostic.Problem{
 		Type:        "about:blank",
 		Title:       "Description edit failed",
-		Status:      http.StatusInternalServerError,
+		Status:      errormap.Status(err),
 		Detail:      err.Error(),
 		Diagnostics: recorder.Snapshot(),
 	}

@@ -49,9 +49,14 @@ type LabSpec struct {
 
 func (s LabSpec) Via() symbol.ADT { return s.CommChnlPH }
 
+type MatchSpec struct {
+	PatExpr  symbol.ADT
+	ContExpr ExprSpec
+}
+
 type CaseSpec struct {
 	CommChnlPH symbol.ADT
-	ContExprs  map[uniqsym.ADT]ExprSpec
+	MatchExprs []MatchSpec
 }
 
 func (s CaseSpec) Via() symbol.ADT { return s.CommChnlPH }
@@ -173,10 +178,15 @@ func (r LabRec) Via() symbol.ADT { return r.CommChnlPH }
 
 func (LabRec) IsExprRec() {}
 
+type MatchRec struct {
+	PatExpr  symbol.ADT
+	ContExpr ExprSpec
+}
+
 type CaseRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
-	ContExprs  map[uniqsym.ADT]ExprSpec
+	MatchExprs []MatchRec
 }
 
 func (r CaseRec) Via() symbol.ADT { return r.CommChnlPH }

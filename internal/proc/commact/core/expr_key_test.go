@@ -33,6 +33,18 @@ func TestExprContentKeyIncludesLabContinuation(t *testing.T) {
 	if baseKey == changedKey {
 		t.Fatal("different label continuations produced the same content key")
 	}
+	changedValue := LabSpec{
+		CommChnlPH: base.CommChnlPH,
+		ValExpr:    symbol.New("rejected"),
+		ContExpr:   base.ContExpr,
+	}
+	changedValueKey, _, err := ExprContentKey(changedValue)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if baseKey == changedValueKey {
+		t.Fatal("different label values produced the same content key")
+	}
 }
 
 func TestExprContentKeyPreservesCaseMatchOrderAndDuplicates(t *testing.T) {

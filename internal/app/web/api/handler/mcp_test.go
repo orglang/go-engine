@@ -36,10 +36,10 @@ func TestProcDescEditInputDecodesIntoOgenModel(t *testing.T) {
 	if err := json.Unmarshal(data, &input); err != nil {
 		t.Fatalf("decode MCP arguments: %v", err)
 	}
-	if input.RootRef.DescNs != ogenapi.AnyUniqsym("org.test") {
+	if input.RootRef.DescNS != ogenapi.AnyUniqsym("org.test") {
 		t.Fatalf("root_ref.desc_ns = %q", input.RootRef.DescNS)
 	}
-	if input.RootRef.DescRn != ogenapi.AnyRevnum(0) {
+	if input.RootRef.DescRN != ogenapi.AnyRevnum(0) {
 		t.Fatalf("root_ref.desc_rn = %d", input.RootRef.DescRN)
 	}
 	if !input.Spec.Decl.IsSet() {

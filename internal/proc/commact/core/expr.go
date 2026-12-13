@@ -167,16 +167,16 @@ func (r RecvRec) Via() symbol.ADT { return r.CommChnlPH }
 
 func (RecvRec) IsExprRec() {}
 
-type LabRec struct {
+type DataRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
 	ValExprCK  contkey.ADT
 	DataExpr    symbol.ADT
 }
 
-func (r LabRec) Via() symbol.ADT { return r.CommChnlPH }
+func (r DataRec) Via() symbol.ADT { return r.CommChnlPH }
 
-func (LabRec) IsExprRec() {}
+func (DataRec) IsExprRec() {}
 
 type CaseRec struct {
 	CommChnlPH symbol.ADT

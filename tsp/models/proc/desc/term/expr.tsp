@@ -1,5 +1,6 @@
 import "../../../any/identifiers.tsp";
 import "../../../any/pattern/expr.tsp";
+import "../../../any/value/expr.tsp";
 
 namespace OrgLang.Proc.Desc.Term;
 
@@ -40,7 +41,7 @@ model RecvSpec {
 }
 model LabSpec {
   comm_ph: Any.Symbol;
-  val_lab_qn: Any.Uniqsym;
+  val_expr: Any.Value.ExprSpec;
   cont_expr: ExprSpec;
 }
 model CaseSpec {

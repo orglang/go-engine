@@ -21,7 +21,7 @@ The first implementation is in `internal/app/web/api/handler/mcp.go` and is moun
 }
 ```
 
-- kin-openapi loads the embedded generated OpenAPI document. The adapter builds a JSON Schema 2020-12 wrapper with the selected component under `spec`, the `Any.Desc.RootRef` component under `root_ref`, and OpenAPI components under `$defs`. Component references are rewritten from `#/components/schemas/...` to local `#/$defs/...` references. This is a focused schema assembly step, not a general OpenAPI converter.
+- kin-openapi loads the embedded generated OpenAPI document. The adapter builds a JSON Schema 2020-12 wrapper with the selected component under `spec`, the `Any.Desc.RootRef` component under `root_ref`, and OpenAPI components under `$defs`. A structural JSON walk rewrites only `$ref` values beginning with `#/components/schemas/` to local `#/$defs/` references. Descriptions, examples, defaults, external refs, and other string values are left unchanged. This is a focused schema assembly step, not a general OpenAPI converter.
 - The official MCP Go SDK's typed `mcp.AddTool` registers the supplied schema and decodes arguments into the ogen input wrappers. Streamable HTTP is exposed at `/mcp` with stateless transport enabled for the SDK's current protocol.
 - Both tools call shared Description edit adapter helpers, which convert the ogen request to the existing transport-neutral Proc/Pool `EditDesc` API. They do not call the HTTP route handler.
 - The MCP route uses the same configured diagnostic middleware as HTTP. Domain error-to-status mapping is shared in `internal/app/web/api/errormap`; tool errors carry the existing RFC 9457 Problem Details fields and diagnostic spans.
@@ -30,7 +30,7 @@ The first implementation is in `internal/app/web/api/handler/mcp.go` and is moun
 
 `internal/app/web/api/handler/mcp_test.go` and `mcp_integration_test.go` cover:
 
-1. Extracted Proc and Pool schemas are self-contained and contain no OpenAPI-local component references.
+1. Extracted Proc and Pool schemas are self-contained and contain no OpenAPI-local component references.\n2. Structural reference rewriting updates nested local `$ref` values without changing matching text in descriptions/examples or external refs.
 2. MCP JSON arguments decode into the generated ogen models, preserving optional `decl` and `def` state.
 3. Both tools can be called through the official SDK client over Streamable HTTP and reach their corresponding `EditDesc` APIs.
 4. An invalid `root_ref.desc_rn` type is rejected by the SDK schema validation before the application API is called.

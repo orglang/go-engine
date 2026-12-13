@@ -83,11 +83,11 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 		if err != nil {
 			return nil, fmt.Errorf("lab.comm_ph: %w", err)
 		}
-		label, err := symbol.ConvertFromString(string(v.ValExpr))
+		label, err := symbol.ConvertFromString(string(v.DataExpr))
 		if err != nil {
 			return nil, fmt.Errorf("lab.val_expr: %w", err)
 		}
-		return commact.DataSpec{CommChnlPH: channel, ValExpr: label}, nil
+		return commact.DataSpec{CommChnlPH: channel, DataExpr: label}, nil
 	case ogenapi.ProcExecTermCaseSpecProcExecTermExprSpecSum:
 		v := sum.ProcExecTermCaseSpec
 		channel, err := ph(v.CommPh)

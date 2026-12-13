@@ -12,7 +12,7 @@ model DefSpec {
 model DefSnap {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
-  expr: ExprSpec;
+  expr: Desc.Type.ExprSpec;
 }
 
 /** Request to replace the current immutable Definition expression. */

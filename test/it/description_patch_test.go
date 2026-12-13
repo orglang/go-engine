@@ -64,7 +64,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 		require.Equal(t, created.DescPtr, unchanged.DescPtr)
 
 		renamedNS := ogenapi.AnyUniqsym("org.test.pool_patch_renamed_" + xid.New().String())
-		renameRequest := &ogenapi.PoolEditDescriptionRequest{}
+		renameRequest := &ogenapi.PoolEditDescReq{}
 		renameRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: ogenapi.OptAnyUniqsym{Value: renamedNS, Set: true}})
 		renamed, err := client.EditPoolDescription(t.Context(), renameRequest, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
@@ -76,7 +76,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 
 		// Imports are part of the description aggregate and are edited through the API.
 		importerNS := ogenapi.AnyUniqsym("org.test.pool_importer_" + xid.New().String())
-		importRequest := &ogenapi.PoolEditDescriptionRequest{}
+		importRequest := &ogenapi.PoolEditDescReq{}
 		importRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{
 			ImpVars: []ogenapi.AnyImpVarSpec{{DescNs: renamedNS, AliasName: "shared"}},
 		})
@@ -111,7 +111,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 		require.Equal(t, created.DescPtr, unchanged.DescPtr)
 
 		renamedNS := ogenapi.AnyUniqsym("org.test.proc_patch_renamed_" + xid.New().String())
-		renameRequest := &ogenapi.ProcEditDescriptionRequest{}
+		renameRequest := &ogenapi.ProcEditDescReq{}
 		renameRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: ogenapi.OptAnyUniqsym{Value: renamedNS, Set: true}})
 		renamed, err := client.EditProcDescription(t.Context(), renameRequest, ogenapi.EditProcDescriptionParams{
 			Ns: ns,
@@ -123,7 +123,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 
 		// Imports are part of the description aggregate and are edited through the API.
 		importerNS := ogenapi.AnyUniqsym("org.test.proc_importer_" + xid.New().String())
-		importRequest := &ogenapi.ProcEditDescriptionRequest{}
+		importRequest := &ogenapi.ProcEditDescReq{}
 		importRequest.Decl.SetTo(ogenapi.AnyDescDeclSpec{
 			ImpVars: []ogenapi.AnyImpVarSpec{{DescNs: renamedNS, AliasName: "shared"}},
 		})
@@ -141,7 +141,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 	})
 }
 
-func poolPatchRequest() *ogenapi.PoolEditDescriptionRequest {
+func poolPatchRequest() *ogenapi.PoolEditDescReq {
 	var typeDecl ogenapi.OptPoolTypeSigSpec
 	typeDecl.SetTo(ogenapi.PoolTypeSigSpec{TypeName: "T"})
 	var termDecl ogenapi.OptPoolTermDecSpec
@@ -161,10 +161,10 @@ func poolPatchRequest() *ogenapi.PoolEditDescriptionRequest {
 			{TermName: "definitionOnly", Def: &ogenapi.PoolTermDefSpec{OneOf: termExpr}},
 		},
 	})
-	return &ogenapi.PoolEditDescriptionRequest{Def: definition}
+	return &ogenapi.PoolEditDescReq{Def: definition}
 }
 
-func procPatchRequest() *ogenapi.ProcEditDescriptionRequest {
+func procPatchRequest() *ogenapi.ProcEditDescReq {
 	var typeDecl ogenapi.OptProcTypeSigSpec
 	typeDecl.SetTo(ogenapi.ProcTypeSigSpec{TypeName: "T"})
 	var termDecl ogenapi.OptProcTermDecSpec
@@ -184,5 +184,5 @@ func procPatchRequest() *ogenapi.ProcEditDescriptionRequest {
 			{TermName: "definitionOnly", Def: &ogenapi.ProcTermDefSpec{OneOf: termExpr}},
 		},
 	})
-	return &ogenapi.ProcEditDescriptionRequest{Def: definition}
+	return &ogenapi.ProcEditDescReq{Def: definition}
 }

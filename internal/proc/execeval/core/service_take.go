@@ -384,7 +384,7 @@ func (s *service) takeWith(
 				ChnlID:   valExpr.ValChnlID,
 				ChnlPH:   termExpr.NewChnlPH,
 				ChnlSide: execvar.AssetSide,
-				ExprCK:   valExpr.DataExprCK,
+				ExprCK:   valExpr.ValExprCK,
 			})
 			if termExpr.ContExpr != nil {
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{

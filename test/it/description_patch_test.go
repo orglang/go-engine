@@ -144,8 +144,8 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 func poolPatchRequest() *ogenapi.PoolEditDescReq {
 	var typeDecl ogenapi.OptPoolTypeSigSpec
 	typeDecl.SetTo(ogenapi.PoolTypeSigSpec{TypeName: "T"})
-	var termDecl ogenapi.OptPoolExecDeclSpec
-	termDecl.SetTo(ogenapi.PoolExecDeclSpec{
+	var termDecl ogenapi.OptPoolTermDeclSpec
+	termDecl.SetTo(ogenapi.PoolTermDeclSpec{
 		TermName: "run",
 		LiabVar:  ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
 	})
@@ -156,7 +156,7 @@ func poolPatchRequest() *ogenapi.PoolEditDescReq {
 	var definition ogenapi.OptPoolDescDefSpec
 	definition.SetTo(ogenapi.PoolDescDefSpec{
 		Types: []ogenapi.PoolTypeTypeSpec{{Decl: typeDecl, Def: &ogenapi.PoolTypeDefSpec{TypeName: "T", Expr: &ogenapi.PoolTypeExprSpec{OneOf: typeExpr}}}},
-		Terms: []ogenapi.PoolExecTermSpec{
+		Terms: []ogenapi.PoolTermTermSpec{
 			{TermName: "run", Decl: termDecl},
 			{TermName: "definitionOnly", Def: &ogenapi.PoolDescExprSpec{OneOf: termExpr}},
 		},
@@ -167,8 +167,8 @@ func poolPatchRequest() *ogenapi.PoolEditDescReq {
 func procPatchRequest() *ogenapi.ProcEditDescReq {
 	var typeDecl ogenapi.OptProcTypeSigSpec
 	typeDecl.SetTo(ogenapi.ProcTypeSigSpec{TypeName: "T"})
-	var termDecl ogenapi.OptProcExecDeclSpec
-	termDecl.SetTo(ogenapi.ProcExecDeclSpec{
+	var termDecl ogenapi.OptProcTermDeclSpec
+	termDecl.SetTo(ogenapi.ProcTermDeclSpec{
 		TermName: "run",
 		LiabVar:  ogenapi.AnyTermVarSpec{CommPh: "x", TypeQn: "T"},
 	})
@@ -179,7 +179,7 @@ func procPatchRequest() *ogenapi.ProcEditDescReq {
 	var definition ogenapi.OptProcDescDefSpec
 	definition.SetTo(ogenapi.ProcDescDefSpec{
 		Types: []ogenapi.ProcTypeTypeSpec{{Decl: typeDecl, Def: &ogenapi.ProcTypeDefSpec{TypeName: "T", TypeExpr: &ogenapi.ProcTypeExprSpec{OneOf: typeExpr}}}},
-		Terms: []ogenapi.ProcExecTermSpec{
+		Terms: []ogenapi.ProcTermTermSpec{
 			{TermName: "run", Decl: termDecl},
 			{TermName: "definitionOnly", Def: &ogenapi.ProcDescExprSpec{OneOf: termExpr}},
 		},

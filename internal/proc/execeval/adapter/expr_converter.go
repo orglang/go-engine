@@ -246,14 +246,14 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 				ContES: dto,
 			},
 		}, nil
-	case commact.LabSpec:
+	case commact.DataSpec:
 		cont, err := dataFromExprSpec(spec.ContExpr)
 		if err != nil {
 			return ExprSpec{}, err
 		}
 		return ExprSpec{
 			K: LabExpr,
-			Lab: &LabSpec{
+			Lab: &DataSpec{
 				X:       symbol.ConvertToString(spec.CommChnlPH),
 				ValExpr: symbol.ConvertToString(spec.ValExpr),
 				ContES:  cont,
@@ -343,7 +343,7 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		return commact.LabSpec{CommChnlPH: x, ValExpr: label, ContExpr: cont}, nil
+		return commact.DataSpec{CommChnlPH: x, ValExpr: label, ContExpr: cont}, nil
 	case CaseExpr:
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {

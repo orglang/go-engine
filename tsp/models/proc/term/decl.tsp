@@ -4,13 +4,13 @@ import "../../any/term/var.tsp";
 
 namespace OrgLang.Proc.Term;
 
-model DecSpec {
+model DeclSpec {
   term_name: Any.Symbol;
   liab_var: Any.Term.VarSpec;
   asset_vars: Any.Term.VarSpec[];
 }
 
-model DecSnap {
+model DeclSnap {
   term_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
   term_qn: Any.Uniqsym;

@@ -409,7 +409,7 @@ func (s *service) takeWith(
 			s.log.Error("step taking failed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, desctype.ErrMissingInEnv(commChnl.ExprCK)
 		}
-		nextExprCK := typeExpr.(desctype.SumRec).Next(termExpr.ValExpr)
+		nextExprCK := typeExpr.(desctype.SumRec).Next(termExpr.DataExpr)
 		// получаем снепшот соединения
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -445,7 +445,7 @@ func (s *service) takeWith(
 				ValExpr: commact.LabRec{
 					CommChnlPH: commChnl.ChnlPH,
 					ContChnlID: newChnlID,
-					ValExpr:    termExpr.ValExpr,
+					DataExpr:   termExpr.DataExpr,
 				},
 			})
 			s.log.Debug("taking half done", execAttr)
@@ -476,7 +476,7 @@ func (s *service) takeWith(
 				ExprCK: nextExprCK,
 			})
 			for _, match := range contExpr.MatchExprs {
-				if string(match.PatExpr) == string(termExpr.ValExpr) {
+				if string(match.PatExpr) == string(termExpr.DataExpr) {
 					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: following.RootRef, ProcExpr: match.ContExpr})
 					break
 				}

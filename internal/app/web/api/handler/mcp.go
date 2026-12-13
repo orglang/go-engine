@@ -22,7 +22,7 @@ type procDescEditInput struct {
 }
 
 type poolDescEditInput struct {
-	RootRef descriptionRootRef             `json:"root_ref"`
+	RootRef descriptionRootRef                 `json:"root_ref"`
 	Spec    ogenapi.PoolEditDescriptionRequest `json:"spec"`
 }
 
@@ -149,7 +149,7 @@ func descriptionEditInputSchemas() (*jsonschema.Schema, *jsonschema.Schema, erro
 			"type":    "object",
 			"properties": map[string]any{
 				"root_ref": map[string]string{"$ref": "#/$defs/Any.Desc.RootRef"},
-				"spec": map[string]string{"$ref": "#/$defs/" + component},
+				"spec":     map[string]string{"$ref": "#/$defs/" + component},
 			},
 			"required":             []string{"root_ref", "spec"},
 			"additionalProperties": false,

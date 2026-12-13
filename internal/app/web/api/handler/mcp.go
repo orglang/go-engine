@@ -142,7 +142,7 @@ func rewriteSchemaJSONValue(data []byte) ([]byte, error) {
 				if err := json.Unmarshal(value, &ref); err != nil {
 					return nil, fmt.Errorf("decode schema $ref: %w", err)
 				}
-				ref = strings.Replace(ref, openAPIComponentRefPrefix, jsonSchemaDefRefPrefix, 1)
+				if strings.HasPrefix(ref, openAPIComponentRefPrefix) {\n\t\t\t\t\tref = jsonSchemaDefRefPrefix + strings.TrimPrefix(ref, openAPIComponentRefPrefix)\n\t\t\t\t}
 				rewritten, err := json.Marshal(ref)
 				if err != nil {
 					return nil, err

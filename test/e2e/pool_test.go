@@ -89,7 +89,7 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 	genSpec := ogen.PoolTypeDefSpec{
 		TypeName: ogen.AnySymbol(typeSpec.TypeName),
-		Expr:     &genExpr,
+		Expr:     genExpr,
 	}
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDesc, err := s.api.EditPoolDescription(t.Context(), &ogen.EditPoolDescReq{}, ogen.EditPoolDescriptionParams{

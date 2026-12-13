@@ -3,7 +3,7 @@ description = "Generate source artifacts"
 run = [
   # Persistence adapters are hand-written; no ORM code generation is required.
   # Generate the Ogen transport package from the same TypeSpec-derived contract.
-  "ogen --target internal/app/web/api/ogen -package ogen --clean openapi/openapi.yaml",
+  "ogen --config .ogen.yml --target internal/app/web/api/ogen -package ogen --clean openapi/openapi.yaml",
   "goverter gen -global 'skipCopySameType' ./...",
 ]
 
@@ -42,6 +42,7 @@ sources = [
   "*.go",
   "**/*.go",
   ".golangci.yml",
+  ".ogen.yml",
   "staticcheck.conf",
   ".mise/conf.d/sources.toml",
   ".mise/tasks/sources.toml",

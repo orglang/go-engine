@@ -37,19 +37,17 @@ func exprContentValue(spec ExprSpec) (any, error) {
 		k, e := child(s.ContExpr)
 		return map[string]any{"kind": "lab", "comm_chnl_ph": string(s.CommChnlPH), "val_lab_qn": uniqsym.ConvertToString(s.ValLabQN), "cont_expr_ck": k}, e
 	case ExprCaseSpec:
-		branches := make(map[string]int64, len(s.ContExprs))
-		for q, v := range s.ContExprs {
-			k, e := child(v)
-			if e != nil {
-				return nil, e
-			}
-			name := uniqsym.ConvertToString(q)
-			if _, ok := branches[name]; ok {
-				return nil, fmt.Errorf("duplicate case label %q", name)
-			}
-			branches[name] = k
+		type matchKey struct {
+			PatExpr string `json:"pat_expr"`
+			ContExprCK int64 `json:"cont_expr_ck"`
 		}
-		return map[string]any{"kind": "case", "comm_chnl_ph": string(s.CommChnlPH), "cont_expr_cks": branches}, nil
+		matches := make([]matchKey, len(s.MatchExprs))
+		for i, match := range s.MatchExprs {
+			k, err := child(match.ContExpr)
+			if err != nil { return nil, fmt.Errorf("match_exprs[%d]: %w", i, err) }
+			matches[i] = matchKey{PatExpr: string(match.PatExpr), ContExprCK: k}
+		}
+		return map[string]any{"kind": "case", "comm_chnl_ph": string(s.CommChnlPH), "match_exprs": matches}, nil
 	case ExprLinkSpec:
 		ys := make([]string, len(s.Ys))
 		for i, v := range s.Ys {

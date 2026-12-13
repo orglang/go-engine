@@ -4,7 +4,7 @@ import "../../any/term/var.tsp";
 import "../type/def.tsp";
 import "../type/decl.tsp";
 import "../type.tsp";
-import "./expr.tsp";
+import "./term/expr.tsp";
 import "../term/decl.tsp";
 
 namespace OrgLang.Proc;
@@ -35,7 +35,7 @@ model CreateTermDeclResp {
 // A term can be created through either a declaration or a definition, in either order.
 model CreateTermDefReq {
   term_name: Any.Symbol;
-  spec: Desc.ExprSpec;
+  spec: Desc.Term.ExprSpec;
 }
 model CreateTermDefResp {
   term_id: Any.Identity;

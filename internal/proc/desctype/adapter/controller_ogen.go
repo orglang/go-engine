@@ -127,7 +127,6 @@ func (h *controllerOgen) GetProcessTypeDefinition(ctx context.Context, params og
 			TypeExpr: expr,
 		},
 	}, nil
-	}
 }
 
 func (h *controllerOgen) ModifyProcessTypeDefinition(ctx context.Context, req *ogenapi.ProcTypeModifyTypeDefinitionRequest, params ogenapi.ModifyProcessTypeDefinitionParams) (*ogenapi.ProcTypeDefSnap, error) {

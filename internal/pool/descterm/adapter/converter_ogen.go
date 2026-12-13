@@ -41,7 +41,7 @@ func poolDecSnapToOgen(snap descterm.DecSnap) *ogenapi.PoolTermDeclSnap {
 func DefinitionSpecFromOgen(dto ogenapi.PoolDescTermExprSpec) (descterm.ExprSpec, error) {
 	sum := dto.OneOf
 	switch sum.Type {
-	case ogenapi.PoolDescTermAcquireSpecPoolDescExprSpecSum:
+	case ogenapi.PoolDescTermAcquireSpecPoolDescTermExprSpecSum:
 		v := sum.PoolDescTermAcquireSpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
@@ -49,7 +49,7 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolDescTermExprSpec) (descterm.ExprSpec
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprAcquireSpec{CommChnlPH: ph, ContExpr: cont}, err
-	case ogenapi.PoolDescTermAcceptSpecPoolDescExprSpecSum:
+	case ogenapi.PoolDescTermAcceptSpecPoolDescTermExprSpecSum:
 		v := sum.PoolDescTermAcceptSpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
@@ -57,8 +57,8 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolDescTermExprSpec) (descterm.ExprSpec
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprAcceptSpec{CommChnlPH: ph, ContExpr: cont}, err
-	case ogenapi.PoolDescHireSpecPoolDescExprSpecSum:
-		v := sum.PoolDescHireSpec
+	case ogenapi.PoolDescTermHireSpecPoolDescTermExprSpecSum:
+		v := sum.PoolDescTermHireSpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
@@ -69,8 +69,8 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolDescTermExprSpec) (descterm.ExprSpec
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprHireSpec{CommChnlPH: ph, ProcTermQN: qn, ContExpr: cont}, err
-	case ogenapi.PoolDescApplySpecPoolDescExprSpecSum:
-		v := sum.PoolDescApplySpec
+	case ogenapi.PoolDescTermApplySpecPoolDescTermExprSpecSum:
+		v := sum.PoolDescTermApplySpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
@@ -81,29 +81,29 @@ func DefinitionSpecFromOgen(dto ogenapi.PoolDescTermExprSpec) (descterm.ExprSpec
 		}
 		cont, err := definitionSpecFromOgenPtr(v.ContExpr)
 		return descterm.ExprApplySpec{CommChnlPH: ph, ProcTermQN: qn, ContExpr: cont}, err
-	case ogenapi.PoolDescTermReleaseSpecPoolDescExprSpecSum:
+	case ogenapi.PoolDescTermReleaseSpecPoolDescTermExprSpecSum:
 		ph, err := symbol.ConvertFromString(string(sum.PoolDescTermReleaseSpec.CommPh))
 		return descterm.ExprReleaseSpec{CommChnlPH: ph}, err
-	case ogenapi.PoolDescTermDetachSpecPoolDescExprSpecSum:
+	case ogenapi.PoolDescTermDetachSpecPoolDescTermExprSpecSum:
 		ph, err := symbol.ConvertFromString(string(sum.PoolDescTermDetachSpec.CommPh))
 		return descterm.ExprDetachSpec{CommChnlPH: ph}, err
-	case ogenapi.PoolDescFireSpecPoolDescExprSpecSum:
-		v := sum.PoolDescFireSpec
+	case ogenapi.PoolDescTermFireSpecPoolDescTermExprSpecSum:
+		v := sum.PoolDescTermFireSpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
 		}
 		qn, err := uniqsym.ConvertFromString(string(v.ProcQn))
 		return descterm.ExprFireSpec{CommChnlPH: ph, ProcTermQN: qn}, err
-	case ogenapi.PoolDescQuitSpecPoolDescExprSpecSum:
-		v := sum.PoolDescQuitSpec
+	case ogenapi.PoolDescTermQuitSpecPoolDescTermExprSpecSum:
+		v := sum.PoolDescTermQuitSpec
 		ph, err := symbol.ConvertFromString(string(v.CommPh))
 		if err != nil {
 			return nil, err
 		}
 		qn, err := uniqsym.ConvertFromString(string(v.ProcQn))
 		return descterm.ExprQuitSpec{CommChnlPH: ph, ProcTermQN: qn}, err
-	case ogenapi.PoolDescTermSpawnSpecPoolDescExprSpecSum:
+	case ogenapi.PoolDescTermSpawnSpecPoolDescTermExprSpecSum:
 		v := sum.PoolDescTermSpawnSpec
 		qn, err := uniqsym.ConvertFromString(string(v.ProcQn))
 		if err != nil {
@@ -153,21 +153,21 @@ func exprToOgen(spec descterm.ExprSpec) (ogenapi.PoolDescTermExprSpec, error) {
 		if err != nil {
 			return out, err
 		}
-		sum.SetPoolDescHireSpec(ogenapi.PoolDescHireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ContExpr: &cont})
+		sum.SetPoolDescHireSpec(ogenapi.PoolDescTermHireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ContExpr: &cont})
 	case descterm.ExprApplySpec:
 		cont, err := exprToOgen(v.ContExpr)
 		if err != nil {
 			return out, err
 		}
-		sum.SetPoolDescApplySpec(ogenapi.PoolDescApplySpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ContExpr: &cont})
+		sum.SetPoolDescApplySpec(ogenapi.PoolDescTermApplySpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN)), ContExpr: &cont})
 	case descterm.ExprReleaseSpec:
 		sum.SetPoolDescReleaseSpec(ogenapi.PoolDescTermReleaseSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH))})
 	case descterm.ExprDetachSpec:
 		sum.SetPoolDescDetachSpec(ogenapi.PoolDescTermDetachSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH))})
 	case descterm.ExprFireSpec:
-		sum.SetPoolDescFireSpec(ogenapi.PoolDescFireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN))})
+		sum.SetPoolDescFireSpec(ogenapi.PoolDescTermFireSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN))})
 	case descterm.ExprQuitSpec:
-		sum.SetPoolDescQuitSpec(ogenapi.PoolDescQuitSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN))})
+		sum.SetPoolDescQuitSpec(ogenapi.PoolDescTermQuitSpec{CommPh: ogenapi.AnySymbol(symbol.ConvertToString(v.CommChnlPH)), ProcQn: ogenapi.AnyUniqsym(uniqsym.ConvertToString(v.ProcTermQN))})
 	case descterm.ExprSpawnSpec:
 		qns := make([]ogenapi.AnyUniqsym, len(v.ProcExecQNs))
 		for i, qn := range v.ProcExecQNs {

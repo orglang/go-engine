@@ -18,7 +18,7 @@ import (
 
 type PoolTermOgenHandler interface {
 	GetPoolAssociatedDeclaration(context.Context, ogenapi.GetPoolAssociatedDeclarationParams) (*ogenapi.PoolTermDeclSnap, error)
-	CreatePoolTermDeclaration(context.Context, *ogenapi.PoolCreateTermDecReq, ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDecResp, error)
+	CreatePoolTermDeclaration(context.Context, *ogenapi.PoolCreateTermDeclReq, ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclResp, error)
 	CreatePoolTermDefinition(context.Context, *ogenapi.PoolCreateTermDefReq, ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.PoolCreateTermDefResp, error)
 	GetPoolDefinition(context.Context, ogenapi.GetPoolDefinitionParams) (*ogenapi.PoolTermDefSpec, error)
 	ExtendPoolDefinition(context.Context, *ogenapi.PoolTermDefSpec, ogenapi.ExtendPoolDefinitionParams) (*ogenapi.AnyDescRootPtr, error)
@@ -47,7 +47,7 @@ func (h *controllerOgen) GetPoolAssociatedDeclaration(ctx context.Context, param
 	return poolDecSnapToOgen(snap), nil
 }
 
-func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *ogenapi.PoolCreateTermDecReq, params ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDecResp, error) {
+func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *ogenapi.PoolCreateTermDeclReq, params ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.PoolCreateTermDeclResp, error) {
 	if req == nil {
 		return nil, errors.New("pool term declaration request is required")
 	}
@@ -80,7 +80,7 @@ func (h *controllerOgen) CreatePoolTermDeclaration(ctx context.Context, req *oge
 	if err != nil {
 		return nil, err
 	}
-	return &ogenapi.PoolCreateTermDecResp{
+	return &ogenapi.PoolCreateTermDeclResp{
 		TermID: ogenapi.AnyIdentity(identity.ConvertToString(termPtr.TermID)),
 		DescPtr: ogenapi.AnyDescRootPtr{
 			DescID: ogenapi.AnyIdentity(identity.ConvertToString(termPtr.DescID)),

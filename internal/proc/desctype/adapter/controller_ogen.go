@@ -122,7 +122,7 @@ func (h *controllerOgen) GetProcessTypeDefinition(ctx context.Context, params og
 	return &ogenapi.ProcTypeDefSnap{
 		TypeID:  ogenapi.AnyIdentity(identity.ConvertToString(snap.TypeID)),
 		DescPtr: procDescPtrToOgen(snap.RootPtr),
-		TypeDef: &ogenapi.ProcTypeDefSpec{
+		TypeDef: ogenapi.ProcTypeDefSpec{
 			TypeName: ogenapi.AnySymbol(symbol.ConvertToString(snap.TypeQN.Sym())),
 			TypeExpr: *expr,
 		},

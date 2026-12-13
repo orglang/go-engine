@@ -41,9 +41,10 @@ func (s *poolDescAPISpy) EditDesc(_ context.Context, ref descroot.RootRef, spec 
 
 func TestMCPProcDescEditDecodesOgenInputAndCallsUseCase(t *testing.T) {
 	procAPI := &procDescAPISpy{}
+	poolAPI := &poolDescAPISpy{}
 	h := &Handler{
 		procDescription: procAPI,
-		poolDescription: &poolDescAPISpy{},
+		poolDescription: poolAPI,
 	}
 	mcpHandler, err := h.MCPHandler()
 	if err != nil {

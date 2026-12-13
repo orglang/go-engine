@@ -25,11 +25,11 @@ func procDescPtrToOgen(rootPtr descroot.RootPtr) ogenapi.AnyDescRootPtr {
 func procTypeSigToOgen(sig typesig.SigRec) ogenapi.ProcTypeSigSpec {
 	vars := make([]ogenapi.AnyTypeVarSpec, len(sig.Vars))
 	for i, variable := range sig.Vars {
-		vars[i] = ogenapi.AnyTypeVarSpec{Name: ogenapi.AnySymbol(symbol.ConvertToString(variable.Name))}
+		vars[i] = ogenapi.AnyTypeVarSpec{VarName: ogenapi.AnySymbol(symbol.ConvertToString(variable.Name))}
 	}
 	return ogenapi.ProcTypeSigSpec{
-		TypeName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)),
-		Vars:     vars,
+		TypeVarName: ogenapi.AnySymbol(symbol.ConvertToString(sig.TypeName)),
+		TypeVars: vars,
 	}
 }
 

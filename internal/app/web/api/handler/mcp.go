@@ -37,13 +37,13 @@ func (h *Handler) MCPHandler() (http.Handler, error) {
 		Version: "0.0.0",
 	}, nil)
 
-	mcp.AddTool[descInput[ogenapi.ProcEditDescReq], any](server, &mcp.Tool{
+	mcp.AddTool[descInput[ogenapi.EditProcDescReq], any](server, &mcp.Tool{
 		Name:        "proc_desc_edit",
 		Description: "Atomically create or edit a Process Description using its expected revision.",
 		InputSchema: procSchema,
 	}, h.procDescEditTool)
 
-	mcp.AddTool[descInput[ogenapi.PoolEditDescReq], any](server, &mcp.Tool{
+	mcp.AddTool[descInput[ogenapi.EditPoolDescReq], any](server, &mcp.Tool{
 		Name:        "pool_desc_edit",
 		Description: "Atomically create or edit a Pool Description using its expected revision.",
 		InputSchema: poolSchema,
@@ -58,7 +58,7 @@ func (h *Handler) MCPHandler() (http.Handler, error) {
 func (h *Handler) procDescEditTool(
 	ctx context.Context,
 	_ *mcp.CallToolRequest,
-	input descInput[ogenapi.ProcEditDescReq],
+	input descInput[ogenapi.EditProcDescReq],
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editProcDescriptionAggregate(ctx, &input.Spec, ogenapi.EditProcDescriptionParams{
@@ -75,7 +75,7 @@ func (h *Handler) procDescEditTool(
 func (h *Handler) poolDescEditTool(
 	ctx context.Context,
 	_ *mcp.CallToolRequest,
-	input descInput[ogenapi.PoolEditDescReq],
+	input descInput[ogenapi.EditPoolDescReq],
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editPoolDescriptionAggregate(ctx, &input.Spec, ogenapi.EditPoolDescriptionParams{

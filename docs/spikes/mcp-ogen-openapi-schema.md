@@ -42,7 +42,7 @@ The package-local transport tests use fake aggregate APIs and do not require a d
 - TypeSpec formatting and OpenAPI generation: passed.
 - Ogen and source generation: passed.
 - Sources quality gate (including golangci-lint): passed on the current implementation branch.
-- Full Binaries gate and execution of Go tests: pending review activation; this PR is currently a draft.
+- Full Binaries gate and execution of Go tests: not verified in this environment.
 
 ## Follow-up constraints
 

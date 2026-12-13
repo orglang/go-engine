@@ -55,7 +55,7 @@ func (s RecvSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 	}
 	return marshalTaggedSpec(enc, "recv", map[string]any{"comm_chnl_ph": string(s.CommChnlPH), "new_chnl_ph": string(s.NewChnlPH), "cont_expr_ck": ck})
 }
-func (s LabSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (s DataSpec) MarshalJSONTo(enc *jsontext.Encoder) error {
 	ck, err := childExprContentKey(s.ContExpr)
 	if err != nil {
 		return err

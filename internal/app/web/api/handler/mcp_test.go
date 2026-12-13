@@ -8,6 +8,23 @@ import (
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 )
 
+type rewriteSchemaTestMapping struct {
+	Mapping map[string]string `json:"mapping"`
+}
+
+type rewriteSchemaTestComponent struct {
+	Ref         string              `json:"$ref"`
+	Description string              `json:"description"`
+	Examples    []map[string]string `json:"examples"`
+	Default     map[string]string   `json:"default"`
+	Properties  map[string]struct {
+		Ref         string `json:"$ref"`
+		Description string `json:"description"`
+	} `json:"properties"`
+	Discriminator rewriteSchemaTestMapping `json:"discriminator"`
+	Example       rewriteSchemaTestMapping `json:"x-example"`
+}
+
 func TestDescriptionEditInputSchemasAreSelfContained(t *testing.T) {
 	proc, pool, err := descInputSchemas()
 	if err != nil {
@@ -103,22 +120,7 @@ func TestRewriteOpenAPIComponentRefsOnlyChangesRefValues(t *testing.T) {
 		t.Fatalf("rewriteOpenAPIComponentRefs() error = %v", err)
 	}
 
-	var components map[string]struct {
-		Ref         string              `json:"$ref"`
-		Description string              `json:"description"`
-		Examples    []map[string]string `json:"examples"`
-		Default     map[string]string   `json:"default"`
-		Properties  map[string]struct {
-			Ref         string `json:"$ref"`
-			Description string `json:"description"`
-		} `json:"properties"`
-		Discriminator struct {
-			Mapping map[string]string `json:"mapping"`
-		} `json:"discriminator"`
-		Example struct {
-			Mapping map[string]string `json:"mapping"`
-		} `json:"x-example"`
-	}
+	var components map[string]rewriteSchemaTestComponent
 	if err := json.Unmarshal(got, &components); err != nil {
 		t.Fatalf("decode rewritten components: %v", err)
 	}

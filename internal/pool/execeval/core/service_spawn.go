@@ -14,10 +14,10 @@ import (
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
 
-func (s *service) Spawn(ctx context.Context, spec execstep.StepSpec) (_ execroot.RootRef, err error) {
+func (s *service) Spawn(ctx context.Context, spec execstep.StepSpec) (_ execroot.RootPtr, err error) {
 	spawnSpec, ok := spec.PoolExpr.(SpawnSpec2)
 	if !ok {
-		return execroot.RootRef{}, fmt.Errorf("spawn expression has unexpected type %T", spec.PoolExpr)
+		return execroot.RootPtr{}, fmt.Errorf("spawn expression has unexpected type %T", spec.PoolExpr)
 	}
 
 	refAttr := slog.Any("ref", spec.RootRef)
@@ -33,7 +33,7 @@ func (s *service) Spawn(ctx context.Context, spec execstep.StepSpec) (_ execroot
 	})
 	if transactErr != nil {
 		s.log.Error("proc spawning failed", refAttr, slog.Any("error", transactErr))
-		return execroot.RootRef{}, transactErr
+		return execroot.RootPtr{}, transactErr
 	}
 	s.log.Debug("proc spawning succeed", refAttr, slog.Any("proc", newEval.RootRef))
 	return newEval.RootRef, nil

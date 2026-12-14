@@ -12,23 +12,23 @@ import (
 func DataFromStepRec(r commact.ActRec) ActRec {
 	switch rec := r.(type) {
 	case commact.PubRec:
-		rootRef := execrootadapter.DataFromRef(rec.RootRef)
+		rootPtr := execrootadapter.DataFromRootPtr(rec.RootPtr)
 		return ActRec{
 			CommID: identity.ConvertToString(rec.CommID),
 			ActNr:  int64(rec.ActNr),
-			ExecID: rootRef.ExecID,
-			ExecRN: rootRef.ExecRN,
+			ExecID: rootPtr.ExecID,
+			ExecRN: rootPtr.ExecRN,
 			ChnlID: identity.ConvertToString(rec.ChnlID),
 			K:      PubKind,
 			Expr:   execeval.DataFromExprRec(rec.ValExpr),
 		}
 	case commact.SubRec:
-		rootRef := execrootadapter.DataFromRef(rec.RootRef)
+		rootPtr := execrootadapter.DataFromRootPtr(rec.RootPtr)
 		return ActRec{
 			CommID: identity.ConvertToString(rec.CommID),
 			ActNr:  int64(rec.ActNr),
-			ExecID: rootRef.ExecID,
-			ExecRN: rootRef.ExecRN,
+			ExecID: rootPtr.ExecID,
+			ExecRN: rootPtr.ExecRN,
 			ChnlID: identity.ConvertToString(rec.ChnlID),
 			K:      SubKind,
 			Expr:   execeval.DataFromExprRec(rec.ContExpr),

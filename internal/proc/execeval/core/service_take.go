@@ -515,6 +515,14 @@ func (s *service) takeWith(
 			commMod.OffsetNr = option.Some(publication.GetActNr())
 		}
 		if publication == nil {
+			matches := make([]commact.MatchRec, len(termExpr.MatchExprs))
+			for i, match := range termExpr.MatchExprs {
+				key, _, keyErr := commact.PatExprContentKey(match.PatExpr)
+				if keyErr != nil {
+					return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, keyErr
+				}
+				matches[i] = commact.MatchRec{PatExpr: match.PatExpr, PatExprCK: key, ContExpr: match.ContExpr}
+			}
 			newChnlID := identity.New()
 			// регистрируем подписку последователя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
@@ -524,17 +532,7 @@ func (s *service) takeWith(
 				ContExpr: commact.CaseRec{
 					CommChnlPH: commChnl.ChnlPH,
 					ContChnlID: newChnlID,
-					MatchExprs: func() []commact.MatchRec {
-						matches := make([]commact.MatchRec, len(termExpr.MatchExprs))
-						for i, match := range termExpr.MatchExprs {
-							key, _, keyErr := commact.PatExprContentKey(match.PatExpr)
-							if keyErr != nil {
-								panic(keyErr)
-							}
-							matches[i] = commact.MatchRec{PatExpr: match.PatExpr, PatExprCK: key, ContExpr: match.ContExpr}
-						}
-						return matches
-					}(),
+					MatchExprs: matches,
 				},
 			})
 			s.log.Debug("taking half done", execAttr)

@@ -38,7 +38,7 @@ func (s *service) takeWith(
 			s.log.Error("step taking failed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, descterm.ErrMissingInCfg(termExpr.ContChnlPH)
 		}
-		commAttr := slog.Any("commRef", commChnl.CommID)
+		commAttr := slog.Any("commID", commChnl.CommID)
 		// получаем снепшот коммуникации
 		var commSnap execcomm.CommSnap
 		getErr := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -52,8 +52,8 @@ func (s *service) takeWith(
 			s.log.Error("step taking failed", execAttr, commAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
 		}
-		commMod.ProviderRootPtr.ExecID = commSnap.ProviderRootPtr.ExecID
-		commMod.ProviderRootPtr.ExecRN = commSnap.ProviderRootPtr.ExecRN
+		commMod.ProviderExecID = commSnap.ProviderExecID
+		commMod.ProviderExecRN = commSnap.ProviderExecRN
 		subscription := commSnap.NextAct()
 		if subscription != nil {
 			commMod.CommID = commSnap.CommID
@@ -127,8 +127,8 @@ func (s *service) takeWith(
 			s.log.Error("step taking failed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
 		}
-		commMod.ProviderRootPtr.ExecID = commSnap.ProviderRootPtr.ExecID
-		commMod.ProviderRootPtr.ExecRN = commSnap.ProviderRootPtr.ExecRN
+		commMod.ProviderExecID = commSnap.ProviderExecID
+		commMod.ProviderExecRN = commSnap.ProviderExecRN
 		subscription := commSnap.NextAct()
 		if subscription != nil {
 			commMod.CommID = commSnap.CommID
@@ -229,8 +229,8 @@ func (s *service) takeWith(
 			s.log.Error("step taking failed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
 		}
-		commMod.ProviderRootPtr.ExecID = commSnap.ProviderRootPtr.ExecID
-		commMod.ProviderRootPtr.ExecRN = commSnap.ProviderRootPtr.ExecRN
+		commMod.ProviderExecID = commSnap.ProviderExecID
+		commMod.ProviderExecRN = commSnap.ProviderExecRN
 		subscription := commSnap.NextAct()
 		if subscription != nil {
 			commMod.CommID = commSnap.CommID
@@ -330,8 +330,8 @@ func (s *service) takeWith(
 			s.log.Error("step taking failed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
 		}
-		commMod.ProviderRootPtr.ExecID = commSnap.ProviderRootPtr.ExecID
-		commMod.ProviderRootPtr.ExecRN = commSnap.ProviderRootPtr.ExecRN
+		commMod.ProviderExecID = commSnap.ProviderExecID
+		commMod.ProviderExecRN = commSnap.ProviderExecRN
 		publication := commSnap.NextAct()
 		if publication != nil {
 			commMod.CommID = commSnap.CommID
@@ -428,8 +428,8 @@ func (s *service) takeWith(
 			s.log.Error("step taking failed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
 		}
-		commMod.ProviderRootPtr.ExecID = commSnap.ProviderRootPtr.ExecID
-		commMod.ProviderRootPtr.ExecRN = commSnap.ProviderRootPtr.ExecRN
+		commMod.ProviderExecID = commSnap.ProviderExecID
+		commMod.ProviderExecRN = commSnap.ProviderExecRN
 		subscription := commSnap.NextAct()
 		if subscription == nil {
 			newChnlID := identity.New()
@@ -512,8 +512,8 @@ func (s *service) takeWith(
 			s.log.Error("step taking failed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
 		}
-		commMod.ProviderRootPtr.ExecID = caseCommSnap.ProviderRootPtr.ExecID
-		commMod.ProviderRootPtr.ExecRN = caseCommSnap.ProviderRootPtr.ExecRN
+		commMod.ProviderExecID = caseCommSnap.ProviderExecID
+		commMod.ProviderExecRN = caseCommSnap.ProviderExecRN
 		publication := caseCommSnap.NextAct()
 		if publication != nil {
 			commMod.CommID = caseCommSnap.CommID
@@ -602,8 +602,8 @@ func (s *service) takeWith(
 			s.log.Error("step taking failed", execAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, getErr
 		}
-		commMod.ProviderRootPtr.ExecID = fwdCommSnap.ProviderRootPtr.ExecID
-		commMod.ProviderRootPtr.ExecRN = fwdCommSnap.ProviderRootPtr.ExecRN
+		commMod.ProviderExecID = fwdCommSnap.ProviderExecID
+		commMod.ProviderExecRN = fwdCommSnap.ProviderExecRN
 		act := fwdCommSnap.NextAct()
 		if act != nil {
 			commMod.CommID = fwdCommSnap.CommID

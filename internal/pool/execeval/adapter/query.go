@@ -15,7 +15,7 @@ VALUES ($1, $2, $3)
 INSERT INTO pool_impl_binds (impl_qn, impl_id, kind)
 VALUES ($1, $2, 0)
 `
-	selectSnapByRef = `
+	selectSnapByRootPtr = `
 WITH struct_vars AS (
     SELECT var.exec_id, var.exec_rn, var.comm_id, var.chnl_id, var.chnl_ph, var.expr_ck, var.side
     FROM pool_struct_vars var WHERE exec_id = $1
@@ -43,7 +43,7 @@ WHERE bind.impl_qn = $1
 ORDER BY struct_var.exec_rn DESC, linear_var.exec_rn DESC
 LIMIT 1
 `
-	selectExecRefsByTermID = `
+	selectExecRootPtrsByTermID = `
 SELECT exec.exec_id, exec.exec_rn
 FROM pool_desc_binds AS term
 JOIN pool_impl_binds AS impl ON impl.impl_qn = term.bind_qn

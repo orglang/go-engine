@@ -398,6 +398,10 @@ func (s *service) takeWith(
 			panic(commact.ErrRecTypeUnexpected(sending.ValExpr))
 		}
 	case commact.DataSpec:
+		dataExprCK, _, keyErr := commact.DataExprContentKey(termExpr.DataExpr)
+		if keyErr != nil {
+			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, keyErr
+		}
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			err := descterm.ErrMissingInCfg(termExpr.CommChnlPH)
@@ -445,7 +449,7 @@ func (s *service) takeWith(
 				ValExpr: commact.DataRec{
 					CommChnlPH: commChnl.ChnlPH,
 					ContChnlID: newChnlID,
-					DataExprCK: termExpr.DataExprCK,
+					DataExprCK: dataExprCK,
 					DataExpr:   termExpr.DataExpr,
 				},
 			})
@@ -477,7 +481,7 @@ func (s *service) takeWith(
 				ExprCK: nextExprCK,
 			})
 			for _, match := range contExpr.MatchExprs {
-				if match.PatExprCK == termExpr.DataExprCK {
+				if match.PatExprCK == dataExprCK {
 					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: following.RootRef, ProcExpr: match.ContExpr})
 					break
 				}

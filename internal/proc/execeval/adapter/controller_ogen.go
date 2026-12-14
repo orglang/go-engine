@@ -43,7 +43,7 @@ func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi
 		h.log.Error("process execution identity conversion failed", slog.Any("id", params.ID), slog.Any("error", err))
 		return nil, err
 	}
-	ref := execroot.RootRef{ExecID: execID}
+	ref := execroot.RootPtr{ExecID: execID}
 	if params.Rn.Set {
 		ref.ExecRN = seqnum.ConvertFromInt(int64(params.Rn.Value))
 	}
@@ -74,7 +74,7 @@ func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.
 		return err
 	}
 	spec := execstep.StepSpec{
-		RootRef:  execroot.RootRef{ExecID: execID},
+		RootRef:  execroot.RootPtr{ExecID: execID},
 		ProcExpr: expr,
 	}
 	if err := h.api.Take(ctx, spec); err != nil {

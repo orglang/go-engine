@@ -445,6 +445,7 @@ func (s *service) takeWith(
 				ValExpr: commact.DataRec{
 					CommChnlPH: commChnl.ChnlPH,
 					ContChnlID: newChnlID,
+					DataExprCK: termExpr.DataExprCK,
 					DataExpr:   termExpr.DataExpr,
 				},
 			})
@@ -523,7 +524,17 @@ func (s *service) takeWith(
 				ContExpr: commact.CaseRec{
 					CommChnlPH: commChnl.ChnlPH,
 					ContChnlID: newChnlID,
-					MatchExprs: termExpr.MatchExprs,
+					MatchExprs: func() []commact.MatchRec {
+						matches := make([]commact.MatchRec, len(termExpr.MatchExprs))
+						for i, match := range termExpr.MatchExprs {
+							key, _, keyErr := commact.PatExprContentKey(match.PatExpr)
+							if keyErr != nil {
+								panic(keyErr)
+							}
+							matches[i] = commact.MatchRec{PatExpr: match.PatExpr, PatExprCK: key, ContExpr: match.ContExpr}
+						}
+						return matches
+					}(),
 				},
 			})
 			s.log.Debug("taking half done", execAttr)

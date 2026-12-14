@@ -14,7 +14,7 @@ import (
 var (
 	// goverter:map ExecID ExecID
 	// goverter:map ExecRN ExecRN
-	DataToRootRef func(ActRec) (execroot.RootRef, error)
+	DataToRootRef func(ActRec) (execroot.RootPtr, error)
 	// goverter:map . RootRef
 	// goverter:map Expr ValExpr
 	DataToPubRec func(ActRec) (commact.PubRec, error)

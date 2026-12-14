@@ -8,8 +8,3 @@ model RootPtr {
   exec_rn: Any.Revnum;
 }
 
-/** Qualified Execution name and expected revision supplied by a caller. */
-model ExecRef {
-  exec_qn: Any.Uniqsym;
-  exec_rn: Any.Revnum;
-}

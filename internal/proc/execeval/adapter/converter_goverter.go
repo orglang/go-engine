@@ -17,5 +17,5 @@ var (
 	// goverter:ignore TermQN
 	DataFromEvalRec func(execeval.EvalRec) EvalRec
 	// goverter:ignore ExecRN
-	dataToRootRef func(EvalRec) (execroot.RootRef, error)
+	dataToRootRef func(EvalRec) (execroot.RootPtr, error)
 )

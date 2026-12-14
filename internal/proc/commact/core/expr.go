@@ -43,7 +43,7 @@ func (s RecvSpec) Via() symbol.ADT { return s.CommChnlPH }
 
 type DataSpec struct {
 	CommChnlPH symbol.ADT
-	DataExpr    symbol.ADT
+	DataExpr   symbol.ADT
 	ContExpr   ExprSpec
 }
 
@@ -171,7 +171,7 @@ type DataRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
 	DataExprCK contkey.ADT
-	DataExpr    symbol.ADT
+	DataExpr   symbol.ADT
 }
 
 func (r DataRec) Via() symbol.ADT { return r.CommChnlPH }

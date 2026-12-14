@@ -1724,6 +1724,19 @@ components:
       properties:
         cont_ph:
           $ref: '#/components/schemas/Any.Symbol'
+    Proc.Desc.Term.DataSpec:
+      type: object
+      required:
+        - comm_ph
+        - data_expr
+        - cont_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        data_expr:
+          $ref: '#/components/schemas/Any.Data.ExprSpec'
+        cont_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
     Proc.Desc.Term.DetachSpec:
       type: object
       required:
@@ -1738,7 +1751,7 @@ components:
         - $ref: '#/components/schemas/Proc.Desc.Term.WaitSpec'
         - $ref: '#/components/schemas/Proc.Desc.Term.SendSpec'
         - $ref: '#/components/schemas/Proc.Desc.Term.RecvSpec'
-        - $ref: '#/components/schemas/Proc.Desc.Term.LabSpec'
+        - $ref: '#/components/schemas/Proc.Desc.Term.DataSpec'
         - $ref: '#/components/schemas/Proc.Desc.Term.CaseSpec'
         - $ref: '#/components/schemas/Proc.Desc.Term.LinkSpec'
         - $ref: '#/components/schemas/Proc.Desc.Term.FwdSpec'
@@ -1755,7 +1768,7 @@ components:
           wait: '#/components/schemas/Proc.Desc.Term.WaitSpec'
           send: '#/components/schemas/Proc.Desc.Term.SendSpec'
           recv: '#/components/schemas/Proc.Desc.Term.RecvSpec'
-          lab: '#/components/schemas/Proc.Desc.Term.LabSpec'
+          data: '#/components/schemas/Proc.Desc.Term.DataSpec'
           case: '#/components/schemas/Proc.Desc.Term.CaseSpec'
           link: '#/components/schemas/Proc.Desc.Term.LinkSpec'
           fwd: '#/components/schemas/Proc.Desc.Term.FwdSpec'
@@ -1776,19 +1789,6 @@ components:
           $ref: '#/components/schemas/Any.Symbol'
         cont_ph:
           $ref: '#/components/schemas/Any.Symbol'
-    Proc.Desc.Term.LabSpec:
-      type: object
-      required:
-        - comm_ph
-        - val_expr
-        - cont_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        val_expr:
-          $ref: '#/components/schemas/Any.Data.ExprSpec'
-        cont_expr:
-          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
     Proc.Desc.Term.LinkSpec:
       type: object
       required:
@@ -2019,6 +2019,16 @@ components:
       properties:
         comm_ph:
           $ref: '#/components/schemas/Any.Symbol'
+    Proc.Exec.Term.DataSpec:
+      type: object
+      required:
+        - comm_ph
+        - data_expr
+      properties:
+        comm_ph:
+          $ref: '#/components/schemas/Any.Symbol'
+        data_expr:
+          $ref: '#/components/schemas/Any.Data.ExprSpec'
     Proc.Exec.Term.ExprSpec:
       type: object
       oneOf:
@@ -2026,7 +2036,7 @@ components:
         - $ref: '#/components/schemas/Proc.Exec.Term.WaitSpec'
         - $ref: '#/components/schemas/Proc.Exec.Term.SendSpec'
         - $ref: '#/components/schemas/Proc.Exec.Term.RecvSpec'
-        - $ref: '#/components/schemas/Proc.Exec.Term.LabSpec'
+        - $ref: '#/components/schemas/Proc.Exec.Term.DataSpec'
         - $ref: '#/components/schemas/Proc.Exec.Term.CaseSpec'
         - $ref: '#/components/schemas/Proc.Exec.Term.LinkSpec'
         - $ref: '#/components/schemas/Proc.Exec.Term.FwdSpec'
@@ -2038,7 +2048,7 @@ components:
           wait: '#/components/schemas/Proc.Exec.Term.WaitSpec'
           send: '#/components/schemas/Proc.Exec.Term.SendSpec'
           recv: '#/components/schemas/Proc.Exec.Term.RecvSpec'
-          lab: '#/components/schemas/Proc.Exec.Term.LabSpec'
+          data: '#/components/schemas/Proc.Exec.Term.DataSpec'
           case: '#/components/schemas/Proc.Exec.Term.CaseSpec'
           link: '#/components/schemas/Proc.Exec.Term.LinkSpec'
           fwd: '#/components/schemas/Proc.Exec.Term.FwdSpec'
@@ -2054,16 +2064,6 @@ components:
           $ref: '#/components/schemas/Any.Symbol'
         cont_ph:
           $ref: '#/components/schemas/Any.Symbol'
-    Proc.Exec.Term.LabSpec:
-      type: object
-      required:
-        - comm_ph
-        - val_expr
-      properties:
-        comm_ph:
-          $ref: '#/components/schemas/Any.Symbol'
-        val_expr:
-          $ref: '#/components/schemas/Any.Data.ExprSpec'
     Proc.Exec.Term.LinkSpec:
       type: object
       required:

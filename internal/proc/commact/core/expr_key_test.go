@@ -13,12 +13,12 @@ func TestExprContentKeyIncludesLabContinuation(t *testing.T) {
 	label := symbol.New("accepted")
 	base := DataSpec{
 		CommChnlPH: symbol.New("conn"),
-		DataExpr:    label,
+		DataExpr:   label,
 		ContExpr:   CloseSpec{ContChnlPH: symbol.New("left")},
 	}
 	changed := DataSpec{
 		CommChnlPH: base.CommChnlPH,
-		DataExpr:    label,
+		DataExpr:   label,
 		ContExpr:   CloseSpec{ContChnlPH: symbol.New("right")},
 	}
 
@@ -35,7 +35,7 @@ func TestExprContentKeyIncludesLabContinuation(t *testing.T) {
 	}
 	changedValue := DataSpec{
 		CommChnlPH: base.CommChnlPH,
-		DataExpr:    symbol.New("rejected"),
+		DataExpr:   symbol.New("rejected"),
 		ContExpr:   base.ContExpr,
 	}
 	changedValueKey, _, err := ExprContentKey(changedValue)

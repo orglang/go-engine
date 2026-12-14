@@ -3182,6 +3182,59 @@ func (s *ProcDescTermCloseSpec) Validate() error {
 	return nil
 }
 
+func (s *ProcDescTermDataSpec) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.CommPh.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "comm_ph",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.DataExpr.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "data_expr",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.ContExpr == nil {
+			return errors.New("nil is invalid value")
+		}
+		if err := func() error {
+			if err := s.ContExpr.Validate(); err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrap(err, "pointer")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "cont_expr",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
 func (s *ProcDescTermDetachSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -3250,8 +3303,8 @@ func (s ProcDescTermExprSpecSum) Validate() error {
 			return err
 		}
 		return nil
-	case ProcDescTermLabSpecProcDescTermExprSpecSum:
-		if err := s.ProcDescTermLabSpec.Validate(); err != nil {
+	case ProcDescTermDataSpecProcDescTermExprSpecSum:
+		if err := s.ProcDescTermDataSpec.Validate(); err != nil {
 			return err
 		}
 		return nil
@@ -3330,59 +3383,6 @@ func (s *ProcDescTermFwdSpec) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "cont_ph",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s *ProcDescTermLabSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CommPh.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "comm_ph",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.ValExpr.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "val_expr",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if s.ContExpr == nil {
-			return errors.New("nil is invalid value")
-		}
-		if err := func() error {
-			if err := s.ContExpr.Validate(); err != nil {
-				return err
-			}
-			return nil
-		}(); err != nil {
-			return errors.Wrap(err, "pointer")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "cont_expr",
 			Error: err,
 		})
 	}
@@ -4312,6 +4312,40 @@ func (s *ProcExecTermCloseSpec) Validate() error {
 	return nil
 }
 
+func (s *ProcExecTermDataSpec) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.CommPh.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "comm_ph",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.DataExpr.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "data_expr",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
 func (s *ProcExecTermExprSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -4357,8 +4391,8 @@ func (s ProcExecTermExprSpecSum) Validate() error {
 			return err
 		}
 		return nil
-	case ProcExecTermLabSpecProcExecTermExprSpecSum:
-		if err := s.ProcExecTermLabSpec.Validate(); err != nil {
+	case ProcExecTermDataSpecProcExecTermExprSpecSum:
+		if err := s.ProcExecTermDataSpec.Validate(); err != nil {
 			return err
 		}
 		return nil
@@ -4412,40 +4446,6 @@ func (s *ProcExecTermFwdSpec) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "cont_ph",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s *ProcExecTermLabSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CommPh.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "comm_ph",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.ValExpr.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "val_expr",
 			Error: err,
 		})
 	}

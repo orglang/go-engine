@@ -15,28 +15,28 @@ import (
 )
 
 type processExecAPIStub struct {
-	ref       execroot.RootRef
+	ref       execroot.RootPtr
 	snap      execeval.EvalVarsSnap
 	err       error
-	listRefs  []execroot.RootRef
+	listRefs  []execroot.RootPtr
 	listCalls int
 }
 
 func (s *processExecAPIStub) Take(context.Context, execstep.StepSpec) error { return nil }
 
-func (s *processExecAPIStub) ListExecutions(context.Context, identity.ADT) ([]execroot.RootRef, error) {
+func (s *processExecAPIStub) ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error) {
 	s.listCalls++
 	return s.listRefs, nil
 }
 
-func (s *processExecAPIStub) RetrieveSnap(_ context.Context, ref execroot.RootRef) (execeval.EvalVarsSnap, error) {
+func (s *processExecAPIStub) RetrieveSnap(_ context.Context, ref execroot.RootPtr) (execeval.EvalVarsSnap, error) {
 	s.ref = ref
 	return s.snap, s.err
 }
 
 func TestListProcessExecutions(t *testing.T) {
 	termID, execID := identity.New(), identity.New()
-	api := &processExecAPIStub{listRefs: []execroot.RootRef{{ExecID: execID, ExecRN: 9}}}
+	api := &processExecAPIStub{listRefs: []execroot.RootPtr{{ExecID: execID, ExecRN: 9}}}
 	h := newControllerOgen(api, testLogger())
 
 	got, err := h.ListProcessExecutions(context.Background(), ogenapi.ListProcessExecutionsParams{ID: idString(termID)})
@@ -65,7 +65,7 @@ func TestListProcessExecutionsRejectsInvalidIdentity(t *testing.T) {
 func TestGetProcessExecution(t *testing.T) {
 	id := identity.New()
 	api := &processExecAPIStub{
-		snap: execeval.EvalVarsSnap{RootRef: execroot.RootRef{ExecID: id}},
+		snap: execeval.EvalVarsSnap{RootRef: execroot.RootPtr{ExecID: id}},
 	}
 	h := newControllerOgen(api, testLogger())
 

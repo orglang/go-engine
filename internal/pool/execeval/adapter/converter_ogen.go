@@ -29,7 +29,7 @@ func poolStepSpecFromOgen(dto *ogenapi.PoolExecStepSpec) (execstep.StepSpec, err
 	if err != nil {
 		return execstep.StepSpec{}, err
 	}
-	return execstep.StepSpec{RootRef: execroot.RootRef{ExecID: id, ExecRN: seqnum.ADT(dto.RootRef.ExecRn)}, PoolExpr: expr}, nil
+	return execstep.StepSpec{RootRef: execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(dto.RootRef.ExecRn)}, PoolExpr: expr}, nil
 }
 
 func poolTermExprFromOgen(dto *ogenapi.PoolExecTermExprSpec) (execeval.ExprSpec, error) {
@@ -103,13 +103,13 @@ func poolTermExprFromOgen(dto *ogenapi.PoolExecTermExprSpec) (execeval.ExprSpec,
 		if e != nil {
 			return nil, e
 		}
-		refs := make([]execroot.RootRef, len(v.ProcExecRefs))
+		refs := make([]execroot.RootPtr, len(v.ProcExecRefs))
 		for i, item := range v.ProcExecRefs {
 			id, err := identity.ConvertFromString(string(item.ExecID))
 			if err != nil {
 				return nil, fmt.Errorf("proc_exec_refs[%d]: %w", i, err)
 			}
-			refs[i] = execroot.RootRef{ExecID: id, ExecRN: seqnum.ADT(item.ExecRn)}
+			refs[i] = execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(item.ExecRn)}
 		}
 		return execeval.SpawnSpec2{ProcTermID: termID, ProcTermRN: seqnum.ADT(v.ProcDescPtr.DescRn), ProcExecRefs: refs}, nil
 	default:

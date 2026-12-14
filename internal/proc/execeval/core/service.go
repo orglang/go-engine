@@ -46,25 +46,25 @@ func NewService(execEvalRepo Repo, commRepo execcomm.Repo, termRepo descterm.Ter
 }
 func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootPtr) (EvalVarsSnap, error) {
 	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalSnap, error) {
-		return s.execEvalRepo.GetSnapByRef(txCtx, conn, ref)
+		return s.execEvalRepo.GetSnapByRootPtr(txCtx, conn, ref)
 	})
 	if err != nil {
 		return EvalVarsSnap{}, err
 	}
 	return EvalVarsSnap{
-		RootRef:    rec.RootRef,
+		RootPtr:    rec.RootPtr,
 		LinearVars: execvar.IndexValuesByKey(ChnlPH, rec.LinearVars),
 	}, nil
 }
 func ErrMissingChnl(want symbol.ADT) error { return fmt.Errorf("channel missing in cfg: %v", want) }
 
 func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) {
-	execAttr := slog.Any("proc", spec.RootRef)
+	execAttr := slog.Any("proc", spec.RootPtr)
 	s.log.Debug("step taking started", execAttr, slog.Any("expr", spec.ProcExpr))
-	execRef := spec.RootRef
+	execPtr := spec.RootPtr
 	exprSpec := spec.ProcExpr
 	for exprSpec != nil {
-		evalSnap, getErr1 := s.RetrieveSnap(ctx, execRef)
+		evalSnap, getErr1 := s.RetrieveSnap(ctx, execPtr)
 		if getErr1 != nil {
 			s.log.Error("step taking failed", execAttr)
 			return getErr1
@@ -146,13 +146,13 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			return e
 		}
 		if len(result.Communication.Acts) > 0 || (result.Communication.OffsetNr != nil && !result.Communication.OffsetNr.IsEmpty()) {
-			providerExecRef := execroot.RootPtr{ExecID: result.Communication.ProviderExecID, ExecRN: result.Communication.ProviderExecRN}
-			if providerExecRef.ExecID == evalSnap.RootRef.ExecID {
-				if providerExecRef.ExecRN != evalSnap.RootRef.ExecRN {
-					return fmt.Errorf("provider execution root snapshot changed: expected revision %v, got %v", providerExecRef.ExecRN, evalSnap.RootRef.ExecRN)
+			providerRootPtr := execroot.RootPtr{ExecID: result.Communication.ProviderExecID, ExecRN: result.Communication.ProviderExecRN}
+			if providerRootPtr.ExecID == evalSnap.RootPtr.ExecID {
+				if providerRootPtr.ExecRN != evalSnap.RootPtr.ExecRN {
+					return fmt.Errorf("provider execution root snapshot changed: expected revision %v, got %v", providerRootPtr.ExecRN, evalSnap.RootPtr.ExecRN)
 				}
 			} else {
-				result.Mod.ExecRootRefs = append(result.Mod.ExecRootRefs, providerExecRef)
+				result.Mod.ExecRootPtrs = append(result.Mod.ExecRootPtrs, providerRootPtr)
 			}
 		}
 		err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -174,7 +174,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 		}
 		if len(result.Effects.Steps) > 0 {
 			next := result.Effects.Steps[len(result.Effects.Steps)-1]
-			execRef = next.RootRef
+			execPtr = next.RootPtr
 			exprSpec = next.ProcExpr
 		} else {
 			exprSpec = nil

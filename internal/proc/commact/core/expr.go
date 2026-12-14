@@ -44,6 +44,7 @@ func (s RecvSpec) Via() symbol.ADT { return s.CommChnlPH }
 type DataSpec struct {
 	CommChnlPH symbol.ADT
 	DataExpr   symbol.ADT
+	DataExprCK contkey.ADT
 	ContExpr   ExprSpec
 }
 
@@ -178,10 +179,16 @@ func (r DataRec) Via() symbol.ADT { return r.CommChnlPH }
 
 func (DataRec) IsExprRec() {}
 
+type MatchRec struct {
+	PatExpr   symbol.ADT
+	PatExprCK contkey.ADT
+	ContExpr  ExprSpec
+}
+
 type CaseRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
-	MatchExprs []MatchSpec
+	MatchExprs []MatchRec
 }
 
 func (r CaseRec) Via() symbol.ADT { return r.CommChnlPH }

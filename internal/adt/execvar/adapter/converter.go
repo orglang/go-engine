@@ -193,12 +193,12 @@ func DataToLinearRecs(dtos []VarRec) ([]execvar.LinearRec, error) {
 	return recs, nil
 }
 
-func dataToRootRef(dto VarRec) (execroot.RootRef, error) {
+func dataToRootRef(dto VarRec) (execroot.RootPtr, error) {
 	execID, err := identityadapter.ConvertFromNullString(dto.ExecID)
 	if err != nil {
-		return execroot.RootRef{}, err
+		return execroot.RootPtr{}, err
 	}
-	return execroot.RootRef{
+	return execroot.RootPtr{
 		ExecID: execID,
 		ExecRN: seqnumadapter.ConvertFromNullInt(dto.ExecRN),
 	}, nil

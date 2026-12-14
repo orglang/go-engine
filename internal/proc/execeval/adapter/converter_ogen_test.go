@@ -6,6 +6,7 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	commact "orglang/go-engine/internal/proc/commact/core"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
 func TestProcessExprFromOgenNestedWait(t *testing.T) {
@@ -24,16 +25,16 @@ func TestProcessExprFromOgenNestedWait(t *testing.T) {
 	if err != nil {
 		t.Fatalf("processExprFromOgen() error = %v", err)
 	}
-	wait, ok := got.(commact.WaitSpec)
+	wait, ok := got.(descterm.ExprWaitSpec)
 	if !ok {
-		t.Fatalf("processExprFromOgen() type = %T, want commact.WaitSpec", got)
+		t.Fatalf("processExprFromOgen() type = %T, want descterm.ExprWaitSpec", got)
 	}
 	if wait.ContChnlPH != "next" {
 		t.Fatalf("wait channel = %q, want next", wait.ContChnlPH)
 	}
-	closeSpec, ok := wait.ContExpr.(commact.CloseSpec)
+	closeSpec, ok := wait.ContExpr.(descterm.ExprCloseSpec)
 	if !ok {
-		t.Fatalf("continuation type = %T, want commact.CloseSpec", wait.ContExpr)
+		t.Fatalf("continuation type = %T, want descterm.ExprCloseSpec", wait.ContExpr)
 	}
 	if closeSpec.ContChnlPH != "done" {
 		t.Fatalf("close channel = %q, want done", closeSpec.ContChnlPH)
@@ -56,9 +57,9 @@ func TestProcessExprFromOgenLinkUsesSymbolFields(t *testing.T) {
 	if err != nil {
 		t.Fatalf("processExprFromOgen() error = %v", err)
 	}
-	link, ok := got.(commact.LinkSpec)
+	link, ok := got.(descterm.ExprLinkSpec)
 	if !ok {
-		t.Fatalf("processExprFromOgen() type = %T, want commact.LinkSpec", got)
+		t.Fatalf("processExprFromOgen() type = %T, want descterm.ExprLinkSpec", got)
 	}
 	if link.X != x || len(link.Ys) != 1 || link.Ys[0] != y {
 		t.Fatalf("unexpected link identities: %#v", link)
@@ -76,8 +77,8 @@ func TestProcessExprFromOgenLinkAcceptsSymbolFields(t *testing.T) {
 	if err != nil {
 		t.Fatalf("processExprFromOgen() error = %v", err)
 	}
-	if _, ok := got.(commact.LinkSpec); !ok {
-		t.Fatalf("processExprFromOgen() type = %T, want commact.LinkSpec", got)
+	if _, ok := got.(descterm.ExprLinkSpec); !ok {
+		t.Fatalf("processExprFromOgen() type = %T, want descterm.ExprLinkSpec", got)
 	}
 }
 
@@ -103,9 +104,9 @@ func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
 	if err != nil {
 		t.Fatalf("processExprFromOgen() error = %v", err)
 	}
-	caseSpec, ok := got.(commact.CaseSpec)
+	caseSpec, ok := got.(descterm.ExprCaseSpec)
 	if !ok {
-		t.Fatalf("processExprFromOgen() type = %T, want commact.CaseSpec", got)
+		t.Fatalf("processExprFromOgen() type = %T, want descterm.ExprCaseSpec", got)
 	}
 	if caseSpec.CommChnlPH != "choice" {
 		t.Fatalf("case channel = %q, want choice", caseSpec.CommChnlPH)
@@ -118,9 +119,9 @@ func TestProcessExprFromOgenCaseUsesContinuationExpressions(t *testing.T) {
 		if !ok {
 			t.Fatalf("unexpected continuation expression %q", label)
 		}
-		closeSpec, ok := branch.(commact.CloseSpec)
+		closeSpec, ok := branch.(descterm.ExprCloseSpec)
 		if !ok {
-			t.Fatalf("continuation %q type = %T, want commact.CloseSpec", label, branch)
+			t.Fatalf("continuation %q type = %T, want descterm.ExprCloseSpec", label, branch)
 		}
 		if closeSpec.ContChnlPH != symbol.ADT(channel) {
 			t.Fatalf("continuation %q channel = %q, want %q", label, closeSpec.ContChnlPH, channel)

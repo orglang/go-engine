@@ -7,6 +7,6 @@ type ExprSpec interface {
 }
 
 type StepSpec struct {
-	RootRef  execroot.RootRef
+	RootRef  execroot.RootPtr
 	PoolExpr ExprSpec
 }

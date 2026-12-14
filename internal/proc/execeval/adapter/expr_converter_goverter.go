@@ -9,6 +9,6 @@ import (
 // goverter:extend Data.*
 // goverter:extend data.*
 var (
-	DataToExprRecs    func([]ExprRec) ([]commact.ExprRec, error)
-	DataFromExprRecs  func([]commact.ExprRec) ([]ExprRec, error)
+	DataToExprRecs   func([]ExprRec) ([]commact.ExprRec, error)
+	DataFromExprRecs func([]commact.ExprRec) ([]ExprRec, error)
 )

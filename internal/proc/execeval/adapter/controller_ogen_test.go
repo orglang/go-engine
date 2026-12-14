@@ -15,7 +15,7 @@ import (
 )
 
 type processExecAPIStub struct {
-	rootPtr       execroot.RootPtr
+	rootPtr   execroot.RootPtr
 	snap      execeval.EvalVarsSnap
 	err       error
 	listRefs  []execroot.RootPtr

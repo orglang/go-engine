@@ -46,6 +46,6 @@ var (
 	// goverter:autoMap RootPtr
 	DataFromEvalSnap2 func(execeval.EvalSnap2) EvalSnap2
 
-	DataToRootPtrMap  func(map[uniqsym.ADT]EvalSnap2) (map[uniqsym.ADT]execeval.EvalSnap2, error)
-	DataToSnapMap func(map[uniqsym.ADT]EvalSnap1) (map[uniqsym.ADT]execeval.EvalSnap1, error)
+	DataToRootPtrMap func(map[uniqsym.ADT]EvalSnap2) (map[uniqsym.ADT]execeval.EvalSnap2, error)
+	DataToSnapMap    func(map[uniqsym.ADT]EvalSnap1) (map[uniqsym.ADT]execeval.EvalSnap1, error)
 )

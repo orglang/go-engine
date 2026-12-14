@@ -56,16 +56,16 @@ func init() {
 func init() {
 	DataFromEvalRec = func(source core1.EvalRec) EvalRec {
 		var adapterEvalRec EvalRec
-		adapterEvalRec.ExecID = core2.ConvertToString(source.RootRef.ExecID)
-		adapterEvalRec.ExecRN = int64(source.RootRef.ExecRN)
+		adapterEvalRec.ExecID = core2.ConvertToString(source.RootPtr.ExecID)
+		adapterEvalRec.ExecRN = int64(source.RootPtr.ExecRN)
 		adapterEvalRec.TermQN = uniqsym.ConvertToString(source.TermQN)
 		adapterEvalRec.LiabMode = int16(source.LiabMode)
 		return adapterEvalRec
 	}
 	DataFromEvalSnap2 = func(source core1.EvalSnap2) EvalSnap2 {
 		var adapterEvalSnap2 EvalSnap2
-		adapterEvalSnap2.ExecID = core2.ConvertToString(source.RootRef.ExecID)
-		adapterEvalSnap2.ExecRN = int64(source.RootRef.ExecRN)
+		adapterEvalSnap2.ExecID = core2.ConvertToString(source.RootPtr.ExecID)
+		adapterEvalSnap2.ExecRN = int64(source.RootPtr.ExecRN)
 		adapterEvalSnap2.LiabMode = int16(source.LiabMode)
 		adapterEvalSnap2.StructVars = adapter.DataFromStructRecs(source.StructVars)
 		adapterEvalSnap2.LinearVars = adapter.DataFromLinearRecs(source.LinearVars)
@@ -73,11 +73,11 @@ func init() {
 	}
 	DataToEvalRec = func(source EvalRec) (core1.EvalRec, error) {
 		var coreEvalRec core1.EvalRec
-		coreRootRef, err := adapterEvalRecToCoreRootRef(source)
+		coreRootPtr, err := adapterEvalRecToCoreRootPtr(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.RootRef = coreRootRef
+		coreEvalRec.RootPtr = coreRootPtr
 		uniqsymADT, err := uniqsym.ConvertFromString(source.TermQN)
 		if err != nil {
 			return coreEvalRec, err
@@ -88,11 +88,11 @@ func init() {
 	}
 	DataToEvalSnap2 = func(source EvalSnap2) (core1.EvalSnap2, error) {
 		var coreEvalSnap2 core1.EvalSnap2
-		coreRootRef, err := adapterEvalSnap2ToCoreRootRef(source)
+		coreRootPtr, err := adapterEvalSnap2ToCoreRootPtr(source)
 		if err != nil {
 			return coreEvalSnap2, err
 		}
-		coreEvalSnap2.RootRef = coreRootRef
+		coreEvalSnap2.RootPtr = coreRootPtr
 		coreEvalSnap2.LiabMode = core.Mode(source.LiabMode)
 		coreStructRecList, err := adapter.DataToStructRecs(source.StructVars)
 		if err != nil {
@@ -106,7 +106,7 @@ func init() {
 		coreEvalSnap2.LinearVars = coreLinearRecList
 		return coreEvalSnap2, nil
 	}
-	DataToRefMap = func(source map[uniqsym.ADT]EvalSnap2) (map[uniqsym.ADT]core1.EvalSnap2, error) {
+	DataToRootPtrMap = func(source map[uniqsym.ADT]EvalSnap2) (map[uniqsym.ADT]core1.EvalSnap2, error) {
 		var mapUniqsymADTCoreEvalSnap2 map[uniqsym.ADT]core1.EvalSnap2
 		if source != nil {
 			mapUniqsymADTCoreEvalSnap2 = make(map[uniqsym.ADT]core1.EvalSnap2, len(source))
@@ -135,23 +135,23 @@ func init() {
 		return mapUniqsymADTCoreEvalSnap1, nil
 	}
 }
-func adapterEvalRecToCoreRootRef(source EvalRec) (core3.RootRef, error) {
-	var coreRootRef core3.RootRef
+func adapterEvalRecToCoreRootPtr(source EvalRec) (core3.RootPtr, error) {
+	var coreRootPtr core3.RootPtr
 	coreADT, err := core2.ConvertFromString(source.ExecID)
 	if err != nil {
-		return coreRootRef, err
+		return coreRootPtr, err
 	}
-	coreRootRef.ExecID = coreADT
-	coreRootRef.ExecRN = core4.ADT(source.ExecRN)
-	return coreRootRef, nil
+	coreRootPtr.ExecID = coreADT
+	coreRootPtr.ExecRN = core4.ADT(source.ExecRN)
+	return coreRootPtr, nil
 }
-func adapterEvalSnap2ToCoreRootRef(source EvalSnap2) (core3.RootRef, error) {
-	var coreRootRef core3.RootRef
+func adapterEvalSnap2ToCoreRootPtr(source EvalSnap2) (core3.RootPtr, error) {
+	var coreRootPtr core3.RootPtr
 	coreADT, err := core2.ConvertFromString(source.ExecID)
 	if err != nil {
-		return coreRootRef, err
+		return coreRootPtr, err
 	}
-	coreRootRef.ExecID = coreADT
-	coreRootRef.ExecRN = core4.ADT(source.ExecRN)
-	return coreRootRef, nil
+	coreRootPtr.ExecID = coreADT
+	coreRootPtr.ExecRN = core4.ADT(source.ExecRN)
+	return coreRootPtr, nil
 }

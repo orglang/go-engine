@@ -23,4 +23,3 @@ type RootRef struct {
 func New() RootPtr {
 	return RootPtr{ExecID: identity.New(), ExecRN: seqnum.New()}
 }
-

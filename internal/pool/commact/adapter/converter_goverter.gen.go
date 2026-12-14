@@ -20,11 +20,11 @@ func init() {
 		}
 		corePubRec.CommID = coreADT
 		corePubRec.ActNr = core2.ConvertFromInt(source.ActNr)
-		coreRootRef, err := DataToRootRef(source)
+		coreRootPtr, err := DataToRootPtr(source)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.RootRef = coreRootRef
+		corePubRec.RootPtr = coreRootPtr
 		coreADT2, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return corePubRec, err
@@ -37,15 +37,15 @@ func init() {
 		corePubRec.ValExpr = coreExprRec
 		return corePubRec, nil
 	}
-	DataToRootRef = func(source ActRec) (core3.RootRef, error) {
-		var coreRootRef core3.RootRef
+	DataToRootPtr = func(source ActRec) (core3.RootPtr, error) {
+		var coreRootPtr core3.RootPtr
 		coreADT, err := core1.ConvertFromString(source.ExecID)
 		if err != nil {
-			return coreRootRef, err
+			return coreRootPtr, err
 		}
-		coreRootRef.ExecID = coreADT
-		coreRootRef.ExecRN = core2.ConvertFromInt(source.ExecRN)
-		return coreRootRef, nil
+		coreRootPtr.ExecID = coreADT
+		coreRootPtr.ExecRN = core2.ConvertFromInt(source.ExecRN)
+		return coreRootPtr, nil
 	}
 	DataToSubRec = func(source ActRec) (core.SubRec, error) {
 		var coreSubRec core.SubRec
@@ -55,11 +55,11 @@ func init() {
 		}
 		coreSubRec.CommID = coreADT
 		coreSubRec.ActNr = core2.ConvertFromInt(source.ActNr)
-		coreRootRef, err := DataToRootRef(source)
+		coreRootPtr, err := DataToRootPtr(source)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.RootRef = coreRootRef
+		coreSubRec.RootPtr = coreRootPtr
 		coreADT2, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return coreSubRec, err

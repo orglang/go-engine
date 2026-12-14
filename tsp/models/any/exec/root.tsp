@@ -13,4 +13,3 @@ model RootRef {
   exec_qn: Any.Uniqsym;
   exec_rn: Any.Revnum;
 }
-

@@ -102,7 +102,7 @@ func (s *service) takeStep(
 	commMod execcomm.CommMod,
 	err error,
 ) {
-	execAttr := slog.Any("rootRef", evalSnap.RootPtr)
+	execAttr := slog.Any("rootPtr", evalSnap.RootPtr)
 	switch termExpr := expr.(type) {
 	case AcceptSpec:
 		commChnl, ok := evalSnap.StructVars[termExpr.CommChnlPH]

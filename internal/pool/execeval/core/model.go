@@ -20,13 +20,13 @@ type EvalSpec struct {
 }
 
 type EvalRec struct {
-	RootRef  execroot.RootRef
+	RootRef  execroot.RootPtr
 	TermQN   uniqsym.ADT
 	LiabMode execvar.Mode
 }
 
 type EvalMod struct {
-	RootRef execroot.RootRef
+	RootRef execroot.RootPtr
 	Vars    []execvar.VarRec
 }
 
@@ -37,19 +37,19 @@ type EvalEff struct {
 }
 
 type EvalSnap1 struct {
-	RootRef execroot.RootRef
+	RootRef execroot.RootPtr
 	LiabVar execvar.VarRec
 }
 
 type EvalSnap2 struct {
-	RootRef    execroot.RootRef
+	RootRef    execroot.RootPtr
 	LiabMode   execvar.Mode
 	StructVars []execvar.StructRec
 	LinearVars []execvar.LinearRec
 }
 
 type EvalSnap3 struct {
-	RootRef     execroot.RootRef
+	RootRef     execroot.RootPtr
 	StructVars  map[symbol.ADT]execvar.StructRec
 	StructExprs map[symbol.ADT]desctype.ExprRec
 	LinearVars  map[symbol.ADT]execvar.LinearRec

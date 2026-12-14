@@ -20,9 +20,9 @@ func (s *service) Spawn(ctx context.Context, spec execstep.StepSpec) (_ execroot
 		return execroot.RootPtr{}, fmt.Errorf("spawn expression has unexpected type %T", spec.PoolExpr)
 	}
 
-	refAttr := slog.Any("ref", spec.RootRef)
-	s.log.Debug("proc spawning started", refAttr, slog.Any("expr", spec.PoolExpr))
-	newEval := procexeceval.EvalRec{RootRef: execroot.New(), LiabMode: execvar.LinearMode}
+	rootPtrAttr := slog.Any("ref", spec.RootPtr)
+	s.log.Debug("proc spawning started", rootPtrAttr, slog.Any("expr", spec.PoolExpr))
+	newEval := procexeceval.EvalRec{RootPtr: execroot.New(), LiabMode: execvar.LinearMode}
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		term, getErr := s.procTermRepo.GetTermByPtr(txCtx, conn, procdescterm.TermPtr{TermID: spawnSpec.ProcTermID})
 		if getErr != nil {
@@ -32,9 +32,9 @@ func (s *service) Spawn(ctx context.Context, spec execstep.StepSpec) (_ execroot
 		return s.procEvalRepo.AddRec(txCtx, conn, newEval)
 	})
 	if transactErr != nil {
-		s.log.Error("proc spawning failed", refAttr, slog.Any("error", transactErr))
+		s.log.Error("proc spawning failed", rootPtrAttr, slog.Any("error", transactErr))
 		return execroot.RootPtr{}, transactErr
 	}
-	s.log.Debug("proc spawning succeed", refAttr, slog.Any("proc", newEval.RootRef))
-	return newEval.RootRef, nil
+	s.log.Debug("proc spawning succeed", rootPtrAttr, slog.Any("proc", newEval.RootPtr))
+	return newEval.RootPtr, nil
 }

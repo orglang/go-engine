@@ -79,9 +79,8 @@ type RecvRec struct {
 
 type DataSpec struct {
 	X          string   `json:"x"`
-	DataExpr   string   `json:"data_expr"`
-	DataExprCK int64    `json:"data_expr_ck"`
-	ContES     ExprSpec `json:"cont"`
+	DataExpr string   `json:"data_expr"`
+	ContES   ExprSpec `json:"cont"`
 }
 type DataRec struct {
 	X          string `json:"x"`

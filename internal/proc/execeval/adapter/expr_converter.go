@@ -254,7 +254,7 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 		return ExprSpec{
 			K: DataExpr,
 			Data: &DataSpec{
-				X:          symbol.ConvertToString(spec.CommChnlPH),
+				X:        symbol.ConvertToString(spec.CommChnlPH),
 				DataExpr: symbol.ConvertToString(spec.DataExpr),
 				ContES:   cont,
 			},

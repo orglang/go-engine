@@ -34,10 +34,10 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 			NewChnlPH:  newChnl,
 			ContExpr:   commact.CloseSpec{ContChnlPH: contChnl},
 		},
-		commact.LabRec{
+		commact.DataRec{
 			CommChnlPH: commChnl,
 			ContChnlID: contID,
-			ValExprCK:  contkey.ADT(9),
+			DataExprCK: contkey.ADT(9),
 			DataExpr:   label,
 		},
 		commact.CaseRec{

@@ -44,7 +44,6 @@ func (s RecvSpec) Via() symbol.ADT { return s.CommChnlPH }
 type DataSpec struct {
 	CommChnlPH symbol.ADT
 	DataExpr   symbol.ADT
-	DataExprCK contkey.ADT
 	ContExpr   ExprSpec
 }
 

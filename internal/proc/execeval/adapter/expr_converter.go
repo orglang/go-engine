@@ -8,6 +8,7 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 
 	commact "orglang/go-engine/internal/proc/commact/core"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
 func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
@@ -206,14 +207,14 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 	}
 }
 
-func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
+func dataFromExprSpec(s descterm.ExprSpec) (ExprSpec, error) {
 	switch spec := s.(type) {
-	case commact.CloseSpec:
+	case descterm.ExprCloseSpec:
 		return ExprSpec{
 			K:     CloseExpr,
 			Close: &CloseSpec{X: symbol.ConvertToString(spec.ContChnlPH)},
 		}, nil
-	case commact.WaitSpec:
+	case descterm.ExprWaitSpec:
 		dto, err := dataFromExprSpec(spec.ContExpr)
 		if err != nil {
 			return ExprSpec{}, err
@@ -225,7 +226,7 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 				ContES: dto,
 			},
 		}, nil
-	case commact.SendSpec:
+	case descterm.ExprSendSpec:
 		return ExprSpec{
 			K: SendExpr,
 			Send: &SendSpec{
@@ -233,7 +234,7 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 				Y: symbol.ConvertToString(spec.ValChnlPH),
 			},
 		}, nil
-	case commact.RecvSpec:
+	case descterm.ExprRecvSpec:
 		dto, err := dataFromExprSpec(spec.ContExpr)
 		if err != nil {
 			return ExprSpec{}, err
@@ -246,7 +247,7 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 				ContES: dto,
 			},
 		}, nil
-	case commact.DataSpec:
+	case descterm.ExprDataSpec:
 		cont, err := dataFromExprSpec(spec.ContExpr)
 		if err != nil {
 			return ExprSpec{}, err
@@ -259,7 +260,7 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 				ContES:   cont,
 			},
 		}, nil
-	case commact.CaseSpec:
+	case descterm.ExprCaseSpec:
 		matches := make([]MatchSpec, len(spec.MatchExprs))
 		for i, match := range spec.MatchExprs {
 			dto, err := dataFromExprSpec(match.ContExpr)
@@ -275,7 +276,7 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 				MatchExprs: matches,
 			},
 		}, nil
-	case commact.FwdSpec:
+	case descterm.ExprFwdSpec:
 		return ExprSpec{
 			K: FwdExpr,
 			Fwd: &FwdSpec{
@@ -288,14 +289,14 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 	}
 }
 
-func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
+func dataToExprSpec(dto ExprSpec) (descterm.ExprSpec, error) {
 	switch dto.K {
 	case CloseExpr:
 		a, err := symbol.ConvertFromString(dto.Close.X)
 		if err != nil {
 			return nil, err
 		}
-		return commact.CloseSpec{ContChnlPH: a}, nil
+		return descterm.ExprCloseSpec{ContChnlPH: a}, nil
 	case WaitExpr:
 		x, err := symbol.ConvertFromString(dto.Wait.X)
 		if err != nil {
@@ -305,7 +306,7 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		return commact.WaitSpec{ContChnlPH: x, ContExpr: cont}, nil
+		return descterm.ExprWaitSpec{ContChnlPH: x, ContExpr: cont}, nil
 	case SendExpr:
 		x, err := symbol.ConvertFromString(dto.Send.X)
 		if err != nil {
@@ -315,7 +316,7 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		return commact.SendSpec{CommChnlPH: x, ValChnlPH: y}, nil
+		return descterm.ExprSendSpec{CommChnlPH: x, ValChnlPH: y}, nil
 	case RecvExpr:
 		x, err := symbol.ConvertFromString(dto.Recv.X)
 		if err != nil {
@@ -329,7 +330,7 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		return commact.RecvSpec{CommChnlPH: x, NewChnlPH: y, ContExpr: cont}, nil
+		return descterm.ExprRecvSpec{CommChnlPH: x, NewChnlPH: y, ContExpr: cont}, nil
 	case DataExpr:
 		x, err := symbol.ConvertFromString(dto.Data.X)
 		if err != nil {
@@ -343,13 +344,13 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		return commact.DataSpec{CommChnlPH: x, DataExpr: label, ContExpr: cont}, nil
+		return descterm.ExprDataSpec{CommChnlPH: x, DataExpr: label, ContExpr: cont}, nil
 	case CaseExpr:
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {
 			return nil, err
 		}
-		matches := make([]commact.MatchSpec, len(dto.Case.MatchExprs))
+		matches := make([]descterm.MatchSpec, len(dto.Case.MatchExprs))
 		for i, match := range dto.Case.MatchExprs {
 			cont, err := dataToExprSpec(match.ContES)
 			if err != nil {
@@ -359,9 +360,9 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 			if err != nil {
 				return nil, err
 			}
-			matches[i] = commact.MatchSpec{PatExpr: label, ContExpr: cont}
+			matches[i] = descterm.MatchSpec{PatExpr: label, ContExpr: cont}
 		}
-		return commact.CaseSpec{CommChnlPH: x, MatchExprs: matches}, nil
+		return descterm.ExprCaseSpec{CommChnlPH: x, MatchExprs: matches}, nil
 	case FwdExpr:
 		x, err := symbol.ConvertFromString(dto.Fwd.X)
 		if err != nil {
@@ -371,7 +372,7 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		return commact.FwdSpec{CommChnlPH: x, ContChnlPH: y}, nil
+		return descterm.ExprFwdSpec{CommChnlPH: x, ContChnlPH: y}, nil
 	default:
 		panic(errUnexpectedExprKind(dto.K))
 	}

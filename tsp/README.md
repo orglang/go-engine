@@ -46,7 +46,7 @@ transport DTOs to engine-owned application and domain types.
 TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
 - `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
-- `OrgLang.Any.Exec` — stable execution root pointers (`RootPtr`)
+- `OrgLang.Any.Exec` — stable execution root pointers (`RootPtr`) and qualified execution references (`RootRef`)
 - `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`)
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
@@ -84,10 +84,7 @@ HTTP adapters map these generated transport models to engine-owned types.
 
 ## Naming
 
-`Any.Exec.RootPtr` identifies the aggregate root shared by process and pool
-executions by stable internal ID and revision. All execution references use
-`RootPtr`; context-specific execution models remain grouped in their owning
-`Proc.Exec` and `Pool.Exec` namespaces. The HTTP resource paths use the common
+`Any.Exec.RootPtr` identifies an execution aggregate by stable internal ID and revision. `Any.Exec.RootRef` identifies an execution by qualified name and expected revision. Use `RootPtr` when a stable internal identity is available; use `RootRef` when a caller identifies the execution by qualified name. Context-specific execution models remain grouped in their owning `Proc.Exec` and `Pool.Exec` namespaces. The HTTP resource paths use the common
 term `executions` for both processes and pools. Nested collection
 routes return arrays of references; nested `declaration` routes return one
 declaration snapshot.
@@ -136,8 +133,7 @@ in this contract.
 
 POST operations that create a resource return `201 Created` with the created
 entity ID together with its owning Description reference rather than an
-entity-specific reference type. Description and execution creation return their
-aggregate `RootPtr` for Descriptions and `RootPtr` for Executions. Description submission is command-style and returns `201` without
+entity-specific reference type. Description creation returns its aggregate `RootPtr`; execution creation returns its execution `RootPtr`. Description submission is command-style and returns `201` without
 a body. PATCH extension operations return `200 OK` with the new reference.
 Read operations return the requested snapshot, expression, or reference collection.
 Command-style operations that do not create a distinct resource return an

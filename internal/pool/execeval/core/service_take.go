@@ -35,14 +35,14 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 	// Every changed execution root is guarded by its observed root revision.
 	// Communication changes always include the provider execution root, regardless of
 	// which endpoint initiated the step.
-	execRefs := map[string]execroot.RootRef{}
+	execRefs := map[string]execroot.RootPtr{}
 	if commMod.ProviderExecID.IsEmpty() {
 		// Non-communication steps still mutate the active Execution root.
 		execRefs[evalSnap.RootRef.ExecID.String()] = evalSnap.RootRef
 	} else {
 		// A communication step always mutates the provider execution root. The
 		// initiating client root is added only if its own variables change.
-		providerExecRef := execroot.RootRef{
+		providerExecRef := execroot.RootPtr{
 			ExecID: commMod.ProviderExecID,
 			ExecRN: commMod.ProviderExecRN,
 		}

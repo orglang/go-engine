@@ -25,8 +25,8 @@ import (
 
 type API interface {
 	Take(context.Context, execstep.StepSpec) error
-	RetrieveSnap(context.Context, execroot.RootRef) (EvalVarsSnap, error)
-	ListExecutions(context.Context, identity.ADT) ([]execroot.RootRef, error)
+	RetrieveSnap(context.Context, execroot.RootPtr) (EvalVarsSnap, error)
+	ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error)
 }
 type service struct {
 	execEvalRepo Repo
@@ -44,7 +44,7 @@ func NewService(execEvalRepo Repo, commRepo execcomm.Repo, termRepo descterm.Ter
 	name := slog.String("name", reflect.TypeFor[service]().Name())
 	return &service{execEvalRepo: execEvalRepo, commRepo: commRepo, termRepo: termRepo, decRepo: decRepo, typeRepo: typeRepo, exprRepo: exprRepo, transactor: transactor, log: log.With(name)}
 }
-func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootRef) (EvalVarsSnap, error) {
+func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootPtr) (EvalVarsSnap, error) {
 	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalSnap, error) {
 		return s.execEvalRepo.GetSnapByRef(txCtx, conn, ref)
 	})
@@ -146,7 +146,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			return e
 		}
 		if len(result.Communication.Acts) > 0 || (result.Communication.OffsetNr != nil && !result.Communication.OffsetNr.IsEmpty()) {
-			providerExecRef := execroot.RootRef{ExecID: result.Communication.ProviderExecID, ExecRN: result.Communication.ProviderExecRN}
+			providerExecRef := execroot.RootPtr{ExecID: result.Communication.ProviderExecID, ExecRN: result.Communication.ProviderExecRN}
 			if providerExecRef.ExecID == evalSnap.RootRef.ExecID {
 				if providerExecRef.ExecRN != evalSnap.RootRef.ExecRN {
 					return fmt.Errorf("provider execution root snapshot changed: expected revision %v, got %v", providerExecRef.ExecRN, evalSnap.RootRef.ExecRN)

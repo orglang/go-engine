@@ -58,12 +58,12 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 		s.log.Error("creation failed", specAttr)
 		return execroot.RootPtr{}, getErr2
 	}
-	newEval := EvalRec{RootRef: execroot.New(), TermQN: spec.TermQN, LiabMode: execvar.StructMode}
+	newEval := EvalRec{RootPtr: execroot.New(), TermQN: spec.TermQN, LiabMode: execvar.StructMode}
 	// Reserve the provider-side communication identity in its liability variable.
 	// The Communication record itself is created when a client execution attaches.
 	newCommID := identity.New()
 	newLiabVar := execvar.StructRec{
-		RootRef:  newEval.RootRef,
+		RootPtr:  newEval.RootPtr,
 		CommID:   newCommID,
 		ChnlID:   identity.New(),
 		ChnlPH:   spec.LiabVar.ChnlPH,
@@ -79,29 +79,29 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 		var commID identity.ADT
 		var chnlID identity.ADT
 		var exprCK contkey.ADT
-		var providerExecRef execroot.RootPtr
+		var providerRootPtr execroot.RootPtr
 		assetExec, ok := assetEvals[assetVar.TermQN]
 		if !ok && assetVar.TermQN == spec.LiabVar.TermQN {
 			commID = newCommID
 			chnlID = newLiabVar.ChnlID
 			exprCK = newLiabVar.ExprCK
-			providerExecRef = newEval.RootRef
+			providerRootPtr = newEval.RootPtr
 		} else {
 			commID = assetExec.LiabVar.GetCommID()
-			providerExecRef = assetExec.RootRef
+			providerRootPtr = assetExec.RootPtr
 			chnlID = assetExec.LiabVar.GetChnlID()
 			exprCK = assetExec.LiabVar.GetExprCK()
 		}
 		if ok || assetVar.TermQN == spec.LiabVar.TermQN {
 			newConns = append(newConns, execcomm.CommRec{
 				CommID:          commID,
-				ProviderRootRef: providerExecRef,
-				ClientRootRef:   newEval.RootRef,
+				ProviderRootPtr: providerRootPtr,
+				ClientRootPtr:   newEval.RootPtr,
 				OffsetNr:        seqnum.Zero,
 			})
 		}
 		newAssetVars = append(newAssetVars, execvar.StructRec{
-			RootRef:  newEval.RootRef,
+			RootPtr:  newEval.RootPtr,
 			CommID:   commID,
 			ChnlID:   chnlID,
 			ChnlPH:   assetVar.ChnlPH,
@@ -129,6 +129,6 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 		s.log.Error("creation failed", specAttr)
 		return execroot.RootPtr{}, transactErr
 	}
-	s.log.Debug("creation succeed", slog.Any("ref", newEval.RootRef))
-	return newEval.RootRef, nil
+	s.log.Debug("creation succeed", slog.Any("ref", newEval.RootPtr))
+	return newEval.RootPtr, nil
 }

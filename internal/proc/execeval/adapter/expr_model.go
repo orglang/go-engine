@@ -78,9 +78,10 @@ type RecvRec struct {
 }
 
 type DataSpec struct {
-	X        string   `json:"x"`
-	DataExpr string   `json:"data_expr"`
-	ContES   ExprSpec `json:"cont"`
+	X          string   `json:"x"`
+	DataExpr   string   `json:"data_expr"`
+	DataExprCK int64    `json:"data_expr_ck"`
+	ContES     ExprSpec `json:"cont"`
 }
 type DataRec struct {
 	X          string `json:"x"`
@@ -104,8 +105,9 @@ type MatchSpec struct {
 	ContES  ExprSpec `json:"cont_expr"`
 }
 type MatchRec struct {
-	PatExpr string   `json:"pat_expr"`
-	ContES  ExprSpec `json:"cont_expr"`
+	PatExpr   string   `json:"pat_expr"`
+	PatExprCK int64    `json:"pat_expr_ck"`
+	ContES    ExprSpec `json:"cont_expr"`
 }
 
 type FwdSpec struct {

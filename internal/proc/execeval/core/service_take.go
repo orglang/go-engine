@@ -477,7 +477,7 @@ func (s *service) takeWith(
 				ExprCK: nextExprCK,
 			})
 			for _, match := range contExpr.MatchExprs {
-				if string(match.PatExpr) == string(termExpr.DataExpr) {
+				if match.PatExprCK == termExpr.DataExprCK {
 					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: following.RootRef, ProcExpr: match.ContExpr})
 					break
 				}
@@ -554,7 +554,11 @@ func (s *service) takeWith(
 				ExprCK: valExpr.DataExprCK,
 			})
 			for _, match := range termExpr.MatchExprs {
-				if string(match.PatExpr) == string(valExpr.DataExpr) {
+				matchCK, _, keyErr := commact.PatExprContentKey(match.PatExpr)
+				if keyErr != nil {
+					return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, keyErr
+				}
+				if matchCK == valExpr.DataExprCK {
 					evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{RootRef: evalSnap.RootRef, ProcExpr: match.ContExpr})
 					break
 				}

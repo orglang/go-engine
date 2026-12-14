@@ -9,7 +9,7 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-func TestExprContentKeyIncludesLabContinuation(t *testing.T) {
+func TestExprContentKeyIncludesDataContinuation(t *testing.T) {
 	label := symbol.New("accepted")
 	base := DataSpec{
 		CommChnlPH: symbol.New("conn"),
@@ -117,5 +117,20 @@ func TestLinkRecCarriesResolvedIdentities(t *testing.T) {
 	rec := LinkRec{ProcTermQN: uniqsym.New(symbol.New("process")), X: x, Ys: []identity.ADT{y}}
 	if rec.X != x || len(rec.Ys) != 1 || rec.Ys[0] != y {
 		t.Fatalf("unexpected resolved LinkRec: %#v", rec)
+	}
+}
+
+func TestInlineExpressionContentKeysAreTyped(t *testing.T) {
+	value := symbol.New("accepted")
+	dataKey, _, err := DataExprContentKey(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	patternKey, _, err := PatExprContentKey(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dataKey == patternKey {
+		t.Fatal("data and pattern values with identical text must have distinct content keys")
 	}
 }

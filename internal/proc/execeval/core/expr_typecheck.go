@@ -4,7 +4,6 @@ import (
 	"fmt"
 
 	execvar "orglang/go-engine/internal/adt/execvar/core"
-	commact "orglang/go-engine/internal/proc/commact/core"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
@@ -13,7 +12,7 @@ func (s *service) checkType(
 	procEnv TypeEnv,
 	procCtx desctype.Context,
 	evalSnap EvalVarsSnap,
-	exprSpec commact.ExprSpec,
+	exprSpec descterm.ExprSpec,
 ) error {
 	chnlBR, ok := evalSnap.LinearVars[exprSpec.Via()]
 	if !ok {
@@ -29,10 +28,10 @@ func (s *service) checkProvider(
 	procEnv TypeEnv,
 	procCtx desctype.Context,
 	procCfg EvalVarsSnap,
-	es commact.ExprSpec,
+	es descterm.ExprSpec,
 ) error {
 	switch exprSpec := es.(type) {
-	case commact.CloseSpec:
+	case descterm.ExprCloseSpec:
 		// check ctx
 		if len(procCtx.Assets) > 0 {
 			err := fmt.Errorf("context mismatch: want 0 items, got %v items", len(procCtx.Assets))
@@ -54,11 +53,11 @@ func (s *service) checkProvider(
 		// no cont to check
 		delete(procCtx.Liabs, exprSpec.ContChnlPH)
 		return nil
-	case commact.WaitSpec:
-		err := commact.ErrExprTypeMismatch(es, commact.CloseSpec{})
+	case descterm.ExprWaitSpec:
+		err := fmt.Errorf("expr spec mismatch: want %T, got %T", descterm.ExprCloseSpec{}, es)
 		s.log.Error("checking failed")
 		return err
-	case commact.SendSpec:
+	case descterm.ExprSendSpec:
 		// check via
 		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
 		if !ok {
@@ -88,7 +87,7 @@ func (s *service) checkProvider(
 		procCtx.Liabs[exprSpec.CommChnlPH] = wantVia.Cont
 		delete(procCtx.Assets, exprSpec.ValChnlPH)
 		return nil
-	case commact.RecvSpec:
+	case descterm.ExprRecvSpec:
 		// check via
 		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
 		if !ok {
@@ -118,7 +117,7 @@ func (s *service) checkProvider(
 		procCtx.Liabs[exprSpec.CommChnlPH] = wantVia.Cont
 		procCtx.Assets[exprSpec.NewChnlPH] = wantVia.Val
 		return s.checkType(procEnv, procCtx, procCfg, exprSpec.ContExpr)
-	case commact.DataSpec:
+	case descterm.ExprDataSpec:
 		// check via
 		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
 		if !ok {
@@ -152,7 +151,7 @@ func (s *service) checkProvider(
 		// no cont to check
 		procCtx.Liabs[exprSpec.CommChnlPH] = continuation
 		return nil
-	case commact.CaseSpec:
+	case descterm.ExprCaseSpec:
 		// check via
 		gotVia, ok := procCtx.Liabs[exprSpec.CommChnlPH]
 		if !ok {
@@ -186,7 +185,7 @@ func (s *service) checkProvider(
 			}
 		}
 		return nil
-	case commact.FwdSpec:
+	case descterm.ExprFwdSpec:
 		if len(procCtx.Assets) != 1 {
 			err := fmt.Errorf("context mismatch: want 1 item, got %v items", len(procCtx.Assets))
 			s.log.Error("checking failed")
@@ -218,7 +217,7 @@ func (s *service) checkProvider(
 		delete(procCtx.Assets, exprSpec.ContChnlPH)
 		return nil
 	default:
-		panic(commact.ErrExprTypeUnexpected(es))
+		panic(fmt.Errorf("expr spec unexpected: %T", es))
 	}
 }
 
@@ -226,14 +225,14 @@ func (s *service) checkClient(
 	procEnv TypeEnv,
 	procCtx desctype.Context,
 	procCfg EvalVarsSnap,
-	es commact.ExprSpec,
+	es descterm.ExprSpec,
 ) error {
 	switch exprSpec := es.(type) {
-	case commact.CloseSpec:
-		err := commact.ErrExprTypeMismatch(es, commact.WaitSpec{})
+	case descterm.ExprCloseSpec:
+		err := fmt.Errorf("expr spec mismatch: want %T, got %T", descterm.ExprWaitSpec{}, es)
 		s.log.Error("checking failed")
 		return err
-	case commact.WaitSpec:
+	case descterm.ExprWaitSpec:
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.ContChnlPH]
 		if !ok {
@@ -250,7 +249,7 @@ func (s *service) checkClient(
 		// check cont
 		delete(procCtx.Assets, exprSpec.ContChnlPH)
 		return s.checkType(procEnv, procCtx, procCfg, exprSpec.ContExpr)
-	case commact.SendSpec:
+	case descterm.ExprSendSpec:
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
 		if !ok {
@@ -279,7 +278,7 @@ func (s *service) checkClient(
 		procCtx.Assets[exprSpec.CommChnlPH] = wantVia.Cont
 		delete(procCtx.Assets, exprSpec.ValChnlPH)
 		return nil
-	case commact.RecvSpec:
+	case descterm.ExprRecvSpec:
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
 		if !ok {
@@ -309,7 +308,7 @@ func (s *service) checkClient(
 		procCtx.Assets[exprSpec.CommChnlPH] = wantVia.Cont
 		procCtx.Assets[exprSpec.NewChnlPH] = wantVia.Val
 		return s.checkType(procEnv, procCtx, procCfg, exprSpec.ContExpr)
-	case commact.DataSpec:
+	case descterm.ExprDataSpec:
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
 		if !ok {
@@ -342,7 +341,7 @@ func (s *service) checkClient(
 		}
 		procCtx.Assets[exprSpec.CommChnlPH] = continuation
 		return nil
-	case commact.CaseSpec:
+	case descterm.ExprCaseSpec:
 		// check via
 		gotVia, ok := procCtx.Assets[exprSpec.CommChnlPH]
 		if !ok {
@@ -435,6 +434,6 @@ func (s *service) checkClient(
 	// 	procCtx.Assets[exprSpec.X] = wantVia
 	// 	return s.checkType(procEnv, procCtx, procCfg, exprSpec.ContES)
 	default:
-		panic(commact.ErrExprTypeUnexpected(es))
+		panic(fmt.Errorf("expr spec unexpected: %T", es))
 	}
 }

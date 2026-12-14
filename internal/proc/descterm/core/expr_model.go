@@ -8,12 +8,14 @@ import (
 )
 
 type ExprSpec interface {
-	exprSpec()
+	Via() symbol.ADT
 }
 
 type ExprCloseSpec struct{ ContChnlPH symbol.ADT }
 
 func (ExprCloseSpec) exprSpec() {}
+
+func (s ExprCloseSpec) Via() symbol.ADT { return s.ContChnlPH }
 
 type ExprWaitSpec struct {
 	ContChnlPH symbol.ADT
@@ -22,12 +24,16 @@ type ExprWaitSpec struct {
 
 func (ExprWaitSpec) exprSpec() {}
 
+func (s ExprWaitSpec) Via() symbol.ADT { return s.ContChnlPH }
+
 type ExprSendSpec struct {
 	CommChnlPH symbol.ADT
 	ValChnlPH  symbol.ADT
 }
 
 func (ExprSendSpec) exprSpec() {}
+
+func (s ExprSendSpec) Via() symbol.ADT { return s.CommChnlPH }
 
 type ExprRecvSpec struct {
 	CommChnlPH symbol.ADT
@@ -37,6 +43,8 @@ type ExprRecvSpec struct {
 
 func (ExprRecvSpec) exprSpec() {}
 
+func (s ExprRecvSpec) Via() symbol.ADT { return s.CommChnlPH }
+
 type ExprDataSpec struct {
 	CommChnlPH symbol.ADT
 	DataExpr   symbol.ADT
@@ -44,6 +52,8 @@ type ExprDataSpec struct {
 }
 
 func (ExprDataSpec) exprSpec() {}
+
+func (s ExprDataSpec) Via() symbol.ADT { return s.CommChnlPH }
 
 type MatchSpec struct {
 	PatExpr  symbol.ADT
@@ -57,6 +67,8 @@ type ExprCaseSpec struct {
 
 func (ExprCaseSpec) exprSpec() {}
 
+func (s ExprCaseSpec) Via() symbol.ADT { return s.CommChnlPH }
+
 type ExprLinkSpec struct {
 	ProcTermQN uniqsym.ADT
 	X          identity.ADT
@@ -65,12 +77,16 @@ type ExprLinkSpec struct {
 
 func (ExprLinkSpec) exprSpec() {}
 
+func (s ExprLinkSpec) Via() symbol.ADT { return "" }
+
 type ExprFwdSpec struct {
 	CommChnlPH symbol.ADT
 	ContChnlPH symbol.ADT
 }
 
 func (ExprFwdSpec) exprSpec() {}
+
+func (s ExprFwdSpec) Via() symbol.ADT { return s.CommChnlPH }
 
 type ExprCallSpec struct {
 	CommChnlPH symbol.ADT
@@ -82,6 +98,8 @@ type ExprCallSpec struct {
 
 func (ExprCallSpec) exprSpec() {}
 
+func (s ExprCallSpec) Via() symbol.ADT { return s.CommChnlPH }
+
 type ExprSpawnSpec struct {
 	CommChnlPH symbol.ADT
 	ProcTermQN uniqsym.ADT
@@ -91,12 +109,16 @@ type ExprSpawnSpec struct {
 
 func (ExprSpawnSpec) exprSpec() {}
 
+func (s ExprSpawnSpec) Via() symbol.ADT { return s.CommChnlPH }
+
 type ExprAcquireSpec struct {
 	CommChnlPH symbol.ADT
 	ContExpr   ExprSpec
 }
 
 func (ExprAcquireSpec) exprSpec() {}
+
+func (s ExprAcquireSpec) Via() symbol.ADT { return s.CommChnlPH }
 
 type ExprAcceptSpec struct {
 	CommChnlPH symbol.ADT
@@ -105,13 +127,19 @@ type ExprAcceptSpec struct {
 
 func (ExprAcceptSpec) exprSpec() {}
 
+func (s ExprAcceptSpec) Via() symbol.ADT { return s.CommChnlPH }
+
 type ExprDetachSpec struct{ CommChnlPH symbol.ADT }
 
 func (ExprDetachSpec) exprSpec() {}
 
+func (s ExprDetachSpec) Via() symbol.ADT { return s.CommChnlPH }
+
 type ExprReleaseSpec struct{ CommChnlPH symbol.ADT }
 
 func (ExprReleaseSpec) exprSpec() {}
+
+func (s ExprReleaseSpec) Via() symbol.ADT { return s.CommChnlPH }
 
 // ExprRec is the recursive, content-addressed domain representation of a Definition.
 type ExprRec interface {

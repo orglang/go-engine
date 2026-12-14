@@ -9,6 +9,7 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 
 	commact "orglang/go-engine/internal/proc/commact/core"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
 func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
@@ -32,7 +33,7 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 			CommChnlPH: commChnl,
 			ContChnlID: contID,
 			NewChnlPH:  newChnl,
-			ContExpr:   commact.CloseSpec{ContChnlPH: contChnl},
+			ContExpr:   descterm.ExprCloseSpec{ContChnlPH: contChnl},
 		},
 		commact.DataRec{
 			CommChnlPH: commChnl,
@@ -44,7 +45,7 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 			CommChnlPH: commChnl,
 			ContChnlID: contID,
 			MatchExprs: []commact.MatchRec{
-				{PatExpr: symbol.New("label"), PatExprCK: mustPatExprContentKey(t, symbol.New("label")), ContExpr: commact.CloseSpec{ContChnlPH: contChnl}},
+				{PatExpr: symbol.New("label"), PatExprCK: mustPatExprContentKey(t, symbol.New("label")), ContExpr: descterm.ExprCloseSpec{ContChnlPH: contChnl}},
 			},
 		},
 	}
@@ -90,10 +91,10 @@ func TestDataExprSpecDoesNotStoreContentKey(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := commact.DataSpec{
+	want := descterm.ExprDataSpec{
 		CommChnlPH: symbol.New("conn"),
 		DataExpr:   symbol.New("label"),
-		ContExpr:   commact.CloseSpec{ContChnlPH: symbol.New("next")},
+		ContExpr:   descterm.ExprCloseSpec{ContChnlPH: symbol.New("next")},
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("unexpected data expression spec: got %#v, want %#v", got, want)

@@ -344,7 +344,11 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		return commact.DataSpec{CommChnlPH: x, DataExpr: label, DataExprCK: contkey.ADT(dto.Data.DataExprCK), ContExpr: cont}, nil
+		dataExprCK, _, err := commact.DataExprContentKey(label)
+		if err != nil {
+			return nil, err
+		}
+		return commact.DataSpec{CommChnlPH: x, DataExpr: label, DataExprCK: dataExprCK, ContExpr: cont}, nil
 	case CaseExpr:
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {

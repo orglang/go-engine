@@ -22,7 +22,7 @@ func (s *service) takeWith(
 	ctx context.Context,
 	procEnv TypeEnv,
 	evalSnap EvalVarsSnap,
-	expr commact.ExprSpec,
+	expr descterm.ExprSpec,
 ) (takeResult, error) {
 	var evalMod EvalMod
 	var evalEff EvalEff
@@ -31,7 +31,7 @@ func (s *service) takeWith(
 	execAttr := slog.Any("rootRef", evalSnap.RootRef)
 	evalMod.ExecRootRefs = append(evalMod.ExecRootRefs, evalSnap.RootRef)
 	switch termExpr := expr.(type) {
-	case commact.CloseSpec:
+	case descterm.ExprCloseSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.ContChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
@@ -64,7 +64,7 @@ func (s *service) takeWith(
 				CommID:   commSnap.CommID,
 				RootRef:  evalSnap.RootRef,
 				ChnlID:   commChnl.ChnlID,
-				ContExpr: commact.CloseRec(termExpr),
+				ContExpr: commact.CloseRec{ContChnlPH: termExpr.ContChnlPH},
 			})
 			s.log.Debug("taking half done", execAttr, commAttr)
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
@@ -107,7 +107,7 @@ func (s *service) takeWith(
 		default:
 			panic(commact.ErrRecTypeUnexpected(observation.ContExpr))
 		}
-	case commact.WaitSpec:
+	case descterm.ExprWaitSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.ContChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
@@ -197,7 +197,7 @@ func (s *service) takeWith(
 		default:
 			panic(commact.ErrRecTypeUnexpected(closage.ContExpr))
 		}
-	case commact.SendSpec:
+	case descterm.ExprSendSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			err := descterm.ErrMissingInCfg(termExpr.CommChnlPH)
@@ -304,7 +304,7 @@ func (s *service) takeWith(
 		default:
 			panic(commact.ErrRecTypeUnexpected(receival.ContExpr))
 		}
-	case commact.RecvSpec:
+	case descterm.ExprRecvSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed", execAttr)
@@ -397,7 +397,7 @@ func (s *service) takeWith(
 		default:
 			panic(commact.ErrRecTypeUnexpected(sending.ValExpr))
 		}
-	case commact.DataSpec:
+	case descterm.ExprDataSpec:
 		dataExprCK, _, keyErr := commact.DataExprContentKey(termExpr.DataExpr)
 		if keyErr != nil {
 			return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, keyErr
@@ -491,7 +491,7 @@ func (s *service) takeWith(
 		default:
 			panic(commact.ErrRecTypeUnexpected(following.ContExpr))
 		}
-	case commact.CaseSpec:
+	case descterm.ExprCaseSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			err := descterm.ErrMissingInCfg(termExpr.CommChnlPH)
@@ -572,7 +572,7 @@ func (s *service) takeWith(
 		default:
 			panic(commact.ErrRecTypeUnexpected(decision.ValExpr))
 		}
-	case commact.FwdSpec:
+	case descterm.ExprFwdSpec:
 		commChnl, ok := evalSnap.LinearVars[termExpr.CommChnlPH]
 		if !ok {
 			s.log.Error("step taking failed")
@@ -732,6 +732,6 @@ func (s *service) takeWith(
 			panic(desctype.ErrPolarityUnexpected(typeExpr))
 		}
 	default:
-		panic(commact.ErrExprTypeUnexpected(expr))
+		panic(fmt.Errorf("expr spec unexpected: %T", expr))
 	}
 }

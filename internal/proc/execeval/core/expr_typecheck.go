@@ -54,7 +54,7 @@ func (s *service) checkProvider(
 		delete(procCtx.Liabs, exprSpec.ContChnlPH)
 		return nil
 	case descterm.ExprWaitSpec:
-		err := commact.ErrExprTypeMismatch(es, descterm.ExprCloseSpec{})
+		err := fmt.Errorf("expr spec mismatch: want %T, got %T", descterm.ExprCloseSpec{}, es)
 		s.log.Error("checking failed")
 		return err
 	case descterm.ExprSendSpec:
@@ -229,7 +229,7 @@ func (s *service) checkClient(
 ) error {
 	switch exprSpec := es.(type) {
 	case descterm.ExprCloseSpec:
-		err := commact.ErrExprTypeMismatch(es, descterm.ExprWaitSpec{})
+		err := fmt.Errorf("expr spec mismatch: want %T, got %T", descterm.ExprWaitSpec{}, es)
 		s.log.Error("checking failed")
 		return err
 	case descterm.ExprWaitSpec:

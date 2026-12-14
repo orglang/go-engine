@@ -17,7 +17,7 @@ import (
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 )
 
-func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, err error) {
+func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, err error) {
 	specAttr := slog.Any("spec", spec)
 	s.log.Debug("creation started", specAttr)
 	var termDec descterm.DecRec
@@ -40,7 +40,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 	})
 	if getErr1 != nil {
 		s.log.Error("creation failed", specAttr)
-		return execroot.RootRef{}, getErr1
+		return execroot.RootPtr{}, getErr1
 	}
 	assetQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars))
 	for _, assetVar := range spec.AssetVars {
@@ -56,7 +56,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 	})
 	if getErr2 != nil {
 		s.log.Error("creation failed", specAttr)
-		return execroot.RootRef{}, getErr2
+		return execroot.RootPtr{}, getErr2
 	}
 	newEval := EvalRec{RootRef: execroot.New(), TermQN: spec.TermQN, LiabMode: execvar.StructMode}
 	// Reserve the provider-side communication identity in its liability variable.
@@ -79,7 +79,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 		var commID identity.ADT
 		var chnlID identity.ADT
 		var exprCK contkey.ADT
-		var providerExecRef execroot.RootRef
+		var providerExecRef execroot.RootPtr
 		assetExec, ok := assetEvals[assetVar.TermQN]
 		if !ok && assetVar.TermQN == spec.LiabVar.TermQN {
 			commID = newCommID
@@ -127,7 +127,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootRef, e
 	})
 	if transactErr != nil {
 		s.log.Error("creation failed", specAttr)
-		return execroot.RootRef{}, transactErr
+		return execroot.RootPtr{}, transactErr
 	}
 	s.log.Debug("creation succeed", slog.Any("ref", newEval.RootRef))
 	return newEval.RootRef, nil

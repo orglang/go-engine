@@ -26,7 +26,7 @@ type TermDeclResp struct {
 	DescPtr DescPtr `json:"desc_ptr"`
 }
 
-type ExecRootRef struct {
+type ExecRootPtr struct {
 	ExecID string `json:"exec_id"`
 	ExecRN int64  `json:"exec_rn"`
 }
@@ -53,8 +53,8 @@ func (TermDeclResp) CmpOptions() cmp.Options {
 }
 
 // CmpOptions returns comparison options for server-generated fields.
-func (ExecRootRef) CmpOptions() cmp.Options {
-	return cmp.Options{cmpopts.IgnoreFields(ExecRootRef{}, "ExecID")}
+func (ExecRootPtr) CmpOptions() cmp.Options {
+	return cmp.Options{cmpopts.IgnoreFields(ExecRootPtr{}, "ExecID")}
 }
 
 func NewDescPtr(opts ...fixture.Option[DescPtr]) DescPtr {
@@ -117,18 +117,18 @@ func WithTermDeclRespRef(ref DescPtr) fixture.Option[TermDeclResp] {
 	return func(resp *TermDeclResp) { resp.DescPtr = ref }
 }
 
-func NewExecRootRef(opts ...fixture.Option[ExecRootRef]) ExecRootRef {
-	ref := ExecRootRef{ExecID: "test-exec-1", ExecRN: 1}
+func NewExecRootPtr(opts ...fixture.Option[ExecRootPtr]) ExecRootPtr {
+	ptr := ExecRootPtr{ExecID: "test-exec-1", ExecRN: 1}
 	for _, opt := range opts {
-		opt(&ref)
+		opt(&ptr)
 	}
-	return ref
+	return ptr
 }
 
-func WithExecID(execID string) fixture.Option[ExecRootRef] {
-	return func(ref *ExecRootRef) { ref.ExecID = execID }
+func WithExecID(execID string) fixture.Option[ExecRootPtr] {
+	return func(ptr *ExecRootPtr) { ptr.ExecID = execID }
 }
 
-func WithExecRN(execRN int64) fixture.Option[ExecRootRef] {
-	return func(ref *ExecRootRef) { ref.ExecRN = execRN }
+func WithExecRN(execRN int64) fixture.Option[ExecRootPtr] {
+	return func(ptr *ExecRootPtr) { ptr.ExecRN = execRN }
 }

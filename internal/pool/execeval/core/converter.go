@@ -7,7 +7,7 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 )
 
-func ConvertRecToRef(rec EvalSnap2) execroot.RootRef {
+func ConvertRecToRef(rec EvalSnap2) execroot.RootPtr {
 	return rec.RootRef
 }
 

@@ -3,9 +3,9 @@ package adapter
 import (
 	"testing"
 
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
-	commact "orglang/go-engine/internal/proc/commact/core"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
@@ -41,14 +41,14 @@ func TestProcessExprFromOgenNestedWait(t *testing.T) {
 	}
 }
 
-func TestProcessExprFromOgenLinkUsesSymbolFields(t *testing.T) {
-	x, y := symbol.New("x"), symbol.New("y")
+func TestProcessExprFromOgenLinkUsesResolvedIdentities(t *testing.T) {
+	x, y := identity.New(), identity.New()
 	input := &ogenapi.ProcExecTermExprSpec{
 		OneOf: ogenapi.NewProcExecTermLinkSpecProcExecTermExprSpecSum(
 			ogenapi.ProcExecTermLinkSpec{
 				ProcQn: "example.process",
-				X:      ogenapi.AnySymbol(x),
-				Ys:     []ogenapi.AnySymbol{ogenapi.AnySymbol(y)},
+				X:      ogenapi.AnySymbol(identity.ConvertToString(x)),
+				Ys:     []ogenapi.AnySymbol{ogenapi.AnySymbol(identity.ConvertToString(y))},
 			},
 		),
 	}
@@ -66,10 +66,10 @@ func TestProcessExprFromOgenLinkUsesSymbolFields(t *testing.T) {
 	}
 }
 
-func TestProcessExprFromOgenLinkAcceptsSymbolFields(t *testing.T) {
+func TestProcessExprFromOgenLinkAcceptsIdentityFields(t *testing.T) {
 	input := &ogenapi.ProcExecTermExprSpec{
 		OneOf: ogenapi.NewProcExecTermLinkSpecProcExecTermExprSpecSum(
-			ogenapi.ProcExecTermLinkSpec{ProcQn: "example.process", X: "x", Ys: []ogenapi.AnySymbol{"y"}},
+			ogenapi.ProcExecTermLinkSpec{ProcQn: "example.process", X: ogenapi.AnySymbol(identity.ConvertToString(identity.New())), Ys: []ogenapi.AnySymbol{ogenapi.AnySymbol(identity.ConvertToString(identity.New()))}},
 		),
 	}
 

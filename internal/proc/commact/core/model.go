@@ -17,7 +17,7 @@ func ChnlID(rec ActRec) identity.ADT { return rec.act() }
 type PubRec struct {
 	CommID  identity.ADT
 	ActNr   seqnum.ADT
-	RootRef execroot.RootPtr
+	RootPtr execroot.RootPtr
 	ChnlID  identity.ADT
 	ValExpr ExprRec
 }
@@ -29,7 +29,7 @@ func (r PubRec) GetActNr() seqnum.ADT    { return r.ActNr }
 type SubRec struct {
 	CommID   identity.ADT
 	ActNr    seqnum.ADT
-	RootRef  execroot.RootPtr
+	RootPtr  execroot.RootPtr
 	ChnlID   identity.ADT
 	ContExpr ExprRec
 }

@@ -66,7 +66,7 @@ func DataToStepRec(dto ActRec) (commact.ActRec, error) {
 	if err != nil {
 		return nil, err
 	}
-	rootRef := execroot.RootRef{ExecID: rootID, ExecRN: seqnum.ADT(dto.ExecRN)}
+	rootRef := execroot.RootPtr{ExecID: rootID, ExecRN: seqnum.ADT(dto.ExecRN)}
 	switch dto.K {
 	case MsgStep:
 		return commact.PubRec{CommID: commID, ActNr: seqnum.ADT(dto.ActNr), RootRef: rootRef, ChnlID: chnlID, ValExpr: expr}, nil

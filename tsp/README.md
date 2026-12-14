@@ -46,7 +46,7 @@ transport DTOs to engine-owned application and domain types.
 TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
 - `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
-- `OrgLang.Any.Exec` — shared execution references (`ExecRef`) and stable root pointers (`RootPtr`)
+- `OrgLang.Any.Exec` — stable execution root pointers (`RootPtr`)
 - `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`)
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution

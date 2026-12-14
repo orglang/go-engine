@@ -12,7 +12,7 @@ import (
 
 type Repo interface {
 	AddRec(context.Context, tx.Conn, EvalRec) error
-	GetSnapByRef(context.Context, tx.Conn, execroot.RootPtr) (EvalSnap2, error)
+	GetSnapByRootPtr(context.Context, tx.Conn, execroot.RootPtr) (EvalSnap2, error)
 	GetSnapMapByQNs(context.Context, tx.Conn, []uniqsym.ADT) (map[uniqsym.ADT]EvalSnap1, error)
-	ListRefsByTermID(context.Context, tx.Conn, identity.ADT) ([]execroot.RootPtr, error)
+	ListRootPtrsByTermID(context.Context, tx.Conn, identity.ADT) ([]execroot.RootPtr, error)
 }

@@ -7,8 +7,8 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 )
 
-func ConvertRecToRef(rec EvalSnap2) execroot.RootPtr {
-	return rec.RootRef
+func ConvertRecToPtr(rec EvalSnap2) execroot.RootPtr {
+	return rec.RootPtr
 }
 
 func ExtractExprCKs[T execvar.VarRec](vars []T) map[symbol.ADT]contkey.ADT {

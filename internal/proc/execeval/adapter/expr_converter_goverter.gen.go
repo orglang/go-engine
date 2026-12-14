@@ -9,13 +9,7 @@ func init() {
 	DataFromExprRecs = func(source []core.ExprRec) ([]ExprRec, error) {
 		return DataFromExprRecs(source)
 	}
-	DataFromExprSpecs = func(source []core.ExprSpec) ([]ExprSpec, error) {
-		return DataFromExprSpecs(source)
-	}
 	DataToExprRecs = func(source []ExprRec) ([]core.ExprRec, error) {
 		return DataToExprRecs(source)
-	}
-	DataToExprSpecs = func(source []ExprSpec) ([]core.ExprSpec, error) {
-		return DataToExprSpecs(source)
 	}
 }

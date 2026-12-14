@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 
 	desctype "orglang/go-engine/internal/proc/desctype/core"
@@ -117,39 +118,39 @@ func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error)
 		}
 		return desctype.LolliRec{ExprCK: exprCK, Val: val, Cont: cont}, nil
 	case PlusKind:
-		choices := make(map[uniqsym.ADT]desctype.ExprRec, len(st.Spec.Plus))
-		for _, choiceSpec := range st.Spec.Plus {
+		matches := make([]desctype.MatchRec, len(st.Spec.Plus))
+		for i, choiceSpec := range st.Spec.Plus {
 			choice, err := statesToExprRec(states, states[choiceSpec.ContExprCK])
 			if err != nil {
 				return nil, err
 			}
-			label, err := uniqsym.ConvertFromString(choiceSpec.LabQN)
+			label, err := symbol.ConvertFromString(choiceSpec.PatExpr)
 			if err != nil {
 				return nil, err
 			}
-			choices[label] = choice
+			matches[i] = desctype.MatchRec{PatExpr: label, ContExpr: choice}
 		}
-		if len(choices) == 0 {
-			return nil, fmt.Errorf("plus expression %d has no choices", st.ExprCK)
+		if len(matches) == 0 {
+			return nil, fmt.Errorf("plus expression %d has no matches", st.ExprCK)
 		}
-		return desctype.PlusRec{ExprCK: exprCK, Choices: choices}, nil
+		return desctype.PlusRec{ExprCK: exprCK, Matches: matches}, nil
 	case WithKind:
-		choices := make(map[uniqsym.ADT]desctype.ExprRec, len(st.Spec.With))
-		for _, choiceSpec := range st.Spec.With {
+		matches := make([]desctype.MatchRec, len(st.Spec.With))
+		for i, choiceSpec := range st.Spec.With {
 			choice, err := statesToExprRec(states, states[choiceSpec.ContExprCK])
 			if err != nil {
 				return nil, err
 			}
-			label, err := uniqsym.ConvertFromString(choiceSpec.LabQN)
+			label, err := symbol.ConvertFromString(choiceSpec.PatExpr)
 			if err != nil {
 				return nil, err
 			}
-			choices[label] = choice
+			matches[i] = desctype.MatchRec{PatExpr: label, ContExpr: choice}
 		}
-		if len(choices) == 0 {
-			return nil, fmt.Errorf("with expression %d has no choices", st.ExprCK)
+		if len(matches) == 0 {
+			return nil, fmt.Errorf("with expression %d has no matches", st.ExprCK)
 		}
-		return desctype.WithRec{ExprCK: exprCK, Choices: choices}, nil
+		return desctype.WithRec{ExprCK: exprCK, Matches: matches}, nil
 	default:
 		return nil, errUnexpectedKind(st.K)
 	}
@@ -175,20 +176,20 @@ func statesFromExprRec(fromID int64, r desctype.ExprRec, dto *ExprRec) int64 {
 		dto.States = append(dto.States, State{ExprCK: exprCK, K: LolliKind, SupExprCK: fromID, Spec: ExprSpec{Lolli: &Prod{ValExprCK: val, ContExprCK: cont}}})
 		return exprCK
 	case desctype.PlusRec:
-		var choices []Sum
-		for label, choice := range rec.Choices {
-			cont := statesFromExprRec(exprCK, choice, dto)
-			choices = append(choices, Sum{LabQN: uniqsym.ConvertToString(label), ContExprCK: cont})
+		matches := make([]Sum, len(rec.Matches))
+		for i, match := range rec.Matches {
+			cont := statesFromExprRec(exprCK, match.ContExpr, dto)
+			matches[i] = Sum{PatExpr: string(match.PatExpr), ContExprCK: cont}
 		}
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: PlusKind, SupExprCK: fromID, Spec: ExprSpec{Plus: choices}})
+		dto.States = append(dto.States, State{ExprCK: exprCK, K: PlusKind, SupExprCK: fromID, Spec: ExprSpec{Plus: matches}})
 		return exprCK
 	case desctype.WithRec:
-		var choices []Sum
-		for label, choice := range rec.Choices {
-			cont := statesFromExprRec(exprCK, choice, dto)
-			choices = append(choices, Sum{LabQN: uniqsym.ConvertToString(label), ContExprCK: cont})
+		matches := make([]Sum, len(rec.Matches))
+		for i, match := range rec.Matches {
+			cont := statesFromExprRec(exprCK, match.ContExpr, dto)
+			matches[i] = Sum{PatExpr: string(match.PatExpr), ContExprCK: cont}
 		}
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: WithKind, SupExprCK: fromID, Spec: ExprSpec{With: choices}})
+		dto.States = append(dto.States, State{ExprCK: exprCK, K: WithKind, SupExprCK: fromID, Spec: ExprSpec{With: matches}})
 		return exprCK
 	default:
 		panic(desctype.ErrUnexpectedExprRecType(r))

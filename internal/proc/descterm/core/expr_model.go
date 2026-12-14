@@ -37,17 +37,22 @@ type ExprRecvSpec struct {
 
 func (ExprRecvSpec) exprSpec() {}
 
-type ExprLabSpec struct {
+type ExprDataSpec struct {
 	CommChnlPH symbol.ADT
-	ValLabQN   uniqsym.ADT
+	DataExpr   symbol.ADT
 	ContExpr   ExprSpec
 }
 
-func (ExprLabSpec) exprSpec() {}
+func (ExprDataSpec) exprSpec() {}
+
+type MatchSpec struct {
+	PatExpr  symbol.ADT
+	ContExpr ExprSpec
+}
 
 type ExprCaseSpec struct {
 	CommChnlPH symbol.ADT
-	ContExprs  map[uniqsym.ADT]ExprSpec
+	MatchExprs []MatchSpec
 }
 
 func (ExprCaseSpec) exprSpec() {}
@@ -149,20 +154,25 @@ type ExprRecvRec struct {
 func (ExprRecvRec) exprRec()                  {}
 func (r ExprRecvRec) ContentKey() contkey.ADT { return r.ExprCK }
 
-type ExprLabRec struct {
+type ExprDataRec struct {
 	ExprCK     contkey.ADT
 	CommChnlPH symbol.ADT
-	ValLabQN   uniqsym.ADT
+	DataExpr   symbol.ADT
 	ContExpr   ExprRec
 }
 
-func (ExprLabRec) exprRec()                  {}
-func (r ExprLabRec) ContentKey() contkey.ADT { return r.ExprCK }
+func (ExprDataRec) exprRec()                  {}
+func (r ExprDataRec) ContentKey() contkey.ADT { return r.ExprCK }
+
+type MatchRec struct {
+	PatExpr  symbol.ADT
+	ContExpr ExprRec
+}
 
 type ExprCaseRec struct {
 	ExprCK     contkey.ADT
 	CommChnlPH symbol.ADT
-	ContExprs  map[uniqsym.ADT]ExprRec
+	MatchExprs []MatchRec
 }
 
 func (ExprCaseRec) exprRec()                  {}

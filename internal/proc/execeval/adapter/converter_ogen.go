@@ -77,36 +77,36 @@ func processExprFromOgen(dto *ogenapi.ProcExecTermExprSpec) (commact.ExprSpec, e
 			return nil, fmt.Errorf("recv.cont_expr: %w", err)
 		}
 		return commact.RecvSpec{CommChnlPH: channel, NewChnlPH: bind, ContExpr: next}, nil
-	case ogenapi.ProcExecTermLabSpecProcExecTermExprSpecSum:
-		v := sum.ProcExecTermLabSpec
+	case ogenapi.ProcExecTermDataSpecProcExecTermExprSpecSum:
+		v := sum.ProcExecTermDataSpec
 		channel, err := ph(v.CommPh)
 		if err != nil {
 			return nil, fmt.Errorf("lab.comm_ph: %w", err)
 		}
-		label, err := qn(v.PatternQn)
+		label, err := symbol.ConvertFromString(string(v.DataExpr))
 		if err != nil {
-			return nil, fmt.Errorf("lab.pattern_qn: %w", err)
+			return nil, fmt.Errorf("lab.data_expr: %w", err)
 		}
-		return commact.LabSpec{CommChnlPH: channel, ValLabQN: label}, nil
+		return commact.DataSpec{CommChnlPH: channel, DataExpr: label}, nil
 	case ogenapi.ProcExecTermCaseSpecProcExecTermExprSpecSum:
 		v := sum.ProcExecTermCaseSpec
 		channel, err := ph(v.CommPh)
 		if err != nil {
 			return nil, fmt.Errorf("case.comm_ph: %w", err)
 		}
-		branches := make(map[uniqsym.ADT]commact.ExprSpec, len(v.ContExprs))
-		for i, branch := range v.ContExprs {
-			label, err := qn(branch.PatternQn)
+		matches := make([]commact.MatchSpec, len(v.MatchExprs))
+		for i, match := range v.MatchExprs {
+			label, err := symbol.ConvertFromString(string(match.PatExpr))
 			if err != nil {
-				return nil, fmt.Errorf("case.cont_exprs[%d].pattern_qn: %w", i, err)
+				return nil, fmt.Errorf("case.match_exprs[%d].pat_expr: %w", i, err)
 			}
-			next, err := processExprFromOgen(branch.ContExpr)
+			next, err := processExprFromOgen(match.ContExpr)
 			if err != nil {
-				return nil, fmt.Errorf("case.cont_exprs[%d].cont_expr: %w", i, err)
+				return nil, fmt.Errorf("case.match_exprs[%d].cont_expr: %w", i, err)
 			}
-			branches[label] = next
+			matches[i] = commact.MatchSpec{PatExpr: label, ContExpr: next}
 		}
-		return commact.CaseSpec{CommChnlPH: channel, ContExprs: branches}, nil
+		return commact.CaseSpec{CommChnlPH: channel, MatchExprs: matches}, nil
 	case ogenapi.ProcExecTermLinkSpecProcExecTermExprSpecSum:
 		v := sum.ProcExecTermLinkSpec
 		proc, err := qn(v.ProcQn)

@@ -9,16 +9,16 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
-func TestExprContentKeyIncludesLabContinuation(t *testing.T) {
-	label := uniqsym.New(symbol.New("accepted"))
-	base := LabSpec{
+func TestExprContentKeyIncludesDataContinuation(t *testing.T) {
+	label := symbol.New("accepted")
+	base := DataSpec{
 		CommChnlPH: symbol.New("conn"),
-		ValLabQN:   label,
+		DataExpr:   label,
 		ContExpr:   CloseSpec{ContChnlPH: symbol.New("left")},
 	}
-	changed := LabSpec{
+	changed := DataSpec{
 		CommChnlPH: base.CommChnlPH,
-		ValLabQN:   label,
+		DataExpr:   label,
 		ContExpr:   CloseSpec{ContChnlPH: symbol.New("right")},
 	}
 
@@ -33,23 +33,35 @@ func TestExprContentKeyIncludesLabContinuation(t *testing.T) {
 	if baseKey == changedKey {
 		t.Fatal("different label continuations produced the same content key")
 	}
+	changedValue := DataSpec{
+		CommChnlPH: base.CommChnlPH,
+		DataExpr:   symbol.New("rejected"),
+		ContExpr:   base.ContExpr,
+	}
+	changedValueKey, _, err := ExprContentKey(changedValue)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if baseKey == changedValueKey {
+		t.Fatal("different label values produced the same content key")
+	}
 }
 
-func TestExprContentKeyIsStableForCaseMapInsertionOrder(t *testing.T) {
-	leftLabel := uniqsym.New(symbol.New("left"))
-	rightLabel := uniqsym.New(symbol.New("right"))
+func TestExprContentKeyPreservesCaseMatchOrderAndDuplicates(t *testing.T) {
+	leftLabel := symbol.New("left")
+	rightLabel := symbol.New("right")
 	left := CaseSpec{
 		CommChnlPH: symbol.New("conn"),
-		ContExprs: map[uniqsym.ADT]ExprSpec{
-			leftLabel:  CloseSpec{ContChnlPH: symbol.New("left")},
-			rightLabel: CloseSpec{ContChnlPH: symbol.New("right")},
+		MatchExprs: []MatchSpec{
+			{PatExpr: leftLabel, ContExpr: CloseSpec{ContChnlPH: symbol.New("left")}},
+			{PatExpr: leftLabel, ContExpr: CloseSpec{ContChnlPH: symbol.New("right")}},
 		},
 	}
 	right := CaseSpec{
 		CommChnlPH: symbol.New("conn"),
-		ContExprs: map[uniqsym.ADT]ExprSpec{
-			rightLabel: CloseSpec{ContChnlPH: symbol.New("right")},
-			leftLabel:  CloseSpec{ContChnlPH: symbol.New("left")},
+		MatchExprs: []MatchSpec{
+			{PatExpr: leftLabel, ContExpr: CloseSpec{ContChnlPH: symbol.New("right")}},
+			{PatExpr: rightLabel, ContExpr: CloseSpec{ContChnlPH: symbol.New("left")}},
 		},
 	}
 
@@ -61,8 +73,8 @@ func TestExprContentKeyIsStableForCaseMapInsertionOrder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if leftKey != rightKey || string(leftJSON) != string(rightJSON) {
-		t.Fatal("equivalent case maps produced different canonical content")
+	if leftKey == rightKey || string(leftJSON) == string(rightJSON) {
+		t.Fatal("reordered case matches must produce different content keys")
 	}
 }
 
@@ -77,8 +89,8 @@ func TestExprContentKeySerializesEveryVariant(t *testing.T) {
 		{WaitSpec{ContChnlPH: symbol.New("conn"), ContExpr: cont}, "wait"},
 		{SendSpec{CommChnlPH: symbol.New("conn"), ValChnlPH: symbol.New("value")}, "send"},
 		{RecvSpec{CommChnlPH: symbol.New("conn"), NewChnlPH: symbol.New("new"), ContExpr: cont}, "recv"},
-		{LabSpec{CommChnlPH: symbol.New("conn"), ValLabQN: uniqsym.New(symbol.New("label")), ContExpr: cont}, "lab"},
-		{CaseSpec{CommChnlPH: symbol.New("conn"), ContExprs: map[uniqsym.ADT]ExprSpec{uniqsym.New(symbol.New("label")): cont}}, "case"},
+		{DataSpec{CommChnlPH: symbol.New("conn"), DataExpr: symbol.New("label"), ContExpr: cont}, "data"},
+		{CaseSpec{CommChnlPH: symbol.New("conn"), MatchExprs: []MatchSpec{{PatExpr: symbol.New("label"), ContExpr: cont}}}, "case"},
 		{LinkSpec{ProcTermQN: procTermQN, X: symbol.New("x"), Ys: []symbol.ADT{symbol.New("y")}}, "link"},
 		{FwdSpec{CommChnlPH: symbol.New("conn"), ContChnlPH: symbol.New("next")}, "fwd"},
 		{CallSpec{CommChnlPH: symbol.New("conn"), NewChnlPH: symbol.New("new"), ProcTermQN: procTermQN, ValChnlPHs: []symbol.ADT{symbol.New("value")}, ContExpr: cont}, "call"},
@@ -105,5 +117,20 @@ func TestLinkRecCarriesResolvedIdentities(t *testing.T) {
 	rec := LinkRec{ProcTermQN: uniqsym.New(symbol.New("process")), X: x, Ys: []identity.ADT{y}}
 	if rec.X != x || len(rec.Ys) != 1 || rec.Ys[0] != y {
 		t.Fatalf("unexpected resolved LinkRec: %#v", rec)
+	}
+}
+
+func TestInlineExpressionContentKeysAreTyped(t *testing.T) {
+	value := symbol.New("accepted")
+	dataKey, _, err := DataExprContentKey(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	patternKey, _, err := PatExprContentKey(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dataKey != patternKey {
+		t.Fatal("identical symbol values must have the same content key for data and patterns")
 	}
 }

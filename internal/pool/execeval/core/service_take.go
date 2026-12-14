@@ -159,12 +159,12 @@ func (s *service) takeStep(
 		newChnlID := identity.New()
 		// вяжем продолжение доступодателя
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			RootRef: commChnl.RootRef,
-			CommID:  commChnl.CommID,
-			ChnlID:  newChnlID,
-			ChnlPH:  commChnl.ChnlPH,
-			ChnlSide:  commChnl.ChnlSide,
-			ExprCK:  nextExprCK,
+			RootRef:  commChnl.RootRef,
+			CommID:   commChnl.CommID,
+			ChnlID:   newChnlID,
+			ChnlPH:   commChnl.ChnlPH,
+			ChnlSide: commChnl.ChnlSide,
+			ExprCK:   nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение доступодателя
@@ -178,12 +178,12 @@ func (s *service) takeStep(
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступополучателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				RootRef: acquisition.RootRef,
-				CommID:  acquisition.CommID,
-				ChnlID:  newChnlID,
-				ChnlPH:  exprRec.ContChnlPH,
-				ChnlSide:  commChnl.ChnlSide,
-				ExprCK:  nextExprCK,
+				RootRef:  acquisition.RootRef,
+				CommID:   acquisition.CommID,
+				ChnlID:   newChnlID,
+				ChnlPH:   exprRec.ContChnlPH,
+				ChnlSide: commChnl.ChnlSide,
+				ExprCK:   nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступополучателя
@@ -252,12 +252,12 @@ func (s *service) takeStep(
 		newChnlID := identity.New()
 		// вяжем продолжение доступополучателя
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			RootRef: commChnl.RootRef,
-			CommID:  commChnl.CommID,
-			ChnlID:  newChnlID,
-			ChnlPH:  commChnl.ChnlPH,
-			ChnlSide:  commChnl.ChnlSide,
-			ExprCK:  nextExprCK,
+			RootRef:  commChnl.RootRef,
+			CommID:   commChnl.CommID,
+			ChnlID:   newChnlID,
+			ChnlPH:   commChnl.ChnlPH,
+			ChnlSide: commChnl.ChnlSide,
+			ExprCK:   nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение доступополучателя
@@ -271,12 +271,12 @@ func (s *service) takeStep(
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступодателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				RootRef: acception.RootRef,
-				CommID:  acception.CommID,
-				ChnlID:  newChnlID,
-				ChnlPH:  exprRec.ContChnlPH,
-				ChnlSide:  commChnl.ChnlSide,
-				ExprCK:  nextExprCK,
+				RootRef:  acception.RootRef,
+				CommID:   acception.CommID,
+				ChnlID:   newChnlID,
+				ChnlPH:   exprRec.ContChnlPH,
+				ChnlSide: commChnl.ChnlSide,
+				ExprCK:   nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступодателя
@@ -346,12 +346,12 @@ func (s *service) takeStep(
 		newChnlID := identity.New()
 		// вяжем продолжение соискателя
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			RootRef: commChnl.RootRef,
-			CommID:  commChnl.CommID,
-			ChnlID:  newChnlID,
-			ChnlPH:  commChnl.ChnlPH,
-			ChnlSide:  commChnl.ChnlSide,
-			ExprCK:  nextExprCK,
+			RootRef:  commChnl.RootRef,
+			CommID:   commChnl.CommID,
+			ChnlID:   newChnlID,
+			ChnlPH:   commChnl.ChnlPH,
+			ChnlSide: commChnl.ChnlSide,
+			ExprCK:   nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение соискателя
@@ -364,12 +364,12 @@ func (s *service) takeStep(
 		case HireRec:
 			// вяжем продолжение нанимателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				RootRef: hiring.RootRef,
-				CommID:  hiring.CommID,
-				ChnlID:  newChnlID,
-				ChnlPH:  exprRec.ContChnlPH,
-				ChnlSide:  commChnl.ChnlSide,
-				ExprCK:  nextExprCK,
+				RootRef:  hiring.RootRef,
+				CommID:   hiring.CommID,
+				ChnlID:   newChnlID,
+				ChnlPH:   exprRec.ContChnlPH,
+				ChnlSide: commChnl.ChnlSide,
+				ExprCK:   nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение нанимателя
@@ -439,12 +439,12 @@ func (s *service) takeStep(
 		newChnlID := identity.New()
 		// вяжем продолжение нанимателя
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			RootRef: commChnl.RootRef,
-			CommID:  commChnl.CommID,
-			ChnlID:  newChnlID,
-			ChnlPH:  commChnl.ChnlPH,
-			ChnlSide:  commChnl.ChnlSide,
-			ExprCK:  nextExprCK,
+			RootRef:  commChnl.RootRef,
+			CommID:   commChnl.CommID,
+			ChnlID:   newChnlID,
+			ChnlPH:   commChnl.ChnlPH,
+			ChnlSide: commChnl.ChnlSide,
+			ExprCK:   nextExprCK,
 		})
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение нанимателя
@@ -457,12 +457,12 @@ func (s *service) takeStep(
 		case ApplyRec:
 			// вяжем продолжение соискателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				RootRef: application.RootRef,
-				CommID:  application.CommID,
-				ChnlID:  newChnlID,
-				ChnlPH:  exprRec.ContChnlPH,
-				ChnlSide:  commChnl.ChnlSide,
-				ExprCK:  nextExprCK,
+				RootRef:  application.RootRef,
+				CommID:   application.CommID,
+				ChnlID:   newChnlID,
+				ChnlPH:   exprRec.ContChnlPH,
+				ChnlSide: commChnl.ChnlSide,
+				ExprCK:   nextExprCK,
 			})
 			if exprRec.ContExpr != nil {
 				// запускаем продолжение соискателя
@@ -530,23 +530,23 @@ func (s *service) takeStep(
 		newChnlID := identity.New()
 		// вяжем продолжение доступовозвращателя
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			RootRef: commChnl.RootRef,
-			CommID:  commChnl.CommID,
-			ChnlID:  newChnlID,
-			ChnlPH:  commChnl.ChnlPH,
-			ChnlSide:  commChnl.ChnlSide,
-			ExprCK:  nextExprCK,
+			RootRef:  commChnl.RootRef,
+			CommID:   commChnl.CommID,
+			ChnlID:   newChnlID,
+			ChnlPH:   commChnl.ChnlPH,
+			ChnlSide: commChnl.ChnlSide,
+			ExprCK:   nextExprCK,
 		})
 		switch exprRec := detaching.ContExpr.(type) {
 		case DetachRec:
 			// вяжем продолжение доступопринимателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				RootRef: detaching.RootRef,
-				CommID:  detaching.CommID,
-				ChnlID:  newChnlID,
-				ChnlPH:  exprRec.ContChnlPH,
-				ChnlSide:  commChnl.ChnlSide,
-				ExprCK:  nextExprCK,
+				RootRef:  detaching.RootRef,
+				CommID:   detaching.CommID,
+				ChnlID:   newChnlID,
+				ChnlPH:   exprRec.ContChnlPH,
+				ChnlSide: commChnl.ChnlSide,
+				ExprCK:   nextExprCK,
 			})
 		default:
 			panic(ErrUnexpectedExprRecType(detaching.ContExpr))
@@ -606,23 +606,23 @@ func (s *service) takeStep(
 		}
 		newChnlID := identity.New()
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			RootRef: commChnl.RootRef,
-			CommID:  commChnl.CommID,
-			ChnlID:  newChnlID,
-			ChnlPH:  commChnl.ChnlPH,
-			ChnlSide:  commChnl.ChnlSide,
-			ExprCK:  nextExprCK,
+			RootRef:  commChnl.RootRef,
+			CommID:   commChnl.CommID,
+			ChnlID:   newChnlID,
+			ChnlPH:   commChnl.ChnlPH,
+			ChnlSide: commChnl.ChnlSide,
+			ExprCK:   nextExprCK,
 		})
 		switch exprRec := releasing.ContExpr.(type) {
 		case ReleaseRec:
 			// вяжем продолжение доступовозвращателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				RootRef: releasing.RootRef,
-				CommID:  releasing.CommID,
-				ChnlID:  newChnlID,
-				ChnlPH:  exprRec.ContChnlPH,
-				ChnlSide:  commChnl.ChnlSide,
-				ExprCK:  nextExprCK,
+				RootRef:  releasing.RootRef,
+				CommID:   releasing.CommID,
+				ChnlID:   newChnlID,
+				ChnlPH:   exprRec.ContChnlPH,
+				ChnlSide: commChnl.ChnlSide,
+				ExprCK:   nextExprCK,
 			})
 		default:
 			panic(ErrUnexpectedExprRecType(releasing.ContExpr))

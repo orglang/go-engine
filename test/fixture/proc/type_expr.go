@@ -10,7 +10,7 @@ type TypeExpr struct {
 	Link     *TypeLink           `json:"link,omitempty"`
 	ValExpr  *TypeExpr           `json:"val_expr,omitempty"`
 	ContExpr *TypeExpr           `json:"cont_expr,omitempty"`
-	Choices  map[string]TypeExpr `json:"choices,omitempty"`
+	Matches  map[string]TypeExpr `json:"matches,omitempty"`
 }
 
 type TypeLink struct {
@@ -41,8 +41,8 @@ func WithTypeExprContExpr(contExpr TypeExpr) fixture.Option[TypeExpr] {
 	return func(expr *TypeExpr) { expr.ContExpr = &contExpr }
 }
 
-func WithTypeExprChoices(choices map[string]TypeExpr) fixture.Option[TypeExpr] {
-	return func(expr *TypeExpr) { expr.Choices = choices }
+func WithTypeExprMatches(matches map[string]TypeExpr) fixture.Option[TypeExpr] {
+	return func(expr *TypeExpr) { expr.Matches = matches }
 }
 
 func NewTypeLink(opts ...fixture.Option[TypeLink]) TypeLink {

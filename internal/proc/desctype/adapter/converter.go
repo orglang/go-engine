@@ -3,7 +3,6 @@ package adapter
 import (
 	"errors"
 	"fmt"
-	"slices"
 
 	"orglang/go-engine/internal/adt/descroot"
 	identity "orglang/go-engine/internal/adt/identity/core"
@@ -70,17 +69,17 @@ func procTypeExprFromOgen(dto *ogenapi.ProcDescTypeExprSpec) (desctype.ExprSpec,
 		}
 		return desctype.LolliSpec{Val: value, Cont: cont}, nil
 	case ogenapi.ProcDescTypePlusSpecProcDescTypeExprSpecSum:
-		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypePlusSpec.ContExprs)
+		matches, err := procTypeMatchesFromOgen(sum.ProcDescTypePlusSpec.MatchExprs)
 		if err != nil {
 			return nil, err
 		}
-		return desctype.PlusSpec{Choices: choices}, nil
+		return desctype.PlusSpec{Matches: matches}, nil
 	case ogenapi.ProcDescTypeWithSpecProcDescTypeExprSpecSum:
-		choices, err := procTypeChoicesFromOgen(sum.ProcDescTypeWithSpec.ContExprs)
+		matches, err := procTypeMatchesFromOgen(sum.ProcDescTypeWithSpec.MatchExprs)
 		if err != nil {
 			return nil, err
 		}
-		return desctype.WithSpec{Choices: choices}, nil
+		return desctype.WithSpec{Matches: matches}, nil
 	case ogenapi.ProcDescTypeUpSpecProcDescTypeExprSpecSum:
 		cont, err := procTypeExprFromOgen(sum.ProcDescTypeUpSpec.ContExpr)
 		if err != nil {
@@ -98,27 +97,20 @@ func procTypeExprFromOgen(dto *ogenapi.ProcDescTypeExprSpec) (desctype.ExprSpec,
 	}
 }
 
-func procTypeChoicesFromOgen(values map[string]ogenapi.ProcDescTypeExprSpec) (map[uniqsym.ADT]desctype.ExprSpec, error) {
-	labels := make([]string, 0, len(values))
-	for label := range values {
-		labels = append(labels, label)
-	}
-	slices.Sort(labels)
-
-	choices := make(map[uniqsym.ADT]desctype.ExprSpec, len(values))
-	for _, labelText := range labels {
-		label, err := uniqsym.ConvertFromString(labelText)
+func procTypeMatchesFromOgen(values []ogenapi.ProcDescTypeMatchSpec) ([]desctype.MatchSpec, error) {
+	matches := make([]desctype.MatchSpec, len(values))
+	for i, match := range values {
+		label, err := symbol.ConvertFromString(string(match.PatExpr))
 		if err != nil {
-			return nil, fmt.Errorf("choice %q: %w", labelText, err)
+			return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, err)
 		}
-		value := values[labelText]
-		expr, err := procTypeExprFromOgen(&value)
+		expr, err := procTypeExprFromOgen(match.ContExpr)
 		if err != nil {
-			return nil, fmt.Errorf("choice %q: %w", labelText, err)
+			return nil, fmt.Errorf("match_exprs[%d].cont_expr: %w", i, err)
 		}
-		choices[label] = expr
+		matches[i] = desctype.MatchSpec{PatExpr: label, ContExpr: expr}
 	}
-	return choices, nil
+	return matches, nil
 }
 
 func procTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.ProcDescTypeExprSpec, error) {
@@ -151,17 +143,17 @@ func procTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.ProcDescTypeExprSpec, 
 		}
 		sum.SetProcDescTypeLolliSpec(ogenapi.ProcDescTypeLolliSpec{ValExpr: val, ContExpr: cont})
 	case desctype.PlusSpec:
-		choices, err := procTypeChoicesToOgen(value.Choices)
+		matches, err := procTypeMatchesToOgen(value.Matches)
 		if err != nil {
 			return nil, err
 		}
-		sum.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{ContExprs: choices})
+		sum.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{MatchExprs: matches})
 	case desctype.WithSpec:
-		choices, err := procTypeChoicesToOgen(value.Choices)
+		matches, err := procTypeMatchesToOgen(value.Matches)
 		if err != nil {
 			return nil, err
 		}
-		sum.SetProcDescTypeWithSpec(ogenapi.ProcDescTypeWithSpec{ContExprs: choices})
+		sum.SetProcDescTypeWithSpec(ogenapi.ProcDescTypeWithSpec{MatchExprs: matches})
 	case desctype.UpSpec:
 		cont, err := procTypeExprToOgen(value.Cont)
 		if err != nil {
@@ -180,16 +172,20 @@ func procTypeExprToOgen(spec desctype.ExprSpec) (*ogenapi.ProcDescTypeExprSpec, 
 	return &ogenapi.ProcDescTypeExprSpec{OneOf: sum}, nil
 }
 
-func procTypeChoicesToOgen(values map[uniqsym.ADT]desctype.ExprSpec) (map[string]ogenapi.ProcDescTypeExprSpec, error) {
-	choices := make(map[string]ogenapi.ProcDescTypeExprSpec, len(values))
-	for label, spec := range values {
-		expr, err := procTypeExprToOgen(spec)
+func procTypeMatchesToOgen(values []desctype.MatchSpec) ([]ogenapi.ProcDescTypeMatchSpec, error) {
+	matches := make([]ogenapi.ProcDescTypeMatchSpec, len(values))
+	for i, match := range values {
+		pat, err := symbol.ConvertFromString(string(match.PatExpr))
 		if err != nil {
-			return nil, fmt.Errorf("choice %q: %w", uniqsym.ConvertToString(label), err)
+			return nil, fmt.Errorf("match_exprs[%d].pat_expr: %w", i, err)
 		}
-		choices[uniqsym.ConvertToString(label)] = *expr
+		expr, err := procTypeExprToOgen(match.ContExpr)
+		if err != nil {
+			return nil, fmt.Errorf("match_exprs[%d].cont_expr: %w", i, err)
+		}
+		matches[i] = ogenapi.ProcDescTypeMatchSpec{PatExpr: ogenapi.AnySymbol(symbol.ConvertToString(pat)), ContExpr: expr}
 	}
-	return choices, nil
+	return matches, nil
 }
 
 // TypeDefinitionSpecFromOgen converts an aggregate Type definition DTO.

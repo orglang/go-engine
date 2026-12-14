@@ -7,7 +7,6 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
 
 	commact "orglang/go-engine/internal/proc/commact/core"
 )
@@ -19,7 +18,7 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 	commChnl := symbol.ADT("conn")
 	contChnl := symbol.ADT("cont")
 	newChnl := symbol.ADT("new")
-	label := uniqsym.New(symbol.ADT("label"))
+	label := symbol.ADT("label")
 
 	tests := []commact.ExprRec{
 		commact.SendRec{
@@ -35,17 +34,17 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 			NewChnlPH:  newChnl,
 			ContExpr:   commact.CloseSpec{ContChnlPH: contChnl},
 		},
-		commact.LabRec{
+		commact.DataRec{
 			CommChnlPH: commChnl,
 			ContChnlID: contID,
-			ValExprCK:  contkey.ADT(9),
-			ValLabQN:   label,
+			DataExprCK: contkey.ADT(9),
+			DataExpr:   label,
 		},
 		commact.CaseRec{
 			CommChnlPH: commChnl,
 			ContChnlID: contID,
-			ContExprs: map[uniqsym.ADT]commact.ExprSpec{
-				label: commact.CloseSpec{ContChnlPH: contChnl},
+			MatchExprs: []commact.MatchRec{
+				{PatExpr: symbol.New("label"), PatExprCK: mustPatExprContentKey(t, symbol.New("label")), ContExpr: commact.CloseSpec{ContChnlPH: contChnl}},
 			},
 		},
 	}
@@ -62,5 +61,41 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 		if !reflect.DeepEqual(got, want) {
 			t.Errorf("round-trip mismatch for %T:\n got: %#v\nwant: %#v", want, got, want)
 		}
+	}
+}
+
+func mustPatExprContentKey(t *testing.T, value symbol.ADT) contkey.ADT {
+	t.Helper()
+	key, _, err := commact.PatExprContentKey(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return key
+}
+
+func TestDataExprSpecDoesNotStoreContentKey(t *testing.T) {
+	dto := ExprSpec{
+		K: DataExpr,
+		Data: &DataSpec{
+			X:        "conn",
+			DataExpr: "label",
+			ContES: ExprSpec{
+				K:     CloseExpr,
+				Close: &CloseSpec{X: "next"},
+			},
+		},
+	}
+
+	got, err := dataToExprSpec(dto)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := commact.DataSpec{
+		CommChnlPH: symbol.New("conn"),
+		DataExpr:   symbol.New("label"),
+		ContExpr:   commact.CloseSpec{ContChnlPH: symbol.New("next")},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("unexpected data expression spec: got %#v, want %#v", got, want)
 	}
 }

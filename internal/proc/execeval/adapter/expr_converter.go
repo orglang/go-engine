@@ -2,13 +2,10 @@ package adapter
 
 import (
 	"fmt"
-	"slices"
-	"strings"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
-	"orglang/go-engine/internal/adt/uniqsym"
 
 	commact "orglang/go-engine/internal/proc/commact/core"
 )
@@ -58,31 +55,31 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 				ContES: dto,
 			},
 		}, nil
-	case commact.LabRec:
+	case commact.DataRec:
 		return ExprRec{
-			K: LabExpr,
-			Lab: &LabRec{
-				X:         symbol.ConvertToString(rec.CommChnlPH),
-				A:         identity.ConvertToString(rec.ContChnlID),
-				Label:     uniqsym.ConvertToString(rec.ValLabQN),
-				ValExprCK: int64(rec.ValExprCK),
+			K: DataExpr,
+			Data: &DataRec{
+				X:          symbol.ConvertToString(rec.CommChnlPH),
+				A:          identity.ConvertToString(rec.ContChnlID),
+				DataExpr:   symbol.ConvertToString(rec.DataExpr),
+				DataExprCK: int64(rec.DataExprCK),
 			},
 		}, nil
 	case commact.CaseRec:
-		brs := []BranchRec{}
-		for l, cont := range rec.ContExprs {
-			dto, err := dataFromExprSpec(cont)
+		matches := make([]MatchRec, len(rec.MatchExprs))
+		for i, match := range rec.MatchExprs {
+			dto, err := dataFromExprSpec(match.ContExpr)
 			if err != nil {
 				return ExprRec{}, err
 			}
-			brs = append(brs, BranchRec{Label: uniqsym.ConvertToString(l), ContES: dto})
+			matches[i] = MatchRec{PatExpr: string(match.PatExpr), PatExprCK: int64(match.PatExprCK), ContES: dto}
 		}
 		return ExprRec{
 			K: CaseExpr,
 			Case: &CaseRec{
-				X:        symbol.ConvertToString(rec.CommChnlPH),
-				A:        identity.ConvertToString(rec.ContChnlID),
-				Branches: brs,
+				X:          symbol.ConvertToString(rec.CommChnlPH),
+				A:          identity.ConvertToString(rec.ContChnlID),
+				MatchExprs: matches,
 			},
 		}, nil
 	case commact.FwdRec:
@@ -158,20 +155,20 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 			return nil, err
 		}
 		return commact.RecvRec{CommChnlPH: x, ContChnlID: a, NewChnlPH: y, ContExpr: cont}, nil
-	case LabExpr:
-		a, err := symbol.ConvertFromString(dto.Lab.X)
+	case DataExpr:
+		a, err := symbol.ConvertFromString(dto.Data.X)
 		if err != nil {
 			return nil, err
 		}
-		contID, err := identity.ConvertFromString(dto.Lab.A)
+		contID, err := identity.ConvertFromString(dto.Data.A)
 		if err != nil {
 			return nil, err
 		}
-		label, err := uniqsym.ConvertFromString(dto.Lab.Label)
+		label, err := symbol.ConvertFromString(dto.Data.DataExpr)
 		if err != nil {
 			return nil, err
 		}
-		return commact.LabRec{CommChnlPH: a, ContChnlID: contID, ValExprCK: contkey.ADT(dto.Lab.ValExprCK), ValLabQN: label}, nil
+		return commact.DataRec{CommChnlPH: a, ContChnlID: contID, DataExprCK: contkey.ADT(dto.Data.DataExprCK), DataExpr: label}, nil
 	case CaseExpr:
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {
@@ -181,19 +178,19 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 		if err != nil {
 			return nil, err
 		}
-		conts := make(map[uniqsym.ADT]commact.ExprSpec, len(dto.Case.Branches))
-		for _, branch := range dto.Case.Branches {
-			cont, err := dataToExprSpec(branch.ContES)
+		matches := make([]commact.MatchRec, len(dto.Case.MatchExprs))
+		for i, match := range dto.Case.MatchExprs {
+			cont, err := dataToExprSpec(match.ContES)
 			if err != nil {
 				return nil, err
 			}
-			label, err := uniqsym.ConvertFromString(branch.Label)
+			label, err := symbol.ConvertFromString(match.PatExpr)
 			if err != nil {
 				return nil, err
 			}
-			conts[label] = cont
+			matches[i] = commact.MatchRec{PatExpr: label, PatExprCK: contkey.ADT(match.PatExprCK), ContExpr: cont}
 		}
-		return commact.CaseRec{CommChnlPH: x, ContChnlID: contID, ContExprs: conts}, nil
+		return commact.CaseRec{CommChnlPH: x, ContChnlID: contID, MatchExprs: matches}, nil
 	case FwdExpr:
 		x, err := symbol.ConvertFromString(dto.Fwd.X)
 		if err != nil {
@@ -249,41 +246,33 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 				ContES: dto,
 			},
 		}, nil
-	case commact.LabSpec:
+	case commact.DataSpec:
 		cont, err := dataFromExprSpec(spec.ContExpr)
 		if err != nil {
 			return ExprSpec{}, err
 		}
 		return ExprSpec{
-			K: LabExpr,
-			Lab: &LabSpec{
-				X:      symbol.ConvertToString(spec.CommChnlPH),
-				Label:  uniqsym.ConvertToString(spec.ValLabQN),
-				ContES: cont,
+			K: DataExpr,
+			Data: &DataSpec{
+				X:        symbol.ConvertToString(spec.CommChnlPH),
+				DataExpr: symbol.ConvertToString(spec.DataExpr),
+				ContES:   cont,
 			},
 		}, nil
 	case commact.CaseSpec:
-		brs := []BranchSpec{}
-		labels := make([]uniqsym.ADT, 0, len(spec.ContExprs))
-		for label := range spec.ContExprs {
-			labels = append(labels, label)
-		}
-		slices.SortFunc(labels, func(a, b uniqsym.ADT) int {
-			return strings.Compare(uniqsym.ConvertToString(a), uniqsym.ConvertToString(b))
-		})
-		for _, l := range labels {
-			cont := spec.ContExprs[l]
-			dto, err := dataFromExprSpec(cont)
+		matches := make([]MatchSpec, len(spec.MatchExprs))
+		for i, match := range spec.MatchExprs {
+			dto, err := dataFromExprSpec(match.ContExpr)
 			if err != nil {
 				return ExprSpec{}, err
 			}
-			brs = append(brs, BranchSpec{Label: uniqsym.ConvertToString(l), ContES: dto})
+			matches[i] = MatchSpec{PatExpr: string(match.PatExpr), ContES: dto}
 		}
 		return ExprSpec{
 			K: CaseExpr,
 			Case: &CaseSpec{
-				X:        symbol.ConvertToString(spec.CommChnlPH),
-				Branches: brs,
+				X:          symbol.ConvertToString(spec.CommChnlPH),
+				MatchExprs: matches,
 			},
 		}, nil
 	case commact.FwdSpec:
@@ -341,38 +330,38 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 			return nil, err
 		}
 		return commact.RecvSpec{CommChnlPH: x, NewChnlPH: y, ContExpr: cont}, nil
-	case LabExpr:
-		x, err := symbol.ConvertFromString(dto.Lab.X)
+	case DataExpr:
+		x, err := symbol.ConvertFromString(dto.Data.X)
 		if err != nil {
 			return nil, err
 		}
-		label, err := uniqsym.ConvertFromString(dto.Lab.Label)
+		label, err := symbol.ConvertFromString(dto.Data.DataExpr)
 		if err != nil {
 			return nil, err
 		}
-		cont, err := dataToExprSpec(dto.Lab.ContES)
+		cont, err := dataToExprSpec(dto.Data.ContES)
 		if err != nil {
 			return nil, err
 		}
-		return commact.LabSpec{CommChnlPH: x, ValLabQN: label, ContExpr: cont}, nil
+		return commact.DataSpec{CommChnlPH: x, DataExpr: label, ContExpr: cont}, nil
 	case CaseExpr:
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {
 			return nil, err
 		}
-		conts := make(map[uniqsym.ADT]commact.ExprSpec, len(dto.Case.Branches))
-		for _, b := range dto.Case.Branches {
-			cont, err := dataToExprSpec(b.ContES)
+		matches := make([]commact.MatchSpec, len(dto.Case.MatchExprs))
+		for i, match := range dto.Case.MatchExprs {
+			cont, err := dataToExprSpec(match.ContES)
 			if err != nil {
 				return nil, err
 			}
-			label, err := uniqsym.ConvertFromString(b.Label)
+			label, err := symbol.ConvertFromString(match.PatExpr)
 			if err != nil {
 				return nil, err
 			}
-			conts[label] = cont
+			matches[i] = commact.MatchSpec{PatExpr: label, ContExpr: cont}
 		}
-		return commact.CaseSpec{CommChnlPH: x, ContExprs: conts}, nil
+		return commact.CaseSpec{CommChnlPH: x, MatchExprs: matches}, nil
 	case FwdExpr:
 		x, err := symbol.ConvertFromString(dto.Fwd.X)
 		if err != nil {

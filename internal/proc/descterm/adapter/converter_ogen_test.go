@@ -18,18 +18,19 @@ import (
 func TestProcessTermDefinitionOgenRoundTrip(t *testing.T) {
 	id := identity.New()
 	otherID := identity.New()
-	okLabel := mustUniqsym(t, "labels.ok")
-	failLabel := mustUniqsym(t, "labels.fail")
+	okLabel := symbol.New("ok")
+	okPattern := symbol.New("ok")
+	failPattern := symbol.New("fail")
 	processQN := mustUniqsym(t, "process.target")
 	cases := map[string]descterm.ExprSpec{
 		"close": descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")},
 		"wait":  descterm.ExprWaitSpec{ContChnlPH: symbol.ADT("next"), ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
 		"send":  descterm.ExprSendSpec{CommChnlPH: symbol.ADT("comm"), ValChnlPH: symbol.ADT("value")},
 		"recv":  descterm.ExprRecvSpec{CommChnlPH: symbol.ADT("comm"), NewChnlPH: symbol.ADT("new"), ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
-		"lab":   descterm.ExprLabSpec{CommChnlPH: symbol.ADT("comm"), ValLabQN: okLabel, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
-		"case": descterm.ExprCaseSpec{CommChnlPH: symbol.ADT("comm"), ContExprs: map[uniqsym.ADT]descterm.ExprSpec{
-			okLabel:   descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("ok")},
-			failLabel: descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("fail")},
+		"data":  descterm.ExprDataSpec{CommChnlPH: symbol.ADT("comm"), DataExpr: okLabel, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("done")}},
+		"case": descterm.ExprCaseSpec{CommChnlPH: symbol.ADT("comm"), MatchExprs: []descterm.MatchSpec{
+			{PatExpr: okPattern, ContExpr: descterm.ExprCloseSpec{ContChnlPH: symbol.ADT("ok")}},
+			{PatExpr: failPattern, ContExpr: descterm.ExprReleaseSpec{CommChnlPH: symbol.ADT("fail")}},
 		}},
 		"link":    descterm.ExprLinkSpec{ProcTermQN: processQN, X: id, Ys: []identity.ADT{otherID}},
 		"fwd":     descterm.ExprFwdSpec{CommChnlPH: symbol.ADT("comm"), ContChnlPH: symbol.ADT("cont")},
@@ -138,20 +139,20 @@ func processExprSpecsEqual(got, want descterm.ExprSpec) bool {
 		return reflect.DeepEqual(got, want)
 	}
 	gotCase, ok := got.(descterm.ExprCaseSpec)
-	if !ok || gotCase.CommChnlPH != wantCase.CommChnlPH || len(gotCase.ContExprs) != len(wantCase.ContExprs) {
+	if !ok || gotCase.CommChnlPH != wantCase.CommChnlPH || len(gotCase.MatchExprs) != len(wantCase.MatchExprs) {
 		return false
 	}
-	for wantLabel, wantExpr := range wantCase.ContExprs {
-		found := false
-		for gotLabel, gotExpr := range gotCase.ContExprs {
-			if gotLabel.Equal(wantLabel) && reflect.DeepEqual(gotExpr, wantExpr) {
-				found = true
-				break
-			}
-		}
-		if !found {
+	for i, wantMatch := range wantCase.MatchExprs {
+		gotMatch := gotCase.MatchExprs[i]
+		if gotMatch.PatExpr != wantMatch.PatExpr || !reflect.DeepEqual(gotMatch.ContExpr, wantMatch.ContExpr) {
 			return false
 		}
 	}
 	return true
+}
+
+func TestPatternExprUsesAnySymbolValidation(t *testing.T) {
+	if err := ogenapi.AnySymbol("not.a.symbol").Validate(); err == nil {
+		t.Fatal("expected invalid symbol to be rejected")
+	}
 }

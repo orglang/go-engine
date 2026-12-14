@@ -37,17 +37,16 @@ func CheckSpec(got, want ExprSpec) error {
 		if !ok {
 			return ErrSpecTypeMismatch(got, want)
 		}
-		if len(gotSpec.Choices) != len(wantSpec.Choices) {
-			return fmt.Errorf("choices mismatch: want %v items, got %v items", len(wantSpec.Choices), len(gotSpec.Choices))
+		if len(gotSpec.Matches) != len(wantSpec.Matches) {
+			return fmt.Errorf("matches mismatch: want %v items, got %v items", len(wantSpec.Matches), len(gotSpec.Matches))
 		}
-		for wantLab, wantCont := range wantSpec.Choices {
-			gotCont, ok := gotSpec.Choices[wantLab]
-			if !ok {
-				return fmt.Errorf("label mismatch: want %v, got nothing", wantLab)
+		for i, wantMatch := range wantSpec.Matches {
+			gotMatch := gotSpec.Matches[i]
+			if gotMatch.PatExpr != wantMatch.PatExpr {
+				return fmt.Errorf("pattern mismatch at index %d: want %q, got %q", i, wantMatch.PatExpr, gotMatch.PatExpr)
 			}
-			err := CheckSpec(gotCont, wantCont)
-			if err != nil {
-				return err
+			if err := CheckSpec(gotMatch.ContExpr, wantMatch.ContExpr); err != nil {
+				return fmt.Errorf("match_exprs[%d]: %w", i, err)
 			}
 		}
 		return nil
@@ -56,17 +55,16 @@ func CheckSpec(got, want ExprSpec) error {
 		if !ok {
 			return ErrSpecTypeMismatch(got, want)
 		}
-		if len(gotSpec.Choices) != len(wantSpec.Choices) {
-			return fmt.Errorf("choices mismatch: want %v items, got %v items", len(wantSpec.Choices), len(gotSpec.Choices))
+		if len(gotSpec.Matches) != len(wantSpec.Matches) {
+			return fmt.Errorf("matches mismatch: want %v items, got %v items", len(wantSpec.Matches), len(gotSpec.Matches))
 		}
-		for wantLab, wantCont := range wantSpec.Choices {
-			gotCont, ok := gotSpec.Choices[wantLab]
-			if !ok {
-				return fmt.Errorf("label mismatch: want %v, got nothing", wantLab)
+		for i, wantMatch := range wantSpec.Matches {
+			gotMatch := gotSpec.Matches[i]
+			if gotMatch.PatExpr != wantMatch.PatExpr {
+				return fmt.Errorf("pattern mismatch at index %d: want %q, got %q", i, wantMatch.PatExpr, gotMatch.PatExpr)
 			}
-			err := CheckSpec(gotCont, wantCont)
-			if err != nil {
-				return err
+			if err := CheckSpec(gotMatch.ContExpr, wantMatch.ContExpr); err != nil {
+				return fmt.Errorf("match_exprs[%d]: %w", i, err)
 			}
 		}
 		return nil
@@ -109,17 +107,16 @@ func CheckRec(got, want ExprRec) error {
 		if !ok {
 			return ErrSnapTypeMismatch(got, want)
 		}
-		if len(gotRec.Choices) != len(wantRec.Choices) {
-			return fmt.Errorf("choices mismatch: want %v items, got %v items", len(wantRec.Choices), len(gotRec.Choices))
+		if len(gotRec.Matches) != len(wantRec.Matches) {
+			return fmt.Errorf("matches mismatch: want %v items, got %v items", len(wantRec.Matches), len(gotRec.Matches))
 		}
-		for wantLab, wantCont := range wantRec.Choices {
-			gotCont, ok := gotRec.Choices[wantLab]
-			if !ok {
-				return fmt.Errorf("label mismatch: want %v, got nothing", wantLab)
+		for i, wantMatch := range wantRec.Matches {
+			gotMatch := gotRec.Matches[i]
+			if gotMatch.PatExpr != wantMatch.PatExpr {
+				return fmt.Errorf("pattern mismatch at index %d: want %q, got %q", i, wantMatch.PatExpr, gotMatch.PatExpr)
 			}
-			err := CheckRec(gotCont, wantCont)
-			if err != nil {
-				return err
+			if err := CheckRec(gotMatch.ContExpr, wantMatch.ContExpr); err != nil {
+				return fmt.Errorf("match_exprs[%d]: %w", i, err)
 			}
 		}
 		return nil
@@ -128,17 +125,16 @@ func CheckRec(got, want ExprRec) error {
 		if !ok {
 			return ErrSnapTypeMismatch(got, want)
 		}
-		if len(gotRec.Choices) != len(wantRec.Choices) {
-			return fmt.Errorf("choices mismatch: want %v items, got %v items", len(wantRec.Choices), len(gotRec.Choices))
+		if len(gotRec.Matches) != len(wantRec.Matches) {
+			return fmt.Errorf("matches mismatch: want %v items, got %v items", len(wantRec.Matches), len(gotRec.Matches))
 		}
-		for wantLab, wantChoice := range wantRec.Choices {
-			gotChoice, ok := gotRec.Choices[wantLab]
-			if !ok {
-				return fmt.Errorf("label mismatch: want %v, got nothing", wantLab)
+		for i, wantMatch := range wantRec.Matches {
+			gotMatch := gotRec.Matches[i]
+			if gotMatch.PatExpr != wantMatch.PatExpr {
+				return fmt.Errorf("pattern mismatch at index %d: want %q, got %q", i, wantMatch.PatExpr, gotMatch.PatExpr)
 			}
-			err := CheckRec(gotChoice, wantChoice)
-			if err != nil {
-				return err
+			if err := CheckRec(gotMatch.ContExpr, wantMatch.ContExpr); err != nil {
+				return fmt.Errorf("match_exprs[%d]: %w", i, err)
 			}
 		}
 		return nil

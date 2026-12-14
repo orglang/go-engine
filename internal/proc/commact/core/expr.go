@@ -41,17 +41,22 @@ type RecvSpec struct {
 
 func (s RecvSpec) Via() symbol.ADT { return s.CommChnlPH }
 
-type LabSpec struct {
+type DataSpec struct {
 	CommChnlPH symbol.ADT
-	ValLabQN   uniqsym.ADT
+	DataExpr   symbol.ADT
 	ContExpr   ExprSpec
 }
 
-func (s LabSpec) Via() symbol.ADT { return s.CommChnlPH }
+func (s DataSpec) Via() symbol.ADT { return s.CommChnlPH }
+
+type MatchSpec struct {
+	PatExpr  symbol.ADT
+	ContExpr ExprSpec
+}
 
 type CaseSpec struct {
 	CommChnlPH symbol.ADT
-	ContExprs  map[uniqsym.ADT]ExprSpec
+	MatchExprs []MatchSpec
 }
 
 func (s CaseSpec) Via() symbol.ADT { return s.CommChnlPH }
@@ -162,21 +167,27 @@ func (r RecvRec) Via() symbol.ADT { return r.CommChnlPH }
 
 func (RecvRec) IsExprRec() {}
 
-type LabRec struct {
+type DataRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
-	ValExprCK  contkey.ADT
-	ValLabQN   uniqsym.ADT // TODO выпилить
+	DataExprCK contkey.ADT
+	DataExpr   symbol.ADT
 }
 
-func (r LabRec) Via() symbol.ADT { return r.CommChnlPH }
+func (r DataRec) Via() symbol.ADT { return r.CommChnlPH }
 
-func (LabRec) IsExprRec() {}
+func (DataRec) IsExprRec() {}
+
+type MatchRec struct {
+	PatExpr   symbol.ADT
+	PatExprCK contkey.ADT
+	ContExpr  ExprSpec
+}
 
 type CaseRec struct {
 	CommChnlPH symbol.ADT
 	ContChnlID identity.ADT
-	ContExprs  map[uniqsym.ADT]ExprSpec
+	MatchExprs []MatchRec
 }
 
 func (r CaseRec) Via() symbol.ADT { return r.CommChnlPH }
@@ -212,8 +223,8 @@ func collectEnvRec(s ExprSpec, env []identity.ADT) []identity.ADT {
 	case RecvSpec:
 		return collectEnvRec(spec.ContExpr, env)
 	case CaseSpec:
-		for _, cont := range spec.ContExprs {
-			env = collectEnvRec(cont, env)
+		for _, match := range spec.MatchExprs {
+			env = collectEnvRec(match.ContExpr, env)
 		}
 		return env
 	default:

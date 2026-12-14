@@ -8,7 +8,7 @@ const (
 	WaitExpr
 	SendExpr
 	RecvExpr
-	LabExpr
+	DataExpr
 	CaseExpr
 	LinkExpr
 	SpawnExpr
@@ -21,7 +21,7 @@ type ExprSpec struct {
 	Wait  *WaitSpec  `json:"wait,omitempty"`
 	Send  *SendSpec  `json:"send,omitempty"`
 	Recv  *RecvSpec  `json:"recv,omitempty"`
-	Lab   *LabSpec   `json:"lab,omitempty"`
+	Data  *DataSpec  `json:"data,omitempty"`
 	Case  *CaseSpec  `json:"case,omitempty"`
 	Fwd   *FwdSpec   `json:"fwd,omitempty"`
 }
@@ -32,7 +32,7 @@ type ExprRec struct {
 	Wait  *WaitRec  `json:"wait,omitempty"`
 	Send  *SendRec  `json:"send,omitempty"`
 	Recv  *RecvRec  `json:"recv,omitempty"`
-	Lab   *LabRec   `json:"lab,omitempty"`
+	Data  *DataRec  `json:"data,omitempty"`
 	Case  *CaseRec  `json:"case,omitempty"`
 	Fwd   *FwdRec   `json:"fwd,omitempty"`
 }
@@ -77,36 +77,36 @@ type RecvRec struct {
 	ContES ExprSpec `json:"cont"`
 }
 
-type LabSpec struct {
-	X      string   `json:"x"`
-	Label  string   `json:"lab"`
-	ContES ExprSpec `json:"cont"`
+type DataSpec struct {
+	X        string   `json:"x"`
+	DataExpr string   `json:"data_expr"`
+	ContES   ExprSpec `json:"cont"`
 }
-type LabRec struct {
-	X     string `json:"x"`
-	A     string `json:"a"`
-	Label string `json:"lab"`
-	// ValExprCK keeps the legacy JSON property for wire compatibility.
-	ValExprCK int64 `json:"val_expr_vk"`
+type DataRec struct {
+	X          string `json:"x"`
+	A          string `json:"a"`
+	DataExpr   string `json:"data_expr"`
+	DataExprCK int64  `json:"data_expr_ck"`
 }
 
 type CaseSpec struct {
-	X        string       `json:"x"`
-	Branches []BranchSpec `json:"brs"`
+	X          string      `json:"x"`
+	MatchExprs []MatchSpec `json:"match_exprs"`
 }
 type CaseRec struct {
-	X        string      `json:"x"`
-	A        string      `json:"a"`
-	Branches []BranchRec `json:"brs"`
+	X          string     `json:"x"`
+	A          string     `json:"a"`
+	MatchExprs []MatchRec `json:"match_exprs"`
 }
 
-type BranchSpec struct {
-	Label  string   `json:"lab"`
-	ContES ExprSpec `json:"cont"`
+type MatchSpec struct {
+	PatExpr string   `json:"pat_expr"`
+	ContES  ExprSpec `json:"cont_expr"`
 }
-type BranchRec struct {
-	Label  string   `json:"lab"`
-	ContES ExprSpec `json:"cont"`
+type MatchRec struct {
+	PatExpr   string   `json:"pat_expr"`
+	PatExprCK int64    `json:"pat_expr_ck"`
+	ContES    ExprSpec `json:"cont_expr"`
 }
 
 type FwdSpec struct {

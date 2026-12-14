@@ -19,11 +19,11 @@ func TestProcTypeExprOgenRoundTrip(t *testing.T) {
 	lolli.OneOf.SetProcDescTypeLolliSpec(ogenapi.ProcDescTypeLolliSpec{ValExpr: link, ContExpr: one})
 	plus := &ogenapi.ProcDescTypeExprSpec{}
 	plus.OneOf.SetProcDescTypePlusSpec(ogenapi.ProcDescTypePlusSpec{
-		ContExprs: map[string]ogenapi.ProcDescTypeExprSpec{"choice.a": *tensor},
+		MatchExprs: []ogenapi.ProcDescTypeMatchSpec{{PatExpr: testPatternExpr("choice_a"), ContExpr: tensor}},
 	})
 	with := &ogenapi.ProcDescTypeExprSpec{}
 	with.OneOf.SetProcDescTypeWithSpec(ogenapi.ProcDescTypeWithSpec{
-		ContExprs: map[string]ogenapi.ProcDescTypeExprSpec{"choice.a": *lolli},
+		MatchExprs: []ogenapi.ProcDescTypeMatchSpec{{PatExpr: testPatternExpr("choice_a"), ContExpr: lolli}},
 	})
 	up := &ogenapi.ProcDescTypeExprSpec{}
 	up.OneOf.SetProcDescTypeUpSpec(ogenapi.ProcDescTypeUpSpec{ContExpr: link})
@@ -70,12 +70,12 @@ func TestProcTypeExprOgenRoundTrip(t *testing.T) {
 				}
 			case desctype.PlusSpec:
 				got, ok := spec.(desctype.PlusSpec)
-				if !ok || len(got.Choices) != 1 {
+				if !ok || len(got.Matches) != 1 {
 					t.Fatalf("unexpected plus expression: %#v", spec)
 				}
 			case desctype.WithSpec:
 				got, ok := spec.(desctype.WithSpec)
-				if !ok || len(got.Choices) != 1 {
+				if !ok || len(got.Matches) != 1 {
 					t.Fatalf("unexpected with expression: %#v", spec)
 				}
 			case desctype.UpSpec:
@@ -109,4 +109,8 @@ func TestProcTypeExprFromOgenRejectsMissingAndUnknown(t *testing.T) {
 	if _, err := procTypeExprFromOgen(dto); err == nil {
 		t.Fatal("expected unsupported expression error")
 	}
+}
+
+func testPatternExpr(value string) ogenapi.AnySymbol {
+	return ogenapi.AnySymbol(value)
 }

@@ -3,6 +3,7 @@ package core
 import (
 	"testing"
 
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 )
 
@@ -11,10 +12,7 @@ func TestCompositeExpressionKindsHaveDistinctContentKeys(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	label, err := uniqsym.ConvertFromString("choice.next")
-	if err != nil {
-		t.Fatal(err)
-	}
+	label := symbol.New("next")
 
 	tensor, err := ConvertSpecToRec(TensorSpec{Val: OneSpec{}, Cont: LinkSpec{TypeQN: qn}})
 	if err != nil {
@@ -28,12 +26,12 @@ func TestCompositeExpressionKindsHaveDistinctContentKeys(t *testing.T) {
 		t.Fatal("Tensor and Lolli expressions must have distinct content keys")
 	}
 
-	choices := map[uniqsym.ADT]ExprSpec{label: LinkSpec{TypeQN: qn}}
-	plus, err := ConvertSpecToRec(PlusSpec{Choices: choices})
+	matches := []MatchSpec{{PatExpr: label, ContExpr: LinkSpec{TypeQN: qn}}}
+	plus, err := ConvertSpecToRec(PlusSpec{Matches: matches})
 	if err != nil {
 		t.Fatal(err)
 	}
-	with, err := ConvertSpecToRec(WithSpec{Choices: choices})
+	with, err := ConvertSpecToRec(WithSpec{Matches: matches})
 	if err != nil {
 		t.Fatal(err)
 	}

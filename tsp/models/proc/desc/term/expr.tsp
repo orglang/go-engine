@@ -1,4 +1,6 @@
 import "../../../any/identifiers.tsp";
+import "../../../any/pattern/expr.tsp";
+import "../../../any/data/expr.tsp";
 
 namespace OrgLang.Proc.Desc.Term;
 
@@ -9,7 +11,7 @@ union ExprSpec {
   wait: WaitSpec,
   send: SendSpec,
   recv: RecvSpec,
-  lab: LabSpec,
+  data: DataSpec,
   case: CaseSpec,
   link: LinkSpec,
   fwd: FwdSpec,
@@ -37,14 +39,18 @@ model RecvSpec {
   new_ph: Any.Symbol;
   cont_expr: ExprSpec;
 }
-model LabSpec {
+model DataSpec {
   comm_ph: Any.Symbol;
-  val_lab_qn: Any.Uniqsym;
+  data_expr: Any.Data.ExprSpec;
   cont_expr: ExprSpec;
 }
 model CaseSpec {
   comm_ph: Any.Symbol;
-  cont_exprs: Record<ExprSpec>;
+  match_exprs: MatchSpec[];
+}
+model MatchSpec {
+  pat_expr: Any.Pattern.ExprSpec;
+  cont_expr: ExprSpec;
 }
 model LinkSpec {
   proc_qn: Any.Uniqsym;

@@ -4,9 +4,9 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
+	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
@@ -20,14 +20,8 @@ func TestExprRecRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	labelA, err := uniqsym.ConvertFromString("choice.alpha")
-	if err != nil {
-		t.Fatal(err)
-	}
-	labelB, err := uniqsym.ConvertFromString("choice.beta")
-	if err != nil {
-		t.Fatal(err)
-	}
+	labelA := symbol.New("alpha")
+	labelB := symbol.New("beta")
 
 	tests := []struct {
 		name string
@@ -37,8 +31,8 @@ func TestExprRecRoundTrip(t *testing.T) {
 		{name: "link", spec: desctype.LinkSpec{TypeQN: qnA}},
 		{name: "tensor", spec: desctype.TensorSpec{Val: desctype.OneSpec{}, Cont: desctype.LinkSpec{TypeQN: qnA}}},
 		{name: "lolli", spec: desctype.LolliSpec{Val: desctype.LinkSpec{TypeQN: qnB}, Cont: desctype.OneSpec{}}},
-		{name: "plus", spec: desctype.PlusSpec{Choices: map[uniqsym.ADT]desctype.ExprSpec{labelA: desctype.OneSpec{}, labelB: desctype.LinkSpec{TypeQN: qnA}}}},
-		{name: "with", spec: desctype.WithSpec{Choices: map[uniqsym.ADT]desctype.ExprSpec{labelA: desctype.LinkSpec{TypeQN: qnB}, labelB: desctype.OneSpec{}}}},
+		{name: "plus", spec: desctype.PlusSpec{Matches: []desctype.MatchSpec{{PatExpr: labelA, ContExpr: desctype.OneSpec{}}, {PatExpr: labelB, ContExpr: desctype.LinkSpec{TypeQN: qnA}}}}},
+		{name: "with", spec: desctype.WithSpec{Matches: []desctype.MatchSpec{{PatExpr: labelA, ContExpr: desctype.LinkSpec{TypeQN: qnB}}, {PatExpr: labelB, ContExpr: desctype.OneSpec{}}}}},
 	}
 
 	for _, test := range tests {
@@ -52,7 +46,7 @@ func TestExprRecRoundTrip(t *testing.T) {
 			if err != nil {
 				t.Fatalf("dataToExprRec() error = %v", err)
 			}
-			if diff := cmp.Diff(want, got, cmpopts.SortMaps(func(x, y uniqsym.ADT) bool { return uniqsym.ConvertToString(x) < uniqsym.ConvertToString(y) })); diff != "" {
+			if diff := cmp.Diff(want, got); diff != "" {
 				t.Fatalf("round trip mismatch (-want +got):\n%s", diff)
 			}
 		})

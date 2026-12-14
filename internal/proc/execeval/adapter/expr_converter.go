@@ -38,7 +38,7 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 				A:         identity.ConvertToString(rec.ContChnlID),
 				B:         identity.ConvertToString(rec.ValChnlID),
 				CommID:    commID,
-				DataExprCK: int64(rec.DataExprCK),
+				ValExprCK: int64(rec.ValExprCK),
 			},
 		}, nil
 	case commact.RecvRec:
@@ -253,7 +253,7 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 		}
 		return ExprSpec{
 			K: DataExpr,
-			Lab: &DataSpec{
+			Data: &DataSpec{
 				X:       symbol.ConvertToString(spec.CommChnlPH),
 				DataExpr: symbol.ConvertToString(spec.DataExpr),
 				ContES:  cont,

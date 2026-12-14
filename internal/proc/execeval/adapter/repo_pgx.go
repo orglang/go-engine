@@ -31,7 +31,7 @@ func NewDaoPgx(log *slog.Logger) execeval.Repo {
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRec) error {
 	dto := DataFromEvalRec(rec)
 	dto.TermQN = uniqsym.ConvertToString(rec.TermQN)
-	rootPtrAttr := slog.Any("ref", rec.RootPtr)
+	rootPtrAttr := slog.Any("rootPtr", rec.RootPtr)
 	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.ExecID, dto.ExecRN, dto.LiabMode)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
@@ -46,8 +46,8 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 }
 
 func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execroot.RootPtr) (execeval.EvalSnap, error) {
-	rootPtrAttr := slog.Any("ref", ref)
-	rows, err := conn.Pgx.Query(ctx, selectSnapByRef, ref.ExecID.String(), int64(ref.ExecRN))
+	rootPtrAttr := slog.Any("rootPtr", ref)
+	rows, err := conn.Pgx.Query(ctx, selectSnapByRootPtr, ref.ExecID.String(), int64(ref.ExecRN))
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
 		return execeval.EvalSnap{}, err
@@ -125,26 +125,26 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 }
 
 func (dao *daoPgx) ListRootPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootPtr, error) {
-	rows, err := conn.Pgx.Query(ctx, selectExecRefsByTermID, termID.String())
+	rows, err := conn.Pgx.Query(ctx, selectExecRootPtrsByTermID, termID.String())
 	if err != nil {
-		dao.log.ErrorContext(ctx, "execution reference query failed", slog.Any("term_id", termID), slog.Any("error", err))
+		dao.log.ErrorContext(ctx, "execution root pointer query failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err
 	}
 	defer rows.Close()
 	dtos, err := pgx.CollectRows(rows, pgx.RowToStructByName[execRootPtrRow])
 	if err != nil {
-		dao.log.ErrorContext(ctx, "execution reference scan failed", slog.Any("term_id", termID), slog.Any("error", err))
+		dao.log.ErrorContext(ctx, "execution root pointer scan failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err
 	}
-	refs := make([]execroot.RootPtr, 0, len(dtos))
+	rootPtrs := make([]execroot.RootPtr, 0, len(dtos))
 	for _, dto := range dtos {
 		execID, convertErr := identity.ConvertFromString(dto.ExecID)
 		if convertErr != nil {
 			return nil, convertErr
 		}
-		refs = append(refs, execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
+		rootPtrs = append(rootPtrs, execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
 	}
-	return refs, nil
+	return rootPtrs, nil
 }
 
 var _ execeval.Repo = (*daoPgx)(nil)

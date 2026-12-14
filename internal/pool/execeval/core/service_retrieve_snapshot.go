@@ -9,10 +9,10 @@ import (
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 )
 
-func (s *service) retrieveSnap(ctx context.Context, ref execroot.RootRef) (_ EvalSnap3, err error) {
+func (s *service) retrieveSnap(ctx context.Context, ref execroot.RootPtr) (_ EvalSnap3, err error) {
 	var evalSnap EvalSnap2
 	err = s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		evalSnap, err = s.execEvalRepo.GetSnapByRef(txCtx, conn, ref)
+		evalSnap, err = s.execEvalRepo.GetSnapByRootPtr(txCtx, conn, ref)
 		return err
 	})
 	if err != nil {
@@ -48,5 +48,5 @@ func (s *service) retrieveSnap(ctx context.Context, ref execroot.RootRef) (_ Eva
 	if err != nil {
 		return EvalSnap3{}, err
 	}
-	return EvalSnap3{RootRef: evalSnap.RootRef, StructVars: execvar.ConvertRecsToRecMap(evalSnap.StructVars), StructExprs: structExprs, LinearVars: execvar.ConvertRecsToRecMap(evalSnap.LinearVars), LinearExprs: linearExprs}, nil
+	return EvalSnap3{RootPtr: evalSnap.RootPtr, StructVars: execvar.ConvertRecsToRecMap(evalSnap.StructVars), StructExprs: structExprs, LinearVars: execvar.ConvertRecsToRecMap(evalSnap.LinearVars), LinearExprs: linearExprs}, nil
 }

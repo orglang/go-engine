@@ -156,7 +156,7 @@ type SpawnSpec2 struct {
 	ProcTermID identity.ADT
 	ProcTermRN seqnum.ADT
 	// ссылки на воплощения потребляемых процессов
-	ProcExecRefs []execroot.RootRef
+	ProcRootPtrs []execroot.RootPtr
 }
 
 func (s SpawnSpec2) spec()     {}

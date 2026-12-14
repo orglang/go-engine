@@ -8,8 +8,8 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) ListExecutions(ctx context.Context, termID identity.ADT) ([]execroot.RootRef, error) {
-	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) ([]execroot.RootRef, error) {
-		return s.execEvalRepo.ListRefsByTermID(txCtx, conn, termID)
+func (s *service) ListExecutions(ctx context.Context, termID identity.ADT) ([]execroot.RootPtr, error) {
+	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) ([]execroot.RootPtr, error) {
+		return s.execEvalRepo.ListRootPtrsByTermID(txCtx, conn, termID)
 	})
 }

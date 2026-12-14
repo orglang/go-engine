@@ -181,7 +181,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.Exec.RootRef'
+                $ref: '#/components/schemas/Any.Exec.RootPtr'
       requestBody:
         required: true
         content:
@@ -200,7 +200,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.Exec.RootRef'
+                $ref: '#/components/schemas/Any.Exec.RootPtr'
       requestBody:
         required: true
         content:
@@ -388,7 +388,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Any.Exec.RootRef'
+                  $ref: '#/components/schemas/Any.Exec.RootPtr'
       x-ogen-operation-group: Pool
   /api/v1/processes/declarations/{id}:
     get:
@@ -654,7 +654,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Any.Exec.RootRef'
+                  $ref: '#/components/schemas/Any.Exec.RootPtr'
       x-ogen-operation-group: Process
   /api/v1/procs/descriptions/{descId}/term-declarations:
     post:
@@ -858,7 +858,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Eval.VarSpec'
-    Any.Exec.RootRef:
+    Any.Exec.RootPtr:
       type: object
       required:
         - exec_id
@@ -868,7 +868,18 @@ components:
           $ref: '#/components/schemas/Any.Identity'
         exec_rn:
           $ref: '#/components/schemas/Any.Revnum'
-      description: Identity and revision of a process or pool execution aggregate.
+      description: Stable internal identity and current revision of an Execution aggregate.
+    Any.Exec.RootRef:
+      type: object
+      required:
+        - exec_qn
+        - exec_rn
+      properties:
+        exec_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        exec_rn:
+          $ref: '#/components/schemas/Any.Revnum'
+      description: Qualified execution name and expected revision supplied by a caller.
     Any.Identity:
       type: string
       minLength: 20
@@ -1391,19 +1402,19 @@ components:
     Pool.Exec.ExecSnap:
       type: object
       required:
-        - root_ref
+        - root_ptr
       properties:
-        root_ref:
-          $ref: '#/components/schemas/Any.Exec.RootRef'
+        root_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
       description: Execution aggregate snapshot.
     Pool.Exec.StepSpec:
       type: object
       required:
-        - root_ref
+        - root_ptr
         - pool_expr
       properties:
-        root_ref:
-          $ref: '#/components/schemas/Any.Exec.RootRef'
+        root_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
         pool_expr:
           $ref: '#/components/schemas/Pool.Exec.Term.ExprSpec'
       description: A process execution step carries an execution-scoped expression.
@@ -1514,16 +1525,16 @@ components:
       required:
         - proc_term_id
         - proc_desc_ptr
-        - proc_exec_refs
+        - proc_root_ptrs
       properties:
         proc_term_id:
           $ref: '#/components/schemas/Any.Identity'
         proc_desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-        proc_exec_refs:
+        proc_root_ptrs:
           type: array
           items:
-            $ref: '#/components/schemas/Any.Exec.RootRef'
+            $ref: '#/components/schemas/Any.Exec.RootPtr'
     Pool.Term.DeclSnap:
       type: object
       required:
@@ -1969,10 +1980,10 @@ components:
     Proc.Exec.ExecSnap:
       type: object
       required:
-        - root_ref
+        - root_ptr
       properties:
-        root_ref:
-          $ref: '#/components/schemas/Any.Exec.RootRef'
+        root_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
       description: Execution aggregate snapshot.
     Proc.Exec.StepSpec:
       type: object

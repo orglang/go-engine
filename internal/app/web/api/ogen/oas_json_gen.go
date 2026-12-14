@@ -497,14 +497,14 @@ func (s *AnyEvalVarSpec) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s *AnyExecRootRef) Encode(e *jx.Encoder) {
+func (s *AnyExecRootPtr) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s *AnyExecRootRef) encodeFields(e *jx.Encoder) {
+func (s *AnyExecRootPtr) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("exec_id")
 		s.ExecID.Encode(e)
@@ -515,15 +515,15 @@ func (s *AnyExecRootRef) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfAnyExecRootRef = [2]string{
+var jsonFieldsNameOfAnyExecRootPtr = [2]string{
 	0: "exec_id",
 	1: "exec_rn",
 }
 
-// Decode decodes AnyExecRootRef from json.
-func (s *AnyExecRootRef) Decode(d *jx.Decoder) error {
+// Decode decodes AnyExecRootPtr from json.
+func (s *AnyExecRootPtr) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode AnyExecRootRef to nil")
+		return errors.New("invalid: unable to decode AnyExecRootPtr to nil")
 	}
 	var requiredBitSet [1]uint8
 
@@ -554,7 +554,7 @@ func (s *AnyExecRootRef) Decode(d *jx.Decoder) error {
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode AnyExecRootRef")
+		return errors.Wrap(err, "decode AnyExecRootPtr")
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -571,8 +571,8 @@ func (s *AnyExecRootRef) Decode(d *jx.Decoder) error {
 				bitIdx := bits.TrailingZeros8(result)
 				fieldIdx := i*8 + bitIdx
 				var name string
-				if fieldIdx < len(jsonFieldsNameOfAnyExecRootRef) {
-					name = jsonFieldsNameOfAnyExecRootRef[fieldIdx]
+				if fieldIdx < len(jsonFieldsNameOfAnyExecRootPtr) {
+					name = jsonFieldsNameOfAnyExecRootPtr[fieldIdx]
 				} else {
 					name = strconv.Itoa(fieldIdx)
 				}
@@ -593,14 +593,14 @@ func (s *AnyExecRootRef) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s *AnyExecRootRef) MarshalJSON() ([]byte, error) {
+func (s *AnyExecRootPtr) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AnyExecRootRef) UnmarshalJSON(data []byte) error {
+func (s *AnyExecRootPtr) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -6428,8 +6428,8 @@ func (s *PoolExecStepSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *PoolExecStepSpec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("root_ref")
-		s.RootRef.Encode(e)
+		e.FieldStart("root_ptr")
+		s.RootPtr.Encode(e)
 	}
 	{
 		if s.PoolExpr != nil {
@@ -6440,7 +6440,7 @@ func (s *PoolExecStepSpec) encodeFields(e *jx.Encoder) {
 }
 
 var jsonFieldsNameOfPoolExecStepSpec = [2]string{
-	0: "root_ref",
+	0: "root_ptr",
 	1: "pool_expr",
 }
 
@@ -6453,15 +6453,15 @@ func (s *PoolExecStepSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "root_ref":
+		case "root_ptr":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.RootRef.Decode(d); err != nil {
+				if err := s.RootPtr.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"root_ref\"")
+				return errors.Wrap(err, "decode field \"root_ptr\"")
 			}
 		case "pool_expr":
 			requiredBitSet[0] |= 1 << 1
@@ -7172,9 +7172,9 @@ func (s PoolExecTermExprSpecSum) encodeFields(e *jx.Encoder) {
 				s.ProcDescPtr.Encode(e)
 			}
 			{
-				e.FieldStart("proc_exec_refs")
+				e.FieldStart("proc_root_ptrs")
 				e.ArrStart()
-				for _, elem := range s.ProcExecRefs {
+				for _, elem := range s.ProcRootPtrs {
 					elem.Encode(e)
 				}
 				e.ArrEnd()
@@ -7746,9 +7746,9 @@ func (s *PoolExecTermSpawnSpec) encodeFields(e *jx.Encoder) {
 		s.ProcDescPtr.Encode(e)
 	}
 	{
-		e.FieldStart("proc_exec_refs")
+		e.FieldStart("proc_root_ptrs")
 		e.ArrStart()
-		for _, elem := range s.ProcExecRefs {
+		for _, elem := range s.ProcRootPtrs {
 			elem.Encode(e)
 		}
 		e.ArrEnd()
@@ -7758,7 +7758,7 @@ func (s *PoolExecTermSpawnSpec) encodeFields(e *jx.Encoder) {
 var jsonFieldsNameOfPoolExecTermSpawnSpec = [3]string{
 	0: "proc_term_id",
 	1: "proc_desc_ptr",
-	2: "proc_exec_refs",
+	2: "proc_root_ptrs",
 }
 
 // Decode decodes PoolExecTermSpawnSpec from json.
@@ -7790,23 +7790,23 @@ func (s *PoolExecTermSpawnSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"proc_desc_ptr\"")
 			}
-		case "proc_exec_refs":
+		case "proc_root_ptrs":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				s.ProcExecRefs = make([]AnyExecRootRef, 0)
+				s.ProcRootPtrs = make([]AnyExecRootPtr, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem AnyExecRootRef
+					var elem AnyExecRootPtr
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.ProcExecRefs = append(s.ProcExecRefs, elem)
+					s.ProcRootPtrs = append(s.ProcRootPtrs, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"proc_exec_refs\"")
+				return errors.Wrap(err, "decode field \"proc_root_ptrs\"")
 			}
 		default:
 			return d.Skip()
@@ -12376,13 +12376,13 @@ func (s *ProcExecExecSnap) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *ProcExecExecSnap) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("root_ref")
-		s.RootRef.Encode(e)
+		e.FieldStart("root_ptr")
+		s.RootPtr.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfProcExecExecSnap = [1]string{
-	0: "root_ref",
+	0: "root_ptr",
 }
 
 // Decode decodes ProcExecExecSnap from json.
@@ -12394,15 +12394,15 @@ func (s *ProcExecExecSnap) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "root_ref":
+		case "root_ptr":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.RootRef.Decode(d); err != nil {
+				if err := s.RootPtr.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"root_ref\"")
+				return errors.Wrap(err, "decode field \"root_ptr\"")
 			}
 		default:
 			return d.Skip()

@@ -13,28 +13,28 @@ import (
 func init() {
 	DataFromEvalRec = func(source core.EvalRec) EvalRec {
 		var adapterEvalRec EvalRec
-		adapterEvalRec.ExecID = core1.ConvertToString(source.RootRef.ExecID)
-		adapterEvalRec.ExecRN = int64(source.RootRef.ExecRN)
+		adapterEvalRec.ExecID = core1.ConvertToString(source.RootPtr.ExecID)
+		adapterEvalRec.ExecRN = int64(source.RootPtr.ExecRN)
 		adapterEvalRec.LiabMode = int16(source.LiabMode)
 		return adapterEvalRec
 	}
 	DataToEvalRec = func(source EvalRec) (core.EvalRec, error) {
 		var coreEvalRec core.EvalRec
-		coreRootRef, err := dataToRootRef(source)
+		coreRootPtr, err := dataToRootPtr(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.RootRef = coreRootRef
+		coreEvalRec.RootPtr = coreRootPtr
 		coreEvalRec.LiabMode = core2.Mode(source.LiabMode)
 		return coreEvalRec, nil
 	}
-	dataToRootRef = func(source EvalRec) (core3.RootRef, error) {
-		var coreRootRef core3.RootRef
+	dataToRootPtr = func(source EvalRec) (core3.RootPtr, error) {
+		var coreRootPtr core3.RootPtr
 		coreADT, err := core1.ConvertFromString(source.ExecID)
 		if err != nil {
-			return coreRootRef, err
+			return coreRootPtr, err
 		}
-		coreRootRef.ExecID = coreADT
-		return coreRootRef, nil
+		coreRootPtr.ExecID = coreADT
+		return coreRootPtr, nil
 	}
 }

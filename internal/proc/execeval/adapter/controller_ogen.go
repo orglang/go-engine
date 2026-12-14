@@ -17,7 +17,7 @@ import (
 type ProcessExecOgenHandler interface {
 	GetProcessExecution(context.Context, ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecExecSnap, error)
 	StepProcessExecution(context.Context, *ogenapi.ProcExecStepSpec, ogenapi.StepProcessExecutionParams) error
-	ListProcessExecutions(context.Context, ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootRef, error)
+	ListProcessExecutions(context.Context, ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootPtr, error)
 }
 
 type controllerOgen struct {
@@ -43,13 +43,13 @@ func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi
 		h.log.Error("process execution identity conversion failed", slog.Any("id", params.ID), slog.Any("error", err))
 		return nil, err
 	}
-	ref := execroot.RootRef{ExecID: execID}
+	rootPtr := execroot.RootPtr{ExecID: execID}
 	if params.Rn.Set {
-		ref.ExecRN = seqnum.ConvertFromInt(int64(params.Rn.Value))
+		rootPtr.ExecRN = seqnum.ConvertFromInt(int64(params.Rn.Value))
 	}
-	snap, err := h.api.RetrieveSnap(ctx, ref)
+	snap, err := h.api.RetrieveSnap(ctx, rootPtr)
 	if err != nil {
-		h.log.Error("process execution retrieval failed", slog.Any("ref", ref), slog.Any("error", err))
+		h.log.Error("process execution retrieval failed", slog.Any("rootPtr", rootPtr), slog.Any("error", err))
 		return nil, err
 	}
 	return EvalSnapToOgen(snap), nil
@@ -74,7 +74,7 @@ func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.
 		return err
 	}
 	spec := execstep.StepSpec{
-		RootRef:  execroot.RootRef{ExecID: execID},
+		RootPtr:  execroot.RootPtr{ExecID: execID},
 		ProcExpr: expr,
 	}
 	if err := h.api.Take(ctx, spec); err != nil {
@@ -84,21 +84,21 @@ func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.
 	return nil
 }
 
-func (h *controllerOgen) ListProcessExecutions(ctx context.Context, params ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootRef, error) {
+func (h *controllerOgen) ListProcessExecutions(ctx context.Context, params ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootPtr, error) {
 	termID, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
 		return nil, err
 	}
-	refs, err := h.api.ListExecutions(ctx, termID)
+	rootPtrs, err := h.api.ListExecutions(ctx, termID)
 	if err != nil {
 		h.log.ErrorContext(ctx, "process execution listing failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err
 	}
-	result := make([]ogenapi.AnyExecRootRef, len(refs))
-	for i, ref := range refs {
-		result[i] = ogenapi.AnyExecRootRef{
-			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(ref.ExecID)),
-			ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ref.ExecRN)),
+	result := make([]ogenapi.AnyExecRootPtr, len(rootPtrs))
+	for i, rootPtr := range rootPtrs {
+		result[i] = ogenapi.AnyExecRootPtr{
+			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(rootPtr.ExecID)),
+			ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(rootPtr.ExecRN)),
 		}
 	}
 	return result, nil

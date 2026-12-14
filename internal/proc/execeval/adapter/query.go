@@ -9,7 +9,7 @@ VALUES ($1, $2, $3)
 INSERT INTO proc_impl_binds (impl_qn, impl_id, kind)
 VALUES ($1, $2, 0)
 	`
-	selectExecRefsByTermID = `
+	selectExecRootPtrsByTermID = `
 SELECT exec.exec_id, exec.exec_rn
 FROM proc_desc_binds AS term
 JOIN proc_impl_binds AS impl ON impl.impl_qn = term.bind_qn
@@ -28,7 +28,7 @@ SET exec_rn = @exec_rn + 1
 WHERE exec_id = @exec_id
     AND exec_rn = @exec_rn
 	`
-	selectSnapByRef = `
+	selectSnapByRootPtr = `
 SELECT
     exec.exec_id,
     CASE WHEN $2 = 0 THEN exec.exec_rn ELSE $2 END AS exec_rn,

@@ -25,8 +25,8 @@ func DataFromVarRec(rec execvar.VarRec) VarRec {
 
 func DataFromStructRec(rec execvar.StructRec) VarRec {
 	return VarRec{
-		ExecID:   identityadapter.ConvertToNullString(rec.RootRef.ExecID),
-		ExecRN:   seqnumadapter.ConvertToNullInt(rec.RootRef.ExecRN),
+		ExecID:   identityadapter.ConvertToNullString(rec.RootPtr.ExecID),
+		ExecRN:   seqnumadapter.ConvertToNullInt(rec.RootPtr.ExecRN),
 		CommID:   identityadapter.ConvertToNullString(rec.CommID),
 		ChnlID:   identityadapter.ConvertToNullString(rec.ChnlID),
 		ChnlPH:   symboladapter.ConvertToNullString(rec.ChnlPH),
@@ -37,8 +37,8 @@ func DataFromStructRec(rec execvar.StructRec) VarRec {
 
 func DataFromLinearRec(rec execvar.LinearRec) VarRec {
 	return VarRec{
-		ExecID:   identityadapter.ConvertToNullString(rec.RootRef.ExecID),
-		ExecRN:   seqnumadapter.ConvertToNullInt(rec.RootRef.ExecRN),
+		ExecID:   identityadapter.ConvertToNullString(rec.RootPtr.ExecID),
+		ExecRN:   seqnumadapter.ConvertToNullInt(rec.RootPtr.ExecRN),
 		CommID:   identityadapter.ConvertToNullString(rec.CommID),
 		ChnlID:   identityadapter.ConvertToNullString(rec.ChnlID),
 		ChnlPH:   symboladapter.ConvertToNullString(rec.ChnlPH),
@@ -88,7 +88,7 @@ func DataToLinearMap(dtos []VarRec) (map[symbol.ADT]execvar.LinearRec, error) {
 }
 
 func DataToStructRec(dto VarRec) (execvar.StructRec, error) {
-	ref, err := dataToRootRef(dto)
+	ref, err := dataToRootPtr(dto)
 	if err != nil {
 		return execvar.StructRec{}, err
 	}
@@ -105,7 +105,7 @@ func DataToStructRec(dto VarRec) (execvar.StructRec, error) {
 		return execvar.StructRec{}, err
 	}
 	return execvar.StructRec{
-		RootRef:  ref,
+		RootPtr:  ref,
 		CommID:   commID,
 		ChnlID:   chnlID,
 		ChnlPH:   chnlPH,
@@ -115,7 +115,7 @@ func DataToStructRec(dto VarRec) (execvar.StructRec, error) {
 }
 
 func DataToLinearRec(dto VarRec) (execvar.LinearRec, error) {
-	ref, err := dataToRootRef(dto)
+	ref, err := dataToRootPtr(dto)
 	if err != nil {
 		return execvar.LinearRec{}, err
 	}
@@ -132,7 +132,7 @@ func DataToLinearRec(dto VarRec) (execvar.LinearRec, error) {
 		return execvar.LinearRec{}, err
 	}
 	return execvar.LinearRec{
-		RootRef:  ref,
+		RootPtr:  ref,
 		CommID:   commID,
 		ChnlID:   chnlID,
 		ChnlPH:   chnlPH,
@@ -193,12 +193,12 @@ func DataToLinearRecs(dtos []VarRec) ([]execvar.LinearRec, error) {
 	return recs, nil
 }
 
-func dataToRootRef(dto VarRec) (execroot.RootRef, error) {
+func dataToRootPtr(dto VarRec) (execroot.RootPtr, error) {
 	execID, err := identityadapter.ConvertFromNullString(dto.ExecID)
 	if err != nil {
-		return execroot.RootRef{}, err
+		return execroot.RootPtr{}, err
 	}
-	return execroot.RootRef{
+	return execroot.RootPtr{
 		ExecID: execID,
 		ExecRN: seqnumadapter.ConvertFromNullInt(dto.ExecRN),
 	}, nil

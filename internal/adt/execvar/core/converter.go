@@ -5,17 +5,17 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 )
 
-func ConvertRecToRef(rec LinearRec) execroot.RootRef {
-	return rec.RootRef
+func ConvertRecToPtr(rec LinearRec) execroot.RootPtr {
+	return rec.RootPtr
 }
 
-func ConvertRecsToRefs(recs []LinearRec) []execroot.RootRef {
+func ConvertRecsToPtrs(recs []LinearRec) []execroot.RootPtr {
 	if recs == nil {
 		return nil
 	}
-	refs := make([]execroot.RootRef, len(recs))
+	refs := make([]execroot.RootPtr, len(recs))
 	for i, rec := range recs {
-		refs[i] = ConvertRecToRef(rec)
+		refs[i] = ConvertRecToPtr(rec)
 	}
 	return refs
 }

@@ -33,35 +33,35 @@ func newRepo() execeval.Repo { return new(daoPgx) }
 
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRec) error {
 	dto := DataFromEvalRec(rec)
-	refAttr := slog.Any("ref", rec.RootRef)
+	rootPtrAttr := slog.Any("rootPtr", rec.RootPtr)
 	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.ExecID, dto.ExecRN, dto.LiabMode)
 	if err != nil {
-		dao.log.Error("query execution failed", refAttr)
+		dao.log.Error("query execution failed", rootPtrAttr)
 		return err
 	}
 	if _, err := conn.Pgx.Exec(ctx, insertImplBind, dto.TermQN, dto.ExecID); err != nil {
-		dao.log.Error("implementation binding insertion failed", refAttr, slog.String("sql", insertImplBind))
+		dao.log.Error("implementation binding insertion failed", rootPtrAttr, slog.String("sql", insertImplBind))
 		return err
 	}
 	dao.log.Log(ctx, lf.LevelTrace, "addition succeed", slog.Any("dto", dto))
 	return nil
 }
 
-func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnap2, error) {
-	refAttr := slog.Any("ref", ref)
-	rows, err := conn.Pgx.Query(ctx, selectSnapByRef,
-		execrootadapter.DataFromRef(ref).ExecID,
-		execrootadapter.DataFromRef(ref).ExecID,
-		execrootadapter.DataFromRef(ref).ExecID,
+func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execroot.RootPtr) (execeval.EvalSnap2, error) {
+	rootPtrAttr := slog.Any("rootPtr", ref)
+	rows, err := conn.Pgx.Query(ctx, selectSnapByRootPtr,
+		execrootadapter.DataFromRootPtr(ref).ExecID,
+		execrootadapter.DataFromRootPtr(ref).ExecID,
+		execrootadapter.DataFromRootPtr(ref).ExecID,
 	)
 	if err != nil {
-		dao.log.Error("query execution failed", refAttr, slog.String("sql", selectSnapByRef))
+		dao.log.Error("query execution failed", rootPtrAttr, slog.String("sql", selectSnapByRootPtr))
 		return execeval.EvalSnap2{}, err
 	}
 	defer rows.Close()
 	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[EvalSnap2])
 	if err != nil {
-		dao.log.Error("rows scanning failed", refAttr, slog.Any("error", err))
+		dao.log.Error("rows scanning failed", rootPtrAttr, slog.Any("error", err))
 		if errors.Is(err, pgx.ErrNoRows) {
 			return execeval.EvalSnap2{}, fmt.Errorf("%w: %v", execeval.ErrExecutionMissing, ref)
 		}
@@ -69,7 +69,7 @@ func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.
 	}
 	rec, err := DataToEvalSnap2(dto)
 	if err != nil {
-		dao.log.Error("model conversion failed", refAttr)
+		dao.log.Error("model conversion failed", rootPtrAttr)
 		return execeval.EvalSnap2{}, err
 	}
 	dao.log.Log(ctx, lf.LevelTrace, "getting succeed", slog.Any("dto", dto))
@@ -109,27 +109,27 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 	return DataToSnapMap(dtos)
 }
 
-func (dao *daoPgx) ListRefsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootRef, error) {
-	rows, err := conn.Pgx.Query(ctx, selectExecRefsByTermID, termID.String())
+func (dao *daoPgx) ListRootPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootPtr, error) {
+	rows, err := conn.Pgx.Query(ctx, selectExecRootPtrsByTermID, termID.String())
 	if err != nil {
-		dao.log.ErrorContext(ctx, "execution reference query failed", slog.Any("term_id", termID), slog.Any("error", err))
+		dao.log.ErrorContext(ctx, "execution root pointer query failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err
 	}
 	defer rows.Close()
 
-	dtos, err := pgx.CollectRows(rows, pgx.RowToStructByName[execRootRefRow])
+	dtos, err := pgx.CollectRows(rows, pgx.RowToStructByName[execRootPtrRow])
 	if err != nil {
-		dao.log.ErrorContext(ctx, "execution reference scan failed", slog.Any("term_id", termID), slog.Any("error", err))
+		dao.log.ErrorContext(ctx, "execution root pointer scan failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err
 	}
 
-	refs := make([]execroot.RootRef, 0, len(dtos))
+	rootPtrs := make([]execroot.RootPtr, 0, len(dtos))
 	for _, dto := range dtos {
 		execID, convertErr := identity.ConvertFromString(dto.ExecID)
 		if convertErr != nil {
 			return nil, convertErr
 		}
-		refs = append(refs, execroot.RootRef{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
+		rootPtrs = append(rootPtrs, execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
 	}
-	return refs, nil
+	return rootPtrs, nil
 }

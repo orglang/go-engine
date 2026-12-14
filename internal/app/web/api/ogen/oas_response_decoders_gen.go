@@ -23,7 +23,7 @@ func decodeCreateDescriptionResponse(resp *http.Response) (res *CreateDescriptio
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeCreatePoolExecutionResponse(resp *http.Response) (res *AnyExecRootRef, _ error) {
+func decodeCreatePoolExecutionResponse(resp *http.Response) (res *AnyExecRootPtr, _ error) {
 	switch resp.StatusCode {
 	case 201:
 		// Code 201.
@@ -39,7 +39,7 @@ func decodeCreatePoolExecutionResponse(resp *http.Response) (res *AnyExecRootRef
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response AnyExecRootRef
+			var response AnyExecRootPtr
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1173,7 +1173,7 @@ func decodeGetProcessTypeDefinitionResponse(resp *http.Response) (res *ProcTypeD
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeListPoolExecutionsResponse(resp *http.Response) (res []AnyExecRootRef, _ error) {
+func decodeListPoolExecutionsResponse(resp *http.Response) (res []AnyExecRootPtr, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -1189,11 +1189,11 @@ func decodeListPoolExecutionsResponse(resp *http.Response) (res []AnyExecRootRef
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response []AnyExecRootRef
+			var response []AnyExecRootPtr
 			if err := func() error {
-				response = make([]AnyExecRootRef, 0)
+				response = make([]AnyExecRootPtr, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem AnyExecRootRef
+					var elem AnyExecRootPtr
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
@@ -1248,7 +1248,7 @@ func decodeListPoolExecutionsResponse(resp *http.Response) (res []AnyExecRootRef
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeListProcessExecutionsResponse(resp *http.Response) (res []AnyExecRootRef, _ error) {
+func decodeListProcessExecutionsResponse(resp *http.Response) (res []AnyExecRootPtr, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -1264,11 +1264,11 @@ func decodeListProcessExecutionsResponse(resp *http.Response) (res []AnyExecRoot
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response []AnyExecRootRef
+			var response []AnyExecRootPtr
 			if err := func() error {
-				response = make([]AnyExecRootRef, 0)
+				response = make([]AnyExecRootPtr, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem AnyExecRootRef
+					var elem AnyExecRootPtr
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
@@ -1423,7 +1423,7 @@ func decodeModifyProcessTypeDefinitionResponse(resp *http.Response) (res *Modify
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeSpawnPoolExecutionResponse(resp *http.Response) (res *AnyExecRootRef, _ error) {
+func decodeSpawnPoolExecutionResponse(resp *http.Response) (res *AnyExecRootPtr, _ error) {
 	switch resp.StatusCode {
 	case 201:
 		// Code 201.
@@ -1439,7 +1439,7 @@ func decodeSpawnPoolExecutionResponse(resp *http.Response) (res *AnyExecRootRef,
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response AnyExecRootRef
+			var response AnyExecRootPtr
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err

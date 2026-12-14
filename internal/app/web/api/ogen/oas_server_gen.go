@@ -22,7 +22,7 @@ type PoolHandler interface {
 	// Create a pool execution and return its identity.
 	//
 	// POST /api/v1/pools/executions
-	CreatePoolExecution(ctx context.Context, req *AnyEvalSpec) (*AnyExecRootRef, error)
+	CreatePoolExecution(ctx context.Context, req *AnyEvalSpec) (*AnyExecRootPtr, error)
 	// CreatePoolTermDeclaration implements createPoolTermDeclaration operation.
 	//
 	// Add a Term Declaration to an existing Pool Description using its expected revision.
@@ -88,7 +88,7 @@ type PoolHandler interface {
 	// List execution identities associated with a pool.
 	//
 	// GET /api/v1/pools/{id}/executions
-	ListPoolExecutions(ctx context.Context, params ListPoolExecutionsParams) ([]AnyExecRootRef, error)
+	ListPoolExecutions(ctx context.Context, params ListPoolExecutionsParams) ([]AnyExecRootPtr, error)
 	// ModifyPoolTypeDefinition implements modifyPoolTypeDefinition operation.
 	//
 	// PATCH /api/v1/pools/types/{id}
@@ -98,7 +98,7 @@ type PoolHandler interface {
 	// Spawn a child execution from a pool execution and return its identity.
 	//
 	// POST /api/v1/pools/executions/spawns
-	SpawnPoolExecution(ctx context.Context, req *PoolExecStepSpec) (*AnyExecRootRef, error)
+	SpawnPoolExecution(ctx context.Context, req *PoolExecStepSpec) (*AnyExecRootPtr, error)
 	// StepPoolExecution implements stepPoolExecution operation.
 	//
 	// Apply a batch of steps to pool executions.
@@ -188,7 +188,7 @@ type ProcessHandler interface {
 	// List execution identities associated with a process.
 	//
 	// GET /api/v1/processes/{id}/executions
-	ListProcessExecutions(ctx context.Context, params ListProcessExecutionsParams) ([]AnyExecRootRef, error)
+	ListProcessExecutions(ctx context.Context, params ListProcessExecutionsParams) ([]AnyExecRootPtr, error)
 	// ModifyProcessTypeDefinition implements modifyProcessTypeDefinition operation.
 	//
 	// PATCH /api/v1/processes/types/{id}

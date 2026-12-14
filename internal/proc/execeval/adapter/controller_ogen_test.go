@@ -15,28 +15,28 @@ import (
 )
 
 type processExecAPIStub struct {
-	ref       execroot.RootRef
+	rootPtr   execroot.RootPtr
 	snap      execeval.EvalVarsSnap
 	err       error
-	listRefs  []execroot.RootRef
+	listRefs  []execroot.RootPtr
 	listCalls int
 }
 
 func (s *processExecAPIStub) Take(context.Context, execstep.StepSpec) error { return nil }
 
-func (s *processExecAPIStub) ListExecutions(context.Context, identity.ADT) ([]execroot.RootRef, error) {
+func (s *processExecAPIStub) ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error) {
 	s.listCalls++
 	return s.listRefs, nil
 }
 
-func (s *processExecAPIStub) RetrieveSnap(_ context.Context, ref execroot.RootRef) (execeval.EvalVarsSnap, error) {
-	s.ref = ref
+func (s *processExecAPIStub) RetrieveSnap(_ context.Context, rootPtr execroot.RootPtr) (execeval.EvalVarsSnap, error) {
+	s.rootPtr = rootPtr
 	return s.snap, s.err
 }
 
 func TestListProcessExecutions(t *testing.T) {
 	termID, execID := identity.New(), identity.New()
-	api := &processExecAPIStub{listRefs: []execroot.RootRef{{ExecID: execID, ExecRN: 9}}}
+	api := &processExecAPIStub{listRefs: []execroot.RootPtr{{ExecID: execID, ExecRN: 9}}}
 	h := newControllerOgen(api, testLogger())
 
 	got, err := h.ListProcessExecutions(context.Background(), ogenapi.ListProcessExecutionsParams{ID: idString(termID)})
@@ -65,7 +65,7 @@ func TestListProcessExecutionsRejectsInvalidIdentity(t *testing.T) {
 func TestGetProcessExecution(t *testing.T) {
 	id := identity.New()
 	api := &processExecAPIStub{
-		snap: execeval.EvalVarsSnap{RootRef: execroot.RootRef{ExecID: id}},
+		snap: execeval.EvalVarsSnap{RootPtr: execroot.RootPtr{ExecID: id}},
 	}
 	h := newControllerOgen(api, testLogger())
 
@@ -75,11 +75,11 @@ func TestGetProcessExecution(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetProcessExecution() error = %v", err)
 	}
-	if api.ref.ExecID != id {
-		t.Fatalf("retrieved ref ID = %v, want %v", api.ref.ExecID, id)
+	if api.rootPtr.ExecID != id {
+		t.Fatalf("retrieved rootPtr ID = %v, want %v", api.rootPtr.ExecID, id)
 	}
-	if got.RootRef.ExecID != ogenapi.AnyIdentity(identity.ConvertToString(id)) {
-		t.Fatalf("response root ID = %q, want %q", got.RootRef.ExecID, identity.ConvertToString(id))
+	if got.RootPtr.ExecID != ogenapi.AnyIdentity(identity.ConvertToString(id)) {
+		t.Fatalf("response root ID = %q, want %q", got.RootPtr.ExecID, identity.ConvertToString(id))
 	}
 }
 
@@ -95,7 +95,7 @@ func TestGetProcessExecutionPassesRevision(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetProcessExecution() error = %v", err)
 	}
-	if got, want := int64(api.ref.ExecRN), int64(7); got != want {
+	if got, want := int64(api.rootPtr.ExecRN), int64(7); got != want {
 		t.Fatalf("retrieved revision = %d, want %d", got, want)
 	}
 }

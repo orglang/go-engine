@@ -20,18 +20,18 @@ func NewExecRootDaoPgx(log *slog.Logger) execroot.Repo {
 	return &execRootDaoPgx{log: log.With(name)}
 }
 
-func (dao *execRootDaoPgx) TouchRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) error {
-	dto := execrootadapter.DataFromRef(ref)
-	refAttr := slog.Any("ref", ref)
+func (dao *execRootDaoPgx) TouchRootPtr(ctx context.Context, conn tx.Conn, ref execroot.RootPtr) error {
+	dto := execrootadapter.DataFromRootPtr(ref)
+	rootPtrAttr := slog.Any("ref", ref)
 	tag, err := conn.Pgx.Exec(ctx, touchExecRoot, dto.ExecID, dto.ExecRN)
 	if err != nil {
-		dao.log.Error("query execution failed", refAttr, slog.Any("error", err))
+		dao.log.Error("query execution failed", rootPtrAttr, slog.Any("error", err))
 		return err
 	}
 	if tag.RowsAffected() == 0 {
-		dao.log.Error("touching failed", refAttr)
+		dao.log.Error("touching failed", rootPtrAttr)
 		return fmt.Errorf("%w: %v", execeval.ErrConcurrentModification, ref)
 	}
-	dao.log.Log(ctx, lf.LevelTrace, "touching succeed", refAttr)
+	dao.log.Log(ctx, lf.LevelTrace, "touching succeed", rootPtrAttr)
 	return nil
 }

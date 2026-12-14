@@ -41,10 +41,10 @@ func (b *workerPoolBroker) SendSpec(spec execstep.StepSpec) error {
 	b.pool.Submit(func() {
 		apiErr := b.api.Take(b.taskCtx, spec)
 		if apiErr != nil {
-			b.log.Error("consumption failed", slog.Any("ref", spec.RootRef), slog.Any("reason", apiErr))
+			b.log.Error("consumption failed", slog.Any("rootPtr", spec.RootPtr), slog.Any("reason", apiErr))
 			return
 		}
-		b.log.Debug("consumption succeed", slog.Any("ref", spec.RootRef))
+		b.log.Debug("consumption succeed", slog.Any("rootPtr", spec.RootPtr))
 	})
 	return nil
 }

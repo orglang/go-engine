@@ -210,7 +210,7 @@ op getProcessAssociatedDeclaration(
 @get
 @route("/processes/{id}/executions")
 @extension("x-ogen-operation-group", "Process")
-op listProcessExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
+op listProcessExecutions(@path id: Any.Identity): Ok<Any.Exec.RootPtr[]>;
 /** Get a process execution; omit rn to select the latest available revision. */
 @get
 @route("/processes/executions/{id}")
@@ -345,12 +345,12 @@ op extendPoolDefinition(
 @get
 @route("/pools/{id}/executions")
 @extension("x-ogen-operation-group", "Pool")
-op listPoolExecutions(@path id: Any.Identity): Ok<Any.Exec.RootRef[]>;
+op listPoolExecutions(@path id: Any.Identity): Ok<Any.Exec.RootPtr[]>;
 /** Create a pool execution and return its identity. */
 @post
 @route("/pools/executions")
 @extension("x-ogen-operation-group", "Pool")
-op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.Exec.RootRef>;
+op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.Exec.RootPtr>;
 /** Apply a batch of steps to pool executions. */
 @post
 @route("/pools/executions/steps")
@@ -362,4 +362,4 @@ op stepPoolExecution(@body spec: Pool.Exec.StepSpec): NoContent;
 @extension("x-ogen-operation-group", "Pool")
 op spawnPoolExecution(
   @body spec: Pool.Exec.StepSpec,
-): Created<Any.Exec.RootRef>;
+): Created<Any.Exec.RootPtr>;

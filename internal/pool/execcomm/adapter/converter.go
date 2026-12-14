@@ -16,10 +16,10 @@ func dataToCommID(dto CommSnap) (identity.ADT, error) {
 func DataFromRec(rec execcomm.CommRec) CommRec {
 	return CommRec{
 		CommID:         identity.ConvertToString(rec.CommID),
-		ProviderExecID: identity.ConvertToString(rec.ProviderRootRef.ExecID),
-		ProviderExecRN: int64(rec.ProviderRootRef.ExecRN),
-		ClientExecID:   identity.ConvertToString(rec.ClientRootRef.ExecID),
-		ClientExecRN:   int64(rec.ClientRootRef.ExecRN),
+		ProviderExecID: identity.ConvertToString(rec.ProviderRootPtr.ExecID),
+		ProviderExecRN: int64(rec.ProviderRootPtr.ExecRN),
+		ClientExecID:   identity.ConvertToString(rec.ClientRootPtr.ExecID),
+		ClientExecRN:   int64(rec.ClientRootPtr.ExecRN),
 		OffsetNr:       int64(rec.OffsetNr),
 		ActNr:          int64(rec.ActNr),
 	}

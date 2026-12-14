@@ -43,8 +43,8 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 		commact.CaseRec{
 			CommChnlPH: commChnl,
 			ContChnlID: contID,
-			MatchExprs: []commact.MatchSpec{
-				{PatExpr: symbol.New("label"), ContExpr: commact.CloseSpec{ContChnlPH: contChnl}},
+			MatchExprs: []commact.MatchRec{
+				{PatExpr: symbol.New("label"), PatExprCK: mustPatExprContentKey(t, symbol.New("label")), ContExpr: commact.CloseSpec{ContChnlPH: contChnl}},
 			},
 		},
 	}
@@ -62,4 +62,13 @@ func TestExprRecRoundTripPreservesCommunicationIDs(t *testing.T) {
 			t.Errorf("round-trip mismatch for %T:\n got: %#v\nwant: %#v", want, got, want)
 		}
 	}
+}
+
+func mustPatExprContentKey(t *testing.T, value symbol.ADT) contkey.ADT {
+	t.Helper()
+	key, _, err := commact.PatExprContentKey(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return key
 }

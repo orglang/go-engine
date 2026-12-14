@@ -12,13 +12,13 @@ import (
 )
 
 type EvalRec struct {
-	RootRef  execroot.RootRef
+	RootRef  execroot.RootPtr
 	TermQN   uniqsym.ADT
 	LiabMode execvar.Mode
 }
 
 type EvalMod struct {
-	ExecRootRefs []execroot.RootRef
+	ExecRootRefs []execroot.RootPtr
 	LinearVars   []execvar.LinearRec
 }
 
@@ -33,12 +33,12 @@ type takeResult struct {
 }
 
 type EvalSnap struct {
-	RootRef    execroot.RootRef
+	RootRef    execroot.RootPtr
 	LinearVars []execvar.LinearRec
 }
 
 type EvalVarsSnap struct {
-	RootRef    execroot.RootRef
+	RootRef    execroot.RootPtr
 	LinearVars map[symbol.ADT]execvar.LinearRec
 }
 

@@ -22,7 +22,7 @@ type VarSpec struct {
 // machine-readable record of execution variable
 // машиночитаемая запись переменной исполнения
 type VarRec interface {
-	GetRootRef() execroot.RootPtr
+	GetRootPtr() execroot.RootPtr
 	GetCommID() identity.ADT
 	GetChnlID() identity.ADT
 	GetChnlPH() symbol.ADT
@@ -30,7 +30,7 @@ type VarRec interface {
 }
 
 type LinearRec struct {
-	RootRef  execroot.RootPtr
+	RootPtr  execroot.RootPtr
 	CommID   identity.ADT
 	ChnlID   identity.ADT
 	ChnlPH   symbol.ADT
@@ -44,7 +44,7 @@ type LinearRec struct {
 	ExprCK contkey.ADT
 }
 
-func (r LinearRec) GetRootRef() execroot.RootPtr { return r.RootRef }
+func (r LinearRec) GetRootPtr() execroot.RootPtr { return r.RootPtr }
 
 func (r LinearRec) GetCommID() identity.ADT { return r.CommID }
 
@@ -55,7 +55,7 @@ func (r LinearRec) GetChnlPH() symbol.ADT { return r.ChnlPH }
 func (r LinearRec) GetExprCK() contkey.ADT { return r.ExprCK }
 
 type StructRec struct {
-	RootRef  execroot.RootPtr
+	RootPtr  execroot.RootPtr
 	CommID   identity.ADT
 	ChnlID   identity.ADT
 	ChnlPH   symbol.ADT
@@ -69,7 +69,7 @@ type StructRec struct {
 	ExprCK contkey.ADT
 }
 
-func (r StructRec) GetRootRef() execroot.RootPtr { return r.RootRef }
+func (r StructRec) GetRootPtr() execroot.RootPtr { return r.RootPtr }
 
 func (r StructRec) GetCommID() identity.ADT { return r.CommID }
 

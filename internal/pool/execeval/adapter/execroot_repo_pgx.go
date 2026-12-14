@@ -20,7 +20,7 @@ func NewExecRootDaoPgx(log *slog.Logger) execroot.Repo {
 	return &execRootDaoPgx{log: log.With(name)}
 }
 
-func (dao *execRootDaoPgx) TouchRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) error {
+func (dao *execRootDaoPgx) TouchRef(ctx context.Context, conn tx.Conn, ref execroot.RootPtr) error {
 	dto := execrootadapter.DataFromRef(ref)
 	refAttr := slog.Any("ref", ref)
 	tag, err := conn.Pgx.Exec(ctx, touchExecRoot, dto.ExecID, dto.ExecRN)

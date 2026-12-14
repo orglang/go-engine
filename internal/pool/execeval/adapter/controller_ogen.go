@@ -22,10 +22,10 @@ type controllerOgen struct {
 }
 
 type PoolExecOgenHandler interface {
-	CreatePoolExecution(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecRootRef, error)
+	CreatePoolExecution(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecRootPtr, error)
 	StepPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) error
-	SpawnPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) (*ogenapi.AnyExecRootRef, error)
-	ListPoolExecutions(context.Context, ogenapi.ListPoolExecutionsParams) ([]ogenapi.AnyExecRootRef, error)
+	SpawnPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) (*ogenapi.AnyExecRootPtr, error)
+	ListPoolExecutions(context.Context, ogenapi.ListPoolExecutionsParams) ([]ogenapi.AnyExecRootPtr, error)
 }
 
 var _ PoolExecOgenHandler = (*controllerOgen)(nil)
@@ -34,7 +34,7 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{api: api, log: log.With(slog.String("name", "controllerOgen"))}
 }
 
-func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.AnyEvalSpec) (result *ogenapi.AnyExecRootRef, err error) {
+func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.AnyEvalSpec) (result *ogenapi.AnyExecRootPtr, err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "pool.execution.create")
 	defer func() { end(err) }()
 	if req == nil {
@@ -47,11 +47,11 @@ func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.A
 	if err != nil {
 		return nil, err
 	}
-	ref, err := h.api.Run(ctx, spec)
+	rootPtr, err := h.api.Run(ctx, spec)
 	if err != nil {
 		return nil, err
 	}
-	return rootRefToOgen(ref), nil
+	return rootPtrToOgen(rootPtr), nil
 }
 
 func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.PoolExecStepSpec) (err error) {
@@ -67,7 +67,7 @@ func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.Poo
 	return h.api.Take(ctx, spec)
 }
 
-func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.PoolExecStepSpec) (result *ogenapi.AnyExecRootRef, err error) {
+func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.PoolExecStepSpec) (result *ogenapi.AnyExecRootPtr, err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "pool.execution.spawn")
 	defer func() { end(err) }()
 	if req == nil {
@@ -77,33 +77,33 @@ func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.Po
 	if err != nil {
 		return nil, err
 	}
-	ref, err := h.api.Spawn(ctx, spec)
+	rootPtr, err := h.api.Spawn(ctx, spec)
 	if err != nil {
 		return nil, err
 	}
-	return rootRefToOgen(ref), nil
+	return rootPtrToOgen(rootPtr), nil
 }
 
-func rootRefToOgen(ref execroot.RootPtr) *ogenapi.AnyExecRootRef {
-	return &ogenapi.AnyExecRootRef{
-		ExecID: ogenapi.AnyIdentity(identity.ConvertToString(ref.ExecID)),
-		ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ref.ExecRN)),
+func rootPtrToOgen(rootPtr execroot.RootPtr) *ogenapi.AnyExecRootPtr {
+	return &ogenapi.AnyExecRootPtr{
+		ExecID: ogenapi.AnyIdentity(identity.ConvertToString(rootPtr.ExecID)),
+		ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(rootPtr.ExecRN)),
 	}
 }
 
-func (h *controllerOgen) ListPoolExecutions(ctx context.Context, params ogenapi.ListPoolExecutionsParams) ([]ogenapi.AnyExecRootRef, error) {
+func (h *controllerOgen) ListPoolExecutions(ctx context.Context, params ogenapi.ListPoolExecutionsParams) ([]ogenapi.AnyExecRootPtr, error) {
 	termID, err := identity.ConvertFromString(string(params.ID))
 	if err != nil {
 		return nil, err
 	}
-	refs, err := h.api.ListExecutions(ctx, termID)
+	rootPtrs, err := h.api.ListExecutions(ctx, termID)
 	if err != nil {
 		h.log.ErrorContext(ctx, "pool execution listing failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err
 	}
-	result := make([]ogenapi.AnyExecRootRef, len(refs))
-	for i, ref := range refs {
-		result[i] = *rootRefToOgen(ref)
+	result := make([]ogenapi.AnyExecRootPtr, len(rootPtrs))
+	for i, rootPtr := range rootPtrs {
+		result[i] = *rootPtrToOgen(rootPtr)
 	}
 	return result, nil
 }

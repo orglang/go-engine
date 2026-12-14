@@ -73,7 +73,7 @@ func mustPatExprContentKey(t *testing.T, value symbol.ADT) contkey.ADT {
 	return key
 }
 
-func TestDataExprSpecDerivesContentKey(t *testing.T) {
+func TestDataExprSpecDoesNotStoreContentKey(t *testing.T) {
 	dto := ExprSpec{
 		K: DataExpr,
 		Data: &DataSpec{
@@ -90,15 +90,12 @@ func TestDataExprSpecDerivesContentKey(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	spec, ok := got.(commact.DataSpec)
-	if !ok {
-		t.Fatalf("expected DataSpec, got %T", got)
+	want := commact.DataSpec{
+		CommChnlPH: symbol.New("conn"),
+		DataExpr:   symbol.New("label"),
+		ContExpr:   commact.CloseSpec{ContChnlPH: symbol.New("next")},
 	}
-	want, _, err := commact.DataExprContentKey(symbol.New("label"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if spec.DataExprCK != want {
-		t.Fatalf("unexpected data expression content key: got %d, want %d", spec.DataExprCK, want)
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("unexpected data expression spec: got %#v, want %#v", got, want)
 	}
 }

@@ -11,13 +11,13 @@ import (
 )
 
 func init() {
-	DataFromRef = func(source core.RootRef) RootRef {
+	DataFromRef = func(source core.RootPtr) RootRef {
 		var adapterRootRef RootRef
 		adapterRootRef.ExecID = core1.ConvertToString(source.ExecID)
 		adapterRootRef.ExecRN = core2.ConvertToInt(source.ExecRN)
 		return adapterRootRef
 	}
-	DataFromRefs = func(source []core.RootRef) ([]RootRef, error) {
+	DataFromRefs = func(source []core.RootPtr) ([]RootRef, error) {
 		var adapterRootRefList []RootRef
 		if source != nil {
 			adapterRootRefList = make([]RootRef, len(source))
@@ -27,8 +27,8 @@ func init() {
 		}
 		return adapterRootRefList, nil
 	}
-	DataToRef = func(source RootRef) (core.RootRef, error) {
-		var coreRootRef core.RootRef
+	DataToRef = func(source RootRef) (core.RootPtr, error) {
+		var coreRootRef core.RootPtr
 		coreADT, err := core1.ConvertFromString(source.ExecID)
 		if err != nil {
 			return coreRootRef, err
@@ -37,10 +37,10 @@ func init() {
 		coreRootRef.ExecRN = core2.ConvertFromInt(source.ExecRN)
 		return coreRootRef, nil
 	}
-	DataToRefMap = func(source map[uniqsym.ADT]RootRef) (map[uniqsym.ADT]core.RootRef, error) {
-		var mapUniqsymADTCoreRootRef map[uniqsym.ADT]core.RootRef
+	DataToRefMap = func(source map[uniqsym.ADT]RootRef) (map[uniqsym.ADT]core.RootPtr, error) {
+		var mapUniqsymADTCoreRootRef map[uniqsym.ADT]core.RootPtr
 		if source != nil {
-			mapUniqsymADTCoreRootRef = make(map[uniqsym.ADT]core.RootRef, len(source))
+			mapUniqsymADTCoreRootRef = make(map[uniqsym.ADT]core.RootPtr, len(source))
 			for key, value := range source {
 				coreRootRef, err := DataToRef(value)
 				if err != nil {
@@ -51,10 +51,10 @@ func init() {
 		}
 		return mapUniqsymADTCoreRootRef, nil
 	}
-	DataToRefs = func(source []RootRef) ([]core.RootRef, error) {
-		var coreRootRefList []core.RootRef
+	DataToRefs = func(source []RootRef) ([]core.RootPtr, error) {
+		var coreRootRefList []core.RootPtr
 		if source != nil {
-			coreRootRefList = make([]core.RootRef, len(source))
+			coreRootRefList = make([]core.RootPtr, len(source))
 			for i := 0; i < len(source); i++ {
 				coreRootRef, err := DataToRef(source[i])
 				if err != nil {

@@ -77,7 +77,7 @@ func TestControllerOgenCreatePoolExecution(t *testing.T) {
 		t.Fatalf("CreatePoolExecution() error = %v", err)
 	}
 	if rootPtr == nil || rootPtr.ExecID == "" || rootPtr.ExecRn < 1 {
-		t.Fatalf("CreatePoolExecution() returned invalid rootPtrerence: %#v", rootPtr)
+		t.Fatalf("CreatePoolExecution() returned invalid reference: %#v", rootPtr)
 	}
 	if api.runCalls != 1 {
 		t.Fatalf("Run() calls = %d, want 1", api.runCalls)
@@ -161,7 +161,7 @@ func TestControllerOgenSpawnPoolExecutionUsesDirectOgenConversion(t *testing.T) 
 		t.Fatalf("SpawnPoolExecution() error = %v", err)
 	}
 	if rootPtr == nil || rootPtr.ExecID == "" || rootPtr.ExecRn < 1 {
-		t.Fatalf("SpawnPoolExecution() returned invalid rootPtrerence: %#v", rootPtr)
+		t.Fatalf("SpawnPoolExecution() returned invalid reference: %#v", rootPtr)
 	}
 	if api.spawnCalls != 1 {
 		t.Fatalf("Spawn() calls = %d, want 1", api.spawnCalls)

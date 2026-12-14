@@ -15,18 +15,6 @@ type ExprRec interface {
 	IsExprRec()
 }
 
-var (
-	_ descterm.ExprSpec = CloseRec{}
-	_ descterm.ExprSpec = WaitRec{}
-	_ descterm.ExprSpec = SendRec{}
-	_ descterm.ExprSpec = RecvRec{}
-	_ descterm.ExprSpec = DataRec{}
-	_ descterm.ExprSpec = CaseRec{}
-	_ descterm.ExprSpec = FwdRec{}
-	_ descterm.ExprSpec = LinkRec{}
-)
-
-
 type CloseRec struct {
 	ContChnlPH symbol.ADT
 }

@@ -4,6 +4,6 @@ namespace OrgLang.Pool.Exec;
 
 /** A process execution step carries an execution-scoped expression. */
 model StepSpec {
-  root_ref: Any.Exec.RootRef;
+  exec_ref: Any.Exec.ExecRef;
   pool_expr: Term.ExprSpec;
 }

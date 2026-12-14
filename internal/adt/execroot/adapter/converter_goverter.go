@@ -10,9 +10,9 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 var (
-	DataFromRef  func(execroot.RootPtr) RootRef
-	DataFromRefs func([]execroot.RootPtr) ([]RootRef, error)
-	DataToRef    func(RootRef) (execroot.RootPtr, error)
-	DataToRefs   func([]RootRef) ([]execroot.RootPtr, error)
-	DataToRefMap func(map[uniqsym.ADT]RootRef) (map[uniqsym.ADT]execroot.RootPtr, error)
+	DataFromRootPtr  func(execroot.RootPtr) RootPtr
+	DataFromRootPtrs func([]execroot.RootPtr) ([]RootPtr, error)
+	DataToRootPtr    func(RootPtr) (execroot.RootPtr, error)
+	DataToRootPtrs   func([]RootPtr) ([]execroot.RootPtr, error)
+	DataToRootPtrMap func(map[uniqsym.ADT]RootPtr) (map[uniqsym.ADT]execroot.RootPtr, error)
 )

@@ -4,11 +4,18 @@ package core
 import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/uniqsym"
 )
 
 // RootPtr identifies an execution aggregate by its stable internal identity at a specific OCC revision.
 type RootPtr struct {
 	ExecID identity.ADT
+	ExecRN seqnum.ADT
+}
+
+// RootRef identifies an execution by qualified name and expected OCC revision.
+type RootRef struct {
+	ExecQN uniqsym.ADT
 	ExecRN seqnum.ADT
 }
 

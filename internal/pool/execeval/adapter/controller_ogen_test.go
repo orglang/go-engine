@@ -19,13 +19,13 @@ type poolExecutionAPISpy struct {
 	takeCalls  int
 	spawnCalls int
 	listCalls  int
-	listRefs   []execroot.RootRef
+	listRefs   []execroot.RootPtr
 	runSpec    execeval.EvalSpec
 	takeSpec   execstep.StepSpec
 	spawnSpec  execstep.StepSpec
 }
 
-func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (execroot.RootRef, error) {
+func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (execroot.RootPtr, error) {
 	s.runCalls++
 	s.runSpec = spec
 	return execroot.New(), nil
@@ -37,13 +37,13 @@ func (s *poolExecutionAPISpy) Take(_ context.Context, spec execstep.StepSpec) er
 	return nil
 }
 
-func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execstep.StepSpec) (execroot.RootRef, error) {
+func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execstep.StepSpec) (execroot.RootPtr, error) {
 	s.spawnCalls++
 	s.spawnSpec = spec
 	return execroot.New(), nil
 }
 
-func (s *poolExecutionAPISpy) ListExecutions(_ context.Context, termID identity.ADT) ([]execroot.RootRef, error) {
+func (s *poolExecutionAPISpy) ListExecutions(_ context.Context, termID identity.ADT) ([]execroot.RootPtr, error) {
 	s.listCalls++
 	return s.listRefs, nil
 }
@@ -191,7 +191,7 @@ func TestControllerOgenListPoolExecutions(t *testing.T) {
 	execID := identity.New()
 	termID := identity.New()
 	api := &poolExecutionAPISpy{
-		listRefs: []execroot.RootRef{{ExecID: execID, ExecRN: 7}},
+		listRefs: []execroot.RootPtr{{ExecID: execID, ExecRN: 7}},
 	}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	handler := newControllerOgen(api, logger)

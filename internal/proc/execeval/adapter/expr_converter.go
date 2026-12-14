@@ -72,7 +72,7 @@ func DataFromExprRec(r commact.ExprRec) (ExprRec, error) {
 			if err != nil {
 				return ExprRec{}, err
 			}
-			matches[i] = MatchRec{PatExpr: string(match.PatExpr), ContES: dto}
+			matches[i] = MatchRec{PatExpr: string(match.PatExpr), PatExprCK: int64(match.PatExprCK), ContES: dto}
 		}
 		return ExprRec{
 			K: CaseExpr,
@@ -178,7 +178,7 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 		if err != nil {
 			return nil, err
 		}
-		matches := make([]commact.MatchSpec, len(dto.Case.MatchExprs))
+		matches := make([]commact.MatchRec, len(dto.Case.MatchExprs))
 		for i, match := range dto.Case.MatchExprs {
 			cont, err := dataToExprSpec(match.ContES)
 			if err != nil {
@@ -188,7 +188,7 @@ func DataToExprRec(dto ExprRec) (commact.ExprRec, error) {
 			if err != nil {
 				return nil, err
 			}
-			matches[i] = commact.MatchSpec{PatExpr: label, ContExpr: cont}
+			matches[i] = commact.MatchRec{PatExpr: label, PatExprCK: contkey.ADT(match.PatExprCK), ContExpr: cont}
 		}
 		return commact.CaseRec{CommChnlPH: x, ContChnlID: contID, MatchExprs: matches}, nil
 	case FwdExpr:
@@ -255,8 +255,9 @@ func dataFromExprSpec(s commact.ExprSpec) (ExprSpec, error) {
 			K: DataExpr,
 			Data: &DataSpec{
 				X:        symbol.ConvertToString(spec.CommChnlPH),
-				DataExpr: symbol.ConvertToString(spec.DataExpr),
-				ContES:   cont,
+				DataExpr:   symbol.ConvertToString(spec.DataExpr),
+				DataExprCK: int64(spec.DataExprCK),
+				ContES:     cont,
 			},
 		}, nil
 	case commact.CaseSpec:
@@ -343,7 +344,7 @@ func dataToExprSpec(dto ExprSpec) (commact.ExprSpec, error) {
 		if err != nil {
 			return nil, err
 		}
-		return commact.DataSpec{CommChnlPH: x, DataExpr: label, ContExpr: cont}, nil
+		return commact.DataSpec{CommChnlPH: x, DataExpr: label, DataExprCK: contkey.ADT(dto.Data.DataExprCK), ContExpr: cont}, nil
 	case CaseExpr:
 		x, err := symbol.ConvertFromString(dto.Case.X)
 		if err != nil {

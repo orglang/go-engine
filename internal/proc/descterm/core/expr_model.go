@@ -8,7 +8,6 @@ import (
 )
 
 type ExprSpec interface {
-	exprSpec()
 	Via() symbol.ADT
 }
 

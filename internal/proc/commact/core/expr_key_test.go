@@ -130,7 +130,7 @@ func TestInlineExpressionContentKeysAreTyped(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if dataKey == patternKey {
-		t.Fatal("data and pattern values with identical text must have distinct content keys")
+	if dataKey != patternKey {
+		t.Fatal("identical symbol values must have the same content key for data and patterns")
 	}
 }

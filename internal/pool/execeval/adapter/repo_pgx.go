@@ -47,7 +47,7 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	return nil
 }
 
-func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootRef) (execeval.EvalSnap2, error) {
+func (dao *daoPgx) GetSnapByRef(ctx context.Context, conn tx.Conn, ref execroot.RootPtr) (execeval.EvalSnap2, error) {
 	refAttr := slog.Any("ref", ref)
 	rows, err := conn.Pgx.Query(ctx, selectSnapByRef,
 		execrootadapter.DataFromRef(ref).ExecID,
@@ -109,7 +109,7 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 	return DataToSnapMap(dtos)
 }
 
-func (dao *daoPgx) ListRefsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootRef, error) {
+func (dao *daoPgx) ListRefsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootPtr, error) {
 	rows, err := conn.Pgx.Query(ctx, selectExecRefsByTermID, termID.String())
 	if err != nil {
 		dao.log.ErrorContext(ctx, "execution reference query failed", slog.Any("term_id", termID), slog.Any("error", err))
@@ -123,13 +123,13 @@ func (dao *daoPgx) ListRefsByTermID(ctx context.Context, conn tx.Conn, termID id
 		return nil, err
 	}
 
-	refs := make([]execroot.RootRef, 0, len(dtos))
+	refs := make([]execroot.RootPtr, 0, len(dtos))
 	for _, dto := range dtos {
 		execID, convertErr := identity.ConvertFromString(dto.ExecID)
 		if convertErr != nil {
 			return nil, convertErr
 		}
-		refs = append(refs, execroot.RootRef{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
+		refs = append(refs, execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
 	}
 	return refs, nil
 }

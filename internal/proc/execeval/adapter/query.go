@@ -18,6 +18,10 @@ WHERE exec_id = $1
   AND exec_rn = $2
 `
 	insertExecEval = `
+WITH root AS (
+    INSERT INTO proc_exec_roots (exec_id, exec_rn)
+    VALUES ($1, $2)
+)
 INSERT INTO proc_exec_evals (exec_id, exec_rn, liab_mode)
 VALUES ($1, $2, $3)
 	`
@@ -39,10 +43,16 @@ INSERT INTO proc_linear_vars (exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_
 VALUES ($1, $2, $3, $4, $5, $6, $7)
 	`
 	updateExec = `
-UPDATE proc_exec_evals
-SET exec_rn = @exec_rn + 1
-WHERE exec_id = @exec_id
-    AND exec_rn = @exec_rn
+WITH touched AS (
+    UPDATE proc_exec_roots
+    SET exec_rn = exec_rn + 1
+    WHERE exec_id = @exec_id AND exec_rn = @exec_rn
+    RETURNING exec_id, exec_rn
+)
+UPDATE proc_exec_evals AS eval
+SET exec_rn = touched.exec_rn
+FROM touched
+WHERE eval.exec_id = touched.exec_id
 	`
 	selectSnapByRootPtr = `
 SELECT

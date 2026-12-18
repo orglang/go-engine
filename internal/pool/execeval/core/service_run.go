@@ -112,6 +112,9 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 		})
 	}
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		if err = s.execRootRepo.AddRec(txCtx, conn, execroot.RootRec{RootPtr: newEval.RootPtr}); err != nil {
+			return err
+		}
 		err = s.execEvalRepo.AddRec(txCtx, conn, newEval)
 		if err != nil {
 			return err

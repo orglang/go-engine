@@ -58,7 +58,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 		s.log.Error("creation failed", specAttr)
 		return execroot.RootPtr{}, getErr2
 	}
-	newEval := EvalRec{RootPtr: execroot.New(), TermQN: spec.TermQN, LiabMode: execvar.StructMode}
+	newEval := EvalRec{EvalID: identity.New(), RootPtr: execroot.New(), TermQN: spec.TermQN, LiabMode: execvar.StructMode}
 	// Reserve the provider-side communication identity in its liability variable.
 	// The Communication record itself is created when a client execution attaches.
 	newCommID := identity.New()

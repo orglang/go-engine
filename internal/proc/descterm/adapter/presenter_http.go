@@ -26,14 +26,14 @@ type presenter struct {
 	log      *slog.Logger
 }
 
-type TermRefView struct {
+type TermPtrView struct {
 	TermID identity.ADT `json:"TermID"`
 	DescID identity.ADT `json:"DescID"`
 	DescRN seqnum.ADT   `json:"DescRN"`
 }
 
 type DecSnapView struct {
-	TermRef TermRefView `json:"ref"`
+	TermPtr TermPtrView `json:"ref"`
 }
 
 func newPresenter(api core.API, log *slog.Logger) (*presenter, error) {
@@ -63,7 +63,7 @@ func (p *presenter) GetSnap(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 		return
 	}
-	view := DecSnapView{TermRef: TermRefView{TermID: dec.TermID, DescID: dec.DescID, DescRN: dec.DescRN}}
+	view := DecSnapView{TermPtr: TermPtrView{TermID: dec.TermID, DescID: dec.DescID, DescRN: dec.DescRN}}
 	html, err := p.renderer.Render("view-one", view)
 	if err != nil {
 		p.log.Error("rendering failed", slog.Any("declaration", dec), slog.Any("error", err))

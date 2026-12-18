@@ -30,6 +30,9 @@ func (s *service) Spawn(ctx context.Context, spec execstep.StepSpec) (_ execroot
 			return getErr
 		}
 		newEval.TermQN = term.TermQN
+		if err := s.procExecRootRepo.AddRec(txCtx, conn, execroot.RootRec{RootPtr: newEval.RootPtr}); err != nil {
+			return err
+		}
 		return s.procEvalRepo.AddRec(txCtx, conn, newEval)
 	})
 	if transactErr != nil {

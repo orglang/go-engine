@@ -111,8 +111,9 @@ var Package = do.Package(
 			TermRepo:       termRepo,
 			DecRepo:        decRepo,
 			SigRepo:        sigRepo,
-			ExecRootRepo:   execRootRepo,
-			Transactor:     transactor,
+			ExecRootRepo:     execRootRepo,
+			ProcExecRootRepo: procExecRootRepo,
+			Transactor:       transactor,
 			Logger:         logger,
 		}), nil
 	}),

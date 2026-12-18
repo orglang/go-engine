@@ -56,8 +56,3 @@ func (dao *execRootDaoPgx) TouchRec(ctx context.Context, conn tx.Conn, ptr execr
 	dao.log.Log(ctx, lf.LevelTrace, "execution root revision updated", slog.Any("rootPtr", ptr))
 	return nil
 }
-
-// TouchRootPtr is kept as an alias while existing process mutations migrate to root records.
-func (dao *execRootDaoPgx) TouchRootPtr(ctx context.Context, conn tx.Conn, ptr execroot.RootPtr) error {
-	return dao.TouchRec(ctx, conn, ptr)
-}

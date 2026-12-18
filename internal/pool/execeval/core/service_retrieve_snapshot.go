@@ -48,5 +48,5 @@ func (s *service) retrieveSnap(ctx context.Context, ref execroot.RootPtr) (_ Eva
 	if err != nil {
 		return EvalSnap3{}, err
 	}
-	return EvalSnap3{RootPtr: evalSnap.RootPtr, StructVars: execvar.ConvertRecsToRecMap(evalSnap.StructVars), StructExprs: structExprs, LinearVars: execvar.ConvertRecsToRecMap(evalSnap.LinearVars), LinearExprs: linearExprs}, nil
+	return EvalSnap3{EvalID: evalSnap.EvalID, RootPtr: evalSnap.RootPtr, StructVars: execvar.ConvertRecsToRecMap(evalSnap.StructVars), StructExprs: structExprs, LinearVars: execvar.ConvertRecsToRecMap(evalSnap.LinearVars), LinearExprs: linearExprs}, nil
 }

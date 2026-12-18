@@ -158,16 +158,16 @@ Connection — сущность первого уровня внутри Executi
 |---|---|---|
 | Identity / revision | `DescID` / `DescRN` | `ExecID` / `ExecRN` |
 | OCC | Мутации Type/Term и namespace проверяют ожидаемый `DescRN`; root revision увеличивается один раз на команду | Мутации Execution проверяют ожидаемый `ExecRN`; root revision увеличивается при изменении принадлежащего Execution состояния |
-| Root reference | `RootRef` содержит ID и RN | `RootRef` содержит ID и RN |
+| Root reference | `RootRef` содержит namespace (`DescNS`) и ожидаемую revision (`DescRN`); `RootPtr` содержит внутренний ID (`DescID`) и текущую revision (`DescRN`) | `RootRef` содержит qualified name (`ExecQN`) и ожидаемую revision (`ExecRN`); `RootPtr` содержит внутренний ID (`ExecID`) и текущую revision (`ExecRN`) |
 | Persisted root record | Отдельная запись с ID, RN и namespace; namespace нужен для QN принадлежащих Type/Term | Отдельного root record с дополнительными root-owned атрибутами нет: ID/RN хранятся вместе с Evaluation в записи ExecEval |
-| Repository port | `AddRec`, `GetRec`, `TouchRef` | `TouchRef`; создание root происходит при создании EvalRec |
+| Repository port | `AddRec`, `GetRecByID`, `GetRecByNS`, `TouchRec`, `UpdateNS` | `TouchRef`; создание root происходит при создании EvalRec |
 | Ownership | Один Type и принадлежащие ему Terms; Type/Term имеют собственные identity | Одна Evaluation и принадлежащие ей Variables/Connections |
 | Bounded contexts | Отдельные реализации в `proc` и `pool` | Общий ADT/port, persistence adapters в `proc` и `pool` |
 | Lifecycle | Создание, чтение root record, изменение и Retire Description | Создание вместе с Evaluation, чтение/изменение Evaluation и lifecycle Execution |
 
 Различие `RootRec` / `AddRec` / `GetRec` у Description и отсутствие аналогичных операций у Execution является намеренным на основании текущего владения: Description хранит namespace, необходимый для разрешения QN принадлежащих Type/Term; у Execution нет дополнительного root-owned атрибута, который требовал бы отдельной записи. Его persisted identity/revision уже находится в записи Evaluation. Искусственно вводить пустой `ExecRootRec` или отдельную таблицу Execution root не требуется.
 
-В обоих bounded contexts Description использует один и тот же ADT и repository contract, но отдельные Ent adapters и таблицы (`proc_desc_roots`, `pool_desc_roots`). Execution использует общий `execroot` ADT/port и контекстные adapters, обновляющие соответствующие записи `ExecEval`. Это согласованная симметрия на уровне границ контекстов, а не требование совпадения физической схемы.
+В обоих bounded contexts Description использует один и тот же ADT и repository contract. Внутренние операции адресуют агрегат через `RootPtr`; входящие команды разрешают внешний `RootRef` по namespace и проверяют ожидаемую revision. Persisted `RootRec` связывает внутренний `RootPtr` с namespace. Контексты используют отдельные Ent adapters и таблицы (`proc_desc_roots`, `pool_desc_roots`). Execution использует общий `execroot` ADT/port и контекстные adapters, обновляющие соответствующие записи `ExecEval`. Это согласованная симметрия на уровне границ контекстов, а не требование совпадения физической схемы.
 
 Revision корня — OCC boundary агрегата, а не версия каждого дочернего объекта. Отдельные revisions Type/Term или Evaluation не добавляются этим переименованием. Текущие реализации и persistence adapters должны сохранять описанные выше границы; изменение их lifecycle выходит за scope переименования.
 

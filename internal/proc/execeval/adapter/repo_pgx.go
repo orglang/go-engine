@@ -91,7 +91,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 		if !variable.ExecRN.Valid {
 			return fmt.Errorf("execution variable revision missing for execution %q", variable.ExecID.String)
 		}
-		varReq.Queue(insertLinearVar, variable.ExecID, variable.ExecRN.Int64+1, variable.CommID, variable.ChnlID, variable.ChnlPH, variable.ExprCK, variable.ChnlSide)
+		varReq.Queue(insertLinearVar, variable.EvalID, variable.ExecID, variable.ExecRN.Int64+1, variable.CommID, variable.ChnlID, variable.ChnlPH, variable.ExprCK, variable.ChnlSide)
 	}
 	if varReq.Len() > 0 {
 		varRes := conn.Pgx.SendBatch(ctx, &varReq)

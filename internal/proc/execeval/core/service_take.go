@@ -62,6 +62,7 @@ func (s *service) takeWith(
 		if subscription == nil {
 			// регистрируем подписку закрывателя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
+				EvalID: evalSnap.EvalID,
 				CommID:   commSnap.CommID,
 				RootPtr:  evalSnap.RootPtr,
 				ChnlID:   commChnl.ChnlID,
@@ -137,6 +138,7 @@ func (s *service) takeWith(
 		if subscription == nil {
 			// регистрируем подписку наблюдателя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
+				EvalID: evalSnap.EvalID,
 				CommID:   commSnap.CommID,
 				RootPtr:  evalSnap.RootPtr,
 				ChnlID:   commChnl.ChnlID,
@@ -239,6 +241,7 @@ func (s *service) takeWith(
 		if subscription == nil {
 			// регистрируем подписку отправителя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
+				EvalID: evalSnap.EvalID,
 				CommID:  commSnap.CommID,
 				RootPtr: evalSnap.RootPtr,
 				ChnlID:  commChnl.ChnlID,
@@ -350,6 +353,7 @@ func (s *service) takeWith(
 			})
 			// регистрируем подписку принимателя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
+				EvalID: evalSnap.EvalID,
 				CommID:  commSnap.CommID,
 				RootPtr: evalSnap.RootPtr,
 				ChnlID:  commChnl.ChnlID,
@@ -444,6 +448,7 @@ func (s *service) takeWith(
 			})
 			// регистрируем сообщение решателя
 			commMod.Acts = append(commMod.Acts, commact.PubRec{
+				EvalID: evalSnap.EvalID,
 				CommID:  commSnap.CommID,
 				RootPtr: evalSnap.RootPtr,
 				ChnlID:  commChnl.ChnlID,
@@ -531,6 +536,7 @@ func (s *service) takeWith(
 			newChnlID := identity.New()
 			// регистрируем подписку последователя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
+				EvalID: evalSnap.EvalID,
 				CommID:  commChnl.CommID,
 				RootPtr: commChnl.RootPtr,
 				ChnlID:  commChnl.ChnlID,
@@ -666,6 +672,7 @@ func (s *service) takeWith(
 				})
 				// регистрируем сообщение схлопывающегося
 				commMod.Acts = append(commMod.Acts, commact.PubRec{
+				EvalID: evalSnap.EvalID,
 					CommID:  fwdCommSnap.CommID,
 					RootPtr: evalSnap.RootPtr,
 					ChnlID:  commChnl.ChnlID,
@@ -717,6 +724,7 @@ func (s *service) takeWith(
 			case nil:
 				// регистрируем подписку схлопывающегося
 				commMod.Acts = append(commMod.Acts, commact.SubRec{
+				EvalID: evalSnap.EvalID,
 					CommID:  fwdCommSnap.CommID,
 					RootPtr: commChnl.RootPtr,
 					ChnlID:  commChnl.ChnlID,

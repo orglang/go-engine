@@ -69,7 +69,7 @@ func TestMCPProcDescEditDecodesOgenInputAndCallsUseCase(t *testing.T) {
 	result, err := session.CallTool(ctx, &mcp.CallToolParams{
 		Name: "proc_desc_edit",
 		Arguments: map[string]any{
-			"root_ref": map[string]any{"desc_ns": "org.test", "desc_rn": 0},
+			"desc_ref": map[string]any{"desc_ns": "org.test", "desc_rn": 0},
 			"spec":     map[string]any{"desc_decl": map[string]any{}},
 		},
 	})
@@ -89,7 +89,7 @@ func TestMCPProcDescEditDecodesOgenInputAndCallsUseCase(t *testing.T) {
 	result, err = session.CallTool(ctx, &mcp.CallToolParams{
 		Name: "pool_desc_edit",
 		Arguments: map[string]any{
-			"root_ref": map[string]any{"desc_ns": "org.test", "desc_rn": 2},
+			"desc_ref": map[string]any{"desc_ns": "org.test", "desc_rn": 2},
 			"spec":     map[string]any{"desc_decl": map[string]any{}},
 		},
 	})
@@ -135,7 +135,7 @@ func TestMCPProcDescEditRejectsInvalidRootReference(t *testing.T) {
 	result, err := session.CallTool(ctx, &mcp.CallToolParams{
 		Name: "proc_desc_edit",
 		Arguments: map[string]any{
-			"root_ref": map[string]any{"desc_ns": "org.test", "desc_rn": "not-an-integer"},
+			"desc_ref": map[string]any{"desc_ns": "org.test", "desc_rn": "not-an-integer"},
 			"spec":     map[string]any{},
 		},
 	})
@@ -143,6 +143,6 @@ func TestMCPProcDescEditRejectsInvalidRootReference(t *testing.T) {
 		t.Fatalf("call proc_desc_edit: %v", err)
 	}
 	if !result.IsError {
-		t.Fatal("invalid root_ref.desc_rn was accepted")
+		t.Fatal("invalid desc_ref.desc_rn was accepted")
 	}
 }

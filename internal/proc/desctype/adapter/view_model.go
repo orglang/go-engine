@@ -18,7 +18,7 @@ type DefSpecView struct {
 }
 
 type DefSnapView struct {
-	TypePtr TypePtrView `json:"ref"`
+	TypePtr TypePtrView `json:"ptr"`
 	DefSpec DefSpecView `json:"spec"`
 }
 

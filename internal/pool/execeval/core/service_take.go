@@ -568,6 +568,7 @@ func (s *service) takeStep(
 		case DetachRec:
 			// вяжем продолжение доступопринимателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
+				EvalID: detaching.EvalID,
 				RootPtr:  detaching.RootPtr,
 				CommID:   detaching.CommID,
 				ChnlID:   newChnlID,
@@ -645,6 +646,7 @@ func (s *service) takeStep(
 		case ReleaseRec:
 			// вяжем продолжение доступовозвращателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
+				EvalID: releasing.EvalID,
 				RootPtr:  releasing.RootPtr,
 				CommID:   releasing.CommID,
 				ChnlID:   newChnlID,

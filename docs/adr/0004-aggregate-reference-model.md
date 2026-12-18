@@ -118,28 +118,28 @@ Retire применяется ко всему Description aggregate:
 
 ## 5. Execution aggregate
 
-Execution — отдельный aggregate root в каждом bounded context. Он не входит в Description.
+Execution is a separate aggregate root in each bounded context. It does not belong to Description.
 
-### Identity и Evaluation
+### Identity and ownership
 
-- `ExecID` идентифицирует Execution aggregate и его единственную Evaluation.
-- В одном Execution существует ровно одна Evaluation; отдельный `EvaluationID` не вводится.
-- `ExecRN` — revision Execution aggregate.
-- Variables и channel bindings принадлежат Evaluation и адресуются через `ExecID`.
-- Повторный запуск изменяет состояние той же Evaluation. Несколько Execution, retry history и run history базовой моделью не поддерживаются.
+- `ExecID` is the stable identity of the Execution aggregate; `ExecRN` is its aggregate-level optimistic-concurrency revision.
+- Execution has an explicit persisted root record. Evaluation records do not stand in for the Execution root and do not own its identity or revision.
+- An Execution may own multiple independently identifiable Evaluations. Each Evaluation has a globally unique `EvalID`; its pointer combines that identity with the owning Execution's `RootPtr`.
+- Evaluation state and Variables belong to the Evaluation. Their mutations are guarded by the owning Execution's `ExecRN`; no independent Evaluation revision is introduced.
+- Execution declaration/imports and Exchange declarations are owned by the Execution aggregate.
+- Communication is the domain concept represented by `execcomm` / `CommRec` / `CommMod`. Do not introduce a separate Connection concept.
 
-### Connection
+### Root references and persistence
 
-Connection — сущность первого уровня внутри Execution aggregate, а не отдельный aggregate root и не часть Evaluation.
+- `RootPtr` contains `ExecID` and the current `ExecRN`; it is used to address an Execution internally and carries the expected revision for OCC.
+- A zero-valued `RootPtr` requests creation; the server allocates the identity and initial revision. A non-zero pointer addresses an existing Execution by `ExecID`.
+- `RootRec` persists the stable root identity and current revision. It has no qualified-name or namespace association.
+- The shared `execroot.Repo` supports root creation, retrieval by `ExecID`, and OCC revision touch/update. The `proc` and `pool` bounded contexts provide separate persistence adapters.
+- An Execution mutation advances its root revision once per successful state-changing command. A no-op does not advance it. Changes to Evaluation-owned state do not create an independent Evaluation revision.
 
-- Connection имеет собственный ID.
-- Connection связывает Provider Execution и Client Execution.
-- Connection принадлежит Provider Execution; Client endpoint является внешней ссылкой, а не совладельцем Connection.
-- Ordered Acts принадлежат Connection и являются его записями, а не отдельными сущностями первого уровня.
-- Мутации Connection выполняются через Provider Execution и используют expected revision Provider.
-- У Connection нет независимой optimistic concurrency revision.
-- Изменение только Connection не увеличивает revision Client Execution. Revision Client увеличивается, только если меняется его Evaluation.
-- Изменения, затрагивающие несколько Executions, требуют явно заданной транзакционной стратегии и expected revisions соответствующих агрегатов. Наличие endpoint reference само по себе не означает совместного владения.
+### Communication
+
+Communication links a Provider Evaluation and a Client Evaluation through a Provider-declared Exchange. It is represented by a Communication record, not by an aggregate shared by both endpoint Executions. The Provider and Client endpoint identities are references; they do not imply shared ownership or automatic revision changes in both Executions. Communication availability and association are updated atomically with the Client Execution command that establishes the association.
 
 ## 6. Архитектурные границы
 
@@ -150,26 +150,25 @@ Connection — сущность первого уровня внутри Executi
 - SDK и публичные wire contracts не являются ограничением для целевой внутренней модели.
 - Persistence schema и migration strategy проектируются отдельно и должны обеспечивать описанные identity, uniqueness, atomicity и referential-integrity guarantees.
 
-## 7. Description и Execution как aggregate roots
+## 7. Description and Execution as aggregate roots
 
-Оба корня используют одинаковый принцип identity + revision и optimistic concurrency boundary, но не обязаны иметь одинаковый persisted root record.
+Both aggregate roots use stable identity, a persisted root record, and one aggregate-level optimistic-concurrency revision. Their root records differ only in root-owned attributes and the corresponding lookup operations.
 
-| Аспект | Description | Execution |
+| Aspect | Description | Execution |
 |---|---|---|
 | Identity / revision | `DescID` / `DescRN` | `ExecID` / `ExecRN` |
-| OCC | Мутации Type/Term и namespace проверяют ожидаемый `DescRN`; root revision увеличивается один раз на команду | Мутации Execution проверяют ожидаемый `ExecRN`; root revision увеличивается при изменении принадлежащего Execution состояния |
-| Root reference | `RootRef` содержит namespace (`DescNS`) и ожидаемую revision (`DescRN`); `RootPtr` содержит внутренний ID (`DescID`) и текущую revision (`DescRN`) | `RootRef` содержит qualified name (`ExecQN`) и ожидаемую revision (`ExecRN`); `RootPtr` содержит внутренний ID (`ExecID`) и текущую revision (`ExecRN`) |
-| Persisted root record | Отдельная запись с ID, RN и namespace; namespace нужен для QN принадлежащих Type/Term | Отдельного root record с дополнительными root-owned атрибутами нет: ID/RN хранятся вместе с Evaluation в записи ExecEval |
-| Repository port | `AddRec`, `GetRecByID`, `GetRecByNS`, `TouchRec`, `UpdateNS` | `TouchRef`; создание root происходит при создании EvalRec |
-| Ownership | Один Type и принадлежащие ему Terms; Type/Term имеют собственные identity | Одна Evaluation и принадлежащие ей Variables/Connections |
-| Bounded contexts | Отдельные реализации в `proc` и `pool` | Общий ADT/port, persistence adapters в `proc` и `pool` |
-| Lifecycle | Создание, чтение root record, изменение и Retire Description | Создание вместе с Evaluation, чтение/изменение Evaluation и lifecycle Execution |
+| OCC | Mutations of Type/Term and namespace check expected `DescRN`; root revision advances once per command | Mutations of declaration, Evaluations, Exchanges, and owned state check expected `ExecRN`; root revision advances once per command |
+| Root reference | `RootRef` contains namespace (`DescNS`) and expected revision (`DescRN`); `RootPtr` contains internal ID (`DescID`) and current revision (`DescRN`) | `RootPtr` contains internal ID (`ExecID`) and current revision (`ExecRN`); Execution addressing does not use a qualified name |
+| Persisted root record | Separate record with ID, revision, and namespace association | Separate record with stable ID and revision; no namespace association |
+| Repository port | `AddRec`, `GetRecByID`, `GetRecByNS`, `TouchRec`, `UpdateNS` | `AddRec`, `GetRecByID`, `TouchRec` |
+| Ownership | Type and its Terms; Type/Term retain their own identities | Declaration/imports, zero or more Evaluations, and Exchange declarations; each Evaluation has its own `EvalID` |
+| Bounded contexts | Separate implementations in `proc` and `pool` | Shared ADT/port, separate persistence adapters in `proc` and `pool` |
 
-Различие `RootRec` / `AddRec` / `GetRec` у Description и отсутствие аналогичных операций у Execution является намеренным на основании текущего владения: Description хранит namespace, необходимый для разрешения QN принадлежащих Type/Term; у Execution нет дополнительного root-owned атрибута, который требовал бы отдельной записи. Его persisted identity/revision уже находится в записи Evaluation. Искусственно вводить пустой `ExecRootRec` или отдельную таблицу Execution root не требуется.
+Execution root identity/revision must not be stored only in an Evaluation row: an Execution exists independently of the number of Evaluations it owns, including before any Evaluation is created. Multiple Evaluations may therefore reference one persisted Execution root without duplicating or independently advancing its revision.
 
-В обоих bounded contexts Description использует один и тот же ADT и repository contract. Внутренние операции адресуют агрегат через `RootPtr`; входящие команды разрешают внешний `RootRef` по namespace и проверяют ожидаемую revision. Persisted `RootRec` связывает внутренний `RootPtr` с namespace. Контексты используют отдельные Ent adapters и таблицы (`proc_desc_roots`, `pool_desc_roots`). Execution использует общий `execroot` ADT/port и контекстные adapters, обновляющие соответствующие записи `ExecEval`. Это согласованная симметрия на уровне границ контекстов, а не требование совпадения физической схемы.
+Both bounded contexts use the shared `execroot` ADT and repository contract. Internal operations address the aggregate through `RootPtr`; root creation, retrieval, and OCC revision updates are implemented by context-specific adapters and tables. Execution has no QN or namespace binding: its stable `ExecID` is its identity.
 
-Revision корня — OCC boundary агрегата, а не версия каждого дочернего объекта. Отдельные revisions Type/Term или Evaluation не добавляются этим переименованием. Текущие реализации и persistence adapters должны сохранять описанные выше границы; изменение их lifecycle выходит за scope переименования.
+A root revision is the OCC boundary of the aggregate, not a version of each child object. Separate Evaluation revisions are not introduced. Persistence adapters must preserve the same aggregate boundary even where `proc` and `pool` have different Evaluation and Variable persistence models.
 
 ## 8. Отложенные вопросы
 

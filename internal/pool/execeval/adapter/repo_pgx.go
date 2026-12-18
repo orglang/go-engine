@@ -73,6 +73,8 @@ func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execr
 		dao.log.Error("model conversion failed", rootPtrAttr)
 		return execeval.EvalSnap2{}, err
 	}
+	rec.EvalID, err = identity.ConvertFromString(dto.EvalID)
+	if err != nil { return execeval.EvalSnap2{}, err }
 	dao.log.Log(ctx, lf.LevelTrace, "getting succeed", slog.Any("dto", dto))
 	return rec, nil
 }

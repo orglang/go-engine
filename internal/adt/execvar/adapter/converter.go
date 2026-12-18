@@ -6,7 +6,6 @@ import (
 	contkeyadapter "orglang/go-engine/internal/adt/contkey/adapter"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
-	identity "orglang/go-engine/internal/adt/identity/core"
 	identityadapter "orglang/go-engine/internal/adt/identity/adapter"
 	seqnumadapter "orglang/go-engine/internal/adt/seqnum/adapter"
 	"orglang/go-engine/internal/adt/symbol"
@@ -106,8 +105,10 @@ func DataToStructRec(dto VarRec) (execvar.StructRec, error) {
 	if err != nil {
 		return execvar.StructRec{}, err
 	}
+	evalID, err := identityadapter.ConvertFromNullString(dto.EvalID)
+	if err != nil { return execvar.StructRec{}, err }
 	return execvar.StructRec{
-		EvalID:   mustIdentity(dto.EvalID),
+		EvalID:   evalID,
 		RootPtr:  ref,
 		CommID:   commID,
 		ChnlID:   chnlID,
@@ -134,8 +135,10 @@ func DataToLinearRec(dto VarRec) (execvar.LinearRec, error) {
 	if err != nil {
 		return execvar.LinearRec{}, err
 	}
+	evalID, err := identityadapter.ConvertFromNullString(dto.EvalID)
+	if err != nil { return execvar.LinearRec{}, err }
 	return execvar.LinearRec{
-		EvalID:   mustIdentity(dto.EvalID),
+		EvalID:   evalID,
 		RootPtr:  ref,
 		CommID:   commID,
 		ChnlID:   chnlID,

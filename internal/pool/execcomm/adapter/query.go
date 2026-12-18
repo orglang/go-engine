@@ -22,13 +22,13 @@ WHERE comm_id = $1
 	`
 	insertActRec = `
 INSERT INTO pool_comm_acts
-(comm_id, act_nr, exec_id, exec_rn, chnl_id, kind, expr)
-VALUES ($1, $2, $3, $4, $5, $6, $7)
+(eval_id, comm_id, act_nr, exec_id, exec_rn, chnl_id, kind, expr)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 `
 
 	selectSnap = `
 WITH acts AS (
-    SELECT act.comm_id, act.act_nr, act.exec_id, act.exec_rn, act.chnl_id, act.kind, act.expr
+    SELECT act.eval_id, act.comm_id, act.act_nr, act.exec_id, act.exec_rn, act.chnl_id, act.kind, act.expr
     FROM pool_comm_acts act WHERE act.comm_id = $1
 )
 SELECT conn.comm_id, conn.provider_exec_id, exec.exec_rn AS provider_exec_rn,

@@ -43,8 +43,9 @@ type service struct {
 	termRepo       descterm.TermRepo
 	decRepo        descterm.DecRepo
 	sigRepo        descterm.SigRepo
-	execRootRepo   execroot.Repo
-	transactor     tx.Transactor
+	execRootRepo     execroot.Repo
+	procExecRootRepo execroot.Repo
+	transactor       tx.Transactor
 	log            *slog.Logger
 }
 

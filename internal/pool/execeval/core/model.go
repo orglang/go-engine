@@ -21,9 +21,9 @@ type EvalSpec struct {
 }
 
 type EvalRec struct {
-	EvalID  identity.ADT
-	RootPtr execroot.RootPtr
-	TermQN  uniqsym.ADT
+	EvalID   identity.ADT
+	RootPtr  execroot.RootPtr
+	TermQN   uniqsym.ADT
 	LiabMode execvar.Mode
 }
 

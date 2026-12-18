@@ -83,7 +83,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		// CAS all affected aggregate roots before writing any child state.
 		for _, key := range execKeys {
-			if touchErr := s.execRootRepo.TouchRootPtr(txCtx, conn, execPtrs[key]); touchErr != nil {
+			if touchErr := s.execRootRepo.TouchRec(txCtx, conn, execPtrs[key]); touchErr != nil {
 				return touchErr
 			}
 		}

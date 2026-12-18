@@ -47,7 +47,7 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
 - `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
 - `OrgLang.Any.Exec` — stable execution root pointers (`RootPtr`) and qualified execution references (`RootRef`)
-- `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`)
+- `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`), plus namespace and expected revision (`RootRef`)
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
 - `OrgLang` — action-first operation request/response models such as `CreateProcTermDeclReq`, `EditProcDescReq`, and `ModifyProcTypeDefReq`

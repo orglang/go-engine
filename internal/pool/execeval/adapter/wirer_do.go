@@ -88,6 +88,10 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
+		procExecRootRepo, err := do.InvokeNamed[execroot.Repo](i, "proc-execroot")
+		if err != nil {
+			return nil, err
+		}
 		transactor, err := do.Invoke[tx.Transactor](i)
 		if err != nil {
 			return nil, err

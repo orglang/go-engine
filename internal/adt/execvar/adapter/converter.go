@@ -38,6 +38,7 @@ func DataFromStructRec(rec execvar.StructRec) VarRec {
 
 func DataFromLinearRec(rec execvar.LinearRec) VarRec {
 	return VarRec{
+		EvalID:   identityadapter.ConvertToNullString(rec.EvalID),
 		ExecID:   identityadapter.ConvertToNullString(rec.RootPtr.ExecID),
 		ExecRN:   seqnumadapter.ConvertToNullInt(rec.RootPtr.ExecRN),
 		CommID:   identityadapter.ConvertToNullString(rec.CommID),
@@ -198,13 +199,6 @@ func DataToLinearRecs(dtos []VarRec) ([]execvar.LinearRec, error) {
 		recs[i] = rec
 	}
 	return recs, nil
-}
-
-func mustIdentity(value sql.NullString) identity.ADT {
-	if !value.Valid { return identity.ADT(\"\") }
-	id, err := identityadapter.ConvertFromString(value.String)
-	if err != nil { panic(err) }
-	return id
 }
 
 func dataToRootPtr(dto VarRec) (execroot.RootPtr, error) {

@@ -24,14 +24,8 @@ FROM touched
 WHERE eval.exec_id = touched.exec_id
 `
 	insertExecEval = `
-WITH root AS (
-    INSERT INTO proc_exec_roots (exec_id, exec_rn)
-    VALUES ($1, $2)
-    RETURNING exec_id
-)
 INSERT INTO proc_exec_evals (eval_id, exec_id, exec_rn, liab_mode)
-SELECT $3, root.exec_id, $2, $4
-FROM root
+VALUES ($1, $2, $3, $4)
 	`
 	insertImplBind = `
 INSERT INTO proc_impl_binds (impl_qn, impl_id, kind)

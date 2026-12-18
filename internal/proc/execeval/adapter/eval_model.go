@@ -19,6 +19,7 @@ type EvalMod struct {
 }
 
 type EvalSnap struct {
+	EvalID     string                  `db:"eval_id"`
 	ExecID     string                  `db:"exec_id"`
 	ExecRN     int64                   `db:"exec_rn"`
 	LiabMode   int16                   `db:"liab_mode"`

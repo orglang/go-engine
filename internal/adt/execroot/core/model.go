@@ -1,4 +1,4 @@
-// Package core defines the execution aggregate root reference.
+// Package core defines the execution aggregate root reference and record.
 package core
 
 import (
@@ -11,6 +11,11 @@ import (
 type RootPtr struct {
 	ExecID identity.ADT
 	ExecRN seqnum.ADT
+}
+
+// RootRec persists the stable identity and current revision of an Execution aggregate.
+type RootRec struct {
+	RootPtr
 }
 
 // RootRef identifies an execution by qualified name and expected OCC revision.

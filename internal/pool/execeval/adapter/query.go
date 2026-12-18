@@ -33,9 +33,11 @@ WHERE eval.exec_id = touched.exec_id
 WITH root AS (
     INSERT INTO pool_exec_roots (exec_id, exec_rn)
     VALUES ($1, $2)
+    RETURNING exec_id
 )
 INSERT INTO pool_exec_evals (exec_id, exec_rn, liab_mode)
-VALUES ($1, $2, $3)
+SELECT root.exec_id, $2, $3
+FROM root
 	`
 	insertImplBind = `
 INSERT INTO pool_impl_binds (impl_qn, impl_id, kind)

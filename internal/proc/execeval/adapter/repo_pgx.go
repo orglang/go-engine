@@ -67,11 +67,14 @@ func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execr
 		dao.log.Error("snapshot conversion failed", rootPtrAttr, slog.Any("error", err))
 		return execeval.EvalSnap{}, err
 	}
+	evalID, err := identity.ConvertFromString(dto.EvalID)
+	if err != nil { return execeval.EvalSnap{}, err }
 	execID, err := identity.ConvertFromString(dto.ExecID)
 	if err != nil {
 		return execeval.EvalSnap{}, err
 	}
 	return execeval.EvalSnap{
+		EvalID:     evalID,
 		RootPtr:    execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
 		LinearVars: linearVars,
 	}, nil

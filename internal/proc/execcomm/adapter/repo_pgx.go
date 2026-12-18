@@ -64,7 +64,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod core.CommMod
 			return err
 		}
 		dto.ActNr = int64(mod.ProviderExecRN) + 1
-		if _, err = conn.Pgx.Exec(ctx, insertActRec, dto.CommID, dto.ActNr, dto.ExecID, dto.ExecRN, dto.ChnlID, dto.K, dto.Expr); err != nil {
+		if _, err = conn.Pgx.Exec(ctx, insertActRec, dto.EvalID, dto.CommID, dto.ActNr, dto.ExecID, dto.ExecRN, dto.ChnlID, dto.K, dto.Expr); err != nil {
 			dao.log.Error("Act insertion failed", slog.Any("act", act), slog.Any("error", err))
 			return err
 		}

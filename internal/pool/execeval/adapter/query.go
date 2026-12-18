@@ -1,6 +1,22 @@
 package adapter
 
 const (
+
+	insertExecRoot = `
+INSERT INTO pool_exec_roots (exec_id, exec_rn)
+VALUES ($1, $2)
+`
+	selectExecRootByID = `
+SELECT exec_rn
+FROM pool_exec_roots
+WHERE exec_id = $1
+`
+	touchExecRootRec = `
+UPDATE pool_exec_roots
+SET exec_rn = exec_rn + 1
+WHERE exec_id = $1
+  AND exec_rn = $2
+`
 	touchExecRoot = `
 UPDATE pool_exec_evals
 SET exec_rn = exec_rn + 1

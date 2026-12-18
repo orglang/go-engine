@@ -63,6 +63,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 	// The Communication record itself is created when a client execution attaches.
 	newCommID := identity.New()
 	newLiabVar := execvar.StructRec{
+		EvalID:   newEval.EvalID,
 		RootPtr:  newEval.RootPtr,
 		CommID:   newCommID,
 		ChnlID:   identity.New(),
@@ -101,6 +102,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 			})
 		}
 		newAssetVars = append(newAssetVars, execvar.StructRec{
+			EvalID:   newEval.EvalID,
 			RootPtr:  newEval.RootPtr,
 			CommID:   commID,
 			ChnlID:   chnlID,

@@ -1,8 +1,8 @@
 package ogen
 
-// AnyDescRootRef identifies a Description namespace and carries the caller's
-// expected revision. The source TypeSpec model is Any.Desc.RootRef; ogen does
-// not emit it because it is not reachable from an HTTP operation.
+// AnyDescRootRef is the API input model for identifying a Description by
+// namespace and expected revision. It mirrors Any.Desc.RootRef from TypeSpec;
+// Ogen does not generate it because it is used by the MCP input contract.
 type AnyDescRootRef struct {
 	DescNs AnyUniqsym `json:"desc_ns"`
 	DescRn AnyRevnum  `json:"desc_rn"`

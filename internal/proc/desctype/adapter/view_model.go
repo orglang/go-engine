@@ -7,7 +7,7 @@ import (
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 )
 
-type TypeRefView struct {
+type TypePtrView struct {
 	TypeID identity.ADT `json:"TypeID"`
 	DescID identity.ADT `json:"DescID"`
 	DescRN seqnum.ADT   `json:"DescRN"`
@@ -18,15 +18,15 @@ type DefSpecView struct {
 }
 
 type DefSnapView struct {
-	TypeRef TypeRefView `json:"ref"`
+	TypePtr TypePtrView `json:"ptr"`
 	DefSpec DefSpecView `json:"spec"`
 }
 
 func ViewFromDefSnap(snap desctype.DefSnap) DefSnapView {
 	var view DefSnapView
-	view.TypeRef.TypeID = snap.TypeID
-	view.TypeRef.DescID = snap.DescID
-	view.TypeRef.DescRN = snap.DescRN
+	view.TypePtr.TypeID = snap.TypeID
+	view.TypePtr.DescID = snap.DescID
+	view.TypePtr.DescRN = snap.DescRN
 	view.DefSpec.TypeName = symbol.ConvertToString(snap.TypeQN.Sym())
 	return view
 }

@@ -46,18 +46,18 @@ func TestDescriptionEditInputSchemasAreSelfContained(t *testing.T) {
 
 func TestProcDescEditInputDecodesIntoOgenModels(t *testing.T) {
 	data := []byte(`{
-		"root_ref": {"desc_ns": "org.test", "desc_rn": 0},
+		"desc_ref": {"desc_ns": "org.test", "desc_rn": 0},
 		"spec": {"desc_decl": {}, "desc_def": {"type_specs": []}}
 	}`)
 	var input descInput[ogenapi.EditProcDescReq]
 	if err := json.Unmarshal(data, &input); err != nil {
 		t.Fatalf("decode MCP arguments: %v", err)
 	}
-	if input.RootRef.DescNs != ogenapi.AnyUniqsym("org.test") {
-		t.Fatalf("root_ref.desc_ns = %q", input.RootRef.DescNs)
+	if input.DescRef.DescNs != ogenapi.AnyUniqsym("org.test") {
+		t.Fatalf("desc_ref.desc_ns = %q", input.DescRef.DescNs)
 	}
-	if input.RootRef.DescRn != ogenapi.AnyRevnum(0) {
-		t.Fatalf("root_ref.desc_rn = %d", input.RootRef.DescRn)
+	if input.DescRef.DescRn != ogenapi.AnyRevnum(0) {
+		t.Fatalf("desc_ref.desc_rn = %d", input.DescRef.DescRn)
 	}
 	if !input.Spec.DescDecl.IsSet() {
 		t.Fatal("spec.desc_decl was not preserved as set")
@@ -72,15 +72,15 @@ func TestProcDescEditInputDecodesIntoOgenModels(t *testing.T) {
 
 func TestPoolDescEditInputDecodesIntoOgenModels(t *testing.T) {
 	data := []byte(`{
-		"root_ref": {"desc_ns": "org.test", "desc_rn": 2},
+		"desc_ref": {"desc_ns": "org.test", "desc_rn": 2},
 		"spec": {"desc_decl": {"imp_vars": []}}
 	}`)
 	var input descInput[ogenapi.EditPoolDescReq]
 	if err := json.Unmarshal(data, &input); err != nil {
 		t.Fatalf("decode MCP arguments: %v", err)
 	}
-	if input.RootRef.DescRn != ogenapi.AnyRevnum(2) {
-		t.Fatalf("root_ref.desc_rn = %d", input.RootRef.DescRn)
+	if input.DescRef.DescRn != ogenapi.AnyRevnum(2) {
+		t.Fatalf("desc_ref.desc_rn = %d", input.DescRef.DescRn)
 	}
 	if !input.Spec.DescDecl.IsSet() {
 		t.Fatal("spec.desc_decl was not preserved as set")

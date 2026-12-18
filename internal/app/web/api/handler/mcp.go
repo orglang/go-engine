@@ -20,7 +20,7 @@ import (
 )
 
 type descInput[T any] struct {
-	RootRef ogenapi.AnyDescRootRef `json:"root_ref"`
+	DescRef ogenapi.AnyDescRootRef `json:"desc_ref"`
 	Spec    T                      `json:"spec"`
 }
 
@@ -62,8 +62,8 @@ func (h *Handler) procDescEditTool(
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editProcDescriptionAggregate(ctx, &input.Spec, ogenapi.EditProcDescriptionParams{
-		Ns: input.RootRef.DescNs,
-		Rn: input.RootRef.DescRn,
+		Ns: input.DescRef.DescNs,
+		Rn: input.DescRef.DescRn,
 	})
 	if err != nil {
 		diagnostic.RecordError(ctx, err)
@@ -79,8 +79,8 @@ func (h *Handler) poolDescEditTool(
 ) (*mcp.CallToolResult, any, error) {
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editPoolDescriptionAggregate(ctx, &input.Spec, ogenapi.EditPoolDescriptionParams{
-		Ns: input.RootRef.DescNs,
-		Rn: input.RootRef.DescRn,
+		Ns: input.DescRef.DescNs,
+		Rn: input.DescRef.DescRn,
 	})
 	if err != nil {
 		diagnostic.RecordError(ctx, err)
@@ -283,10 +283,10 @@ func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.S
 			"$schema": "https://json-schema.org/draft/2020-12/schema",
 			"type":    "object",
 			"properties": map[string]any{
-				"root_ref": map[string]string{"$ref": "#/$defs/Any.Desc.RootRef"},
+				"desc_ref": map[string]string{"$ref": "#/$defs/Any.Desc.RootRef"},
 				"spec":     map[string]string{"$ref": "#/$defs/" + component},
 			},
-			"required":             []string{"root_ref", "spec"},
+			"required":             []string{"desc_ref", "spec"},
 			"additionalProperties": false,
 			"$defs":                defs,
 		}

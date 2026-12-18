@@ -47,7 +47,7 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
 - `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
 - `OrgLang.Any.Exec` — stable execution root pointers (`RootPtr`) and qualified execution references (`RootRef`)
-- `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`)
+- `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`), plus namespace and expected revision (`RootRef`)
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
 - `OrgLang` — action-first operation request/response models such as `CreateProcTermDeclReq`, `EditProcDescReq`, and `ModifyProcTypeDefReq`
@@ -84,7 +84,7 @@ HTTP adapters map these generated transport models to engine-owned types.
 
 ## Naming
 
-`Any.Exec.RootPtr` identifies an execution aggregate by stable internal ID and revision. `Any.Exec.RootRef` identifies an execution by qualified name and expected revision. Use `RootPtr` when a stable internal identity is available; use `RootRef` when a caller identifies the execution by qualified name. Context-specific execution models remain grouped in their owning `Proc.Exec` and `Pool.Exec` namespaces. The HTTP resource paths use the common
+`Any.Exec.RootPtr` identifies an execution aggregate by stable internal ID and revision. `Any.Exec.RootRef` identifies an execution by qualified name and expected revision. `Any.Desc.RootPtr` identifies a Description aggregate by stable internal ID and revision. `Any.Desc.RootRef` identifies a Description by namespace and expected revision. Use `RootPtr` for internal aggregate operations and responses; use `RootRef` at command boundaries where the caller supplies the qualified name or Description namespace plus expected revision. In serialized data models, the owning Description pointer is named `desc_ptr`; Description edit inputs that identify the target by namespace and expected revision use `desc_ref` (MCP). Type and Term snapshots carry `desc_ptr`, not `desc_ref`. Context-specific execution models remain grouped in their owning `Proc.Exec` and `Pool.Exec` namespaces. The HTTP resource paths use the common
 term `executions` for both processes and pools. Nested collection
 routes return arrays of references; nested `declaration` routes return one
 declaration snapshot.

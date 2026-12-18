@@ -9,8 +9,8 @@ SET
 WHERE comm_id = $1
 	`
 	insertActRec = `
-INSERT INTO proc_comm_acts (comm_id, act_nr, exec_id, exec_rn, chnl_id, kind, expr)
-VALUES ($1, $2, $3, $4, $5, $6, $7)
+INSERT INTO proc_comm_acts (eval_id, comm_id, act_nr, exec_id, exec_rn, chnl_id, kind, expr)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 `
 	selectSnap = `
 WITH acts AS (

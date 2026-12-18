@@ -44,8 +44,9 @@ func (dao *execRootDaoPgx) GetRecByID(ctx context.Context, conn tx.Conn, id iden
 	return execroot.RootRec{RootPtr: execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(row.ExecRN)}}, nil
 }
 
+// TouchRec advances the aggregate root and mirrors its revision to legacy Evaluation rows.
 func (dao *execRootDaoPgx) TouchRec(ctx context.Context, conn tx.Conn, ptr execroot.RootPtr) error {
-	tag, err := conn.Pgx.Exec(ctx, touchExecRootRec, ptr.ExecID.String(), int64(ptr.ExecRN))
+	tag, err := conn.Pgx.Exec(ctx, touchExecRoot, ptr.ExecID.String(), int64(ptr.ExecRN))
 	if err != nil {
 		dao.log.Error("execution root revision update failed", slog.Any("rootPtr", ptr), slog.Any("error", err))
 		return err
@@ -54,17 +55,5 @@ func (dao *execRootDaoPgx) TouchRec(ctx context.Context, conn tx.Conn, ptr execr
 		return fmt.Errorf("%w: %v", execeval.ErrConcurrentModification, ptr)
 	}
 	dao.log.Log(ctx, lf.LevelTrace, "execution root revision updated", slog.Any("rootPtr", ptr))
-	return nil
-}
-
-// TouchRootPtr preserves the previous Evaluation-backed OCC path until callers migrate.
-func (dao *execRootDaoPgx) TouchRootPtr(ctx context.Context, conn tx.Conn, ptr execroot.RootPtr) error {
-	tag, err := conn.Pgx.Exec(ctx, touchExecRoot, ptr.ExecID.String(), int64(ptr.ExecRN))
-	if err != nil {
-		return err
-	}
-	if tag.RowsAffected() == 0 {
-		return fmt.Errorf("%w: %v", execeval.ErrConcurrentModification, ptr)
-	}
 	return nil
 }

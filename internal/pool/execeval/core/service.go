@@ -81,8 +81,9 @@ func NewService(deps ServiceDeps) API {
 		termRepo:       deps.TermRepo,
 		decRepo:        deps.DecRepo,
 		sigRepo:        deps.SigRepo,
-		execRootRepo:   deps.ExecRootRepo,
-		transactor:     deps.Transactor,
+		execRootRepo:     deps.ExecRootRepo,
+		procExecRootRepo: deps.ProcExecRootRepo,
+		transactor:       deps.Transactor,
 		log:            deps.Logger.With(name),
 	}
 }

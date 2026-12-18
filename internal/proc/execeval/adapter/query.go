@@ -58,6 +58,7 @@ WHERE eval.exec_id = touched.exec_id
 	`
 	selectSnapByRootPtr = `
 SELECT
+    exec.eval_id,
     exec.exec_id,
     CASE WHEN $2 = 0 THEN exec.exec_rn ELSE $2 END AS exec_rn,
     exec.liab_mode,

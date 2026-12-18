@@ -12,10 +12,16 @@ FROM proc_exec_roots
 WHERE exec_id = $1
 `
 	touchExecRootRec = `
-UPDATE proc_exec_roots
-SET exec_rn = exec_rn + 1
-WHERE exec_id = $1
-  AND exec_rn = $2
+WITH touched AS (
+    UPDATE proc_exec_roots
+    SET exec_rn = exec_rn + 1
+    WHERE exec_id = $1 AND exec_rn = $2
+    RETURNING exec_id, exec_rn
+)
+UPDATE proc_exec_evals AS eval
+SET exec_rn = touched.exec_rn
+FROM touched
+WHERE eval.exec_id = touched.exec_id
 `
 	insertExecEval = `
 WITH root AS (

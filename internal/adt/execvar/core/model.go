@@ -30,6 +30,7 @@ type VarRec interface {
 }
 
 type LinearRec struct {
+	EvalID   identity.ADT
 	RootPtr  execroot.RootPtr
 	CommID   identity.ADT
 	ChnlID   identity.ADT
@@ -55,6 +56,7 @@ func (r LinearRec) GetChnlPH() symbol.ADT { return r.ChnlPH }
 func (r LinearRec) GetExprCK() contkey.ADT { return r.ExprCK }
 
 type StructRec struct {
+	EvalID   identity.ADT
 	RootPtr  execroot.RootPtr
 	CommID   identity.ADT
 	ChnlID   identity.ADT

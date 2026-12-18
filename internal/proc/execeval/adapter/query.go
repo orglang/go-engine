@@ -23,8 +23,8 @@ WITH root AS (
     VALUES ($1, $2)
     RETURNING exec_id
 )
-INSERT INTO proc_exec_evals (exec_id, exec_rn, liab_mode)
-SELECT root.exec_id, $2, $3
+INSERT INTO proc_exec_evals (eval_id, exec_id, exec_rn, liab_mode)
+SELECT $3, root.exec_id, $2, $4
 FROM root
 	`
 	insertImplBind = `

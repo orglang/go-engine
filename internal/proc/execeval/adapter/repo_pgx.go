@@ -30,9 +30,10 @@ func NewDaoPgx(log *slog.Logger) execeval.Repo {
 
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRec) error {
 	dto := DataFromEvalRec(rec)
+	dto.EvalID = rec.EvalID.String()
 	dto.TermQN = uniqsym.ConvertToString(rec.TermQN)
 	rootPtrAttr := slog.Any("rootPtr", rec.RootPtr)
-	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.ExecID, dto.ExecRN, dto.LiabMode)
+	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.ExecID, dto.ExecRN, dto.EvalID, dto.LiabMode)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
 		return err

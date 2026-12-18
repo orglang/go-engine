@@ -41,8 +41,8 @@ WHERE term.bind_id = $1
 ORDER BY exec.exec_id
 	`
 	insertLinearVar = `
-INSERT INTO proc_linear_vars (exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side)
-VALUES ($1, $2, $3, $4, $5, $6, $7)
+INSERT INTO proc_linear_vars (eval_id, exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 	`
 	updateExec = `
 WITH touched AS (

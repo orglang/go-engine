@@ -61,8 +61,9 @@ type ServiceDeps struct {
 	TermRepo       descterm.TermRepo
 	DecRepo        descterm.DecRepo
 	SigRepo        descterm.SigRepo
-	ExecRootRepo   execroot.Repo
-	Transactor     tx.Transactor
+	ExecRootRepo     execroot.Repo
+	ProcExecRootRepo execroot.Repo
+	Transactor       tx.Transactor
 	Logger         *slog.Logger
 }
 

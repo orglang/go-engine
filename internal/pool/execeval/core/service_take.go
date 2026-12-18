@@ -193,7 +193,8 @@ func (s *service) takeStep(
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступополучателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				RootPtr:  acquisition.RootPtr,
+				EvalID: acquisition.EvalID,
+			RootPtr:  acquisition.RootPtr,
 				CommID:   acquisition.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -203,7 +204,8 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступополучателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					RootPtr:  acquisition.RootPtr,
+					EvalID: acquisition.EvalID,
+			RootPtr:  acquisition.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -287,7 +289,8 @@ func (s *service) takeStep(
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступодателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				RootPtr:  acception.RootPtr,
+				EvalID: acception.EvalID,
+			RootPtr:  acception.RootPtr,
 				CommID:   acception.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -297,7 +300,8 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступодателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					RootPtr:  acception.RootPtr,
+					EvalID: acception.EvalID,
+			RootPtr:  acception.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -381,7 +385,8 @@ func (s *service) takeStep(
 		case HireRec:
 			// вяжем продолжение нанимателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				RootPtr:  hiring.RootPtr,
+				EvalID: hiring.EvalID,
+			RootPtr:  hiring.RootPtr,
 				CommID:   hiring.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -391,7 +396,8 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение нанимателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					RootPtr:  hiring.RootPtr,
+					EvalID: hiring.EvalID,
+			RootPtr:  hiring.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -475,7 +481,8 @@ func (s *service) takeStep(
 		case ApplyRec:
 			// вяжем продолжение соискателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				RootPtr:  application.RootPtr,
+				EvalID: application.EvalID,
+			RootPtr:  application.RootPtr,
 				CommID:   application.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -485,7 +492,8 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// запускаем продолжение соискателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					RootPtr:  application.RootPtr,
+					EvalID: application.EvalID,
+			RootPtr:  application.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}

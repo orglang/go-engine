@@ -51,7 +51,7 @@ WITH struct_vars AS (
     SELECT var.eval_id, var.exec_id, var.exec_rn, var.comm_id, var.chnl_id, var.chnl_ph, var.expr_ck, var.side
     FROM pool_linear_vars var WHERE exec_id = $2 AND eval_id = (SELECT eval_id FROM pool_exec_evals WHERE exec_id = $3)
 )
-SELECT exec.exec_id, exec.exec_rn, exec.liab_mode,
+SELECT exec.eval_id, exec.exec_id, exec.exec_rn, exec.liab_mode,
     (SELECT array_agg(row(r.*)) FROM struct_vars r) AS struct_vars,
     (SELECT array_agg(row(r.*)) FROM linear_vars r) AS linear_vars
 FROM pool_exec_evals exec WHERE exec.exec_id = $3

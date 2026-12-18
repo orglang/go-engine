@@ -36,7 +36,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 					variable.EvalID = evalSnap.EvalID
 					evalMod.Vars[i] = variable
 				case execvar.LinearRec:
-					variable.EvalID = evalSnap.LiabVar.GetEvalID()
+					variable.EvalID = evalSnap.EvalID
 					evalMod.Vars[i] = variable
 				}
 			}

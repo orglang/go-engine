@@ -74,6 +74,7 @@ CREATE TABLE pool_exec_roots (
 );
 
 CREATE TABLE pool_exec_evals (
+    eval_id varchar UNIQUE NOT NULL,
     exec_id varchar UNIQUE,
     exec_rn bigint,
     liab_mode smallint
@@ -189,6 +190,7 @@ CREATE TABLE proc_exec_roots (
 );
 
 CREATE TABLE proc_exec_evals (
+    eval_id varchar UNIQUE NOT NULL,
     exec_id varchar UNIQUE,
     exec_rn bigint,
     liab_mode smallint

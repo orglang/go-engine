@@ -18,12 +18,22 @@ WHERE exec_id = $1
   AND exec_rn = $2
 `
 	touchExecRoot = `
-UPDATE pool_exec_evals
-SET exec_rn = exec_rn + 1
-WHERE exec_id = $1
-	AND exec_rn = $2
+WITH touched AS (
+    UPDATE pool_exec_roots
+    SET exec_rn = exec_rn + 1
+    WHERE exec_id = $1 AND exec_rn = $2
+    RETURNING exec_id, exec_rn
+)
+UPDATE pool_exec_evals AS eval
+SET exec_rn = touched.exec_rn
+FROM touched
+WHERE eval.exec_id = touched.exec_id
 	`
 	insertExecEval = `
+WITH root AS (
+    INSERT INTO pool_exec_roots (exec_id, exec_rn)
+    VALUES ($1, $2)
+)
 INSERT INTO pool_exec_evals (exec_id, exec_rn, liab_mode)
 VALUES ($1, $2, $3)
 	`

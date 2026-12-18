@@ -66,9 +66,10 @@ SELECT
         SELECT array_agg(row(latest.*))
         FROM (
             SELECT DISTINCT ON (chnl_ph)
-                exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side
+                eval_id, exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side
             FROM proc_linear_vars
             WHERE exec_id = exec.exec_id
+              AND eval_id = exec.eval_id
               AND exec_rn <= CASE WHEN $2 = 0 THEN exec.exec_rn ELSE $2 END
             ORDER BY chnl_ph, exec_rn DESC
         ) latest

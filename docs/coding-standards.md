@@ -27,7 +27,7 @@ Name files by responsibility:
 
 When a struct embeds another struct, initialize promoted fields directly in the outer composite literal. Do not set the embedded field to a nested struct literal or pass the embedded value as a whole when its fields can be assigned directly.
 
-For example, prefer `Record{RootRef: root, TypeID: id}` over `Record{TypeRef: TypeRef{RootRef: root, TypeID: id}}`. If values come from an existing embedded value, assign each promoted field explicitly (for example, `RootRef: ref.RootRef, TypeID: ref.TypeID`). Apply this consistently in production code and tests; generated files must be changed through their generator.
+For example, prefer `Record{RootRef: root, TypeID: id}` over `Record{TypePtr: TypePtr{RootRef: root, TypeID: id}}`. If values come from an existing embedded value, assign each promoted field explicitly (for example, `RootRef: ref.RootRef, TypeID: ref.TypeID`). Apply this consistently in production code and tests; generated files must be changed through their generator.
 
 ### Adapter packages
 

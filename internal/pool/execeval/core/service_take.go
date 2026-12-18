@@ -28,6 +28,20 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 		return retErr
 	}
 	evalMod, evalEff, commMod, takeErr := s.takeStep(ctx, evalSnap, spec.PoolExpr)
+	if takeErr == nil {
+		for i := range evalMod.Vars {
+			if evalMod.Vars[i].GetRootPtr().ExecID == evalSnap.RootPtr.ExecID {
+				switch variable := evalMod.Vars[i].(type) {
+				case execvar.StructRec:
+					variable.EvalID = evalSnap.LiabVar.(interface{ GetEvalID() identity.ADT }).GetEvalID()
+					evalMod.Vars[i] = variable
+				case execvar.LinearRec:
+					variable.EvalID = evalSnap.LiabVar.(interface{ GetEvalID() identity.ADT }).GetEvalID()
+					evalMod.Vars[i] = variable
+				}
+			}
+		}
+	}
 	if takeErr != nil {
 		s.log.Error("step taking failed", rootPtrAttr)
 		return takeErr

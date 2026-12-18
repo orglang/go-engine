@@ -26,6 +26,7 @@ func DataFromStepRec(r commact.ActRec) ActRec {
 	case commact.SubRec:
 		rootPtr := execrootadapter.DataFromRootPtr(rec.RootPtr)
 		return ActRec{
+			EvalID: identity.ConvertToString(rec.EvalID),
 			CommID: identity.ConvertToString(rec.CommID),
 			ActNr:  int64(rec.ActNr),
 			ExecID: rootPtr.ExecID,
@@ -42,9 +43,15 @@ func DataFromStepRec(r commact.ActRec) ActRec {
 func DataToStepRec(dto ActRec) (commact.ActRec, error) {
 	switch dto.K {
 	case PubKind:
-		return DataToPubRec(dto)
+		rec, err := DataToPubRec(dto)
+		if err != nil { return nil, err }
+		rec.EvalID, err = identity.ConvertFromString(dto.EvalID)
+		return rec, err
 	case SubKind:
-		return DataToSubRec(dto)
+		rec, err := DataToSubRec(dto)
+		if err != nil { return nil, err }
+		rec.EvalID, err = identity.ConvertFromString(dto.EvalID)
+		return rec, err
 	default:
 		panic(fmt.Errorf("act kind unexpected: %v", dto.K))
 	}

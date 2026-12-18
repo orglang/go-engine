@@ -35,11 +35,13 @@ type takeResult struct {
 }
 
 type EvalSnap struct {
+	EvalID     identity.ADT
 	RootPtr    execroot.RootPtr
 	LinearVars []execvar.LinearRec
 }
 
 type EvalVarsSnap struct {
+	EvalID     identity.ADT
 	RootPtr    execroot.RootPtr
 	LinearVars map[symbol.ADT]execvar.LinearRec
 }

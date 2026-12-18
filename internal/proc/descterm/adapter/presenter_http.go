@@ -33,7 +33,7 @@ type TermPtrView struct {
 }
 
 type DecSnapView struct {
-	TermPtr TermPtrView `json:"ref"`
+	TermPtr TermPtrView `json:"ptr"`
 }
 
 func newPresenter(api core.API, log *slog.Logger) (*presenter, error) {

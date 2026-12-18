@@ -283,7 +283,7 @@ func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.S
 			"$schema": "https://json-schema.org/draft/2020-12/schema",
 			"type":    "object",
 			"properties": map[string]any{
-				"desc_ref": map[string]string{"$ref": "#/$defs/Any.Desc.DescRef"},
+				"desc_ref": map[string]string{"$ref": "#/$defs/Any.Desc.RootRef"},
 				"spec":     map[string]string{"$ref": "#/$defs/" + component},
 			},
 			"required":             []string{"desc_ref", "spec"},

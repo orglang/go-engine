@@ -20,7 +20,7 @@ import (
 )
 
 type descInput[T any] struct {
-	DescRef ogenapi.AnyDescDescRef `json:"desc_ref"`
+	DescRef ogenapi.AnyDescRootRef `json:"desc_ref"`
 	Spec    T                      `json:"spec"`
 }
 

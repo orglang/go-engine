@@ -15,6 +15,13 @@ import (
 
 // Package registers the process evaluation repository, service, and Ogen handler.
 var Package = do.Package(
+	do.LazyNamed[execroot.Repo]("proc-execroot", func(i do.Injector) (execroot.Repo, error) {
+		logger, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
+		return NewExecRootDaoPgx(logger), nil
+	}),
 	do.Lazy[core.Repo](func(i do.Injector) (core.Repo, error) {
 		logger, err := do.Invoke[*slog.Logger](i)
 		if err != nil {

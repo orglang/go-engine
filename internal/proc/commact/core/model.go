@@ -15,6 +15,7 @@ type ActRec interface {
 func ChnlID(rec ActRec) identity.ADT { return rec.act() }
 
 type PubRec struct {
+	EvalID  identity.ADT
 	CommID  identity.ADT
 	ActNr   seqnum.ADT
 	RootPtr execroot.RootPtr
@@ -27,6 +28,7 @@ func (r PubRec) GetCommID() identity.ADT { return r.CommID }
 func (r PubRec) GetActNr() seqnum.ADT    { return r.ActNr }
 
 type SubRec struct {
+	EvalID  identity.ADT
 	CommID   identity.ADT
 	ActNr    seqnum.ADT
 	RootPtr  execroot.RootPtr

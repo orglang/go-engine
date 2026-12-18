@@ -6,6 +6,7 @@ import (
 	contkeyadapter "orglang/go-engine/internal/adt/contkey/adapter"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	identityadapter "orglang/go-engine/internal/adt/identity/adapter"
 	seqnumadapter "orglang/go-engine/internal/adt/seqnum/adapter"
 	"orglang/go-engine/internal/adt/symbol"
@@ -25,6 +26,7 @@ func DataFromVarRec(rec execvar.VarRec) VarRec {
 
 func DataFromStructRec(rec execvar.StructRec) VarRec {
 	return VarRec{
+		EvalID:   identityadapter.ConvertToNullString(rec.EvalID),
 		ExecID:   identityadapter.ConvertToNullString(rec.RootPtr.ExecID),
 		ExecRN:   seqnumadapter.ConvertToNullInt(rec.RootPtr.ExecRN),
 		CommID:   identityadapter.ConvertToNullString(rec.CommID),
@@ -105,6 +107,7 @@ func DataToStructRec(dto VarRec) (execvar.StructRec, error) {
 		return execvar.StructRec{}, err
 	}
 	return execvar.StructRec{
+		EvalID:   mustIdentity(dto.EvalID),
 		RootPtr:  ref,
 		CommID:   commID,
 		ChnlID:   chnlID,
@@ -132,6 +135,7 @@ func DataToLinearRec(dto VarRec) (execvar.LinearRec, error) {
 		return execvar.LinearRec{}, err
 	}
 	return execvar.LinearRec{
+		EvalID:   mustIdentity(dto.EvalID),
 		RootPtr:  ref,
 		CommID:   commID,
 		ChnlID:   chnlID,
@@ -191,6 +195,13 @@ func DataToLinearRecs(dtos []VarRec) ([]execvar.LinearRec, error) {
 		recs[i] = rec
 	}
 	return recs, nil
+}
+
+func mustIdentity(value sql.NullString) identity.ADT {
+	if !value.Valid { return identity.ADT(\"\") }
+	id, err := identityadapter.ConvertFromString(value.String)
+	if err != nil { panic(err) }
+	return id
 }
 
 func dataToRootPtr(dto VarRec) (execroot.RootPtr, error) {

@@ -81,6 +81,7 @@ CREATE TABLE pool_exec_evals (
 );
 
 CREATE TABLE pool_exec_vars (
+    eval_id varchar,
     exec_id varchar,
     exec_rn bigint,
     comm_id varchar,
@@ -197,6 +198,7 @@ CREATE TABLE proc_exec_evals (
 );
 
 CREATE TABLE proc_exec_vars (
+    eval_id varchar,
     exec_id varchar,
     exec_rn bigint,
     comm_id varchar,

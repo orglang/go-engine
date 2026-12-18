@@ -108,6 +108,7 @@ CREATE TABLE pool_exec_comms (
 );
 
 CREATE TABLE pool_comm_acts (
+    eval_id varchar NOT NULL,
     comm_id varchar,
     act_nr bigint,
     exec_id varchar,
@@ -225,6 +226,7 @@ CREATE TABLE proc_exec_comms (
 );
 
 CREATE TABLE proc_comm_acts (
+    eval_id varchar NOT NULL,
     comm_id varchar,
     act_nr bigint,
     exec_id varchar,

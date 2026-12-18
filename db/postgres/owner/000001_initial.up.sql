@@ -68,6 +68,11 @@ CREATE TABLE pool_impl_binds (
 
 CREATE INDEX pool_impl_qn_gist_idx ON pool_impl_binds USING GIST (impl_qn);
 
+CREATE TABLE pool_exec_roots (
+    exec_id varchar PRIMARY KEY,
+    exec_rn bigint NOT NULL
+);
+
 CREATE TABLE pool_exec_evals (
     exec_id varchar UNIQUE,
     exec_rn bigint,
@@ -177,6 +182,11 @@ CREATE TABLE proc_impl_binds (
 );
 
 CREATE INDEX proc_impl_qn_gist_idx ON proc_impl_binds USING GIST (impl_qn);
+
+CREATE TABLE proc_exec_roots (
+    exec_id varchar PRIMARY KEY,
+    exec_rn bigint NOT NULL
+);
 
 CREATE TABLE proc_exec_evals (
     exec_id varchar UNIQUE,

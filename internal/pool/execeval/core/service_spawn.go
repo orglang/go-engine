@@ -8,6 +8,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
@@ -22,7 +23,7 @@ func (s *service) Spawn(ctx context.Context, spec execstep.StepSpec) (_ execroot
 
 	rootPtrAttr := slog.Any("ref", spec.RootPtr)
 	s.log.Debug("proc spawning started", rootPtrAttr, slog.Any("expr", spec.PoolExpr))
-	newEval := procexeceval.EvalRec{RootPtr: execroot.New(), LiabMode: execvar.LinearMode}
+	newEval := procexeceval.EvalRec{EvalID: identity.New(), RootPtr: execroot.New(), LiabMode: execvar.LinearMode}
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		term, getErr := s.procTermRepo.GetTermByPtr(txCtx, conn, procdescterm.TermPtr{TermID: spawnSpec.ProcTermID})
 		if getErr != nil {

@@ -33,7 +33,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			if evalMod.Vars[i].GetRootPtr().ExecID == evalSnap.RootPtr.ExecID {
 				switch variable := evalMod.Vars[i].(type) {
 				case execvar.StructRec:
-					variable.EvalID = evalSnap.LiabVar.(interface{ GetEvalID() identity.ADT }).GetEvalID()
+					variable.EvalID = evalSnap.LiabVar.GetEvalID()
 					evalMod.Vars[i] = variable
 				case execvar.LinearRec:
 					variable.EvalID = evalSnap.LiabVar.(interface{ GetEvalID() identity.ADT }).GetEvalID()

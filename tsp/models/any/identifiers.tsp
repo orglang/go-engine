@@ -19,8 +19,6 @@ scalar Uniqsym extends string;
 scalar Identity extends string;
 
 /** API contract scalar for a description or execution aggregate revision. */
-/** API contract scalar for a positive aggregate revision. */
-@minValue(1)
 scalar Revnum extends int64;
 
 /** API contract scalar for a content key. */

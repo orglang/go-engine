@@ -173,7 +173,7 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdExec, err := s.api.CreatePoolExecution(t.Context(), &ogen.AnyEvalSpec{
+	createdExec, err := s.api.CreatePoolEvaluation(t.Context(), &ogen.AnyEvalSpec{
 		TermQn:  ogen.AnyUniqsym(termQN),
 		LiabVar: ogen.AnyEvalVarSpec{CommPh: ogen.AnySymbol(liabPH), TermQn: ogen.AnyUniqsym(execQN)},
 		AssetVars: []ogen.AnyEvalVarSpec{

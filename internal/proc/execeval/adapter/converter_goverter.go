@@ -14,6 +14,7 @@ var (
 	// goverter:ignore TermQN
 	DataToEvalRec func(EvalRec) (execeval.EvalRec, error)
 	// goverter:autoMap RootPtr
+	// goverter:ignore ExecRN
 	// goverter:ignore TermQN
 	DataFromEvalRec func(execeval.EvalRec) EvalRec
 	// goverter:ignore ExecRN

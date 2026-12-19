@@ -22,7 +22,7 @@ import (
 func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) {
 	rootPtrAttr := slog.Any("ref", spec.RootPtr)
 	s.log.Debug("step taking started", rootPtrAttr, slog.Any("expr", spec.PoolExpr))
-	evalSnap, retErr := s.retrieveSnap(ctx, spec.RootPtr)
+	evalSnap, retErr := s.retrieveSnap(ctx, EvalPtr{EvalID: spec.EvalID, RootPtr: spec.RootPtr})
 	if retErr != nil {
 		s.log.Error("step taking failed", rootPtrAttr)
 		return retErr
@@ -186,6 +186,7 @@ func (s *service) takeStep(
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение доступодателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+				EvalID:   evalSnap.EvalID,
 				RootPtr:  evalSnap.RootPtr,
 				PoolExpr: termExpr.ContExpr,
 			})
@@ -195,6 +196,7 @@ func (s *service) takeStep(
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступополучателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
+				EvalID:   acquisition.EvalID,
 				EvalID:   acquisition.EvalID,
 				RootPtr:  acquisition.RootPtr,
 				CommID:   acquisition.CommID,
@@ -206,7 +208,8 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступополучателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					RootPtr:  acquisition.RootPtr,
+					EvalID:   acquisition.EvalID,
+				RootPtr:  acquisition.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -281,6 +284,7 @@ func (s *service) takeStep(
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение доступополучателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+				EvalID:   evalSnap.EvalID,
 				RootPtr:  evalSnap.RootPtr,
 				PoolExpr: termExpr.ContExpr,
 			})
@@ -290,6 +294,7 @@ func (s *service) takeStep(
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступодателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
+				EvalID:   acception.EvalID,
 				EvalID:   acception.EvalID,
 				RootPtr:  acception.RootPtr,
 				CommID:   acception.CommID,
@@ -301,7 +306,8 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступодателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					RootPtr:  acception.RootPtr,
+					EvalID:   acception.EvalID,
+				RootPtr:  acception.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -377,6 +383,7 @@ func (s *service) takeStep(
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение соискателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+				EvalID:   evalSnap.EvalID,
 				RootPtr:  evalSnap.RootPtr,
 				PoolExpr: termExpr.ContExpr,
 			})
@@ -385,6 +392,7 @@ func (s *service) takeStep(
 		case HireRec:
 			// вяжем продолжение нанимателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
+				EvalID:   hiring.EvalID,
 				EvalID:   hiring.EvalID,
 				RootPtr:  hiring.RootPtr,
 				CommID:   hiring.CommID,
@@ -396,7 +404,8 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение нанимателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					RootPtr:  hiring.RootPtr,
+					EvalID:   hiring.EvalID,
+				RootPtr:  hiring.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -472,6 +481,7 @@ func (s *service) takeStep(
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение нанимателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+				EvalID:   evalSnap.EvalID,
 				RootPtr:  evalSnap.RootPtr,
 				PoolExpr: termExpr.ContExpr,
 			})
@@ -480,6 +490,7 @@ func (s *service) takeStep(
 		case ApplyRec:
 			// вяжем продолжение соискателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
+				EvalID:   application.EvalID,
 				EvalID:   application.EvalID,
 				RootPtr:  application.RootPtr,
 				CommID:   application.CommID,
@@ -491,7 +502,8 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// запускаем продолжение соискателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					RootPtr:  application.RootPtr,
+					EvalID:   application.EvalID,
+				RootPtr:  application.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}

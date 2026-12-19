@@ -135,5 +135,5 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 		return EvalPtr{}, transactErr
 	}
 	s.log.Debug("creation succeed", slog.Any("ref", newEval.RootPtr))
-	return EvalPtr{EvalID: newEval.EvalID, RootPtr: newEval.RootPtr}, nil
+	return EvalPtr{EvalID: newEval.EvalID, ExecID: newEval.RootPtr.ExecID, ExecRN: newEval.RootPtr.ExecRN}, nil
 }

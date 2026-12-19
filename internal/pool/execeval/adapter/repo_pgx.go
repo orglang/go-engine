@@ -50,11 +50,7 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 
 func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execroot.RootPtr) (execeval.EvalSnap2, error) {
 	rootPtrAttr := slog.Any("rootPtr", ref)
-	rows, err := conn.Pgx.Query(ctx, selectSnapByRootPtr,
-		execrootadapter.DataFromRootPtr(ref).ExecID,
-		execrootadapter.DataFromRootPtr(ref).ExecID,
-		execrootadapter.DataFromRootPtr(ref).ExecID,
-	)
+	rows, err := conn.Pgx.Query(ctx, selectSnapByRootPtr, execrootadapter.DataFromRootPtr(ref).ExecID)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr, slog.String("sql", selectSnapByRootPtr))
 		return execeval.EvalSnap2{}, err

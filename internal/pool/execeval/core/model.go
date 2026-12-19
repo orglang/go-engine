@@ -32,7 +32,7 @@ type EvalRec struct {
 }
 
 type EvalMod struct {
-	RootPtr execroot.RootPtr
+	ExecPtr execroot.RootPtr
 	Vars    []execvar.VarRec
 }
 

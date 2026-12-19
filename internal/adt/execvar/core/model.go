@@ -32,7 +32,7 @@ type VarRec interface {
 
 type LinearRec struct {
 	EvalID   identity.ADT
-	RootPtr  execroot.RootPtr
+	ExecPtr  execroot.RootPtr
 	CommID   identity.ADT
 	ChnlID   identity.ADT
 	ChnlPH   symbol.ADT
@@ -48,7 +48,7 @@ type LinearRec struct {
 
 func (r LinearRec) GetEvalID() identity.ADT { return r.EvalID }
 
-func (r LinearRec) GetRootPtr() execroot.RootPtr { return r.RootPtr }
+func (r LinearRec) GetRootPtr() execroot.RootPtr { return r.ExecPtr }
 
 func (r LinearRec) GetCommID() identity.ADT { return r.CommID }
 
@@ -60,7 +60,7 @@ func (r LinearRec) GetExprCK() contkey.ADT { return r.ExprCK }
 
 type StructRec struct {
 	EvalID   identity.ADT
-	RootPtr  execroot.RootPtr
+	ExecPtr  execroot.RootPtr
 	CommID   identity.ADT
 	ChnlID   identity.ADT
 	ChnlPH   symbol.ADT
@@ -76,7 +76,7 @@ type StructRec struct {
 
 func (r StructRec) GetEvalID() identity.ADT { return r.EvalID }
 
-func (r StructRec) GetRootPtr() execroot.RootPtr { return r.RootPtr }
+func (r StructRec) GetRootPtr() execroot.RootPtr { return r.ExecPtr }
 
 func (r StructRec) GetCommID() identity.ADT { return r.CommID }
 

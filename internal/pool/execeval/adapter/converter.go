@@ -18,7 +18,7 @@ func OgenUniqsymToCore(value ogenapi.AnyUniqsym) (uniqsym.ADT, error) {
 }
 
 func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
-	rootPtr, err := execrootadapter.DataToRootPtr(dto.RootPtr)
+	rootPtr, err := execrootadapter.DataToRootPtr(dto.ExecPtr)
 	if err != nil {
 		return execeval.EvalSnap1{}, err
 	}
@@ -29,13 +29,13 @@ func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 		if err != nil {
 			return execeval.EvalSnap1{}, err
 		}
-		return execeval.EvalSnap1{RootPtr: rootPtr, LiabVar: rec}, nil
+		return execeval.EvalSnap1{ExecPtr: rootPtr, LiabVar: rec}, nil
 	case execvar.LinearMode:
 		rec, err := execvaradapter.DataToLinearRec(*dto.LinearVar)
 		if err != nil {
 			return execeval.EvalSnap1{}, err
 		}
-		return execeval.EvalSnap1{RootPtr: rootPtr, LiabVar: rec}, nil
+		return execeval.EvalSnap1{ExecPtr: rootPtr, LiabVar: rec}, nil
 	default:
 		panic(execvar.ErrUnexpectedVarMode(mode))
 	}

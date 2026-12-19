@@ -21,7 +21,7 @@ func (s *service) Spawn(ctx context.Context, spec execstep.StepSpec) (_ EvalPtr,
 		return EvalPtr{}, fmt.Errorf("spawn expression has unexpected type %T", spec.PoolExpr)
 	}
 
-	rootPtrAttr := slog.Any("ref", spec.RootPtr)
+	rootPtrAttr := slog.Any("ref", spec.ExecPtr)
 	s.log.Debug("proc spawning started", rootPtrAttr, slog.Any("expr", spec.PoolExpr))
 	newEval := procexeceval.EvalRec{EvalID: identity.New(), RootPtr: execroot.New(), LiabMode: execvar.LinearMode}
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {

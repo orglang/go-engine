@@ -15,10 +15,10 @@ var (
 	// goverter:map ExecID ExecID
 	// goverter:map ExecRN ExecRN
 	DataToRootPtr func(ActRec) (execroot.RootPtr, error)
-	// goverter:map . RootPtr
+	// goverter:map . ExecPtr
 	// goverter:map Expr ValExpr
 	DataToPubRec func(ActRec) (commact.PubRec, error)
-	// goverter:map . RootPtr
+	// goverter:map . ExecPtr
 	// goverter:map Expr ContExpr
 	DataToSubRec func(ActRec) (commact.SubRec, error)
 )

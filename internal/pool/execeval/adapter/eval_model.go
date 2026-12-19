@@ -13,7 +13,7 @@ type EvalRec struct {
 }
 
 type EvalSnap1 struct {
-	RootPtr   execrootadapter.RootPtr `db:"sem"`
+	ExecPtr   execrootadapter.RootPtr `db:"sem"`
 	LiabMode  int16                   `db:"exec.liab_mode"`
 	StructVar *execvaradapter.VarRec  `db:"struct_var"`
 	LinearVar *execvaradapter.VarRec  `db:"linear_var"`

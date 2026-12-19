@@ -22,7 +22,7 @@ type PubRec struct {
 	EvalID  identity.ADT
 	CommID  identity.ADT
 	ActNr   seqnum.ADT
-	RootPtr execroot.RootPtr
+	ExecPtr execroot.RootPtr
 	ChnlID  identity.ADT
 	ValExpr ExprRec
 }
@@ -36,7 +36,7 @@ type SubRec struct {
 	EvalID   identity.ADT
 	CommID   identity.ADT
 	ActNr    seqnum.ADT
-	RootPtr  execroot.RootPtr
+	ExecPtr  execroot.RootPtr
 	ChnlID   identity.ADT
 	ContExpr ExprRec
 }

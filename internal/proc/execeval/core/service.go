@@ -53,16 +53,16 @@ func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootPtr) (EvalV
 	}
 	return EvalVarsSnap{
 		EvalID:     rec.EvalID,
-		RootPtr:    rec.RootPtr,
+		ExecPtr:    rec.ExecPtr,
 		LinearVars: execvar.IndexValuesByKey(ChnlPH, rec.LinearVars),
 	}, nil
 }
 func ErrMissingChnl(want symbol.ADT) error { return fmt.Errorf("channel missing in cfg: %v", want) }
 
 func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) {
-	execAttr := slog.Any("proc", spec.RootPtr)
+	execAttr := slog.Any("proc", spec.ExecPtr)
 	s.log.Debug("step taking started", execAttr, slog.Any("expr", spec.ProcExpr))
-	execPtr := spec.RootPtr
+	execPtr := spec.ExecPtr
 	exprSpec := spec.ProcExpr
 	for exprSpec != nil {
 		evalSnap, getErr1 := s.RetrieveSnap(ctx, execPtr)
@@ -147,18 +147,18 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			return e
 		}
 		for i := range result.Mod.LinearVars {
-			if result.Mod.LinearVars[i].RootPtr.ExecID == evalSnap.RootPtr.ExecID {
+			if result.Mod.LinearVars[i].ExecPtr.ExecID == evalSnap.ExecPtr.ExecID {
 				result.Mod.LinearVars[i].EvalID = evalSnap.EvalID
 			}
 		}
 		if len(result.Communication.Acts) > 0 || (result.Communication.OffsetNr != nil && !result.Communication.OffsetNr.IsEmpty()) {
 			providerRootPtr := execroot.RootPtr{ExecID: result.Communication.ProviderExecID, ExecRN: result.Communication.ProviderExecRN}
-			if providerRootPtr.ExecID == evalSnap.RootPtr.ExecID {
-				if providerRootPtr.ExecRN != evalSnap.RootPtr.ExecRN {
-					return fmt.Errorf("provider execution root snapshot changed: expected revision %v, got %v", providerRootPtr.ExecRN, evalSnap.RootPtr.ExecRN)
+			if providerRootPtr.ExecID == evalSnap.ExecPtr.ExecID {
+				if providerRootPtr.ExecRN != evalSnap.ExecPtr.ExecRN {
+					return fmt.Errorf("provider execution root snapshot changed: expected revision %v, got %v", providerRootPtr.ExecRN, evalSnap.ExecPtr.ExecRN)
 				}
 			} else {
-				result.Mod.ExecRootPtrs = append(result.Mod.ExecRootPtrs, providerRootPtr)
+				result.Mod.ExecPtrs = append(result.Mod.ExecPtrs, providerRootPtr)
 			}
 		}
 		err = s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -180,7 +180,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 		}
 		if len(result.Effects.Steps) > 0 {
 			next := result.Effects.Steps[len(result.Effects.Steps)-1]
-			execPtr = next.RootPtr
+			execPtr = next.ExecPtr
 			exprSpec = next.ProcExpr
 		} else {
 			exprSpec = nil

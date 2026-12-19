@@ -83,7 +83,7 @@ func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execr
 }
 
 func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.EvalMod) (err error) {
-	if len(mod.ExecRootPtrs) == 0 {
+	if len(mod.ExecPtrs) == 0 {
 		panic("empty locks")
 	}
 	dto, err := DataFromMod(mod)
@@ -109,12 +109,12 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 		}
 	}
 	execReq := pgx.Batch{}
-	for _, dto := range dto.ExecRootPtrs {
+	for _, dto := range dto.ExecPtrs {
 		execReq.Queue(touchExecRootRec, dto.ExecID, dto.ExecRN)
 	}
 	execRes := conn.Pgx.SendBatch(ctx, &execReq)
 	defer func() { err = errors.Join(err, execRes.Close()) }()
-	for _, dto := range dto.ExecRootPtrs {
+	for _, dto := range dto.ExecPtrs {
 		ct, execErr := execRes.Exec()
 		if execErr != nil {
 			dao.log.Error("execution failed", slog.Any("dto", dto))
@@ -130,7 +130,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 }
 
 func (dao *daoPgx) ListRootPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootPtr, error) {
-	rows, err := conn.Pgx.Query(ctx, selectExecRootPtrsByTermID, termID.String())
+	rows, err := conn.Pgx.Query(ctx, selectExecPtrsByTermID, termID.String())
 	if err != nil {
 		dao.log.ErrorContext(ctx, "execution root pointer query failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err

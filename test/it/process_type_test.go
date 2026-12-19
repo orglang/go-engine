@@ -89,7 +89,6 @@ func createProcessDescription(t *testing.T, client *ogen.Client, descNS string) 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDesc, err := client.EditProcDescription(t.Context(), &ogen.EditProcDescReq{}, ogen.EditProcDescriptionParams{
 		Ns: ogen.AnyUniqsym(descNS),
-		Rn: ogen.AnyRevnum(0),
 	})
 	require.NoError(t, err)
 

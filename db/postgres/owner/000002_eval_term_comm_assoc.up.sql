@@ -14,6 +14,9 @@ JOIN proc_desc_binds AS term ON term.bind_qn = impl.impl_qn AND term.kind = 4
 WHERE impl.impl_id = eval.exec_id;
 ALTER TABLE proc_exec_evals ALTER COLUMN term_id SET NOT NULL;
 
+CREATE INDEX pool_exec_evals_term_id_idx ON pool_exec_evals (term_id);
+CREATE INDEX proc_exec_evals_term_id_idx ON proc_exec_evals (term_id);
+
 ALTER TABLE pool_exec_comms ADD COLUMN provider_eval_id varchar;
 ALTER TABLE pool_exec_comms ADD COLUMN client_eval_id varchar;
 UPDATE pool_exec_comms AS comm

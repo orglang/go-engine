@@ -9,6 +9,7 @@ import (
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
@@ -688,7 +689,7 @@ func (s *service) takeWith(
 				return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
 			case nil:
 				// регистрируем подписку схлопывающегося
-				commMod.Acts = append(commMod.Acts, commact.SubRec{					EvalPtr: execroot.EvalPtr{EvalID: evalSnap.EvalPtr.EvalID, RootPtr: commChnl.EvalPtr.RootPtr},
+				commMod.Acts = append(commMod.Acts, commact.SubRec{					EvalPtr: commChnl.EvalPtr,
 					CommID:  fwdCommSnap.CommID,
 					ChnlID:  commChnl.ChnlID,
 					ContExpr: commact.FwdRec{

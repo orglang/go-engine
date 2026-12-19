@@ -1,6 +1,6 @@
 import "../desc/term/expr.tsp";
-import "../../../any/exec/root.tsp";
-import "../../../any/identifiers.tsp";
+import "../../any/exec/root.tsp";
+import "../../any/identifiers.tsp";
 
 namespace OrgLang.Pool.Exec;
 

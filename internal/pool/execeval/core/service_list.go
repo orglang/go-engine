@@ -9,7 +9,7 @@ import (
 )
 
 func (s *service) ListExecutions(ctx context.Context, termID identity.ADT) ([]execroot.EvalPtr, error) {
-	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) ([]EvalPtr, error) {
+	return tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) ([]execroot.EvalPtr, error) {
 		return s.execEvalRepo.ListEvalPtrsByTermID(txCtx, conn, termID)
 	})
 }

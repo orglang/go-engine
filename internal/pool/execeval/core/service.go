@@ -23,7 +23,7 @@ import (
 type API interface {
 	Run(context.Context, EvalSpec) (execroot.EvalPtr, error)
 	Take(context.Context, execstep.StepSpec) error
-	Spawn(context.Context, execstep.StepSpec) (EvalPtr, error)
+	Spawn(context.Context, execstep.StepSpec) (execroot.EvalPtr, error)
 	ListExecutions(context.Context, identity.ADT) ([]execroot.EvalPtr, error)
 }
 

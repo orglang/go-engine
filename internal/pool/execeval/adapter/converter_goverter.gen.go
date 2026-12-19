@@ -24,8 +24,8 @@ func init() {
 	}
 }
 func init() {
-	OgenEvalSpecToCore = func(source ogen.AnyEvalSpec) (core1.EvalSpec, error) {
-		var coreEvalSpec core1.EvalSpec
+	OgenEvalSpecToCore = func(source ogen.AnyEvalSpec) (core1.OldEvalSpec, error) {
+		var coreEvalSpec core1.OldEvalSpec
 		uniqsymADT, err := OgenUniqsymToCore(source.TermQn)
 		if err != nil {
 			return coreEvalSpec, err

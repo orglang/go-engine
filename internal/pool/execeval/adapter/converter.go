@@ -67,8 +67,8 @@ func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
 func DataFromEvalRec(rec execeval.EvalRec) EvalRec {
 	return EvalRec{
 		EvalID:   identity.ConvertToString(rec.EvalPtr.EvalID),
-		ExecID:   identity.ConvertToString(rec.EvalPtr.RootPtr.ExecID),
-		ExecRN:   int64(rec.EvalPtr.RootPtr.ExecRN),
+		ExecID:   identity.ConvertToString(rec.EvalPtr.ExecID),
+		ExecRN:   int64(rec.EvalPtr.ExecRN),
 		TermQN:   uniqsym.ConvertToString(rec.TermQN),
 		LiabMode: int16(rec.LiabMode),
 	}
@@ -105,8 +105,8 @@ func DataToEvalSnap2(dto EvalSnap2) (execeval.EvalSnap2, error) {
 func DataFromEvalSnap2(rec execeval.EvalSnap2) EvalSnap2 {
 	return EvalSnap2{
 		EvalID:     identity.ConvertToString(rec.EvalPtr.EvalID),
-		ExecID:     identity.ConvertToString(rec.EvalPtr.RootPtr.ExecID),
-		ExecRN:     int64(rec.EvalPtr.RootPtr.ExecRN),
+		ExecID:     identity.ConvertToString(rec.EvalPtr.ExecID),
+		ExecRN:     int64(rec.EvalPtr.ExecRN),
 		LiabMode:   int16(rec.LiabMode),
 		StructVars: execvaradapter.DataFromStructRecs(rec.StructVars),
 		LinearVars: execvaradapter.DataFromLinearRecs(rec.LinearVars),

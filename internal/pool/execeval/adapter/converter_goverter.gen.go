@@ -4,11 +4,7 @@
 package adapter
 
 import (
-	core3 "orglang/go-engine/internal/adt/execroot/core"
-	adapter "orglang/go-engine/internal/adt/execvar/adapter"
 	core "orglang/go-engine/internal/adt/execvar/core"
-	core2 "orglang/go-engine/internal/adt/identity/core"
-	core4 "orglang/go-engine/internal/adt/seqnum/core"
 	symbol "orglang/go-engine/internal/adt/symbol"
 	uniqsym "orglang/go-engine/internal/adt/uniqsym"
 	ogen "orglang/go-engine/internal/app/web/api/ogen"
@@ -54,70 +50,6 @@ func init() {
 	}
 }
 func init() {
-	DataFromEvalRec = func(source core1.EvalRec) EvalRec {
-		var adapterEvalRec EvalRec
-		adapterEvalRec.EvalID = core2.ConvertToString(source.EvalPtr.EvalID)
-		adapterEvalRec.ExecID = core2.ConvertToString(source.EvalPtr.RootPtr.ExecID)
-		adapterEvalRec.ExecRN = int64(source.EvalPtr.RootPtr.ExecRN)
-		adapterEvalRec.TermQN = uniqsym.ConvertToString(source.TermQN)
-		adapterEvalRec.LiabMode = int16(source.LiabMode)
-		return adapterEvalRec
-	}
-	DataFromEvalSnap2 = func(source core1.EvalSnap2) EvalSnap2 {
-		var adapterEvalSnap2 EvalSnap2
-		adapterEvalSnap2.EvalID = core2.ConvertToString(source.EvalPtr.EvalID)
-		adapterEvalSnap2.ExecID = core2.ConvertToString(source.EvalPtr.RootPtr.ExecID)
-		adapterEvalSnap2.ExecRN = int64(source.EvalPtr.RootPtr.ExecRN)
-		adapterEvalSnap2.LiabMode = int16(source.LiabMode)
-		adapterEvalSnap2.StructVars = adapter.DataFromStructRecs(source.StructVars)
-		adapterEvalSnap2.LinearVars = adapter.DataFromLinearRecs(source.LinearVars)
-		return adapterEvalSnap2
-	}
-	DataToEvalRec = func(source EvalRec) (core1.EvalRec, error) {
-		var coreEvalRec core1.EvalRec
-		coreADT, err := core2.ConvertFromString(source.EvalID)
-		if err != nil {
-			return coreEvalRec, err
-		}
-		coreEvalRec.EvalPtr.EvalID = coreADT
-		coreRootPtr, err := adapterEvalRecToCoreRootPtr(source)
-		if err != nil {
-			return coreEvalRec, err
-		}
-		coreEvalRec.EvalPtr.RootPtr = coreRootPtr
-		uniqsymADT, err := uniqsym.ConvertFromString(source.TermQN)
-		if err != nil {
-			return coreEvalRec, err
-		}
-		coreEvalRec.TermQN = uniqsymADT
-		coreEvalRec.LiabMode = core.Mode(source.LiabMode)
-		return coreEvalRec, nil
-	}
-	DataToEvalSnap2 = func(source EvalSnap2) (core1.EvalSnap2, error) {
-		var coreEvalSnap2 core1.EvalSnap2
-		coreADT, err := core2.ConvertFromString(source.EvalID)
-		if err != nil {
-			return coreEvalSnap2, err
-		}
-		coreEvalSnap2.EvalPtr.EvalID = coreADT
-		coreRootPtr, err := adapterEvalSnap2ToCoreRootPtr(source)
-		if err != nil {
-			return coreEvalSnap2, err
-		}
-		coreEvalSnap2.EvalPtr.RootPtr = coreRootPtr
-		coreEvalSnap2.LiabMode = core.Mode(source.LiabMode)
-		coreStructRecList, err := adapter.DataToStructRecs(source.StructVars)
-		if err != nil {
-			return coreEvalSnap2, err
-		}
-		coreEvalSnap2.StructVars = coreStructRecList
-		coreLinearRecList, err := adapter.DataToLinearRecs(source.LinearVars)
-		if err != nil {
-			return coreEvalSnap2, err
-		}
-		coreEvalSnap2.LinearVars = coreLinearRecList
-		return coreEvalSnap2, nil
-	}
 	DataToRootPtrMap = func(source map[uniqsym.ADT]EvalSnap2) (map[uniqsym.ADT]core1.EvalSnap2, error) {
 		var mapUniqsymADTCoreEvalSnap2 map[uniqsym.ADT]core1.EvalSnap2
 		if source != nil {
@@ -146,24 +78,4 @@ func init() {
 		}
 		return mapUniqsymADTCoreEvalSnap1, nil
 	}
-}
-func adapterEvalRecToCoreRootPtr(source EvalRec) (core3.RootPtr, error) {
-	var coreRootPtr core3.RootPtr
-	coreADT, err := core2.ConvertFromString(source.ExecID)
-	if err != nil {
-		return coreRootPtr, err
-	}
-	coreRootPtr.ExecID = coreADT
-	coreRootPtr.ExecRN = core4.ADT(source.ExecRN)
-	return coreRootPtr, nil
-}
-func adapterEvalSnap2ToCoreRootPtr(source EvalSnap2) (core3.RootPtr, error) {
-	var coreRootPtr core3.RootPtr
-	coreADT, err := core2.ConvertFromString(source.ExecID)
-	if err != nil {
-		return coreRootPtr, err
-	}
-	coreRootPtr.ExecID = coreADT
-	coreRootPtr.ExecRN = core4.ADT(source.ExecRN)
-	return coreRootPtr, nil
 }

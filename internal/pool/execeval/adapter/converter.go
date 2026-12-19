@@ -1,8 +1,8 @@
 package adapter
 
 import (
-	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
@@ -41,7 +41,6 @@ func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 	}
 }
 
-
 func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
 	evalID, err := identity.ConvertFromString(dto.EvalID)
 	if err != nil {
@@ -57,20 +56,20 @@ func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
 	}
 	return execeval.EvalRec{
 		EvalPtr: execeval.EvalPtr{
-			EvalID: evalID,
+			EvalID:  evalID,
 			RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
 		},
-		TermQN: termQN,
+		TermQN:   termQN,
 		LiabMode: execvar.Mode(dto.LiabMode),
 	}, nil
 }
 
 func DataFromEvalRec(rec execeval.EvalRec) EvalRec {
 	return EvalRec{
-		EvalID: identity.ConvertToString(rec.EvalPtr.EvalID),
-		ExecID: identity.ConvertToString(rec.EvalPtr.RootPtr.ExecID),
-		ExecRN: int64(rec.EvalPtr.RootPtr.ExecRN),
-		TermQN: uniqsym.ConvertToString(rec.TermQN),
+		EvalID:   identity.ConvertToString(rec.EvalPtr.EvalID),
+		ExecID:   identity.ConvertToString(rec.EvalPtr.RootPtr.ExecID),
+		ExecRN:   int64(rec.EvalPtr.RootPtr.ExecRN),
+		TermQN:   uniqsym.ConvertToString(rec.TermQN),
 		LiabMode: int16(rec.LiabMode),
 	}
 }
@@ -94,10 +93,10 @@ func DataToEvalSnap2(dto EvalSnap2) (execeval.EvalSnap2, error) {
 	}
 	return execeval.EvalSnap2{
 		EvalPtr: execeval.EvalPtr{
-			EvalID: evalID,
+			EvalID:  evalID,
 			RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
 		},
-		LiabMode: execvar.Mode(dto.LiabMode),
+		LiabMode:   execvar.Mode(dto.LiabMode),
 		StructVars: structVars,
 		LinearVars: linearVars,
 	}, nil
@@ -105,10 +104,10 @@ func DataToEvalSnap2(dto EvalSnap2) (execeval.EvalSnap2, error) {
 
 func DataFromEvalSnap2(rec execeval.EvalSnap2) EvalSnap2 {
 	return EvalSnap2{
-		EvalID: identity.ConvertToString(rec.EvalPtr.EvalID),
-		ExecID: identity.ConvertToString(rec.EvalPtr.RootPtr.ExecID),
-		ExecRN: int64(rec.EvalPtr.RootPtr.ExecRN),
-		LiabMode: int16(rec.LiabMode),
+		EvalID:     identity.ConvertToString(rec.EvalPtr.EvalID),
+		ExecID:     identity.ConvertToString(rec.EvalPtr.RootPtr.ExecID),
+		ExecRN:     int64(rec.EvalPtr.RootPtr.ExecRN),
+		LiabMode:   int16(rec.LiabMode),
 		StructVars: execvaradapter.DataFromStructRecs(rec.StructVars),
 		LinearVars: execvaradapter.DataFromLinearRecs(rec.LinearVars),
 	}

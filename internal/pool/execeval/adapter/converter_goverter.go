@@ -38,7 +38,6 @@ var (
 // goverter:extend DataToEvalSnap1
 // goverter:extend DataToEvalSnap2
 var (
-
 	DataToRootPtrMap func(map[uniqsym.ADT]EvalSnap2) (map[uniqsym.ADT]execeval.EvalSnap2, error)
 	DataToSnapMap    func(map[uniqsym.ADT]EvalSnap1) (map[uniqsym.ADT]execeval.EvalSnap1, error)
 )

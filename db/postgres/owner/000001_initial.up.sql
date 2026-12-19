@@ -76,10 +76,12 @@ CREATE TABLE pool_exec_roots (
 CREATE TABLE pool_exec_evals (
     eval_id varchar UNIQUE NOT NULL,
     exec_id varchar NOT NULL,
+    term_id varchar NOT NULL,
     liab_mode smallint
 );
 
 CREATE INDEX pool_exec_evals_exec_id_idx ON pool_exec_evals (exec_id);
+CREATE INDEX pool_exec_evals_term_id_idx ON pool_exec_evals (term_id);
 
 CREATE TABLE pool_exec_vars (
     eval_id varchar,
@@ -102,8 +104,10 @@ CREATE TABLE pool_exec_comms (
     comm_id varchar UNIQUE,
     provider_exec_id varchar NOT NULL,
     provider_exec_rn bigint NOT NULL,
+    provider_eval_id varchar NOT NULL,
     client_exec_id varchar NOT NULL,
     client_exec_rn bigint NOT NULL,
+    client_eval_id varchar NOT NULL,
     offset_nr bigint,
     act_nr bigint
 );
@@ -195,10 +199,12 @@ CREATE TABLE proc_exec_roots (
 CREATE TABLE proc_exec_evals (
     eval_id varchar UNIQUE NOT NULL,
     exec_id varchar NOT NULL,
+    term_id varchar NOT NULL,
     liab_mode smallint
 );
 
 CREATE INDEX proc_exec_evals_exec_id_idx ON proc_exec_evals (exec_id);
+CREATE INDEX proc_exec_evals_term_id_idx ON proc_exec_evals (term_id);
 
 CREATE TABLE proc_exec_vars (
     eval_id varchar,

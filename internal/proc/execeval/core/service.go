@@ -146,8 +146,8 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			return e
 		}
 		for i := range result.Mod.LinearVars {
-			if result.Mod.LinearVars[i].ExecPtr.ExecID == evalSnap.EvalPtr.RootPtr.ExecID {
-				result.Mod.LinearVars[i].EvalID = evalSnap.EvalPtr.EvalID
+			if result.Mod.LinearVars[i].EvalPtr.RootPtr.ExecID == evalSnap.EvalPtr.RootPtr.ExecID {
+				result.Mod.LinearVars[i].EvalPtr.EvalID = evalSnap.EvalPtr.EvalID
 			}
 		}
 		if len(result.Communication.Acts) > 0 || (result.Communication.OffsetNr != nil && !result.Communication.OffsetNr.IsEmpty()) {

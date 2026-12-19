@@ -86,7 +86,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 			commID = newCommID
 			chnlID = newLiabVar.ChnlID
 			exprCK = newLiabVar.ExprCK
-			providerRootPtr = newEval.RootPtr
+			providerRootPtr = newEval.EvalPtr.RootPtr
 		} else {
 			commID = assetExec.LiabVar.GetCommID()
 			providerRootPtr = assetExec.RootPtr
@@ -97,13 +97,13 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 			newConns = append(newConns, execcomm.CommRec{
 				CommID:          commID,
 				ProviderRootPtr: providerRootPtr,
-				ClientRootPtr:   newEval.RootPtr,
+				ClientRootPtr:   newEval.EvalPtr.RootPtr,
 				OffsetNr:        seqnum.Zero,
 			})
 		}
 		newAssetVars = append(newAssetVars, execvar.StructRec{
-			EvalID:   newEval.EvalID,
-			RootPtr:  newEval.RootPtr,
+			EvalID:   newEval.EvalPtr.EvalID,
+			RootPtr:  newEval.EvalPtr.RootPtr,
 			CommID:   commID,
 			ChnlID:   chnlID,
 			ChnlPH:   assetVar.ChnlPH,
@@ -112,7 +112,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 		})
 	}
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		if err = s.execRootRepo.AddRec(txCtx, conn, execroot.RootRec{RootPtr: newEval.RootPtr}); err != nil {
+		if err = s.execRootRepo.AddRec(txCtx, conn, execroot.RootRec{RootPtr: newEval.EvalPtr.RootPtr}); err != nil {
 			return err
 		}
 		err = s.execEvalRepo.AddRec(txCtx, conn, newEval)
@@ -134,6 +134,6 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 		s.log.Error("creation failed", specAttr)
 		return EvalPtr{}, transactErr
 	}
-	s.log.Debug("creation succeed", slog.Any("ref", newEval.RootPtr))
-	return EvalPtr{EvalID: newEval.EvalID, ExecID: newEval.RootPtr.ExecID, ExecRN: newEval.RootPtr.ExecRN}, nil
+	s.log.Debug("creation succeed", slog.Any("ref", newEval.EvalPtr.RootPtr))
+	return EvalPtr{EvalID: newEval.EvalPtr.EvalID, ExecID: newEval.EvalPtr.RootPtr.ExecID, ExecRN: newEval.EvalPtr.RootPtr.ExecRN}, nil
 }

@@ -4,7 +4,6 @@
 package adapter
 
 import (
-	core3 "orglang/go-engine/internal/adt/execroot/core"
 	core1 "orglang/go-engine/internal/adt/identity/core"
 	core2 "orglang/go-engine/internal/adt/seqnum/core"
 	core "orglang/go-engine/internal/pool/commact/core"
@@ -36,23 +35,7 @@ func init() {
 		}
 		corePubRec.ValExpr = coreExprRec
 		return corePubRec, nil
-	}
-	DataToEvalPtr = func(source ActRec) (core3.EvalPtr, error) {
-		var coreEvalPtr core3.EvalPtr
-		coreADT0, err := core1.ConvertFromString(source.EvalID)
-		if err != nil {
-			return coreEvalPtr, err
-		}
-		coreEvalPtr.EvalID = coreADT0
-		coreADT, err := core1.ConvertFromString(source.ExecID)
-		if err != nil {
-			return coreEvalPtr, err
-		}
-		coreEvalPtr.RootPtr.ExecID = coreADT
-		coreEvalPtr.RootPtr.ExecRN = core2.ConvertFromInt(source.ExecRN)
-		return coreEvalPtr, nil
-	}
-	DataToSubRec = func(source ActRec) (core.SubRec, error) {
+	}	DataToSubRec = func(source ActRec) (core.SubRec, error) {
 		var coreSubRec core.SubRec
 		coreADT2, err := core1.ConvertFromString(source.CommID)
 		if err != nil {

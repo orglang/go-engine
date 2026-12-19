@@ -48,7 +48,7 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 
 func (dao *daoPgx) GetSnapByEvalPtr(ctx context.Context, conn tx.Conn, ref execeval.EvalPtr) (execeval.EvalSnap2, error) {
 	rootPtrAttr := slog.Any("rootPtr", ref)
-	rows, err := conn.Pgx.Query(ctx, selectSnapByEvalPtr, ref.RootPtr.ExecID.String(), ref.EvalID.String())
+	rows, err := conn.Pgx.Query(ctx, selectSnapByEvalPtr, ref.ExecID.String(), ref.EvalID.String())
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr, slog.String("sql", selectSnapByEvalPtr))
 		return execeval.EvalSnap2{}, err

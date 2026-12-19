@@ -31,13 +31,13 @@ func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 		if err != nil {
 			return execeval.EvalSnap1{}, err
 		}
-		return execeval.EvalSnap1{EvalPtr: execroot.EvalPtr{EvalID: rec.GetEvalID(), RootPtr: rootPtr}, LiabVar: rec}, nil
+		return execeval.EvalSnap1{EvalPtr: execroot.EvalPtr{EvalID: rec.GetEvalPtr().EvalID, RootPtr: rootPtr}, LiabVar: rec}, nil
 	case execvar.LinearMode:
 		rec, err := execvaradapter.DataToLinearRec(*dto.LinearVar)
 		if err != nil {
 			return execeval.EvalSnap1{}, err
 		}
-		return execeval.EvalSnap1{EvalPtr: execroot.EvalPtr{EvalID: rec.GetEvalID(), RootPtr: rootPtr}, LiabVar: rec}, nil
+		return execeval.EvalSnap1{EvalPtr: execroot.EvalPtr{EvalID: rec.GetEvalPtr().EvalID, RootPtr: rootPtr}, LiabVar: rec}, nil
 	default:
 		panic(execvar.ErrUnexpectedVarMode(mode))
 	}
@@ -69,7 +69,7 @@ func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
 func DataFromEvalRec(rec execeval.EvalRec) EvalRec {
 	return EvalRec{
 		EvalID:   identity.ConvertToString(rec.EvalPtr.EvalID),
-		ExecID:   identity.ConvertToString(rec.EvalPtr.ExecID),
+		ExecID:   identity.ConvertToString(rec.EvalPtr.RootPtr.ExecID),
 		TermID:   identity.ConvertToString(rec.TermPtr.TermID),
 		LiabMode: int16(rec.LiabMode),
 	}

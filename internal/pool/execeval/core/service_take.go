@@ -192,7 +192,7 @@ func (s *service) takeStep(
 		case AcquireRec:
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступополучателя
-			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: acquisition.EvalPtr.EvalID, RootPtr: acquisition.EvalPtr.RootPtr},
+			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: acquisition.EvalPtr,
 				CommID:   acquisition.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -284,7 +284,7 @@ func (s *service) takeStep(
 		case AcceptRec:
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступодателя
-			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: acception.EvalPtr.EvalID, RootPtr: acception.EvalPtr.RootPtr},
+			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: acception.EvalPtr,
 				CommID:   acception.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -376,7 +376,7 @@ func (s *service) takeStep(
 		switch exprRec := hiring.ContExpr.(type) {
 		case HireRec:
 			// вяжем продолжение нанимателя
-			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: hiring.EvalPtr.EvalID, RootPtr: hiring.EvalPtr.RootPtr},
+			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: hiring.EvalPtr,
 				CommID:   hiring.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -468,7 +468,7 @@ func (s *service) takeStep(
 		switch exprRec := application.ContExpr.(type) {
 		case ApplyRec:
 			// вяжем продолжение соискателя
-			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: application.EvalPtr.EvalID, RootPtr: application.EvalPtr.RootPtr},
+			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: application.EvalPtr,
 				CommID:   application.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -550,7 +550,7 @@ func (s *service) takeStep(
 		switch exprRec := detaching.ContExpr.(type) {
 		case DetachRec:
 			// вяжем продолжение доступопринимателя
-			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: detaching.EvalPtr.EvalID, RootPtr: detaching.EvalPtr.RootPtr},
+			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: detaching.EvalPtr,
 				CommID:   detaching.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -623,7 +623,7 @@ func (s *service) takeStep(
 		switch exprRec := releasing.ContExpr.(type) {
 		case ReleaseRec:
 			// вяжем продолжение доступовозвращателя
-			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: releasing.EvalPtr.EvalID, RootPtr: releasing.EvalPtr.RootPtr},
+			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{				EvalPtr: releasing.EvalPtr,
 				CommID:   releasing.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,

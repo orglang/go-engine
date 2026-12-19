@@ -1,7 +1,6 @@
 package adapter
 
 import (
-	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 )
 
@@ -13,8 +12,6 @@ var (
 	// goverter:map . EvalPtr | dataToEvalPtr
 	// goverter:map . TermPtr | dataToTermPtr
 	DataToEvalRec func(EvalRec) (execeval.EvalRec, error)
-	// goverter:ignore ExecRN
-	dataToEvalPtr func(EvalRec) (execroot.EvalPtr, error)
 	// goverter:map EvalPtr.EvalID EvalID
 	// goverter:map EvalPtr.RootPtr.ExecID ExecID
 	// goverter:map TermPtr.TermID TermID

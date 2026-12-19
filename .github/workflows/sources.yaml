@@ -51,6 +51,36 @@ jobs:
           install: true
           cache_save_post: true
 
+      - name: Probe Goverter output determinism
+        if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          generated="internal/adt/execroot/adapter/converter_goverter.gen.go"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+
+          cp "$generated" "$tmp/before.go"
+          echo "SHA256 before generation:"
+          sha256sum "$tmp/before.go"
+
+          goverter gen -global 'skipCopySameType' ./...
+          cp "$generated" "$tmp/after-first.go"
+          echo "SHA256 after first generation:"
+          sha256sum "$tmp/after-first.go"
+
+          goverter gen -global 'skipCopySameType' ./...
+          echo "SHA256 after second generation:"
+          sha256sum "$generated"
+
+          echo "::group::Diff: committed file vs first generation"
+          diff -u "$tmp/before.go" "$tmp/after-first.go" || true
+          echo "::endgroup::"
+
+          echo "::group::Diff: first vs second generation"
+          diff -u "$tmp/after-first.go" "$generated" || true
+          echo "::endgroup::"
+
       - name: Run Sources gate
         if: ${{ env.DIAGNOSTIC_LEVEL != 'debug' }}
         run: mise run sources:gate

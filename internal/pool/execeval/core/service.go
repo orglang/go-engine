@@ -21,10 +21,10 @@ import (
 )
 
 type API interface {
-	Run(context.Context, EvalSpec) (EvalPtr, error)
+	Run(context.Context, EvalSpec) (execroot.EvalPtr, error)
 	Take(context.Context, execstep.StepSpec) error
 	Spawn(context.Context, execstep.StepSpec) (EvalPtr, error)
-	ListExecutions(context.Context, identity.ADT) ([]EvalPtr, error)
+	ListExecutions(context.Context, identity.ADT) ([]execroot.EvalPtr, error)
 }
 
 type Broker interface {

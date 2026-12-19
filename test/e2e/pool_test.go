@@ -183,14 +183,14 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	gotExec, err := harness.DecodeJSON[pool.ExecRootPtr](createdExec)
+	gotExec, err := harness.DecodeJSON[ogen.AnyExecEvalPtr](createdExec)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if gotExec.ExecID == "" {
+	if gotExec.EvalID == "" || gotExec.RootPtr.ExecID == "" {
 		t.Fatal("create pool execution: empty exec_id")
 	}
-	wantExec := pool.NewExecRootPtr()
+	wantExec := ogen.AnyExecEvalPtr{}
 	if diff := cmp.Diff(wantExec, gotExec, gotExec.CmpOptions()...); diff != "" {
 		t.Fatalf("create pool execution mismatch (-want +got):\n%s", diff)
 	}
@@ -218,7 +218,7 @@ func (s *suite) waitClose(t *testing.T) {
 	acquireExpr.SetOneOf(acquireSum)
 
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
-		RootPtr:  ogen.AnyExecRootPtr{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
+		RootPtr:  ogen.AnyExecRootPtr{ExecID: ogen.AnyIdentity(gotExec.RootPtr.ExecID), ExecRn: ogen.AnyRevnum(gotExec.RootPtr.ExecRn)},
 		PoolExpr: &acquireExpr,
 	})
 	if err != nil {
@@ -248,7 +248,7 @@ func (s *suite) waitClose(t *testing.T) {
 	acceptExpr.SetOneOf(acceptSum)
 
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
-		RootPtr:  ogen.AnyExecRootPtr{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
+		EvalPtr: ogen.AnyExecEvalPtr{EvalID: gotExec.EvalID, RootPtr: ogen.AnyExecRootPtr{ExecID: gotExec.RootPtr.ExecID, ExecRn: gotExec.RootPtr.ExecRn}},
 		PoolExpr: &acceptExpr,
 	})
 	if err != nil {

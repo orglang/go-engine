@@ -1417,7 +1417,7 @@ func decodeDriveProcessExecutionParams(args [1]string, argsEscaped bool, r *http
 // EditPoolDescriptionParams is parameters of editPoolDescription operation.
 type EditPoolDescriptionParams struct {
 	Ns AnyUniqsym
-	Rn AnyRevnum
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
 }
 
 func unpackEditPoolDescriptionParams(packed middleware.Parameters) (params EditPoolDescriptionParams) {
@@ -1433,7 +1433,9 @@ func unpackEditPoolDescriptionParams(packed middleware.Parameters) (params EditP
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnyRevnum)
+		if v, ok := packed[key]; ok {
+			params.Rn = v.(OptAnyRevnum)
+		}
 	}
 	return params
 }
@@ -1501,38 +1503,50 @@ func decodeEditPoolDescriptionParams(args [0]string, argsEscaped bool, r *http.R
 
 		if err := q.HasParam(cfg); err == nil {
 			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotRnVal int64
+				var paramsDotRnVal AnyRevnum
 				if err := func() error {
-					val, err := d.DecodeValue()
-					if err != nil {
+					var paramsDotRnValVal int64
+					if err := func() error {
+						val, err := d.DecodeValue()
+						if err != nil {
+							return err
+						}
+
+						c, err := conv.ToInt64(val)
+						if err != nil {
+							return err
+						}
+
+						paramsDotRnValVal = c
+						return nil
+					}(); err != nil {
 						return err
 					}
-
-					c, err := conv.ToInt64(val)
-					if err != nil {
-						return err
-					}
-
-					paramsDotRnVal = c
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
 					return nil
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnyRevnum(paramsDotRnVal)
+				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
 				return err
 			}
 			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
 				}
 				return nil
 			}(); err != nil {
 				return err
 			}
-		} else {
-			return err
 		}
 		return nil
 	}(); err != nil {
@@ -1548,7 +1562,7 @@ func decodeEditPoolDescriptionParams(args [0]string, argsEscaped bool, r *http.R
 // EditProcDescriptionParams is parameters of editProcDescription operation.
 type EditProcDescriptionParams struct {
 	Ns AnyUniqsym
-	Rn AnyRevnum
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
 }
 
 func unpackEditProcDescriptionParams(packed middleware.Parameters) (params EditProcDescriptionParams) {
@@ -1564,7 +1578,9 @@ func unpackEditProcDescriptionParams(packed middleware.Parameters) (params EditP
 			Name: "rn",
 			In:   "query",
 		}
-		params.Rn = packed[key].(AnyRevnum)
+		if v, ok := packed[key]; ok {
+			params.Rn = v.(OptAnyRevnum)
+		}
 	}
 	return params
 }
@@ -1632,38 +1648,50 @@ func decodeEditProcDescriptionParams(args [0]string, argsEscaped bool, r *http.R
 
 		if err := q.HasParam(cfg); err == nil {
 			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
-				var paramsDotRnVal int64
+				var paramsDotRnVal AnyRevnum
 				if err := func() error {
-					val, err := d.DecodeValue()
-					if err != nil {
+					var paramsDotRnValVal int64
+					if err := func() error {
+						val, err := d.DecodeValue()
+						if err != nil {
+							return err
+						}
+
+						c, err := conv.ToInt64(val)
+						if err != nil {
+							return err
+						}
+
+						paramsDotRnValVal = c
+						return nil
+					}(); err != nil {
 						return err
 					}
-
-					c, err := conv.ToInt64(val)
-					if err != nil {
-						return err
-					}
-
-					paramsDotRnVal = c
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
 					return nil
 				}(); err != nil {
 					return err
 				}
-				params.Rn = AnyRevnum(paramsDotRnVal)
+				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
 				return err
 			}
 			if err := func() error {
-				if err := params.Rn.Validate(); err != nil {
-					return err
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
 				}
 				return nil
 			}(); err != nil {
 				return err
 			}
-		} else {
-			return err
 		}
 		return nil
 	}(); err != nil {

@@ -12,7 +12,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (TypePtr, error) {
+func (s *service) CreateDec(ctx context.Context, rootPtr descroot.DescPtr, spec typesig.SigSpec) (TypePtr, error) {
 	sigRec, err := typesig.ConvertSpecToRec(spec)
 	if err != nil {
 		return TypePtr{}, err
@@ -30,18 +30,18 @@ func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		if err := s.descRootRepo.TouchRec(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
-		root.RootPtr.DescRN = rootPtr.DescRN.Next()
+		root.DescPtr.DescRN = rootPtr.DescRN.Next()
 		typeQN := descroot.TypeQN(root.DescNS, sigRec.TypeName)
 		typeRec, err := s.typeRepo.GetTypeByQN(txCtx, conn, typeQN)
 		if err != nil {
 			if !errors.Is(err, ErrTypeMissing) {
 				return err
 			}
-			typeRec = TypeRec{RootPtr: root.RootPtr, TypeID: identity.New(), TypeQN: typeQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+			typeRec = TypeRec{RootPtr: root.DescPtr, TypeID: identity.New(), TypeQN: typeQN, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 			if err := s.typeRepo.AddType(txCtx, conn, typeRec); err != nil {
 				return err
 			}
-		} else if typeRec.DescID != root.RootPtr.DescID {
+		} else if typeRec.DescID != root.DescPtr.DescID {
 			return fmt.Errorf("%w: %v belongs to another description", ErrTypeMissing, typeQN)
 		}
 		if !typeRec.SigCK.IsEmpty() {
@@ -50,7 +50,7 @@ func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		if err := s.sigRepo.AddSig(txCtx, conn, sigCK, sigRec); err != nil {
 			return err
 		}
-		createdPtr = TypePtr{RootPtr: root.RootPtr, TypeID: typeRec.TypeID}
+		createdPtr = TypePtr{RootPtr: root.DescPtr, TypeID: typeRec.TypeID}
 		if err := s.decRepo.SaveDec(txCtx, conn, DecRec{RootPtr: createdPtr.RootPtr, TypeID: createdPtr.TypeID, TypeQN: typeQN, SigCK: sigCK}); err != nil {
 			return fmt.Errorf("save Type Declaration: %w", err)
 		}

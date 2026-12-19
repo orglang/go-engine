@@ -20,7 +20,7 @@ type resolveImpVarRepo struct {
 
 func (r resolveImpVarRepo) GetVarByAliasQN(_ context.Context, _ tx.Conn, aliasQN uniqsym.ADT) (impvar.Var, error) {
 	if aliasQN.Equal(r.aliasQN) {
-		return impvar.Var{Rec: impvar.VarRec{ImporteeID: r.importeeRoot.RootPtr.DescID}}, nil
+		return impvar.Var{Rec: impvar.VarRec{ImporteeID: r.importeeRoot.DescPtr.DescID}}, nil
 	}
 	return impvar.Var{}, impvar.ErrDoesNotExist
 }
@@ -54,8 +54,8 @@ func TestResolveDescRoots(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	root := descroot.RootRec{RootPtr: descroot.New(), DescNS: consumerNS}
-	importee := descroot.RootRec{RootPtr: descroot.New(), DescNS: importeeNS}
+	root := descroot.RootRec{DescPtr: descroot.New(), DescNS: consumerNS}
+	importee := descroot.RootRec{DescPtr: descroot.New(), DescNS: importeeNS}
 	aliasQN := consumerNS.New("shared")
 	svc := service{impVarRepo: resolveImpVarRepo{aliasQN: aliasQN, importeeRoot: importee}, descRootRepo: resolveDescRootRepo{root: importee}}
 
@@ -65,11 +65,11 @@ func TestResolveDescRoots(t *testing.T) {
 	if err != nil {
 		t.Fatalf("resolveDescRoots() error = %v", err)
 	}
-	if resolved[localRef].RootPtr.DescID != root.RootPtr.DescID || !resolved[localRef].DescNS.Equal(consumerNS) {
+	if resolved[localRef].RootPtr.DescID != root.DescPtr.DescID || !resolved[localRef].DescNS.Equal(consumerNS) {
 		t.Fatalf("local Description root = %#v", resolved[localRef])
 	}
 
-	if resolved[importedQN].RootPtr.DescID != importee.RootPtr.DescID || !resolved[importedQN].DescNS.Equal(importeeNS) {
+	if resolved[importedQN].RootPtr.DescID != importee.DescPtr.DescID || !resolved[importedQN].DescNS.Equal(importeeNS) {
 		t.Fatalf("imported Description root = %#v", resolved[importedQN])
 	}
 }

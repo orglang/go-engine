@@ -12,7 +12,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec DefSpec) (TermPtr, error) {
+func (s *service) CreateDef(ctx context.Context, rootPtr descroot.DescPtr, spec DefSpec) (TermPtr, error) {
 	exprRec, err := ConvertSpecToRec(spec.TermExpr)
 	if err != nil {
 		return TermPtr{}, err
@@ -24,7 +24,7 @@ func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		if err != nil {
 			return err
 		}
-		if root.RootPtr.DescRN != rootPtr.DescRN {
+		if root.DescPtr.DescRN != rootPtr.DescRN {
 			return descroot.ErrConcurrentModification
 		}
 
@@ -54,7 +54,7 @@ func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		if err := s.descRootRepo.TouchRec(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
-		nextRootPtr := descroot.RootPtr{DescID: rootPtr.DescID, DescRN: rootPtr.DescRN.Next()}
+		nextRootPtr := descroot.DescPtr{DescID: rootPtr.DescID, DescRN: rootPtr.DescRN.Next()}
 		if missing {
 			termRec.RootPtr = nextRootPtr
 			if err := s.termRepo.AddTerm(txCtx, conn, termRec); err != nil {

@@ -12,7 +12,6 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
-	execstep "orglang/go-engine/internal/pool/execstep/core"
 )
 
 type poolExecutionAPISpy struct {
@@ -22,8 +21,8 @@ type poolExecutionAPISpy struct {
 	listCalls  int
 	listRefs   []execroot.EvalPtr
 	runSpec    execeval.EvalSpec
-	takeSpec   execstep.StepSpec
-	spawnSpec  execstep.StepSpec
+	takeSpec   execeval.StepSpec
+	spawnSpec  execeval.StepSpec
 }
 
 func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (execroot.EvalPtr, error) {
@@ -32,13 +31,13 @@ func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (ex
 	return execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: identity.New(), ExecRN: seqnum.ADT(1)}}, nil
 }
 
-func (s *poolExecutionAPISpy) Take(_ context.Context, spec execstep.StepSpec) error {
+func (s *poolExecutionAPISpy) Take(_ context.Context, spec execeval.StepSpec) error {
 	s.takeCalls++
 	s.takeSpec = spec
 	return nil
 }
 
-func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execstep.StepSpec) (execroot.EvalPtr, error) {
+func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execeval.StepSpec) (execroot.EvalPtr, error) {
 	s.spawnCalls++
 	s.spawnSpec = spec
 	return execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: identity.New(), ExecRN: seqnum.ADT(1)}}, nil

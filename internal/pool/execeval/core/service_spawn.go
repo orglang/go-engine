@@ -8,14 +8,13 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	execstep "orglang/go-engine/internal/pool/execstep/core"
-	execvar "orglang/go-engine/internal/pool/execvar/core"
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
 
-func (s *service) Spawn(ctx context.Context, spec execstep.StepSpec) (_ execroot.EvalPtr, err error) {
+func (s *service) Spawn(ctx context.Context, spec StepSpec) (_ execroot.EvalPtr, err error) {
 	spawnSpec, ok := spec.PoolExpr.(SpawnSpec2)
 	if !ok {
 		return execroot.EvalPtr{}, fmt.Errorf("spawn expression has unexpected type %T", spec.PoolExpr)

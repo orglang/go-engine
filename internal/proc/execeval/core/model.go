@@ -9,7 +9,6 @@ import (
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
-	execstep "orglang/go-engine/internal/proc/execstep/core"
 )
 
 type EvalRec struct {
@@ -24,7 +23,7 @@ type EvalMod struct {
 }
 
 type EvalEff struct {
-	Steps []execstep.StepSpec
+	Steps []StepSpec
 }
 
 type takeResult struct {

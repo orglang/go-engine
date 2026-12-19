@@ -8,18 +8,17 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 
 	commact "orglang/go-engine/internal/pool/commact/core"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
-	execstep "orglang/go-engine/internal/pool/execstep/core"
-	execvar "orglang/go-engine/internal/pool/execvar/core"
 	procterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
-func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) {
+func (s *service) Take(ctx context.Context, spec StepSpec) (err error) {
 	rootPtrAttr := slog.Any("ref", spec.ExecPtr)
 	s.log.Debug("step taking started", rootPtrAttr, slog.Any("expr", spec.PoolExpr))
 	evalSnap, retErr := s.retrieveSnap(ctx, execroot.EvalPtr{EvalID: spec.EvalID, RootPtr: spec.ExecPtr})
@@ -182,7 +181,7 @@ func (s *service) takeStep(
 		})
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение доступодателя
-			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+			evalEff.Steps = append(evalEff.Steps, StepSpec{
 				EvalID:   evalSnap.EvalPtr.EvalID,
 				ExecPtr:  evalSnap.EvalPtr.RootPtr,
 				PoolExpr: termExpr.ContExpr,
@@ -201,7 +200,7 @@ func (s *service) takeStep(
 			})
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступополучателя
-				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+				evalEff.Steps = append(evalEff.Steps, StepSpec{
 					EvalID:   acquisition.EvalPtr.EvalID,
 					ExecPtr:  acquisition.EvalPtr.RootPtr,
 					PoolExpr: exprRec.ContExpr,
@@ -274,7 +273,7 @@ func (s *service) takeStep(
 		})
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение доступополучателя
-			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+			evalEff.Steps = append(evalEff.Steps, StepSpec{
 				EvalID:   evalSnap.EvalPtr.EvalID,
 				ExecPtr:  evalSnap.EvalPtr.RootPtr,
 				PoolExpr: termExpr.ContExpr,
@@ -293,7 +292,7 @@ func (s *service) takeStep(
 			})
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступодателя
-				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+				evalEff.Steps = append(evalEff.Steps, StepSpec{
 					EvalID:   acception.EvalPtr.EvalID,
 					ExecPtr:  acception.EvalPtr.RootPtr,
 					PoolExpr: exprRec.ContExpr,
@@ -367,7 +366,7 @@ func (s *service) takeStep(
 		})
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение соискателя
-			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+			evalEff.Steps = append(evalEff.Steps, StepSpec{
 				EvalID:   evalSnap.EvalPtr.EvalID,
 				ExecPtr:  evalSnap.EvalPtr.RootPtr,
 				PoolExpr: termExpr.ContExpr,
@@ -385,7 +384,7 @@ func (s *service) takeStep(
 			})
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение нанимателя
-				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+				evalEff.Steps = append(evalEff.Steps, StepSpec{
 					EvalID:   hiring.EvalPtr.EvalID,
 					ExecPtr:  hiring.EvalPtr.RootPtr,
 					PoolExpr: exprRec.ContExpr,
@@ -459,7 +458,7 @@ func (s *service) takeStep(
 		})
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение нанимателя
-			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+			evalEff.Steps = append(evalEff.Steps, StepSpec{
 				EvalID:   evalSnap.EvalPtr.EvalID,
 				ExecPtr:  evalSnap.EvalPtr.RootPtr,
 				PoolExpr: termExpr.ContExpr,
@@ -477,7 +476,7 @@ func (s *service) takeStep(
 			})
 			if exprRec.ContExpr != nil {
 				// запускаем продолжение соискателя
-				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
+				evalEff.Steps = append(evalEff.Steps, StepSpec{
 					EvalID:   application.EvalPtr.EvalID,
 					ExecPtr:  application.EvalPtr.RootPtr,
 					PoolExpr: exprRec.ContExpr,

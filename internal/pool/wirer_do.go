@@ -17,14 +17,12 @@ import (
 	desctypecore "orglang/go-engine/internal/pool/desctype/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/adapter"
 	execeval "orglang/go-engine/internal/pool/execeval/adapter"
-	execvar "orglang/go-engine/internal/pool/execvar/adapter"
 	impvaradapter "orglang/go-engine/internal/pool/impvar/adapter"
 )
 
 var Package = do.Package(
 	wp.Package,
 	execcomm.Package,
-	execvar.Package,
 	execeval.Package,
 	descterm.Package,
 	desctype.Package,

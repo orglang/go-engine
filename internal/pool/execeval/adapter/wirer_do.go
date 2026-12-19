@@ -13,7 +13,6 @@ import (
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
-	execvar "orglang/go-engine/internal/pool/execvar/core"
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
@@ -27,6 +26,13 @@ var Package = do.Package(
 			return nil, err
 		}
 		return NewDaoPgx(logger), nil
+	}),
+	do.Lazy[execeval.VarRepo](func(i do.Injector) (execeval.VarRepo, error) {
+		logger, err := do.Invoke[*slog.Logger](i)
+		if err != nil {
+			return nil, err
+		}
+		return NewVarDaoPgx(logger), nil
 	}),
 	do.Lazy[execeval.Broker](func(i do.Injector) (execeval.Broker, error) {
 		pool, err := do.Invoke[pond.Pool](i)
@@ -52,7 +58,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		varRepo, err := do.Invoke[execvar.Repo](i)
+		varRepo, err := do.Invoke[execeval.VarRepo](i)
 		if err != nil {
 			return nil, err
 		}

@@ -20,11 +20,10 @@ import (
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
-	execstep "orglang/go-engine/internal/proc/execstep/core"
 )
 
 type API interface {
-	Take(context.Context, execstep.StepSpec) error
+	Take(context.Context, StepSpec) error
 	RetrieveSnap(context.Context, execroot.RootPtr) (EvalVarsSnap, error)
 	ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error)
 }
@@ -58,7 +57,7 @@ func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootPtr) (EvalV
 }
 func ErrMissingChnl(want symbol.ADT) error { return fmt.Errorf("channel missing in cfg: %v", want) }
 
-func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) {
+func (s *service) Take(ctx context.Context, spec StepSpec) (err error) {
 	execAttr := slog.Any("proc", spec.ExecPtr)
 	s.log.Debug("step taking started", execAttr, slog.Any("expr", spec.ProcExpr))
 	execPtr := spec.ExecPtr

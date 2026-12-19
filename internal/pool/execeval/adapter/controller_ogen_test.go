@@ -129,7 +129,7 @@ func TestControllerOgenStepPoolExecutionUsesDirectOgenConversion(t *testing.T) {
 	if api.takeCalls != 1 {
 		t.Fatalf("Take() calls = %d, want 1", api.takeCalls)
 	}
-	if api.takeSpec.RootPtr.ExecID != execID || api.takeSpec.RootPtr.ExecRN != 3 {
+	if api.takeSpec.EvalID.IsEmpty() || api.takeSpec.RootPtr.ExecID != execID || api.takeSpec.RootPtr.ExecRN != 3 {
 		t.Fatalf("Take() received unexpected root rootPtr: %#v", api.takeSpec.RootPtr)
 	}
 	if _, ok := api.takeSpec.PoolExpr.(execeval.ReleaseSpec); !ok {
@@ -161,12 +161,12 @@ func TestControllerOgenSpawnPoolExecutionUsesDirectOgenConversion(t *testing.T) 
 		t.Fatalf("SpawnPoolExecution() error = %v", err)
 	}
 	if evalPtr == nil || evalPtr.EvalID == "" || evalPtr.RootPtr.ExecID == "" || evalPtr.RootPtr.ExecRn < 1 {
-		t.Fatalf("SpawnPoolExecution() returned invalid reference: %#v", rootPtr)
+		t.Fatalf("SpawnPoolExecution() returned invalid reference: %#v", evalPtr)
 	}
 	if api.spawnCalls != 1 {
 		t.Fatalf("Spawn() calls = %d, want 1", api.spawnCalls)
 	}
-	if api.spawnSpec.RootPtr.ExecID != execID || api.spawnSpec.RootPtr.ExecRN != 3 {
+	if api.spawnSpec.EvalID.IsEmpty() || api.spawnSpec.RootPtr.ExecID != execID || api.spawnSpec.RootPtr.ExecRN != 3 {
 		t.Fatalf("Spawn() received unexpected root rootPtr: %#v", api.spawnSpec.RootPtr)
 	}
 	if _, ok := api.spawnSpec.PoolExpr.(execeval.ReleaseSpec); !ok {

@@ -51,43 +51,50 @@ jobs:
           install: true
           cache_save_post: true
 
-      - name: Probe Goverter output determinism
+      - name: Probe generated source determinism
         if: ${{ env.DIAGNOSTIC_LEVEL == 'debug' }}
         shell: bash
         run: |
           set -euo pipefail
-          generated="internal/adt/execroot/adapter/converter_goverter.gen.go"
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
 
-          cp "$generated" "$tmp/before.go"
-          echo "SHA256 before generation:"
-          sha256sum "$tmp/before.go"
+          snapshot_generated() {
+            find . -path ./.git -prune -o -type f \\
+              \\( -name '*.gen.go' -o -path '*/ent/*' -o -path './internal/app/web/api/ogen/*' \\) \\
+              -print0 |
+              sort -z |
+              xargs -0 -r sha256sum
+          }
+
+          snapshot_generated > "$tmp/before.sha256"
+          echo "Generated files before generation: $(wc -l < "$tmp/before.sha256")"
 
           ogen --config .ogen.yml --target internal/app/web/api/ogen -package ogen --clean openapi/openapi.yaml
-          cp "$generated" "$tmp/after-ogen.go"
-          echo "SHA256 after Ogen:"
-          sha256sum "$tmp/after-ogen.go"
+          snapshot_generated > "$tmp/after-ogen.sha256"
+          echo "Generated files after Ogen: $(wc -l < "$tmp/after-ogen.sha256")"
 
           goverter gen -global 'skipCopySameType' ./...
-          cp "$generated" "$tmp/after-goverter-first.go"
-          echo "SHA256 after first Goverter generation:"
-          sha256sum "$tmp/after-goverter-first.go"
+          snapshot_generated > "$tmp/after-goverter.sha256"
+          echo "Generated files after Goverter: $(wc -l < "$tmp/after-goverter.sha256")"
 
-          goverter gen -global 'skipCopySameType' ./...
-          echo "SHA256 after second Goverter generation:"
-          sha256sum "$generated"
+          golangci-lint fmt
+          snapshot_generated > "$tmp/after-format.sha256"
+          echo "Generated files after formatting: $(wc -l < "$tmp/after-format.sha256")"
 
-          echo "::group::Diff: committed file vs after Ogen"
-          diff -u "$tmp/before.go" "$tmp/after-ogen.go" || true
-          echo "::endgroup::"
+          for stage in ogen goverter format; do
+            case "$stage" in
+              ogen) previous=before ;;
+              goverter) previous=after-ogen ;;
+              format) previous=after-goverter ;;
+            esac
+            echo "::group::Generated-file changes: $previous -> $stage"
+            diff -u "$tmp/$previous.sha256" "$tmp/after-$stage.sha256" || true
+            echo "::endgroup::"
+          done
 
-          echo "::group::Diff: after Ogen vs first Goverter generation"
-          diff -u "$tmp/after-ogen.go" "$tmp/after-goverter-first.go" || true
-          echo "::endgroup::"
-
-          echo "::group::Diff: first vs second Goverter generation"
-          diff -u "$tmp/after-goverter-first.go" "$generated" || true
+          echo "::group::Generated-file changes: committed -> after formatting"
+          diff -u "$tmp/before.sha256" "$tmp/after-format.sha256" || true
           echo "::endgroup::"
 
       - name: Run Sources gate

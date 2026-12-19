@@ -244,7 +244,7 @@ op driveProcessExecution(
 @extension("x-ogen-operation-group", "Process")
 op stepProcessExecution(
   @path id: Any.Identity,
-  @body spec: Proc.Exec.OldStepSpec,
+  @body spec: Proc.Exec.StepSpec,
 ): OkNoBody;
 
 // Process Descriptions
@@ -365,6 +365,11 @@ op extendPoolDefinition(
 @route("/pools/{id}/executions")
 @extension("x-ogen-operation-group", "Pool")
 op listPoolExecutions(@path id: Any.Identity): Ok<Any.Exec.EvalPtr[]>;
+/** Create one Evaluation using the legacy single-Evaluation contract. */
+@post
+@route("/pools/evaluations")
+@extension("x-ogen-operation-group", "Pool")
+op createPoolEvaluation(@body spec: Any.EvalSpec): Created<Any.Exec.EvalPtr>;
 /** Create an Execution and apply its initial aggregate mutation. */
 @post
 @route("/pools/executions")
@@ -385,7 +390,7 @@ op drivePoolExecution(
 @post
 @route("/pools/executions/steps")
 @extension("x-ogen-operation-group", "Pool")
-op stepPoolExecution(@body spec: Pool.Exec.OldStepSpec): NoContent;
+op stepPoolExecution(@body spec: Pool.Exec.StepSpec): NoContent;
 /** Spawn a child execution from a pool execution and return its identity. */
 @post
 @route("/pools/executions/spawns")

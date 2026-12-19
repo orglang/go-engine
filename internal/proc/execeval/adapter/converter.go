@@ -26,3 +26,12 @@ func dataToTermPtr(source EvalRec) (descterm.TermPtr, error) {
 	}
 	return descterm.TermPtr{TermID: termID}, nil
 }
+
+func DataFromEvalRec(source execeval.EvalRec) EvalRec {
+	return EvalRec{
+		EvalID:   identity.ConvertToString(source.EvalPtr.EvalID),
+		ExecID:   identity.ConvertToString(source.EvalPtr.RootPtr.ExecID),
+		TermID:   identity.ConvertToString(source.TermPtr.TermID),
+		LiabMode: int16(source.LiabMode),
+	}
+}

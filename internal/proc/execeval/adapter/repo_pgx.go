@@ -29,9 +29,9 @@ func NewDaoPgx(log *slog.Logger) execeval.Repo {
 
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRec) error {
 	dto := DataFromEvalRec(rec)
-	dto.EvalID = rec.EvalID.String()
+	dto.EvalID = rec.EvalPtr.EvalID.String()
 	dto.TermID = identity.ConvertToString(rec.TermPtr.TermID)
-	rootPtrAttr := slog.Any("rootPtr", rec.ExecPtr)
+	rootPtrAttr := slog.Any("rootPtr", rec.EvalPtr.RootPtr)
 	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.TermID, dto.LiabMode)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
@@ -71,8 +71,7 @@ func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execr
 		return execeval.EvalSnap{}, err
 	}
 	return execeval.EvalSnap{
-		EvalID:     evalID,
-		ExecPtr:    execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
+		EvalPtr:    execroot.EvalPtr{EvalID: evalID, RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)}},
 		LinearVars: linearVars,
 	}, nil
 }

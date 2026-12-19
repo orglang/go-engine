@@ -20,6 +20,11 @@ type EvalSpec struct {
 	AssetVars []execvar.VarSpec
 }
 
+type EvalPtr struct {
+	EvalID identity.ADT
+	RootPtr execroot.RootPtr
+}
+
 type EvalRec struct {
 	EvalID   identity.ADT
 	RootPtr  execroot.RootPtr

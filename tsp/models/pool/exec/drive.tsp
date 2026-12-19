@@ -1,4 +1,4 @@
-import "./term/expr.tsp";
+import "../desc/term/expr.tsp";
 import "../../../any/exec/root.tsp";
 import "../../../any/identifiers.tsp";
 
@@ -27,7 +27,7 @@ model InitSpec {
 
 /** Append a Pool execution expression to an Evaluation. */
 model StepSpec {
-  act_expr: Term.ExprSpec;
+  act_expr: Pool.Desc.Term.ExprSpec;
 }
 
 /** Result of creating or driving an Execution. */

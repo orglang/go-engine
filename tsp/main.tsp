@@ -345,12 +345,12 @@ op extendPoolDefinition(
 @get
 @route("/pools/{id}/executions")
 @extension("x-ogen-operation-group", "Pool")
-op listPoolExecutions(@path id: Any.Identity): Ok<Any.Exec.RootPtr[]>;
+op listPoolExecutions(@path id: Any.Identity): Ok<Any.Exec.EvalPtr[]>;
 /** Create a pool execution and return its identity. */
 @post
 @route("/pools/executions")
 @extension("x-ogen-operation-group", "Pool")
-op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.Exec.RootPtr>;
+op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.Exec.EvalPtr>;
 /** Apply a batch of steps to pool executions. */
 @post
 @route("/pools/executions/steps")
@@ -362,4 +362,4 @@ op stepPoolExecution(@body spec: Pool.Exec.StepSpec): NoContent;
 @extension("x-ogen-operation-group", "Pool")
 op spawnPoolExecution(
   @body spec: Pool.Exec.StepSpec,
-): Created<Any.Exec.RootPtr>;
+): Created<Any.Exec.EvalPtr>;

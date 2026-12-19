@@ -19,7 +19,7 @@ type ExecSpec struct {
 	Exchs []execroot.ExchSpec
 }
 
-// DriveEvalSpec initializes or appends a Step to one Evaluation.
+// EvalSpec initializes or appends a Step to one Evaluation.
 type EvalSpec struct {
 	EvalID identity.ADT
 	Init   *InitSpec
@@ -33,7 +33,7 @@ type InitSpec struct {
 	AssetQNs []qualsym.ADT
 }
 
-// DriveStepSpec appends one expression to an Evaluation.
+// StepSpec appends one expression to an Evaluation.
 type StepSpec struct {
 	ActExpr descterm.ExprSpec
 }

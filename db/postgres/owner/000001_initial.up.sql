@@ -103,8 +103,10 @@ CREATE TABLE pool_exec_comms (
     comm_id varchar UNIQUE,
     provider_exec_id varchar NOT NULL,
     provider_exec_rn bigint NOT NULL,
+    provider_eval_id varchar NOT NULL,
     client_exec_id varchar NOT NULL,
     client_exec_rn bigint NOT NULL,
+    client_eval_id varchar NOT NULL,
     offset_nr bigint,
     act_nr bigint
 );

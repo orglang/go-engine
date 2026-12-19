@@ -37,18 +37,15 @@ linters:
           deny:
             - {pkg: orglang/go-engine/internal/lib/db/adapter, desc: &adapterBoundary "Core/domain code must depend on a port, not an adapter."}
             - {pkg: orglang/go-engine/internal/prog/adapter, desc: *adapterBoundary}
-            - {pkg: orglang/go-engine/internal/proc/execstep/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/proc/execcomm/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/proc/commact/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/proc/execeval/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/proc/descterm/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/proc/typedef/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/proc/typeexp/adapter, desc: *adapterBoundary}
-            - {pkg: orglang/go-engine/internal/pool/execstep/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/pool/execcomm/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/pool/commact/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/pool/execeval/adapter, desc: *adapterBoundary}
-            - {pkg: orglang/go-engine/internal/pool/execvar/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/pool/descterm/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/pool/typedef/adapter, desc: *adapterBoundary}
             - {pkg: orglang/go-engine/internal/pool/typeexp/adapter, desc: *adapterBoundary}

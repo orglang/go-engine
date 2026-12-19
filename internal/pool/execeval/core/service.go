@@ -13,8 +13,7 @@ import (
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
-	execstep "orglang/go-engine/internal/pool/execstep/core"
-	execvar "orglang/go-engine/internal/pool/execvar/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
@@ -22,20 +21,20 @@ import (
 
 type API interface {
 	Run(context.Context, EvalSpec) (execroot.EvalPtr, error)
-	Take(context.Context, execstep.StepSpec) error
-	Spawn(context.Context, execstep.StepSpec) (execroot.EvalPtr, error)
+	Take(context.Context, StepSpec) error
+	Spawn(context.Context, StepSpec) (execroot.EvalPtr, error)
 	ListExecutions(context.Context, identity.ADT) ([]execroot.EvalPtr, error)
 }
 
 type Broker interface {
 	Subscribe(api API)
-	SendSpec(execstep.StepSpec) error
+	SendSpec(StepSpec) error
 }
 
 type service struct {
 	execEvalRepo     Repo
 	execEvalBroker   Broker
-	execVarRepo      execvar.Repo
+	execVarRepo      VarRepo
 	commRepo         execcomm.Repo
 	exprRepo         desctype.ExprRepo
 	procEvalRepo     procexeceval.Repo
@@ -54,7 +53,7 @@ func newAPI() API { return new(service) }
 type ServiceDeps struct {
 	ExecEvalRepo     Repo
 	ExecEvalBroker   Broker
-	ExecVarRepo      execvar.Repo
+	ExecVarRepo      VarRepo
 	ExecCommRepo     execcomm.Repo
 	ExprRepo         desctype.ExprRepo
 	ProcEvalRepo     procexeceval.Repo

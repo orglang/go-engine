@@ -11,7 +11,6 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
-	execstep "orglang/go-engine/internal/proc/execstep/core"
 )
 
 type processExecAPIStub struct {
@@ -22,7 +21,7 @@ type processExecAPIStub struct {
 	listCalls int
 }
 
-func (s *processExecAPIStub) Take(context.Context, execstep.StepSpec) error { return nil }
+func (s *processExecAPIStub) Take(context.Context, execeval.StepSpec) error { return nil }
 
 func (s *processExecAPIStub) ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error) {
 	s.listCalls++

@@ -14,7 +14,7 @@ import (
 
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
-	execvar "orglang/go-engine/internal/pool/execvar/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 )
 
 func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.EvalPtr, err error) {

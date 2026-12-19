@@ -11,7 +11,6 @@ import (
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/internal/lib/diagnostic"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
-	execstep "orglang/go-engine/internal/proc/execstep/core"
 )
 
 type ProcessExecOgenHandler interface {
@@ -73,7 +72,7 @@ func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.
 	if err != nil {
 		return err
 	}
-	spec := execstep.StepSpec{
+	spec := execeval.StepSpec{
 		ExecPtr:  execroot.RootPtr{ExecID: execID},
 		ProcExpr: expr,
 	}

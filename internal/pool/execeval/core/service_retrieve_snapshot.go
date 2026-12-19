@@ -6,7 +6,7 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/lib/tx"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
-	execvar "orglang/go-engine/internal/pool/execvar/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 )
 
 func (s *service) retrieveSnap(ctx context.Context, ref execroot.EvalPtr) (_ EvalSnap3, err error) {

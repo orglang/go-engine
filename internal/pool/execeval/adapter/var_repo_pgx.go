@@ -14,28 +14,28 @@ import (
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
 	adtexecvar "orglang/go-engine/internal/adt/execvar/core"
 
-	execvar "orglang/go-engine/internal/pool/execvar/core"
+	execeval "orglang/go-engine/internal/pool/execeval/core"
 )
 
-type daoPgx struct {
+type varDaoPgx struct {
 	log *slog.Logger
 }
 
-func NewDaoPgx(log *slog.Logger) execvar.Repo {
-	name := slog.String("name", reflect.TypeFor[daoPgx]().Name())
-	return &daoPgx{log.With(name)}
+func NewVarDaoPgx(log *slog.Logger) execeval.VarRepo {
+	name := slog.String("name", reflect.TypeFor[varDaoPgx]().Name())
+	return &varDaoPgx{log.With(name)}
 }
 
 // for compilation purposes
-func newRepo() execvar.Repo {
-	return new(daoPgx)
+func newVarRepo() execeval.VarRepo {
+	return new(varDaoPgx)
 }
 
-func (dao *daoPgx) AddRecs(ctx context.Context, conn tx.Conn, recs []adtexecvar.VarRec) (err error) {
+func (dao *varDaoPgx) AddRecs(ctx context.Context, conn tx.Conn, recs []adtexecvar.VarRec) (err error) {
 	batch := pgx.Batch{}
 	for _, rec := range recs {
 		dto := execvaradapter.DataFromVarRec(rec)
-		batch.Queue(insertRec(getTableName(rec)), dto.EvalID, dto.ExecID, dto.ExecRN, dto.CommID, dto.ChnlID, dto.ChnlPH, dto.ExprCK, dto.ChnlSide)
+		batch.Queue(varInsertSQL(varTableName(rec)), dto.EvalID, dto.ExecID, dto.ExecRN, dto.CommID, dto.ChnlID, dto.ChnlPH, dto.ExprCK, dto.ChnlSide)
 	}
 	br := conn.Pgx.SendBatch(ctx, &batch)
 	defer func() {
@@ -52,7 +52,7 @@ func (dao *daoPgx) AddRecs(ctx context.Context, conn tx.Conn, recs []adtexecvar.
 	return nil
 }
 
-func getTableName(rec adtexecvar.VarRec) string {
+func varTableName(rec adtexecvar.VarRec) string {
 	switch rec.(type) {
 	case adtexecvar.StructRec:
 		return poolStructVars
@@ -63,7 +63,7 @@ func getTableName(rec adtexecvar.VarRec) string {
 	}
 }
 
-func insertRec(table string) string {
+func varInsertSQL(table string) string {
 	switch table {
 	case poolStructVars:
 		return insertStructVar

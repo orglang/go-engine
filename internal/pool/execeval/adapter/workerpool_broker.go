@@ -8,7 +8,6 @@ import (
 	"github.com/gammazero/workerpool"
 
 	execeval "orglang/go-engine/internal/pool/execeval/core"
-	execstep "orglang/go-engine/internal/pool/execstep/core"
 )
 
 type workerPoolBroker struct {
@@ -37,7 +36,7 @@ func (b *workerPoolBroker) Subscribe(api execeval.API) {
 }
 
 // SendSpec starts work owned by the worker pool, not by the originating HTTP request.
-func (b *workerPoolBroker) SendSpec(spec execstep.StepSpec) error {
+func (b *workerPoolBroker) SendSpec(spec execeval.StepSpec) error {
 	b.pool.Submit(func() {
 		apiErr := b.api.Take(b.taskCtx, spec)
 		if apiErr != nil {

@@ -7,8 +7,7 @@ import (
 
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
-	execstep "orglang/go-engine/internal/pool/execstep/core"
-	execvar "orglang/go-engine/internal/pool/execvar/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 )
 
 type EvalSpec struct {
@@ -34,7 +33,7 @@ type EvalMod struct {
 func (mod EvalMod) isEmpty() bool { return len(mod.Vars) == 0 }
 
 type EvalEff struct {
-	Steps []execstep.StepSpec
+	Steps []StepSpec
 }
 
 type EvalSnap1 struct {

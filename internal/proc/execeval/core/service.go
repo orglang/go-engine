@@ -35,9 +35,32 @@ type service struct {
 }
 
 func newAPI() API { return new(service) }
-func NewService(execEvalRepo Repo, execRootRepo execroot.Repo, commRepo execcomm.Repo, termRepo descterm.TermRepo, decRepo descterm.DecRepo, typeRepo desctype.TypeRepo, exprRepo desctype.ExprRepo, transactor tx.Transactor, log *slog.Logger) API {
+
+type ServiceDeps struct {
+	ExecEvalRepo Repo
+	ExecRootRepo execroot.Repo
+	CommRepo     execcomm.Repo
+	TermRepo     descterm.TermRepo
+	DecRepo      descterm.DecRepo
+	TypeRepo     desctype.TypeRepo
+	ExprRepo     desctype.ExprRepo
+	Transactor   tx.Transactor
+	Logger       *slog.Logger
+}
+
+func NewService(deps ServiceDeps) API {
 	name := slog.String("name", reflect.TypeFor[service]().Name())
-	return &service{execEvalRepo: execEvalRepo, execRootRepo: execRootRepo, commRepo: commRepo, termRepo: termRepo, decRepo: decRepo, typeRepo: typeRepo, exprRepo: exprRepo, transactor: transactor, log: log.With(name)}
+	return &service{
+		execEvalRepo: deps.ExecEvalRepo,
+		execRootRepo: deps.ExecRootRepo,
+		commRepo:     deps.CommRepo,
+		termRepo:     deps.TermRepo,
+		decRepo:      deps.DecRepo,
+		typeRepo:     deps.TypeRepo,
+		exprRepo:     deps.ExprRepo,
+		transactor:   deps.Transactor,
+		log:          deps.Logger.With(name),
+	}
 }
 func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootPtr) (EvalVarsSnap, error) {
 	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalSnap, error) {

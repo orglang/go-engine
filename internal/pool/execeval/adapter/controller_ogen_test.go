@@ -6,7 +6,6 @@ import (
 	"log/slog"
 	"testing"
 
-	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
@@ -28,7 +27,7 @@ type poolExecutionAPISpy struct {
 func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (execeval.EvalPtr, error) {
 	s.runCalls++
 	s.runSpec = spec
-	return execeval.EvalPtr{EvalID: identity.New(), RootPtr: execroot.New()}, nil
+	return execeval.EvalPtr{EvalID: identity.New(), ExecID: identity.New()}, nil
 }
 
 func (s *poolExecutionAPISpy) Take(_ context.Context, spec execstep.StepSpec) error {
@@ -191,7 +190,7 @@ func TestControllerOgenListPoolExecutions(t *testing.T) {
 	execID := identity.New()
 	termID := identity.New()
 	api := &poolExecutionAPISpy{
-		listRefs: []execeval.EvalPtr{{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: 7}}},
+		listRefs: []execeval.EvalPtr{{EvalID: identity.New(), ExecID: execID, ExecRN: 7}},
 	}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	handler := newControllerOgen(api, logger)

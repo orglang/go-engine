@@ -108,8 +108,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 	}
 	execReq := pgx.Batch{}
 	for _, dto := range dto.ExecRootPtrs {
-		args := pgx.NamedArgs{"exec_id": dto.ExecID, "exec_rn": dto.ExecRN}
-		execReq.Queue(updateExec, args)
+		execReq.Queue(touchExecRootRec, dto.ExecID, dto.ExecRN)
 	}
 	execRes := conn.Pgx.SendBatch(ctx, &execReq)
 	defer func() { err = errors.Join(err, execRes.Close()) }()

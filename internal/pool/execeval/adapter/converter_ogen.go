@@ -13,26 +13,26 @@ import (
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 )
 
-func poolStepSpecFromOgen(dto *ogenapi.PoolExecStepSpec) (execeval.StepSpec, error) {
+func poolStepSpecFromOgen(dto *ogenapi.PoolExecStepSpec) (execeval.OldStepSpec, error) {
 	if dto == nil {
-		return execeval.StepSpec{}, errors.New("pool execution step request is required")
+		return execeval.OldStepSpec{}, errors.New("pool execution step request is required")
 	}
 	if err := dto.Validate(); err != nil {
-		return execeval.StepSpec{}, err
+		return execeval.OldStepSpec{}, err
 	}
 	evalID, err := identity.ConvertFromString(string(dto.EvalPtr.EvalID))
 	if err != nil {
-		return execeval.StepSpec{}, err
+		return execeval.OldStepSpec{}, err
 	}
 	id, err := identity.ConvertFromString(string(dto.EvalPtr.ExecPtr.ExecID))
 	if err != nil {
-		return execeval.StepSpec{}, err
+		return execeval.OldStepSpec{}, err
 	}
 	expr, err := poolTermExprFromOgen(dto.PoolExpr)
 	if err != nil {
-		return execeval.StepSpec{}, err
+		return execeval.OldStepSpec{}, err
 	}
-	return execeval.StepSpec{EvalID: evalID, ExecPtr: execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(dto.EvalPtr.ExecPtr.ExecRn)}, PoolExpr: expr}, nil
+	return execeval.OldStepSpec{EvalID: evalID, ExecPtr: execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(dto.EvalPtr.ExecPtr.ExecRn)}, PoolExpr: expr}, nil
 }
 
 func poolTermExprFromOgen(dto *ogenapi.PoolExecTermExprSpec) (execeval.ExprSpec, error) {

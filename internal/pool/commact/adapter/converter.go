@@ -43,15 +43,9 @@ func DataFromStepRec(r commact.ActRec) ActRec {
 func DataToStepRec(dto ActRec) (commact.ActRec, error) {
 	switch dto.K {
 	case PubKind:
-		rec, err := DataToPubRec(dto)
-		if err != nil { return nil, err }
-		rec.EvalID, err = identity.ConvertFromString(dto.EvalID)
-		return rec, err
+		return DataToPubRec(dto)
 	case SubKind:
-		rec, err := DataToSubRec(dto)
-		if err != nil { return nil, err }
-		rec.EvalID, err = identity.ConvertFromString(dto.EvalID)
-		return rec, err
+		return DataToSubRec(dto)
 	default:
 		panic(fmt.Errorf("act kind unexpected: %v", dto.K))
 	}

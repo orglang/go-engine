@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"testing"
 
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
@@ -39,7 +40,7 @@ func (s *poolExecutionAPISpy) Take(_ context.Context, spec execstep.StepSpec) er
 func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execstep.StepSpec) (execeval.EvalPtr, error) {
 	s.spawnCalls++
 	s.spawnSpec = spec
-	return execeval.EvalPtr{EvalID: identity.New(), RootPtr: execroot.New()}, nil
+	return execeval.EvalPtr{EvalID: identity.New(), ExecID: identity.New()}, nil
 }
 
 func (s *poolExecutionAPISpy) ListExecutions(_ context.Context, termID identity.ADT) ([]execeval.EvalPtr, error) {

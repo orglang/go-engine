@@ -89,3 +89,18 @@ func TestDriveExecRejectsStaleRevision(t *testing.T) {
 		t.Fatalf("stale command touched the root: %d", repo.touched)
 	}
 }
+
+func TestDriveExecRejectsUnimplementedAggregateSections(t *testing.T) {
+	repo := new(driveExecTestRootRepo)
+	s := service{execRootRepo: repo, transactor: driveExecTestTransactor{}}
+
+	_, _, err := s.DriveExec(t.Context(), execroot.RootPtr{}, ExecSpec{
+		Evals: []EvalSpec{{EvalID: identity.New()}},
+	})
+	if !errors.Is(err, ErrDriveExecSectionsNotImplemented) {
+		t.Fatalf("expected unimplemented section error, got %v", err)
+	}
+	if repo.added != 0 {
+		t.Fatalf("unsupported request created an Execution root: %d", repo.added)
+	}
+}

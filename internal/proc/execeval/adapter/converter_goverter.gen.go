@@ -21,16 +21,10 @@ func init() {
 	}
 	DataToEvalRec = func(source EvalRec) (core.EvalRec, error) {
 		var coreEvalRec core.EvalRec
-		coreADT, err := core1.ConvertFromString(source.EvalID)
+		coreEvalRec.EvalPtr, err := dataToEvalPtr(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.EvalPtr.EvalID = coreADT
-		coreRootPtr, err := dataToEvalPtr(source)
-		if err != nil {
-			return coreEvalRec, err
-		}
-		coreEvalRec.EvalPtr.RootPtr = coreRootPtr
 		termID, err := core1.ConvertFromString(source.TermID)
 		if err != nil {
 			return coreEvalRec, err
@@ -41,11 +35,16 @@ func init() {
 	}
 	dataToEvalPtr = func(source EvalRec) (core3.EvalPtr, error) {
 		var coreRootPtr core3.EvalPtr
-		coreADT, err := core1.ConvertFromString(source.ExecID)
+		evalID, err := core1.ConvertFromString(source.EvalID)
 		if err != nil {
 			return coreRootPtr, err
 		}
-		coreRootPtr.ExecID = coreADT
+		coreRootPtr.EvalID = evalID
+		execID, err := core1.ConvertFromString(source.ExecID)
+		if err != nil {
+			return coreRootPtr, err
+		}
+		coreRootPtr.ExecID = execID
 		return coreRootPtr, nil
 	}
 }

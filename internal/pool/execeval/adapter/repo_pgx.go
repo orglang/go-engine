@@ -133,7 +133,7 @@ func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termI
 		if convertErr != nil {
 			return nil, convertErr
 		}
-		evalPtrs = append(evalPtrs, execeval.EvalPtr{EvalID: evalID, RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)}})
+		evalPtrs = append(evalPtrs, execeval.EvalPtr{EvalID: evalID, ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
 	}
 	return evalPtrs, nil
 }

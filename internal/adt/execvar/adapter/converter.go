@@ -25,9 +25,9 @@ func DataFromVarRec(rec execvar.VarRec) VarRec {
 
 func DataFromStructRec(rec execvar.StructRec) VarRec {
 	return VarRec{
-		EvalID:   identityadapter.ConvertToNullString(rec.EvalID),
-		ExecID:   identityadapter.ConvertToNullString(rec.ExecPtr.ExecID),
-		ExecRN:   seqnumadapter.ConvertToNullInt(rec.ExecPtr.ExecRN),
+		EvalID:   identityadapter.ConvertToNullString(rec.EvalPtr.EvalID),
+		ExecID:   identityadapter.ConvertToNullString(rec.EvalPtr.ExecID),
+		ExecRN:   seqnumadapter.ConvertToNullInt(rec.EvalPtr.ExecRN),
 		CommID:   identityadapter.ConvertToNullString(rec.CommID),
 		ChnlID:   identityadapter.ConvertToNullString(rec.ChnlID),
 		ChnlPH:   symboladapter.ConvertToNullString(rec.ChnlPH),
@@ -38,9 +38,9 @@ func DataFromStructRec(rec execvar.StructRec) VarRec {
 
 func DataFromLinearRec(rec execvar.LinearRec) VarRec {
 	return VarRec{
-		EvalID:   identityadapter.ConvertToNullString(rec.EvalID),
-		ExecID:   identityadapter.ConvertToNullString(rec.ExecPtr.ExecID),
-		ExecRN:   seqnumadapter.ConvertToNullInt(rec.ExecPtr.ExecRN),
+		EvalID:   identityadapter.ConvertToNullString(rec.EvalPtr.EvalID),
+		ExecID:   identityadapter.ConvertToNullString(rec.EvalPtr.ExecID),
+		ExecRN:   seqnumadapter.ConvertToNullInt(rec.EvalPtr.ExecRN),
 		CommID:   identityadapter.ConvertToNullString(rec.CommID),
 		ChnlID:   identityadapter.ConvertToNullString(rec.ChnlID),
 		ChnlPH:   symboladapter.ConvertToNullString(rec.ChnlPH),
@@ -111,8 +111,7 @@ func DataToStructRec(dto VarRec) (execvar.StructRec, error) {
 		return execvar.StructRec{}, err
 	}
 	return execvar.StructRec{
-		EvalID:   evalID,
-		ExecPtr:  ref,
+		EvalPtr:  execroot.EvalPtr{EvalID: evalID, RootPtr: ref},
 		CommID:   commID,
 		ChnlID:   chnlID,
 		ChnlPH:   chnlPH,
@@ -143,8 +142,7 @@ func DataToLinearRec(dto VarRec) (execvar.LinearRec, error) {
 		return execvar.LinearRec{}, err
 	}
 	return execvar.LinearRec{
-		EvalID:   evalID,
-		ExecPtr:  ref,
+		EvalPtr:  execroot.EvalPtr{EvalID: evalID, RootPtr: ref},
 		CommID:   commID,
 		ChnlID:   chnlID,
 		ChnlPH:   chnlPH,

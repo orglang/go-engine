@@ -10,6 +10,8 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 
+	descterm "orglang/go-engine/internal/pool/descterm/core"
+
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 )
 
@@ -29,13 +31,15 @@ func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 		if err != nil {
 			return execeval.EvalSnap1{}, err
 		}
-		return execeval.EvalSnap1{ExecPtr: rootPtr, LiabVar: rec}, nil
+		evalPtr := rec.GetEvalPtr()
+		evalPtr.RootPtr = rootPtr
+		return execeval.EvalSnap1{EvalPtr: evalPtr, LiabVar: rec}, nil
 	case execvar.LinearMode:
 		rec, err := execvaradapter.DataToLinearRec(*dto.LinearVar)
 		if err != nil {
 			return execeval.EvalSnap1{}, err
 		}
-		return execeval.EvalSnap1{ExecPtr: rootPtr, LiabVar: rec}, nil
+		return execeval.EvalSnap1{EvalPtr: execroot.EvalPtr{EvalID: rec.GetEvalPtr().EvalID, RootPtr: rootPtr}, LiabVar: rec}, nil
 	default:
 		panic(execvar.ErrUnexpectedVarMode(mode))
 	}
@@ -50,16 +54,16 @@ func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
 	if err != nil {
 		return execeval.EvalRec{}, err
 	}
-	termQN, err := uniqsym.ConvertFromString(dto.TermQN)
+	termID, err := identity.ConvertFromString(dto.TermID)
 	if err != nil {
 		return execeval.EvalRec{}, err
 	}
 	return execeval.EvalRec{
-		EvalPtr: execeval.EvalPtr{
+		EvalPtr: execroot.EvalPtr{
 			EvalID:  evalID,
 			RootPtr: execroot.RootPtr{ExecID: execID},
 		},
-		TermQN:   termQN,
+		TermPtr:  descterm.TermPtr{TermID: termID},
 		LiabMode: execvar.Mode(dto.LiabMode),
 	}, nil
 }
@@ -68,7 +72,7 @@ func DataFromEvalRec(rec execeval.EvalRec) EvalRec {
 	return EvalRec{
 		EvalID:   identity.ConvertToString(rec.EvalPtr.EvalID),
 		ExecID:   identity.ConvertToString(rec.EvalPtr.ExecID),
-		TermQN:   uniqsym.ConvertToString(rec.TermQN),
+		TermID:   identity.ConvertToString(rec.TermPtr.TermID),
 		LiabMode: int16(rec.LiabMode),
 	}
 }
@@ -91,7 +95,7 @@ func DataToEvalSnap2(dto EvalSnap2) (execeval.EvalSnap2, error) {
 		return execeval.EvalSnap2{}, err
 	}
 	return execeval.EvalSnap2{
-		EvalPtr: execeval.EvalPtr{
+		EvalPtr: execroot.EvalPtr{
 			EvalID:  evalID,
 			RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
 		},

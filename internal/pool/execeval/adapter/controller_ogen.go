@@ -5,6 +5,7 @@ import (
 	"errors"
 	"log/slog"
 
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
@@ -83,7 +84,7 @@ func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.Po
 	return evalPtrToOgen(evalPtr), nil
 }
 
-func evalPtrToOgen(evalPtr execeval.EvalPtr) *ogenapi.AnyExecEvalPtr {
+func evalPtrToOgen(evalPtr execroot.EvalPtr) *ogenapi.AnyExecEvalPtr {
 	return &ogenapi.AnyExecEvalPtr{
 		EvalID: ogenapi.AnyIdentity(identity.ConvertToString(evalPtr.EvalID)),
 		ExecPtr: ogenapi.AnyExecRootPtr{

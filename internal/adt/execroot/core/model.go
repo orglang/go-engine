@@ -13,6 +13,12 @@ type RootPtr struct {
 	ExecRN seqnum.ADT
 }
 
+// EvalPtr identifies an Evaluation and its associated Execution root.
+type EvalPtr struct {
+	EvalID identity.ADT
+	RootPtr
+}
+
 // RootRec persists the stable identity and current revision of an Execution aggregate.
 type RootRec struct {
 	RootPtr

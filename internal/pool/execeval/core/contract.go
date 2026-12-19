@@ -3,6 +3,8 @@ package core
 import (
 	"context"
 
+	execroot "orglang/go-engine/internal/adt/execroot/core"
+
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/lib/tx"
 
@@ -11,7 +13,7 @@ import (
 
 type Repo interface {
 	AddRec(context.Context, tx.Conn, EvalRec) error
-	GetSnapByEvalPtr(context.Context, tx.Conn, EvalPtr) (EvalSnap2, error)
+	GetSnapByEvalPtr(context.Context, tx.Conn, execroot.EvalPtr) (EvalSnap2, error)
 	GetSnapMapByQNs(context.Context, tx.Conn, []uniqsym.ADT) (map[uniqsym.ADT]EvalSnap1, error)
-	ListEvalPtrsByTermID(context.Context, tx.Conn, identity.ADT) ([]EvalPtr, error)
+	ListEvalPtrsByTermID(context.Context, tx.Conn, identity.ADT) ([]execroot.EvalPtr, error)
 }

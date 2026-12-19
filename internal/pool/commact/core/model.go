@@ -10,19 +10,16 @@ type ExprRec interface {
 	IsExprRec()
 }
 
-// step (aka Act)
 type ActRec interface {
 	act()
 	GetCommID() identity.ADT
 	GetActNr() seqnum.ADT
 }
 
-// publication (aka msg)
 type PubRec struct {
-	EvalID  identity.ADT
+	EvalPtr execroot.EvalPtr
 	CommID  identity.ADT
 	ActNr   seqnum.ADT
-	ExecPtr execroot.RootPtr
 	ChnlID  identity.ADT
 	ValExpr ExprRec
 }
@@ -31,12 +28,10 @@ func (r PubRec) act()                    {}
 func (r PubRec) GetCommID() identity.ADT { return r.CommID }
 func (r PubRec) GetActNr() seqnum.ADT    { return r.ActNr }
 
-// subscription (aka srv)
 type SubRec struct {
-	EvalID   identity.ADT
+	EvalPtr  execroot.EvalPtr
 	CommID   identity.ADT
 	ActNr    seqnum.ADT
-	ExecPtr  execroot.RootPtr
 	ChnlID   identity.ADT
 	ContExpr ExprRec
 }

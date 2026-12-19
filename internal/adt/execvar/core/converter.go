@@ -6,7 +6,7 @@ import (
 )
 
 func ConvertRecToPtr(rec LinearRec) execroot.RootPtr {
-	return rec.ExecPtr
+	return rec.EvalPtr.RootPtr
 }
 
 func ConvertRecsToPtrs(recs []LinearRec) []execroot.RootPtr {

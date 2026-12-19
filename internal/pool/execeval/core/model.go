@@ -2,10 +2,10 @@ package core
 
 import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
 	execvar "orglang/go-engine/internal/pool/execvar/core"
@@ -20,14 +20,9 @@ type EvalSpec struct {
 	AssetVars []execvar.VarSpec
 }
 
-type EvalPtr struct {
-	EvalID identity.ADT
-	execroot.RootPtr
-}
-
 type EvalRec struct {
-	EvalPtr  EvalPtr
-	TermQN   uniqsym.ADT
+	EvalPtr  execroot.EvalPtr
+	TermPtr  descterm.TermPtr
 	LiabMode execvar.Mode
 }
 
@@ -43,19 +38,19 @@ type EvalEff struct {
 }
 
 type EvalSnap1 struct {
-	ExecPtr execroot.RootPtr
+	EvalPtr execroot.EvalPtr
 	LiabVar execvar.VarRec
 }
 
 type EvalSnap2 struct {
-	EvalPtr    EvalPtr
+	EvalPtr    execroot.EvalPtr
 	LiabMode   execvar.Mode
 	StructVars []execvar.StructRec
 	LinearVars []execvar.LinearRec
 }
 
 type EvalSnap3 struct {
-	EvalPtr     EvalPtr
+	EvalPtr     execroot.EvalPtr
 	StructVars  map[symbol.ADT]execvar.StructRec
 	StructExprs map[symbol.ADT]desctype.ExprRec
 	LinearVars  map[symbol.ADT]execvar.LinearRec

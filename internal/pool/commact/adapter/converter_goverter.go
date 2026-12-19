@@ -1,8 +1,6 @@
 package adapter
 
 import (
-	execroot "orglang/go-engine/internal/adt/execroot/core"
-
 	commact "orglang/go-engine/internal/pool/commact/core"
 )
 
@@ -12,13 +10,10 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 // goverter:extend orglang/go-engine/internal/pool/execeval/adapter:Data.*
 var (
-	// goverter:map ExecID ExecID
-	// goverter:map ExecRN ExecRN
-	DataToRootPtr func(ActRec) (execroot.RootPtr, error)
-	// goverter:map . ExecPtr
+	// goverter:map . EvalPtr | DataToEvalPtr
 	// goverter:map Expr ValExpr
 	DataToPubRec func(ActRec) (commact.PubRec, error)
-	// goverter:map . ExecPtr
+	// goverter:map . EvalPtr | DataToEvalPtr
 	// goverter:map Expr ContExpr
 	DataToSubRec func(ActRec) (commact.SubRec, error)
 )

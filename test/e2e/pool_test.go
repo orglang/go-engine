@@ -240,6 +240,12 @@ func (s *suite) waitClose(t *testing.T) {
 	if currentEvalPtr == nil {
 		t.Fatalf("list pool executions: execution %q not found", gotExec.EvalID)
 	}
+	if currentEvalPtr.ExecPtr.ExecID != gotExec.ExecPtr.ExecID {
+		t.Fatalf("list pool executions: execution identity changed from %q to %q", gotExec.ExecPtr.ExecID, currentEvalPtr.ExecPtr.ExecID)
+	}
+	if currentEvalPtr.ExecPtr.ExecRn <= gotExec.ExecPtr.ExecRn {
+		t.Fatalf("list pool executions: revision = %d, want greater than initial revision %d", currentEvalPtr.ExecPtr.ExecRn, gotExec.ExecPtr.ExecRn)
+	}
 
 	var detachSum ogen.PoolExecTermExprSpecSum
 	detachSum.SetPoolExecTermDetachSpec(ogen.PoolExecTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})

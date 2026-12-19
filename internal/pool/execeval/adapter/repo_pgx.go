@@ -10,6 +10,7 @@ import (
 	"github.com/georgysavva/scany/v2/pgxscan"
 	"github.com/jackc/pgx/v5"
 
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -33,20 +34,16 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	dto := DataFromEvalRec(rec)
 	dto.EvalID = rec.EvalPtr.EvalID.String()
 	rootPtrAttr := slog.Any("rootPtr", rec.EvalPtr.RootPtr)
-	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.LiabMode)
+	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.TermID, dto.LiabMode)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
-		return err
-	}
-	if _, err := conn.Pgx.Exec(ctx, insertImplBind, dto.TermQN, dto.ExecID); err != nil {
-		dao.log.Error("implementation binding insertion failed", rootPtrAttr, slog.String("sql", insertImplBind))
 		return err
 	}
 	dao.log.Log(ctx, lf.LevelTrace, "addition succeed", slog.Any("dto", dto))
 	return nil
 }
 
-func (dao *daoPgx) GetSnapByEvalPtr(ctx context.Context, conn tx.Conn, ref execeval.EvalPtr) (execeval.EvalSnap2, error) {
+func (dao *daoPgx) GetSnapByEvalPtr(ctx context.Context, conn tx.Conn, ref execroot.EvalPtr) (execeval.EvalSnap2, error) {
 	rootPtrAttr := slog.Any("rootPtr", ref)
 	rows, err := conn.Pgx.Query(ctx, selectSnapByEvalPtr, ref.ExecID.String(), ref.EvalID.String())
 	if err != nil {
@@ -108,7 +105,7 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 	return DataToSnapMap(dtos)
 }
 
-func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execeval.EvalPtr, error) {
+func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.EvalPtr, error) {
 	rows, err := conn.Pgx.Query(ctx, selectEvalPtrsByTermID, termID.String())
 	if err != nil {
 		dao.log.ErrorContext(ctx, "execution evaluation pointer query failed", slog.Any("term_id", termID), slog.Any("error", err))
@@ -122,7 +119,7 @@ func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termI
 		return nil, err
 	}
 
-	evalPtrs := make([]execeval.EvalPtr, 0, len(dtos))
+	evalPtrs := make([]execroot.EvalPtr, 0, len(dtos))
 	for _, dto := range dtos {
 		execID, convertErr := identity.ConvertFromString(dto.ExecID)
 		if convertErr != nil {
@@ -132,7 +129,7 @@ func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termI
 		if convertErr != nil {
 			return nil, convertErr
 		}
-		evalPtrs = append(evalPtrs, execeval.EvalPtr{EvalID: evalID, ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
+		evalPtrs = append(evalPtrs, execroot.EvalPtr{EvalID: evalID, RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)}})
 	}
 	return evalPtrs, nil
 }

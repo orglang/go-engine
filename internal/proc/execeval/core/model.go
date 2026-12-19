@@ -4,18 +4,17 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	desctype "orglang/go-engine/internal/proc/desctype/core"
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 	execstep "orglang/go-engine/internal/proc/execstep/core"
 )
 
 type EvalRec struct {
-	EvalID   identity.ADT
-	ExecPtr  execroot.RootPtr
-	TermQN   uniqsym.ADT
+	EvalPtr  execroot.EvalPtr
+	TermPtr  descterm.TermPtr
 	LiabMode execvar.Mode
 }
 
@@ -35,14 +34,12 @@ type takeResult struct {
 }
 
 type EvalSnap struct {
-	EvalID     identity.ADT
-	ExecPtr    execroot.RootPtr
+	EvalPtr    execroot.EvalPtr
 	LinearVars []execvar.LinearRec
 }
 
 type EvalVarsSnap struct {
-	EvalID     identity.ADT
-	ExecPtr    execroot.RootPtr
+	EvalPtr    execroot.EvalPtr
 	LinearVars map[symbol.ADT]execvar.LinearRec
 }
 

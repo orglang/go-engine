@@ -6,12 +6,14 @@ INSERT INTO pool_exec_comms (
 	comm_id,
 	provider_exec_id,
 	provider_exec_rn,
+	provider_eval_id,
 	client_exec_id,
 	client_exec_rn,
+	client_eval_id,
 	offset_nr,
 	act_nr
 )
-VALUES ($1, $2, $3, $4, $5, $6, $7)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
 	`
 	updateCommRec = `
 UPDATE pool_exec_comms

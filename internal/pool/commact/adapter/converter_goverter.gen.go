@@ -4,7 +4,6 @@
 package adapter
 
 import (
-	core3 "orglang/go-engine/internal/adt/execroot/core"
 	core1 "orglang/go-engine/internal/adt/identity/core"
 	core2 "orglang/go-engine/internal/adt/seqnum/core"
 	core "orglang/go-engine/internal/pool/commact/core"
@@ -14,27 +13,22 @@ import (
 func init() {
 	DataToPubRec = func(source ActRec) (core.PubRec, error) {
 		var corePubRec core.PubRec
-		coreADT, err := core1.ConvertFromString(source.EvalID)
+		coreEvalPtr, err := DataToEvalPtr(source)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.EvalID = coreADT
-		coreADT2, err := core1.ConvertFromString(source.CommID)
+		corePubRec.EvalPtr = coreEvalPtr
+		coreADT, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.CommID = coreADT2
+		corePubRec.CommID = coreADT
 		corePubRec.ActNr = core2.ConvertFromInt(source.ActNr)
-		coreRootPtr, err := DataToRootPtr(source)
+		coreADT2, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.ExecPtr = coreRootPtr
-		coreADT3, err := core1.ConvertFromString(source.ChnlID)
-		if err != nil {
-			return corePubRec, err
-		}
-		corePubRec.ChnlID = coreADT3
+		corePubRec.ChnlID = coreADT2
 		coreExprRec, err := adapter.DataToExprRec(source.Expr)
 		if err != nil {
 			return corePubRec, err
@@ -42,39 +36,24 @@ func init() {
 		corePubRec.ValExpr = coreExprRec
 		return corePubRec, nil
 	}
-	DataToRootPtr = func(source ActRec) (core3.RootPtr, error) {
-		var coreRootPtr core3.RootPtr
-		coreADT, err := core1.ConvertFromString(source.ExecID)
-		if err != nil {
-			return coreRootPtr, err
-		}
-		coreRootPtr.ExecID = coreADT
-		coreRootPtr.ExecRN = core2.ConvertFromInt(source.ExecRN)
-		return coreRootPtr, nil
-	}
 	DataToSubRec = func(source ActRec) (core.SubRec, error) {
 		var coreSubRec core.SubRec
-		coreADT, err := core1.ConvertFromString(source.EvalID)
+		coreEvalPtr, err := DataToEvalPtr(source)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.EvalID = coreADT
-		coreADT2, err := core1.ConvertFromString(source.CommID)
+		coreSubRec.EvalPtr = coreEvalPtr
+		coreADT, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.CommID = coreADT2
+		coreSubRec.CommID = coreADT
 		coreSubRec.ActNr = core2.ConvertFromInt(source.ActNr)
-		coreRootPtr, err := DataToRootPtr(source)
+		coreADT2, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.ExecPtr = coreRootPtr
-		coreADT3, err := core1.ConvertFromString(source.ChnlID)
-		if err != nil {
-			return coreSubRec, err
-		}
-		coreSubRec.ChnlID = coreADT3
+		coreSubRec.ChnlID = coreADT2
 		coreExprRec, err := adapter.DataToExprRec(source.Expr)
 		if err != nil {
 			return coreSubRec, err

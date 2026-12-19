@@ -4,7 +4,6 @@
 package adapter
 
 import (
-	core3 "orglang/go-engine/internal/adt/execroot/core"
 	core2 "orglang/go-engine/internal/adt/execvar/core"
 	core1 "orglang/go-engine/internal/adt/identity/core"
 	core "orglang/go-engine/internal/proc/execeval/core"
@@ -13,33 +12,25 @@ import (
 func init() {
 	DataFromEvalRec = func(source core.EvalRec) EvalRec {
 		var adapterEvalRec EvalRec
-		adapterEvalRec.EvalID = core1.ConvertToString(source.EvalID)
-		adapterEvalRec.ExecID = core1.ConvertToString(source.ExecPtr.ExecID)
+		adapterEvalRec.EvalID = core1.ConvertToString(source.EvalPtr.EvalID)
+		adapterEvalRec.ExecID = core1.ConvertToString(source.EvalPtr.RootPtr.ExecID)
+		adapterEvalRec.TermID = core1.ConvertToString(source.TermPtr.TermID)
 		adapterEvalRec.LiabMode = int16(source.LiabMode)
 		return adapterEvalRec
 	}
 	DataToEvalRec = func(source EvalRec) (core.EvalRec, error) {
 		var coreEvalRec core.EvalRec
-		coreADT, err := core1.ConvertFromString(source.EvalID)
+		coreEvalPtr, err := dataToEvalPtr(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.EvalID = coreADT
-		coreRootPtr, err := dataToRootPtr(source)
+		coreEvalRec.EvalPtr = coreEvalPtr
+		coreTermPtr, err := dataToTermPtr(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.ExecPtr = coreRootPtr
+		coreEvalRec.TermPtr = coreTermPtr
 		coreEvalRec.LiabMode = core2.Mode(source.LiabMode)
 		return coreEvalRec, nil
-	}
-	dataToRootPtr = func(source EvalRec) (core3.RootPtr, error) {
-		var coreRootPtr core3.RootPtr
-		coreADT, err := core1.ConvertFromString(source.ExecID)
-		if err != nil {
-			return coreRootPtr, err
-		}
-		coreRootPtr.ExecID = coreADT
-		return coreRootPtr, nil
 	}
 }

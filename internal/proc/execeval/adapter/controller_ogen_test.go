@@ -65,7 +65,7 @@ func TestListProcessExecutionsRejectsInvalidIdentity(t *testing.T) {
 func TestGetProcessExecution(t *testing.T) {
 	id := identity.New()
 	api := &processExecAPIStub{
-		snap: execeval.EvalVarsSnap{ExecPtr: execroot.RootPtr{ExecID: id}},
+		snap: execeval.EvalVarsSnap{EvalPtr: execroot.EvalPtr{RootPtr: execroot.RootPtr{ExecID: id}}},
 	}
 	h := newControllerOgen(api, testLogger())
 

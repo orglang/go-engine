@@ -11,8 +11,8 @@ import (
 
 type CommRec struct {
 	CommID          identity.ADT
-	ProviderExecPtr execroot.RootPtr
-	ClientExecPtr   execroot.RootPtr
+	ProviderEvalPtr execroot.EvalPtr
+	ClientEvalPtr   execroot.EvalPtr
 	OffsetNr        seqnum.ADT
 	ActNr           seqnum.ADT
 }

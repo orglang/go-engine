@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"testing"
 
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -19,16 +20,16 @@ type poolExecutionAPISpy struct {
 	takeCalls  int
 	spawnCalls int
 	listCalls  int
-	listRefs   []execeval.EvalPtr
+	listRefs   []execroot.EvalPtr
 	runSpec    execeval.EvalSpec
 	takeSpec   execstep.StepSpec
 	spawnSpec  execstep.StepSpec
 }
 
-func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (execeval.EvalPtr, error) {
+func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (execroot.EvalPtr, error) {
 	s.runCalls++
 	s.runSpec = spec
-	return execeval.EvalPtr{EvalID: identity.New(), ExecID: identity.New(), ExecRN: seqnum.ADT(1)}, nil
+	return execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: identity.New(), ExecRN: seqnum.ADT(1)}}, nil
 }
 
 func (s *poolExecutionAPISpy) Take(_ context.Context, spec execstep.StepSpec) error {
@@ -37,13 +38,13 @@ func (s *poolExecutionAPISpy) Take(_ context.Context, spec execstep.StepSpec) er
 	return nil
 }
 
-func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execstep.StepSpec) (execeval.EvalPtr, error) {
+func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execstep.StepSpec) (execroot.EvalPtr, error) {
 	s.spawnCalls++
 	s.spawnSpec = spec
-	return execeval.EvalPtr{EvalID: identity.New(), ExecID: identity.New(), ExecRN: seqnum.ADT(1)}, nil
+	return execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: identity.New(), ExecRN: seqnum.ADT(1)}}, nil
 }
 
-func (s *poolExecutionAPISpy) ListExecutions(_ context.Context, termID identity.ADT) ([]execeval.EvalPtr, error) {
+func (s *poolExecutionAPISpy) ListExecutions(_ context.Context, termID identity.ADT) ([]execroot.EvalPtr, error) {
 	s.listCalls++
 	return s.listRefs, nil
 }
@@ -191,7 +192,7 @@ func TestControllerOgenListPoolExecutions(t *testing.T) {
 	execID := identity.New()
 	termID := identity.New()
 	api := &poolExecutionAPISpy{
-		listRefs: []execeval.EvalPtr{{EvalID: identity.New(), ExecID: execID, ExecRN: 7}},
+		listRefs: []execroot.EvalPtr{{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: 7}}},
 	}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	handler := newControllerOgen(api, logger)

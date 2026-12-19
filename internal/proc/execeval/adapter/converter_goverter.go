@@ -1,7 +1,6 @@
 package adapter
 
 import (
-	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 )
 
@@ -10,12 +9,12 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Data.*
 var (
-	// goverter:map . ExecPtr | dataToRootPtr
-	// goverter:ignore TermQN
+	// goverter:map . EvalPtr | dataToEvalPtr
+	// goverter:map . TermPtr | dataToTermPtr
 	DataToEvalRec func(EvalRec) (execeval.EvalRec, error)
-	// goverter:autoMap ExecPtr
-	// goverter:ignore TermQN
+	// goverter:map EvalPtr.EvalID EvalID
+	// goverter:map EvalPtr.RootPtr.ExecID ExecID
+	// goverter:map TermPtr.TermID TermID
+	// goverter:map LiabMode LiabMode
 	DataFromEvalRec func(execeval.EvalRec) EvalRec
-	// goverter:ignore ExecRN
-	dataToRootPtr func(EvalRec) (execroot.RootPtr, error)
 )

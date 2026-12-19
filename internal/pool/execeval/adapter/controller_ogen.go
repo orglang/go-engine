@@ -56,6 +56,7 @@ func (h *controllerOgen) CreatePoolEvaluation(ctx context.Context, req *ogenapi.
 	return evalPtrToOgen(evalPtr), nil
 }
 
+// CreatePoolExecution supplies a zero-valued RootPtr for the create branch.
 func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.PoolExecDriveExecReq) (*ogenapi.PoolExecDriveExecRes, error) {
 	if req == nil {
 		return nil, errors.New("pool execution drive request is required")
@@ -66,6 +67,7 @@ func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.P
 	return nil, driveExecNotImplemented(execroot.RootPtr{})
 }
 
+// DrivePoolExecution builds the aggregate pointer from the path ID and expected revision.
 func (h *controllerOgen) DrivePoolExecution(ctx context.Context, req *ogenapi.PoolExecDriveExecReq, params ogenapi.DrivePoolExecutionParams) (*ogenapi.PoolExecDriveExecRes, error) {
 	if req == nil {
 		return nil, errors.New("pool execution drive request is required")

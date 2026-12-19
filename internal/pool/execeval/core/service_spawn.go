@@ -39,6 +39,6 @@ func (s *service) Spawn(ctx context.Context, spec execstep.StepSpec) (_ execroot
 		s.log.Error("proc spawning failed", rootPtrAttr, slog.Any("error", transactErr))
 		return execroot.EvalPtr{}, transactErr
 	}
-	s.log.Debug("proc spawning succeed", rootPtrAttr, slog.Any("proc", newEval.ExecPtr))
+	s.log.Debug("proc spawning succeed", rootPtrAttr, slog.Any("proc", newEval.EvalPtr.RootPtr))
 	return EvalPtr{EvalID: newEval.EvalID, ExecID: newEval.ExecPtr.ExecID, ExecRN: newEval.ExecPtr.ExecRN}, nil
 }

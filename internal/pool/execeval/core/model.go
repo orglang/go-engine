@@ -20,10 +20,8 @@ type EvalSpec struct {
 	AssetVars []execvar.VarSpec
 }
 
-type EvalPtr = execroot.EvalPtr
-
 type EvalRec struct {
-	EvalPtr  EvalPtr
+	EvalPtr  execroot.EvalPtr
 	TermPtr  descterm.TermPtr
 	LiabMode execvar.Mode
 }
@@ -40,19 +38,19 @@ type EvalEff struct {
 }
 
 type EvalSnap1 struct {
-	EvalPtr EvalPtr
+	EvalPtr execroot.EvalPtr
 	LiabVar execvar.VarRec
 }
 
 type EvalSnap2 struct {
-	EvalPtr    EvalPtr
+	EvalPtr    execroot.EvalPtr
 	LiabMode   execvar.Mode
 	StructVars []execvar.StructRec
 	LinearVars []execvar.LinearRec
 }
 
 type EvalSnap3 struct {
-	EvalPtr     EvalPtr
+	EvalPtr     execroot.EvalPtr
 	StructVars  map[symbol.ADT]execvar.StructRec
 	StructExprs map[symbol.ADT]desctype.ExprRec
 	LinearVars  map[symbol.ADT]execvar.LinearRec

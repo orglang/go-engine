@@ -6,41 +6,34 @@ import (
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
-type ExprRec interface {
-	IsExprRec()
-}
+type ExprRec interface { IsExprRec() }
 
-// step (aka Act)
 type ActRec interface {
 	act()
 	GetCommID() identity.ADT
 	GetActNr() seqnum.ADT
 }
 
-// publication (aka msg)
 type PubRec struct {
-	EvalID  identity.ADT
-	CommID  identity.ADT
-	ActNr   seqnum.ADT
-	ExecPtr execroot.RootPtr
-	ChnlID  identity.ADT
+	EvalPtr execroot.EvalPtr
+	CommID identity.ADT
+	ActNr seqnum.ADT
+	ChnlID identity.ADT
 	ValExpr ExprRec
 }
 
-func (r PubRec) act()                    {}
+func (r PubRec) act() {}
 func (r PubRec) GetCommID() identity.ADT { return r.CommID }
-func (r PubRec) GetActNr() seqnum.ADT    { return r.ActNr }
+func (r PubRec) GetActNr() seqnum.ADT { return r.ActNr }
 
-// subscription (aka srv)
 type SubRec struct {
-	EvalID   identity.ADT
-	CommID   identity.ADT
-	ActNr    seqnum.ADT
-	ExecPtr  execroot.RootPtr
-	ChnlID   identity.ADT
+	EvalPtr execroot.EvalPtr
+	CommID identity.ADT
+	ActNr seqnum.ADT
+	ChnlID identity.ADT
 	ContExpr ExprRec
 }
 
-func (r SubRec) act()                    {}
+func (r SubRec) act() {}
 func (r SubRec) GetCommID() identity.ADT { return r.CommID }
-func (r SubRec) GetActNr() seqnum.ADT    { return r.ActNr }
+func (r SubRec) GetActNr() seqnum.ADT { return r.ActNr }

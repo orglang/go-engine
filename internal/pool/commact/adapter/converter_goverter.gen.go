@@ -14,6 +14,11 @@ import (
 func init() {
 	DataToPubRec = func(source ActRec) (core.PubRec, error) {
 		var corePubRec core.PubRec
+		coreADT0, err := core1.ConvertFromString(source.EvalID)
+		if err != nil {
+			return corePubRec, err
+		}
+		corePubRec.EvalID = coreADT0
 		coreADT, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return corePubRec, err
@@ -49,6 +54,11 @@ func init() {
 	}
 	DataToSubRec = func(source ActRec) (core.SubRec, error) {
 		var coreSubRec core.SubRec
+		coreADT0, err := core1.ConvertFromString(source.EvalID)
+		if err != nil {
+			return coreSubRec, err
+		}
+		coreSubRec.EvalID = coreADT0
 		coreADT, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return coreSubRec, err

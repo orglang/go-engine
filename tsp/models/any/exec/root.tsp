@@ -18,4 +18,20 @@ model EvalPtr {
 model RootRef {
   exec_qn: Any.Uniqsym;
   exec_rn: Any.Revnum;
+
+/** Direct Execution import declaration. */
+model DeclSpec {
+  imp_vars?: VarSpec[];
+}
+
+/** Import another Execution under a local alias. */
+model VarSpec {
+  exec_id: Any.Identity;
+  alias_name: Any.Symbol;
+}
+
+/** Provider Exchange declaration. */
+model ExchSpec {
+  exch_name: Any.Symbol;
+  type_qn: Any.Uniqsym;
 }

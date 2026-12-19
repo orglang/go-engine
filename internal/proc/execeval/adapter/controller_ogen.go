@@ -42,7 +42,7 @@ func (h *controllerOgen) CreateProcessExecution(ctx context.Context, req *ogenap
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	if err := validateEmptyDriveExec(req.Decl, len(req.Evals), len(req.Exchs)); err != nil {
+	if err := rejectUnsupportedDriveExecSections(req.Decl, len(req.Evals), len(req.Exchs)); err != nil {
 		return nil, err
 	}
 	ptr, evalIDs, err := h.api.DriveExec(ctx, execroot.RootPtr{}, execeval.ExecSpec{})
@@ -64,7 +64,7 @@ func (h *controllerOgen) DriveProcessExecution(ctx context.Context, req *ogenapi
 		return nil, err
 	}
 	rootPtr := execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ConvertFromInt(int64(params.Rn))}
-	if err := validateEmptyDriveExec(req.Decl, len(req.Evals), len(req.Exchs)); err != nil {
+	if err := rejectUnsupportedDriveExecSections(req.Decl, len(req.Evals), len(req.Exchs)); err != nil {
 		return nil, err
 	}
 	ptr, evalIDs, err := h.api.DriveExec(ctx, rootPtr, execeval.ExecSpec{})
@@ -74,7 +74,7 @@ func (h *controllerOgen) DriveProcessExecution(ctx context.Context, req *ogenapi
 	return driveExecResToOgen(ptr, evalIDs), nil
 }
 
-func validateEmptyDriveExec(decl ogenapi.OptAnyExecDeclSpec, evalCount, exchCount int) error {
+func rejectUnsupportedDriveExecSections(decl ogenapi.OptAnyExecDeclSpec, evalCount, exchCount int) error {
 	if value, ok := decl.Get(); ok && value.ImpVars != nil || evalCount != 0 || exchCount != 0 {
 		return execeval.ErrDriveExecSectionsNotImplemented
 	}

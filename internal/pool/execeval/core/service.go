@@ -19,6 +19,7 @@ import (
 )
 
 type API interface {
+	DriveAPI
 	Run(context.Context, OldEvalSpec) (execroot.EvalPtr, error)
 	Take(context.Context, OldStepSpec) error
 	Spawn(context.Context, OldStepSpec) (execroot.EvalPtr, error)

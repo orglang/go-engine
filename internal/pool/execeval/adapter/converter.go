@@ -57,7 +57,7 @@ func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
 		return execeval.EvalRec{}, err
 	}
 	return execeval.EvalRec{
-		EvalPtr: execeval.EvalPtr{
+		EvalPtr: execroot.EvalPtr{
 			EvalID:  evalID,
 			RootPtr: execroot.RootPtr{ExecID: execID},
 		},

@@ -10,7 +10,7 @@ import (
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 )
 
-type EvalSpec struct {
+type OldEvalSpec struct {
 	// ссылка на декларацию вновь создаваемого пула
 	TermQN uniqsym.ADT
 	// внутренняя и внешняя ссылки на вновь создаваемый пул
@@ -33,7 +33,7 @@ type EvalMod struct {
 func (mod EvalMod) isEmpty() bool { return len(mod.Vars) == 0 }
 
 type EvalEff struct {
-	Steps []StepSpec
+	Steps []OldStepSpec
 }
 
 type EvalSnap1 struct {

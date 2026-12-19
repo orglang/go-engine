@@ -6,10 +6,11 @@ import (
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	descterm "orglang/go-engine/internal/pool/descterm/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
+
+	descterm "orglang/go-engine/internal/pool/descterm/core"
 
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 )

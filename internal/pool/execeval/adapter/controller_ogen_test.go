@@ -51,7 +51,7 @@ func (s *poolExecutionAPISpy) ListExecutions(_ context.Context, termID identity.
 func newPoolStepRequest() (*ogenapi.PoolExecStepSpec, identity.ADT) {
 	execID := identity.New()
 	return &ogenapi.PoolExecStepSpec{
-		EvalPtr: ogenapi.AnyExecEvalPtr{EvalID: ogenapi.AnyIdentity(identity.ConvertToString(identity.New())), ExecPtr: ogenapi.AnyExecExecPtr{
+		EvalPtr: ogenapi.AnyExecEvalPtr{EvalID: ogenapi.AnyIdentity(identity.ConvertToString(identity.New())), ExecPtr: ogenapi.AnyExecRootPtr{
 			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(execID)),
 			ExecRn: 3,
 		}},

@@ -32,8 +32,8 @@ func newRepo() execeval.Repo { return new(daoPgx) }
 
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRec) error {
 	dto := DataFromEvalRec(rec)
-	dto.EvalID = rec.EvalID.String()
-	rootPtrAttr := slog.Any("rootPtr", rec.RootPtr)
+	dto.EvalID = rec.EvalPtr.EvalID.String()
+	rootPtrAttr := slog.Any("rootPtr", rec.EvalPtr.RootPtr)
 	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.ExecRN, dto.LiabMode)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)

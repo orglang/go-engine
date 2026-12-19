@@ -10,8 +10,7 @@ import (
 	"github.com/georgysavva/scany/v2/pgxscan"
 	"github.com/jackc/pgx/v5"
 
-	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
-	execroot "orglang/go-engine/internal/adt/execroot/core"
+		execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -48,11 +47,11 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	return nil
 }
 
-func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execroot.RootPtr) (execeval.EvalSnap2, error) {
+func (dao *daoPgx) GetSnapByEvalPtr(ctx context.Context, conn tx.Conn, ref execeval.EvalPtr) (execeval.EvalSnap2, error) {
 	rootPtrAttr := slog.Any("rootPtr", ref)
-	rows, err := conn.Pgx.Query(ctx, selectSnapByRootPtr, execrootadapter.DataFromRootPtr(ref).ExecID)
+	rows, err := conn.Pgx.Query(ctx, selectSnapByEvalPtr, ref.RootPtr.ExecID.String(), ref.EvalID.String())
 	if err != nil {
-		dao.log.Error("query execution failed", rootPtrAttr, slog.String("sql", selectSnapByRootPtr))
+		dao.log.Error("query execution failed", rootPtrAttr, slog.String("sql", selectSnapByEvalPtr))
 		return execeval.EvalSnap2{}, err
 	}
 	defer rows.Close()
@@ -110,27 +109,31 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 	return DataToSnapMap(dtos)
 }
 
-func (dao *daoPgx) ListRootPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootPtr, error) {
+func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execeval.EvalPtr, error) {
 	rows, err := conn.Pgx.Query(ctx, selectExecRootPtrsByTermID, termID.String())
 	if err != nil {
-		dao.log.ErrorContext(ctx, "execution root pointer query failed", slog.Any("term_id", termID), slog.Any("error", err))
+		dao.log.ErrorContext(ctx, "execution evaluation pointer query failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err
 	}
 	defer rows.Close()
 
-	dtos, err := pgx.CollectRows(rows, pgx.RowToStructByName[execRootPtrRow])
+	dtos, err := pgx.CollectRows(rows, pgx.RowToStructByName[execEvalPtrRow])
 	if err != nil {
-		dao.log.ErrorContext(ctx, "execution root pointer scan failed", slog.Any("term_id", termID), slog.Any("error", err))
+		dao.log.ErrorContext(ctx, "execution evaluation pointer scan failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err
 	}
 
-	rootPtrs := make([]execroot.RootPtr, 0, len(dtos))
+	evalPtrs := make([]execeval.EvalPtr, 0, len(dtos))
 	for _, dto := range dtos {
 		execID, convertErr := identity.ConvertFromString(dto.ExecID)
 		if convertErr != nil {
 			return nil, convertErr
 		}
-		rootPtrs = append(rootPtrs, execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
+		evalID, convertErr := identity.ConvertFromString(dto.EvalID)
+		if convertErr != nil {
+			return nil, convertErr
+		}
+		evalPtrs = append(evalPtrs, execeval.EvalPtr{EvalID: evalID, RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)}})
 	}
-	return rootPtrs, nil
+	return evalPtrs, nil
 }

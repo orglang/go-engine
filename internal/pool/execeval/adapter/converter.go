@@ -50,7 +50,7 @@ func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
 	if err != nil {
 		return execeval.EvalRec{}, err
 	}
-	termQN, err := uniqsym.ConvertFromString(dto.TermQN)
+	termID, err := identity.ConvertFromString(dto.TermID)
 	if err != nil {
 		return execeval.EvalRec{}, err
 	}
@@ -59,7 +59,7 @@ func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
 			EvalID:  evalID,
 			RootPtr: execroot.RootPtr{ExecID: execID},
 		},
-		TermQN:   termQN,
+		TermPtr: descterm.TermPtr{TermID: termID},
 		LiabMode: execvar.Mode(dto.LiabMode),
 	}, nil
 }
@@ -68,7 +68,7 @@ func DataFromEvalRec(rec execeval.EvalRec) EvalRec {
 	return EvalRec{
 		EvalID:   identity.ConvertToString(rec.EvalPtr.EvalID),
 		ExecID:   identity.ConvertToString(rec.EvalPtr.ExecID),
-		TermQN:   uniqsym.ConvertToString(rec.TermQN),
+		TermID:   identity.ConvertToString(rec.TermPtr.TermID),
 		LiabMode: int16(rec.LiabMode),
 	}
 }

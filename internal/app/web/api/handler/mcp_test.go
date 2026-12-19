@@ -46,7 +46,7 @@ func TestDescriptionEditInputSchemasAreSelfContained(t *testing.T) {
 
 func TestProcDescEditInputDecodesIntoOgenModels(t *testing.T) {
 	data := []byte(`{
-		"desc_ref": {"desc_ns": "org.test", "desc_rn": 0},
+		"desc_ref": {"desc_ns": "org.test"},
 		"spec": {"desc_decl": {}, "desc_def": {"type_specs": []}}
 	}`)
 	var input descInput[ogenapi.EditProcDescReq]

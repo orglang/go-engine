@@ -17,7 +17,7 @@ import (
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
 )
 
-func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.EvalPtr, err error) {
+func (s *service) Run(ctx context.Context, spec OldEvalSpec) (_ execroot.EvalPtr, err error) {
 	specAttr := slog.Any("spec", spec)
 	s.log.Debug("creation started", specAttr)
 	var termPtr descterm.TermPtr

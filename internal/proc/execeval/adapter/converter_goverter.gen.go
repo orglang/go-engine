@@ -21,10 +21,11 @@ func init() {
 	}
 	DataToEvalRec = func(source EvalRec) (core.EvalRec, error) {
 		var coreEvalRec core.EvalRec
-		coreEvalRec.EvalPtr, err := dataToEvalPtr(source)
+		evalPtr, err := dataToEvalPtr(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
+		coreEvalRec.EvalPtr = evalPtr
 		termID, err := core1.ConvertFromString(source.TermID)
 		if err != nil {
 			return coreEvalRec, err

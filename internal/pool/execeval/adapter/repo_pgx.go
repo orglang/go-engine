@@ -105,7 +105,7 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 	return DataToSnapMap(dtos)
 }
 
-func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execeval.EvalPtr, error) {
+func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.EvalPtr, error) {
 	rows, err := conn.Pgx.Query(ctx, selectEvalPtrsByTermID, termID.String())
 	if err != nil {
 		dao.log.ErrorContext(ctx, "execution evaluation pointer query failed", slog.Any("term_id", termID), slog.Any("error", err))
@@ -119,7 +119,7 @@ func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termI
 		return nil, err
 	}
 
-	evalPtrs := make([]execeval.EvalPtr, 0, len(dtos))
+	evalPtrs := make([]execroot.EvalPtr, 0, len(dtos))
 	for _, dto := range dtos {
 		execID, convertErr := identity.ConvertFromString(dto.ExecID)
 		if convertErr != nil {
@@ -129,7 +129,7 @@ func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termI
 		if convertErr != nil {
 			return nil, convertErr
 		}
-		evalPtrs = append(evalPtrs, execeval.EvalPtr{EvalID: evalID, ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
+		evalPtrs = append(evalPtrs, execroot.EvalPtr{EvalID: evalID, ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)})
 	}
 	return evalPtrs, nil
 }

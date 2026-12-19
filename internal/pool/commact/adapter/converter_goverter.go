@@ -12,9 +12,7 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 // goverter:extend orglang/go-engine/internal/pool/execeval/adapter:Data.*
 var (
-	// goverter:map EvalID EvalID
-	// goverter:map ExecID RootPtr.ExecID
-	// goverter:map ExecRN RootPtr.ExecRN
+	// goverter:map . EvalPtr | dataToEvalPtr
 	DataToEvalPtr func(ActRec) (execroot.EvalPtr, error)
 	// goverter:map . EvalPtr
 	// goverter:map Expr ValExpr

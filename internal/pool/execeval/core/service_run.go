@@ -8,13 +8,13 @@ import (
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 	execcomm "orglang/go-engine/internal/pool/execcomm/core"
-	execvar "orglang/go-engine/internal/adt/execvar/core"
 )
 
 func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.EvalPtr, err error) {

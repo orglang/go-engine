@@ -2,12 +2,12 @@ package core
 
 import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
-	execvar "orglang/go-engine/internal/adt/execvar/core"
 )
 
 type EvalSpec struct {

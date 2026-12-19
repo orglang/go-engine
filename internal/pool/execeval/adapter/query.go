@@ -17,8 +17,8 @@ WHERE exec_id = $1
   AND exec_rn = $2
 	`
 	insertExecEval = `
-INSERT INTO pool_exec_evals (eval_id, exec_id, exec_rn, liab_mode)
-VALUES ($1, $2, $3, $4)
+INSERT INTO pool_exec_evals (eval_id, exec_id, liab_mode)
+VALUES ($1, $2, $3)
 	`
 	insertImplBind = `
 INSERT INTO pool_impl_binds (impl_qn, impl_id, kind)
@@ -49,15 +49,15 @@ WHERE eval.exec_id = $1
   AND eval.eval_id = $2
 `
 	selectSnapByQN = `
-SELECT sem.exec_id AS "sem.exec_id", sem.exec_rn AS "sem.exec_rn", exec.liab_mode,
+SELECT sem.exec_id AS "sem.exec_id", root.exec_rn AS "sem.exec_rn", sem.liab_mode,
     struct_var.eval_id, struct_var.exec_id, struct_var.exec_rn, struct_var.comm_id, struct_var.chnl_id,
     struct_var.chnl_ph, struct_var.expr_ck, struct_var.side,
     linear_var.eval_id, linear_var.exec_id, linear_var.exec_rn, linear_var.comm_id, linear_var.chnl_id,
     linear_var.chnl_ph, linear_var.expr_ck, linear_var.side
 FROM pool_exec_evals sem
-JOIN pool_exec_evals exec ON exec.exec_id = sem.exec_id
-JOIN pool_struct_vars struct_var ON struct_var.exec_id = sem.exec_id AND struct_var.eval_id = sem.eval_id AND struct_var.side = 1 AND exec.liab_mode = 1
-JOIN pool_linear_vars linear_var ON linear_var.exec_id = sem.exec_id AND linear_var.eval_id = sem.eval_id AND linear_var.side = 1 AND exec.liab_mode = 2
+JOIN pool_exec_roots root ON root.exec_id = sem.exec_id
+JOIN pool_struct_vars struct_var ON struct_var.exec_id = sem.exec_id AND struct_var.eval_id = sem.eval_id AND struct_var.side = 1 AND sem.liab_mode = 1
+JOIN pool_linear_vars linear_var ON linear_var.exec_id = sem.exec_id AND linear_var.eval_id = sem.eval_id AND linear_var.side = 1 AND sem.liab_mode = 2
 JOIN pool_impl_binds bind ON bind.impl_id = sem.exec_id
 WHERE bind.impl_qn = $1
 ORDER BY struct_var.exec_rn DESC, linear_var.exec_rn DESC

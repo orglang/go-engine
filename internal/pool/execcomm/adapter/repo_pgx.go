@@ -32,8 +32,8 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execcomm.CommRe
 	dto := DataFromRec(rec)
 	refAttr := slog.Any("comm_id", rec.CommID)
 	_, err := conn.Pgx.Exec(ctx, insertCommRec,
-		dto.CommID, dto.ProviderExecID, dto.ProviderExecRN,
-		dto.ClientExecID, dto.ClientExecRN, dto.OffsetNr, dto.ActNr,
+		dto.CommID, dto.ProviderExecID, dto.ProviderExecRN, dto.ProviderEvalID,
+		dto.ClientExecID, dto.ClientExecRN, dto.ClientEvalID, dto.OffsetNr, dto.ActNr,
 	)
 	if err != nil {
 		dao.log.Error("Communication insertion failed", refAttr, slog.Any("error", err))

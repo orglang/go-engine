@@ -30,7 +30,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 	evalMod, evalEff, commMod, takeErr := s.takeStep(ctx, evalSnap, spec.PoolExpr)
 	if takeErr == nil {
 		for i := range evalMod.Vars {
-			if evalMod.Vars[i].GetRootPtr().ExecID == evalSnap.EvalPtr.RootPtr.ExecID {
+			if evalMod.Vars[i].GetRootPtr().ExecID == evalSnap.EvalPtr.ExecID {
 				switch variable := evalMod.Vars[i].(type) {
 				case execvar.StructRec:
 					variable.EvalID = evalSnap.EvalPtr.EvalID
@@ -54,7 +54,7 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 	execPtrs := map[string]execroot.RootPtr{}
 	if commMod.ProviderExecID.IsEmpty() {
 		// Non-communication steps still mutate the active Execution root.
-		execPtrs[evalSnap.EvalPtr.RootPtr.ExecID.String()] = evalSnap.EvalPtr.RootPtr
+		execPtrs[evalSnap.EvalPtr.ExecID.String()] = execroot.RootPtr{ExecID: evalSnap.EvalPtr.ExecID, ExecRN: evalSnap.EvalPtr.ExecRN}
 	} else {
 		// A communication step always mutates the provider execution root. The
 		// initiating client root is added only if its own variables change.

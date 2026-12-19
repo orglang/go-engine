@@ -51,14 +51,13 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 		request := poolPatchRequest()
 		created, err := client.EditPoolDescription(t.Context(), request, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
-			Rn: ogenapi.AnyRevnum(0),
 		})
 		require.NoError(t, err)
 		require.Equal(t, ogenapi.AnyRevnum(1), created.DescPtr.DescRn)
 
 		unchanged, err := client.EditPoolDescription(t.Context(), request, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
-			Rn: created.DescPtr.DescRn,
+			Rn: ogenapi.OptAnyRevnum{Value: created.DescPtr.DescRn, Set: true},
 		})
 		require.NoError(t, err)
 		require.Equal(t, created.DescPtr, unchanged.DescPtr)
@@ -68,7 +67,7 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 		renameRequest.DescDecl.SetTo(ogenapi.AnyDescDeclSpec{DescNs: ogenapi.OptAnyUniqsym{Value: renamedNS, Set: true}})
 		renamed, err := client.EditPoolDescription(t.Context(), renameRequest, ogenapi.EditPoolDescriptionParams{
 			Ns: ns,
-			Rn: unchanged.DescPtr.DescRn,
+			Rn: ogenapi.OptAnyRevnum{Value: unchanged.DescPtr.DescRn, Set: true},
 		})
 		require.NoError(t, err)
 		require.Equal(t, created.DescPtr.DescID, renamed.DescPtr.DescID)
@@ -81,13 +80,13 @@ func TestIntegrationPatchDescriptionAggregates(t *testing.T) {
 			ImpVars: []ogenapi.AnyImpVarSpec{{DescNs: renamedNS, AliasName: "shared"}},
 		})
 		imported, err := client.EditPoolDescription(t.Context(), importRequest, ogenapi.EditPoolDescriptionParams{
-			Ns: importerNS, Rn: ogenapi.AnyRevnum(0),
+			Ns: importerNS,
 		})
 		require.NoError(t, err)
 		require.Equal(t, ogenapi.AnyRevnum(1), imported.DescPtr.DescRn)
 
 		unchangedImport, err := client.EditPoolDescription(t.Context(), importRequest, ogenapi.EditPoolDescriptionParams{
-			Ns: importerNS, Rn: imported.DescPtr.DescRn,
+			Ns: importerNS, Rn: ogenapi.OptAnyRevnum{Value: imported.DescPtr.DescRn, Set: true},
 		})
 		require.NoError(t, err)
 		require.Equal(t, imported.DescPtr, unchangedImport.DescPtr)

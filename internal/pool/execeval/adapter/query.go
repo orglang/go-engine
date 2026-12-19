@@ -49,7 +49,7 @@ WHERE eval.exec_id = $1
   AND eval.eval_id = $2
 `
 	selectSnapByQN = `
-SELECT sem.exec_id AS "sem.exec_id", root.exec_rn AS "sem.exec_rn", sem.liab_mode,
+SELECT sem.exec_id AS "sem.exec_id", root.exec_rn AS "sem.exec_rn", sem.liab_mode AS "exec.liab_mode",
     struct_var.eval_id, struct_var.exec_id, struct_var.exec_rn, struct_var.comm_id, struct_var.chnl_id,
     struct_var.chnl_ph, struct_var.expr_ck, struct_var.side,
     linear_var.eval_id, linear_var.exec_id, linear_var.exec_rn, linear_var.comm_id, linear_var.chnl_id,

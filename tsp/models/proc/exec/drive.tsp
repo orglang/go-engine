@@ -27,7 +27,7 @@ model InitSpec {
 
 /** Append a Process execution expression to an Evaluation. */
 model StepSpec {
-  act_expr: Proc.Desc.Term.ExprSpec;
+  act_expr: Desc.Term.ExprSpec;
 }
 
 /** Result of creating or driving an Execution. */

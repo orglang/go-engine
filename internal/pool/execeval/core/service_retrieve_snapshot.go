@@ -1,6 +1,7 @@
 package core
 
 import (
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"context"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/lib/tx"
@@ -8,7 +9,7 @@ import (
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 )
 
-func (s *service) retrieveSnap(ctx context.Context, ref EvalPtr) (_ EvalSnap3, err error) {
+func (s *service) retrieveSnap(ctx context.Context, ref execroot.EvalPtr) (_ EvalSnap3, err error) {
 	var evalSnap EvalSnap2
 	err = s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		evalSnap, err = s.execEvalRepo.GetSnapByEvalPtr(txCtx, conn, ref)

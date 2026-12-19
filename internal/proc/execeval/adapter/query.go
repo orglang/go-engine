@@ -12,16 +12,10 @@ FROM proc_exec_roots
 WHERE exec_id = $1
 `
 	touchExecRootRec = `
-WITH touched AS (
-    UPDATE proc_exec_roots
-    SET exec_rn = exec_rn + 1
-    WHERE exec_id = $1 AND exec_rn = $2
-    RETURNING exec_id, exec_rn
-)
-UPDATE proc_exec_evals AS eval
-SET exec_rn = touched.exec_rn
-FROM touched
-WHERE eval.exec_id = touched.exec_id
+UPDATE proc_exec_roots
+SET exec_rn = exec_rn + 1
+WHERE exec_id = $1
+  AND exec_rn = $2
 `
 	insertExecEval = `
 INSERT INTO proc_exec_evals (eval_id, exec_id, exec_rn, liab_mode)
@@ -45,22 +39,16 @@ INSERT INTO proc_linear_vars (eval_id, exec_id, exec_rn, comm_id, chnl_id, chnl_
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 	`
 	updateExec = `
-WITH touched AS (
-    UPDATE proc_exec_roots
-    SET exec_rn = exec_rn + 1
-    WHERE exec_id = @exec_id AND exec_rn = @exec_rn
-    RETURNING exec_id, exec_rn
-)
-UPDATE proc_exec_evals AS eval
-SET exec_rn = touched.exec_rn
-FROM touched
-WHERE eval.exec_id = touched.exec_id
+UPDATE proc_exec_roots
+SET exec_rn = exec_rn + 1
+WHERE exec_id = @exec_id
+  AND exec_rn = @exec_rn
 	`
 	selectSnapByRootPtr = `
 SELECT
     exec.eval_id,
     exec.exec_id,
-    CASE WHEN $2 = 0 THEN exec.exec_rn ELSE $2 END AS exec_rn,
+    CASE WHEN $2 = 0 THEN root.exec_rn ELSE $2 END AS exec_rn,
     exec.liab_mode,
     (
         SELECT array_agg(row(latest.*))
@@ -70,12 +58,13 @@ SELECT
             FROM proc_linear_vars
             WHERE exec_id = exec.exec_id
               AND eval_id = exec.eval_id
-              AND exec_rn <= CASE WHEN $2 = 0 THEN exec.exec_rn ELSE $2 END
+              AND exec_rn <= CASE WHEN $2 = 0 THEN root.exec_rn ELSE $2 END
             ORDER BY chnl_ph, exec_rn DESC
         ) latest
     ) AS linear_vars
 FROM proc_exec_evals exec
+JOIN proc_exec_roots root ON root.exec_id = exec.exec_id
 WHERE exec.exec_id = $1
-  AND ($2 = 0 OR $2 <= exec.exec_rn)
+  AND ($2 = 0 OR $2 <= root.exec_rn)
 	`
 )

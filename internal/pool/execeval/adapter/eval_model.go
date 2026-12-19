@@ -6,24 +6,24 @@ import (
 )
 
 type EvalRec struct {
-	EvalID   string `db:"eval_id"`
-	ExecID   string `db:"exec_id"`
-	TermQN   string `db:"term_qn"`
-	LiabMode int16  `db:"liab_mode"`
+	EvalID string `db:"eval_id"`
+	ExecID string `db:"exec_id"`
+	TermID string `db:"term_id"`
+	LiabMode int16 `db:"liab_mode"`
 }
 
 type EvalSnap1 struct {
-	ExecPtr   execrootadapter.RootPtr `db:"sem"`
-	LiabMode  int16                   `db:"exec.liab_mode"`
-	StructVar *execvaradapter.VarRec  `db:"struct_var"`
-	LinearVar *execvaradapter.VarRec  `db:"linear_var"`
+	ExecPtr execrootadapter.RootPtr `db:"sem"`
+	LiabMode int16 `db:"exec.liab_mode"`
+	StructVar *execvaradapter.VarRec `db:"struct_var"`
+	LinearVar *execvaradapter.VarRec `db:"linear_var"`
 }
 
 type EvalSnap2 struct {
-	EvalID     string                  `db:"eval_id"`
-	ExecID     string                  `db:"exec_id"`
-	ExecRN     int64                   `db:"exec_rn"`
-	LiabMode   int16                   `db:"liab_mode"`
+	EvalID string `db:"eval_id"`
+	ExecID string `db:"exec_id"`
+	ExecRN int64 `db:"exec_rn"`
+	LiabMode int16 `db:"liab_mode"`
 	StructVars []execvaradapter.VarRec `db:"struct_vars"`
 	LinearVars []execvaradapter.VarRec `db:"linear_vars"`
 }

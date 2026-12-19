@@ -14,11 +14,6 @@ import (
 func init() {
 	DataToPubRec = func(source ActRec) (core.PubRec, error) {
 		var corePubRec core.PubRec
-		coreADT, err := core1.ConvertFromString(source.EvalID)
-		if err != nil {
-			return corePubRec, err
-		}
-		corePubRec.EvalPtr.EvalID = coreADT
 		coreADT2, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return corePubRec, err
@@ -29,7 +24,7 @@ func init() {
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.EvalPtr.RootPtr = coreEvalPtr
+		corePubRec.EvalPtr = coreEvalPtr
 		coreADT3, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return corePubRec, err
@@ -57,11 +52,6 @@ func init() {
 	}
 	DataToSubRec = func(source ActRec) (core.SubRec, error) {
 		var coreSubRec core.SubRec
-		coreADT, err := core1.ConvertFromString(source.EvalID)
-		if err != nil {
-			return coreSubRec, err
-		}
-		coreSubRec.EvalPtr.EvalID = coreADT
 		coreADT2, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return coreSubRec, err
@@ -72,7 +62,7 @@ func init() {
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.EvalPtr.RootPtr = coreEvalPtr
+		coreSubRec.EvalPtr = coreEvalPtr
 		coreADT3, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return coreSubRec, err

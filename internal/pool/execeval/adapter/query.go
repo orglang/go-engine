@@ -9,7 +9,6 @@ VALUES ($1, $2)
 SELECT exec_rn
 FROM pool_exec_roots
 WHERE exec_id = $1
-FOR UPDATE
 `
 	touchExecRoot = `
 UPDATE pool_exec_roots

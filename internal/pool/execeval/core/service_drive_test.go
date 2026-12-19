@@ -20,10 +20,10 @@ func (driveExecTestTransactor) ImplicitTx(ctx context.Context, fn func(context.C
 }
 
 type driveExecTestRootRepo struct {
-	rec       execroot.RootRec
-	added     int
-	touched   int
-	getErr    error
+	rec     execroot.RootRec
+	added   int
+	touched int
+	getErr  error
 }
 
 func (r *driveExecTestRootRepo) AddRec(_ context.Context, _ tx.Conn, rec execroot.RootRec) error {

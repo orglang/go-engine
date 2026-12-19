@@ -1041,7 +1041,8 @@ components:
     Any.Revnum:
       type: integer
       format: int64
-      description: API contract scalar for a description or execution aggregate revision.
+      minimum: 1
+      description: API contract scalar for a description or execution aggregate revision.API contract scalar for a positive aggregate revision.
     Any.Symbol:
       type: string
       minLength: 1

@@ -11,23 +11,11 @@ SELECT exec_rn
 FROM pool_exec_roots
 WHERE exec_id = $1
 `
-	touchExecRootRec = `
+	touchExecRoot = `
 UPDATE pool_exec_roots
 SET exec_rn = exec_rn + 1
 WHERE exec_id = $1
   AND exec_rn = $2
-`
-	touchExecRoot = `
-WITH touched AS (
-    UPDATE pool_exec_roots
-    SET exec_rn = exec_rn + 1
-    WHERE exec_id = $1 AND exec_rn = $2
-    RETURNING exec_id, exec_rn
-)
-UPDATE pool_exec_evals AS eval
-SET exec_rn = touched.exec_rn
-FROM touched
-WHERE eval.exec_id = touched.exec_id
 	`
 	insertExecEval = `
 INSERT INTO pool_exec_evals (eval_id, exec_id, exec_rn, liab_mode)
@@ -45,10 +33,12 @@ WITH struct_vars AS (
     SELECT var.eval_id, var.exec_id, var.exec_rn, var.comm_id, var.chnl_id, var.chnl_ph, var.expr_ck, var.side
     FROM pool_linear_vars var WHERE exec_id = $2 AND eval_id = (SELECT eval_id FROM pool_exec_evals WHERE exec_id = $3)
 )
-SELECT exec.eval_id, exec.exec_id, exec.exec_rn, exec.liab_mode,
+SELECT exec.eval_id, exec.exec_id, root.exec_rn, exec.liab_mode,
     (SELECT array_agg(row(r.*)) FROM struct_vars r) AS struct_vars,
     (SELECT array_agg(row(r.*)) FROM linear_vars r) AS linear_vars
-FROM pool_exec_evals exec WHERE exec.exec_id = $3
+FROM pool_exec_evals exec
+JOIN pool_exec_roots root ON root.exec_id = exec.exec_id
+WHERE exec.exec_id = $3
 `
 	selectSnapByQN = `
 SELECT sem.exec_id AS "sem.exec_id", sem.exec_rn AS "sem.exec_rn", exec.liab_mode,

@@ -23,7 +23,7 @@ type EvalMod struct {
 }
 
 type EvalEff struct {
-	Steps []StepSpec
+	Steps []OldStepSpec
 }
 
 type takeResult struct {

@@ -74,11 +74,11 @@ func init() {
 	}
 	DataToEvalRec = func(source EvalRec) (core1.EvalRec, error) {
 		var coreEvalRec core1.EvalRec
-		coreADT0, err := core2.ConvertFromString(source.EvalID)
+		coreADT, err := core2.ConvertFromString(source.EvalID)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.EvalID = coreADT0
+		coreEvalRec.EvalID = coreADT
 		coreRootPtr, err := adapterEvalRecToCoreRootPtr(source)
 		if err != nil {
 			return coreEvalRec, err

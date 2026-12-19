@@ -57,7 +57,7 @@ func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
 	return execeval.EvalRec{
 		EvalPtr: execeval.EvalPtr{
 			EvalID:  evalID,
-			RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
+			RootPtr: execroot.RootPtr{ExecID: execID},
 		},
 		TermQN:   termQN,
 		LiabMode: execvar.Mode(dto.LiabMode),
@@ -68,7 +68,6 @@ func DataFromEvalRec(rec execeval.EvalRec) EvalRec {
 	return EvalRec{
 		EvalID:   identity.ConvertToString(rec.EvalPtr.EvalID),
 		ExecID:   identity.ConvertToString(rec.EvalPtr.ExecID),
-		ExecRN:   int64(rec.EvalPtr.ExecRN),
 		TermQN:   uniqsym.ConvertToString(rec.TermQN),
 		LiabMode: int16(rec.LiabMode),
 	}

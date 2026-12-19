@@ -20,24 +20,24 @@ type poolExecutionAPISpy struct {
 	spawnCalls int
 	listCalls  int
 	listRefs   []execroot.EvalPtr
-	runSpec    execeval.EvalSpec
-	takeSpec   execeval.StepSpec
-	spawnSpec  execeval.StepSpec
+	runSpec    execeval.OldEvalSpec
+	takeSpec   execeval.OldStepSpec
+	spawnSpec  execeval.OldStepSpec
 }
 
-func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (execroot.EvalPtr, error) {
+func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.OldEvalSpec) (execroot.EvalPtr, error) {
 	s.runCalls++
 	s.runSpec = spec
 	return execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: identity.New(), ExecRN: seqnum.ADT(1)}}, nil
 }
 
-func (s *poolExecutionAPISpy) Take(_ context.Context, spec execeval.StepSpec) error {
+func (s *poolExecutionAPISpy) Take(_ context.Context, spec execeval.OldStepSpec) error {
 	s.takeCalls++
 	s.takeSpec = spec
 	return nil
 }
 
-func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execeval.StepSpec) (execroot.EvalPtr, error) {
+func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execeval.OldStepSpec) (execroot.EvalPtr, error) {
 	s.spawnCalls++
 	s.spawnSpec = spec
 	return execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: identity.New(), ExecRN: seqnum.ADT(1)}}, nil

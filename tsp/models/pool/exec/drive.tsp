@@ -14,7 +14,7 @@ model DriveExecReq {
 /** Initialize or append a Step to one Evaluation. */
 model EvalSpec {
   eval_id: Any.Identity;
-  init?: InitSpec;
+  init_spec?: InitSpec;
   step?: StepSpec;
 }
 

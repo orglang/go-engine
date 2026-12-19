@@ -75,7 +75,6 @@ func createPoolDescription(t *testing.T, client *ogen.Client, descNS string) (st
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDesc, err := client.EditPoolDescription(t.Context(), &ogen.EditPoolDescReq{}, ogen.EditPoolDescriptionParams{
 		Ns: ogen.AnyUniqsym(descNS),
-		Rn: ogen.AnyRevnum(0),
 	})
 	require.NoError(t, err)
 

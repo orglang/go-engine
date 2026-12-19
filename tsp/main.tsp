@@ -128,7 +128,7 @@ op createDescription(@body source: string): CreatedNoBody;
 @extension("x-ogen-operation-group", "Pool")
 op editPoolDescription(
   @query ns: Any.Uniqsym,
-  @query rn: Any.Revnum,
+  @query rn?: Any.Revnum,
   @body request: EditPoolDescReq,
 ): Ok<EditPoolDescResp>;
 /** Add a Type Declaration to an existing Pool Description using its expected revision. */
@@ -254,7 +254,7 @@ op stepProcessExecution(
 @extension("x-ogen-operation-group", "Process")
 op editProcDescription(
   @query ns: Any.Uniqsym,
-  @query rn: Any.Revnum,
+  @query rn?: Any.Revnum,
   @body request: EditProcDescReq,
 ): Ok<EditProcDescResp>;
 /** Add a Type Declaration to an existing Proc Description using its expected revision. */

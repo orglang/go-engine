@@ -26,7 +26,11 @@ func poolDescSpecFromOgen(req *ogenapi.EditPoolDescReq, params ogenapi.EditPoolD
 	if err != nil {
 		return descroot.RootRef{}, poolroot.DescSpec{}, err
 	}
-	ref := descroot.RootRef{DescNS: ns, DescRN: seqnum.ADT(params.Rn)}
+	rn := seqnum.Zero
+	if params.Rn.IsSet() {
+		rn = seqnum.ADT(params.Rn.Value)
+	}
+	ref := descroot.RootRef{DescNS: ns, DescRN: rn}
 	spec := poolroot.DescSpec{}
 	if req.DescDecl.IsSet() {
 		decl := req.DescDecl.Value
@@ -127,7 +131,11 @@ func procDescSpecFromOgen(req *ogenapi.EditProcDescReq, params ogenapi.EditProcD
 	if err != nil {
 		return descroot.RootRef{}, procroot.DescSpec{}, err
 	}
-	ref := descroot.RootRef{DescNS: ns, DescRN: seqnum.ADT(params.Rn)}
+	rn := seqnum.Zero
+	if params.Rn.IsSet() {
+		rn = seqnum.ADT(params.Rn.Value)
+	}
+	ref := descroot.RootRef{DescNS: ns, DescRN: rn}
 	spec := procroot.DescSpec{}
 	if req.DescDecl.IsSet() {
 		decl := req.DescDecl.Value

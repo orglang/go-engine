@@ -94,7 +94,6 @@ func (s *suite) waitClose(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
 	createdDesc, err := s.api.EditPoolDescription(t.Context(), &ogen.EditPoolDescReq{}, ogen.EditPoolDescriptionParams{
 		Ns: ogen.AnyUniqsym(descNS),
-		Rn: ogen.AnyRevnum(0),
 	})
 	if err != nil {
 		t.Fatal(err)

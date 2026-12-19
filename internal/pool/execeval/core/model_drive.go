@@ -1,8 +1,6 @@
 package core
 
 import (
-	"context"
-
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/qualsym"
@@ -36,9 +34,4 @@ type InitSpec struct {
 // StepSpec appends one expression to an Evaluation.
 type StepSpec struct {
 	ActExpr descterm.ExprSpec
-}
-
-// DriveAPI exposes the aggregate-level create-or-drive command.
-type DriveAPI interface {
-	DriveExec(context.Context, execroot.RootPtr, ExecSpec) (execroot.RootPtr, []identity.ADT, error)
 }

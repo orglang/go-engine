@@ -1965,8 +1965,11 @@ func (c *Client) sendEditPoolDescription(ctx context.Context, request *EditPoolD
 		}
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if unwrapped := int64(params.Rn); true {
-				return e.EncodeValue(conv.Int64ToString(unwrapped))
+			if val, ok := params.Rn.Get(); ok {
+				if unwrapped := int64(val); true {
+					return e.EncodeValue(conv.Int64ToString(unwrapped))
+				}
+				return nil
 			}
 			return nil
 		}); err != nil {
@@ -2086,8 +2089,11 @@ func (c *Client) sendEditProcDescription(ctx context.Context, request *EditProcD
 		}
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if unwrapped := int64(params.Rn); true {
-				return e.EncodeValue(conv.Int64ToString(unwrapped))
+			if val, ok := params.Rn.Get(); ok {
+				if unwrapped := int64(val); true {
+					return e.EncodeValue(conv.Int64ToString(unwrapped))
+				}
+				return nil
 			}
 			return nil
 		}); err != nil {

@@ -64,7 +64,14 @@ func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.P
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	return nil, driveExecNotImplemented(execroot.RootPtr{})
+	if err := rejectUnsupportedDriveExecSections(req.Decl, len(req.Evals), len(req.Exchs)); err != nil {
+		return nil, err
+	}
+	ptr, evalIDs, err := h.api.DriveExec(ctx, execroot.RootPtr{}, execeval.ExecSpec{})
+	if err != nil {
+		return nil, err
+	}
+	return driveExecResToOgen(ptr, evalIDs), nil
 }
 
 // DrivePoolExecution builds the aggregate pointer from the path ID and expected revision.
@@ -80,11 +87,35 @@ func (h *controllerOgen) DrivePoolExecution(ctx context.Context, req *ogenapi.Po
 		return nil, err
 	}
 	rootPtr := execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ConvertFromInt(int64(params.Rn))}
-	return nil, driveExecNotImplemented(rootPtr)
+	if err := rejectUnsupportedDriveExecSections(req.Decl, len(req.Evals), len(req.Exchs)); err != nil {
+		return nil, err
+	}
+	ptr, evalIDs, err := h.api.DriveExec(ctx, rootPtr, execeval.ExecSpec{})
+	if err != nil {
+		return nil, err
+	}
+	return driveExecResToOgen(ptr, evalIDs), nil
 }
 
-func driveExecNotImplemented(_ execroot.RootPtr) error {
-	return errors.New("execution aggregate DriveExec is not implemented")
+func rejectUnsupportedDriveExecSections(decl ogenapi.OptAnyExecDeclSpec, evalCount, exchCount int) error {
+	if value, ok := decl.Get(); ok && value.ImpVars != nil || evalCount != 0 || exchCount != 0 {
+		return execeval.ErrDriveExecSectionsNotImplemented
+	}
+	return nil
+}
+
+func driveExecResToOgen(ptr execroot.RootPtr, evalIDs []identity.ADT) *ogenapi.PoolExecDriveExecRes {
+	result := &ogenapi.PoolExecDriveExecRes{
+		ExecPtr: ogenapi.AnyExecRootPtr{
+			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(ptr.ExecID)),
+			ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.ExecRN)),
+		},
+		EvalIds: make([]ogenapi.AnyIdentity, len(evalIDs)),
+	}
+	for i, id := range evalIDs {
+		result.EvalIds[i] = ogenapi.AnyIdentity(identity.ConvertToString(id))
+	}
+	return result
 }
 
 func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.PoolExecOldStepSpec) (err error) {

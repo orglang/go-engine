@@ -1,14 +1,12 @@
 package core
 
 import (
-	"context"
 	"log/slog"
 	"reflect"
 
 	"orglang/go-engine/internal/lib/tx"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	identity "orglang/go-engine/internal/adt/identity/core"
 
 	descterm "orglang/go-engine/internal/pool/descterm/core"
 	desctype "orglang/go-engine/internal/pool/desctype/core"
@@ -17,18 +15,6 @@ import (
 	procdescterm "orglang/go-engine/internal/proc/descterm/core"
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
-
-type API interface {
-	Run(context.Context, OldEvalSpec) (execroot.EvalPtr, error)
-	Take(context.Context, OldStepSpec) error
-	Spawn(context.Context, OldStepSpec) (execroot.EvalPtr, error)
-	ListExecutions(context.Context, identity.ADT) ([]execroot.EvalPtr, error)
-}
-
-type Broker interface {
-	Subscribe(api API)
-	SendSpec(OldStepSpec) error
-}
 
 type service struct {
 	execEvalRepo     Repo

@@ -32,7 +32,7 @@ paths:
           explode: false
         - name: rn
           in: query
-          required: true
+          required: false
           schema:
             $ref: '#/components/schemas/Any.Revnum'
           explode: false
@@ -476,7 +476,7 @@ paths:
           explode: false
         - name: rn
           in: query
-          required: true
+          required: false
           schema:
             $ref: '#/components/schemas/Any.Revnum'
           explode: false
@@ -923,13 +923,12 @@ components:
       type: object
       required:
         - desc_ns
-        - desc_rn
       properties:
         desc_ns:
           $ref: '#/components/schemas/Any.Uniqsym'
         desc_rn:
           $ref: '#/components/schemas/Any.Revnum'
-      description: Description aggregate namespace and expected revision.
+      description: Description aggregate namespace and optional expected revision.
     Any.Eval.VarSpec:
       type: object
       required:
@@ -1041,7 +1040,8 @@ components:
     Any.Revnum:
       type: integer
       format: int64
-      description: API contract scalar for a description or execution aggregate revision.
+      minimum: 1
+      description: API contract scalar for a positive description or execution aggregate revision.
     Any.Symbol:
       type: string
       minLength: 1

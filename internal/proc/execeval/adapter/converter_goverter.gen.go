@@ -13,8 +13,8 @@ import (
 func init() {
 	DataFromEvalRec = func(source core.EvalRec) EvalRec {
 		var adapterEvalRec EvalRec
-		adapterEvalRec.EvalID = core1.ConvertToString(source.EvalID)
-		adapterEvalRec.ExecID = core1.ConvertToString(source.ExecPtr.ExecID)
+		adapterEvalRec.EvalID = core1.ConvertToString(source.EvalPtr.EvalID)
+		adapterEvalRec.ExecID = core1.ConvertToString(source.EvalPtr.ExecID)
 		adapterEvalRec.TermID = core1.ConvertToString(source.TermPtr.TermID)
 		adapterEvalRec.LiabMode = int16(source.LiabMode)
 		return adapterEvalRec
@@ -25,12 +25,12 @@ func init() {
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.EvalID = coreADT
-		coreRootPtr, err := dataToRootPtr(source)
+		coreEvalRec.EvalPtr.EvalID = coreADT
+		coreRootPtr, err := dataToEvalPtr(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.ExecPtr = coreRootPtr
+		coreEvalRec.EvalPtr.RootPtr = coreRootPtr
 		termID, err := core1.ConvertFromString(source.TermID)
 		if err != nil {
 			return coreEvalRec, err
@@ -39,8 +39,8 @@ func init() {
 		coreEvalRec.LiabMode = core2.Mode(source.LiabMode)
 		return coreEvalRec, nil
 	}
-	dataToRootPtr = func(source EvalRec) (core3.RootPtr, error) {
-		var coreRootPtr core3.RootPtr
+	dataToEvalPtr = func(source EvalRec) (core3.EvalPtr, error) {
+		var coreRootPtr core3.EvalPtr
 		coreADT, err := core1.ConvertFromString(source.ExecID)
 		if err != nil {
 			return coreRootPtr, err

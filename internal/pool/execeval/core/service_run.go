@@ -56,7 +56,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 	})
 	if getErr2 != nil {
 		s.log.Error("creation failed", specAttr)
-		return execroot.RootPtr{}, getErr2
+		return EvalPtr{}, getErr2
 	}
 	newEval := EvalRec{EvalID: identity.New(), RootPtr: execroot.New(), TermQN: spec.TermQN, LiabMode: execvar.StructMode}
 	// Reserve the provider-side communication identity in its liability variable.
@@ -132,7 +132,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 	})
 	if transactErr != nil {
 		s.log.Error("creation failed", specAttr)
-		return execroot.RootPtr{}, transactErr
+		return EvalPtr{}, transactErr
 	}
 	s.log.Debug("creation succeed", slog.Any("ref", newEval.RootPtr))
 	return EvalPtr{EvalID: newEval.EvalID, RootPtr: newEval.RootPtr}, nil

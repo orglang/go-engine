@@ -80,7 +80,7 @@ func (h *Handler) poolDescEditTool(
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editPoolDescriptionAggregate(ctx, &input.Spec, ogenapi.EditPoolDescriptionParams{
 		Ns: input.DescRef.DescNs,
-		Rn: optionalDescriptionRevision(input.DescRef.DescRn),
+		Rn: input.DescRef.DescRn,
 	})
 	if err != nil {
 		diagnostic.RecordError(ctx, err)

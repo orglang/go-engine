@@ -633,7 +633,9 @@ func (s *service) takeWith(
 					ChnlSide: commChnl.ChnlSide,
 					ExprCK:   commChnl.ExprCK.Invert(),
 				})
-				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{					// TODO значение CommID
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
+					EvalPtr: commChnl.EvalPtr,
+					// TODO значение CommID
 					ChnlID:   contChnl.ChnlID,
 					ChnlPH:   termExpr.ContChnlPH,
 					ChnlSide: contChnl.ChnlSide,

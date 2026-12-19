@@ -10,10 +10,10 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/seqnum/core:Convert.*
 // goverter:extend orglang/go-engine/internal/pool/execeval/adapter:Data.*
 var (
-	// goverter:map . EvalPtr
+	// goverter:map . EvalPtr | DataToEvalPtr
 	// goverter:map Expr ValExpr
 	DataToPubRec func(ActRec) (commact.PubRec, error)
-	// goverter:map . EvalPtr
+	// goverter:map . EvalPtr | DataToEvalPtr
 	// goverter:map Expr ContExpr
 	DataToSubRec func(ActRec) (commact.SubRec, error)
 )

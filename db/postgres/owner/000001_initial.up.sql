@@ -76,7 +76,6 @@ CREATE TABLE pool_exec_roots (
 CREATE TABLE pool_exec_evals (
     eval_id varchar UNIQUE NOT NULL,
     exec_id varchar NOT NULL,
-    term_id varchar NOT NULL,
     liab_mode smallint
 );
 
@@ -103,10 +102,8 @@ CREATE TABLE pool_exec_comms (
     comm_id varchar UNIQUE,
     provider_exec_id varchar NOT NULL,
     provider_exec_rn bigint NOT NULL,
-    provider_eval_id varchar NOT NULL,
     client_exec_id varchar NOT NULL,
     client_exec_rn bigint NOT NULL,
-    client_eval_id varchar NOT NULL,
     offset_nr bigint,
     act_nr bigint
 );
@@ -198,7 +195,6 @@ CREATE TABLE proc_exec_roots (
 CREATE TABLE proc_exec_evals (
     eval_id varchar UNIQUE NOT NULL,
     exec_id varchar NOT NULL,
-    term_id varchar NOT NULL,
     liab_mode smallint
 );
 

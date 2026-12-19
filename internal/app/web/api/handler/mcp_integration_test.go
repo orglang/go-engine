@@ -70,7 +70,10 @@ func TestMCPProcDescEditDecodesOgenInputAndCallsUseCase(t *testing.T) {
 		Name: "proc_desc_edit",
 		Arguments: map[string]any{
 			"desc_ref": map[string]any{"desc_ns": "org.test", "desc_rn": 0},
-			"spec":     map[string]any{"desc_decl": map[string]any{}},
+			"spec": map[string]any{
+				"desc_decl": map[string]any{},
+				"desc_def":  map[string]any{"type_specs": []any{}},
+			},
 		},
 	})
 	if err != nil {

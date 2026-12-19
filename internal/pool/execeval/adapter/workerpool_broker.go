@@ -36,7 +36,7 @@ func (b *workerPoolBroker) Subscribe(api execeval.API) {
 }
 
 // SendSpec starts work owned by the worker pool, not by the originating HTTP request.
-func (b *workerPoolBroker) SendSpec(spec execeval.StepSpec) error {
+func (b *workerPoolBroker) SendSpec(spec execeval.OldStepSpec) error {
 	b.pool.Submit(func() {
 		apiErr := b.api.Take(b.taskCtx, spec)
 		if apiErr != nil {

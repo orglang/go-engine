@@ -22,7 +22,7 @@ func (s *service) DriveExec(ctx context.Context, ptr execroot.RootPtr, spec Exec
 		return execroot.RootPtr{}, nil, ErrInvalidExecutionPointer
 	}
 
-	return tx.Explicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (execroot.RootPtr, error) {
+	rootPtr, err := tx.Explicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (execroot.RootPtr, error) {
 		if ptr.ExecID.IsEmpty() {
 			created := execroot.New()
 			if err := s.execRootRepo.AddRec(txCtx, conn, execroot.RootRec{ExecID: created.ExecID, ExecRN: created.ExecRN}); err != nil {
@@ -40,4 +40,8 @@ func (s *service) DriveExec(ctx context.Context, ptr execroot.RootPtr, spec Exec
 		}
 		return current.RootPtr, nil
 	})
+	if err != nil {
+		return execroot.RootPtr{}, nil, err
+	}
+	return rootPtr, nil, nil
 }

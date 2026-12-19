@@ -6,6 +6,7 @@ import (
 )
 
 type EvalRec struct {
+	EvalID   string `db:"eval_id"`
 	ExecID   string `db:"exec_id"`
 	ExecRN   int64  `db:"exec_rn"`
 	TermQN   string `db:"term_qn"`
@@ -20,6 +21,7 @@ type EvalSnap1 struct {
 }
 
 type EvalSnap2 struct {
+	EvalID     string                  `db:"eval_id"`
 	ExecID     string                  `db:"exec_id"`
 	ExecRN     int64                   `db:"exec_rn"`
 	LiabMode   int16                   `db:"liab_mode"`

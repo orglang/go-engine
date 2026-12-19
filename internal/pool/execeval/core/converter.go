@@ -8,7 +8,7 @@ import (
 )
 
 func ConvertRecToPtr(rec EvalSnap2) execroot.RootPtr {
-	return rec.RootPtr
+	return rec.EvalPtr.RootPtr
 }
 
 func ExtractExprCKs[T execvar.VarRec](vars []T) map[symbol.ADT]contkey.ADT {

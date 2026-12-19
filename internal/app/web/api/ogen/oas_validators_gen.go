@@ -183,6 +183,40 @@ func (s *AnyEvalVarSpec) Validate() error {
 	return nil
 }
 
+func (s *AnyExecEvalPtr) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.EvalID.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "eval_id",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.RootPtr.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "root_ptr",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
 func (s *AnyExecRootPtr) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -2014,13 +2048,13 @@ func (s *PoolExecStepSpec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.RootPtr.Validate(); err != nil {
+		if err := s.EvalPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "root_ptr",
+			Name:  "eval_ptr",
 			Error: err,
 		})
 	}

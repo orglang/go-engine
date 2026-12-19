@@ -125,6 +125,33 @@ func (s *AnyEvalVarSpec) SetTermQn(val AnyUniqsym) {
 	s.TermQn = val
 }
 
+// Identifies one Evaluation within an Execution aggregate.
+// Ref: #/components/schemas/Any.Exec.EvalPtr
+type AnyExecEvalPtr struct {
+	EvalID  AnyIdentity    `json:"eval_id"`
+	RootPtr AnyExecRootPtr `json:"root_ptr"`
+}
+
+// GetEvalID returns the value of EvalID.
+func (s *AnyExecEvalPtr) GetEvalID() AnyIdentity {
+	return s.EvalID
+}
+
+// GetRootPtr returns the value of RootPtr.
+func (s *AnyExecEvalPtr) GetRootPtr() AnyExecRootPtr {
+	return s.RootPtr
+}
+
+// SetEvalID sets the value of EvalID.
+func (s *AnyExecEvalPtr) SetEvalID(val AnyIdentity) {
+	s.EvalID = val
+}
+
+// SetRootPtr sets the value of RootPtr.
+func (s *AnyExecEvalPtr) SetRootPtr(val AnyExecRootPtr) {
+	s.RootPtr = val
+}
+
 // Stable internal identity and current revision of an Execution aggregate.
 // Ref: #/components/schemas/Any.Exec.RootPtr
 type AnyExecRootPtr struct {
@@ -2265,16 +2292,16 @@ func (s *PoolDescTypeWithSpec) SetContExpr(val *PoolDescTypeExprSpec) {
 	s.ContExpr = val
 }
 
-// A process execution step carries an execution-scoped expression.
+// A pool execution step targets one specific Evaluation.
 // Ref: #/components/schemas/Pool.Exec.StepSpec
 type PoolExecStepSpec struct {
-	RootPtr  AnyExecRootPtr        `json:"root_ptr"`
+	EvalPtr  AnyExecEvalPtr        `json:"eval_ptr"`
 	PoolExpr *PoolExecTermExprSpec `json:"pool_expr"`
 }
 
-// GetRootPtr returns the value of RootPtr.
-func (s *PoolExecStepSpec) GetRootPtr() AnyExecRootPtr {
-	return s.RootPtr
+// GetEvalPtr returns the value of EvalPtr.
+func (s *PoolExecStepSpec) GetEvalPtr() AnyExecEvalPtr {
+	return s.EvalPtr
 }
 
 // GetPoolExpr returns the value of PoolExpr.
@@ -2282,9 +2309,9 @@ func (s *PoolExecStepSpec) GetPoolExpr() *PoolExecTermExprSpec {
 	return s.PoolExpr
 }
 
-// SetRootPtr sets the value of RootPtr.
-func (s *PoolExecStepSpec) SetRootPtr(val AnyExecRootPtr) {
-	s.RootPtr = val
+// SetEvalPtr sets the value of EvalPtr.
+func (s *PoolExecStepSpec) SetEvalPtr(val AnyExecEvalPtr) {
+	s.EvalPtr = val
 }
 
 // SetPoolExpr sets the value of PoolExpr.

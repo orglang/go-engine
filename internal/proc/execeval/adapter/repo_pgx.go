@@ -30,9 +30,10 @@ func NewDaoPgx(log *slog.Logger) execeval.Repo {
 
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRec) error {
 	dto := DataFromEvalRec(rec)
+	dto.EvalID = rec.EvalID.String()
 	dto.TermQN = uniqsym.ConvertToString(rec.TermQN)
 	rootPtrAttr := slog.Any("rootPtr", rec.RootPtr)
-	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.ExecID, dto.ExecRN, dto.LiabMode)
+	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.ExecRN, dto.LiabMode)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
 		return err
@@ -66,11 +67,16 @@ func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execr
 		dao.log.Error("snapshot conversion failed", rootPtrAttr, slog.Any("error", err))
 		return execeval.EvalSnap{}, err
 	}
+	evalID, err := identity.ConvertFromString(dto.EvalID)
+	if err != nil {
+		return execeval.EvalSnap{}, err
+	}
 	execID, err := identity.ConvertFromString(dto.ExecID)
 	if err != nil {
 		return execeval.EvalSnap{}, err
 	}
 	return execeval.EvalSnap{
+		EvalID:     evalID,
 		RootPtr:    execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
 		LinearVars: linearVars,
 	}, nil
@@ -90,7 +96,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 		if !variable.ExecRN.Valid {
 			return fmt.Errorf("execution variable revision missing for execution %q", variable.ExecID.String)
 		}
-		varReq.Queue(insertLinearVar, variable.ExecID, variable.ExecRN.Int64+1, variable.CommID, variable.ChnlID, variable.ChnlPH, variable.ExprCK, variable.ChnlSide)
+		varReq.Queue(insertLinearVar, variable.EvalID, variable.ExecID, variable.ExecRN.Int64+1, variable.CommID, variable.ChnlID, variable.ChnlPH, variable.ExprCK, variable.ChnlSide)
 	}
 	if varReq.Len() > 0 {
 		varRes := conn.Pgx.SendBatch(ctx, &varReq)
@@ -104,8 +110,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 	}
 	execReq := pgx.Batch{}
 	for _, dto := range dto.ExecRootPtrs {
-		args := pgx.NamedArgs{"exec_id": dto.ExecID, "exec_rn": dto.ExecRN}
-		execReq.Queue(updateExec, args)
+		execReq.Queue(touchExecRootRec, dto.ExecID, dto.ExecRN)
 	}
 	execRes := conn.Pgx.SendBatch(ctx, &execReq)
 	defer func() { err = errors.Join(err, execRes.Close()) }()

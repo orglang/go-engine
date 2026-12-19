@@ -17,7 +17,7 @@ import (
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 )
 
-func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, err error) {
+func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error) {
 	specAttr := slog.Any("spec", spec)
 	s.log.Debug("creation started", specAttr)
 	var termDec descterm.DecRec
@@ -40,7 +40,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 	})
 	if getErr1 != nil {
 		s.log.Error("creation failed", specAttr)
-		return execroot.RootPtr{}, getErr1
+		return EvalPtr{}, getErr1
 	}
 	assetQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars))
 	for _, assetVar := range spec.AssetVars {
@@ -56,14 +56,15 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 	})
 	if getErr2 != nil {
 		s.log.Error("creation failed", specAttr)
-		return execroot.RootPtr{}, getErr2
+		return EvalPtr{}, getErr2
 	}
-	newEval := EvalRec{RootPtr: execroot.New(), TermQN: spec.TermQN, LiabMode: execvar.StructMode}
+	newEval := EvalRec{EvalPtr: EvalPtr{EvalID: identity.New(), RootPtr: execroot.New()}, TermQN: spec.TermQN, LiabMode: execvar.StructMode}
 	// Reserve the provider-side communication identity in its liability variable.
 	// The Communication record itself is created when a client execution attaches.
 	newCommID := identity.New()
 	newLiabVar := execvar.StructRec{
-		RootPtr:  newEval.RootPtr,
+		EvalID:   newEval.EvalPtr.EvalID,
+		RootPtr:  newEval.EvalPtr.RootPtr,
 		CommID:   newCommID,
 		ChnlID:   identity.New(),
 		ChnlPH:   spec.LiabVar.ChnlPH,
@@ -85,7 +86,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 			commID = newCommID
 			chnlID = newLiabVar.ChnlID
 			exprCK = newLiabVar.ExprCK
-			providerRootPtr = newEval.RootPtr
+			providerRootPtr = newEval.EvalPtr.RootPtr
 		} else {
 			commID = assetExec.LiabVar.GetCommID()
 			providerRootPtr = assetExec.RootPtr
@@ -96,12 +97,13 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 			newConns = append(newConns, execcomm.CommRec{
 				CommID:          commID,
 				ProviderRootPtr: providerRootPtr,
-				ClientRootPtr:   newEval.RootPtr,
+				ClientRootPtr:   newEval.EvalPtr.RootPtr,
 				OffsetNr:        seqnum.Zero,
 			})
 		}
 		newAssetVars = append(newAssetVars, execvar.StructRec{
-			RootPtr:  newEval.RootPtr,
+			EvalID:   newEval.EvalPtr.EvalID,
+			RootPtr:  newEval.EvalPtr.RootPtr,
 			CommID:   commID,
 			ChnlID:   chnlID,
 			ChnlPH:   assetVar.ChnlPH,
@@ -110,6 +112,9 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 		})
 	}
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
+		if err = s.execRootRepo.AddRec(txCtx, conn, execroot.RootRec{RootPtr: newEval.EvalPtr.RootPtr}); err != nil {
+			return err
+		}
 		err = s.execEvalRepo.AddRec(txCtx, conn, newEval)
 		if err != nil {
 			return err
@@ -127,8 +132,8 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 	})
 	if transactErr != nil {
 		s.log.Error("creation failed", specAttr)
-		return execroot.RootPtr{}, transactErr
+		return EvalPtr{}, transactErr
 	}
-	s.log.Debug("creation succeed", slog.Any("ref", newEval.RootPtr))
-	return newEval.RootPtr, nil
+	s.log.Debug("creation succeed", slog.Any("ref", newEval.EvalPtr.RootPtr))
+	return EvalPtr{EvalID: newEval.EvalPtr.EvalID, ExecID: newEval.EvalPtr.ExecID, ExecRN: newEval.EvalPtr.ExecRN}, nil
 }

@@ -36,16 +36,8 @@ var (
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Data.*
 // goverter:extend DataToEvalSnap1
+// goverter:extend DataToEvalSnap2
 var (
-	// goverter:map . RootPtr
-	DataToEvalRec func(EvalRec) (execeval.EvalRec, error)
-	// goverter:autoMap RootPtr
-	DataFromEvalRec func(execeval.EvalRec) EvalRec
-	// goverter:map . RootPtr
-	DataToEvalSnap2 func(EvalSnap2) (execeval.EvalSnap2, error)
-	// goverter:autoMap RootPtr
-	DataFromEvalSnap2 func(execeval.EvalSnap2) EvalSnap2
-
 	DataToRootPtrMap func(map[uniqsym.ADT]EvalSnap2) (map[uniqsym.ADT]execeval.EvalSnap2, error)
 	DataToSnapMap    func(map[uniqsym.ADT]EvalSnap1) (map[uniqsym.ADT]execeval.EvalSnap1, error)
 )

@@ -19,6 +19,7 @@ type ActRec interface {
 
 // publication (aka msg)
 type PubRec struct {
+	EvalID  identity.ADT
 	CommID  identity.ADT
 	ActNr   seqnum.ADT
 	RootPtr execroot.RootPtr
@@ -32,6 +33,7 @@ func (r PubRec) GetActNr() seqnum.ADT    { return r.ActNr }
 
 // subscription (aka srv)
 type SubRec struct {
+	EvalID   identity.ADT
 	CommID   identity.ADT
 	ActNr    seqnum.ADT
 	RootPtr  execroot.RootPtr

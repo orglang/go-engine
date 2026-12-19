@@ -88,6 +88,10 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
+		procExecRootRepo, err := do.InvokeNamed[execroot.Repo](i, "proc-execroot")
+		if err != nil {
+			return nil, err
+		}
 		transactor, err := do.Invoke[tx.Transactor](i)
 		if err != nil {
 			return nil, err
@@ -97,19 +101,20 @@ var Package = do.Package(
 			return nil, err
 		}
 		return execeval.NewService(execeval.ServiceDeps{
-			ExecEvalRepo:   evalRepo,
-			ExecEvalBroker: broker,
-			ExecVarRepo:    varRepo,
-			ExecCommRepo:   commRepo,
-			ExprRepo:       exprRepo,
-			ProcEvalRepo:   procRepo,
-			ProcTermRepo:   procTermRepo,
-			TermRepo:       termRepo,
-			DecRepo:        decRepo,
-			SigRepo:        sigRepo,
-			ExecRootRepo:   execRootRepo,
-			Transactor:     transactor,
-			Logger:         logger,
+			ExecEvalRepo:     evalRepo,
+			ExecEvalBroker:   broker,
+			ExecVarRepo:      varRepo,
+			ExecCommRepo:     commRepo,
+			ExprRepo:         exprRepo,
+			ProcEvalRepo:     procRepo,
+			ProcTermRepo:     procTermRepo,
+			TermRepo:         termRepo,
+			DecRepo:          decRepo,
+			SigRepo:          sigRepo,
+			ExecRootRepo:     execRootRepo,
+			ProcExecRootRepo: procExecRootRepo,
+			Transactor:       transactor,
+			Logger:           logger,
 		}), nil
 	}),
 	do.Lazy[*controllerOgen](func(i do.Injector) (*controllerOgen, error) {

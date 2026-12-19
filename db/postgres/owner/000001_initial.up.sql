@@ -68,13 +68,22 @@ CREATE TABLE pool_impl_binds (
 
 CREATE INDEX pool_impl_qn_gist_idx ON pool_impl_binds USING GIST (impl_qn);
 
+CREATE TABLE pool_exec_roots (
+    exec_id varchar PRIMARY KEY,
+    exec_rn bigint NOT NULL
+);
+
 CREATE TABLE pool_exec_evals (
-    exec_id varchar UNIQUE,
+    eval_id varchar UNIQUE NOT NULL,
+    exec_id varchar NOT NULL,
     exec_rn bigint,
     liab_mode smallint
 );
 
+CREATE INDEX pool_exec_evals_exec_id_idx ON pool_exec_evals (exec_id);
+
 CREATE TABLE pool_exec_vars (
+    eval_id varchar,
     exec_id varchar,
     exec_rn bigint,
     comm_id varchar,
@@ -101,6 +110,7 @@ CREATE TABLE pool_exec_comms (
 );
 
 CREATE TABLE pool_comm_acts (
+    eval_id varchar NOT NULL,
     comm_id varchar,
     act_nr bigint,
     exec_id varchar,
@@ -178,13 +188,22 @@ CREATE TABLE proc_impl_binds (
 
 CREATE INDEX proc_impl_qn_gist_idx ON proc_impl_binds USING GIST (impl_qn);
 
+CREATE TABLE proc_exec_roots (
+    exec_id varchar PRIMARY KEY,
+    exec_rn bigint NOT NULL
+);
+
 CREATE TABLE proc_exec_evals (
-    exec_id varchar UNIQUE,
+    eval_id varchar UNIQUE NOT NULL,
+    exec_id varchar NOT NULL,
     exec_rn bigint,
     liab_mode smallint
 );
 
+CREATE INDEX proc_exec_evals_exec_id_idx ON proc_exec_evals (exec_id);
+
 CREATE TABLE proc_exec_vars (
+    eval_id varchar,
     exec_id varchar,
     exec_rn bigint,
     comm_id varchar,
@@ -211,6 +230,7 @@ CREATE TABLE proc_exec_comms (
 );
 
 CREATE TABLE proc_comm_acts (
+    eval_id varchar NOT NULL,
     comm_id varchar,
     act_nr bigint,
     exec_id varchar,

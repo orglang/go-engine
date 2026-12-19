@@ -1,51 +1,63 @@
 package adapter
 
 const (
+	insertExecRoot = `
+INSERT INTO proc_exec_roots (exec_id, exec_rn)
+VALUES ($1, $2)
+`
+	selectExecRootByID = `
+SELECT exec_rn
+FROM proc_exec_roots
+WHERE exec_id = $1
+`
+	touchExecRootRec = `
+UPDATE proc_exec_roots
+SET exec_rn = exec_rn + 1
+WHERE exec_id = $1
+  AND exec_rn = $2
+`
 	insertExecEval = `
-INSERT INTO proc_exec_evals (exec_id, exec_rn, liab_mode)
-VALUES ($1, $2, $3)
+INSERT INTO proc_exec_evals (eval_id, exec_id, exec_rn, liab_mode)
+VALUES ($1, $2, $3, $4)
 	`
 	insertImplBind = `
 INSERT INTO proc_impl_binds (impl_qn, impl_id, kind)
 VALUES ($1, $2, 0)
 	`
 	selectExecRootPtrsByTermID = `
-SELECT exec.exec_id, exec.exec_rn
+SELECT root.exec_id, root.exec_rn
 FROM proc_desc_binds AS term
 JOIN proc_impl_binds AS impl ON impl.impl_qn = term.bind_qn
-JOIN proc_exec_evals AS exec ON exec.exec_id = impl.impl_id
+JOIN proc_exec_roots AS root ON root.exec_id = impl.impl_id
 WHERE term.bind_id = $1
   AND term.kind = 4
-ORDER BY exec.exec_id
+ORDER BY root.exec_id
 	`
 	insertLinearVar = `
-INSERT INTO proc_linear_vars (exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side)
-VALUES ($1, $2, $3, $4, $5, $6, $7)
-	`
-	updateExec = `
-UPDATE proc_exec_evals
-SET exec_rn = @exec_rn + 1
-WHERE exec_id = @exec_id
-    AND exec_rn = @exec_rn
+INSERT INTO proc_linear_vars (eval_id, exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 	`
 	selectSnapByRootPtr = `
 SELECT
+    exec.eval_id,
     exec.exec_id,
-    CASE WHEN $2 = 0 THEN exec.exec_rn ELSE $2 END AS exec_rn,
+    CASE WHEN $2 = 0 THEN root.exec_rn ELSE $2 END AS exec_rn,
     exec.liab_mode,
     (
         SELECT array_agg(row(latest.*))
         FROM (
             SELECT DISTINCT ON (chnl_ph)
-                exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side
+                eval_id, exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side
             FROM proc_linear_vars
             WHERE exec_id = exec.exec_id
-              AND exec_rn <= CASE WHEN $2 = 0 THEN exec.exec_rn ELSE $2 END
+              AND eval_id = exec.eval_id
+              AND exec_rn <= CASE WHEN $2 = 0 THEN root.exec_rn ELSE $2 END
             ORDER BY chnl_ph, exec_rn DESC
         ) latest
     ) AS linear_vars
 FROM proc_exec_evals exec
+JOIN proc_exec_roots root ON root.exec_id = exec.exec_id
 WHERE exec.exec_id = $1
-  AND ($2 = 0 OR $2 <= exec.exec_rn)
+  AND ($2 = 0 OR $2 <= root.exec_rn)
 	`
 )

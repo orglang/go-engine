@@ -52,6 +52,7 @@ func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootPtr) (EvalV
 		return EvalVarsSnap{}, err
 	}
 	return EvalVarsSnap{
+		EvalID:     rec.EvalID,
 		RootPtr:    rec.RootPtr,
 		LinearVars: execvar.IndexValuesByKey(ChnlPH, rec.LinearVars),
 	}, nil
@@ -144,6 +145,11 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 		if e != nil {
 			s.log.Error("step taking failed", execAttr)
 			return e
+		}
+		for i := range result.Mod.LinearVars {
+			if result.Mod.LinearVars[i].RootPtr.ExecID == evalSnap.RootPtr.ExecID {
+				result.Mod.LinearVars[i].EvalID = evalSnap.EvalID
+			}
 		}
 		if len(result.Communication.Acts) > 0 || (result.Communication.OffsetNr != nil && !result.Communication.OffsetNr.IsEmpty()) {
 			providerRootPtr := execroot.RootPtr{ExecID: result.Communication.ProviderExecID, ExecRN: result.Communication.ProviderExecRN}

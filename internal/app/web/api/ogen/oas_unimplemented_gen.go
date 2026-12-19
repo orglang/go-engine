@@ -27,7 +27,7 @@ func (UnimplementedHandler) CreateDescription(ctx context.Context, req CreateDes
 // Create a pool execution and return its identity.
 //
 // POST /api/v1/pools/executions
-func (UnimplementedHandler) CreatePoolExecution(ctx context.Context, req *AnyEvalSpec) (r *AnyExecRootPtr, _ error) {
+func (UnimplementedHandler) CreatePoolExecution(ctx context.Context, req *AnyEvalSpec) (r *AnyExecEvalPtr, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -234,7 +234,7 @@ func (UnimplementedHandler) GetProcessTypeDefinition(ctx context.Context, params
 // List execution identities associated with a pool.
 //
 // GET /api/v1/pools/{id}/executions
-func (UnimplementedHandler) ListPoolExecutions(ctx context.Context, params ListPoolExecutionsParams) (r []AnyExecRootPtr, _ error) {
+func (UnimplementedHandler) ListPoolExecutions(ctx context.Context, params ListPoolExecutionsParams) (r []AnyExecEvalPtr, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -266,7 +266,7 @@ func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req
 // Spawn a child execution from a pool execution and return its identity.
 //
 // POST /api/v1/pools/executions/spawns
-func (UnimplementedHandler) SpawnPoolExecution(ctx context.Context, req *PoolExecStepSpec) (r *AnyExecRootPtr, _ error) {
+func (UnimplementedHandler) SpawnPoolExecution(ctx context.Context, req *PoolExecStepSpec) (r *AnyExecEvalPtr, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

@@ -13,6 +13,7 @@ import (
 func init() {
 	DataFromEvalRec = func(source core.EvalRec) EvalRec {
 		var adapterEvalRec EvalRec
+		adapterEvalRec.EvalID = core1.ConvertToString(source.EvalID)
 		adapterEvalRec.ExecID = core1.ConvertToString(source.RootPtr.ExecID)
 		adapterEvalRec.ExecRN = int64(source.RootPtr.ExecRN)
 		adapterEvalRec.LiabMode = int16(source.LiabMode)
@@ -20,6 +21,11 @@ func init() {
 	}
 	DataToEvalRec = func(source EvalRec) (core.EvalRec, error) {
 		var coreEvalRec core.EvalRec
+		coreADT, err := core1.ConvertFromString(source.EvalID)
+		if err != nil {
+			return coreEvalRec, err
+		}
+		coreEvalRec.EvalID = coreADT
 		coreRootPtr, err := dataToRootPtr(source)
 		if err != nil {
 			return coreEvalRec, err

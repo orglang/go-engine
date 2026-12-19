@@ -48,9 +48,9 @@ func (s *suite) beforeAll(t *testing.T) {
 func (s *suite) beforeEach(t *testing.T) {
 	tables := []string{
 		"pool_desc_roots", "pool_desc_binds", "pool_desc_types", "pool_type_exprs", "pool_desc_terms", "pool_term_exprs", "pool_term_sigs",
-		"pool_impl_binds", "pool_exec_evals", "pool_exec_vars", "pool_exec_comms", "pool_comm_acts",
+		"pool_impl_binds", "pool_exec_roots", "pool_exec_evals", "pool_exec_vars", "pool_exec_comms", "pool_comm_acts",
 		"proc_desc_roots", "proc_desc_binds", "proc_desc_types", "proc_type_exprs", "proc_desc_terms", "proc_term_exprs", "proc_term_sigs",
-		"proc_impl_binds", "proc_exec_evals", "proc_exec_vars", "proc_exec_comms", "proc_comm_acts",
+		"proc_impl_binds", "proc_exec_roots", "proc_exec_evals", "proc_exec_vars", "proc_exec_comms", "proc_comm_acts",
 	}
 	for _, table := range tables {
 		if _, err := s.db.ExecContext(t.Context(), fmt.Sprintf("truncate table %v", table)); err != nil {
@@ -183,16 +183,12 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	gotExec, err := harness.DecodeJSON[pool.ExecRootPtr](createdExec)
+	gotExec, err := harness.DecodeJSON[ogen.AnyExecEvalPtr](createdExec)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if gotExec.ExecID == "" {
+	if gotExec.EvalID == "" || gotExec.RootPtr.ExecID == "" {
 		t.Fatal("create pool execution: empty exec_id")
-	}
-	wantExec := pool.NewExecRootPtr()
-	if diff := cmp.Diff(wantExec, gotExec, gotExec.CmpOptions()...); diff != "" {
-		t.Fatalf("create pool execution mismatch (-want +got):\n%s", diff)
 	}
 
 	var releaseSum ogen.PoolExecTermExprSpecSum
@@ -218,11 +214,31 @@ func (s *suite) waitClose(t *testing.T) {
 	acquireExpr.SetOneOf(acquireSum)
 
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
-		RootPtr:  ogen.AnyExecRootPtr{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
+		EvalPtr:  ogen.AnyExecEvalPtr{EvalID: gotExec.EvalID, RootPtr: ogen.AnyExecRootPtr{ExecID: gotExec.RootPtr.ExecID, ExecRn: gotExec.RootPtr.ExecRn}},
 		PoolExpr: &acquireExpr,
 	})
 	if err != nil {
 		t.Fatal(err)
+	}
+
+	// The first step advances the Execution root. Refresh its authoritative
+	// revision before submitting the next step instead of reusing the stale
+	// pointer returned by creation.
+	evalPtrs, err := s.api.ListPoolExecutions(t.Context(), ogen.ListPoolExecutionsParams{
+		ID: ogen.AnyIdentity(gotDecl.TermID),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var currentEvalPtr *ogen.AnyExecEvalPtr
+	for i := range evalPtrs {
+		if evalPtrs[i].EvalID == gotExec.EvalID {
+			currentEvalPtr = &evalPtrs[i]
+			break
+		}
+	}
+	if currentEvalPtr == nil {
+		t.Fatalf("list pool executions: execution %q not found", gotExec.EvalID)
 	}
 
 	var detachSum ogen.PoolExecTermExprSpecSum
@@ -248,7 +264,7 @@ func (s *suite) waitClose(t *testing.T) {
 	acceptExpr.SetOneOf(acceptSum)
 
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
-		RootPtr:  ogen.AnyExecRootPtr{ExecID: ogen.AnyIdentity(gotExec.ExecID), ExecRn: ogen.AnyRevnum(gotExec.ExecRN)},
+		EvalPtr:  *currentEvalPtr,
 		PoolExpr: &acceptExpr,
 	})
 	if err != nil {

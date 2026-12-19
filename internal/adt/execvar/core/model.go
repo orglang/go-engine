@@ -23,6 +23,7 @@ type VarSpec struct {
 // машиночитаемая запись переменной исполнения
 type VarRec interface {
 	GetRootPtr() execroot.RootPtr
+	GetEvalID() identity.ADT
 	GetCommID() identity.ADT
 	GetChnlID() identity.ADT
 	GetChnlPH() symbol.ADT
@@ -30,6 +31,7 @@ type VarRec interface {
 }
 
 type LinearRec struct {
+	EvalID   identity.ADT
 	RootPtr  execroot.RootPtr
 	CommID   identity.ADT
 	ChnlID   identity.ADT
@@ -43,6 +45,8 @@ type LinearRec struct {
 	// Нулевое значение означает исчерпание.
 	ExprCK contkey.ADT
 }
+
+func (r LinearRec) GetEvalID() identity.ADT { return r.EvalID }
 
 func (r LinearRec) GetRootPtr() execroot.RootPtr { return r.RootPtr }
 
@@ -55,6 +59,7 @@ func (r LinearRec) GetChnlPH() symbol.ADT { return r.ChnlPH }
 func (r LinearRec) GetExprCK() contkey.ADT { return r.ExprCK }
 
 type StructRec struct {
+	EvalID   identity.ADT
 	RootPtr  execroot.RootPtr
 	CommID   identity.ADT
 	ChnlID   identity.ADT
@@ -68,6 +73,8 @@ type StructRec struct {
 	// Нулевое значение означает исчерпание.
 	ExprCK contkey.ADT
 }
+
+func (r StructRec) GetEvalID() identity.ADT { return r.EvalID }
 
 func (r StructRec) GetRootPtr() execroot.RootPtr { return r.RootPtr }
 

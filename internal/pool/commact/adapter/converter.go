@@ -14,6 +14,7 @@ func DataFromStepRec(r commact.ActRec) ActRec {
 	case commact.PubRec:
 		rootPtr := execrootadapter.DataFromRootPtr(rec.RootPtr)
 		return ActRec{
+			EvalID: identity.ConvertToString(rec.EvalID),
 			CommID: identity.ConvertToString(rec.CommID),
 			ActNr:  int64(rec.ActNr),
 			ExecID: rootPtr.ExecID,
@@ -25,6 +26,7 @@ func DataFromStepRec(r commact.ActRec) ActRec {
 	case commact.SubRec:
 		rootPtr := execrootadapter.DataFromRootPtr(rec.RootPtr)
 		return ActRec{
+			EvalID: identity.ConvertToString(rec.EvalID),
 			CommID: identity.ConvertToString(rec.CommID),
 			ActNr:  int64(rec.ActNr),
 			ExecID: rootPtr.ExecID,

@@ -2,8 +2,8 @@ import "./term/expr.tsp";
 
 namespace OrgLang.Pool.Exec;
 
-/** A process execution step carries an execution-scoped expression. */
+/** A pool execution step targets one specific Evaluation. */
 model StepSpec {
-  root_ptr: Any.Exec.RootPtr;
+  eval_ptr: Any.Exec.EvalPtr;
   pool_expr: Term.ExprSpec;
 }

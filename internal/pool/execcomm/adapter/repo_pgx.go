@@ -69,7 +69,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execcomm.Com
 		dto := commactadapter.DataFromStepRec(act)
 		dto.ActNr = int64(mod.ProviderExecRN) + 1
 		_, err := conn.Pgx.Exec(ctx, insertActRec,
-			dto.CommID, dto.ActNr, dto.ExecID, dto.ExecRN, dto.ChnlID, dto.K, dto.Expr,
+			dto.EvalID, dto.CommID, dto.ActNr, dto.ExecID, dto.ExecRN, dto.ChnlID, dto.K, dto.Expr,
 		)
 		if err != nil {
 			dao.log.Error("Act insertion failed", refAttr, slog.Any("error", err))

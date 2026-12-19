@@ -21,10 +21,10 @@ import (
 )
 
 type API interface {
-	Run(context.Context, EvalSpec) (execroot.RootPtr, error)
+	Run(context.Context, EvalSpec) (EvalPtr, error)
 	Take(context.Context, execstep.StepSpec) error
-	Spawn(context.Context, execstep.StepSpec) (execroot.RootPtr, error)
-	ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error)
+	Spawn(context.Context, execstep.StepSpec) (EvalPtr, error)
+	ListExecutions(context.Context, identity.ADT) ([]EvalPtr, error)
 }
 
 type Broker interface {
@@ -33,54 +33,57 @@ type Broker interface {
 }
 
 type service struct {
-	execEvalRepo   Repo
-	execEvalBroker Broker
-	execVarRepo    execvar.Repo
-	commRepo       execcomm.Repo
-	exprRepo       desctype.ExprRepo
-	procEvalRepo   procexeceval.Repo
-	procTermRepo   procdescterm.TermRepo
-	termRepo       descterm.TermRepo
-	decRepo        descterm.DecRepo
-	sigRepo        descterm.SigRepo
-	execRootRepo   execroot.Repo
-	transactor     tx.Transactor
-	log            *slog.Logger
+	execEvalRepo     Repo
+	execEvalBroker   Broker
+	execVarRepo      execvar.Repo
+	commRepo         execcomm.Repo
+	exprRepo         desctype.ExprRepo
+	procEvalRepo     procexeceval.Repo
+	procTermRepo     procdescterm.TermRepo
+	termRepo         descterm.TermRepo
+	decRepo          descterm.DecRepo
+	sigRepo          descterm.SigRepo
+	execRootRepo     execroot.Repo
+	procExecRootRepo execroot.Repo
+	transactor       tx.Transactor
+	log              *slog.Logger
 }
 
 func newAPI() API { return new(service) }
 
 type ServiceDeps struct {
-	ExecEvalRepo   Repo
-	ExecEvalBroker Broker
-	ExecVarRepo    execvar.Repo
-	ExecCommRepo   execcomm.Repo
-	ExprRepo       desctype.ExprRepo
-	ProcEvalRepo   procexeceval.Repo
-	ProcTermRepo   procdescterm.TermRepo
-	TermRepo       descterm.TermRepo
-	DecRepo        descterm.DecRepo
-	SigRepo        descterm.SigRepo
-	ExecRootRepo   execroot.Repo
-	Transactor     tx.Transactor
-	Logger         *slog.Logger
+	ExecEvalRepo     Repo
+	ExecEvalBroker   Broker
+	ExecVarRepo      execvar.Repo
+	ExecCommRepo     execcomm.Repo
+	ExprRepo         desctype.ExprRepo
+	ProcEvalRepo     procexeceval.Repo
+	ProcTermRepo     procdescterm.TermRepo
+	TermRepo         descterm.TermRepo
+	DecRepo          descterm.DecRepo
+	SigRepo          descterm.SigRepo
+	ExecRootRepo     execroot.Repo
+	ProcExecRootRepo execroot.Repo
+	Transactor       tx.Transactor
+	Logger           *slog.Logger
 }
 
 func NewService(deps ServiceDeps) API {
 	name := slog.String("name", reflect.TypeFor[service]().Name())
 	return &service{
-		execEvalRepo:   deps.ExecEvalRepo,
-		execEvalBroker: deps.ExecEvalBroker,
-		execVarRepo:    deps.ExecVarRepo,
-		commRepo:       deps.ExecCommRepo,
-		exprRepo:       deps.ExprRepo,
-		procEvalRepo:   deps.ProcEvalRepo,
-		procTermRepo:   deps.ProcTermRepo,
-		termRepo:       deps.TermRepo,
-		decRepo:        deps.DecRepo,
-		sigRepo:        deps.SigRepo,
-		execRootRepo:   deps.ExecRootRepo,
-		transactor:     deps.Transactor,
-		log:            deps.Logger.With(name),
+		execEvalRepo:     deps.ExecEvalRepo,
+		execEvalBroker:   deps.ExecEvalBroker,
+		execVarRepo:      deps.ExecVarRepo,
+		commRepo:         deps.ExecCommRepo,
+		exprRepo:         deps.ExprRepo,
+		procEvalRepo:     deps.ProcEvalRepo,
+		procTermRepo:     deps.ProcTermRepo,
+		termRepo:         deps.TermRepo,
+		decRepo:          deps.DecRepo,
+		sigRepo:          deps.SigRepo,
+		execRootRepo:     deps.ExecRootRepo,
+		procExecRootRepo: deps.ProcExecRootRepo,
+		transactor:       deps.Transactor,
+		log:              deps.Logger.With(name),
 	}
 }

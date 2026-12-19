@@ -23,7 +23,7 @@ func decodeCreateDescriptionResponse(resp *http.Response) (res *CreateDescriptio
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeCreatePoolExecutionResponse(resp *http.Response) (res *AnyExecRootPtr, _ error) {
+func decodeCreatePoolExecutionResponse(resp *http.Response) (res *AnyExecEvalPtr, _ error) {
 	switch resp.StatusCode {
 	case 201:
 		// Code 201.
@@ -39,7 +39,7 @@ func decodeCreatePoolExecutionResponse(resp *http.Response) (res *AnyExecRootPtr
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response AnyExecRootPtr
+			var response AnyExecEvalPtr
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1173,7 +1173,7 @@ func decodeGetProcessTypeDefinitionResponse(resp *http.Response) (res *ProcTypeD
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeListPoolExecutionsResponse(resp *http.Response) (res []AnyExecRootPtr, _ error) {
+func decodeListPoolExecutionsResponse(resp *http.Response) (res []AnyExecEvalPtr, _ error) {
 	switch resp.StatusCode {
 	case 200:
 		// Code 200.
@@ -1189,11 +1189,11 @@ func decodeListPoolExecutionsResponse(resp *http.Response) (res []AnyExecRootPtr
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response []AnyExecRootPtr
+			var response []AnyExecEvalPtr
 			if err := func() error {
-				response = make([]AnyExecRootPtr, 0)
+				response = make([]AnyExecEvalPtr, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem AnyExecRootPtr
+					var elem AnyExecEvalPtr
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
@@ -1423,7 +1423,7 @@ func decodeModifyProcessTypeDefinitionResponse(resp *http.Response) (res *Modify
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
-func decodeSpawnPoolExecutionResponse(resp *http.Response) (res *AnyExecRootPtr, _ error) {
+func decodeSpawnPoolExecutionResponse(resp *http.Response) (res *AnyExecEvalPtr, _ error) {
 	switch resp.StatusCode {
 	case 201:
 		// Code 201.
@@ -1439,7 +1439,7 @@ func decodeSpawnPoolExecutionResponse(resp *http.Response) (res *AnyExecRootPtr,
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response AnyExecRootPtr
+			var response AnyExecEvalPtr
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err

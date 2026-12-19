@@ -2,7 +2,6 @@ package core
 
 import (
 	"context"
-	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/lib/tx"
 	desctype "orglang/go-engine/internal/pool/desctype/core"

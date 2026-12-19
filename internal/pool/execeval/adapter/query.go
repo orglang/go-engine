@@ -25,32 +25,28 @@ INSERT INTO pool_impl_binds (impl_qn, impl_id, kind)
 VALUES ($1, $2, 0)
 `
 	selectSnapByEvalPtr = `
-WITH exec_eval AS (
-    SELECT eval_id, exec_id, liab_mode
-    FROM pool_exec_evals
-    WHERE exec_id = $1 AND eval_id = $2
-), struct_vars AS (
-    SELECT struct_var.eval_id, struct_var.exec_id, struct_var.exec_rn,
-           struct_var.comm_id, struct_var.chnl_id, struct_var.chnl_ph,
-           struct_var.expr_ck, struct_var.side
-    FROM pool_struct_vars AS struct_var
-    JOIN exec_eval
-      ON exec_eval.exec_id = struct_var.exec_id
-     AND exec_eval.eval_id = struct_var.eval_id
-), linear_vars AS (
-    SELECT linear_var.eval_id, linear_var.exec_id, linear_var.exec_rn,
-           linear_var.comm_id, linear_var.chnl_id, linear_var.chnl_ph,
-           linear_var.expr_ck, linear_var.side
-    FROM pool_linear_vars AS linear_var
-    JOIN exec_eval
-      ON exec_eval.exec_id = linear_var.exec_id
-     AND exec_eval.eval_id = linear_var.eval_id
-)
-SELECT exec_eval.eval_id, exec_eval.exec_id, exec_root.exec_rn, exec_eval.liab_mode,
-    (SELECT array_agg(row(struct_vars.*)) FROM struct_vars) AS struct_vars,
-    (SELECT array_agg(row(linear_vars.*)) FROM linear_vars) AS linear_vars
-FROM exec_eval
-JOIN pool_exec_roots AS exec_root ON exec_root.exec_id = exec_eval.exec_id
+SELECT
+    eval.eval_id,
+    eval.exec_id,
+    exec_root.exec_rn,
+    eval.liab_mode,
+    (
+        SELECT array_agg(row(struct_var.*))
+        FROM pool_struct_vars AS struct_var
+        WHERE struct_var.exec_id = eval.exec_id
+          AND struct_var.eval_id = eval.eval_id
+    ) AS struct_vars,
+    (
+        SELECT array_agg(row(linear_var.*))
+        FROM pool_linear_vars AS linear_var
+        WHERE linear_var.exec_id = eval.exec_id
+          AND linear_var.eval_id = eval.eval_id
+    ) AS linear_vars
+FROM pool_exec_evals AS eval
+JOIN pool_exec_roots AS exec_root
+  ON exec_root.exec_id = eval.exec_id
+WHERE eval.exec_id = $1
+  AND eval.eval_id = $2
 `
 	selectSnapByQN = `
 SELECT sem.exec_id AS "sem.exec_id", sem.exec_rn AS "sem.exec_rn", exec.liab_mode,

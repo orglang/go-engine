@@ -67,7 +67,7 @@ WHERE bind.impl_qn = $1
 ORDER BY struct_var.exec_rn DESC, linear_var.exec_rn DESC
 LIMIT 1
 `
-	selectExecRootPtrsByTermID = `
+	selectEvalPtrsByTermID = `
 SELECT eval.eval_id, root.exec_id, root.exec_rn
 FROM pool_desc_binds AS term
 JOIN pool_impl_binds AS impl ON impl.impl_qn = term.bind_qn

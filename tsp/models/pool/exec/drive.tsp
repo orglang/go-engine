@@ -27,7 +27,7 @@ model InitSpec {
 
 /** Append a Pool execution expression to an Evaluation. */
 model StepSpec {
-  act_expr: Pool.Desc.Term.ExprSpec;
+  act_expr: Desc.Term.ExprSpec;
 }
 
 /** Result of creating or driving an Execution. */

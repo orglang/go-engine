@@ -19,9 +19,9 @@ func DataFromStepRec(r commact.ActRec) (ActRec, error) {
 		if err != nil {
 			return ActRec{}, err
 		}
-		rootPtr := execrootadapter.DataFromRootPtr(rec.ExecPtr)
+		rootPtr := execrootadapter.DataFromRootPtr(rec.EvalPtr.RootPtr)
 		return ActRec{
-			EvalID: identity.ConvertToString(rec.EvalID),
+			EvalID: identity.ConvertToString(rec.EvalPtr.EvalID),
 			CommID: identity.ConvertToString(rec.CommID),
 			ActNr:  int64(rec.ActNr),
 			ExecID: rootPtr.ExecID,
@@ -35,9 +35,9 @@ func DataFromStepRec(r commact.ActRec) (ActRec, error) {
 		if err != nil {
 			return ActRec{}, err
 		}
-		rootPtr := execrootadapter.DataFromRootPtr(rec.ExecPtr)
+		rootPtr := execrootadapter.DataFromRootPtr(rec.EvalPtr.RootPtr)
 		return ActRec{
-			EvalID: identity.ConvertToString(rec.EvalID),
+			EvalID: identity.ConvertToString(rec.EvalPtr.EvalID),
 			CommID: identity.ConvertToString(rec.CommID),
 			ActNr:  int64(rec.ActNr),
 			ExecID: rootPtr.ExecID,
@@ -75,9 +75,9 @@ func DataToStepRec(dto ActRec) (commact.ActRec, error) {
 	rootPtr := execroot.RootPtr{ExecID: rootID, ExecRN: seqnum.ADT(dto.ExecRN)}
 	switch dto.K {
 	case MsgStep:
-		return commact.PubRec{EvalID: evalID, CommID: commID, ActNr: seqnum.ADT(dto.ActNr), ExecPtr: rootPtr, ChnlID: chnlID, ValExpr: expr}, nil
+		return commact.PubRec{EvalPtr: execroot.EvalPtr{EvalID: evalID, RootPtr: rootPtr}, CommID: commID, ActNr: seqnum.ADT(dto.ActNr), ChnlID: chnlID, ValExpr: expr}, nil
 	case SvcStep:
-		return commact.SubRec{EvalID: evalID, CommID: commID, ActNr: seqnum.ADT(dto.ActNr), ExecPtr: rootPtr, ChnlID: chnlID, ContExpr: expr}, nil
+		return commact.SubRec{EvalPtr: execroot.EvalPtr{EvalID: evalID, RootPtr: rootPtr}, CommID: commID, ActNr: seqnum.ADT(dto.ActNr), ChnlID: chnlID, ContExpr: expr}, nil
 	default:
 		return nil, fmt.Errorf("unexpected Act kind: %v", dto.K)
 	}

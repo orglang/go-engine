@@ -21,14 +21,14 @@ import (
 	desctype "orglang/go-engine/internal/pool/desctype/core"
 )
 
-func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescSpec) (descroot.DescPtr, error) {
+func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescSpec) (descroot.RootPtr, error) {
 	if err := spec.Validate(); err != nil {
-		return descroot.DescPtr{}, err
+		return descroot.RootPtr{}, err
 	}
-	return tx.Explicit(ctx, s.transactor, func(ctx context.Context, conn tx.Conn) (descroot.DescPtr, error) {
+	return tx.Explicit(ctx, s.transactor, func(ctx context.Context, conn tx.Conn) (descroot.RootPtr, error) {
 		root, created, err := s.resolveRoot(ctx, conn, ref)
 		if err != nil {
-			return descroot.DescPtr{}, err
+			return descroot.RootPtr{}, err
 		}
 
 		targetNS := root.DescNS
@@ -38,18 +38,18 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 		namespaceChanged := !targetNS.Equal(root.DescNS)
 		if namespaceChanged {
 			if _, err := s.rootRepo.GetRecByNS(ctx, conn, targetNS); err == nil {
-				return descroot.DescPtr{}, fmt.Errorf("description namespace already exists: %s", uniqsym.ConvertToString(targetNS))
+				return descroot.RootPtr{}, fmt.Errorf("description namespace already exists: %s", uniqsym.ConvertToString(targetNS))
 			} else if !errors.Is(err, descroot.ErrDoesNotExist) {
-				return descroot.DescPtr{}, err
+				return descroot.RootPtr{}, err
 			}
 			if !created {
 				if err := s.rootRepo.TouchRec(ctx, conn, root.DescPtr); err != nil {
-					return descroot.DescPtr{}, err
+					return descroot.RootPtr{}, err
 				}
 				root.DescPtr.DescRN = root.DescPtr.DescRN.Next()
 			}
 			if err := s.rootRepo.UpdateNS(ctx, conn, root.DescNS, targetNS); err != nil {
-				return descroot.DescPtr{}, err
+				return descroot.RootPtr{}, err
 			}
 			root.DescNS = targetNS
 		}
@@ -58,7 +58,7 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 		if spec.Decl != nil && spec.Decl.ImpVars != nil {
 			changedImports, err := s.replaceImports(ctx, conn, root, targetNS, spec.Decl.ImpVars)
 			if err != nil {
-				return descroot.DescPtr{}, err
+				return descroot.RootPtr{}, err
 			}
 			changed = changed || changedImports
 		}
@@ -66,21 +66,21 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 			for _, item := range spec.Def.Types {
 				mutated, err := s.editType(ctx, conn, root, targetNS, item)
 				if err != nil {
-					return descroot.DescPtr{}, err
+					return descroot.RootPtr{}, err
 				}
 				changed = changed || mutated
 			}
 			for _, item := range spec.Def.Terms {
 				mutated, err := s.editTerm(ctx, conn, root, targetNS, item)
 				if err != nil {
-					return descroot.DescPtr{}, err
+					return descroot.RootPtr{}, err
 				}
 				changed = changed || mutated
 			}
 		}
 		if !created && changed && !namespaceChanged {
 			if err := s.rootRepo.TouchRec(ctx, conn, root.DescPtr); err != nil {
-				return descroot.DescPtr{}, err
+				return descroot.RootPtr{}, err
 			}
 			root.DescPtr.DescRN = root.DescPtr.DescRN.Next()
 		}

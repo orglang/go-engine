@@ -22,10 +22,10 @@ type controllerOgen struct {
 }
 
 type PoolExecOgenHandler interface {
-	CreatePoolExecution(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecRootPtr, error)
+	CreatePoolExecution(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecEvalPtr, error)
 	StepPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) error
 	SpawnPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) (*ogenapi.AnyExecRootPtr, error)
-	ListPoolExecutions(context.Context, ogenapi.ListPoolExecutionsParams) ([]ogenapi.AnyExecRootPtr, error)
+	ListPoolExecutions(context.Context, ogenapi.ListPoolExecutionsParams) ([]ogenapi.AnyExecEvalPtr, error)
 }
 
 var _ PoolExecOgenHandler = (*controllerOgen)(nil)
@@ -47,11 +47,11 @@ func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.A
 	if err != nil {
 		return nil, err
 	}
-	rootPtr, err := h.api.Run(ctx, spec)
+	evalPtr, err := h.api.Run(ctx, spec)
 	if err != nil {
 		return nil, err
 	}
-	return rootPtrToOgen(rootPtr), nil
+	return evalPtrToOgen(evalPtr), nil
 }
 
 func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.PoolExecStepSpec) (err error) {
@@ -77,7 +77,7 @@ func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.Po
 	if err != nil {
 		return nil, err
 	}
-	rootPtr, err := h.api.Spawn(ctx, spec)
+	evalPtr, err := h.api.Spawn(ctx, spec)
 	if err != nil {
 		return nil, err
 	}
@@ -96,7 +96,7 @@ func (h *controllerOgen) ListPoolExecutions(ctx context.Context, params ogenapi.
 	if err != nil {
 		return nil, err
 	}
-	rootPtrs, err := h.api.ListExecutions(ctx, termID)
+	evalPtrs, err := h.api.ListExecutions(ctx, termID)
 	if err != nil {
 		h.log.ErrorContext(ctx, "pool execution listing failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err

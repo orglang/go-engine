@@ -19,7 +19,7 @@ var (
 	// goverter:map . EvalPtr
 	// goverter:map Expr ValExpr
 	DataToPubRec func(ActRec) (commact.PubRec, error)
-	// goverter:map . ExecPtr
+	// goverter:map . EvalPtr
 	// goverter:map Expr ContExpr
 	DataToSubRec func(ActRec) (commact.SubRec, error)
 )

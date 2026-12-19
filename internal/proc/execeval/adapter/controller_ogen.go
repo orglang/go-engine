@@ -17,7 +17,7 @@ type ProcessExecOgenHandler interface {
 	CreateProcessExecution(context.Context, *ogenapi.ProcExecDriveExecReq) (*ogenapi.ProcExecDriveExecRes, error)
 	DriveProcessExecution(context.Context, *ogenapi.ProcExecDriveExecReq, ogenapi.DriveProcessExecutionParams) (*ogenapi.ProcExecDriveExecRes, error)
 	GetProcessExecution(context.Context, ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecExecSnap, error)
-	StepProcessExecution(context.Context, *ogenapi.ProcExecStepSpec, ogenapi.StepProcessExecutionParams) error
+	StepProcessExecution(context.Context, *ogenapi.ProcExecOldStepSpec, ogenapi.StepProcessExecutionParams) error
 	ListProcessExecutions(context.Context, ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootPtr, error)
 }
 
@@ -85,7 +85,7 @@ func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi
 	return EvalSnapToOgen(snap), nil
 }
 
-func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcExecStepSpec, params ogenapi.StepProcessExecutionParams) (err error) {
+func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcExecOldStepSpec, params ogenapi.StepProcessExecutionParams) (err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "process.execution.step")
 	defer func() { end(err) }()
 	diagnostic.SetAttribute(ctx, "execution.id", string(params.ID))

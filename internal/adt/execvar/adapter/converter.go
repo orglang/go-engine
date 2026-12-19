@@ -26,8 +26,8 @@ func DataFromVarRec(rec execvar.VarRec) VarRec {
 func DataFromStructRec(rec execvar.StructRec) VarRec {
 	return VarRec{
 		EvalID:   identityadapter.ConvertToNullString(rec.EvalPtr.EvalID),
-		ExecID:   identityadapter.ConvertToNullString(rec.EvalPtr.RootPtr.ExecID),
-		ExecRN:   seqnumadapter.ConvertToNullInt(rec.EvalPtr.RootPtr.ExecRN),
+		ExecID:   identityadapter.ConvertToNullString(rec.EvalPtr.ExecID),
+		ExecRN:   seqnumadapter.ConvertToNullInt(rec.EvalPtr.ExecRN),
 		CommID:   identityadapter.ConvertToNullString(rec.CommID),
 		ChnlID:   identityadapter.ConvertToNullString(rec.ChnlID),
 		ChnlPH:   symboladapter.ConvertToNullString(rec.ChnlPH),
@@ -39,8 +39,8 @@ func DataFromStructRec(rec execvar.StructRec) VarRec {
 func DataFromLinearRec(rec execvar.LinearRec) VarRec {
 	return VarRec{
 		EvalID:   identityadapter.ConvertToNullString(rec.EvalPtr.EvalID),
-		ExecID:   identityadapter.ConvertToNullString(rec.EvalPtr.RootPtr.ExecID),
-		ExecRN:   seqnumadapter.ConvertToNullInt(rec.EvalPtr.RootPtr.ExecRN),
+		ExecID:   identityadapter.ConvertToNullString(rec.EvalPtr.ExecID),
+		ExecRN:   seqnumadapter.ConvertToNullInt(rec.EvalPtr.ExecRN),
 		CommID:   identityadapter.ConvertToNullString(rec.CommID),
 		ChnlID:   identityadapter.ConvertToNullString(rec.ChnlID),
 		ChnlPH:   symboladapter.ConvertToNullString(rec.ChnlPH),

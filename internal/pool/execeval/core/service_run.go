@@ -7,9 +7,9 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
+	evalptr "orglang/go-engine/internal/adt/evalptr/core"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	evalptr "orglang/go-engine/internal/adt/evalptr/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 
@@ -100,7 +100,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 			newConns = append(newConns, execcomm.CommRec{
 				CommID:          commID,
 				ProviderEvalPtr: providerEvalPtr,
-				ClientEvalPtr: evalptr.Ptr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr},
+				ClientEvalPtr:   evalptr.Ptr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr},
 				OffsetNr:        seqnum.Zero,
 			})
 		}

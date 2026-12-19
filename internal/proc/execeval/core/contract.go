@@ -8,6 +8,17 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
+type API interface {
+	DriveAPI
+	Take(context.Context, OldStepSpec) error
+	RetrieveSnap(context.Context, execroot.RootPtr) (EvalVarsSnap, error)
+	ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error)
+}
+
+type DriveAPI interface {
+	DriveExec(context.Context, execroot.RootPtr, ExecSpec) (execroot.RootPtr, []identity.ADT, error)
+}
+
 type Repo interface {
 	AddRec(context.Context, tx.Conn, EvalRec) error
 	ModifyRec(context.Context, tx.Conn, EvalMod) error

@@ -52,8 +52,7 @@ func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootPtr) (EvalV
 		return EvalVarsSnap{}, err
 	}
 	return EvalVarsSnap{
-		EvalID:     rec.EvalPtr.EvalID,
-		ExecPtr:    rec.EvalPtr.RootPtr,
+		EvalPtr:    rec.EvalPtr,
 		LinearVars: execvar.IndexValuesByKey(ChnlPH, rec.LinearVars),
 	}, nil
 }

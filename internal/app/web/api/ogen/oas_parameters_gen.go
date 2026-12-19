@@ -132,6 +132,14 @@ func decodeCreatePoolTermDeclarationParams(args [1]string, argsEscaped bool, r *
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		} else {
 			return err
 		}
@@ -262,6 +270,14 @@ func decodeCreatePoolTermDefinitionParams(args [1]string, argsEscaped bool, r *h
 				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		} else {
@@ -396,6 +412,14 @@ func decodeCreatePoolTypeDeclarationParams(args [1]string, argsEscaped bool, r *
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		} else {
 			return err
 		}
@@ -526,6 +550,14 @@ func decodeCreatePoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *h
 				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		} else {
@@ -660,6 +692,14 @@ func decodeCreateProcessTermDeclarationParams(args [1]string, argsEscaped bool, 
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		} else {
 			return err
 		}
@@ -790,6 +830,14 @@ func decodeCreateProcessTermDefinitionParams(args [1]string, argsEscaped bool, r
 				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		} else {
@@ -924,6 +972,14 @@ func decodeCreateProcessTypeDeclarationParams(args [1]string, argsEscaped bool, 
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		} else {
 			return err
 		}
@@ -1054,6 +1110,14 @@ func decodeCreateProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r
 				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		} else {
@@ -1188,6 +1252,14 @@ func decodeDrivePoolExecutionParams(args [1]string, argsEscaped bool, r *http.Re
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		} else {
 			return err
 		}
@@ -1320,6 +1392,14 @@ func decodeDriveProcessExecutionParams(args [1]string, argsEscaped bool, r *http
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		} else {
 			return err
 		}
@@ -1443,6 +1523,14 @@ func decodeEditPoolDescriptionParams(args [0]string, argsEscaped bool, r *http.R
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		} else {
 			return err
 		}
@@ -1564,6 +1652,14 @@ func decodeEditProcDescriptionParams(args [0]string, argsEscaped bool, r *http.R
 				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		} else {
@@ -1698,6 +1794,14 @@ func decodeExtendPoolDefinitionParams(args [1]string, argsEscaped bool, r *http.
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		} else {
 			return err
 		}
@@ -1828,6 +1932,14 @@ func decodeExtendProcessDefinitionParams(args [1]string, argsEscaped bool, r *ht
 				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		} else {
@@ -1971,6 +2083,21 @@ func decodeGetPoolAssociatedDeclarationParams(args [1]string, argsEscaped bool, 
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
@@ -2108,6 +2235,21 @@ func decodeGetPoolDefinitionParams(args [1]string, argsEscaped bool, r *http.Req
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		}
@@ -2329,6 +2471,21 @@ func decodeGetPoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *http
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
@@ -2466,6 +2623,21 @@ func decodeGetProcessAssociatedDeclarationParams(args [1]string, argsEscaped boo
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		}
@@ -2607,6 +2779,21 @@ func decodeGetProcessDeclarationParams(args [1]string, argsEscaped bool, r *http
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
@@ -2746,6 +2933,21 @@ func decodeGetProcessDefinitionParams(args [1]string, argsEscaped bool, r *http.
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
@@ -2883,6 +3085,21 @@ func decodeGetProcessExecutionParams(args [1]string, argsEscaped bool, r *http.R
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		}
@@ -3102,6 +3319,21 @@ func decodeGetProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r *h
 				params.Rn.SetTo(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		}
@@ -3394,6 +3626,14 @@ func decodeModifyPoolTypeDefinitionParams(args [1]string, argsEscaped bool, r *h
 			}); err != nil {
 				return err
 			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		} else {
 			return err
 		}
@@ -3524,6 +3764,14 @@ func decodeModifyProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r
 				params.Rn = AnyRevnum(paramsDotRnVal)
 				return nil
 			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
 				return err
 			}
 		} else {

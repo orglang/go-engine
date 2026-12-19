@@ -1,7 +1,6 @@
 package adapter
 
 const (
-
 	insertExecRoot = `
 INSERT INTO proc_exec_roots (exec_id, exec_rn)
 VALUES ($1, $2)

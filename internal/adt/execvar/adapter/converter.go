@@ -107,7 +107,9 @@ func DataToStructRec(dto VarRec) (execvar.StructRec, error) {
 		return execvar.StructRec{}, err
 	}
 	evalID, err := identityadapter.ConvertFromNullString(dto.EvalID)
-	if err != nil { return execvar.StructRec{}, err }
+	if err != nil {
+		return execvar.StructRec{}, err
+	}
 	return execvar.StructRec{
 		EvalID:   evalID,
 		RootPtr:  ref,
@@ -137,7 +139,9 @@ func DataToLinearRec(dto VarRec) (execvar.LinearRec, error) {
 		return execvar.LinearRec{}, err
 	}
 	evalID, err := identityadapter.ConvertFromNullString(dto.EvalID)
-	if err != nil { return execvar.LinearRec{}, err }
+	if err != nil {
+		return execvar.LinearRec{}, err
+	}
 	return execvar.LinearRec{
 		EvalID:   evalID,
 		RootPtr:  ref,

@@ -65,6 +65,7 @@ func init() {
 	}
 	DataFromEvalSnap2 = func(source core1.EvalSnap2) EvalSnap2 {
 		var adapterEvalSnap2 EvalSnap2
+		adapterEvalSnap2.EvalID = core2.ConvertToString(source.EvalID)
 		adapterEvalSnap2.ExecID = core2.ConvertToString(source.RootPtr.ExecID)
 		adapterEvalSnap2.ExecRN = int64(source.RootPtr.ExecRN)
 		adapterEvalSnap2.LiabMode = int16(source.LiabMode)
@@ -94,6 +95,11 @@ func init() {
 	}
 	DataToEvalSnap2 = func(source EvalSnap2) (core1.EvalSnap2, error) {
 		var coreEvalSnap2 core1.EvalSnap2
+		coreADT, err := core2.ConvertFromString(source.EvalID)
+		if err != nil {
+			return coreEvalSnap2, err
+		}
+		coreEvalSnap2.EvalID = coreADT
 		coreRootPtr, err := adapterEvalSnap2ToCoreRootPtr(source)
 		if err != nil {
 			return coreEvalSnap2, err

@@ -155,7 +155,7 @@ func (s *service) takeStep(
 		if subscription == nil {
 			// регистрируем подписку доступодателя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
-				EvalID: evalSnap.EvalID,
+				EvalID:  evalSnap.EvalID,
 				CommID:  commSnap.CommID,
 				RootPtr: evalSnap.RootPtr,
 				ChnlID:  commChnl.ChnlID,
@@ -193,8 +193,8 @@ func (s *service) takeStep(
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступополучателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID: acquisition.EvalID,
-			RootPtr:  acquisition.RootPtr,
+				EvalID:   acquisition.EvalID,
+				RootPtr:  acquisition.RootPtr,
 				CommID:   acquisition.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -204,7 +204,7 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступополучателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-			RootPtr:  acquisition.RootPtr,
+					RootPtr:  acquisition.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -250,7 +250,7 @@ func (s *service) takeStep(
 		if subscription == nil {
 			// регистрируем подписку доступополучателя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
-				EvalID: evalSnap.EvalID,
+				EvalID:  evalSnap.EvalID,
 				CommID:  commSnap.CommID,
 				RootPtr: evalSnap.RootPtr,
 				ChnlID:  commChnl.ChnlID,
@@ -288,8 +288,8 @@ func (s *service) takeStep(
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступодателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID: acception.EvalID,
-			RootPtr:  acception.RootPtr,
+				EvalID:   acception.EvalID,
+				RootPtr:  acception.RootPtr,
 				CommID:   acception.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -299,7 +299,7 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступодателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-			RootPtr:  acception.RootPtr,
+					RootPtr:  acception.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -345,7 +345,7 @@ func (s *service) takeStep(
 		if subscription == nil {
 			// регистрируем подписку соискателя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
-				EvalID: evalSnap.EvalID,
+				EvalID:  evalSnap.EvalID,
 				CommID:  commSnap.CommID,
 				RootPtr: evalSnap.RootPtr,
 				ChnlID:  commChnl.ChnlID,
@@ -383,8 +383,8 @@ func (s *service) takeStep(
 		case HireRec:
 			// вяжем продолжение нанимателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID: hiring.EvalID,
-			RootPtr:  hiring.RootPtr,
+				EvalID:   hiring.EvalID,
+				RootPtr:  hiring.RootPtr,
 				CommID:   hiring.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -394,7 +394,7 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение нанимателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-			RootPtr:  hiring.RootPtr,
+					RootPtr:  hiring.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -440,7 +440,7 @@ func (s *service) takeStep(
 		if subscription == nil {
 			// регистрируем подписку нанимателя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
-				EvalID: evalSnap.EvalID,
+				EvalID:  evalSnap.EvalID,
 				CommID:  commSnap.CommID,
 				RootPtr: evalSnap.RootPtr,
 				ChnlID:  commChnl.ChnlID,
@@ -478,8 +478,8 @@ func (s *service) takeStep(
 		case ApplyRec:
 			// вяжем продолжение соискателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID: application.EvalID,
-			RootPtr:  application.RootPtr,
+				EvalID:   application.EvalID,
+				RootPtr:  application.RootPtr,
 				CommID:   application.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -489,7 +489,7 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// запускаем продолжение соискателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-			RootPtr:  application.RootPtr,
+					RootPtr:  application.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -535,7 +535,7 @@ func (s *service) takeStep(
 		if subscription == nil {
 			// регистрируем подписку доступовозвращателя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
-				EvalID: evalSnap.EvalID,
+				EvalID:  evalSnap.EvalID,
 				CommID:  commSnap.CommID,
 				RootPtr: evalSnap.RootPtr,
 				ChnlID:  commChnl.ChnlID,
@@ -564,7 +564,7 @@ func (s *service) takeStep(
 		case DetachRec:
 			// вяжем продолжение доступопринимателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID: detaching.EvalID,
+				EvalID:   detaching.EvalID,
 				RootPtr:  detaching.RootPtr,
 				CommID:   detaching.CommID,
 				ChnlID:   newChnlID,
@@ -614,7 +614,7 @@ func (s *service) takeStep(
 		if subscription == nil {
 			// регистрируем подписку доступопринимателя
 			commMod.Acts = append(commMod.Acts, commact.SubRec{
-				EvalID: evalSnap.EvalID,
+				EvalID:  evalSnap.EvalID,
 				CommID:  commSnap.CommID,
 				RootPtr: evalSnap.RootPtr,
 				ChnlID:  commChnl.ChnlID,
@@ -642,7 +642,7 @@ func (s *service) takeStep(
 		case ReleaseRec:
 			// вяжем продолжение доступовозвращателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID: releasing.EvalID,
+				EvalID:   releasing.EvalID,
 				RootPtr:  releasing.RootPtr,
 				CommID:   releasing.CommID,
 				ChnlID:   newChnlID,

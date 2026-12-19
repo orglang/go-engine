@@ -101,20 +101,20 @@ var Package = do.Package(
 			return nil, err
 		}
 		return execeval.NewService(execeval.ServiceDeps{
-			ExecEvalRepo:   evalRepo,
-			ExecEvalBroker: broker,
-			ExecVarRepo:    varRepo,
-			ExecCommRepo:   commRepo,
-			ExprRepo:       exprRepo,
-			ProcEvalRepo:   procRepo,
-			ProcTermRepo:   procTermRepo,
-			TermRepo:       termRepo,
-			DecRepo:        decRepo,
-			SigRepo:        sigRepo,
+			ExecEvalRepo:     evalRepo,
+			ExecEvalBroker:   broker,
+			ExecVarRepo:      varRepo,
+			ExecCommRepo:     commRepo,
+			ExprRepo:         exprRepo,
+			ProcEvalRepo:     procRepo,
+			ProcTermRepo:     procTermRepo,
+			TermRepo:         termRepo,
+			DecRepo:          decRepo,
+			SigRepo:          sigRepo,
 			ExecRootRepo:     execRootRepo,
 			ProcExecRootRepo: procExecRootRepo,
 			Transactor:       transactor,
-			Logger:         logger,
+			Logger:           logger,
 		}), nil
 	}),
 	do.Lazy[*controllerOgen](func(i do.Injector) (*controllerOgen, error) {

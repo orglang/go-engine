@@ -53,7 +53,9 @@ func DataFromStepRec(r commact.ActRec) (ActRec, error) {
 
 func DataToStepRec(dto ActRec) (commact.ActRec, error) {
 	evalID, err := identity.ConvertFromString(dto.EvalID)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	commID, err := identity.ConvertFromString(dto.CommID)
 	if err != nil {
 		return nil, err

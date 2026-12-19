@@ -33,7 +33,7 @@ func (r PubRec) GetActNr() seqnum.ADT    { return r.ActNr }
 
 // subscription (aka srv)
 type SubRec struct {
-	EvalID  identity.ADT
+	EvalID   identity.ADT
 	CommID   identity.ADT
 	ActNr    seqnum.ADT
 	RootPtr  execroot.RootPtr

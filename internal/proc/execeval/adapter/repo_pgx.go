@@ -68,7 +68,9 @@ func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execr
 		return execeval.EvalSnap{}, err
 	}
 	evalID, err := identity.ConvertFromString(dto.EvalID)
-	if err != nil { return execeval.EvalSnap{}, err }
+	if err != nil {
+		return execeval.EvalSnap{}, err
+	}
 	execID, err := identity.ConvertFromString(dto.ExecID)
 	if err != nil {
 		return execeval.EvalSnap{}, err

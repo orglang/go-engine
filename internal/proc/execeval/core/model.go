@@ -3,8 +3,8 @@ package core
 import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	identity "orglang/go-engine/internal/adt/identity/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 	desctype "orglang/go-engine/internal/proc/desctype/core"

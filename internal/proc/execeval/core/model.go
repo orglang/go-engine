@@ -14,7 +14,7 @@ import (
 
 type EvalRec struct {
 	EvalID   identity.ADT
-	RootPtr  execroot.RootPtr
+	ExecPtr  execroot.RootPtr
 	TermQN   uniqsym.ADT
 	LiabMode execvar.Mode
 }
@@ -36,13 +36,13 @@ type takeResult struct {
 
 type EvalSnap struct {
 	EvalID     identity.ADT
-	RootPtr    execroot.RootPtr
+	ExecPtr    execroot.RootPtr
 	LinearVars []execvar.LinearRec
 }
 
 type EvalVarsSnap struct {
 	EvalID     identity.ADT
-	RootPtr    execroot.RootPtr
+	ExecPtr    execroot.RootPtr
 	LinearVars map[symbol.ADT]execvar.LinearRec
 }
 

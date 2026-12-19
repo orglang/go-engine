@@ -68,7 +68,7 @@ func (dao *daoPgx) GetSnapByEvalPtr(ctx context.Context, conn tx.Conn, ref exece
 		dao.log.Error("model conversion failed", rootPtrAttr)
 		return execeval.EvalSnap2{}, err
 	}
-	rec.EvalID, err = identity.ConvertFromString(dto.EvalID)
+	rec.EvalPtr.EvalID, err = identity.ConvertFromString(dto.EvalID)
 	if err != nil {
 		return execeval.EvalSnap2{}, err
 	}

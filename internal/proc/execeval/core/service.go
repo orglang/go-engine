@@ -22,12 +22,6 @@ import (
 	execcomm "orglang/go-engine/internal/proc/execcomm/core"
 )
 
-type API interface {
-	DriveAPI
-	Take(context.Context, OldStepSpec) error
-	RetrieveSnap(context.Context, execroot.RootPtr) (EvalVarsSnap, error)
-	ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error)
-}
 type service struct {
 	execEvalRepo Repo
 	execRootRepo execroot.Repo

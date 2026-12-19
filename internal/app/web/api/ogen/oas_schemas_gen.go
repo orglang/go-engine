@@ -2592,7 +2592,7 @@ func (s *PoolDescTypeWithSpec) SetContExpr(val *PoolDescTypeExprSpec) {
 	s.ContExpr = val
 }
 
-// Aggregate mutation request for creating or driving an Execution.
+// Aggregate mutation request; the target Execution is supplied by the route, never the body.
 // Ref: #/components/schemas/Pool.Exec.DriveExecReq
 type PoolExecDriveExecReq struct {
 	Decl  OptAnyExecDeclSpec `json:"decl"`
@@ -4871,7 +4871,7 @@ func (s *ProcDescTypeWithSpec) SetMatchExprs(val []ProcDescTypeMatchSpec) {
 	s.MatchExprs = val
 }
 
-// Aggregate mutation request for creating or driving an Execution.
+// Aggregate mutation request; the target Execution is supplied by the route, never the body.
 // Ref: #/components/schemas/Proc.Exec.DriveExecReq
 type ProcExecDriveExecReq struct {
 	Decl  OptAnyExecDeclSpec `json:"decl"`

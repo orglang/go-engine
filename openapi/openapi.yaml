@@ -1550,7 +1550,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Exec.ExchSpec'
-      description: Aggregate mutation request for creating or driving an Execution.
+      description: Aggregate mutation request; the target Execution is supplied by the route, never the body.
     Pool.Exec.DriveExecRes:
       type: object
       required:
@@ -2191,7 +2191,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Exec.ExchSpec'
-      description: Aggregate mutation request for creating or driving an Execution.
+      description: Aggregate mutation request; the target Execution is supplied by the route, never the body.
     Proc.Exec.DriveExecRes:
       type: object
       required:

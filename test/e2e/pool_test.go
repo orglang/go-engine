@@ -1,12 +1,9 @@
 package e2e
 
 import (
-	"database/sql"
-	"fmt"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
-	_ "github.com/jackc/pgx/v5/stdlib"
 
 	"orglang/go-engine/internal/app/web/api/ogen"
 	"orglang/go-engine/test/fixture/pool"
@@ -15,7 +12,6 @@ import (
 
 func TestPool(t *testing.T) {
 	s := suite{}
-	s.beforeAll(t)
 	t.Run("WaitClose", s.waitClose)
 	// t.Run("RecvSend", s.recvSend)
 	// t.Run("CaseLab", s.caseLab)
@@ -25,42 +21,9 @@ func TestPool(t *testing.T) {
 
 type suite struct {
 	api *ogen.Client
-	db  *sql.DB
-}
-
-func (s *suite) beforeAll(t *testing.T) {
-	db, err := sql.Open("pgx", "postgres://orglang:orglang@localhost:5432/orglang")
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() {
-		if err := db.Close(); err != nil {
-			t.Logf("stop failed: %s", err)
-		}
-	})
-	s.db = db
-	s.api, err = ogen.NewClient("http://localhost:8080")
-	if err != nil {
-		t.Fatal(err)
-	}
-}
-
-func (s *suite) beforeEach(t *testing.T) {
-	tables := []string{
-		"pool_desc_roots", "pool_desc_binds", "pool_desc_types", "pool_type_exprs", "pool_desc_terms", "pool_term_exprs", "pool_term_sigs",
-		"pool_impl_binds", "pool_exec_roots", "pool_exec_evals", "pool_exec_vars", "pool_exec_comms", "pool_comm_acts",
-		"proc_desc_roots", "proc_desc_binds", "proc_desc_types", "proc_type_exprs", "proc_desc_terms", "proc_term_exprs", "proc_term_sigs",
-		"proc_impl_binds", "proc_exec_roots", "proc_exec_evals", "proc_exec_vars", "proc_exec_comms", "proc_comm_acts",
-	}
-	for _, table := range tables {
-		if _, err := s.db.ExecContext(t.Context(), fmt.Sprintf("truncate table %v", table)); err != nil {
-			t.Fatal(err)
-		}
-	}
 }
 
 func (s *suite) waitClose(t *testing.T) {
-	s.beforeEach(t)
 	closerQN, waiterQN := "closer-proc-qn", "waiter-proc-qn"
 	descNS := "pool"
 	typeName := "pool-type"

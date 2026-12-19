@@ -91,7 +91,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 			providerEvalPtr = execroot.EvalPtr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr}
 		} else {
 			commID = assetExec.LiabVar.GetCommID()
-			providerEvalPtr = execroot.EvalPtr{EvalID: assetExec.LiabVar.GetEvalID(), RootPtr: assetExec.ExecPtr}
+			providerEvalPtr = assetExec.EvalPtr
 			chnlID = assetExec.LiabVar.GetChnlID()
 			exprCK = assetExec.LiabVar.GetExprCK()
 		}

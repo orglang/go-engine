@@ -11,7 +11,11 @@ import (
 )
 
 func TestPool(t *testing.T) {
-	s := suite{}
+	api, err := ogen.NewClient("http://localhost:8080")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := suite{api: api}
 	t.Run("WaitClose", s.waitClose)
 	// t.Run("RecvSend", s.recvSend)
 	// t.Run("CaseLab", s.caseLab)

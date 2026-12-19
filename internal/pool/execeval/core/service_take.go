@@ -22,7 +22,7 @@ import (
 func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) {
 	rootPtrAttr := slog.Any("ref", spec.ExecPtr)
 	s.log.Debug("step taking started", rootPtrAttr, slog.Any("expr", spec.PoolExpr))
-	evalSnap, retErr := s.retrieveSnap(ctx, EvalPtr{EvalID: spec.EvalID, RootPtr: spec.ExecPtr})
+	evalSnap, retErr := s.retrieveSnap(ctx, execroot.EvalPtr{EvalID: spec.EvalID, RootPtr: spec.ExecPtr})
 	if retErr != nil {
 		s.log.Error("step taking failed", rootPtrAttr)
 		return retErr

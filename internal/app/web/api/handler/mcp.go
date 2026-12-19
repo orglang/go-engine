@@ -63,7 +63,7 @@ func (h *Handler) procDescEditTool(
 	recorder := diagnostic.RecorderFromContext(ctx)
 	result, err := h.editProcDescriptionAggregate(ctx, &input.Spec, ogenapi.EditProcDescriptionParams{
 		Ns: input.DescRef.DescNs,
-		Rn: input.DescRef.DescRn,
+		Rn: optionalDescriptionRevision(input.DescRef.DescRn),
 	})
 	if err != nil {
 		diagnostic.RecordError(ctx, err)
@@ -310,4 +310,11 @@ func descInputSchemas() (procSchema *jsonschema.Schema, poolSchema *jsonschema.S
 		return nil, nil, err
 	}
 	return proc, pool, nil
+}
+
+func optionalDescriptionRevision(rn ogenapi.AnyRevnum) ogenapi.OptAnyRevnum {
+	if rn == 0 {
+		return ogenapi.OptAnyRevnum{}
+	}
+	return ogenapi.OptAnyRevnum{Value: rn, Set: true}
 }

@@ -18,19 +18,6 @@ import (
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
 
-type API interface {
-	DriveAPI
-	Run(context.Context, OldEvalSpec) (execroot.EvalPtr, error)
-	Take(context.Context, OldStepSpec) error
-	Spawn(context.Context, OldStepSpec) (execroot.EvalPtr, error)
-	ListExecutions(context.Context, identity.ADT) ([]execroot.EvalPtr, error)
-}
-
-type Broker interface {
-	Subscribe(api API)
-	SendSpec(OldStepSpec) error
-}
-
 type service struct {
 	execEvalRepo     Repo
 	execEvalBroker   Broker

@@ -33,7 +33,7 @@ func poolStepSpecFromOgen(dto *ogenapi.PoolExecStepSpec) (execstep.StepSpec, err
 	if err != nil {
 		return execstep.StepSpec{}, err
 	}
-	return execstep.StepSpec{EvalID: evalID, RootPtr: execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(dto.EvalPtr.ExecPtr.ExecRn)}, PoolExpr: expr}, nil
+	return execstep.StepSpec{EvalID: evalID, ExecPtr: execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(dto.EvalPtr.ExecPtr.ExecRn)}, PoolExpr: expr}, nil
 }
 
 func poolTermExprFromOgen(dto *ogenapi.PoolExecTermExprSpec) (execeval.ExprSpec, error) {

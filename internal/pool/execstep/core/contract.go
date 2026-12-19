@@ -11,6 +11,6 @@ type ExprSpec interface {
 
 type StepSpec struct {
 	EvalID   identity.ADT
-	RootPtr  execroot.RootPtr
+	ExecPtr  execroot.RootPtr
 	PoolExpr ExprSpec
 }

@@ -43,10 +43,10 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 				return descroot.RootPtr{}, err
 			}
 			if !created {
-				if err := s.rootRepo.TouchRec(ctx, conn, root.RootPtr); err != nil {
+				if err := s.rootRepo.TouchRec(ctx, conn, root.DescPtr); err != nil {
 					return descroot.RootPtr{}, err
 				}
-				root.RootPtr.DescRN = root.RootPtr.DescRN.Next()
+				root.DescPtr.DescRN = root.DescPtr.DescRN.Next()
 			}
 			if err := s.rootRepo.UpdateNS(ctx, conn, root.DescNS, targetNS); err != nil {
 				return descroot.RootPtr{}, err
@@ -79,12 +79,12 @@ func (s *service) EditDesc(ctx context.Context, ref descroot.RootRef, spec DescS
 			}
 		}
 		if !created && changed && !namespaceChanged {
-			if err := s.rootRepo.TouchRec(ctx, conn, root.RootPtr); err != nil {
+			if err := s.rootRepo.TouchRec(ctx, conn, root.DescPtr); err != nil {
 				return descroot.RootPtr{}, err
 			}
-			root.RootPtr.DescRN = root.RootPtr.DescRN.Next()
+			root.DescPtr.DescRN = root.DescPtr.DescRN.Next()
 		}
-		return root.RootPtr, nil
+		return root.DescPtr, nil
 	})
 }
 
@@ -101,7 +101,7 @@ func (s *service) resolveRoot(ctx context.Context, conn tx.Conn, ref descroot.Ro
 			return descroot.RootRec{}, false, err
 		}
 		rootPtr := descroot.New()
-		root = descroot.RootRec{RootPtr: rootPtr, DescNS: ref.DescNS}
+		root = descroot.RootRec{DescPtr: rootPtr, DescNS: ref.DescNS}
 		if err := s.rootRepo.AddRec(ctx, conn, root); err != nil {
 			return descroot.RootRec{}, false, err
 		}
@@ -149,10 +149,10 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 		if err != nil {
 			return false, fmt.Errorf("resolve imported Description %s: %w", uniqsym.ConvertToString(spec.DescNS), err)
 		}
-		if importee.RootPtr.DescID == root.RootPtr.DescID {
+		if importee.DescPtr.DescID == root.DescPtr.DescID {
 			return false, impvar.ErrSelfReference
 		}
-		nested, err := s.importRepo.GetVarsByImporterID(ctx, conn, importee.RootPtr.DescID)
+		nested, err := s.importRepo.GetVarsByImporterID(ctx, conn, importee.DescPtr.DescID)
 		if err != nil {
 			return false, err
 		}
@@ -161,10 +161,10 @@ func (s *service) replaceImports(ctx context.Context, conn tx.Conn, root descroo
 		}
 		target = append(target, impvar.Var{
 			Spec: spec,
-			Rec:  impvar.VarRec{ImporterID: root.RootPtr.DescID, ImporteeID: importee.RootPtr.DescID},
+			Rec:  impvar.VarRec{ImporterID: root.DescPtr.DescID, ImporteeID: importee.DescPtr.DescID},
 		})
 	}
-	current, err := s.importRepo.GetVarsByImporterID(ctx, conn, root.RootPtr.DescID)
+	current, err := s.importRepo.GetVarsByImporterID(ctx, conn, root.DescPtr.DescID)
 	if err != nil {
 		return false, err
 	}
@@ -214,7 +214,7 @@ func (s *service) editType(ctx context.Context, conn tx.Conn, root descroot.Root
 		return false, err
 	}
 	if missing {
-		rec = desctype.TypeRec{RootPtr: root.RootPtr, TypeID: identity.New(), TypeQN: qn, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+		rec = desctype.TypeRec{RootPtr: root.DescPtr, TypeID: identity.New(), TypeQN: qn, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 		if err := s.typeRepo.AddType(ctx, conn, rec); err != nil {
 			return false, err
 		}
@@ -233,7 +233,7 @@ func (s *service) editType(ctx context.Context, conn tx.Conn, root descroot.Root
 			if err := s.typeSigRepo.AddSig(ctx, conn, ck, sigRec); err != nil {
 				return false, err
 			}
-			if err := s.typeDecRepo.SaveDec(ctx, conn, desctype.DecRec{TypePtr: desctype.TypePtr{RootPtr: root.RootPtr, TypeID: rec.TypeID}, TypeQN: qn, SigCK: ck}); err != nil {
+			if err := s.typeDecRepo.SaveDec(ctx, conn, desctype.DecRec{TypePtr: desctype.TypePtr{RootPtr: root.DescPtr, TypeID: rec.TypeID}, TypeQN: qn, SigCK: ck}); err != nil {
 				return false, err
 			}
 			changed = true
@@ -252,7 +252,7 @@ func (s *service) editType(ctx context.Context, conn tx.Conn, root descroot.Root
 			if err := s.typeExprRepo.AddExpr(ctx, conn, spec.Def.TypeExpr); err != nil {
 				return false, err
 			}
-			if err := s.typeDefRepo.SaveDef(ctx, conn, desctype.DefRec{TypePtr: desctype.TypePtr{RootPtr: root.RootPtr, TypeID: rec.TypeID}, TypeQN: qn, ExprCK: ck}); err != nil {
+			if err := s.typeDefRepo.SaveDef(ctx, conn, desctype.DefRec{TypePtr: desctype.TypePtr{RootPtr: root.DescPtr, TypeID: rec.TypeID}, TypeQN: qn, ExprCK: ck}); err != nil {
 				return false, err
 			}
 			changed = true
@@ -297,7 +297,7 @@ func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.Root
 		return false, err
 	}
 	if missing {
-		rec = descterm.TermRec{TermPtr: descterm.TermPtr{RootPtr: root.RootPtr, TermID: identity.New()}, TermQN: qn, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
+		rec = descterm.TermRec{TermPtr: descterm.TermPtr{RootPtr: root.DescPtr, TermID: identity.New()}, TermQN: qn, SigCK: option.None[contkey.ADT](), ExprCK: option.None[contkey.ADT]()}
 		if err := s.termRepo.AddTerm(ctx, conn, rec); err != nil {
 			return false, err
 		}
@@ -316,7 +316,7 @@ func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.Root
 			if err := s.termSigRepo.AddSig(ctx, conn, ck, sigRec); err != nil {
 				return false, err
 			}
-			if err := s.termDecRepo.SaveDec(ctx, conn, descterm.DecRec{TermPtr: descterm.TermPtr{RootPtr: root.RootPtr, TermID: rec.TermID}, TermQN: qn, SigCK: ck}); err != nil {
+			if err := s.termDecRepo.SaveDec(ctx, conn, descterm.DecRec{TermPtr: descterm.TermPtr{RootPtr: root.DescPtr, TermID: rec.TermID}, TermQN: qn, SigCK: ck}); err != nil {
 				return false, err
 			}
 			changed = true
@@ -335,7 +335,7 @@ func (s *service) editTerm(ctx context.Context, conn tx.Conn, root descroot.Root
 			if err := s.termExprRepo.AddExpr(ctx, conn, spec.Def.TermExpr); err != nil {
 				return false, err
 			}
-			if err := s.termDefRepo.SaveDef(ctx, conn, descterm.DefRec{TermPtr: descterm.TermPtr{RootPtr: root.RootPtr, TermID: rec.TermID}, TermQN: qn, ExprCK: ck}); err != nil {
+			if err := s.termDefRepo.SaveDef(ctx, conn, descterm.DefRec{TermPtr: descterm.TermPtr{RootPtr: root.DescPtr, TermID: rec.TermID}, TermQN: qn, ExprCK: ck}); err != nil {
 				return false, err
 			}
 			changed = true
@@ -378,7 +378,7 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 		}
 		typeQN := descroot.TypeQN(scope.DescNS, ref.Name())
 		typeRec, err := s.typeRepo.GetTypeByQN(ctx, conn, typeQN)
-		if err != nil || typeRec.DescID != scope.RootPtr.DescID || typeRec.ExprCK.IsEmpty() {
+		if err != nil || typeRec.DescID != scope.DescPtr.DescID || typeRec.ExprCK.IsEmpty() {
 			return termvar.VarRec{}, fmt.Errorf("type definition does not exist or is not imported: %s", uniqsym.ConvertToString(typeQN))
 		}
 		return termvar.VarRec{TypeID: typeRec.TypeID, ChnlPH: symbol.Zero, ExprCK: typeRec.ExprCK.Get()}, nil
@@ -401,7 +401,7 @@ func (s *service) resolveTermSig(ctx context.Context, conn tx.Conn, root descroo
 }
 
 func (s *service) ensureNameDoesNotShadowAlias(ctx context.Context, conn tx.Conn, root descroot.RootRec, name symbol.ADT) error {
-	imports, err := s.importRepo.GetVarsByImporterID(ctx, conn, root.RootPtr.DescID)
+	imports, err := s.importRepo.GetVarsByImporterID(ctx, conn, root.DescPtr.DescID)
 	if err != nil {
 		return err
 	}

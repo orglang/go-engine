@@ -51,7 +51,7 @@ func (s *poolExecutionAPISpy) ListExecutions(_ context.Context, termID identity.
 func newPoolStepRequest() (*ogenapi.PoolExecStepSpec, identity.ADT) {
 	execID := identity.New()
 	return &ogenapi.PoolExecStepSpec{
-		EvalPtr: ogenapi.AnyExecEvalPtr{EvalID: ogenapi.AnyIdentity(identity.ConvertToString(identity.New())), RootPtr: ogenapi.AnyExecRootPtr{
+		EvalPtr: ogenapi.AnyExecEvalPtr{EvalID: ogenapi.AnyIdentity(identity.ConvertToString(identity.New())), ExecPtr: ogenapi.AnyExecRootPtr{
 			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(execID)),
 			ExecRn: 3,
 		}},
@@ -76,7 +76,7 @@ func TestControllerOgenCreatePoolExecution(t *testing.T) {
 	if err != nil {
 		t.Fatalf("CreatePoolExecution() error = %v", err)
 	}
-	if evalPtr == nil || evalPtr.EvalID == "" || evalPtr.RootPtr.ExecID == "" || evalPtr.RootPtr.ExecRn < 1 {
+	if evalPtr == nil || evalPtr.EvalID == "" || evalPtr.ExecPtr.ExecID == "" || evalPtr.ExecPtr.ExecRn < 1 {
 		t.Fatalf("CreatePoolExecution() returned invalid reference: %#v", evalPtr)
 	}
 	if api.runCalls != 1 {
@@ -129,8 +129,8 @@ func TestControllerOgenStepPoolExecutionUsesDirectOgenConversion(t *testing.T) {
 	if api.takeCalls != 1 {
 		t.Fatalf("Take() calls = %d, want 1", api.takeCalls)
 	}
-	if api.takeSpec.EvalID.IsEmpty() || api.takeSpec.RootPtr.ExecID != execID || api.takeSpec.RootPtr.ExecRN != 3 {
-		t.Fatalf("Take() received unexpected root rootPtr: %#v", api.takeSpec.RootPtr)
+	if api.takeSpec.EvalID.IsEmpty() || api.takeSpec.ExecPtr.ExecID != execID || api.takeSpec.ExecPtr.ExecRN != 3 {
+		t.Fatalf("Take() received unexpected root rootPtr: %#v", api.takeSpec.ExecPtr)
 	}
 	if _, ok := api.takeSpec.PoolExpr.(execeval.ReleaseSpec); !ok {
 		t.Fatalf("Take() expression type = %T, want ReleaseSpec", api.takeSpec.PoolExpr)
@@ -160,14 +160,14 @@ func TestControllerOgenSpawnPoolExecutionUsesDirectOgenConversion(t *testing.T) 
 	if err != nil {
 		t.Fatalf("SpawnPoolExecution() error = %v", err)
 	}
-	if evalPtr == nil || evalPtr.EvalID == "" || evalPtr.RootPtr.ExecID == "" || evalPtr.RootPtr.ExecRn < 1 {
+	if evalPtr == nil || evalPtr.EvalID == "" || evalPtr.ExecPtr.ExecID == "" || evalPtr.ExecPtr.ExecRn < 1 {
 		t.Fatalf("SpawnPoolExecution() returned invalid reference: %#v", evalPtr)
 	}
 	if api.spawnCalls != 1 {
 		t.Fatalf("Spawn() calls = %d, want 1", api.spawnCalls)
 	}
-	if api.spawnSpec.EvalID.IsEmpty() || api.spawnSpec.RootPtr.ExecID != execID || api.spawnSpec.RootPtr.ExecRN != 3 {
-		t.Fatalf("Spawn() received unexpected root rootPtr: %#v", api.spawnSpec.RootPtr)
+	if api.spawnSpec.EvalID.IsEmpty() || api.spawnSpec.ExecPtr.ExecID != execID || api.spawnSpec.ExecPtr.ExecRN != 3 {
+		t.Fatalf("Spawn() received unexpected root rootPtr: %#v", api.spawnSpec.ExecPtr)
 	}
 	if _, ok := api.spawnSpec.PoolExpr.(execeval.ReleaseSpec); !ok {
 		t.Fatalf("Spawn() expression type = %T, want ReleaseSpec", api.spawnSpec.PoolExpr)
@@ -205,7 +205,7 @@ func TestControllerOgenListPoolExecutions(t *testing.T) {
 	if api.listCalls != 1 {
 		t.Fatalf("ListExecutions() calls = %d, want 1", api.listCalls)
 	}
-	if len(evalPtrs) != 1 || string(evalPtrs[0].RootPtr.ExecID) != identity.ConvertToString(execID) || int64(evalPtrs[0].RootPtr.ExecRn) != 7 {
+	if len(evalPtrs) != 1 || string(evalPtrs[0].ExecPtr.ExecID) != identity.ConvertToString(execID) || int64(evalPtrs[0].ExecPtr.ExecRn) != 7 {
 		t.Fatalf("ListPoolExecutions() = %#v, want execution %q at revision 7", evalPtrs, execID)
 	}
 }

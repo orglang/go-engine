@@ -17,8 +17,8 @@ WHERE exec_id = $1
   AND exec_rn = $2
 `
 	insertExecEval = `
-INSERT INTO proc_exec_evals (eval_id, exec_id, exec_rn, liab_mode)
-VALUES ($1, $2, $3, $4)
+INSERT INTO proc_exec_evals (eval_id, exec_id, liab_mode)
+VALUES ($1, $2, $3)
 	`
 	insertImplBind = `
 INSERT INTO proc_impl_binds (impl_qn, impl_id, kind)

@@ -11,7 +11,7 @@ model RootPtr {
 /** Identifies one Evaluation within an Execution aggregate. */
 model EvalPtr {
   eval_id: Any.Identity;
-  root_ptr: RootPtr;
+  exec_ptr: RootPtr;
 }
 
 /** Qualified execution name and expected revision supplied by a caller. */

@@ -6,6 +6,6 @@ import (
 )
 
 type StepSpec struct {
-	RootPtr  execroot.RootPtr
+	ExecPtr  execroot.RootPtr
 	ProcExpr descterm.ExprSpec
 }

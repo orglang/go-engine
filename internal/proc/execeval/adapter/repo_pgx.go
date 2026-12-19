@@ -32,8 +32,8 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	dto := DataFromEvalRec(rec)
 	dto.EvalID = rec.EvalID.String()
 	dto.TermQN = uniqsym.ConvertToString(rec.TermQN)
-	rootPtrAttr := slog.Any("rootPtr", rec.RootPtr)
-	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.ExecRN, dto.LiabMode)
+	rootPtrAttr := slog.Any("rootPtr", rec.ExecPtr)
+	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.LiabMode)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
 		return err
@@ -77,13 +77,13 @@ func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execr
 	}
 	return execeval.EvalSnap{
 		EvalID:     evalID,
-		RootPtr:    execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
+		ExecPtr:    execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
 		LinearVars: linearVars,
 	}, nil
 }
 
 func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.EvalMod) (err error) {
-	if len(mod.ExecRootPtrs) == 0 {
+	if len(mod.ExecPtrs) == 0 {
 		panic("empty locks")
 	}
 	dto, err := DataFromMod(mod)
@@ -109,12 +109,12 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 		}
 	}
 	execReq := pgx.Batch{}
-	for _, dto := range dto.ExecRootPtrs {
+	for _, dto := range dto.ExecPtrs {
 		execReq.Queue(touchExecRootRec, dto.ExecID, dto.ExecRN)
 	}
 	execRes := conn.Pgx.SendBatch(ctx, &execReq)
 	defer func() { err = errors.Join(err, execRes.Close()) }()
-	for _, dto := range dto.ExecRootPtrs {
+	for _, dto := range dto.ExecPtrs {
 		ct, execErr := execRes.Exec()
 		if execErr != nil {
 			dao.log.Error("execution failed", slog.Any("dto", dto))

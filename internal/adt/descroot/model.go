@@ -31,7 +31,7 @@ type DeclSpec struct {
 
 // RootRec contains the persisted Description root reference and its namespace.
 type RootRec struct {
-	RootPtr RootPtr
+	DescPtr RootPtr
 	DescNS  uniqsym.ADT
 }
 

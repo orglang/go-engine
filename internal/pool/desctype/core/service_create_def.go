@@ -27,7 +27,7 @@ func (s *service) CreateDef(ctx context.Context, rootPtr descroot.RootPtr, spec 
 		if err != nil {
 			return err
 		}
-		if root.RootPtr.DescRN != rootPtr.DescRN {
+		if root.DescPtr.DescRN != rootPtr.DescRN {
 			return descroot.ErrConcurrentModification
 		}
 

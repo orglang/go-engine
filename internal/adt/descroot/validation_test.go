@@ -19,7 +19,7 @@ func TestRootRecValidateRef(t *testing.T) {
 		t.Fatal(err)
 	}
 	rec := RootRec{
-		RootPtr: RootPtr{DescID: identity.New(), DescRN: seqnum.New()},
+		DescPtr: RootPtr{DescID: identity.New(), DescRN: seqnum.New()},
 		DescNS:  ns,
 	}
 
@@ -28,9 +28,9 @@ func TestRootRecValidateRef(t *testing.T) {
 		ref  RootRef
 		want error
 	}{
-		{name: "matching reference", ref: RootRef{DescNS: ns, DescRN: rec.RootPtr.DescRN}},
-		{name: "stale revision", ref: RootRef{DescNS: ns, DescRN: rec.RootPtr.DescRN.Next()}, want: ErrConcurrentModification},
-		{name: "different namespace", ref: RootRef{DescNS: otherNS, DescRN: rec.RootPtr.DescRN}, want: ErrConcurrentModification},
+		{name: "matching reference", ref: RootRef{DescNS: ns, DescRN: rec.DescPtr.DescRN}},
+		{name: "stale revision", ref: RootRef{DescNS: ns, DescRN: rec.DescPtr.DescRN.Next()}, want: ErrConcurrentModification},
+		{name: "different namespace", ref: RootRef{DescNS: otherNS, DescRN: rec.DescPtr.DescRN}, want: ErrConcurrentModification},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

@@ -10,10 +10,10 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/identity/core:Convert.*
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Data.*
 var (
-	// goverter:map . RootPtr | dataToRootPtr
+	// goverter:map . ExecPtr | dataToRootPtr
 	// goverter:ignore TermQN
 	DataToEvalRec func(EvalRec) (execeval.EvalRec, error)
-	// goverter:autoMap RootPtr
+	// goverter:autoMap ExecPtr
 	// goverter:ignore TermQN
 	DataFromEvalRec func(execeval.EvalRec) EvalRec
 	// goverter:ignore ExecRN

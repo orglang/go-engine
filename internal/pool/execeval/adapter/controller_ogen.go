@@ -86,7 +86,7 @@ func (h *controllerOgen) SpawnPoolExecution(ctx context.Context, req *ogenapi.Po
 func evalPtrToOgen(evalPtr execeval.EvalPtr) *ogenapi.AnyExecEvalPtr {
 	return &ogenapi.AnyExecEvalPtr{
 		EvalID: ogenapi.AnyIdentity(identity.ConvertToString(evalPtr.EvalID)),
-		RootPtr: ogenapi.AnyExecRootPtr{
+		ExecPtr: ogenapi.AnyExecRootPtr{
 			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(evalPtr.ExecID)),
 			ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(evalPtr.ExecRN)),
 		},

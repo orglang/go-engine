@@ -25,7 +25,7 @@ func poolStepSpecFromOgen(dto *ogenapi.PoolExecStepSpec) (execstep.StepSpec, err
 	if err != nil {
 		return execstep.StepSpec{}, err
 	}
-	id, err := identity.ConvertFromString(string(dto.EvalPtr.RootPtr.ExecID))
+	id, err := identity.ConvertFromString(string(dto.EvalPtr.ExecPtr.ExecID))
 	if err != nil {
 		return execstep.StepSpec{}, err
 	}
@@ -33,7 +33,7 @@ func poolStepSpecFromOgen(dto *ogenapi.PoolExecStepSpec) (execstep.StepSpec, err
 	if err != nil {
 		return execstep.StepSpec{}, err
 	}
-	return execstep.StepSpec{EvalID: evalID, RootPtr: execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(dto.EvalPtr.RootPtr.ExecRn)}, PoolExpr: expr}, nil
+	return execstep.StepSpec{EvalID: evalID, ExecPtr: execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(dto.EvalPtr.ExecPtr.ExecRn)}, PoolExpr: expr}, nil
 }
 
 func poolTermExprFromOgen(dto *ogenapi.PoolExecTermExprSpec) (execeval.ExprSpec, error) {
@@ -107,15 +107,15 @@ func poolTermExprFromOgen(dto *ogenapi.PoolExecTermExprSpec) (execeval.ExprSpec,
 		if e != nil {
 			return nil, e
 		}
-		rootPtrs := make([]execroot.RootPtr, len(v.ProcRootPtrs))
-		for i, item := range v.ProcRootPtrs {
+		rootPtrs := make([]execroot.RootPtr, len(v.ProcExecPtrs))
+		for i, item := range v.ProcExecPtrs {
 			id, err := identity.ConvertFromString(string(item.ExecID))
 			if err != nil {
-				return nil, fmt.Errorf("proc_root_ptrs[%d]: %w", i, err)
+				return nil, fmt.Errorf("proc_exec_ptrs[%d]: %w", i, err)
 			}
 			rootPtrs[i] = execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(item.ExecRn)}
 		}
-		return execeval.SpawnSpec2{ProcTermID: termID, ProcTermRN: seqnum.ADT(v.ProcDescPtr.DescRn), ProcRootPtrs: rootPtrs}, nil
+		return execeval.SpawnSpec2{ProcTermID: termID, ProcTermRN: seqnum.ADT(v.ProcDescPtr.DescRn), ProcExecPtrs: rootPtrs}, nil
 	default:
 		return nil, fmt.Errorf("unsupported pool expression kind %q", sum.Type)
 	}

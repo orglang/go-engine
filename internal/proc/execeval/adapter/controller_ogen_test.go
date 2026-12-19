@@ -65,7 +65,7 @@ func TestListProcessExecutionsRejectsInvalidIdentity(t *testing.T) {
 func TestGetProcessExecution(t *testing.T) {
 	id := identity.New()
 	api := &processExecAPIStub{
-		snap: execeval.EvalVarsSnap{RootPtr: execroot.RootPtr{ExecID: id}},
+		snap: execeval.EvalVarsSnap{ExecPtr: execroot.RootPtr{ExecID: id}},
 	}
 	h := newControllerOgen(api, testLogger())
 
@@ -78,8 +78,8 @@ func TestGetProcessExecution(t *testing.T) {
 	if api.rootPtr.ExecID != id {
 		t.Fatalf("retrieved rootPtr ID = %v, want %v", api.rootPtr.ExecID, id)
 	}
-	if got.RootPtr.ExecID != ogenapi.AnyIdentity(identity.ConvertToString(id)) {
-		t.Fatalf("response root ID = %q, want %q", got.RootPtr.ExecID, identity.ConvertToString(id))
+	if got.ExecPtr.ExecID != ogenapi.AnyIdentity(identity.ConvertToString(id)) {
+		t.Fatalf("response root ID = %q, want %q", got.ExecPtr.ExecID, identity.ConvertToString(id))
 	}
 }
 

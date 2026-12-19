@@ -510,14 +510,14 @@ func (s *AnyExecEvalPtr) encodeFields(e *jx.Encoder) {
 		s.EvalID.Encode(e)
 	}
 	{
-		e.FieldStart("root_ptr")
-		s.RootPtr.Encode(e)
+		e.FieldStart("exec_ptr")
+		s.ExecPtr.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfAnyExecEvalPtr = [2]string{
 	0: "eval_id",
-	1: "root_ptr",
+	1: "exec_ptr",
 }
 
 // Decode decodes AnyExecEvalPtr from json.
@@ -539,15 +539,15 @@ func (s *AnyExecEvalPtr) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"eval_id\"")
 			}
-		case "root_ptr":
+		case "exec_ptr":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				if err := s.RootPtr.Decode(d); err != nil {
+				if err := s.ExecPtr.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"root_ptr\"")
+				return errors.Wrap(err, "decode field \"exec_ptr\"")
 			}
 		default:
 			return d.Skip()
@@ -7281,9 +7281,9 @@ func (s PoolExecTermExprSpecSum) encodeFields(e *jx.Encoder) {
 				s.ProcDescPtr.Encode(e)
 			}
 			{
-				e.FieldStart("proc_root_ptrs")
+				e.FieldStart("proc_exec_ptrs")
 				e.ArrStart()
-				for _, elem := range s.ProcRootPtrs {
+				for _, elem := range s.ProcExecPtrs {
 					elem.Encode(e)
 				}
 				e.ArrEnd()
@@ -7855,9 +7855,9 @@ func (s *PoolExecTermSpawnSpec) encodeFields(e *jx.Encoder) {
 		s.ProcDescPtr.Encode(e)
 	}
 	{
-		e.FieldStart("proc_root_ptrs")
+		e.FieldStart("proc_exec_ptrs")
 		e.ArrStart()
-		for _, elem := range s.ProcRootPtrs {
+		for _, elem := range s.ProcExecPtrs {
 			elem.Encode(e)
 		}
 		e.ArrEnd()
@@ -7867,7 +7867,7 @@ func (s *PoolExecTermSpawnSpec) encodeFields(e *jx.Encoder) {
 var jsonFieldsNameOfPoolExecTermSpawnSpec = [3]string{
 	0: "proc_term_id",
 	1: "proc_desc_ptr",
-	2: "proc_root_ptrs",
+	2: "proc_exec_ptrs",
 }
 
 // Decode decodes PoolExecTermSpawnSpec from json.
@@ -7899,23 +7899,23 @@ func (s *PoolExecTermSpawnSpec) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"proc_desc_ptr\"")
 			}
-		case "proc_root_ptrs":
+		case "proc_exec_ptrs":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				s.ProcRootPtrs = make([]AnyExecRootPtr, 0)
+				s.ProcExecPtrs = make([]AnyExecRootPtr, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem AnyExecRootPtr
 					if err := elem.Decode(d); err != nil {
 						return err
 					}
-					s.ProcRootPtrs = append(s.ProcRootPtrs, elem)
+					s.ProcExecPtrs = append(s.ProcExecPtrs, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"proc_root_ptrs\"")
+				return errors.Wrap(err, "decode field \"proc_exec_ptrs\"")
 			}
 		default:
 			return d.Skip()
@@ -12485,13 +12485,13 @@ func (s *ProcExecExecSnap) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *ProcExecExecSnap) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("root_ptr")
-		s.RootPtr.Encode(e)
+		e.FieldStart("exec_ptr")
+		s.ExecPtr.Encode(e)
 	}
 }
 
 var jsonFieldsNameOfProcExecExecSnap = [1]string{
-	0: "root_ptr",
+	0: "exec_ptr",
 }
 
 // Decode decodes ProcExecExecSnap from json.
@@ -12503,15 +12503,15 @@ func (s *ProcExecExecSnap) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "root_ptr":
+		case "exec_ptr":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.RootPtr.Decode(d); err != nil {
+				if err := s.ExecPtr.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"root_ptr\"")
+				return errors.Wrap(err, "decode field \"exec_ptr\"")
 			}
 		default:
 			return d.Skip()

@@ -4,5 +4,5 @@ namespace OrgLang.Proc.Exec;
 
 /** Execution aggregate snapshot. */
 model ExecSnap {
-  root_ptr: Any.Exec.RootPtr;
+  exec_ptr: Any.Exec.RootPtr;
 }

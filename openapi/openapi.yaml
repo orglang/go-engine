@@ -862,11 +862,11 @@ components:
       type: object
       required:
         - eval_id
-        - root_ptr
+        - exec_ptr
       properties:
         eval_id:
           $ref: '#/components/schemas/Any.Identity'
-        root_ptr:
+        exec_ptr:
           $ref: '#/components/schemas/Any.Exec.RootPtr'
       description: Identifies one Evaluation within an Execution aggregate.
     Any.Exec.RootPtr:
@@ -1413,9 +1413,9 @@ components:
     Pool.Exec.ExecSnap:
       type: object
       required:
-        - root_ptr
+        - exec_ptr
       properties:
-        root_ptr:
+        exec_ptr:
           $ref: '#/components/schemas/Any.Exec.RootPtr'
       description: Execution aggregate snapshot.
     Pool.Exec.StepSpec:
@@ -1536,13 +1536,13 @@ components:
       required:
         - proc_term_id
         - proc_desc_ptr
-        - proc_root_ptrs
+        - proc_exec_ptrs
       properties:
         proc_term_id:
           $ref: '#/components/schemas/Any.Identity'
         proc_desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
-        proc_root_ptrs:
+        proc_exec_ptrs:
           type: array
           items:
             $ref: '#/components/schemas/Any.Exec.RootPtr'
@@ -1991,9 +1991,9 @@ components:
     Proc.Exec.ExecSnap:
       type: object
       required:
-        - root_ptr
+        - exec_ptr
       properties:
-        root_ptr:
+        exec_ptr:
           $ref: '#/components/schemas/Any.Exec.RootPtr'
       description: Execution aggregate snapshot.
     Proc.Exec.StepSpec:

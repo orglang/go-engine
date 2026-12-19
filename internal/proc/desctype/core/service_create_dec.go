@@ -12,7 +12,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, rootPtr descroot.DescPtr, spec typesig.SigSpec) (TypePtr, error) {
+func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (TypePtr, error) {
 	sigRec, err := typesig.ConvertSpecToRec(spec)
 	if err != nil {
 		return TypePtr{}, err

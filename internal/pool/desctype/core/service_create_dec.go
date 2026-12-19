@@ -12,7 +12,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, rootPtr descroot.DescPtr, spec typesig.SigSpec) (TypePtr, error) {
+func (s *service) CreateDec(ctx context.Context, rootPtr descroot.RootPtr, spec typesig.SigSpec) (TypePtr, error) {
 	sigRec, err := typesig.ConvertSpecToRec(spec)
 	if err != nil {
 		return TypePtr{}, err
@@ -30,7 +30,7 @@ func (s *service) CreateDec(ctx context.Context, rootPtr descroot.DescPtr, spec 
 		if err := s.descRootRepo.TouchRec(txCtx, conn, rootPtr); err != nil {
 			return err
 		}
-		root.DescPtr = descroot.DescPtr{DescID: root.DescPtr.DescID, DescRN: rootPtr.DescRN.Next()}
+		root.DescPtr = descroot.RootPtr{DescID: root.DescPtr.DescID, DescRN: rootPtr.DescRN.Next()}
 		typeQN := descroot.TypeQN(root.DescNS, sigRec.TypeName)
 		typeRec, err := s.typeRepo.GetTypeByQN(txCtx, conn, typeQN)
 		if err != nil {

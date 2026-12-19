@@ -16,7 +16,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-func (s *service) CreateDec(ctx context.Context, descRootPtr descroot.DescPtr, spec termsig.SigSpec) (TermPtr, error) {
+func (s *service) CreateDec(ctx context.Context, descRootPtr descroot.RootPtr, spec termsig.SigSpec) (TermPtr, error) {
 	typeQNs := make([]qualsym.ADT, 0, len(spec.AssetVars)+1)
 	for _, assetVar := range spec.AssetVars {
 		typeQNs = append(typeQNs, assetVar.TypeQN)

@@ -88,8 +88,8 @@ func evalPtrToOgen(evalPtr execroot.EvalPtr) *ogenapi.AnyExecEvalPtr {
 	return &ogenapi.AnyExecEvalPtr{
 		EvalID: ogenapi.AnyIdentity(identity.ConvertToString(evalPtr.EvalID)),
 		ExecPtr: ogenapi.AnyExecRootPtr{
-			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(evalPtr.RootPtr.ExecID)),
-			ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(evalPtr.RootPtr.ExecRN)),
+			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(evalPtr.ExecID)),
+			ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(evalPtr.ExecRN)),
 		},
 	}
 }

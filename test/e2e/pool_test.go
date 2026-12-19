@@ -187,7 +187,7 @@ func (s *suite) waitClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if gotExec.EvalID == "" || gotExec.RootPtr.ExecID == "" {
+	if gotExec.EvalID == "" || gotExec.ExecPtr.ExecID == "" {
 		t.Fatal("create pool execution: empty exec_id")
 	}
 
@@ -214,7 +214,7 @@ func (s *suite) waitClose(t *testing.T) {
 	acquireExpr.SetOneOf(acquireSum)
 
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
-		EvalPtr:  ogen.AnyExecEvalPtr{EvalID: gotExec.EvalID, RootPtr: ogen.AnyExecRootPtr{ExecID: gotExec.RootPtr.ExecID, ExecRn: gotExec.RootPtr.ExecRn}},
+		EvalPtr:  ogen.AnyExecEvalPtr{EvalID: gotExec.EvalID, ExecPtr: ogen.AnyExecRootPtr{ExecID: gotExec.ExecPtr.ExecID, ExecRn: gotExec.ExecPtr.ExecRn}},
 		PoolExpr: &acquireExpr,
 	})
 	if err != nil {

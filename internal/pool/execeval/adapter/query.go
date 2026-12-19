@@ -25,19 +25,32 @@ INSERT INTO pool_impl_binds (impl_qn, impl_id, kind)
 VALUES ($1, $2, 0)
 `
 	selectSnapByRootPtr = `
-WITH struct_vars AS (
-    SELECT var.eval_id, var.exec_id, var.exec_rn, var.comm_id, var.chnl_id, var.chnl_ph, var.expr_ck, var.side
-    FROM pool_struct_vars var WHERE exec_id = $1 AND eval_id = (SELECT eval_id FROM pool_exec_evals WHERE exec_id = $3)
+WITH exec_eval AS (
+    SELECT eval_id, exec_id, liab_mode
+    FROM pool_exec_evals
+    WHERE exec_id = $1
+), struct_vars AS (
+    SELECT struct_var.eval_id, struct_var.exec_id, struct_var.exec_rn,
+           struct_var.comm_id, struct_var.chnl_id, struct_var.chnl_ph,
+           struct_var.expr_ck, struct_var.side
+    FROM pool_struct_vars AS struct_var
+    JOIN exec_eval
+      ON exec_eval.exec_id = struct_var.exec_id
+     AND exec_eval.eval_id = struct_var.eval_id
 ), linear_vars AS (
-    SELECT var.eval_id, var.exec_id, var.exec_rn, var.comm_id, var.chnl_id, var.chnl_ph, var.expr_ck, var.side
-    FROM pool_linear_vars var WHERE exec_id = $2 AND eval_id = (SELECT eval_id FROM pool_exec_evals WHERE exec_id = $3)
+    SELECT linear_var.eval_id, linear_var.exec_id, linear_var.exec_rn,
+           linear_var.comm_id, linear_var.chnl_id, linear_var.chnl_ph,
+           linear_var.expr_ck, linear_var.side
+    FROM pool_linear_vars AS linear_var
+    JOIN exec_eval
+      ON exec_eval.exec_id = linear_var.exec_id
+     AND exec_eval.eval_id = linear_var.eval_id
 )
-SELECT exec.eval_id, exec.exec_id, root.exec_rn, exec.liab_mode,
-    (SELECT array_agg(row(r.*)) FROM struct_vars r) AS struct_vars,
-    (SELECT array_agg(row(r.*)) FROM linear_vars r) AS linear_vars
-FROM pool_exec_evals exec
-JOIN pool_exec_roots root ON root.exec_id = exec.exec_id
-WHERE exec.exec_id = $3
+SELECT exec_eval.eval_id, exec_eval.exec_id, exec_root.exec_rn, exec_eval.liab_mode,
+    (SELECT array_agg(row(struct_vars.*)) FROM struct_vars) AS struct_vars,
+    (SELECT array_agg(row(linear_vars.*)) FROM linear_vars) AS linear_vars
+FROM exec_eval
+JOIN pool_exec_roots AS exec_root ON exec_root.exec_id = exec_eval.exec_id
 `
 	selectSnapByQN = `
 SELECT sem.exec_id AS "sem.exec_id", sem.exec_rn AS "sem.exec_rn", exec.liab_mode,

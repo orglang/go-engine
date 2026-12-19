@@ -32,7 +32,7 @@ paths:
           explode: false
         - name: rn
           in: query
-          required: true
+          required: false
           schema:
             $ref: '#/components/schemas/Any.Revnum'
           explode: false
@@ -476,7 +476,7 @@ paths:
           explode: false
         - name: rn
           in: query
-          required: true
+          required: false
           schema:
             $ref: '#/components/schemas/Any.Revnum'
           explode: false

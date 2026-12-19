@@ -61,7 +61,7 @@ func TestDriveExecCreatesRoot(t *testing.T) {
 func TestDriveExecEmptyCommandIsNoop(t *testing.T) {
 	id := identity.New()
 	current := execroot.RootPtr{ExecID: id, ExecRN: 3}
-	repo := &driveExecTestRootRepo{rec: execroot.RootRec{RootPtr: current}}
+	repo := &driveExecTestRootRepo{rec: execroot.RootRec{ExecID: current.ExecID, ExecRN: current.ExecRN}}
 	s := service{execRootRepo: repo, transactor: driveExecTestTransactor{}}
 
 	got, evalIDs, err := s.DriveExec(t.Context(), current, ExecSpec{})
@@ -78,7 +78,7 @@ func TestDriveExecEmptyCommandIsNoop(t *testing.T) {
 
 func TestDriveExecRejectsStaleRevision(t *testing.T) {
 	id := identity.New()
-	repo := &driveExecTestRootRepo{rec: execroot.RootRec{RootPtr: execroot.RootPtr{ExecID: id, ExecRN: 4}}}
+	repo := &driveExecTestRootRepo{rec: execroot.RootRec{ExecID: id, ExecRN: 4}}
 	s := service{execRootRepo: repo, transactor: driveExecTestTransactor{}}
 
 	_, _, err := s.DriveExec(t.Context(), execroot.RootPtr{ExecID: id, ExecRN: 3}, ExecSpec{})

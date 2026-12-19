@@ -15,8 +15,8 @@ import (
 func EvalSnapToOgen(snap execeval.EvalVarsSnap) *ogenapi.ProcExecExecSnap {
 	return &ogenapi.ProcExecExecSnap{
 		ExecPtr: ogenapi.AnyExecRootPtr{
-			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(snap.EvalPtr.RootPtr.ExecID)),
-			ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(snap.EvalPtr.RootPtr.ExecRN)),
+			ExecID: ogenapi.AnyIdentity(identity.ConvertToString(snap.EvalPtr.ExecID)),
+			ExecRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(snap.EvalPtr.ExecRN)),
 		},
 	}
 }

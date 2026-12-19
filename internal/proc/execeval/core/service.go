@@ -52,8 +52,8 @@ func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootPtr) (EvalV
 		return EvalVarsSnap{}, err
 	}
 	return EvalVarsSnap{
-		EvalID:     rec.EvalID,
-		ExecPtr:    rec.ExecPtr,
+		EvalID:     rec.EvalPtr.EvalID,
+		ExecPtr:    rec.EvalPtr.RootPtr,
 		LinearVars: execvar.IndexValuesByKey(ChnlPH, rec.LinearVars),
 	}, nil
 }
@@ -147,15 +147,15 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			return e
 		}
 		for i := range result.Mod.LinearVars {
-			if result.Mod.LinearVars[i].ExecPtr.ExecID == evalSnap.ExecPtr.ExecID {
-				result.Mod.LinearVars[i].EvalID = evalSnap.EvalID
+			if result.Mod.LinearVars[i].ExecPtr.ExecID == evalSnap.EvalPtr.RootPtr.ExecID {
+				result.Mod.LinearVars[i].EvalID = evalSnap.EvalPtr.EvalID
 			}
 		}
 		if len(result.Communication.Acts) > 0 || (result.Communication.OffsetNr != nil && !result.Communication.OffsetNr.IsEmpty()) {
 			providerRootPtr := execroot.RootPtr{ExecID: result.Communication.ProviderExecID, ExecRN: result.Communication.ProviderExecRN}
-			if providerRootPtr.ExecID == evalSnap.ExecPtr.ExecID {
-				if providerRootPtr.ExecRN != evalSnap.ExecPtr.ExecRN {
-					return fmt.Errorf("provider execution root snapshot changed: expected revision %v, got %v", providerRootPtr.ExecRN, evalSnap.ExecPtr.ExecRN)
+			if providerRootPtr.ExecID == evalSnap.EvalPtr.RootPtr.ExecID {
+				if providerRootPtr.ExecRN != evalSnap.EvalPtr.RootPtr.ExecRN {
+					return fmt.Errorf("provider execution root snapshot changed: expected revision %v, got %v", providerRootPtr.ExecRN, evalSnap.EvalPtr.RootPtr.ExecRN)
 				}
 			} else {
 				result.Mod.ExecPtrs = append(result.Mod.ExecPtrs, providerRootPtr)

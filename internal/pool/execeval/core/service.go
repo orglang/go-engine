@@ -8,7 +8,6 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 
 	descterm "orglang/go-engine/internal/pool/descterm/core"

@@ -29,7 +29,7 @@ func init() {
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.RootPtr = coreRootPtr
+		corePubRec.ExecPtr = coreRootPtr
 		coreADT3, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return corePubRec, err
@@ -69,7 +69,7 @@ func init() {
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.RootPtr = coreRootPtr
+		coreSubRec.ExecPtr = coreRootPtr
 		coreADT3, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return coreSubRec, err

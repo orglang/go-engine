@@ -201,13 +201,13 @@ func (s *AnyExecEvalPtr) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.RootPtr.Validate(); err != nil {
+		if err := s.ExecPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "root_ptr",
+			Name:  "exec_ptr",
 			Error: err,
 		})
 	}
@@ -2480,11 +2480,11 @@ func (s *PoolExecTermSpawnSpec) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.ProcRootPtrs == nil {
+		if s.ProcExecPtrs == nil {
 			return errors.New("nil is invalid value")
 		}
 		var failures []validate.FieldError
-		for i, elem := range s.ProcRootPtrs {
+		for i, elem := range s.ProcExecPtrs {
 			if err := func() error {
 				if err := elem.Validate(); err != nil {
 					return err
@@ -2503,7 +2503,7 @@ func (s *PoolExecTermSpawnSpec) Validate() error {
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "proc_root_ptrs",
+			Name:  "proc_exec_ptrs",
 			Error: err,
 		})
 	}
@@ -4144,13 +4144,13 @@ func (s *ProcExecExecSnap) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.RootPtr.Validate(); err != nil {
+		if err := s.ExecPtr.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "root_ptr",
+			Name:  "exec_ptr",
 			Error: err,
 		})
 	}

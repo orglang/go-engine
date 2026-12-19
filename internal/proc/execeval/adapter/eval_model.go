@@ -13,8 +13,8 @@ type EvalRec struct {
 }
 
 type EvalMod struct {
-	ExecPtrs []execrootadapter.RootPtr
-	LinearVars   []execvaradapter.VarRec
+	ExecPtrs   []execrootadapter.RootPtr
+	LinearVars []execvaradapter.VarRec
 }
 
 type EvalSnap struct {

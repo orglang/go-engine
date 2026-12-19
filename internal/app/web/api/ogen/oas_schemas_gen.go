@@ -129,7 +129,7 @@ func (s *AnyEvalVarSpec) SetTermQn(val AnyUniqsym) {
 // Ref: #/components/schemas/Any.Exec.EvalPtr
 type AnyExecEvalPtr struct {
 	EvalID  AnyIdentity    `json:"eval_id"`
-	RootPtr AnyExecRootPtr `json:"root_ptr"`
+	ExecPtr AnyExecRootPtr `json:"exec_ptr"`
 }
 
 // GetEvalID returns the value of EvalID.
@@ -137,9 +137,9 @@ func (s *AnyExecEvalPtr) GetEvalID() AnyIdentity {
 	return s.EvalID
 }
 
-// GetRootPtr returns the value of RootPtr.
-func (s *AnyExecEvalPtr) GetRootPtr() AnyExecRootPtr {
-	return s.RootPtr
+// GetExecPtr returns the value of ExecPtr.
+func (s *AnyExecEvalPtr) GetExecPtr() AnyExecRootPtr {
+	return s.ExecPtr
 }
 
 // SetEvalID sets the value of EvalID.
@@ -147,9 +147,9 @@ func (s *AnyExecEvalPtr) SetEvalID(val AnyIdentity) {
 	s.EvalID = val
 }
 
-// SetRootPtr sets the value of RootPtr.
-func (s *AnyExecEvalPtr) SetRootPtr(val AnyExecRootPtr) {
-	s.RootPtr = val
+// SetExecPtr sets the value of ExecPtr.
+func (s *AnyExecEvalPtr) SetExecPtr(val AnyExecRootPtr) {
+	s.ExecPtr = val
 }
 
 // Stable internal identity and current revision of an Execution aggregate.
@@ -2802,7 +2802,7 @@ func (s *PoolExecTermReleaseSpec) SetCommPh(val AnySymbol) {
 type PoolExecTermSpawnSpec struct {
 	ProcTermID   AnyIdentity      `json:"proc_term_id"`
 	ProcDescPtr  AnyDescRootPtr   `json:"proc_desc_ptr"`
-	ProcRootPtrs []AnyExecRootPtr `json:"proc_root_ptrs"`
+	ProcExecPtrs []AnyExecRootPtr `json:"proc_exec_ptrs"`
 }
 
 // GetProcTermID returns the value of ProcTermID.
@@ -2815,9 +2815,9 @@ func (s *PoolExecTermSpawnSpec) GetProcDescPtr() AnyDescRootPtr {
 	return s.ProcDescPtr
 }
 
-// GetProcRootPtrs returns the value of ProcRootPtrs.
-func (s *PoolExecTermSpawnSpec) GetProcRootPtrs() []AnyExecRootPtr {
-	return s.ProcRootPtrs
+// GetProcExecPtrs returns the value of ProcExecPtrs.
+func (s *PoolExecTermSpawnSpec) GetProcExecPtrs() []AnyExecRootPtr {
+	return s.ProcExecPtrs
 }
 
 // SetProcTermID sets the value of ProcTermID.
@@ -2830,9 +2830,9 @@ func (s *PoolExecTermSpawnSpec) SetProcDescPtr(val AnyDescRootPtr) {
 	s.ProcDescPtr = val
 }
 
-// SetProcRootPtrs sets the value of ProcRootPtrs.
-func (s *PoolExecTermSpawnSpec) SetProcRootPtrs(val []AnyExecRootPtr) {
-	s.ProcRootPtrs = val
+// SetProcExecPtrs sets the value of ProcExecPtrs.
+func (s *PoolExecTermSpawnSpec) SetProcExecPtrs(val []AnyExecRootPtr) {
+	s.ProcExecPtrs = val
 }
 
 // Ref: #/components/schemas/Pool.Term.DeclSnap
@@ -4417,17 +4417,17 @@ func (s *ProcDescTypeWithSpec) SetMatchExprs(val []ProcDescTypeMatchSpec) {
 // Execution aggregate snapshot.
 // Ref: #/components/schemas/Proc.Exec.ExecSnap
 type ProcExecExecSnap struct {
-	RootPtr AnyExecRootPtr `json:"root_ptr"`
+	ExecPtr AnyExecRootPtr `json:"exec_ptr"`
 }
 
-// GetRootPtr returns the value of RootPtr.
-func (s *ProcExecExecSnap) GetRootPtr() AnyExecRootPtr {
-	return s.RootPtr
+// GetExecPtr returns the value of ExecPtr.
+func (s *ProcExecExecSnap) GetExecPtr() AnyExecRootPtr {
+	return s.ExecPtr
 }
 
-// SetRootPtr sets the value of RootPtr.
-func (s *ProcExecExecSnap) SetRootPtr(val AnyExecRootPtr) {
-	s.RootPtr = val
+// SetExecPtr sets the value of ExecPtr.
+func (s *ProcExecExecSnap) SetExecPtr(val AnyExecRootPtr) {
+	s.ExecPtr = val
 }
 
 // A process execution step carries an execution-scoped expression.

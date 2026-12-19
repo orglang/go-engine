@@ -14,27 +14,27 @@ import (
 func init() {
 	DataToPubRec = func(source ActRec) (core.PubRec, error) {
 		var corePubRec core.PubRec
-		coreADT0, err := core1.ConvertFromString(source.EvalID)
+		coreADT, err := core1.ConvertFromString(source.EvalID)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.EvalID = coreADT0
-		coreADT, err := core1.ConvertFromString(source.CommID)
+		corePubRec.EvalID = coreADT
+		coreADT2, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.CommID = coreADT
+		corePubRec.CommID = coreADT2
 		corePubRec.ActNr = core2.ConvertFromInt(source.ActNr)
 		coreRootPtr, err := DataToRootPtr(source)
 		if err != nil {
 			return corePubRec, err
 		}
 		corePubRec.RootPtr = coreRootPtr
-		coreADT2, err := core1.ConvertFromString(source.ChnlID)
+		coreADT3, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.ChnlID = coreADT2
+		corePubRec.ChnlID = coreADT3
 		coreExprRec, err := adapter.DataToExprRec(source.Expr)
 		if err != nil {
 			return corePubRec, err
@@ -54,27 +54,27 @@ func init() {
 	}
 	DataToSubRec = func(source ActRec) (core.SubRec, error) {
 		var coreSubRec core.SubRec
-		coreADT0, err := core1.ConvertFromString(source.EvalID)
+		coreADT, err := core1.ConvertFromString(source.EvalID)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.EvalID = coreADT0
-		coreADT, err := core1.ConvertFromString(source.CommID)
+		coreSubRec.EvalID = coreADT
+		coreADT2, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.CommID = coreADT
+		coreSubRec.CommID = coreADT2
 		coreSubRec.ActNr = core2.ConvertFromInt(source.ActNr)
 		coreRootPtr, err := DataToRootPtr(source)
 		if err != nil {
 			return coreSubRec, err
 		}
 		coreSubRec.RootPtr = coreRootPtr
-		coreADT2, err := core1.ConvertFromString(source.ChnlID)
+		coreADT3, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.ChnlID = coreADT2
+		coreSubRec.ChnlID = coreADT3
 		coreExprRec, err := adapter.DataToExprRec(source.Expr)
 		if err != nil {
 			return coreSubRec, err

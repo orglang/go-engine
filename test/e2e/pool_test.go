@@ -221,6 +221,26 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	// The first step advances the Execution root. Refresh its authoritative
+	// revision before submitting the next step instead of reusing the stale
+	// pointer returned by creation.
+	evalPtrs, err := s.api.ListPoolExecutions(t.Context(), ogen.ListPoolExecutionsParams{
+		ID: ogen.AnyIdentity(gotDecl.TermID),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var currentEvalPtr *ogen.AnyExecEvalPtr
+	for i := range evalPtrs {
+		if evalPtrs[i].EvalID == gotExec.EvalID {
+			currentEvalPtr = &evalPtrs[i]
+			break
+		}
+	}
+	if currentEvalPtr == nil {
+		t.Fatalf("list pool executions: execution %q not found", gotExec.EvalID)
+	}
+
 	var detachSum ogen.PoolExecTermExprSpecSum
 	detachSum.SetPoolExecTermDetachSpec(ogen.PoolExecTermDetachSpec{CommPh: ogen.AnySymbol(liabPH)})
 	var detachExpr ogen.PoolExecTermExprSpec
@@ -244,7 +264,7 @@ func (s *suite) waitClose(t *testing.T) {
 	acceptExpr.SetOneOf(acceptSum)
 
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
-		EvalPtr:  ogen.AnyExecEvalPtr{EvalID: gotExec.EvalID, RootPtr: ogen.AnyExecRootPtr{ExecID: gotExec.RootPtr.ExecID, ExecRn: gotExec.RootPtr.ExecRn}},
+		EvalPtr:  *currentEvalPtr,
 		PoolExpr: &acceptExpr,
 	})
 	if err != nil {

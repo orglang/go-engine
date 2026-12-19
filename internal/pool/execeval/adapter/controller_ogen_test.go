@@ -40,7 +40,7 @@ func (s *poolExecutionAPISpy) Take(_ context.Context, spec execstep.StepSpec) er
 func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execstep.StepSpec) (execeval.EvalPtr, error) {
 	s.spawnCalls++
 	s.spawnSpec = spec
-	return execroot.New(), nil
+	return execeval.EvalPtr{EvalID: identity.New(), RootPtr: execroot.New()}, nil
 }
 
 func (s *poolExecutionAPISpy) ListExecutions(_ context.Context, termID identity.ADT) ([]execeval.EvalPtr, error) {
@@ -77,7 +77,7 @@ func TestControllerOgenCreatePoolExecution(t *testing.T) {
 		t.Fatalf("CreatePoolExecution() error = %v", err)
 	}
 	if evalPtr == nil || evalPtr.EvalID == "" || evalPtr.RootPtr.ExecID == "" || evalPtr.RootPtr.ExecRn < 1 {
-		t.Fatalf("CreatePoolExecution() returned invalid reference: %#v", rootPtr)
+		t.Fatalf("CreatePoolExecution() returned invalid reference: %#v", evalPtr)
 	}
 	if api.runCalls != 1 {
 		t.Fatalf("Run() calls = %d, want 1", api.runCalls)
@@ -191,12 +191,12 @@ func TestControllerOgenListPoolExecutions(t *testing.T) {
 	execID := identity.New()
 	termID := identity.New()
 	api := &poolExecutionAPISpy{
-		listRefs: []execroot.RootPtr{{ExecID: execID, ExecRN: 7}},
+		listRefs: []execeval.EvalPtr{{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: 7}}},
 	}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	handler := newControllerOgen(api, logger)
 
-	rootPtrs, err := handler.ListPoolExecutions(context.Background(), ogenapi.ListPoolExecutionsParams{
+	evalPtrs, err := handler.ListPoolExecutions(context.Background(), ogenapi.ListPoolExecutionsParams{
 		ID: ogenapi.AnyIdentity(identity.ConvertToString(termID)),
 	})
 	if err != nil {
@@ -205,8 +205,8 @@ func TestControllerOgenListPoolExecutions(t *testing.T) {
 	if api.listCalls != 1 {
 		t.Fatalf("ListExecutions() calls = %d, want 1", api.listCalls)
 	}
-	if len(rootPtrs) != 1 || string(rootPtrs[0].ExecID) != identity.ConvertToString(execID) || int64(rootPtrs[0].ExecRn) != 7 {
-		t.Fatalf("ListPoolExecutions() = %#v, want execution %q at revision 7", rootPtrs, execID)
+	if len(evalPtrs) != 1 || string(evalPtrs[0].RootPtr.ExecID) != identity.ConvertToString(execID) || int64(evalPtrs[0].RootPtr.ExecRn) != 7 {
+		t.Fatalf("ListPoolExecutions() = %#v, want execution %q at revision 7", evalPtrs, execID)
 	}
 }
 

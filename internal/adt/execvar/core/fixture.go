@@ -7,7 +7,7 @@ import (
 
 func SampleVarRec() LinearRec {
 	return LinearRec{
-		ExecPtr:  execroot.New(),
+		EvalPtr:  execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.New()},
 		CommID:   identity.New(),
 		ChnlID:   identity.New(),
 		ChnlPH:   "chnl-1",

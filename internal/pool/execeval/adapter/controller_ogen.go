@@ -22,7 +22,7 @@ type controllerOgen struct {
 }
 
 type PoolExecOgenHandler interface {
-	CreatePoolExecution(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecEvalPtr, error)
+	CreatePoolEvaluation(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecEvalPtr, error)
 	StepPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) error
 	SpawnPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) (*ogenapi.AnyExecEvalPtr, error)
 	ListPoolExecutions(context.Context, ogenapi.ListPoolExecutionsParams) ([]ogenapi.AnyExecEvalPtr, error)
@@ -34,7 +34,7 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	return &controllerOgen{api: api, log: log.With(slog.String("name", "controllerOgen"))}
 }
 
-func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.AnyEvalSpec) (result *ogenapi.AnyExecEvalPtr, err error) {
+func (h *controllerOgen) CreatePoolEvaluation(ctx context.Context, req *ogenapi.AnyEvalSpec) (result *ogenapi.AnyExecEvalPtr, err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "pool.execution.create")
 	defer func() { end(err) }()
 	if req == nil {

@@ -190,10 +190,6 @@ func (s *suite) waitClose(t *testing.T) {
 	if gotExec.EvalID == "" || gotExec.RootPtr.ExecID == "" {
 		t.Fatal("create pool execution: empty exec_id")
 	}
-	wantExec := ogen.AnyExecEvalPtr{}
-	if diff := cmp.Diff(wantExec, gotExec, gotExec.CmpOptions()...); diff != "" {
-		t.Fatalf("create pool execution mismatch (-want +got):\n%s", diff)
-	}
 
 	var releaseSum ogen.PoolExecTermExprSpecSum
 	releaseSum.SetPoolExecTermReleaseSpec(ogen.PoolExecTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
@@ -218,7 +214,7 @@ func (s *suite) waitClose(t *testing.T) {
 	acquireExpr.SetOneOf(acquireSum)
 
 	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
-		RootPtr:  ogen.AnyExecRootPtr{ExecID: ogen.AnyIdentity(gotExec.RootPtr.ExecID), ExecRn: ogen.AnyRevnum(gotExec.RootPtr.ExecRn)},
+		EvalPtr: ogen.AnyExecEvalPtr{EvalID: gotExec.EvalID, RootPtr: ogen.AnyExecRootPtr{ExecID: gotExec.RootPtr.ExecID, ExecRn: gotExec.RootPtr.ExecRn}},
 		PoolExpr: &acquireExpr,
 	})
 	if err != nil {

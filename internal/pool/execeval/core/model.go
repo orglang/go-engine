@@ -2,7 +2,7 @@ package core
 
 import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	identity "orglang/go-engine/internal/adt/identity/core"
+	evalptr "orglang/go-engine/internal/adt/evalptr/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 
@@ -18,10 +18,7 @@ type EvalSpec struct {
 	AssetVars []execvar.VarSpec
 }
 
-type EvalPtr struct {
-	EvalID identity.ADT
-	execroot.RootPtr
-}
+type EvalPtr = evalptr.Ptr
 
 type EvalRec struct {
 	EvalPtr EvalPtr

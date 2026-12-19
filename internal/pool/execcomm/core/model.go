@@ -9,10 +9,15 @@ import (
 	commact "orglang/go-engine/internal/pool/commact/core"
 )
 
+type EvalPtr struct {
+	EvalID identity.ADT
+	execroot.RootPtr
+}
+
 type CommRec struct {
 	CommID          identity.ADT
-	ProviderExecPtr execroot.RootPtr
-	ClientExecPtr   execroot.RootPtr
+	ProviderEvalPtr EvalPtr
+	ClientEvalPtr   EvalPtr
 	OffsetNr        seqnum.ADT
 	ActNr           seqnum.ADT
 }

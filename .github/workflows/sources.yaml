@@ -60,8 +60,8 @@ jobs:
           trap 'rm -rf "$tmp"' EXIT
 
           snapshot_generated() {
-            find . -path ./.git -prune -o -type f \\
-              \\( -name '*.gen.go' -o -path '*/ent/*' -o -path './internal/app/web/api/ogen/*' \\) \\
+            find . -path ./.git -prune -o -type f \
+              \( -name '*.gen.go' -o -path '*/ent/*' -o -path './internal/app/web/api/ogen/*' \) \
               -print0 |
               sort -z |
               xargs -0 -r sha256sum

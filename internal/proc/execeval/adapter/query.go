@@ -38,12 +38,6 @@ ORDER BY root.exec_id
 INSERT INTO proc_linear_vars (eval_id, exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 	`
-	updateExec = `
-UPDATE proc_exec_roots
-SET exec_rn = exec_rn + 1
-WHERE exec_id = @exec_id
-  AND exec_rn = @exec_rn
-	`
 	selectSnapByRootPtr = `
 SELECT
     exec.eval_id,

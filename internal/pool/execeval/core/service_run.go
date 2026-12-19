@@ -7,7 +7,6 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	evalptr "orglang/go-engine/internal/adt/evalptr/core"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
@@ -83,7 +82,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 		var commID identity.ADT
 		var chnlID identity.ADT
 		var exprCK contkey.ADT
-		var providerEvalPtr evalptr.Ptr
+		var providerEvalPtr execroot.EvalPtr
 		assetExec, ok := assetEvals[assetVar.TermQN]
 		if !ok && assetVar.TermQN == spec.LiabVar.TermQN {
 			commID = newCommID

@@ -104,3 +104,16 @@ func TestDriveExecRejectsUnimplementedAggregateSections(t *testing.T) {
 		t.Fatalf("unsupported request created an Execution root: %d", repo.added)
 	}
 }
+
+func TestDriveExecRejectsMalformedCreatePointer(t *testing.T) {
+	repo := new(driveExecTestRootRepo)
+	s := service{execRootRepo: repo, transactor: driveExecTestTransactor{}}
+
+	_, _, err := s.DriveExec(t.Context(), execroot.RootPtr{ExecRN: 1}, ExecSpec{})
+	if !errors.Is(err, ErrInvalidExecutionPointer) {
+		t.Fatalf("expected invalid execution pointer error, got %v", err)
+	}
+	if repo.added != 0 {
+		t.Fatalf("malformed pointer created an Execution root: %d", repo.added)
+	}
+}

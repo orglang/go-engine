@@ -15,7 +15,7 @@ model DriveExecReq {
 model EvalSpec {
   eval_id: Any.Identity;
   init_spec?: InitSpec;
-  step?: StepSpec;
+  step?: DriveExecStepSpec;
 }
 
 /** Initialize an Evaluation from a Term and its Exchange references. */
@@ -26,7 +26,7 @@ model InitSpec {
 }
 
 /** Append a Pool execution expression to an Evaluation. */
-model StepSpec {
+model DriveExecStepSpec {
   act_expr: Desc.Term.ExprSpec;
 }
 

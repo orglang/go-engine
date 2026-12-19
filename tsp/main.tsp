@@ -244,7 +244,7 @@ op driveProcessExecution(
 @extension("x-ogen-operation-group", "Process")
 op stepProcessExecution(
   @path id: Any.Identity,
-  @body spec: Proc.Exec.StepSpec,
+  @body spec: Proc.Exec.OldStepSpec,
 ): OkNoBody;
 
 // Process Descriptions
@@ -385,7 +385,7 @@ op drivePoolExecution(
 @post
 @route("/pools/executions/steps")
 @extension("x-ogen-operation-group", "Pool")
-op stepPoolExecution(@body spec: Pool.Exec.StepSpec): NoContent;
+op stepPoolExecution(@body spec: Pool.Exec.OldStepSpec): NoContent;
 /** Spawn a child execution from a pool execution and return its identity. */
 @post
 @route("/pools/executions/spawns")

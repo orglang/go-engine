@@ -56,6 +56,7 @@ func init() {
 func init() {
 	DataFromEvalRec = func(source core1.EvalRec) EvalRec {
 		var adapterEvalRec EvalRec
+		adapterEvalRec.EvalID = core2.ConvertToString(source.EvalID)
 		adapterEvalRec.ExecID = core2.ConvertToString(source.RootPtr.ExecID)
 		adapterEvalRec.ExecRN = int64(source.RootPtr.ExecRN)
 		adapterEvalRec.TermQN = uniqsym.ConvertToString(source.TermQN)
@@ -73,6 +74,11 @@ func init() {
 	}
 	DataToEvalRec = func(source EvalRec) (core1.EvalRec, error) {
 		var coreEvalRec core1.EvalRec
+		coreADT0, err := core2.ConvertFromString(source.EvalID)
+		if err != nil {
+			return coreEvalRec, err
+		}
+		coreEvalRec.EvalID = coreADT0
 		coreRootPtr, err := adapterEvalRecToCoreRootPtr(source)
 		if err != nil {
 			return coreEvalRec, err

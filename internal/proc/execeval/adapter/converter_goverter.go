@@ -11,7 +11,6 @@ import (
 // goverter:extend orglang/go-engine/internal/adt/execvar/adapter:Data.*
 var (
 	// goverter:map . EvalPtr | dataToEvalPtr
-	// goverter:map . EvalPtr | dataToEvalPtr
 	// goverter:map . TermPtr | dataToTermPtr
 	DataToEvalRec func(EvalRec) (execeval.EvalRec, error)
 	// goverter:ignore ExecRN

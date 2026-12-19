@@ -22,6 +22,8 @@ type controllerOgen struct {
 }
 
 type PoolExecOgenHandler interface {
+	CreatePoolExecution(context.Context, *ogenapi.PoolExecDriveExecReq) (*ogenapi.PoolExecDriveExecRes, error)
+	DrivePoolExecution(context.Context, *ogenapi.PoolExecDriveExecReq, ogenapi.DrivePoolExecutionParams) (*ogenapi.PoolExecDriveExecRes, error)
 	CreatePoolEvaluation(context.Context, *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecEvalPtr, error)
 	StepPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) error
 	SpawnPoolExecution(context.Context, *ogenapi.PoolExecStepSpec) (*ogenapi.AnyExecEvalPtr, error)
@@ -52,6 +54,36 @@ func (h *controllerOgen) CreatePoolEvaluation(ctx context.Context, req *ogenapi.
 		return nil, err
 	}
 	return evalPtrToOgen(evalPtr), nil
+}
+
+
+func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.PoolExecDriveExecReq) (*ogenapi.PoolExecDriveExecRes, error) {
+	if req == nil {
+		return nil, errors.New("pool execution drive request is required")
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	return nil, driveExecNotImplemented(execroot.RootPtr{})
+}
+
+func (h *controllerOgen) DrivePoolExecution(ctx context.Context, req *ogenapi.PoolExecDriveExecReq, params ogenapi.DrivePoolExecutionParams) (*ogenapi.PoolExecDriveExecRes, error) {
+	if req == nil {
+		return nil, errors.New("pool execution drive request is required")
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	execID, err := identity.ConvertFromString(string(params.ID))
+	if err != nil {
+		return nil, err
+	}
+	rootPtr := execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ConvertFromInt(int64(params.Rn))}
+	return nil, driveExecNotImplemented(rootPtr)
+}
+
+func driveExecNotImplemented(_ execroot.RootPtr) error {
+	return errors.New("execution aggregate DriveExec is not implemented")
 }
 
 func (h *controllerOgen) StepPoolExecution(ctx context.Context, req *ogenapi.PoolExecStepSpec) (err error) {

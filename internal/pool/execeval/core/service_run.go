@@ -20,6 +20,7 @@ import (
 func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error) {
 	specAttr := slog.Any("spec", spec)
 	s.log.Debug("creation started", specAttr)
+	var termPtr descterm.TermPtr
 	var termDec descterm.DecRec
 	var liabExprCK contkey.ADT
 	getErr1 := s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
@@ -27,7 +28,8 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 		if termErr != nil {
 			return termErr
 		}
-		termDec, err = s.decRepo.GetDecByPtr(txCtx, conn, term.TermPtr)
+		termPtr = term.TermPtr
+		termDec, err = s.decRepo.GetDecByPtr(txCtx, conn, termPtr)
 		if err != nil {
 			return err
 		}
@@ -58,7 +60,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 		s.log.Error("creation failed", specAttr)
 		return EvalPtr{}, getErr2
 	}
-	newEval := EvalRec{EvalPtr: EvalPtr{EvalID: identity.New(), RootPtr: execroot.New()}, TermQN: spec.TermQN, LiabMode: execvar.StructMode}
+	newEval := EvalRec{EvalPtr: EvalPtr{EvalID: identity.New(), RootPtr: execroot.New()}, TermPtr: termPtr, LiabMode: execvar.StructMode}
 	// Reserve the provider-side communication identity in its liability variable.
 	// The Communication record itself is created when a client execution attaches.
 	newCommID := identity.New()

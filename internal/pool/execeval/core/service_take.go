@@ -187,6 +187,7 @@ func (s *service) takeStep(
 			// шедулим продолжение доступодателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
 				EvalID:   evalSnap.EvalID,
+				EvalID:   evalSnap.EvalID,
 				RootPtr:  evalSnap.RootPtr,
 				PoolExpr: termExpr.ContExpr,
 			})
@@ -209,7 +210,8 @@ func (s *service) takeStep(
 				// шедулим продолжение доступополучателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
 					EvalID:   acquisition.EvalID,
-				RootPtr:  acquisition.RootPtr,
+				EvalID:   acquisition.EvalID,
+					RootPtr:  acquisition.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -285,6 +287,7 @@ func (s *service) takeStep(
 			// шедулим продолжение доступополучателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
 				EvalID:   evalSnap.EvalID,
+				EvalID:   evalSnap.EvalID,
 				RootPtr:  evalSnap.RootPtr,
 				PoolExpr: termExpr.ContExpr,
 			})
@@ -307,7 +310,8 @@ func (s *service) takeStep(
 				// шедулим продолжение доступодателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
 					EvalID:   acception.EvalID,
-				RootPtr:  acception.RootPtr,
+				EvalID:   acception.EvalID,
+					RootPtr:  acception.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -384,6 +388,7 @@ func (s *service) takeStep(
 			// шедулим продолжение соискателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
 				EvalID:   evalSnap.EvalID,
+				EvalID:   evalSnap.EvalID,
 				RootPtr:  evalSnap.RootPtr,
 				PoolExpr: termExpr.ContExpr,
 			})
@@ -405,7 +410,8 @@ func (s *service) takeStep(
 				// шедулим продолжение нанимателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
 					EvalID:   hiring.EvalID,
-				RootPtr:  hiring.RootPtr,
+				EvalID:   hiring.EvalID,
+					RootPtr:  hiring.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -482,6 +488,7 @@ func (s *service) takeStep(
 			// шедулим продолжение нанимателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
 				EvalID:   evalSnap.EvalID,
+				EvalID:   evalSnap.EvalID,
 				RootPtr:  evalSnap.RootPtr,
 				PoolExpr: termExpr.ContExpr,
 			})
@@ -503,7 +510,8 @@ func (s *service) takeStep(
 				// запускаем продолжение соискателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
 					EvalID:   application.EvalID,
-				RootPtr:  application.RootPtr,
+				EvalID:   application.EvalID,
+					RootPtr:  application.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
 			}

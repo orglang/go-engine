@@ -18,18 +18,18 @@ func init() {
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.EvalID = coreADT
+		corePubRec.EvalPtr.EvalID = coreADT
 		coreADT2, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return corePubRec, err
 		}
 		corePubRec.CommID = coreADT2
 		corePubRec.ActNr = core2.ConvertFromInt(source.ActNr)
-		coreRootPtr, err := DataToRootPtr(source)
+		coreEvalPtr, err := DataToEvalPtr(source)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.ExecPtr = coreRootPtr
+		corePubRec.EvalPtr.RootPtr = coreEvalPtr
 		coreADT3, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return corePubRec, err
@@ -42,15 +42,18 @@ func init() {
 		corePubRec.ValExpr = coreExprRec
 		return corePubRec, nil
 	}
-	DataToRootPtr = func(source ActRec) (core3.RootPtr, error) {
-		var coreRootPtr core3.RootPtr
+	DataToEvalPtr = func(source ActRec) (core3.EvalPtr, error) {
+		var coreEvalPtr core3.EvalPtr
+		coreADT0, err := core1.ConvertFromString(source.EvalID)
+		if err != nil { return coreEvalPtr, err }
+		coreEvalPtr.EvalID = coreADT0
 		coreADT, err := core1.ConvertFromString(source.ExecID)
 		if err != nil {
-			return coreRootPtr, err
+			return coreEvalPtr, err
 		}
-		coreRootPtr.ExecID = coreADT
-		coreRootPtr.ExecRN = core2.ConvertFromInt(source.ExecRN)
-		return coreRootPtr, nil
+		coreEvalPtr.RootPtr.ExecID = coreADT
+		coreEvalPtr.RootPtr.ExecRN = core2.ConvertFromInt(source.ExecRN)
+		return coreEvalPtr, nil
 	}
 	DataToSubRec = func(source ActRec) (core.SubRec, error) {
 		var coreSubRec core.SubRec
@@ -58,18 +61,18 @@ func init() {
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.EvalID = coreADT
+		coreSubRec.EvalPtr.EvalID = coreADT
 		coreADT2, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return coreSubRec, err
 		}
 		coreSubRec.CommID = coreADT2
 		coreSubRec.ActNr = core2.ConvertFromInt(source.ActNr)
-		coreRootPtr, err := DataToRootPtr(source)
+		coreEvalPtr, err := DataToEvalPtr(source)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.ExecPtr = coreRootPtr
+		coreSubRec.EvalPtr.RootPtr = coreEvalPtr
 		coreADT3, err := core1.ConvertFromString(source.ChnlID)
 		if err != nil {
 			return coreSubRec, err

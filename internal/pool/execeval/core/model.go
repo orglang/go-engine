@@ -40,7 +40,7 @@ type EvalEff struct {
 }
 
 type EvalSnap1 struct {
-	ExecPtr execroot.RootPtr
+	EvalPtr EvalPtr
 	LiabVar execvar.VarRec
 }
 

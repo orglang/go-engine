@@ -13,7 +13,6 @@ import (
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
-	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/lf"
 	"orglang/go-engine/internal/lib/tx"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
@@ -31,15 +30,11 @@ func NewDaoPgx(log *slog.Logger) execeval.Repo {
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRec) error {
 	dto := DataFromEvalRec(rec)
 	dto.EvalID = rec.EvalID.String()
-	dto.TermQN = uniqsym.ConvertToString(rec.TermQN)
+	dto.TermID = identity.ConvertToString(rec.TermPtr.TermID)
 	rootPtrAttr := slog.Any("rootPtr", rec.ExecPtr)
-	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.LiabMode)
+	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.TermID, dto.LiabMode)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
-		return err
-	}
-	if _, err := conn.Pgx.Exec(ctx, insertImplBind, dto.TermQN, dto.ExecID); err != nil {
-		dao.log.Error("implementation binding insertion failed", rootPtrAttr, slog.String("sql", insertImplBind), slog.Any("error", err))
 		return err
 	}
 	dao.log.Log(ctx, lf.LevelTrace, "insertion succeed", slog.Any("dto", dto))

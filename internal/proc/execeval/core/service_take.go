@@ -8,8 +8,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-		execroot "orglang/go-engine/internal/adt/execroot/core"
-	execvar "orglang/go-engine/internal/adt/execvar/core"
+		execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 	polarity "orglang/go-engine/internal/adt/polarity/core"

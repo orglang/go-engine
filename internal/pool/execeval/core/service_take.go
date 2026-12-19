@@ -33,10 +33,10 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			if evalMod.Vars[i].GetRootPtr().ExecID == evalSnap.EvalPtr.ExecID {
 				switch variable := evalMod.Vars[i].(type) {
 				case execvar.StructRec:
-					variable.EvalID = evalSnap.EvalPtr.EvalID
+					variable.EvalPtr.EvalID = evalSnap.EvalPtr.EvalID
 					evalMod.Vars[i] = variable
 				case execvar.LinearRec:
-					variable.EvalID = evalSnap.EvalPtr.EvalID
+					variable.EvalPtr.EvalID = evalSnap.EvalPtr.EvalID
 					evalMod.Vars[i] = variable
 				default:
 					continue
@@ -176,7 +176,7 @@ func (s *service) takeStep(
 		newChnlID := identity.New()
 		// вяжем продолжение доступодателя
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			ExecPtr:  commChnl.ExecPtr,
+			EvalPtr: commChnl.EvalPtr,
 			CommID:   commChnl.CommID,
 			ChnlID:   newChnlID,
 			ChnlPH:   commChnl.ChnlPH,
@@ -186,8 +186,7 @@ func (s *service) takeStep(
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение доступодателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-				EvalID:   evalSnap.EvalPtr.EvalID,
-				ExecPtr:  evalSnap.EvalPtr.RootPtr,
+				EvalPtr: execroot.EvalPtr{EvalID: evalSnap.EvalPtr.EvalID, RootPtr: evalSnap.EvalPtr.RootPtr},
 				PoolExpr: termExpr.ContExpr,
 			})
 		}
@@ -196,8 +195,7 @@ func (s *service) takeStep(
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступополучателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID:   acquisition.EvalID,
-				ExecPtr:  acquisition.ExecPtr,
+				EvalPtr: execroot.EvalPtr{EvalID: acquisition.EvalPtr.EvalID, RootPtr: acquisition.EvalPtr.RootPtr},
 				CommID:   acquisition.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -207,8 +205,7 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступополучателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					EvalID:   acquisition.EvalID,
-					ExecPtr:  acquisition.ExecPtr,
+					EvalPtr: execroot.EvalPtr{EvalID: acquisition.EvalPtr.EvalID, RootPtr: acquisition.EvalPtr.RootPtr},
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -273,7 +270,7 @@ func (s *service) takeStep(
 		newChnlID := identity.New()
 		// вяжем продолжение доступополучателя
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			ExecPtr:  commChnl.ExecPtr,
+			EvalPtr: commChnl.EvalPtr,
 			CommID:   commChnl.CommID,
 			ChnlID:   newChnlID,
 			ChnlPH:   commChnl.ChnlPH,
@@ -283,8 +280,7 @@ func (s *service) takeStep(
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение доступополучателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-				EvalID:   evalSnap.EvalPtr.EvalID,
-				ExecPtr:  evalSnap.EvalPtr.RootPtr,
+				EvalPtr: execroot.EvalPtr{EvalID: evalSnap.EvalPtr.EvalID, RootPtr: evalSnap.EvalPtr.RootPtr},
 				PoolExpr: termExpr.ContExpr,
 			})
 		}
@@ -293,8 +289,7 @@ func (s *service) takeStep(
 			// сдвигаем офсет коммуникации
 			// вяжем продолжение доступодателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID:   acception.EvalID,
-				ExecPtr:  acception.ExecPtr,
+				EvalPtr: execroot.EvalPtr{EvalID: acception.EvalPtr.EvalID, RootPtr: acception.EvalPtr.RootPtr},
 				CommID:   acception.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -304,8 +299,7 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступодателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					EvalID:   acception.EvalID,
-					ExecPtr:  acception.ExecPtr,
+					EvalPtr: execroot.EvalPtr{EvalID: acception.EvalPtr.EvalID, RootPtr: acception.EvalPtr.RootPtr},
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -371,7 +365,7 @@ func (s *service) takeStep(
 		newChnlID := identity.New()
 		// вяжем продолжение соискателя
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			ExecPtr:  commChnl.ExecPtr,
+			EvalPtr: commChnl.EvalPtr,
 			CommID:   commChnl.CommID,
 			ChnlID:   newChnlID,
 			ChnlPH:   commChnl.ChnlPH,
@@ -381,8 +375,7 @@ func (s *service) takeStep(
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение соискателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-				EvalID:   evalSnap.EvalPtr.EvalID,
-				ExecPtr:  evalSnap.EvalPtr.RootPtr,
+				EvalPtr: execroot.EvalPtr{EvalID: evalSnap.EvalPtr.EvalID, RootPtr: evalSnap.EvalPtr.RootPtr},
 				PoolExpr: termExpr.ContExpr,
 			})
 		}
@@ -390,8 +383,7 @@ func (s *service) takeStep(
 		case HireRec:
 			// вяжем продолжение нанимателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID:   hiring.EvalID,
-				ExecPtr:  hiring.ExecPtr,
+				EvalPtr: execroot.EvalPtr{EvalID: hiring.EvalPtr.EvalID, RootPtr: hiring.EvalPtr.RootPtr},
 				CommID:   hiring.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -401,8 +393,7 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение нанимателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					EvalID:   hiring.EvalID,
-					ExecPtr:  hiring.ExecPtr,
+					EvalPtr: execroot.EvalPtr{EvalID: hiring.EvalPtr.EvalID, RootPtr: hiring.EvalPtr.RootPtr},
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -468,7 +459,7 @@ func (s *service) takeStep(
 		newChnlID := identity.New()
 		// вяжем продолжение нанимателя
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			ExecPtr:  commChnl.ExecPtr,
+			EvalPtr: commChnl.EvalPtr,
 			CommID:   commChnl.CommID,
 			ChnlID:   newChnlID,
 			ChnlPH:   commChnl.ChnlPH,
@@ -478,8 +469,7 @@ func (s *service) takeStep(
 		if termExpr.ContExpr != nil {
 			// шедулим продолжение нанимателя
 			evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-				EvalID:   evalSnap.EvalPtr.EvalID,
-				ExecPtr:  evalSnap.EvalPtr.RootPtr,
+				EvalPtr: execroot.EvalPtr{EvalID: evalSnap.EvalPtr.EvalID, RootPtr: evalSnap.EvalPtr.RootPtr},
 				PoolExpr: termExpr.ContExpr,
 			})
 		}
@@ -487,8 +477,7 @@ func (s *service) takeStep(
 		case ApplyRec:
 			// вяжем продолжение соискателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID:   application.EvalID,
-				ExecPtr:  application.ExecPtr,
+				EvalPtr: execroot.EvalPtr{EvalID: application.EvalPtr.EvalID, RootPtr: application.EvalPtr.RootPtr},
 				CommID:   application.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -498,8 +487,7 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// запускаем продолжение соискателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					EvalID:   application.EvalID,
-					ExecPtr:  application.ExecPtr,
+					EvalPtr: execroot.EvalPtr{EvalID: application.EvalPtr.EvalID, RootPtr: application.EvalPtr.RootPtr},
 					PoolExpr: exprRec.ContExpr,
 				})
 			}
@@ -563,7 +551,7 @@ func (s *service) takeStep(
 		newChnlID := identity.New()
 		// вяжем продолжение доступовозвращателя
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			ExecPtr:  commChnl.ExecPtr,
+			EvalPtr: commChnl.EvalPtr,
 			CommID:   commChnl.CommID,
 			ChnlID:   newChnlID,
 			ChnlPH:   commChnl.ChnlPH,
@@ -574,8 +562,7 @@ func (s *service) takeStep(
 		case DetachRec:
 			// вяжем продолжение доступопринимателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID:   detaching.EvalID,
-				ExecPtr:  detaching.ExecPtr,
+				EvalPtr: execroot.EvalPtr{EvalID: detaching.EvalPtr.EvalID, RootPtr: detaching.EvalPtr.RootPtr},
 				CommID:   detaching.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -641,7 +628,7 @@ func (s *service) takeStep(
 		}
 		newChnlID := identity.New()
 		evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-			ExecPtr:  commChnl.ExecPtr,
+			EvalPtr: commChnl.EvalPtr,
 			CommID:   commChnl.CommID,
 			ChnlID:   newChnlID,
 			ChnlPH:   commChnl.ChnlPH,
@@ -652,8 +639,7 @@ func (s *service) takeStep(
 		case ReleaseRec:
 			// вяжем продолжение доступовозвращателя
 			evalMod.Vars = append(evalMod.Vars, execvar.LinearRec{
-				EvalID:   releasing.EvalID,
-				ExecPtr:  releasing.ExecPtr,
+				EvalPtr: execroot.EvalPtr{EvalID: releasing.EvalPtr.EvalID, RootPtr: releasing.EvalPtr.RootPtr},
 				CommID:   releasing.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,

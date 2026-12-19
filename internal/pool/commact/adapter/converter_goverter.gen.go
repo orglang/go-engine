@@ -40,7 +40,9 @@ func init() {
 	DataToEvalPtr = func(source ActRec) (core3.EvalPtr, error) {
 		var coreEvalPtr core3.EvalPtr
 		coreADT0, err := core1.ConvertFromString(source.EvalID)
-		if err != nil { return coreEvalPtr, err }
+		if err != nil {
+			return coreEvalPtr, err
+		}
 		coreEvalPtr.EvalID = coreADT0
 		coreADT, err := core1.ConvertFromString(source.ExecID)
 		if err != nil {

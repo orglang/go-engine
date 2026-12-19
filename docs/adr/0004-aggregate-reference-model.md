@@ -129,6 +129,28 @@ Execution is a separate aggregate root in each bounded context. It does not belo
 - Execution declaration/imports and Exchange declarations are owned by the Execution aggregate.
 - Communication is the domain concept represented by `execcomm` / `CommRec` / `CommMod`. Do not introduce a separate Connection concept.
 
+### DriveExec command boundary
+
+`DriveExec(context.Context, RootPtr, ExecSpec) (RootPtr, []identity.ADT, error)` is the create-or-mutate command for the Execution aggregate.
+
+- A zero-valued input `RootPtr` creates a new Execution; the server allocates `ExecID` and the initial non-zero `ExecRN`.
+- A non-zero input pointer addresses an existing Execution by `ExecID`; its `ExecRN` is the expected OCC revision.
+- The command applies declaration/import changes, Evaluation initialization/steps, Exchange declarations, and Communication association atomically. A failure rolls back the complete command.
+- A state-changing command advances the addressed root revision exactly once. A no-op preserves the revision.
+- The response returns the current `RootPtr` and Evaluation IDs in the order of `ExecSpec.Evals`.
+- `ExecSpec` is a partial-update command. Omitted declaration facets and omitted Evaluations/Exchanges are preserved; Evaluation and Exchange collections are not replacement snapshots.
+- Imports target an existing Execution by stable `ExecID` and local alias. They are direct, one-way capabilities; self-import and transitive imports are rejected.
+- Evaluation identity is global. `EvalID == 0` requests allocation; a non-zero ID must belong to the addressed Execution. An Evaluation is initialized once and its initialization is immutable.
+- Evaluation initialization resolves `TermQN` to a logical `TermPtr`. Its liability and asset variables are persisted with the Evaluation; asset variables correspond positionally to the requested asset names.
+- A Step appends one resolved expression to an Evaluation. At most one Step per Evaluation is accepted in a command, and a new Step is accepted only after the prior Step has completed.
+- Exchange identity is `(ExecID, ExchName)`; its Type is resolved to a logical `TypePtr` and is immutable after declaration.
+
+### Communication association
+
+A Communication is one record connecting a Provider Evaluation's declared Exchange to a Client Evaluation. Its identity remains `CommID`; the Provider slot is unique by `(ProviderEvalID, ExchName)`. `ClientEvalID` is not globally unique because one Client Evaluation may associate with multiple Provider Communications.
+
+The Communication record contains both endpoint root pointers and Evaluation IDs, the Exchange name, and the existing sequence/progress fields. Establishing an association updates the Communication and consumes its availability in the same transaction as the Client Execution command. It does not advance the Provider Execution revision. If concurrent clients race for one available Communication, the losing command aborts and retries outside the transaction with a fresh transaction and a new selection; no deterministic selection order is promised.
+
 ### Root references and persistence
 
 - `RootPtr` contains `ExecID` and the current `ExecRN`; it is used to address an Execution internally and carries the expected revision for OCC.

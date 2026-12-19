@@ -181,7 +181,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.Exec.RootPtr'
+                $ref: '#/components/schemas/Any.Exec.EvalPtr'
       requestBody:
         required: true
         content:
@@ -200,7 +200,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Any.Exec.RootPtr'
+                $ref: '#/components/schemas/Any.Exec.EvalPtr'
       requestBody:
         required: true
         content:
@@ -388,7 +388,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Any.Exec.RootPtr'
+                  $ref: '#/components/schemas/Any.Exec.EvalPtr'
       x-ogen-operation-group: Pool
   /api/v1/processes/declarations/{id}:
     get:
@@ -858,6 +858,17 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Eval.VarSpec'
+    Any.Exec.EvalPtr:
+      type: object
+      required:
+        - eval_id
+        - root_ptr
+      properties:
+        eval_id:
+          $ref: '#/components/schemas/Any.Identity'
+        root_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
+      description: Identifies one Evaluation within an Execution aggregate.
     Any.Exec.RootPtr:
       type: object
       required:
@@ -1410,14 +1421,14 @@ components:
     Pool.Exec.StepSpec:
       type: object
       required:
-        - root_ptr
+        - eval_ptr
         - pool_expr
       properties:
-        root_ptr:
-          $ref: '#/components/schemas/Any.Exec.RootPtr'
+        eval_ptr:
+          $ref: '#/components/schemas/Any.Exec.EvalPtr'
         pool_expr:
           $ref: '#/components/schemas/Pool.Exec.Term.ExprSpec'
-      description: A process execution step carries an execution-scoped expression.
+      description: A pool execution step targets one specific Evaluation.
     Pool.Exec.Term.AcceptSpec:
       type: object
       required:

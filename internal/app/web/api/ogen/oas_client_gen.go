@@ -42,7 +42,7 @@ type PoolInvoker interface {
 	// Create a pool execution and return its identity.
 	//
 	// POST /api/v1/pools/executions
-	CreatePoolExecution(ctx context.Context, request *AnyEvalSpec) (*AnyExecRootPtr, error)
+	CreatePoolExecution(ctx context.Context, request *AnyEvalSpec) (*AnyExecEvalPtr, error)
 	// CreatePoolTermDeclaration invokes createPoolTermDeclaration operation.
 	//
 	// Add a Term Declaration to an existing Pool Description using its expected revision.
@@ -108,7 +108,7 @@ type PoolInvoker interface {
 	// List execution identities associated with a pool.
 	//
 	// GET /api/v1/pools/{id}/executions
-	ListPoolExecutions(ctx context.Context, params ListPoolExecutionsParams) ([]AnyExecRootPtr, error)
+	ListPoolExecutions(ctx context.Context, params ListPoolExecutionsParams) ([]AnyExecEvalPtr, error)
 	// ModifyPoolTypeDefinition invokes modifyPoolTypeDefinition operation.
 	//
 	// PATCH /api/v1/pools/types/{id}
@@ -118,7 +118,7 @@ type PoolInvoker interface {
 	// Spawn a child execution from a pool execution and return its identity.
 	//
 	// POST /api/v1/pools/executions/spawns
-	SpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (*AnyExecRootPtr, error)
+	SpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (*AnyExecEvalPtr, error)
 	// StepPoolExecution invokes stepPoolExecution operation.
 	//
 	// Apply a batch of steps to pool executions.
@@ -360,12 +360,12 @@ func (c *Client) sendCreateDescription(ctx context.Context, request CreateDescri
 // Create a pool execution and return its identity.
 //
 // POST /api/v1/pools/executions
-func (c *Client) CreatePoolExecution(ctx context.Context, request *AnyEvalSpec) (*AnyExecRootPtr, error) {
+func (c *Client) CreatePoolExecution(ctx context.Context, request *AnyEvalSpec) (*AnyExecEvalPtr, error) {
 	res, err := c.sendCreatePoolExecution(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendCreatePoolExecution(ctx context.Context, request *AnyEvalSpec) (res *AnyExecRootPtr, err error) {
+func (c *Client) sendCreatePoolExecution(ctx context.Context, request *AnyEvalSpec) (res *AnyExecEvalPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createPoolExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -3153,12 +3153,12 @@ func (c *Client) sendGetProcessTypeDefinition(ctx context.Context, params GetPro
 // List execution identities associated with a pool.
 //
 // GET /api/v1/pools/{id}/executions
-func (c *Client) ListPoolExecutions(ctx context.Context, params ListPoolExecutionsParams) ([]AnyExecRootPtr, error) {
+func (c *Client) ListPoolExecutions(ctx context.Context, params ListPoolExecutionsParams) ([]AnyExecEvalPtr, error) {
 	res, err := c.sendListPoolExecutions(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendListPoolExecutions(ctx context.Context, params ListPoolExecutionsParams) (res []AnyExecRootPtr, err error) {
+func (c *Client) sendListPoolExecutions(ctx context.Context, params ListPoolExecutionsParams) (res []AnyExecEvalPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("listPoolExecutions"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -3603,12 +3603,12 @@ func (c *Client) sendModifyProcessTypeDefinition(ctx context.Context, request *M
 // Spawn a child execution from a pool execution and return its identity.
 //
 // POST /api/v1/pools/executions/spawns
-func (c *Client) SpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (*AnyExecRootPtr, error) {
+func (c *Client) SpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (*AnyExecEvalPtr, error) {
 	res, err := c.sendSpawnPoolExecution(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (res *AnyExecRootPtr, err error) {
+func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (res *AnyExecEvalPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("spawnPoolExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),

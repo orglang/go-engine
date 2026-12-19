@@ -16,7 +16,7 @@ func encodeCreateDescriptionResponse(response *CreateDescriptionCreated, w http.
 	return nil
 }
 
-func encodeCreatePoolExecutionResponse(response *AnyExecRootPtr, w http.ResponseWriter, span trace.Span) error {
+func encodeCreatePoolExecutionResponse(response *AnyExecEvalPtr, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
 
@@ -315,7 +315,7 @@ func encodeGetProcessTypeDefinitionResponse(response *ProcTypeDefSnap, w http.Re
 	return nil
 }
 
-func encodeListPoolExecutionsResponse(response []AnyExecRootPtr, w http.ResponseWriter, span trace.Span) error {
+func encodeListPoolExecutionsResponse(response []AnyExecEvalPtr, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -375,7 +375,7 @@ func encodeModifyProcessTypeDefinitionResponse(response *ModifyProcTypeDefResp, 
 	return nil
 }
 
-func encodeSpawnPoolExecutionResponse(response *AnyExecRootPtr, w http.ResponseWriter, span trace.Span) error {
+func encodeSpawnPoolExecutionResponse(response *AnyExecEvalPtr, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
 

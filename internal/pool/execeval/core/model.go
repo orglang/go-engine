@@ -21,7 +21,7 @@ type EvalSpec struct {
 }
 
 type EvalPtr struct {
-	EvalID identity.ADT
+	EvalID  identity.ADT
 	RootPtr execroot.RootPtr
 }
 

@@ -277,7 +277,7 @@ func (s *Server) handleCreatePoolExecutionRequest(args [0]string, argsEscaped bo
 		}
 	}()
 
-	var response *AnyExecRootPtr
+	var response *AnyExecEvalPtr
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -294,7 +294,7 @@ func (s *Server) handleCreatePoolExecutionRequest(args [0]string, argsEscaped bo
 		type (
 			Request  = *AnyEvalSpec
 			Params   = struct{}
-			Response = *AnyExecRootPtr
+			Response = *AnyExecEvalPtr
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -3913,7 +3913,7 @@ func (s *Server) handleListPoolExecutionsRequest(args [1]string, argsEscaped boo
 
 	var rawBody []byte
 
-	var response []AnyExecRootPtr
+	var response []AnyExecEvalPtr
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -3935,7 +3935,7 @@ func (s *Server) handleListPoolExecutionsRequest(args [1]string, argsEscaped boo
 		type (
 			Request  = struct{}
 			Params   = ListPoolExecutionsParams
-			Response = []AnyExecRootPtr
+			Response = []AnyExecEvalPtr
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -4540,7 +4540,7 @@ func (s *Server) handleSpawnPoolExecutionRequest(args [0]string, argsEscaped boo
 		}
 	}()
 
-	var response *AnyExecRootPtr
+	var response *AnyExecEvalPtr
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -4557,7 +4557,7 @@ func (s *Server) handleSpawnPoolExecutionRequest(args [0]string, argsEscaped boo
 		type (
 			Request  = *PoolExecStepSpec
 			Params   = struct{}
-			Response = *AnyExecRootPtr
+			Response = *AnyExecEvalPtr
 		)
 		response, err = middleware.HookMiddleware[
 			Request,

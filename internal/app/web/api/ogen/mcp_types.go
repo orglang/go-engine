@@ -5,5 +5,5 @@ package ogen
 // Ogen does not generate it because it is used by the MCP input contract.
 type AnyDescRootRef struct {
 	DescNs AnyUniqsym `json:"desc_ns"`
-	DescRn AnyRevnum  `json:"desc_rn"`
+	DescRn OptAnyRevnum `json:"desc_rn,omitempty"`
 }

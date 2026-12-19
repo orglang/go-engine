@@ -13,23 +13,24 @@ func init() {
 	DataFromEvalRec = func(source core.EvalRec) EvalRec {
 		var adapterEvalRec EvalRec
 		adapterEvalRec.EvalID = core1.ConvertToString(source.EvalPtr.EvalID)
-		adapterEvalRec.ExecID = core1.ConvertToString(source.EvalPtr.ExecID)
+		adapterEvalRec.ExecID = core1.ConvertToString(source.EvalPtr.RootPtr.ExecID)
 		adapterEvalRec.TermID = core1.ConvertToString(source.TermPtr.TermID)
 		adapterEvalRec.LiabMode = int16(source.LiabMode)
 		return adapterEvalRec
 	}
 	DataToEvalRec = func(source EvalRec) (core.EvalRec, error) {
 		var coreEvalRec core.EvalRec
-		evalPtr, err := dataToEvalPtr(source)
+		coreEvalPtr, err := dataToEvalPtr(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.EvalPtr = evalPtr
-		termID, err := core1.ConvertFromString(source.TermID)
+		coreEvalRec.EvalPtr = coreEvalPtr
+		coreTermPtr, err := dataToTermPtr(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.TermPtr.TermID = termID
+		coreEvalRec.TermPtr = coreTermPtr
 		coreEvalRec.LiabMode = core2.Mode(source.LiabMode)
 		return coreEvalRec, nil
-	}}
+	}
+}

@@ -61,7 +61,7 @@ func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
 			EvalID:  evalID,
 			RootPtr: execroot.RootPtr{ExecID: execID},
 		},
-		TermPtr: descterm.TermPtr{TermID: termID},
+		TermPtr:  descterm.TermPtr{TermID: termID},
 		LiabMode: execvar.Mode(dto.LiabMode),
 	}, nil
 }

@@ -3,8 +3,8 @@ package adapter
 import (
 	"orglang/go-engine/internal/adt/execroot/adapter"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	identity "orglang/go-engine/internal/adt/identity/core"
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 )

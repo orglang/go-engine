@@ -19,9 +19,9 @@ func DataFromRec(rec execcomm.CommRec) CommRec {
 		ProviderExecID: identity.ConvertToString(rec.ProviderEvalPtr.ExecID),
 		ProviderExecRN: int64(rec.ProviderEvalPtr.ExecRN),
 		ProviderEvalID: identity.ConvertToString(rec.ProviderEvalPtr.EvalID),
-		ClientExecID: identity.ConvertToString(rec.ClientEvalPtr.ExecID),
-		ClientExecRN: int64(rec.ClientEvalPtr.ExecRN),
-		ClientEvalID: identity.ConvertToString(rec.ClientEvalPtr.EvalID),
+		ClientExecID:   identity.ConvertToString(rec.ClientEvalPtr.ExecID),
+		ClientExecRN:   int64(rec.ClientEvalPtr.ExecRN),
+		ClientEvalID:   identity.ConvertToString(rec.ClientEvalPtr.EvalID),
 		OffsetNr:       int64(rec.OffsetNr),
 		ActNr:          int64(rec.ActNr),
 	}

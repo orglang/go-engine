@@ -13,46 +13,47 @@ import (
 func init() {
 	DataToPubRec = func(source ActRec) (core.PubRec, error) {
 		var corePubRec core.PubRec
-		coreADT2, err := core1.ConvertFromString(source.CommID)
-		if err != nil {
-			return corePubRec, err
-		}
-		corePubRec.CommID = coreADT2
-		corePubRec.ActNr = core2.ConvertFromInt(source.ActNr)
 		coreEvalPtr, err := DataToEvalPtr(source)
 		if err != nil {
 			return corePubRec, err
 		}
 		corePubRec.EvalPtr = coreEvalPtr
-		coreADT3, err := core1.ConvertFromString(source.ChnlID)
+		coreADT, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return corePubRec, err
 		}
-		corePubRec.ChnlID = coreADT3
+		corePubRec.CommID = coreADT
+		corePubRec.ActNr = core2.ConvertFromInt(source.ActNr)
+		coreADT2, err := core1.ConvertFromString(source.ChnlID)
+		if err != nil {
+			return corePubRec, err
+		}
+		corePubRec.ChnlID = coreADT2
 		coreExprRec, err := adapter.DataToExprRec(source.Expr)
 		if err != nil {
 			return corePubRec, err
 		}
 		corePubRec.ValExpr = coreExprRec
 		return corePubRec, nil
-	}	DataToSubRec = func(source ActRec) (core.SubRec, error) {
+	}
+	DataToSubRec = func(source ActRec) (core.SubRec, error) {
 		var coreSubRec core.SubRec
-		coreADT2, err := core1.ConvertFromString(source.CommID)
-		if err != nil {
-			return coreSubRec, err
-		}
-		coreSubRec.CommID = coreADT2
-		coreSubRec.ActNr = core2.ConvertFromInt(source.ActNr)
 		coreEvalPtr, err := DataToEvalPtr(source)
 		if err != nil {
 			return coreSubRec, err
 		}
 		coreSubRec.EvalPtr = coreEvalPtr
-		coreADT3, err := core1.ConvertFromString(source.ChnlID)
+		coreADT, err := core1.ConvertFromString(source.CommID)
 		if err != nil {
 			return coreSubRec, err
 		}
-		coreSubRec.ChnlID = coreADT3
+		coreSubRec.CommID = coreADT
+		coreSubRec.ActNr = core2.ConvertFromInt(source.ActNr)
+		coreADT2, err := core1.ConvertFromString(source.ChnlID)
+		if err != nil {
+			return coreSubRec, err
+		}
+		coreSubRec.ChnlID = coreADT2
 		coreExprRec, err := adapter.DataToExprRec(source.Expr)
 		if err != nil {
 			return coreSubRec, err

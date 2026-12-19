@@ -204,7 +204,6 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступополучателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					EvalID: acquisition.EvalID,
 			RootPtr:  acquisition.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
@@ -300,7 +299,6 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение доступодателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					EvalID: acception.EvalID,
 			RootPtr:  acception.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
@@ -396,7 +394,6 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение нанимателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					EvalID: hiring.EvalID,
 			RootPtr:  hiring.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})
@@ -492,7 +489,6 @@ func (s *service) takeStep(
 			if exprRec.ContExpr != nil {
 				// запускаем продолжение соискателя
 				evalEff.Steps = append(evalEff.Steps, execstep.StepSpec{
-					EvalID: application.EvalID,
 			RootPtr:  application.RootPtr,
 					PoolExpr: exprRec.ContExpr,
 				})

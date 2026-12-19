@@ -31,7 +31,9 @@ func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 		if err != nil {
 			return execeval.EvalSnap1{}, err
 		}
-		return execeval.EvalSnap1{EvalPtr: execroot.EvalPtr{EvalID: rec.GetEvalPtr().EvalID, RootPtr: rootPtr}, LiabVar: rec}, nil
+		evalPtr := rec.GetEvalPtr()
+		evalPtr.RootPtr = rootPtr
+		return execeval.EvalSnap1{EvalPtr: evalPtr, LiabVar: rec}, nil
 	case execvar.LinearMode:
 		rec, err := execvaradapter.DataToLinearRec(*dto.LinearVar)
 		if err != nil {

@@ -7,9 +7,8 @@ import (
 	"testing"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/uniqsym"
-	execroot "orglang/go-engine/internal/adt/execroot/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 	execstep "orglang/go-engine/internal/pool/execstep/core"
@@ -29,7 +28,7 @@ type poolExecutionAPISpy struct {
 func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (execeval.EvalPtr, error) {
 	s.runCalls++
 	s.runSpec = spec
-	return execeval.EvalPtr{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: identity.New(), ExecRN: seqnum.ADT(1)}}, nil
+	return execeval.EvalPtr{EvalID: identity.New(), ExecID: identity.New(), ExecRN: seqnum.ADT(1)}, nil
 }
 
 func (s *poolExecutionAPISpy) Take(_ context.Context, spec execstep.StepSpec) error {

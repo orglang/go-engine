@@ -21,6 +21,8 @@ type processExecAPIStub struct {
 	listCalls int
 }
 
+func (s *processExecAPIStub) DriveExec(_ context.Context, ptr execroot.RootPtr, _ execeval.ExecSpec) (execroot.RootPtr, []identity.ADT, error) { return ptr, nil, nil }
+
 func (s *processExecAPIStub) Take(context.Context, execeval.OldStepSpec) error { return nil }
 
 func (s *processExecAPIStub) ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error) {

@@ -82,24 +82,24 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 		var commID identity.ADT
 		var chnlID identity.ADT
 		var exprCK contkey.ADT
-		var providerRootPtr execroot.RootPtr
+		var providerEvalPtr execcomm.EvalPtr
 		assetExec, ok := assetEvals[assetVar.TermQN]
 		if !ok && assetVar.TermQN == spec.LiabVar.TermQN {
 			commID = newCommID
 			chnlID = newLiabVar.ChnlID
 			exprCK = newLiabVar.ExprCK
-			providerRootPtr = newEval.EvalPtr.RootPtr
+			providerEvalPtr = execcomm.EvalPtr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr}
 		} else {
 			commID = assetExec.LiabVar.GetCommID()
-			providerRootPtr = assetExec.ExecPtr
+			providerEvalPtr = execcomm.EvalPtr{EvalID: assetExec.LiabVar.EvalID, RootPtr: assetExec.ExecPtr}
 			chnlID = assetExec.LiabVar.GetChnlID()
 			exprCK = assetExec.LiabVar.GetExprCK()
 		}
 		if ok || assetVar.TermQN == spec.LiabVar.TermQN {
 			newConns = append(newConns, execcomm.CommRec{
 				CommID:          commID,
-				ProviderExecPtr: providerRootPtr,
-				ClientExecPtr:   newEval.EvalPtr.RootPtr,
+				ProviderEvalPtr: providerEvalPtr,
+				ClientEvalPtr: execcomm.EvalPtr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr},
 				OffsetNr:        seqnum.Zero,
 			})
 		}

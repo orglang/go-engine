@@ -170,10 +170,10 @@ paths:
             schema:
               $ref: '#/components/schemas/CreatePoolTypeDefReq'
       x-ogen-operation-group: Pool
-  /api/v1/pools/executions:
+  /api/v1/pools/evaluations:
     post:
-      operationId: createPoolExecution
-      description: Create a pool execution and return its identity.
+      operationId: createPoolEvaluation
+      description: Create one Evaluation using the legacy single-Evaluation contract.
       parameters: []
       responses:
         '201':
@@ -188,6 +188,25 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Any.EvalSpec'
+      x-ogen-operation-group: Pool
+  /api/v1/pools/executions:
+    post:
+      operationId: createPoolExecution
+      description: Create an Execution and apply its initial aggregate mutation.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.Exec.DriveExecRes'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.Exec.DriveExecReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/executions/spawns:
     post:
@@ -222,6 +241,36 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Pool.Exec.StepSpec'
+      x-ogen-operation-group: Pool
+  /api/v1/pools/executions/{id}:
+    post:
+      operationId: drivePoolExecution
+      description: Apply an aggregate mutation using the expected Execution revision.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Revnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pool.Exec.DriveExecRes'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pool.Exec.DriveExecReq'
       x-ogen-operation-group: Pool
   /api/v1/pools/types/{id}:
     patch:
@@ -445,6 +494,25 @@ paths:
             schema:
               $ref: '#/components/schemas/EditProcDescReq'
       x-ogen-operation-group: Process
+  /api/v1/processes/executions:
+    post:
+      operationId: createProcessExecution
+      description: Create an Execution; the adapter invokes DriveExec with a zero RootPtr.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc.Exec.DriveExecRes'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Proc.Exec.DriveExecReq'
+      x-ogen-operation-group: Process
   /api/v1/processes/executions/{id}:
     get:
       operationId: getProcessExecution
@@ -469,10 +537,39 @@ paths:
               schema:
                 $ref: '#/components/schemas/Proc.Exec.ExecSnap'
       x-ogen-operation-group: Process
+    post:
+      operationId: driveProcessExecution
+      description: Drive an existing Execution; the adapter builds RootPtr from id and expected rn.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Revnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc.Exec.DriveExecRes'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Proc.Exec.DriveExecReq'
+      x-ogen-operation-group: Process
   /api/v1/processes/executions/{id}/steps:
     post:
       operationId: stepProcessExecution
-      description: Apply one step to a process execution.
+      description: Apply one legacy step to a process execution.
       parameters:
         - name: id
           in: path
@@ -858,6 +955,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Any.Eval.VarSpec'
+    Any.Exec.DeclSpec:
+      type: object
+      properties:
+        imp_vars:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Exec.VarSpec'
+      description: Direct Execution import declaration.
     Any.Exec.EvalPtr:
       type: object
       required:
@@ -869,6 +974,17 @@ components:
         exec_ptr:
           $ref: '#/components/schemas/Any.Exec.RootPtr'
       description: Identifies one Evaluation within an Execution aggregate.
+    Any.Exec.ExchSpec:
+      type: object
+      required:
+        - exch_name
+        - type_qn
+      properties:
+        exch_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        type_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+      description: Provider Exchange declaration.
     Any.Exec.RootPtr:
       type: object
       required:
@@ -891,6 +1007,17 @@ components:
         exec_rn:
           $ref: '#/components/schemas/Any.Revnum'
       description: Qualified execution name and expected revision supplied by a caller.
+    Any.Exec.VarSpec:
+      type: object
+      required:
+        - exec_id
+        - alias_name
+      properties:
+        exec_id:
+          $ref: '#/components/schemas/Any.Identity'
+        alias_name:
+          $ref: '#/components/schemas/Any.Symbol'
+      description: Import another Execution under a local alias.
     Any.Identity:
       type: string
       minLength: 20
@@ -1410,6 +1537,53 @@ components:
             $ref: '#/components/schemas/Any.Uniqsym'
         cont_expr:
           $ref: '#/components/schemas/Pool.Desc.Type.ExprSpec'
+    Pool.Exec.DriveExecReq:
+      type: object
+      properties:
+        decl:
+          $ref: '#/components/schemas/Any.Exec.DeclSpec'
+        evals:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pool.Exec.EvalSpec'
+        exchs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Exec.ExchSpec'
+      description: Aggregate mutation request for creating or driving an Execution.
+    Pool.Exec.DriveExecRes:
+      type: object
+      required:
+        - exec_ptr
+        - eval_ids
+      properties:
+        exec_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
+        eval_ids:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Identity'
+      description: Result of creating or driving an Execution.
+    Pool.Exec.DriveExecStepSpec:
+      type: object
+      required:
+        - act_expr
+      properties:
+        act_expr:
+          $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
+      description: Append a Pool execution expression to an Evaluation.
+    Pool.Exec.EvalSpec:
+      type: object
+      required:
+        - eval_id
+      properties:
+        eval_id:
+          $ref: '#/components/schemas/Any.Identity'
+        init_spec:
+          $ref: '#/components/schemas/Pool.Exec.InitSpec'
+        step:
+          $ref: '#/components/schemas/Pool.Exec.DriveExecStepSpec'
+      description: Initialize or append a Step to one Evaluation.
     Pool.Exec.ExecSnap:
       type: object
       required:
@@ -1418,6 +1592,22 @@ components:
         exec_ptr:
           $ref: '#/components/schemas/Any.Exec.RootPtr'
       description: Execution aggregate snapshot.
+    Pool.Exec.InitSpec:
+      type: object
+      required:
+        - term_qn
+        - liab_name
+        - asset_qns
+      properties:
+        term_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        liab_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        asset_qns:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Uniqsym'
+      description: Initialize an Evaluation from a Term and its Exchange references.
     Pool.Exec.StepSpec:
       type: object
       required:
@@ -1988,6 +2178,53 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Proc.Desc.Type.MatchSpec'
+    Proc.Exec.DriveExecReq:
+      type: object
+      properties:
+        decl:
+          $ref: '#/components/schemas/Any.Exec.DeclSpec'
+        evals:
+          type: array
+          items:
+            $ref: '#/components/schemas/Proc.Exec.EvalSpec'
+        exchs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Exec.ExchSpec'
+      description: Aggregate mutation request for creating or driving an Execution.
+    Proc.Exec.DriveExecRes:
+      type: object
+      required:
+        - exec_ptr
+        - eval_ids
+      properties:
+        exec_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
+        eval_ids:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Identity'
+      description: Result of creating or driving an Execution.
+    Proc.Exec.DriveExecStepSpec:
+      type: object
+      required:
+        - act_expr
+      properties:
+        act_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+      description: Append a Process execution expression to an Evaluation.
+    Proc.Exec.EvalSpec:
+      type: object
+      required:
+        - eval_id
+      properties:
+        eval_id:
+          $ref: '#/components/schemas/Any.Identity'
+        init_spec:
+          $ref: '#/components/schemas/Proc.Exec.InitSpec'
+        step:
+          $ref: '#/components/schemas/Proc.Exec.DriveExecStepSpec'
+      description: Initialize or append a Step to one Evaluation.
     Proc.Exec.ExecSnap:
       type: object
       required:
@@ -1996,6 +2233,22 @@ components:
         exec_ptr:
           $ref: '#/components/schemas/Any.Exec.RootPtr'
       description: Execution aggregate snapshot.
+    Proc.Exec.InitSpec:
+      type: object
+      required:
+        - term_qn
+        - liab_name
+        - asset_qns
+      properties:
+        term_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        liab_name:
+          $ref: '#/components/schemas/Any.Symbol'
+        asset_qns:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Uniqsym'
+      description: Initialize an Evaluation from a Term and its Exchange references.
     Proc.Exec.StepSpec:
       type: object
       required:

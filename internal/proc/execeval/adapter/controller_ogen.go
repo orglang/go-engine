@@ -35,7 +35,6 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 	}
 }
 
-
 func (h *controllerOgen) CreateProcessExecution(ctx context.Context, req *ogenapi.ProcExecDriveExecReq) (*ogenapi.ProcExecDriveExecRes, error) {
 	if req == nil {
 		return nil, errors.New("process execution drive request is required")

@@ -56,7 +56,6 @@ func (h *controllerOgen) CreatePoolEvaluation(ctx context.Context, req *ogenapi.
 	return evalPtrToOgen(evalPtr), nil
 }
 
-
 func (h *controllerOgen) CreatePoolExecution(ctx context.Context, req *ogenapi.PoolExecDriveExecReq) (*ogenapi.PoolExecDriveExecRes, error) {
 	if req == nil {
 		return nil, errors.New("pool execution drive request is required")

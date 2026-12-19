@@ -16,9 +16,22 @@ func encodeCreateDescriptionResponse(response *CreateDescriptionCreated, w http.
 	return nil
 }
 
-func encodeCreatePoolExecutionResponse(response *AnyExecEvalPtr, w http.ResponseWriter, span trace.Span) error {
+func encodeCreatePoolEvaluationResponse(response *AnyExecEvalPtr, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeCreatePoolExecutionResponse(response *PoolExecDriveExecRes, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
 
 	e := new(jx.Encoder)
 	response.Encode(e)
@@ -81,6 +94,19 @@ func encodeCreatePoolTypeDefinitionResponse(response *CreatePoolTypeDefResp, w h
 	return nil
 }
 
+func encodeCreateProcessExecutionResponse(response *ProcExecDriveExecRes, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeCreateProcessTermDeclarationResponse(response *CreateProcTermDeclResp, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
@@ -123,6 +149,32 @@ func encodeCreateProcessTypeDeclarationResponse(response *CreateProcTypeDeclResp
 func encodeCreateProcessTypeDefinitionResponse(response *CreateProcTypeDefResp, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeDrivePoolExecutionResponse(response *PoolExecDriveExecRes, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeDriveProcessExecutionResponse(response *ProcExecDriveExecRes, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
 
 	e := new(jx.Encoder)
 	response.Encode(e)

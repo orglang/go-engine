@@ -1,8 +1,8 @@
 package core
 
 import (
-	execroot "orglang/go-engine/internal/adt/execroot/core"
 	evalptr "orglang/go-engine/internal/adt/evalptr/core"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	"orglang/go-engine/internal/adt/symbol"
 	"orglang/go-engine/internal/adt/uniqsym"
 
@@ -13,27 +13,32 @@ import (
 )
 
 type EvalSpec struct {
+	// ссылка на декларацию вновь создаваемого пула
 	TermQN uniqsym.ADT
+	// внутренняя и внешняя ссылки на вновь создаваемый пул
 	LiabVar execvar.VarSpec
+	// внутренние и внешние ссылки на ранее созданные пулы
 	AssetVars []execvar.VarSpec
 }
 
 type EvalPtr = evalptr.Ptr
 
 type EvalRec struct {
-	EvalPtr EvalPtr
-	TermPtr descterm.TermPtr
+	EvalPtr  EvalPtr
+	TermPtr  descterm.TermPtr
 	LiabMode execvar.Mode
 }
 
 type EvalMod struct {
 	ExecPtr execroot.RootPtr
-	Vars []execvar.VarRec
+	Vars    []execvar.VarRec
 }
 
 func (mod EvalMod) isEmpty() bool { return len(mod.Vars) == 0 }
 
-type EvalEff struct { Steps []execstep.StepSpec }
+type EvalEff struct {
+	Steps []execstep.StepSpec
+}
 
 type EvalSnap1 struct {
 	ExecPtr execroot.RootPtr
@@ -41,16 +46,16 @@ type EvalSnap1 struct {
 }
 
 type EvalSnap2 struct {
-	EvalPtr EvalPtr
-	LiabMode execvar.Mode
+	EvalPtr    EvalPtr
+	LiabMode   execvar.Mode
 	StructVars []execvar.StructRec
 	LinearVars []execvar.LinearRec
 }
 
 type EvalSnap3 struct {
-	EvalPtr EvalPtr
-	StructVars map[symbol.ADT]execvar.StructRec
+	EvalPtr     EvalPtr
+	StructVars  map[symbol.ADT]execvar.StructRec
 	StructExprs map[symbol.ADT]desctype.ExprRec
-	LinearVars map[symbol.ADT]execvar.LinearRec
+	LinearVars  map[symbol.ADT]execvar.LinearRec
 	LinearExprs map[symbol.ADT]desctype.ExprRec
 }

@@ -1200,52 +1200,6 @@ func (o OptPoolDescTermExprSpec) Or(d PoolDescTermExprSpec) PoolDescTermExprSpec
 	return d
 }
 
-// NewOptPoolExecDriveExecStepSpec returns new OptPoolExecDriveExecStepSpec with value set to v.
-func NewOptPoolExecDriveExecStepSpec(v PoolExecDriveExecStepSpec) OptPoolExecDriveExecStepSpec {
-	return OptPoolExecDriveExecStepSpec{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptPoolExecDriveExecStepSpec is optional PoolExecDriveExecStepSpec.
-type OptPoolExecDriveExecStepSpec struct {
-	Value PoolExecDriveExecStepSpec
-	Set   bool
-}
-
-// IsSet returns true if OptPoolExecDriveExecStepSpec was set.
-func (o OptPoolExecDriveExecStepSpec) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptPoolExecDriveExecStepSpec) Reset() {
-	var v PoolExecDriveExecStepSpec
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptPoolExecDriveExecStepSpec) SetTo(v PoolExecDriveExecStepSpec) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptPoolExecDriveExecStepSpec) Get() (v PoolExecDriveExecStepSpec, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptPoolExecDriveExecStepSpec) Or(d PoolExecDriveExecStepSpec) PoolExecDriveExecStepSpec {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptPoolExecInitSpec returns new OptPoolExecInitSpec with value set to v.
 func NewOptPoolExecInitSpec(v PoolExecInitSpec) OptPoolExecInitSpec {
 	return OptPoolExecInitSpec{
@@ -1286,6 +1240,52 @@ func (o OptPoolExecInitSpec) Get() (v PoolExecInitSpec, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptPoolExecInitSpec) Or(d PoolExecInitSpec) PoolExecInitSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPoolExecStepSpec returns new OptPoolExecStepSpec with value set to v.
+func NewOptPoolExecStepSpec(v PoolExecStepSpec) OptPoolExecStepSpec {
+	return OptPoolExecStepSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPoolExecStepSpec is optional PoolExecStepSpec.
+type OptPoolExecStepSpec struct {
+	Value PoolExecStepSpec
+	Set   bool
+}
+
+// IsSet returns true if OptPoolExecStepSpec was set.
+func (o OptPoolExecStepSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPoolExecStepSpec) Reset() {
+	var v PoolExecStepSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPoolExecStepSpec) SetTo(v PoolExecStepSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPoolExecStepSpec) Get() (v PoolExecStepSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPoolExecStepSpec) Or(d PoolExecStepSpec) PoolExecStepSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1522,52 +1522,6 @@ func (o OptProcDescTermExprSpec) Or(d ProcDescTermExprSpec) ProcDescTermExprSpec
 	return d
 }
 
-// NewOptProcExecDriveExecStepSpec returns new OptProcExecDriveExecStepSpec with value set to v.
-func NewOptProcExecDriveExecStepSpec(v ProcExecDriveExecStepSpec) OptProcExecDriveExecStepSpec {
-	return OptProcExecDriveExecStepSpec{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptProcExecDriveExecStepSpec is optional ProcExecDriveExecStepSpec.
-type OptProcExecDriveExecStepSpec struct {
-	Value ProcExecDriveExecStepSpec
-	Set   bool
-}
-
-// IsSet returns true if OptProcExecDriveExecStepSpec was set.
-func (o OptProcExecDriveExecStepSpec) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptProcExecDriveExecStepSpec) Reset() {
-	var v ProcExecDriveExecStepSpec
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptProcExecDriveExecStepSpec) SetTo(v ProcExecDriveExecStepSpec) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptProcExecDriveExecStepSpec) Get() (v ProcExecDriveExecStepSpec, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptProcExecDriveExecStepSpec) Or(d ProcExecDriveExecStepSpec) ProcExecDriveExecStepSpec {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptProcExecInitSpec returns new OptProcExecInitSpec with value set to v.
 func NewOptProcExecInitSpec(v ProcExecInitSpec) OptProcExecInitSpec {
 	return OptProcExecInitSpec{
@@ -1608,6 +1562,52 @@ func (o OptProcExecInitSpec) Get() (v ProcExecInitSpec, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptProcExecInitSpec) Or(d ProcExecInitSpec) ProcExecInitSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptProcExecStepSpec returns new OptProcExecStepSpec with value set to v.
+func NewOptProcExecStepSpec(v ProcExecStepSpec) OptProcExecStepSpec {
+	return OptProcExecStepSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptProcExecStepSpec is optional ProcExecStepSpec.
+type OptProcExecStepSpec struct {
+	Value ProcExecStepSpec
+	Set   bool
+}
+
+// IsSet returns true if OptProcExecStepSpec was set.
+func (o OptProcExecStepSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptProcExecStepSpec) Reset() {
+	var v ProcExecStepSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptProcExecStepSpec) SetTo(v ProcExecStepSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptProcExecStepSpec) Get() (v ProcExecStepSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptProcExecStepSpec) Or(d ProcExecStepSpec) ProcExecStepSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -2657,28 +2657,12 @@ func (s *PoolExecDriveExecRes) SetEvalIds(val []AnyIdentity) {
 	s.EvalIds = val
 }
 
-// Append a Pool execution expression to an Evaluation.
-// Ref: #/components/schemas/Pool.Exec.DriveExecStepSpec
-type PoolExecDriveExecStepSpec struct {
-	ActExpr PoolDescTermExprSpec `json:"act_expr"`
-}
-
-// GetActExpr returns the value of ActExpr.
-func (s *PoolExecDriveExecStepSpec) GetActExpr() PoolDescTermExprSpec {
-	return s.ActExpr
-}
-
-// SetActExpr sets the value of ActExpr.
-func (s *PoolExecDriveExecStepSpec) SetActExpr(val PoolDescTermExprSpec) {
-	s.ActExpr = val
-}
-
 // Initialize or append a Step to one Evaluation.
 // Ref: #/components/schemas/Pool.Exec.EvalSpec
 type PoolExecEvalSpec struct {
-	EvalID   AnyIdentity                `json:"eval_id"`
-	InitSpec OptPoolExecInitSpec        `json:"init_spec"`
-	Step     *PoolExecDriveExecStepSpec `json:"step"`
+	EvalID   AnyIdentity         `json:"eval_id"`
+	InitSpec OptPoolExecInitSpec `json:"init_spec"`
+	Step     *PoolExecStepSpec   `json:"step"`
 }
 
 // GetEvalID returns the value of EvalID.
@@ -2692,7 +2676,7 @@ func (s *PoolExecEvalSpec) GetInitSpec() OptPoolExecInitSpec {
 }
 
 // GetStep returns the value of Step.
-func (s *PoolExecEvalSpec) GetStep() *PoolExecDriveExecStepSpec {
+func (s *PoolExecEvalSpec) GetStep() *PoolExecStepSpec {
 	return s.Step
 }
 
@@ -2707,7 +2691,7 @@ func (s *PoolExecEvalSpec) SetInitSpec(val OptPoolExecInitSpec) {
 }
 
 // SetStep sets the value of Step.
-func (s *PoolExecEvalSpec) SetStep(val *PoolExecDriveExecStepSpec) {
+func (s *PoolExecEvalSpec) SetStep(val *PoolExecStepSpec) {
 	s.Step = val
 }
 
@@ -2750,30 +2734,46 @@ func (s *PoolExecInitSpec) SetAssetQns(val []AnyUniqsym) {
 }
 
 // A pool execution step targets one specific Evaluation.
-// Ref: #/components/schemas/Pool.Exec.StepSpec
-type PoolExecStepSpec struct {
+// Ref: #/components/schemas/Pool.Exec.OldStepSpec
+type PoolExecOldStepSpec struct {
 	EvalPtr  AnyExecEvalPtr        `json:"eval_ptr"`
 	PoolExpr *PoolExecTermExprSpec `json:"pool_expr"`
 }
 
 // GetEvalPtr returns the value of EvalPtr.
-func (s *PoolExecStepSpec) GetEvalPtr() AnyExecEvalPtr {
+func (s *PoolExecOldStepSpec) GetEvalPtr() AnyExecEvalPtr {
 	return s.EvalPtr
 }
 
 // GetPoolExpr returns the value of PoolExpr.
-func (s *PoolExecStepSpec) GetPoolExpr() *PoolExecTermExprSpec {
+func (s *PoolExecOldStepSpec) GetPoolExpr() *PoolExecTermExprSpec {
 	return s.PoolExpr
 }
 
 // SetEvalPtr sets the value of EvalPtr.
-func (s *PoolExecStepSpec) SetEvalPtr(val AnyExecEvalPtr) {
+func (s *PoolExecOldStepSpec) SetEvalPtr(val AnyExecEvalPtr) {
 	s.EvalPtr = val
 }
 
 // SetPoolExpr sets the value of PoolExpr.
-func (s *PoolExecStepSpec) SetPoolExpr(val *PoolExecTermExprSpec) {
+func (s *PoolExecOldStepSpec) SetPoolExpr(val *PoolExecTermExprSpec) {
 	s.PoolExpr = val
+}
+
+// Append a Pool execution expression to an Evaluation.
+// Ref: #/components/schemas/Pool.Exec.StepSpec
+type PoolExecStepSpec struct {
+	ActExpr PoolDescTermExprSpec `json:"act_expr"`
+}
+
+// GetActExpr returns the value of ActExpr.
+func (s *PoolExecStepSpec) GetActExpr() PoolDescTermExprSpec {
+	return s.ActExpr
+}
+
+// SetActExpr sets the value of ActExpr.
+func (s *PoolExecStepSpec) SetActExpr(val PoolDescTermExprSpec) {
+	s.ActExpr = val
 }
 
 // Ref: #/components/schemas/Pool.Exec.Term.AcceptSpec
@@ -4936,28 +4936,12 @@ func (s *ProcExecDriveExecRes) SetEvalIds(val []AnyIdentity) {
 	s.EvalIds = val
 }
 
-// Append a Process execution expression to an Evaluation.
-// Ref: #/components/schemas/Proc.Exec.DriveExecStepSpec
-type ProcExecDriveExecStepSpec struct {
-	ActExpr ProcDescTermExprSpec `json:"act_expr"`
-}
-
-// GetActExpr returns the value of ActExpr.
-func (s *ProcExecDriveExecStepSpec) GetActExpr() ProcDescTermExprSpec {
-	return s.ActExpr
-}
-
-// SetActExpr sets the value of ActExpr.
-func (s *ProcExecDriveExecStepSpec) SetActExpr(val ProcDescTermExprSpec) {
-	s.ActExpr = val
-}
-
 // Initialize or append a Step to one Evaluation.
 // Ref: #/components/schemas/Proc.Exec.EvalSpec
 type ProcExecEvalSpec struct {
-	EvalID   AnyIdentity                `json:"eval_id"`
-	InitSpec OptProcExecInitSpec        `json:"init_spec"`
-	Step     *ProcExecDriveExecStepSpec `json:"step"`
+	EvalID   AnyIdentity         `json:"eval_id"`
+	InitSpec OptProcExecInitSpec `json:"init_spec"`
+	Step     *ProcExecStepSpec   `json:"step"`
 }
 
 // GetEvalID returns the value of EvalID.
@@ -4971,7 +4955,7 @@ func (s *ProcExecEvalSpec) GetInitSpec() OptProcExecInitSpec {
 }
 
 // GetStep returns the value of Step.
-func (s *ProcExecEvalSpec) GetStep() *ProcExecDriveExecStepSpec {
+func (s *ProcExecEvalSpec) GetStep() *ProcExecStepSpec {
 	return s.Step
 }
 
@@ -4986,7 +4970,7 @@ func (s *ProcExecEvalSpec) SetInitSpec(val OptProcExecInitSpec) {
 }
 
 // SetStep sets the value of Step.
-func (s *ProcExecEvalSpec) SetStep(val *ProcExecDriveExecStepSpec) {
+func (s *ProcExecEvalSpec) SetStep(val *ProcExecStepSpec) {
 	s.Step = val
 }
 
@@ -5045,19 +5029,35 @@ func (s *ProcExecInitSpec) SetAssetQns(val []AnyUniqsym) {
 }
 
 // A process execution step carries an execution-scoped expression.
-// Ref: #/components/schemas/Proc.Exec.StepSpec
-type ProcExecStepSpec struct {
+// Ref: #/components/schemas/Proc.Exec.OldStepSpec
+type ProcExecOldStepSpec struct {
 	ProcExpr *ProcExecTermExprSpec `json:"proc_expr"`
 }
 
 // GetProcExpr returns the value of ProcExpr.
-func (s *ProcExecStepSpec) GetProcExpr() *ProcExecTermExprSpec {
+func (s *ProcExecOldStepSpec) GetProcExpr() *ProcExecTermExprSpec {
 	return s.ProcExpr
 }
 
 // SetProcExpr sets the value of ProcExpr.
-func (s *ProcExecStepSpec) SetProcExpr(val *ProcExecTermExprSpec) {
+func (s *ProcExecOldStepSpec) SetProcExpr(val *ProcExecTermExprSpec) {
 	s.ProcExpr = val
+}
+
+// Append a Process execution expression to an Evaluation.
+// Ref: #/components/schemas/Proc.Exec.StepSpec
+type ProcExecStepSpec struct {
+	ActExpr ProcDescTermExprSpec `json:"act_expr"`
+}
+
+// GetActExpr returns the value of ActExpr.
+func (s *ProcExecStepSpec) GetActExpr() ProcDescTermExprSpec {
+	return s.ActExpr
+}
+
+// SetActExpr sets the value of ActExpr.
+func (s *ProcExecStepSpec) SetActExpr(val ProcDescTermExprSpec) {
+	s.ActExpr = val
 }
 
 // Ref: #/components/schemas/Proc.Exec.Term.CallSpec

@@ -4280,46 +4280,6 @@ func (s *OptPoolDescTermExprSpec) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes PoolExecDriveExecStepSpec as json.
-func (o OptPoolExecDriveExecStepSpec) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes PoolExecDriveExecStepSpec from json.
-func (o *OptPoolExecDriveExecStepSpec) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptPoolExecDriveExecStepSpec to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptPoolExecDriveExecStepSpec) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptPoolExecDriveExecStepSpec) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptPoolExecDriveExecStepSpec{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes PoolExecInitSpec as json.
 func (o OptPoolExecInitSpec) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -4354,6 +4314,46 @@ func (s OptPoolExecInitSpec) MarshalJSON() ([]byte, error) {
 func (s *OptPoolExecInitSpec) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptPoolExecInitSpec{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PoolExecStepSpec as json.
+func (o OptPoolExecStepSpec) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes PoolExecStepSpec from json.
+func (o *OptPoolExecStepSpec) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptPoolExecStepSpec to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptPoolExecStepSpec) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptPoolExecStepSpec) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptPoolExecStepSpec{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -4560,46 +4560,6 @@ func (s *OptProcDescTermExprSpec) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes ProcExecDriveExecStepSpec as json.
-func (o OptProcExecDriveExecStepSpec) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes ProcExecDriveExecStepSpec from json.
-func (o *OptProcExecDriveExecStepSpec) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptProcExecDriveExecStepSpec to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptProcExecDriveExecStepSpec) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptProcExecDriveExecStepSpec) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptProcExecDriveExecStepSpec{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes ProcExecInitSpec as json.
 func (o OptProcExecInitSpec) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -4634,6 +4594,46 @@ func (s OptProcExecInitSpec) MarshalJSON() ([]byte, error) {
 func (s *OptProcExecInitSpec) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptProcExecInitSpec{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ProcExecStepSpec as json.
+func (o OptProcExecStepSpec) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes ProcExecStepSpec from json.
+func (o *OptProcExecStepSpec) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptProcExecStepSpec to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptProcExecStepSpec) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptProcExecStepSpec) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptProcExecStepSpec{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -7260,100 +7260,6 @@ func (s *PoolExecDriveExecRes) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s *PoolExecDriveExecStepSpec) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *PoolExecDriveExecStepSpec) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("act_expr")
-		s.ActExpr.Encode(e)
-	}
-}
-
-var jsonFieldsNameOfPoolExecDriveExecStepSpec = [1]string{
-	0: "act_expr",
-}
-
-// Decode decodes PoolExecDriveExecStepSpec from json.
-func (s *PoolExecDriveExecStepSpec) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode PoolExecDriveExecStepSpec to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "act_expr":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				if err := s.ActExpr.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"act_expr\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode PoolExecDriveExecStepSpec")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfPoolExecDriveExecStepSpec) {
-					name = jsonFieldsNameOfPoolExecDriveExecStepSpec[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *PoolExecDriveExecStepSpec) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *PoolExecDriveExecStepSpec) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
 func (s *PoolExecEvalSpec) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -7418,7 +7324,7 @@ func (s *PoolExecEvalSpec) Decode(d *jx.Decoder) error {
 		case "step":
 			if err := func() error {
 				s.Step = nil
-				var elem PoolExecDriveExecStepSpec
+				var elem PoolExecStepSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -7620,14 +7526,14 @@ func (s *PoolExecInitSpec) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s *PoolExecStepSpec) Encode(e *jx.Encoder) {
+func (s *PoolExecOldStepSpec) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s *PoolExecStepSpec) encodeFields(e *jx.Encoder) {
+func (s *PoolExecOldStepSpec) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("eval_ptr")
 		s.EvalPtr.Encode(e)
@@ -7640,15 +7546,15 @@ func (s *PoolExecStepSpec) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfPoolExecStepSpec = [2]string{
+var jsonFieldsNameOfPoolExecOldStepSpec = [2]string{
 	0: "eval_ptr",
 	1: "pool_expr",
 }
 
-// Decode decodes PoolExecStepSpec from json.
-func (s *PoolExecStepSpec) Decode(d *jx.Decoder) error {
+// Decode decodes PoolExecOldStepSpec from json.
+func (s *PoolExecOldStepSpec) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode PoolExecStepSpec to nil")
+		return errors.New("invalid: unable to decode PoolExecOldStepSpec to nil")
 	}
 	var requiredBitSet [1]uint8
 
@@ -7682,12 +7588,106 @@ func (s *PoolExecStepSpec) Decode(d *jx.Decoder) error {
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode PoolExecStepSpec")
+		return errors.Wrap(err, "decode PoolExecOldStepSpec")
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
 		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfPoolExecOldStepSpec) {
+					name = jsonFieldsNameOfPoolExecOldStepSpec[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PoolExecOldStepSpec) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PoolExecOldStepSpec) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *PoolExecStepSpec) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *PoolExecStepSpec) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("act_expr")
+		s.ActExpr.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfPoolExecStepSpec = [1]string{
+	0: "act_expr",
+}
+
+// Decode decodes PoolExecStepSpec from json.
+func (s *PoolExecStepSpec) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PoolExecStepSpec to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "act_expr":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.ActExpr.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"act_expr\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode PoolExecStepSpec")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -13808,100 +13808,6 @@ func (s *ProcExecDriveExecRes) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s *ProcExecDriveExecStepSpec) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *ProcExecDriveExecStepSpec) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("act_expr")
-		s.ActExpr.Encode(e)
-	}
-}
-
-var jsonFieldsNameOfProcExecDriveExecStepSpec = [1]string{
-	0: "act_expr",
-}
-
-// Decode decodes ProcExecDriveExecStepSpec from json.
-func (s *ProcExecDriveExecStepSpec) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode ProcExecDriveExecStepSpec to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "act_expr":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				if err := s.ActExpr.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"act_expr\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode ProcExecDriveExecStepSpec")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfProcExecDriveExecStepSpec) {
-					name = jsonFieldsNameOfProcExecDriveExecStepSpec[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *ProcExecDriveExecStepSpec) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ProcExecDriveExecStepSpec) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
 func (s *ProcExecEvalSpec) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -13966,7 +13872,7 @@ func (s *ProcExecEvalSpec) Decode(d *jx.Decoder) error {
 		case "step":
 			if err := func() error {
 				s.Step = nil
-				var elem ProcExecDriveExecStepSpec
+				var elem ProcExecStepSpec
 				if err := elem.Decode(d); err != nil {
 					return err
 				}
@@ -14262,14 +14168,14 @@ func (s *ProcExecInitSpec) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s *ProcExecStepSpec) Encode(e *jx.Encoder) {
+func (s *ProcExecOldStepSpec) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s *ProcExecStepSpec) encodeFields(e *jx.Encoder) {
+func (s *ProcExecOldStepSpec) encodeFields(e *jx.Encoder) {
 	{
 		if s.ProcExpr != nil {
 			e.FieldStart("proc_expr")
@@ -14278,14 +14184,14 @@ func (s *ProcExecStepSpec) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfProcExecStepSpec = [1]string{
+var jsonFieldsNameOfProcExecOldStepSpec = [1]string{
 	0: "proc_expr",
 }
 
-// Decode decodes ProcExecStepSpec from json.
-func (s *ProcExecStepSpec) Decode(d *jx.Decoder) error {
+// Decode decodes ProcExecOldStepSpec from json.
+func (s *ProcExecOldStepSpec) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode ProcExecStepSpec to nil")
+		return errors.New("invalid: unable to decode ProcExecOldStepSpec to nil")
 	}
 	var requiredBitSet [1]uint8
 
@@ -14303,6 +14209,100 @@ func (s *ProcExecStepSpec) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"proc_expr\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ProcExecOldStepSpec")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfProcExecOldStepSpec) {
+					name = jsonFieldsNameOfProcExecOldStepSpec[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ProcExecOldStepSpec) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ProcExecOldStepSpec) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ProcExecStepSpec) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ProcExecStepSpec) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("act_expr")
+		s.ActExpr.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfProcExecStepSpec = [1]string{
+	0: "act_expr",
+}
+
+// Decode decodes ProcExecStepSpec from json.
+func (s *ProcExecStepSpec) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ProcExecStepSpec to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "act_expr":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.ActExpr.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"act_expr\"")
 			}
 		default:
 			return d.Skip()

@@ -2277,29 +2277,6 @@ func (s *PoolExecDriveExecRes) Validate() error {
 	return nil
 }
 
-func (s *PoolExecDriveExecStepSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.ActExpr.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "act_expr",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
 func (s *PoolExecEvalSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -2422,7 +2399,7 @@ func (s *PoolExecInitSpec) Validate() error {
 	return nil
 }
 
-func (s *PoolExecStepSpec) Validate() error {
+func (s *PoolExecOldStepSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -2455,6 +2432,29 @@ func (s *PoolExecStepSpec) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "pool_expr",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *PoolExecStepSpec) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.ActExpr.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "act_expr",
 			Error: err,
 		})
 	}
@@ -4649,29 +4649,6 @@ func (s *ProcExecDriveExecRes) Validate() error {
 	return nil
 }
 
-func (s *ProcExecDriveExecStepSpec) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.ActExpr.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "act_expr",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
 func (s *ProcExecEvalSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -4817,7 +4794,7 @@ func (s *ProcExecInitSpec) Validate() error {
 	return nil
 }
 
-func (s *ProcExecStepSpec) Validate() error {
+func (s *ProcExecOldStepSpec) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -4839,6 +4816,29 @@ func (s *ProcExecStepSpec) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "proc_expr",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ProcExecStepSpec) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.ActExpr.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "act_expr",
 			Error: err,
 		})
 	}

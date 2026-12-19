@@ -110,13 +110,13 @@ type PoolHandler interface {
 	// Spawn a child execution from a pool execution and return its identity.
 	//
 	// POST /api/v1/pools/executions/spawns
-	SpawnPoolExecution(ctx context.Context, req *PoolExecStepSpec) (*AnyExecEvalPtr, error)
+	SpawnPoolExecution(ctx context.Context, req *PoolExecOldStepSpec) (*AnyExecEvalPtr, error)
 	// StepPoolExecution implements stepPoolExecution operation.
 	//
 	// Apply a batch of steps to pool executions.
 	//
 	// POST /api/v1/pools/executions/steps
-	StepPoolExecution(ctx context.Context, req *PoolExecStepSpec) error
+	StepPoolExecution(ctx context.Context, req *PoolExecOldStepSpec) error
 }
 
 // ProcessHandler handles operations described by OpenAPI v3 specification.
@@ -222,7 +222,7 @@ type ProcessHandler interface {
 	// Apply one legacy step to a process execution.
 	//
 	// POST /api/v1/processes/executions/{id}/steps
-	StepProcessExecution(ctx context.Context, req *ProcExecStepSpec, params StepProcessExecutionParams) error
+	StepProcessExecution(ctx context.Context, req *ProcExecOldStepSpec, params StepProcessExecutionParams) error
 }
 
 // ProgramHandler handles operations described by OpenAPI v3 specification.

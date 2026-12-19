@@ -225,7 +225,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.Exec.StepSpec'
+              $ref: '#/components/schemas/Pool.Exec.OldStepSpec'
       x-ogen-operation-group: Pool
   /api/v1/pools/executions/steps:
     post:
@@ -240,7 +240,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Pool.Exec.StepSpec'
+              $ref: '#/components/schemas/Pool.Exec.OldStepSpec'
       x-ogen-operation-group: Pool
   /api/v1/pools/executions/{id}:
     post:
@@ -584,7 +584,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Proc.Exec.StepSpec'
+              $ref: '#/components/schemas/Proc.Exec.OldStepSpec'
       x-ogen-operation-group: Process
   /api/v1/processes/types/{id}:
     patch:
@@ -1564,14 +1564,6 @@ components:
           items:
             $ref: '#/components/schemas/Any.Identity'
       description: Result of creating or driving an Execution.
-    Pool.Exec.DriveExecStepSpec:
-      type: object
-      required:
-        - act_expr
-      properties:
-        act_expr:
-          $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
-      description: Append a Pool execution expression to an Evaluation.
     Pool.Exec.EvalSpec:
       type: object
       required:
@@ -1582,7 +1574,7 @@ components:
         init_spec:
           $ref: '#/components/schemas/Pool.Exec.InitSpec'
         step:
-          $ref: '#/components/schemas/Pool.Exec.DriveExecStepSpec'
+          $ref: '#/components/schemas/Pool.Exec.StepSpec'
       description: Initialize or append a Step to one Evaluation.
     Pool.Exec.ExecSnap:
       type: object
@@ -1608,7 +1600,7 @@ components:
           items:
             $ref: '#/components/schemas/Any.Uniqsym'
       description: Initialize an Evaluation from a Term and its Exchange references.
-    Pool.Exec.StepSpec:
+    Pool.Exec.OldStepSpec:
       type: object
       required:
         - eval_ptr
@@ -1619,6 +1611,14 @@ components:
         pool_expr:
           $ref: '#/components/schemas/Pool.Exec.Term.ExprSpec'
       description: A pool execution step targets one specific Evaluation.
+    Pool.Exec.StepSpec:
+      type: object
+      required:
+        - act_expr
+      properties:
+        act_expr:
+          $ref: '#/components/schemas/Pool.Desc.Term.ExprSpec'
+      description: Append a Pool execution expression to an Evaluation.
     Pool.Exec.Term.AcceptSpec:
       type: object
       required:
@@ -2205,14 +2205,6 @@ components:
           items:
             $ref: '#/components/schemas/Any.Identity'
       description: Result of creating or driving an Execution.
-    Proc.Exec.DriveExecStepSpec:
-      type: object
-      required:
-        - act_expr
-      properties:
-        act_expr:
-          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
-      description: Append a Process execution expression to an Evaluation.
     Proc.Exec.EvalSpec:
       type: object
       required:
@@ -2223,7 +2215,7 @@ components:
         init_spec:
           $ref: '#/components/schemas/Proc.Exec.InitSpec'
         step:
-          $ref: '#/components/schemas/Proc.Exec.DriveExecStepSpec'
+          $ref: '#/components/schemas/Proc.Exec.StepSpec'
       description: Initialize or append a Step to one Evaluation.
     Proc.Exec.ExecSnap:
       type: object
@@ -2249,7 +2241,7 @@ components:
           items:
             $ref: '#/components/schemas/Any.Uniqsym'
       description: Initialize an Evaluation from a Term and its Exchange references.
-    Proc.Exec.StepSpec:
+    Proc.Exec.OldStepSpec:
       type: object
       required:
         - proc_expr
@@ -2257,6 +2249,14 @@ components:
         proc_expr:
           $ref: '#/components/schemas/Proc.Exec.Term.ExprSpec'
       description: A process execution step carries an execution-scoped expression.
+    Proc.Exec.StepSpec:
+      type: object
+      required:
+        - act_expr
+      properties:
+        act_expr:
+          $ref: '#/components/schemas/Proc.Desc.Term.ExprSpec'
+      description: Append a Process execution expression to an Evaluation.
     Proc.Exec.Term.CallSpec:
       type: object
       required:

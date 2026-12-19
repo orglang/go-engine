@@ -130,13 +130,13 @@ type PoolInvoker interface {
 	// Spawn a child execution from a pool execution and return its identity.
 	//
 	// POST /api/v1/pools/executions/spawns
-	SpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (*AnyExecEvalPtr, error)
+	SpawnPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) (*AnyExecEvalPtr, error)
 	// StepPoolExecution invokes stepPoolExecution operation.
 	//
 	// Apply a batch of steps to pool executions.
 	//
 	// POST /api/v1/pools/executions/steps
-	StepPoolExecution(ctx context.Context, request *PoolExecStepSpec) error
+	StepPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) error
 }
 
 // ProcessInvoker invokes operations described by OpenAPI v3 specification.
@@ -242,7 +242,7 @@ type ProcessInvoker interface {
 	// Apply one legacy step to a process execution.
 	//
 	// POST /api/v1/processes/executions/{id}/steps
-	StepProcessExecution(ctx context.Context, request *ProcExecStepSpec, params StepProcessExecutionParams) error
+	StepProcessExecution(ctx context.Context, request *ProcExecOldStepSpec, params StepProcessExecutionParams) error
 }
 
 // ProgramInvoker invokes operations described by OpenAPI v3 specification.
@@ -4043,12 +4043,12 @@ func (c *Client) sendModifyProcessTypeDefinition(ctx context.Context, request *M
 // Spawn a child execution from a pool execution and return its identity.
 //
 // POST /api/v1/pools/executions/spawns
-func (c *Client) SpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (*AnyExecEvalPtr, error) {
+func (c *Client) SpawnPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) (*AnyExecEvalPtr, error) {
 	res, err := c.sendSpawnPoolExecution(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (res *AnyExecEvalPtr, err error) {
+func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) (res *AnyExecEvalPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("spawnPoolExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -4126,12 +4126,12 @@ func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolExecSt
 // Apply a batch of steps to pool executions.
 //
 // POST /api/v1/pools/executions/steps
-func (c *Client) StepPoolExecution(ctx context.Context, request *PoolExecStepSpec) error {
+func (c *Client) StepPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) error {
 	_, err := c.sendStepPoolExecution(ctx, request)
 	return err
 }
 
-func (c *Client) sendStepPoolExecution(ctx context.Context, request *PoolExecStepSpec) (res *StepPoolExecutionNoContent, err error) {
+func (c *Client) sendStepPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) (res *StepPoolExecutionNoContent, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("stepPoolExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -4209,12 +4209,12 @@ func (c *Client) sendStepPoolExecution(ctx context.Context, request *PoolExecSte
 // Apply one legacy step to a process execution.
 //
 // POST /api/v1/processes/executions/{id}/steps
-func (c *Client) StepProcessExecution(ctx context.Context, request *ProcExecStepSpec, params StepProcessExecutionParams) error {
+func (c *Client) StepProcessExecution(ctx context.Context, request *ProcExecOldStepSpec, params StepProcessExecutionParams) error {
 	_, err := c.sendStepProcessExecution(ctx, request, params)
 	return err
 }
 
-func (c *Client) sendStepProcessExecution(ctx context.Context, request *ProcExecStepSpec, params StepProcessExecutionParams) (res *StepProcessExecutionOK, err error) {
+func (c *Client) sendStepProcessExecution(ctx context.Context, request *ProcExecOldStepSpec, params StepProcessExecutionParams) (res *StepProcessExecutionOK, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("stepProcessExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),

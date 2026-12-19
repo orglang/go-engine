@@ -5181,7 +5181,7 @@ func (s *Server) handleSpawnPoolExecutionRequest(args [0]string, argsEscaped boo
 		}
 
 		type (
-			Request  = *PoolExecStepSpec
+			Request  = *PoolExecOldStepSpec
 			Params   = struct{}
 			Response = *AnyExecEvalPtr
 		)
@@ -5328,7 +5328,7 @@ func (s *Server) handleStepPoolExecutionRequest(args [0]string, argsEscaped bool
 		}
 
 		type (
-			Request  = *PoolExecStepSpec
+			Request  = *PoolExecOldStepSpec
 			Params   = struct{}
 			Response = *StepPoolExecutionNoContent
 		)
@@ -5490,7 +5490,7 @@ func (s *Server) handleStepProcessExecutionRequest(args [1]string, argsEscaped b
 		}
 
 		type (
-			Request  = *ProcExecStepSpec
+			Request  = *ProcExecOldStepSpec
 			Params   = StepProcessExecutionParams
 			Response = *StepProcessExecutionOK
 		)

@@ -18,6 +18,7 @@ model EvalPtr {
 model RootRef {
   exec_qn: Any.Uniqsym;
   exec_rn: Any.Revnum;
+}
 
 /** Direct Execution import declaration. */
 model DeclSpec {

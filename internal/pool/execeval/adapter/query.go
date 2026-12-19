@@ -24,11 +24,11 @@ VALUES ($1, $2, $3, $4)
 INSERT INTO pool_impl_binds (impl_qn, impl_id, kind)
 VALUES ($1, $2, 0)
 `
-	selectSnapByRootPtr = `
+	selectSnapByEvalPtr = `
 WITH exec_eval AS (
     SELECT eval_id, exec_id, liab_mode
     FROM pool_exec_evals
-    WHERE exec_id = $1
+    WHERE exec_id = $1 AND eval_id = $2
 ), struct_vars AS (
     SELECT struct_var.eval_id, struct_var.exec_id, struct_var.exec_rn,
            struct_var.comm_id, struct_var.chnl_id, struct_var.chnl_ph,
@@ -68,10 +68,11 @@ ORDER BY struct_var.exec_rn DESC, linear_var.exec_rn DESC
 LIMIT 1
 `
 	selectExecRootPtrsByTermID = `
-SELECT root.exec_id, root.exec_rn
+SELECT eval.eval_id, root.exec_id, root.exec_rn
 FROM pool_desc_binds AS term
 JOIN pool_impl_binds AS impl ON impl.impl_qn = term.bind_qn
-JOIN pool_exec_roots AS root ON root.exec_id = impl.impl_id
+JOIN pool_exec_evals AS eval ON eval.exec_id = impl.impl_id
+JOIN pool_exec_roots AS root ON root.exec_id = eval.exec_id
 WHERE term.bind_id = $1
   AND term.kind = 4
 ORDER BY root.exec_id

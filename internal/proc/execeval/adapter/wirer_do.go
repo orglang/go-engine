@@ -66,7 +66,17 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return core.NewService(evalRepo, execRootRepo, commRepo, termRepo, decRepo, typeRepo, exprRepo, transactor, logger), nil
+		return core.NewService(core.ServiceDeps{
+			ExecEvalRepo: evalRepo,
+			ExecRootRepo: execRootRepo,
+			CommRepo:     commRepo,
+			TermRepo:     termRepo,
+			DecRepo:      decRepo,
+			TypeRepo:     typeRepo,
+			ExprRepo:     exprRepo,
+			Transactor:   transactor,
+			Logger:       logger,
+		}), nil
 	}),
 	do.Lazy[*controllerOgen](func(i do.Injector) (*controllerOgen, error) {
 		api, err := do.Invoke[core.API](i)

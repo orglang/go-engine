@@ -146,15 +146,15 @@ func (s *service) Take(ctx context.Context, spec execstep.StepSpec) (err error) 
 			return e
 		}
 		for i := range result.Mod.LinearVars {
-			if result.Mod.LinearVars[i].EvalPtr.RootPtr.ExecID == evalSnap.EvalPtr.RootPtr.ExecID {
+			if result.Mod.LinearVars[i].EvalPtr.ExecID == evalSnap.EvalPtr.ExecID {
 				result.Mod.LinearVars[i].EvalPtr.EvalID = evalSnap.EvalPtr.EvalID
 			}
 		}
 		if len(result.Communication.Acts) > 0 || (result.Communication.OffsetNr != nil && !result.Communication.OffsetNr.IsEmpty()) {
 			providerRootPtr := execroot.RootPtr{ExecID: result.Communication.ProviderExecID, ExecRN: result.Communication.ProviderExecRN}
-			if providerRootPtr.ExecID == evalSnap.EvalPtr.RootPtr.ExecID {
-				if providerRootPtr.ExecRN != evalSnap.EvalPtr.RootPtr.ExecRN {
-					return fmt.Errorf("provider execution root snapshot changed: expected revision %v, got %v", providerRootPtr.ExecRN, evalSnap.EvalPtr.RootPtr.ExecRN)
+			if providerRootPtr.ExecID == evalSnap.EvalPtr.ExecID {
+				if providerRootPtr.ExecRN != evalSnap.EvalPtr.ExecRN {
+					return fmt.Errorf("provider execution root snapshot changed: expected revision %v, got %v", providerRootPtr.ExecRN, evalSnap.EvalPtr.ExecRN)
 				}
 			} else {
 				result.Mod.ExecPtrs = append(result.Mod.ExecPtrs, providerRootPtr)

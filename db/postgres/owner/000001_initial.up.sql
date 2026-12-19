@@ -80,6 +80,8 @@ CREATE TABLE pool_exec_evals (
     liab_mode smallint
 );
 
+CREATE INDEX pool_exec_evals_exec_id_idx ON pool_exec_evals (exec_id);
+
 CREATE TABLE pool_exec_vars (
     eval_id varchar,
     exec_id varchar,
@@ -197,6 +199,8 @@ CREATE TABLE proc_exec_evals (
     exec_rn bigint,
     liab_mode smallint
 );
+
+CREATE INDEX proc_exec_evals_exec_id_idx ON proc_exec_evals (exec_id);
 
 CREATE TABLE proc_exec_vars (
     eval_id varchar,

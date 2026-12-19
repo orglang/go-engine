@@ -6,6 +6,7 @@ import (
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/lib/tx"
 )
 
@@ -15,6 +16,10 @@ import (
 func (s *service) DriveExec(ctx context.Context, ptr execroot.RootPtr, spec ExecSpec) (execroot.RootPtr, []identity.ADT, error) {
 	if (spec.Decl != nil && spec.Decl.ImpVars != nil) || len(spec.Evals) != 0 || len(spec.Exchs) != 0 {
 		return execroot.RootPtr{}, nil, ErrDriveExecSectionsNotImplemented
+	}
+
+	if ptr.ExecID.IsEmpty() && ptr.ExecRN != seqnum.Zero {
+		return execroot.RootPtr{}, nil, ErrInvalidExecutionPointer
 	}
 
 	return tx.Explicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (execroot.RootPtr, error) {

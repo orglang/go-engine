@@ -93,7 +93,7 @@ func DataToEvalSnap2(dto EvalSnap2) (execeval.EvalSnap2, error) {
 		return execeval.EvalSnap2{}, err
 	}
 	return execeval.EvalSnap2{
-		EvalPtr: execeval.EvalPtr{
+		EvalPtr: execroot.EvalPtr{
 			EvalID:  evalID,
 			RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
 		},

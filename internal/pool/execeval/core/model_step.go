@@ -5,10 +5,6 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
-type ExprSpec interface {
-	IsPoolExpr()
-}
-
 type StepSpec struct {
 	EvalID   identity.ADT
 	ExecPtr  execroot.RootPtr

@@ -76,6 +76,7 @@ CREATE TABLE pool_exec_roots (
 CREATE TABLE pool_exec_evals (
     eval_id varchar UNIQUE NOT NULL,
     exec_id varchar NOT NULL,
+    term_id varchar NOT NULL,
     liab_mode smallint
 );
 

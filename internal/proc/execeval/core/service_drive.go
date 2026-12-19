@@ -13,14 +13,14 @@ import (
 // empty no-op command. Aggregate sections are added by subsequent lifecycle
 // steps; they are rejected rather than silently ignored.
 func (s *service) DriveExec(ctx context.Context, ptr execroot.RootPtr, spec ExecSpec) (execroot.RootPtr, []identity.ADT, error) {
-	if spec.Decl != nil && spec.Decl.ImpVars != nil || len(spec.Evals) != 0 || len(spec.Exchs) != 0 {
+	if (spec.Decl != nil && spec.Decl.ImpVars != nil) || len(spec.Evals) != 0 || len(spec.Exchs) != 0 {
 		return execroot.RootPtr{}, nil, ErrDriveExecSectionsNotImplemented
 	}
 
 	return tx.Explicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (execroot.RootPtr, error) {
 		if ptr.ExecID.IsEmpty() {
 			created := execroot.New()
-			if err := s.execRootRepo.AddRec(txCtx, conn, execroot.RootRec{RootPtr: created}); err != nil {
+			if err := s.execRootRepo.AddRec(txCtx, conn, execroot.RootRec{ExecID: created.ExecID, ExecRN: created.ExecRN}); err != nil {
 				return execroot.RootPtr{}, err
 			}
 			return created, nil

@@ -3,6 +3,7 @@ package adapter
 import (
 	"fmt"
 	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	execeval "orglang/go-engine/internal/pool/execeval/adapter"
 
@@ -49,4 +50,19 @@ func DataToStepRec(dto ActRec) (commact.ActRec, error) {
 	default:
 		panic(fmt.Errorf("act kind unexpected: %v", dto.K))
 	}
+}
+
+func DataToEvalPtr(source ActRec) (execroot.EvalPtr, error) {
+	evalID, err := identity.ConvertFromString(source.EvalID)
+	if err != nil {
+		return execroot.EvalPtr{}, err
+	}
+	execID, err := identity.ConvertFromString(source.ExecID)
+	if err != nil {
+		return execroot.EvalPtr{}, err
+	}
+	return execroot.EvalPtr{
+		EvalID:  evalID,
+		RootPtr: execroot.RootPtr{ExecID: execID},
+	}, nil
 }

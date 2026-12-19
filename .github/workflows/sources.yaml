@@ -64,21 +64,30 @@ jobs:
           echo "SHA256 before generation:"
           sha256sum "$tmp/before.go"
 
-          goverter gen -global 'skipCopySameType' ./...
-          cp "$generated" "$tmp/after-first.go"
-          echo "SHA256 after first generation:"
-          sha256sum "$tmp/after-first.go"
+          ogen --config .ogen.yml --target internal/app/web/api/ogen -package ogen --clean openapi/openapi.yaml
+          cp "$generated" "$tmp/after-ogen.go"
+          echo "SHA256 after Ogen:"
+          sha256sum "$tmp/after-ogen.go"
 
           goverter gen -global 'skipCopySameType' ./...
-          echo "SHA256 after second generation:"
+          cp "$generated" "$tmp/after-goverter-first.go"
+          echo "SHA256 after first Goverter generation:"
+          sha256sum "$tmp/after-goverter-first.go"
+
+          goverter gen -global 'skipCopySameType' ./...
+          echo "SHA256 after second Goverter generation:"
           sha256sum "$generated"
 
-          echo "::group::Diff: committed file vs first generation"
-          diff -u "$tmp/before.go" "$tmp/after-first.go" || true
+          echo "::group::Diff: committed file vs after Ogen"
+          diff -u "$tmp/before.go" "$tmp/after-ogen.go" || true
           echo "::endgroup::"
 
-          echo "::group::Diff: first vs second generation"
-          diff -u "$tmp/after-first.go" "$generated" || true
+          echo "::group::Diff: after Ogen vs first Goverter generation"
+          diff -u "$tmp/after-ogen.go" "$tmp/after-goverter-first.go" || true
+          echo "::endgroup::"
+
+          echo "::group::Diff: first vs second Goverter generation"
+          diff -u "$tmp/after-goverter-first.go" "$generated" || true
           echo "::endgroup::"
 
       - name: Run Sources gate

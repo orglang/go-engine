@@ -15,15 +15,15 @@ import (
 // ExecSpec is the partial-update command applied to one Execution aggregate.
 type ExecSpec struct {
 	Decl  *execroot.DeclSpec
-	Evals []DriveEvalSpec
+	Evals []EvalSpec
 	Exchs []execroot.ExchSpec
 }
 
 // DriveEvalSpec initializes or appends a Step to one Evaluation.
-type DriveEvalSpec struct {
+type EvalSpec struct {
 	EvalID identity.ADT
 	Init   *InitSpec
-	Step   *DriveStepSpec
+	Step   *StepSpec
 }
 
 // InitSpec declares the Term and its liability/asset Exchange references.
@@ -34,7 +34,7 @@ type InitSpec struct {
 }
 
 // DriveStepSpec appends one expression to an Evaluation.
-type DriveStepSpec struct {
+type StepSpec struct {
 	ActExpr descterm.ExprSpec
 }
 

@@ -5,7 +5,7 @@ import (
 	descterm "orglang/go-engine/internal/proc/descterm/core"
 )
 
-type StepSpec struct {
+type OldStepSpec struct {
 	ExecPtr  execroot.RootPtr
 	ProcExpr descterm.ExprSpec
 }

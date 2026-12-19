@@ -110,7 +110,7 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 }
 
 func (dao *daoPgx) ListEvalPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execeval.EvalPtr, error) {
-	rows, err := conn.Pgx.Query(ctx, selectExecRootPtrsByTermID, termID.String())
+	rows, err := conn.Pgx.Query(ctx, selectEvalPtrsByTermID, termID.String())
 	if err != nil {
 		dao.log.ErrorContext(ctx, "execution evaluation pointer query failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err

@@ -34,6 +34,10 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
+		execRootRepo, err := do.InvokeNamed[execroot.Repo](i, "proc-execroot")
+		if err != nil {
+			return nil, err
+		}
 		commRepo, err := do.Invoke[execcomm.Repo](i)
 		if err != nil {
 			return nil, err
@@ -62,7 +66,7 @@ var Package = do.Package(
 		if err != nil {
 			return nil, err
 		}
-		return core.NewService(evalRepo, commRepo, termRepo, decRepo, typeRepo, exprRepo, transactor, logger), nil
+		return core.NewService(evalRepo, execRootRepo, commRepo, termRepo, decRepo, typeRepo, exprRepo, transactor, logger), nil
 	}),
 	do.Lazy[*controllerOgen](func(i do.Injector) (*controllerOgen, error) {
 		api, err := do.Invoke[core.API](i)

@@ -9,10 +9,10 @@ import (
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 )
 
-func (s *service) retrieveSnap(ctx context.Context, ref execroot.RootPtr) (_ EvalSnap3, err error) {
+func (s *service) retrieveSnap(ctx context.Context, ref EvalPtr) (_ EvalSnap3, err error) {
 	var evalSnap EvalSnap2
 	err = s.transactor.ImplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
-		evalSnap, err = s.execEvalRepo.GetSnapByRootPtr(txCtx, conn, ref)
+		evalSnap, err = s.execEvalRepo.GetSnapByEvalPtr(txCtx, conn, ref)
 		return err
 	})
 	if err != nil {

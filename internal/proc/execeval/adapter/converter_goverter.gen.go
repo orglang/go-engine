@@ -15,7 +15,6 @@ func init() {
 		var adapterEvalRec EvalRec
 		adapterEvalRec.EvalID = core1.ConvertToString(source.EvalID)
 		adapterEvalRec.ExecID = core1.ConvertToString(source.RootPtr.ExecID)
-		adapterEvalRec.ExecRN = int64(source.RootPtr.ExecRN)
 		adapterEvalRec.LiabMode = int16(source.LiabMode)
 		return adapterEvalRec
 	}

@@ -41,7 +41,7 @@ func (s *poolExecutionAPISpy) Take(_ context.Context, spec execstep.StepSpec) er
 func (s *poolExecutionAPISpy) Spawn(_ context.Context, spec execstep.StepSpec) (execroot.EvalPtr, error) {
 	s.spawnCalls++
 	s.spawnSpec = spec
-	return execroot.EvalPtr{EvalID: identity.New(), ExecID: identity.New(), ExecRN: seqnum.ADT(1)}, nil
+	return execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: identity.New(), ExecRN: seqnum.ADT(1)}}, nil
 }
 
 func (s *poolExecutionAPISpy) ListExecutions(_ context.Context, termID identity.ADT) ([]execroot.EvalPtr, error) {

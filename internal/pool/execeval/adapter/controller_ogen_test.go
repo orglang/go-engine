@@ -63,21 +63,21 @@ func newPoolStepRequest() (*ogenapi.PoolExecStepSpec, identity.ADT) {
 	}, execID
 }
 
-func TestControllerOgenCreatePoolExecution(t *testing.T) {
+func TestControllerOgenCreatePoolEvaluation(t *testing.T) {
 	api := &poolExecutionAPISpy{}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	handler := newControllerOgen(api, logger)
 
-	evalPtr, err := handler.CreatePoolExecution(context.Background(), &ogenapi.AnyEvalSpec{
+	evalPtr, err := handler.CreatePoolEvaluation(context.Background(), &ogenapi.AnyEvalSpec{
 		TermQn:    "pool.term",
 		LiabVar:   ogenapi.AnyEvalVarSpec{CommPh: "liab", TermQn: "pool.term"},
 		AssetVars: []ogenapi.AnyEvalVarSpec{},
 	})
 	if err != nil {
-		t.Fatalf("CreatePoolExecution() error = %v", err)
+		t.Fatalf("CreatePoolEvaluation() error = %v", err)
 	}
 	if evalPtr == nil || evalPtr.EvalID == "" || evalPtr.ExecPtr.ExecID == "" || evalPtr.ExecPtr.ExecRn < 1 {
-		t.Fatalf("CreatePoolExecution() returned invalid reference: %#v", evalPtr)
+		t.Fatalf("CreatePoolEvaluation() returned invalid reference: %#v", evalPtr)
 	}
 	if api.runCalls != 1 {
 		t.Fatalf("Run() calls = %d, want 1", api.runCalls)
@@ -90,27 +90,27 @@ func TestControllerOgenCreatePoolExecution(t *testing.T) {
 	}
 }
 
-func TestControllerOgenCreatePoolExecutionRejectsInvalidRequest(t *testing.T) {
+func TestControllerOgenCreatePoolEvaluationRejectsInvalidRequest(t *testing.T) {
 	api := &poolExecutionAPISpy{}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	handler := newControllerOgen(api, logger)
 
-	_, err := handler.CreatePoolExecution(context.Background(), &ogenapi.AnyEvalSpec{})
+	_, err := handler.CreatePoolEvaluation(context.Background(), &ogenapi.AnyEvalSpec{})
 	if err == nil {
-		t.Fatal("CreatePoolExecution() error = nil, want validation error")
+		t.Fatal("CreatePoolEvaluation() error = nil, want validation error")
 	}
 	if api.runCalls != 0 {
 		t.Fatalf("Run() calls = %d, want 0", api.runCalls)
 	}
 }
 
-func TestControllerOgenCreatePoolExecutionRejectsNilRequest(t *testing.T) {
+func TestControllerOgenCreatePoolEvaluationRejectsNilRequest(t *testing.T) {
 	api := &poolExecutionAPISpy{}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	handler := newControllerOgen(api, logger)
 
-	if _, err := handler.CreatePoolExecution(context.Background(), nil); err == nil {
-		t.Fatal("CreatePoolExecution(nil) error = nil, want error")
+	if _, err := handler.CreatePoolEvaluation(context.Background(), nil); err == nil {
+		t.Fatal("CreatePoolEvaluation(nil) error = nil, want error")
 	}
 	if api.runCalls != 0 {
 		t.Fatalf("Run() calls = %d, want 0", api.runCalls)

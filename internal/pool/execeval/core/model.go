@@ -26,8 +26,7 @@ type EvalPtr struct {
 }
 
 type EvalRec struct {
-	EvalID   identity.ADT
-	RootPtr  execroot.RootPtr
+	EvalPtr  EvalPtr
 	TermQN   uniqsym.ADT
 	LiabMode execvar.Mode
 }
@@ -49,16 +48,14 @@ type EvalSnap1 struct {
 }
 
 type EvalSnap2 struct {
-	EvalID     identity.ADT
-	RootPtr    execroot.RootPtr
+	EvalPtr    EvalPtr
 	LiabMode   execvar.Mode
 	StructVars []execvar.StructRec
 	LinearVars []execvar.LinearRec
 }
 
 type EvalSnap3 struct {
-	EvalID      identity.ADT
-	RootPtr     execroot.RootPtr
+	EvalPtr     EvalPtr
 	StructVars  map[symbol.ADT]execvar.StructRec
 	StructExprs map[symbol.ADT]desctype.ExprRec
 	LinearVars  map[symbol.ADT]execvar.LinearRec

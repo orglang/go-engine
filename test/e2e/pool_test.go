@@ -191,6 +191,28 @@ func (s *suite) waitClose(t *testing.T) {
 		t.Fatal("create pool execution: empty exec_id")
 	}
 
+	var termID string
+	if err := s.db.QueryRowContext(t.Context(),
+		"SELECT term_id FROM pool_exec_evals WHERE eval_id = $1", gotExec.EvalID,
+	).Scan(&termID); err != nil {
+		t.Fatalf("read Evaluation TermID: %v", err)
+	}
+	if termID != gotDecl.TermID {
+		t.Fatalf("Evaluation TermID = %q, want %q", termID, gotDecl.TermID)
+	}
+
+	var providerEvalID, clientEvalID string
+	if err := s.db.QueryRowContext(t.Context(),
+		"SELECT provider_eval_id, client_eval_id FROM pool_exec_comms WHERE provider_exec_id = $1 AND client_exec_id = $1",
+		gotExec.ExecPtr.ExecID,
+	).Scan(&providerEvalID, &clientEvalID); err != nil {
+		t.Fatalf("read Communication Evaluation pointers: %v", err)
+	}
+	if providerEvalID != gotExec.EvalID || clientEvalID != gotExec.EvalID {
+		t.Fatalf("Communication Evaluation pointers = (%q, %q), want (%q, %q)",
+			providerEvalID, clientEvalID, gotExec.EvalID, gotExec.EvalID)
+	}
+
 	var releaseSum ogen.PoolExecTermExprSpecSum
 	releaseSum.SetPoolExecTermReleaseSpec(ogen.PoolExecTermReleaseSpec{CommPh: ogen.AnySymbol(assetPH)})
 	var releaseExpr ogen.PoolExecTermExprSpec

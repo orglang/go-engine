@@ -1,7 +1,7 @@
 package core
 
 import (
-	evalptr "orglang/go-engine/internal/adt/evalptr/core"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
@@ -11,7 +11,7 @@ import (
 
 type CommRec struct {
 	CommID          identity.ADT
-	ProviderEvalPtr evalptr.Ptr
+	ProviderEvalPtr execroot.EvalPtr
 	ClientEvalPtr   evalptr.Ptr
 	OffsetNr        seqnum.ADT
 	ActNr           seqnum.ADT

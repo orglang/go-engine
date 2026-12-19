@@ -5,7 +5,6 @@ import (
 	"errors"
 	"log/slog"
 
-	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"

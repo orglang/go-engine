@@ -2,7 +2,6 @@ package adapter
 
 import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	descterm "orglang/go-engine/internal/proc/descterm/core"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 )
 

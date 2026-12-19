@@ -17,7 +17,7 @@ import (
 	execvar "orglang/go-engine/internal/pool/execvar/core"
 )
 
-func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, err error) {
+func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error) {
 	specAttr := slog.Any("spec", spec)
 	s.log.Debug("creation started", specAttr)
 	var termDec descterm.DecRec
@@ -40,7 +40,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 	})
 	if getErr1 != nil {
 		s.log.Error("creation failed", specAttr)
-		return execroot.RootPtr{}, getErr1
+		return EvalPtr{}, getErr1
 	}
 	assetQNs := make([]uniqsym.ADT, 0, len(spec.AssetVars))
 	for _, assetVar := range spec.AssetVars {
@@ -135,5 +135,5 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ execroot.RootPtr, e
 		return execroot.RootPtr{}, transactErr
 	}
 	s.log.Debug("creation succeed", slog.Any("ref", newEval.RootPtr))
-	return newEval.RootPtr, nil
+	return EvalPtr{EvalID: newEval.EvalID, RootPtr: newEval.RootPtr}, nil
 }

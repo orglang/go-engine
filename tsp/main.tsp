@@ -221,14 +221,14 @@ op getProcessExecution(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
 ): Ok<Proc.Exec.ExecSnap>;
-/** Create an Execution and apply its initial aggregate mutation. */
+/** Create an Execution; the adapter invokes DriveExec with a zero RootPtr. */
 @post
 @route("/processes/executions")
 @extension("x-ogen-operation-group", "Process")
 op createProcessExecution(
   @body request: Proc.Exec.DriveExecReq,
 ): Ok<Proc.Exec.DriveExecRes>;
-/** Apply an aggregate mutation using the expected Execution revision. */
+/** Drive an existing Execution; the adapter builds RootPtr from id and expected rn. */
 @post
 @route("/processes/executions/{id}")
 @extension("x-ogen-operation-group", "Process")

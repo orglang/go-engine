@@ -72,7 +72,7 @@ func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.
 	if err != nil {
 		return err
 	}
-	spec := execeval.StepSpec{
+	spec := execeval.OldStepSpec{
 		ExecPtr:  execroot.RootPtr{ExecID: execID},
 		ProcExpr: expr,
 	}

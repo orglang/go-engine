@@ -56,18 +56,18 @@ func init() {
 func init() {
 	DataFromEvalRec = func(source core1.EvalRec) EvalRec {
 		var adapterEvalRec EvalRec
-		adapterEvalRec.EvalID = core2.ConvertToString(source.EvalID)
-		adapterEvalRec.ExecID = core2.ConvertToString(source.RootPtr.ExecID)
-		adapterEvalRec.ExecRN = int64(source.RootPtr.ExecRN)
+		adapterEvalRec.EvalID = core2.ConvertToString(source.EvalPtr.EvalID)
+		adapterEvalRec.ExecID = core2.ConvertToString(source.EvalPtr.RootPtr.ExecID)
+		adapterEvalRec.ExecRN = int64(source.EvalPtr.RootPtr.ExecRN)
 		adapterEvalRec.TermQN = uniqsym.ConvertToString(source.TermQN)
 		adapterEvalRec.LiabMode = int16(source.LiabMode)
 		return adapterEvalRec
 	}
 	DataFromEvalSnap2 = func(source core1.EvalSnap2) EvalSnap2 {
 		var adapterEvalSnap2 EvalSnap2
-		adapterEvalSnap2.EvalID = core2.ConvertToString(source.EvalID)
-		adapterEvalSnap2.ExecID = core2.ConvertToString(source.RootPtr.ExecID)
-		adapterEvalSnap2.ExecRN = int64(source.RootPtr.ExecRN)
+		adapterEvalSnap2.EvalID = core2.ConvertToString(source.EvalPtr.EvalID)
+		adapterEvalSnap2.ExecID = core2.ConvertToString(source.EvalPtr.RootPtr.ExecID)
+		adapterEvalSnap2.ExecRN = int64(source.EvalPtr.RootPtr.ExecRN)
 		adapterEvalSnap2.LiabMode = int16(source.LiabMode)
 		adapterEvalSnap2.StructVars = adapter.DataFromStructRecs(source.StructVars)
 		adapterEvalSnap2.LinearVars = adapter.DataFromLinearRecs(source.LinearVars)
@@ -79,12 +79,12 @@ func init() {
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.EvalID = coreADT
+		coreEvalRec.EvalPtr.EvalID = coreADT
 		coreRootPtr, err := adapterEvalRecToCoreRootPtr(source)
 		if err != nil {
 			return coreEvalRec, err
 		}
-		coreEvalRec.RootPtr = coreRootPtr
+		coreEvalRec.EvalPtr.RootPtr = coreRootPtr
 		uniqsymADT, err := uniqsym.ConvertFromString(source.TermQN)
 		if err != nil {
 			return coreEvalRec, err
@@ -99,12 +99,12 @@ func init() {
 		if err != nil {
 			return coreEvalSnap2, err
 		}
-		coreEvalSnap2.EvalID = coreADT
+		coreEvalSnap2.EvalPtr.EvalID = coreADT
 		coreRootPtr, err := adapterEvalSnap2ToCoreRootPtr(source)
 		if err != nil {
 			return coreEvalSnap2, err
 		}
-		coreEvalSnap2.RootPtr = coreRootPtr
+		coreEvalSnap2.EvalPtr.RootPtr = coreRootPtr
 		coreEvalSnap2.LiabMode = core.Mode(source.LiabMode)
 		coreStructRecList, err := adapter.DataToStructRecs(source.StructVars)
 		if err != nil {

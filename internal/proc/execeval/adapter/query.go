@@ -9,7 +9,6 @@ VALUES ($1, $2)
 SELECT exec_rn
 FROM proc_exec_roots
 WHERE exec_id = $1
-FOR UPDATE
 `
 	touchExecRootRec = `
 UPDATE proc_exec_roots

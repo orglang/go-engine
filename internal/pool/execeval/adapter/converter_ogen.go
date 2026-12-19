@@ -13,7 +13,7 @@ import (
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 )
 
-func poolStepSpecFromOgen(dto *ogenapi.PoolExecStepSpec) (execeval.OldStepSpec, error) {
+func poolStepSpecFromOgen(dto *ogenapi.PoolExecOldStepSpec) (execeval.OldStepSpec, error) {
 	if dto == nil {
 		return execeval.OldStepSpec{}, errors.New("pool execution step request is required")
 	}

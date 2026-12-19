@@ -6,7 +6,9 @@ import (
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
-type ExprRec interface { IsExprRec() }
+type ExprRec interface {
+	IsExprRec()
+}
 
 type ActRec interface {
 	act()
@@ -16,24 +18,24 @@ type ActRec interface {
 
 type PubRec struct {
 	EvalPtr execroot.EvalPtr
-	CommID identity.ADT
-	ActNr seqnum.ADT
-	ChnlID identity.ADT
+	CommID  identity.ADT
+	ActNr   seqnum.ADT
+	ChnlID  identity.ADT
 	ValExpr ExprRec
 }
 
-func (r PubRec) act() {}
+func (r PubRec) act()                    {}
 func (r PubRec) GetCommID() identity.ADT { return r.CommID }
-func (r PubRec) GetActNr() seqnum.ADT { return r.ActNr }
+func (r PubRec) GetActNr() seqnum.ADT    { return r.ActNr }
 
 type SubRec struct {
-	EvalPtr execroot.EvalPtr
-	CommID identity.ADT
-	ActNr seqnum.ADT
-	ChnlID identity.ADT
+	EvalPtr  execroot.EvalPtr
+	CommID   identity.ADT
+	ActNr    seqnum.ADT
+	ChnlID   identity.ADT
 	ContExpr ExprRec
 }
 
-func (r SubRec) act() {}
+func (r SubRec) act()                    {}
 func (r SubRec) GetCommID() identity.ADT { return r.CommID }
-func (r SubRec) GetActNr() seqnum.ADT { return r.ActNr }
+func (r SubRec) GetActNr() seqnum.ADT    { return r.ActNr }

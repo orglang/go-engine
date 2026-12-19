@@ -8,8 +8,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
-	execroot "orglang/go-engine/internal/adt/execroot/core"
-	execroot "orglang/go-engine/internal/adt/execroot/core"
+		execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
@@ -88,7 +87,7 @@ func (s *service) takeWith(
 				ExprCK:   nextExprCK,
 			})
 			// лишаем продолжения наблюдателя
-			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: observation.EvalPtr.EvalID, RootPtr: observation.EvalPtr.RootPtr},
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{				EvalPtr: observation.EvalPtr,
 				CommID:   observation.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -160,7 +159,7 @@ func (s *service) takeWith(
 				ExprCK:   nextExprCK,
 			})
 			// лишаем продолжения закрывателя
-			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: closage.EvalPtr.EvalID, RootPtr: closage.EvalPtr.RootPtr},
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{				EvalPtr: closage.EvalPtr,
 				CommID:   closage.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.ContChnlPH,
@@ -270,7 +269,7 @@ func (s *service) takeWith(
 		switch exprRec := receival.ContExpr.(type) {
 		case commact.RecvRec:
 			// вяжем продолжение принимателя
-			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: receival.EvalPtr.EvalID, RootPtr: receival.EvalPtr.RootPtr},
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{				EvalPtr: receival.EvalPtr,
 				CommID:   receival.CommID,
 				ChnlID:   newChnlID,
 				ChnlPH:   exprRec.CommChnlPH,
@@ -278,7 +277,7 @@ func (s *service) takeWith(
 				ExprCK:   nextExprCK,
 			})
 			// вяжем значение принимателя
-			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: receival.EvalPtr.EvalID, RootPtr: receival.EvalPtr.RootPtr},
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{				EvalPtr: receival.EvalPtr,
 				CommID:   valChnl.CommID,
 				ChnlID:   valChnl.ChnlID,
 				ChnlPH:   exprRec.NewChnlPH,
@@ -457,7 +456,7 @@ func (s *service) takeWith(
 				ExprCK:   nextExprCK,
 			})
 			// вяжем продолжение последователя
-			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{				EvalPtr: execroot.EvalPtr{EvalID: following.EvalPtr.EvalID, RootPtr: following.EvalPtr.RootPtr},
+			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{				EvalPtr: following.EvalPtr,
 				CommID:  following.CommID,
 				ChnlID:  contExpr.ContChnlID,
 				ChnlPH:  contExpr.CommChnlPH,
@@ -595,7 +594,7 @@ func (s *service) takeWith(
 			switch forwardable := act.(type) {
 			case commact.SubRec:
 				// перенаправляем подписчика
-				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{					EvalPtr: execroot.EvalPtr{EvalID: forwardable.EvalPtr.EvalID, RootPtr: forwardable.EvalPtr.RootPtr},
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{					EvalPtr: forwardable.EvalPtr,
 					CommID:  forwardable.CommID,
 					ChnlID:  commChnl.ChnlID,
 					ChnlPH:  forwardable.ContExpr.Via(),
@@ -612,7 +611,7 @@ func (s *service) takeWith(
 				return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
 			case commact.PubRec:
 				// перенаправляем публикатора
-				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{					EvalPtr: execroot.EvalPtr{EvalID: forwardable.EvalPtr.EvalID, RootPtr: forwardable.EvalPtr.RootPtr},
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{					EvalPtr: forwardable.EvalPtr,
 					CommID:  forwardable.CommID,
 					ChnlID:  contChnl.ChnlID,
 					ChnlPH:  forwardable.ValExpr.Via(),
@@ -657,7 +656,7 @@ func (s *service) takeWith(
 			switch forwardable := act.(type) {
 			case commact.SubRec:
 				// перенаправляем подписчика
-				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{					EvalPtr: execroot.EvalPtr{EvalID: forwardable.EvalPtr.EvalID, RootPtr: forwardable.EvalPtr.RootPtr},
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{					EvalPtr: forwardable.EvalPtr,
 					CommID:  forwardable.CommID,
 					ChnlID:  contChnl.ChnlID,
 					ChnlPH:  forwardable.ContExpr.Via(),
@@ -674,7 +673,7 @@ func (s *service) takeWith(
 				return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, nil
 			case commact.PubRec:
 				// перенаправляем публикатора
-				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{					EvalPtr: execroot.EvalPtr{EvalID: forwardable.EvalPtr.EvalID, RootPtr: forwardable.EvalPtr.RootPtr},
+				evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{					EvalPtr: forwardable.EvalPtr,
 					CommID:  forwardable.CommID,
 					ChnlID:  commChnl.ChnlID,
 					ChnlPH:  forwardable.ValExpr.Via(),

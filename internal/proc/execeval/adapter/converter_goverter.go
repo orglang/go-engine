@@ -13,9 +13,6 @@ var (
 	// goverter:map . EvalPtr | dataToEvalPtr
 	// goverter:map . TermPtr | dataToTermPtr
 	DataToEvalRec func(EvalRec) (execeval.EvalRec, error)
-	// goverter:autoMap EvalPtr
-	// goverter:map TermPtr.TermID TermID
-	DataFromEvalRec func(execeval.EvalRec) EvalRec
 	// goverter:ignore ExecRN
 	dataToEvalPtr func(EvalRec) (execroot.EvalPtr, error)
 )

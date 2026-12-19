@@ -8,6 +8,7 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 
 	contkey "orglang/go-engine/internal/adt/contkey/core"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	option "orglang/go-engine/internal/adt/option/core"
@@ -176,7 +177,7 @@ func (s *service) takeWith(
 		case commact.FwdRec:
 			// перенаправляем продолжение наблюдателя
 			evalMod.LinearVars = append(evalMod.LinearVars, execvar.LinearRec{
-				ExecPtr:  evalSnap.EvalPtr.RootPtr,
+				EvalPtr: evalSnap.EvalPtr,
 				CommID:   commSnap.CommID,
 				ChnlID:   exprRec.ContChnlID,
 				ChnlPH:   commChnl.ChnlPH,
@@ -511,7 +512,7 @@ func (s *service) takeWith(
 			}
 			newChnlID := identity.New()
 			// регистрируем подписку последователя
-			commMod.Acts = append(commMod.Acts, commact.SubRec{				EvalPtr: execroot.EvalPtr{EvalID: evalSnap.EvalPtr.EvalID, RootPtr: commChnl.EvalPtr.RootPtr},
+			commMod.Acts = append(commMod.Acts, commact.SubRec{				EvalPtr: commChnl.EvalPtr,
 				CommID:  commChnl.CommID,
 				ChnlID:  commChnl.ChnlID,
 				ContExpr: commact.CaseRec{

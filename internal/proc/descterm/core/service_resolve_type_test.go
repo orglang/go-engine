@@ -65,11 +65,11 @@ func TestResolveDescRoots(t *testing.T) {
 	if err != nil {
 		t.Fatalf("resolveDescRoots() error = %v", err)
 	}
-	if resolved[localRef].RootPtr.DescID != root.DescPtr.DescID || !resolved[localRef].DescNS.Equal(consumerNS) {
+	if resolved[localRef].DescPtr.DescID != root.DescPtr.DescID || !resolved[localRef].DescNS.Equal(consumerNS) {
 		t.Fatalf("local Description root = %#v", resolved[localRef])
 	}
 
-	if resolved[importedQN].RootPtr.DescID != importee.DescPtr.DescID || !resolved[importedQN].DescNS.Equal(importeeNS) {
+	if resolved[importedQN].DescPtr.DescID != importee.DescPtr.DescID || !resolved[importedQN].DescNS.Equal(importeeNS) {
 		t.Fatalf("imported Description root = %#v", resolved[importedQN])
 	}
 }

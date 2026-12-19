@@ -23,12 +23,14 @@ import (
 )
 
 type API interface {
+	DriveAPI
 	Take(context.Context, OldStepSpec) error
 	RetrieveSnap(context.Context, execroot.RootPtr) (EvalVarsSnap, error)
 	ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error)
 }
 type service struct {
 	execEvalRepo Repo
+	execRootRepo execroot.Repo
 	commRepo     execcomm.Repo
 	termRepo     descterm.TermRepo
 	decRepo      descterm.DecRepo
@@ -39,9 +41,9 @@ type service struct {
 }
 
 func newAPI() API { return new(service) }
-func NewService(execEvalRepo Repo, commRepo execcomm.Repo, termRepo descterm.TermRepo, decRepo descterm.DecRepo, typeRepo desctype.TypeRepo, exprRepo desctype.ExprRepo, transactor tx.Transactor, log *slog.Logger) API {
+func NewService(execEvalRepo Repo, execRootRepo execroot.Repo, commRepo execcomm.Repo, termRepo descterm.TermRepo, decRepo descterm.DecRepo, typeRepo desctype.TypeRepo, exprRepo desctype.ExprRepo, transactor tx.Transactor, log *slog.Logger) API {
 	name := slog.String("name", reflect.TypeFor[service]().Name())
-	return &service{execEvalRepo: execEvalRepo, commRepo: commRepo, termRepo: termRepo, decRepo: decRepo, typeRepo: typeRepo, exprRepo: exprRepo, transactor: transactor, log: log.With(name)}
+	return &service{execEvalRepo: execEvalRepo, execRootRepo: execRootRepo, commRepo: commRepo, termRepo: termRepo, decRepo: decRepo, typeRepo: typeRepo, exprRepo: exprRepo, transactor: transactor, log: log.With(name)}
 }
 func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootPtr) (EvalVarsSnap, error) {
 	rec, err := tx.Implicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (EvalSnap, error) {

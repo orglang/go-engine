@@ -9,6 +9,7 @@ import (
 	contkey "orglang/go-engine/internal/adt/contkey/core"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	evalptr "orglang/go-engine/internal/adt/evalptr/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 
@@ -82,13 +83,13 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 		var commID identity.ADT
 		var chnlID identity.ADT
 		var exprCK contkey.ADT
-		var providerEvalPtr execcomm.EvalPtr
+		var providerEvalPtr evalptr.Ptr
 		assetExec, ok := assetEvals[assetVar.TermQN]
 		if !ok && assetVar.TermQN == spec.LiabVar.TermQN {
 			commID = newCommID
 			chnlID = newLiabVar.ChnlID
 			exprCK = newLiabVar.ExprCK
-			providerEvalPtr = execcomm.EvalPtr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr}
+			providerEvalPtr = evalptr.Ptr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr}
 		} else {
 			commID = assetExec.LiabVar.GetCommID()
 			providerEvalPtr = execcomm.EvalPtr{EvalID: assetExec.LiabVar.EvalID, RootPtr: assetExec.ExecPtr}
@@ -99,7 +100,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 			newConns = append(newConns, execcomm.CommRec{
 				CommID:          commID,
 				ProviderEvalPtr: providerEvalPtr,
-				ClientEvalPtr: execcomm.EvalPtr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr},
+				ClientEvalPtr: evalptr.Ptr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr},
 				OffsetNr:        seqnum.Zero,
 			})
 		}

@@ -44,7 +44,7 @@ func (dao *execRootDaoPgx) GetRecByID(ctx context.Context, conn tx.Conn, id iden
 	return execroot.RootRec{RootPtr: execroot.RootPtr{ExecID: id, ExecRN: seqnum.ADT(row.ExecRN)}}, nil
 }
 
-// TouchRec advances the aggregate root and mirrors its revision to legacy Evaluation rows.
+// TouchRec advances the aggregate root revision.
 func (dao *execRootDaoPgx) TouchRec(ctx context.Context, conn tx.Conn, ptr execroot.RootPtr) error {
 	tag, err := conn.Pgx.Exec(ctx, touchExecRoot, ptr.ExecID.String(), int64(ptr.ExecRN))
 	if err != nil {

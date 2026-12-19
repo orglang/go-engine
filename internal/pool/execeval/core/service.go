@@ -19,15 +19,15 @@ import (
 )
 
 type API interface {
-	Run(context.Context, EvalSpec) (execroot.EvalPtr, error)
-	Take(context.Context, StepSpec) error
-	Spawn(context.Context, StepSpec) (execroot.EvalPtr, error)
+	Run(context.Context, OldEvalSpec) (execroot.EvalPtr, error)
+	Take(context.Context, OldStepSpec) error
+	Spawn(context.Context, OldStepSpec) (execroot.EvalPtr, error)
 	ListExecutions(context.Context, identity.ADT) ([]execroot.EvalPtr, error)
 }
 
 type Broker interface {
 	Subscribe(api API)
-	SendSpec(StepSpec) error
+	SendSpec(OldStepSpec) error
 }
 
 type service struct {

@@ -32,7 +32,7 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	dto := DataFromEvalRec(rec)
 	dto.EvalID = rec.EvalID.String()
 	dto.TermQN = uniqsym.ConvertToString(rec.TermQN)
-	rootPtrAttr := slog.Any("rootPtr", rec.RootPtr)
+	rootPtrAttr := slog.Any("rootPtr", rec.ExecPtr)
 	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.LiabMode)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
@@ -77,7 +77,7 @@ func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execr
 	}
 	return execeval.EvalSnap{
 		EvalID:     evalID,
-		RootPtr:    execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
+		ExecPtr:    execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
 		LinearVars: linearVars,
 	}, nil
 }
@@ -130,7 +130,7 @@ func (dao *daoPgx) ModifyRec(ctx context.Context, conn tx.Conn, mod execeval.Eva
 }
 
 func (dao *daoPgx) ListRootPtrsByTermID(ctx context.Context, conn tx.Conn, termID identity.ADT) ([]execroot.RootPtr, error) {
-	rows, err := conn.Pgx.Query(ctx, selectExecPtrsByTermID, termID.String())
+	rows, err := conn.Pgx.Query(ctx, selectExecRootPtrsByTermID, termID.String())
 	if err != nil {
 		dao.log.ErrorContext(ctx, "execution root pointer query failed", slog.Any("term_id", termID), slog.Any("error", err))
 		return nil, err

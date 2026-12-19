@@ -5,7 +5,7 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
-type StepSpec struct {
+type OldStepSpec struct {
 	EvalID   identity.ADT
 	ExecPtr  execroot.RootPtr
 	PoolExpr ExprSpec

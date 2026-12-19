@@ -29,7 +29,7 @@ type poolExecutionAPISpy struct {
 func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.EvalSpec) (execroot.EvalPtr, error) {
 	s.runCalls++
 	s.runSpec = spec
-	return execroot.EvalPtr{EvalID: identity.New(), ExecID: identity.New(), ExecRN: seqnum.ADT(1)}, nil
+	return execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: identity.New(), ExecRN: seqnum.ADT(1)}}, nil
 }
 
 func (s *poolExecutionAPISpy) Take(_ context.Context, spec execstep.StepSpec) error {
@@ -192,7 +192,7 @@ func TestControllerOgenListPoolExecutions(t *testing.T) {
 	execID := identity.New()
 	termID := identity.New()
 	api := &poolExecutionAPISpy{
-		listRefs: []execroot.EvalPtr{{EvalID: identity.New(), ExecID: execID, ExecRN: 7}},
+		listRefs: []execroot.EvalPtr{{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: 7}}},
 	}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	handler := newControllerOgen(api, logger)

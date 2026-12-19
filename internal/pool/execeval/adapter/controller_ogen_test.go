@@ -25,7 +25,9 @@ type poolExecutionAPISpy struct {
 	spawnSpec  execeval.OldStepSpec
 }
 
-func (s *poolExecutionAPISpy) DriveExec(_ context.Context, ptr execroot.RootPtr, _ execeval.ExecSpec) (execroot.RootPtr, []identity.ADT, error) { return ptr, nil, nil }\n\nfunc (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.OldEvalSpec) (execroot.EvalPtr, error) {
+func (s *poolExecutionAPISpy) DriveExec(_ context.Context, ptr execroot.RootPtr, _ execeval.ExecSpec) (execroot.RootPtr, []identity.ADT, error) { return ptr, nil, nil }
+
+func (s *poolExecutionAPISpy) Run(_ context.Context, spec execeval.OldEvalSpec) (execroot.EvalPtr, error) {
 	s.runCalls++
 	s.runSpec = spec
 	return execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.RootPtr{ExecID: identity.New(), ExecRN: seqnum.ADT(1)}}, nil

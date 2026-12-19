@@ -94,7 +94,7 @@ func (s *service) takeWith(
 			})
 			if exprRec.ContExpr != nil {
 				// шедулим продолжение наблюдателя
-				evalEff.Steps = append(evalEff.Steps, StepSpec{
+				evalEff.Steps = append(evalEff.Steps, OldStepSpec{
 					ExecPtr:  observation.EvalPtr.RootPtr,
 					ProcExpr: exprRec.ContExpr,
 				})
@@ -165,7 +165,7 @@ func (s *service) takeWith(
 				ExprCK:   nextExprCK,
 			})
 			if termExpr.ContExpr != nil {
-				evalEff.Steps = append(evalEff.Steps, StepSpec{
+				evalEff.Steps = append(evalEff.Steps, OldStepSpec{
 					ExecPtr:  evalSnap.EvalPtr.RootPtr,
 					ProcExpr: termExpr.ContExpr,
 				})
@@ -182,7 +182,7 @@ func (s *service) takeWith(
 				ChnlSide: commChnl.ChnlSide,
 				ExprCK:   commChnl.ExprCK,
 			})
-			evalEff.Steps = append(evalEff.Steps, StepSpec{
+			evalEff.Steps = append(evalEff.Steps, OldStepSpec{
 				ExecPtr:  evalSnap.EvalPtr.RootPtr,
 				ProcExpr: termExpr,
 			})
@@ -283,7 +283,7 @@ func (s *service) takeWith(
 				ExprCK:   valChnl.ExprCK,
 			})
 			if exprRec.ContExpr != nil {
-				evalEff.Steps = append(evalEff.Steps, StepSpec{
+				evalEff.Steps = append(evalEff.Steps, OldStepSpec{
 					ExecPtr:  receival.EvalPtr.RootPtr,
 					ProcExpr: exprRec.ContExpr,
 				})
@@ -372,7 +372,7 @@ func (s *service) takeWith(
 				ExprCK:   valExpr.ValExprCK,
 			})
 			if termExpr.ContExpr != nil {
-				evalEff.Steps = append(evalEff.Steps, StepSpec{
+				evalEff.Steps = append(evalEff.Steps, OldStepSpec{
 					ExecPtr:  evalSnap.EvalPtr.RootPtr,
 					ProcExpr: termExpr.ContExpr,
 				})
@@ -463,7 +463,7 @@ func (s *service) takeWith(
 			})
 			for _, match := range contExpr.MatchExprs {
 				if match.PatExprCK == dataExprCK {
-					evalEff.Steps = append(evalEff.Steps, StepSpec{ExecPtr: following.EvalPtr.RootPtr, ProcExpr: match.ContExpr})
+					evalEff.Steps = append(evalEff.Steps, OldStepSpec{ExecPtr: following.EvalPtr.RootPtr, ProcExpr: match.ContExpr})
 					break
 				}
 			}
@@ -542,7 +542,7 @@ func (s *service) takeWith(
 					return takeResult{Mod: evalMod, Effects: evalEff, Communication: commMod}, keyErr
 				}
 				if matchCK == valExpr.DataExprCK {
-					evalEff.Steps = append(evalEff.Steps, StepSpec{ExecPtr: evalSnap.EvalPtr.RootPtr, ProcExpr: match.ContExpr})
+					evalEff.Steps = append(evalEff.Steps, OldStepSpec{ExecPtr: evalSnap.EvalPtr.RootPtr, ProcExpr: match.ContExpr})
 					break
 				}
 			}
@@ -600,7 +600,7 @@ func (s *service) takeWith(
 					ExprCK: commChnl.ExprCK,
 				})
 				if forwardable.ContExpr != nil {
-					evalEff.Steps = append(evalEff.Steps, StepSpec{
+					evalEff.Steps = append(evalEff.Steps, OldStepSpec{
 						ExecPtr:  forwardable.EvalPtr.RootPtr,
 						ProcExpr: forwardable.ContExpr,
 					})
@@ -616,7 +616,7 @@ func (s *service) takeWith(
 					// TODO значение ChnlSide
 					ExprCK: contChnl.ExprCK,
 				})
-				evalEff.Steps = append(evalEff.Steps, StepSpec{
+				evalEff.Steps = append(evalEff.Steps, OldStepSpec{
 					ExecPtr:  forwardable.EvalPtr.RootPtr,
 					ProcExpr: forwardable.ValExpr,
 				})
@@ -664,7 +664,7 @@ func (s *service) takeWith(
 					ExprCK: contChnl.ExprCK,
 				})
 				if forwardable.ContExpr != nil {
-					evalEff.Steps = append(evalEff.Steps, StepSpec{
+					evalEff.Steps = append(evalEff.Steps, OldStepSpec{
 						ExecPtr:  forwardable.EvalPtr.RootPtr,
 						ProcExpr: forwardable.ContExpr,
 					})
@@ -680,7 +680,7 @@ func (s *service) takeWith(
 					// TODO значение ChnlSide
 					ExprCK: commChnl.ExprCK,
 				})
-				evalEff.Steps = append(evalEff.Steps, StepSpec{
+				evalEff.Steps = append(evalEff.Steps, OldStepSpec{
 					ExecPtr:  forwardable.EvalPtr.RootPtr,
 					ProcExpr: forwardable.ValExpr, // TODO: несовпадение типов
 				})

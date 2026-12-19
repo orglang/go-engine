@@ -23,7 +23,7 @@ import (
 )
 
 type API interface {
-	Take(context.Context, StepSpec) error
+	Take(context.Context, OldStepSpec) error
 	RetrieveSnap(context.Context, execroot.RootPtr) (EvalVarsSnap, error)
 	ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error)
 }
@@ -57,7 +57,7 @@ func (s *service) RetrieveSnap(ctx context.Context, ref execroot.RootPtr) (EvalV
 }
 func ErrMissingChnl(want symbol.ADT) error { return fmt.Errorf("channel missing in cfg: %v", want) }
 
-func (s *service) Take(ctx context.Context, spec StepSpec) (err error) {
+func (s *service) Take(ctx context.Context, spec OldStepSpec) (err error) {
 	execAttr := slog.Any("proc", spec.ExecPtr)
 	s.log.Debug("step taking started", execAttr, slog.Any("expr", spec.ProcExpr))
 	execPtr := spec.ExecPtr

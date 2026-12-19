@@ -14,8 +14,10 @@ import (
 )
 
 type ProcessExecOgenHandler interface {
+	CreateProcessExecution(context.Context, *ogenapi.ProcExecDriveExecReq) (*ogenapi.ProcExecDriveExecRes, error)
+	DriveProcessExecution(context.Context, *ogenapi.ProcExecDriveExecReq, ogenapi.DriveProcessExecutionParams) (*ogenapi.ProcExecDriveExecRes, error)
 	GetProcessExecution(context.Context, ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecExecSnap, error)
-	StepProcessExecution(context.Context, *ogenapi.ProcExecStepSpec, ogenapi.StepProcessExecutionParams) error
+	StepProcessExecution(context.Context, *ogenapi.ProcExecOldStepSpec, ogenapi.StepProcessExecutionParams) error
 	ListProcessExecutions(context.Context, ogenapi.ListProcessExecutionsParams) ([]ogenapi.AnyExecRootPtr, error)
 }
 
@@ -31,6 +33,35 @@ func newControllerOgen(api execeval.API, log *slog.Logger) *controllerOgen {
 		api: api,
 		log: log.With(slog.String("name", "controllerOgen")),
 	}
+}
+
+func (h *controllerOgen) CreateProcessExecution(ctx context.Context, req *ogenapi.ProcExecDriveExecReq) (*ogenapi.ProcExecDriveExecRes, error) {
+	if req == nil {
+		return nil, errors.New("process execution drive request is required")
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	return nil, driveExecNotImplemented(execroot.RootPtr{})
+}
+
+func (h *controllerOgen) DriveProcessExecution(ctx context.Context, req *ogenapi.ProcExecDriveExecReq, params ogenapi.DriveProcessExecutionParams) (*ogenapi.ProcExecDriveExecRes, error) {
+	if req == nil {
+		return nil, errors.New("process execution drive request is required")
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	execID, err := identity.ConvertFromString(string(params.ID))
+	if err != nil {
+		return nil, err
+	}
+	rootPtr := execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ConvertFromInt(int64(params.Rn))}
+	return nil, driveExecNotImplemented(rootPtr)
+}
+
+func driveExecNotImplemented(_ execroot.RootPtr) error {
+	return errors.New("execution aggregate DriveExec is not implemented")
 }
 
 func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi.GetProcessExecutionParams) (result *ogenapi.ProcExecExecSnap, err error) {
@@ -54,7 +85,7 @@ func (h *controllerOgen) GetProcessExecution(ctx context.Context, params ogenapi
 	return EvalSnapToOgen(snap), nil
 }
 
-func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcExecStepSpec, params ogenapi.StepProcessExecutionParams) (err error) {
+func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.ProcExecOldStepSpec, params ogenapi.StepProcessExecutionParams) (err error) {
 	ctx, end := diagnostic.StartSpan(ctx, "process.execution.step")
 	defer func() { end(err) }()
 	diagnostic.SetAttribute(ctx, "execution.id", string(params.ID))
@@ -72,7 +103,7 @@ func (h *controllerOgen) StepProcessExecution(ctx context.Context, req *ogenapi.
 	if err != nil {
 		return err
 	}
-	spec := execeval.StepSpec{
+	spec := execeval.OldStepSpec{
 		ExecPtr:  execroot.RootPtr{ExecID: execID},
 		ProcExpr: expr,
 	}

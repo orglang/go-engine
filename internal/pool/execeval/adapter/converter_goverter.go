@@ -25,7 +25,7 @@ var (
 // goverter:extend OgenEvalVarToCore
 var (
 	// goverter:map TermQn TermQN
-	OgenEvalSpecToCore func(ogenapi.AnyEvalSpec) (execeval.EvalSpec, error)
+	OgenEvalSpecToCore func(ogenapi.AnyEvalSpec) (execeval.OldEvalSpec, error)
 )
 
 // goverter:variables

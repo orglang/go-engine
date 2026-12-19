@@ -125,6 +125,22 @@ func (s *AnyEvalVarSpec) SetTermQn(val AnyUniqsym) {
 	s.TermQn = val
 }
 
+// Direct Execution import declaration.
+// Ref: #/components/schemas/Any.Exec.DeclSpec
+type AnyExecDeclSpec struct {
+	ImpVars []AnyExecVarSpec `json:"imp_vars"`
+}
+
+// GetImpVars returns the value of ImpVars.
+func (s *AnyExecDeclSpec) GetImpVars() []AnyExecVarSpec {
+	return s.ImpVars
+}
+
+// SetImpVars sets the value of ImpVars.
+func (s *AnyExecDeclSpec) SetImpVars(val []AnyExecVarSpec) {
+	s.ImpVars = val
+}
+
 // Identifies one Evaluation within an Execution aggregate.
 // Ref: #/components/schemas/Any.Exec.EvalPtr
 type AnyExecEvalPtr struct {
@@ -152,6 +168,33 @@ func (s *AnyExecEvalPtr) SetExecPtr(val AnyExecRootPtr) {
 	s.ExecPtr = val
 }
 
+// Provider Exchange declaration.
+// Ref: #/components/schemas/Any.Exec.ExchSpec
+type AnyExecExchSpec struct {
+	ExchName AnySymbol  `json:"exch_name"`
+	TypeQn   AnyUniqsym `json:"type_qn"`
+}
+
+// GetExchName returns the value of ExchName.
+func (s *AnyExecExchSpec) GetExchName() AnySymbol {
+	return s.ExchName
+}
+
+// GetTypeQn returns the value of TypeQn.
+func (s *AnyExecExchSpec) GetTypeQn() AnyUniqsym {
+	return s.TypeQn
+}
+
+// SetExchName sets the value of ExchName.
+func (s *AnyExecExchSpec) SetExchName(val AnySymbol) {
+	s.ExchName = val
+}
+
+// SetTypeQn sets the value of TypeQn.
+func (s *AnyExecExchSpec) SetTypeQn(val AnyUniqsym) {
+	s.TypeQn = val
+}
+
 // Stable internal identity and current revision of an Execution aggregate.
 // Ref: #/components/schemas/Any.Exec.RootPtr
 type AnyExecRootPtr struct {
@@ -177,6 +220,33 @@ func (s *AnyExecRootPtr) SetExecID(val AnyIdentity) {
 // SetExecRn sets the value of ExecRn.
 func (s *AnyExecRootPtr) SetExecRn(val AnyRevnum) {
 	s.ExecRn = val
+}
+
+// Import another Execution under a local alias.
+// Ref: #/components/schemas/Any.Exec.VarSpec
+type AnyExecVarSpec struct {
+	ExecID    AnyIdentity `json:"exec_id"`
+	AliasName AnySymbol   `json:"alias_name"`
+}
+
+// GetExecID returns the value of ExecID.
+func (s *AnyExecVarSpec) GetExecID() AnyIdentity {
+	return s.ExecID
+}
+
+// GetAliasName returns the value of AliasName.
+func (s *AnyExecVarSpec) GetAliasName() AnySymbol {
+	return s.AliasName
+}
+
+// SetExecID sets the value of ExecID.
+func (s *AnyExecVarSpec) SetExecID(val AnyIdentity) {
+	s.ExecID = val
+}
+
+// SetAliasName sets the value of AliasName.
+func (s *AnyExecVarSpec) SetAliasName(val AnySymbol) {
+	s.AliasName = val
 }
 
 type AnyIdentity string
@@ -900,6 +970,52 @@ func (o OptAnyDescDeclSpec) Or(d AnyDescDeclSpec) AnyDescDeclSpec {
 	return d
 }
 
+// NewOptAnyExecDeclSpec returns new OptAnyExecDeclSpec with value set to v.
+func NewOptAnyExecDeclSpec(v AnyExecDeclSpec) OptAnyExecDeclSpec {
+	return OptAnyExecDeclSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAnyExecDeclSpec is optional AnyExecDeclSpec.
+type OptAnyExecDeclSpec struct {
+	Value AnyExecDeclSpec
+	Set   bool
+}
+
+// IsSet returns true if OptAnyExecDeclSpec was set.
+func (o OptAnyExecDeclSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAnyExecDeclSpec) Reset() {
+	var v AnyExecDeclSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAnyExecDeclSpec) SetTo(v AnyExecDeclSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAnyExecDeclSpec) Get() (v AnyExecDeclSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAnyExecDeclSpec) Or(d AnyExecDeclSpec) AnyExecDeclSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAnyRevnum returns new OptAnyRevnum with value set to v.
 func NewOptAnyRevnum(v AnyRevnum) OptAnyRevnum {
 	return OptAnyRevnum{
@@ -1078,6 +1194,98 @@ func (o OptPoolDescTermExprSpec) Get() (v PoolDescTermExprSpec, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptPoolDescTermExprSpec) Or(d PoolDescTermExprSpec) PoolDescTermExprSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPoolExecInitSpec returns new OptPoolExecInitSpec with value set to v.
+func NewOptPoolExecInitSpec(v PoolExecInitSpec) OptPoolExecInitSpec {
+	return OptPoolExecInitSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPoolExecInitSpec is optional PoolExecInitSpec.
+type OptPoolExecInitSpec struct {
+	Value PoolExecInitSpec
+	Set   bool
+}
+
+// IsSet returns true if OptPoolExecInitSpec was set.
+func (o OptPoolExecInitSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPoolExecInitSpec) Reset() {
+	var v PoolExecInitSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPoolExecInitSpec) SetTo(v PoolExecInitSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPoolExecInitSpec) Get() (v PoolExecInitSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPoolExecInitSpec) Or(d PoolExecInitSpec) PoolExecInitSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPoolExecStepSpec returns new OptPoolExecStepSpec with value set to v.
+func NewOptPoolExecStepSpec(v PoolExecStepSpec) OptPoolExecStepSpec {
+	return OptPoolExecStepSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPoolExecStepSpec is optional PoolExecStepSpec.
+type OptPoolExecStepSpec struct {
+	Value PoolExecStepSpec
+	Set   bool
+}
+
+// IsSet returns true if OptPoolExecStepSpec was set.
+func (o OptPoolExecStepSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPoolExecStepSpec) Reset() {
+	var v PoolExecStepSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPoolExecStepSpec) SetTo(v PoolExecStepSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPoolExecStepSpec) Get() (v PoolExecStepSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPoolExecStepSpec) Or(d PoolExecStepSpec) PoolExecStepSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1308,6 +1516,98 @@ func (o OptProcDescTermExprSpec) Get() (v ProcDescTermExprSpec, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptProcDescTermExprSpec) Or(d ProcDescTermExprSpec) ProcDescTermExprSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptProcExecInitSpec returns new OptProcExecInitSpec with value set to v.
+func NewOptProcExecInitSpec(v ProcExecInitSpec) OptProcExecInitSpec {
+	return OptProcExecInitSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptProcExecInitSpec is optional ProcExecInitSpec.
+type OptProcExecInitSpec struct {
+	Value ProcExecInitSpec
+	Set   bool
+}
+
+// IsSet returns true if OptProcExecInitSpec was set.
+func (o OptProcExecInitSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptProcExecInitSpec) Reset() {
+	var v ProcExecInitSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptProcExecInitSpec) SetTo(v ProcExecInitSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptProcExecInitSpec) Get() (v ProcExecInitSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptProcExecInitSpec) Or(d ProcExecInitSpec) ProcExecInitSpec {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptProcExecStepSpec returns new OptProcExecStepSpec with value set to v.
+func NewOptProcExecStepSpec(v ProcExecStepSpec) OptProcExecStepSpec {
+	return OptProcExecStepSpec{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptProcExecStepSpec is optional ProcExecStepSpec.
+type OptProcExecStepSpec struct {
+	Value ProcExecStepSpec
+	Set   bool
+}
+
+// IsSet returns true if OptProcExecStepSpec was set.
+func (o OptProcExecStepSpec) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptProcExecStepSpec) Reset() {
+	var v ProcExecStepSpec
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptProcExecStepSpec) SetTo(v ProcExecStepSpec) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptProcExecStepSpec) Get() (v ProcExecStepSpec, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptProcExecStepSpec) Or(d ProcExecStepSpec) ProcExecStepSpec {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -2292,31 +2592,188 @@ func (s *PoolDescTypeWithSpec) SetContExpr(val *PoolDescTypeExprSpec) {
 	s.ContExpr = val
 }
 
+// Aggregate mutation request; the target Execution is supplied by the route, never the body.
+// Ref: #/components/schemas/Pool.Exec.DriveExecReq
+type PoolExecDriveExecReq struct {
+	Decl  OptAnyExecDeclSpec `json:"decl"`
+	Evals []PoolExecEvalSpec `json:"evals"`
+	Exchs []AnyExecExchSpec  `json:"exchs"`
+}
+
+// GetDecl returns the value of Decl.
+func (s *PoolExecDriveExecReq) GetDecl() OptAnyExecDeclSpec {
+	return s.Decl
+}
+
+// GetEvals returns the value of Evals.
+func (s *PoolExecDriveExecReq) GetEvals() []PoolExecEvalSpec {
+	return s.Evals
+}
+
+// GetExchs returns the value of Exchs.
+func (s *PoolExecDriveExecReq) GetExchs() []AnyExecExchSpec {
+	return s.Exchs
+}
+
+// SetDecl sets the value of Decl.
+func (s *PoolExecDriveExecReq) SetDecl(val OptAnyExecDeclSpec) {
+	s.Decl = val
+}
+
+// SetEvals sets the value of Evals.
+func (s *PoolExecDriveExecReq) SetEvals(val []PoolExecEvalSpec) {
+	s.Evals = val
+}
+
+// SetExchs sets the value of Exchs.
+func (s *PoolExecDriveExecReq) SetExchs(val []AnyExecExchSpec) {
+	s.Exchs = val
+}
+
+// Result of creating or driving an Execution.
+// Ref: #/components/schemas/Pool.Exec.DriveExecRes
+type PoolExecDriveExecRes struct {
+	ExecPtr AnyExecRootPtr `json:"exec_ptr"`
+	EvalIds []AnyIdentity  `json:"eval_ids"`
+}
+
+// GetExecPtr returns the value of ExecPtr.
+func (s *PoolExecDriveExecRes) GetExecPtr() AnyExecRootPtr {
+	return s.ExecPtr
+}
+
+// GetEvalIds returns the value of EvalIds.
+func (s *PoolExecDriveExecRes) GetEvalIds() []AnyIdentity {
+	return s.EvalIds
+}
+
+// SetExecPtr sets the value of ExecPtr.
+func (s *PoolExecDriveExecRes) SetExecPtr(val AnyExecRootPtr) {
+	s.ExecPtr = val
+}
+
+// SetEvalIds sets the value of EvalIds.
+func (s *PoolExecDriveExecRes) SetEvalIds(val []AnyIdentity) {
+	s.EvalIds = val
+}
+
+// Initialize or append a Step to one Evaluation.
+// Ref: #/components/schemas/Pool.Exec.EvalSpec
+type PoolExecEvalSpec struct {
+	EvalID   AnyIdentity         `json:"eval_id"`
+	InitSpec OptPoolExecInitSpec `json:"init_spec"`
+	Step     *PoolExecStepSpec   `json:"step"`
+}
+
+// GetEvalID returns the value of EvalID.
+func (s *PoolExecEvalSpec) GetEvalID() AnyIdentity {
+	return s.EvalID
+}
+
+// GetInitSpec returns the value of InitSpec.
+func (s *PoolExecEvalSpec) GetInitSpec() OptPoolExecInitSpec {
+	return s.InitSpec
+}
+
+// GetStep returns the value of Step.
+func (s *PoolExecEvalSpec) GetStep() *PoolExecStepSpec {
+	return s.Step
+}
+
+// SetEvalID sets the value of EvalID.
+func (s *PoolExecEvalSpec) SetEvalID(val AnyIdentity) {
+	s.EvalID = val
+}
+
+// SetInitSpec sets the value of InitSpec.
+func (s *PoolExecEvalSpec) SetInitSpec(val OptPoolExecInitSpec) {
+	s.InitSpec = val
+}
+
+// SetStep sets the value of Step.
+func (s *PoolExecEvalSpec) SetStep(val *PoolExecStepSpec) {
+	s.Step = val
+}
+
+// Initialize an Evaluation from a Term and its Exchange references.
+// Ref: #/components/schemas/Pool.Exec.InitSpec
+type PoolExecInitSpec struct {
+	TermQn   AnyUniqsym   `json:"term_qn"`
+	LiabName AnySymbol    `json:"liab_name"`
+	AssetQns []AnyUniqsym `json:"asset_qns"`
+}
+
+// GetTermQn returns the value of TermQn.
+func (s *PoolExecInitSpec) GetTermQn() AnyUniqsym {
+	return s.TermQn
+}
+
+// GetLiabName returns the value of LiabName.
+func (s *PoolExecInitSpec) GetLiabName() AnySymbol {
+	return s.LiabName
+}
+
+// GetAssetQns returns the value of AssetQns.
+func (s *PoolExecInitSpec) GetAssetQns() []AnyUniqsym {
+	return s.AssetQns
+}
+
+// SetTermQn sets the value of TermQn.
+func (s *PoolExecInitSpec) SetTermQn(val AnyUniqsym) {
+	s.TermQn = val
+}
+
+// SetLiabName sets the value of LiabName.
+func (s *PoolExecInitSpec) SetLiabName(val AnySymbol) {
+	s.LiabName = val
+}
+
+// SetAssetQns sets the value of AssetQns.
+func (s *PoolExecInitSpec) SetAssetQns(val []AnyUniqsym) {
+	s.AssetQns = val
+}
+
 // A pool execution step targets one specific Evaluation.
-// Ref: #/components/schemas/Pool.Exec.StepSpec
-type PoolExecStepSpec struct {
+// Ref: #/components/schemas/Pool.Exec.OldStepSpec
+type PoolExecOldStepSpec struct {
 	EvalPtr  AnyExecEvalPtr        `json:"eval_ptr"`
 	PoolExpr *PoolExecTermExprSpec `json:"pool_expr"`
 }
 
 // GetEvalPtr returns the value of EvalPtr.
-func (s *PoolExecStepSpec) GetEvalPtr() AnyExecEvalPtr {
+func (s *PoolExecOldStepSpec) GetEvalPtr() AnyExecEvalPtr {
 	return s.EvalPtr
 }
 
 // GetPoolExpr returns the value of PoolExpr.
-func (s *PoolExecStepSpec) GetPoolExpr() *PoolExecTermExprSpec {
+func (s *PoolExecOldStepSpec) GetPoolExpr() *PoolExecTermExprSpec {
 	return s.PoolExpr
 }
 
 // SetEvalPtr sets the value of EvalPtr.
-func (s *PoolExecStepSpec) SetEvalPtr(val AnyExecEvalPtr) {
+func (s *PoolExecOldStepSpec) SetEvalPtr(val AnyExecEvalPtr) {
 	s.EvalPtr = val
 }
 
 // SetPoolExpr sets the value of PoolExpr.
-func (s *PoolExecStepSpec) SetPoolExpr(val *PoolExecTermExprSpec) {
+func (s *PoolExecOldStepSpec) SetPoolExpr(val *PoolExecTermExprSpec) {
 	s.PoolExpr = val
+}
+
+// Append a Pool execution expression to an Evaluation.
+// Ref: #/components/schemas/Pool.Exec.StepSpec
+type PoolExecStepSpec struct {
+	ActExpr PoolDescTermExprSpec `json:"act_expr"`
+}
+
+// GetActExpr returns the value of ActExpr.
+func (s *PoolExecStepSpec) GetActExpr() PoolDescTermExprSpec {
+	return s.ActExpr
+}
+
+// SetActExpr sets the value of ActExpr.
+func (s *PoolExecStepSpec) SetActExpr(val PoolDescTermExprSpec) {
+	s.ActExpr = val
 }
 
 // Ref: #/components/schemas/Pool.Exec.Term.AcceptSpec
@@ -4414,6 +4871,109 @@ func (s *ProcDescTypeWithSpec) SetMatchExprs(val []ProcDescTypeMatchSpec) {
 	s.MatchExprs = val
 }
 
+// Aggregate mutation request; the target Execution is supplied by the route, never the body.
+// Ref: #/components/schemas/Proc.Exec.DriveExecReq
+type ProcExecDriveExecReq struct {
+	Decl  OptAnyExecDeclSpec `json:"decl"`
+	Evals []ProcExecEvalSpec `json:"evals"`
+	Exchs []AnyExecExchSpec  `json:"exchs"`
+}
+
+// GetDecl returns the value of Decl.
+func (s *ProcExecDriveExecReq) GetDecl() OptAnyExecDeclSpec {
+	return s.Decl
+}
+
+// GetEvals returns the value of Evals.
+func (s *ProcExecDriveExecReq) GetEvals() []ProcExecEvalSpec {
+	return s.Evals
+}
+
+// GetExchs returns the value of Exchs.
+func (s *ProcExecDriveExecReq) GetExchs() []AnyExecExchSpec {
+	return s.Exchs
+}
+
+// SetDecl sets the value of Decl.
+func (s *ProcExecDriveExecReq) SetDecl(val OptAnyExecDeclSpec) {
+	s.Decl = val
+}
+
+// SetEvals sets the value of Evals.
+func (s *ProcExecDriveExecReq) SetEvals(val []ProcExecEvalSpec) {
+	s.Evals = val
+}
+
+// SetExchs sets the value of Exchs.
+func (s *ProcExecDriveExecReq) SetExchs(val []AnyExecExchSpec) {
+	s.Exchs = val
+}
+
+// Result of creating or driving an Execution.
+// Ref: #/components/schemas/Proc.Exec.DriveExecRes
+type ProcExecDriveExecRes struct {
+	ExecPtr AnyExecRootPtr `json:"exec_ptr"`
+	EvalIds []AnyIdentity  `json:"eval_ids"`
+}
+
+// GetExecPtr returns the value of ExecPtr.
+func (s *ProcExecDriveExecRes) GetExecPtr() AnyExecRootPtr {
+	return s.ExecPtr
+}
+
+// GetEvalIds returns the value of EvalIds.
+func (s *ProcExecDriveExecRes) GetEvalIds() []AnyIdentity {
+	return s.EvalIds
+}
+
+// SetExecPtr sets the value of ExecPtr.
+func (s *ProcExecDriveExecRes) SetExecPtr(val AnyExecRootPtr) {
+	s.ExecPtr = val
+}
+
+// SetEvalIds sets the value of EvalIds.
+func (s *ProcExecDriveExecRes) SetEvalIds(val []AnyIdentity) {
+	s.EvalIds = val
+}
+
+// Initialize or append a Step to one Evaluation.
+// Ref: #/components/schemas/Proc.Exec.EvalSpec
+type ProcExecEvalSpec struct {
+	EvalID   AnyIdentity         `json:"eval_id"`
+	InitSpec OptProcExecInitSpec `json:"init_spec"`
+	Step     *ProcExecStepSpec   `json:"step"`
+}
+
+// GetEvalID returns the value of EvalID.
+func (s *ProcExecEvalSpec) GetEvalID() AnyIdentity {
+	return s.EvalID
+}
+
+// GetInitSpec returns the value of InitSpec.
+func (s *ProcExecEvalSpec) GetInitSpec() OptProcExecInitSpec {
+	return s.InitSpec
+}
+
+// GetStep returns the value of Step.
+func (s *ProcExecEvalSpec) GetStep() *ProcExecStepSpec {
+	return s.Step
+}
+
+// SetEvalID sets the value of EvalID.
+func (s *ProcExecEvalSpec) SetEvalID(val AnyIdentity) {
+	s.EvalID = val
+}
+
+// SetInitSpec sets the value of InitSpec.
+func (s *ProcExecEvalSpec) SetInitSpec(val OptProcExecInitSpec) {
+	s.InitSpec = val
+}
+
+// SetStep sets the value of Step.
+func (s *ProcExecEvalSpec) SetStep(val *ProcExecStepSpec) {
+	s.Step = val
+}
+
 // Execution aggregate snapshot.
 // Ref: #/components/schemas/Proc.Exec.ExecSnap
 type ProcExecExecSnap struct {
@@ -4430,20 +4990,74 @@ func (s *ProcExecExecSnap) SetExecPtr(val AnyExecRootPtr) {
 	s.ExecPtr = val
 }
 
+// Initialize an Evaluation from a Term and its Exchange references.
+// Ref: #/components/schemas/Proc.Exec.InitSpec
+type ProcExecInitSpec struct {
+	TermQn   AnyUniqsym   `json:"term_qn"`
+	LiabName AnySymbol    `json:"liab_name"`
+	AssetQns []AnyUniqsym `json:"asset_qns"`
+}
+
+// GetTermQn returns the value of TermQn.
+func (s *ProcExecInitSpec) GetTermQn() AnyUniqsym {
+	return s.TermQn
+}
+
+// GetLiabName returns the value of LiabName.
+func (s *ProcExecInitSpec) GetLiabName() AnySymbol {
+	return s.LiabName
+}
+
+// GetAssetQns returns the value of AssetQns.
+func (s *ProcExecInitSpec) GetAssetQns() []AnyUniqsym {
+	return s.AssetQns
+}
+
+// SetTermQn sets the value of TermQn.
+func (s *ProcExecInitSpec) SetTermQn(val AnyUniqsym) {
+	s.TermQn = val
+}
+
+// SetLiabName sets the value of LiabName.
+func (s *ProcExecInitSpec) SetLiabName(val AnySymbol) {
+	s.LiabName = val
+}
+
+// SetAssetQns sets the value of AssetQns.
+func (s *ProcExecInitSpec) SetAssetQns(val []AnyUniqsym) {
+	s.AssetQns = val
+}
+
 // A process execution step carries an execution-scoped expression.
-// Ref: #/components/schemas/Proc.Exec.StepSpec
-type ProcExecStepSpec struct {
+// Ref: #/components/schemas/Proc.Exec.OldStepSpec
+type ProcExecOldStepSpec struct {
 	ProcExpr *ProcExecTermExprSpec `json:"proc_expr"`
 }
 
 // GetProcExpr returns the value of ProcExpr.
-func (s *ProcExecStepSpec) GetProcExpr() *ProcExecTermExprSpec {
+func (s *ProcExecOldStepSpec) GetProcExpr() *ProcExecTermExprSpec {
 	return s.ProcExpr
 }
 
 // SetProcExpr sets the value of ProcExpr.
-func (s *ProcExecStepSpec) SetProcExpr(val *ProcExecTermExprSpec) {
+func (s *ProcExecOldStepSpec) SetProcExpr(val *ProcExecTermExprSpec) {
 	s.ProcExpr = val
+}
+
+// Append a Process execution expression to an Evaluation.
+// Ref: #/components/schemas/Proc.Exec.StepSpec
+type ProcExecStepSpec struct {
+	ActExpr ProcDescTermExprSpec `json:"act_expr"`
+}
+
+// GetActExpr returns the value of ActExpr.
+func (s *ProcExecStepSpec) GetActExpr() ProcDescTermExprSpec {
+	return s.ActExpr
+}
+
+// SetActExpr sets the value of ActExpr.
+func (s *ProcExecStepSpec) SetActExpr(val ProcDescTermExprSpec) {
+	s.ActExpr = val
 }
 
 // Ref: #/components/schemas/Proc.Exec.Term.CallSpec

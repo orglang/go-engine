@@ -22,12 +22,21 @@ func (UnimplementedHandler) CreateDescription(ctx context.Context, req CreateDes
 	return ht.ErrNotImplemented
 }
 
+// CreatePoolEvaluation implements createPoolEvaluation operation.
+//
+// Create one Evaluation using the legacy single-Evaluation contract.
+//
+// POST /api/v1/pools/evaluations
+func (UnimplementedHandler) CreatePoolEvaluation(ctx context.Context, req *AnyEvalSpec) (r *AnyExecEvalPtr, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CreatePoolExecution implements createPoolExecution operation.
 //
-// Create a pool execution and return its identity.
+// Create an Execution and apply its initial aggregate mutation.
 //
 // POST /api/v1/pools/executions
-func (UnimplementedHandler) CreatePoolExecution(ctx context.Context, req *AnyEvalSpec) (r *AnyExecEvalPtr, _ error) {
+func (UnimplementedHandler) CreatePoolExecution(ctx context.Context, req *PoolExecDriveExecReq) (r *PoolExecDriveExecRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -67,6 +76,15 @@ func (UnimplementedHandler) CreatePoolTypeDefinition(ctx context.Context, req *C
 	return r, ht.ErrNotImplemented
 }
 
+// CreateProcessExecution implements createProcessExecution operation.
+//
+// Create an Execution; the adapter invokes DriveExec with a zero RootPtr.
+//
+// POST /api/v1/processes/executions
+func (UnimplementedHandler) CreateProcessExecution(ctx context.Context, req *ProcExecDriveExecReq) (r *ProcExecDriveExecRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CreateProcessTermDeclaration implements createProcessTermDeclaration operation.
 //
 // Add a Term Declaration to an existing Proc Description using its expected revision.
@@ -100,6 +118,24 @@ func (UnimplementedHandler) CreateProcessTypeDeclaration(ctx context.Context, re
 //
 // POST /api/v1/procs/descriptions/{descId}/type-definitions
 func (UnimplementedHandler) CreateProcessTypeDefinition(ctx context.Context, req *CreateProcTypeDefReq, params CreateProcessTypeDefinitionParams) (r *CreateProcTypeDefResp, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DrivePoolExecution implements drivePoolExecution operation.
+//
+// Apply an aggregate mutation using the expected Execution revision.
+//
+// POST /api/v1/pools/executions/{id}
+func (UnimplementedHandler) DrivePoolExecution(ctx context.Context, req *PoolExecDriveExecReq, params DrivePoolExecutionParams) (r *PoolExecDriveExecRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DriveProcessExecution implements driveProcessExecution operation.
+//
+// Drive an existing Execution; the adapter builds RootPtr from id and expected rn.
+//
+// POST /api/v1/processes/executions/{id}
+func (UnimplementedHandler) DriveProcessExecution(ctx context.Context, req *ProcExecDriveExecReq, params DriveProcessExecutionParams) (r *ProcExecDriveExecRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -266,7 +302,7 @@ func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req
 // Spawn a child execution from a pool execution and return its identity.
 //
 // POST /api/v1/pools/executions/spawns
-func (UnimplementedHandler) SpawnPoolExecution(ctx context.Context, req *PoolExecStepSpec) (r *AnyExecEvalPtr, _ error) {
+func (UnimplementedHandler) SpawnPoolExecution(ctx context.Context, req *PoolExecOldStepSpec) (r *AnyExecEvalPtr, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -275,15 +311,15 @@ func (UnimplementedHandler) SpawnPoolExecution(ctx context.Context, req *PoolExe
 // Apply a batch of steps to pool executions.
 //
 // POST /api/v1/pools/executions/steps
-func (UnimplementedHandler) StepPoolExecution(ctx context.Context, req *PoolExecStepSpec) error {
+func (UnimplementedHandler) StepPoolExecution(ctx context.Context, req *PoolExecOldStepSpec) error {
 	return ht.ErrNotImplemented
 }
 
 // StepProcessExecution implements stepProcessExecution operation.
 //
-// Apply one step to a process execution.
+// Apply one legacy step to a process execution.
 //
 // POST /api/v1/processes/executions/{id}/steps
-func (UnimplementedHandler) StepProcessExecution(ctx context.Context, req *ProcExecStepSpec, params StepProcessExecutionParams) error {
+func (UnimplementedHandler) StepProcessExecution(ctx context.Context, req *ProcExecOldStepSpec, params StepProcessExecutionParams) error {
 	return ht.ErrNotImplemented
 }

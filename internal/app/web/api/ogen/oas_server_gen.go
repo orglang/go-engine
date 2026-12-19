@@ -17,12 +17,18 @@ type Handler interface {
 //
 // x-ogen-operation-group: Pool
 type PoolHandler interface {
+	// CreatePoolEvaluation implements createPoolEvaluation operation.
+	//
+	// Create one Evaluation using the legacy single-Evaluation contract.
+	//
+	// POST /api/v1/pools/evaluations
+	CreatePoolEvaluation(ctx context.Context, req *AnyEvalSpec) (*AnyExecEvalPtr, error)
 	// CreatePoolExecution implements createPoolExecution operation.
 	//
-	// Create a pool execution and return its identity.
+	// Create an Execution and apply its initial aggregate mutation.
 	//
 	// POST /api/v1/pools/executions
-	CreatePoolExecution(ctx context.Context, req *AnyEvalSpec) (*AnyExecEvalPtr, error)
+	CreatePoolExecution(ctx context.Context, req *PoolExecDriveExecReq) (*PoolExecDriveExecRes, error)
 	// CreatePoolTermDeclaration implements createPoolTermDeclaration operation.
 	//
 	// Add a Term Declaration to an existing Pool Description using its expected revision.
@@ -47,6 +53,12 @@ type PoolHandler interface {
 	//
 	// POST /api/v1/pools/descriptions/{descId}/type-definitions
 	CreatePoolTypeDefinition(ctx context.Context, req *CreatePoolTypeDefReq, params CreatePoolTypeDefinitionParams) (*CreatePoolTypeDefResp, error)
+	// DrivePoolExecution implements drivePoolExecution operation.
+	//
+	// Apply an aggregate mutation using the expected Execution revision.
+	//
+	// POST /api/v1/pools/executions/{id}
+	DrivePoolExecution(ctx context.Context, req *PoolExecDriveExecReq, params DrivePoolExecutionParams) (*PoolExecDriveExecRes, error)
 	// EditPoolDescription implements editPoolDescription operation.
 	//
 	// Atomically edit a Pool Description aggregate using its expected revision.
@@ -98,19 +110,25 @@ type PoolHandler interface {
 	// Spawn a child execution from a pool execution and return its identity.
 	//
 	// POST /api/v1/pools/executions/spawns
-	SpawnPoolExecution(ctx context.Context, req *PoolExecStepSpec) (*AnyExecEvalPtr, error)
+	SpawnPoolExecution(ctx context.Context, req *PoolExecOldStepSpec) (*AnyExecEvalPtr, error)
 	// StepPoolExecution implements stepPoolExecution operation.
 	//
 	// Apply a batch of steps to pool executions.
 	//
 	// POST /api/v1/pools/executions/steps
-	StepPoolExecution(ctx context.Context, req *PoolExecStepSpec) error
+	StepPoolExecution(ctx context.Context, req *PoolExecOldStepSpec) error
 }
 
 // ProcessHandler handles operations described by OpenAPI v3 specification.
 //
 // x-ogen-operation-group: Process
 type ProcessHandler interface {
+	// CreateProcessExecution implements createProcessExecution operation.
+	//
+	// Create an Execution; the adapter invokes DriveExec with a zero RootPtr.
+	//
+	// POST /api/v1/processes/executions
+	CreateProcessExecution(ctx context.Context, req *ProcExecDriveExecReq) (*ProcExecDriveExecRes, error)
 	// CreateProcessTermDeclaration implements createProcessTermDeclaration operation.
 	//
 	// Add a Term Declaration to an existing Proc Description using its expected revision.
@@ -135,6 +153,12 @@ type ProcessHandler interface {
 	//
 	// POST /api/v1/procs/descriptions/{descId}/type-definitions
 	CreateProcessTypeDefinition(ctx context.Context, req *CreateProcTypeDefReq, params CreateProcessTypeDefinitionParams) (*CreateProcTypeDefResp, error)
+	// DriveProcessExecution implements driveProcessExecution operation.
+	//
+	// Drive an existing Execution; the adapter builds RootPtr from id and expected rn.
+	//
+	// POST /api/v1/processes/executions/{id}
+	DriveProcessExecution(ctx context.Context, req *ProcExecDriveExecReq, params DriveProcessExecutionParams) (*ProcExecDriveExecRes, error)
 	// EditProcDescription implements editProcDescription operation.
 	//
 	// Atomically edit a Proc Description aggregate using its expected revision.
@@ -195,10 +219,10 @@ type ProcessHandler interface {
 	ModifyProcessTypeDefinition(ctx context.Context, req *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ModifyProcTypeDefResp, error)
 	// StepProcessExecution implements stepProcessExecution operation.
 	//
-	// Apply one step to a process execution.
+	// Apply one legacy step to a process execution.
 	//
 	// POST /api/v1/processes/executions/{id}/steps
-	StepProcessExecution(ctx context.Context, req *ProcExecStepSpec, params StepProcessExecutionParams) error
+	StepProcessExecution(ctx context.Context, req *ProcExecOldStepSpec, params StepProcessExecutionParams) error
 }
 
 // ProgramHandler handles operations described by OpenAPI v3 specification.

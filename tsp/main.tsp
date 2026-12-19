@@ -26,6 +26,7 @@ import "./models/proc/exec/term/expr.tsp";
 import "./models/proc/term/decl.tsp";
 import "./models/proc/exec/root.tsp";
 import "./models/proc/exec/step.tsp";
+import "./models/proc/exec/drive.tsp";
 import "./models/pool/desc/type/expr.tsp";
 import "./models/pool/type/decl.tsp";
 import "./models/pool/type.tsp";
@@ -37,6 +38,7 @@ import "./models/pool/exec/term/expr.tsp";
 import "./models/pool/term/decl.tsp";
 import "./models/pool/exec/root.tsp";
 import "./models/pool/exec/step.tsp";
+import "./models/pool/exec/drive.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
@@ -219,13 +221,30 @@ op getProcessExecution(
   @path id: Any.Identity,
   @query rn?: Any.Revnum,
 ): Ok<Proc.Exec.ExecSnap>;
-/** Apply one step to a process execution. */
+/** Create an Execution; the adapter invokes DriveExec with a zero RootPtr. */
+@post
+@route("/processes/executions")
+@extension("x-ogen-operation-group", "Process")
+op createProcessExecution(
+  @body request: Proc.Exec.DriveExecReq,
+): Ok<Proc.Exec.DriveExecRes>;
+/** Drive an existing Execution; the adapter builds RootPtr from id and expected rn. */
+@post
+@route("/processes/executions/{id}")
+@extension("x-ogen-operation-group", "Process")
+op driveProcessExecution(
+  @path id: Any.Identity,
+  @query rn: Any.Revnum,
+  @body request: Proc.Exec.DriveExecReq,
+): Ok<Proc.Exec.DriveExecRes>;
+
+/** Apply one legacy step to a process execution. */
 @post
 @route("/processes/executions/{id}/steps")
 @extension("x-ogen-operation-group", "Process")
 op stepProcessExecution(
   @path id: Any.Identity,
-  @body spec: Proc.Exec.StepSpec,
+  @body spec: Proc.Exec.OldStepSpec,
 ): OkNoBody;
 
 // Process Descriptions
@@ -346,20 +365,36 @@ op extendPoolDefinition(
 @route("/pools/{id}/executions")
 @extension("x-ogen-operation-group", "Pool")
 op listPoolExecutions(@path id: Any.Identity): Ok<Any.Exec.EvalPtr[]>;
-/** Create a pool execution and return its identity. */
+/** Create one Evaluation using the legacy single-Evaluation contract. */
+@post
+@route("/pools/evaluations")
+@extension("x-ogen-operation-group", "Pool")
+op createPoolEvaluation(@body spec: Any.EvalSpec): Created<Any.Exec.EvalPtr>;
+/** Create an Execution and apply its initial aggregate mutation. */
 @post
 @route("/pools/executions")
 @extension("x-ogen-operation-group", "Pool")
-op createPoolExecution(@body spec: Any.EvalSpec): Created<Any.Exec.EvalPtr>;
+op createPoolExecution(
+  @body request: Pool.Exec.DriveExecReq,
+): Ok<Pool.Exec.DriveExecRes>;
+/** Apply an aggregate mutation using the expected Execution revision. */
+@post
+@route("/pools/executions/{id}")
+@extension("x-ogen-operation-group", "Pool")
+op drivePoolExecution(
+  @path id: Any.Identity,
+  @query rn: Any.Revnum,
+  @body request: Pool.Exec.DriveExecReq,
+): Ok<Pool.Exec.DriveExecRes>;
 /** Apply a batch of steps to pool executions. */
 @post
 @route("/pools/executions/steps")
 @extension("x-ogen-operation-group", "Pool")
-op stepPoolExecution(@body spec: Pool.Exec.StepSpec): NoContent;
+op stepPoolExecution(@body spec: Pool.Exec.OldStepSpec): NoContent;
 /** Spawn a child execution from a pool execution and return its identity. */
 @post
 @route("/pools/executions/spawns")
 @extension("x-ogen-operation-group", "Pool")
 op spawnPoolExecution(
-  @body spec: Pool.Exec.StepSpec,
+  @body spec: Pool.Exec.OldStepSpec,
 ): Created<Any.Exec.EvalPtr>;

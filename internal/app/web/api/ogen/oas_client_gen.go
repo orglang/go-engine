@@ -37,12 +37,18 @@ type Invoker interface {
 //
 // x-gen-operation-group: Pool
 type PoolInvoker interface {
+	// CreatePoolEvaluation invokes createPoolEvaluation operation.
+	//
+	// Create one Evaluation using the legacy single-Evaluation contract.
+	//
+	// POST /api/v1/pools/evaluations
+	CreatePoolEvaluation(ctx context.Context, request *AnyEvalSpec) (*AnyExecEvalPtr, error)
 	// CreatePoolExecution invokes createPoolExecution operation.
 	//
-	// Create a pool execution and return its identity.
+	// Create an Execution and apply its initial aggregate mutation.
 	//
 	// POST /api/v1/pools/executions
-	CreatePoolExecution(ctx context.Context, request *AnyEvalSpec) (*AnyExecEvalPtr, error)
+	CreatePoolExecution(ctx context.Context, request *PoolExecDriveExecReq) (*PoolExecDriveExecRes, error)
 	// CreatePoolTermDeclaration invokes createPoolTermDeclaration operation.
 	//
 	// Add a Term Declaration to an existing Pool Description using its expected revision.
@@ -67,6 +73,12 @@ type PoolInvoker interface {
 	//
 	// POST /api/v1/pools/descriptions/{descId}/type-definitions
 	CreatePoolTypeDefinition(ctx context.Context, request *CreatePoolTypeDefReq, params CreatePoolTypeDefinitionParams) (*CreatePoolTypeDefResp, error)
+	// DrivePoolExecution invokes drivePoolExecution operation.
+	//
+	// Apply an aggregate mutation using the expected Execution revision.
+	//
+	// POST /api/v1/pools/executions/{id}
+	DrivePoolExecution(ctx context.Context, request *PoolExecDriveExecReq, params DrivePoolExecutionParams) (*PoolExecDriveExecRes, error)
 	// EditPoolDescription invokes editPoolDescription operation.
 	//
 	// Atomically edit a Pool Description aggregate using its expected revision.
@@ -118,19 +130,25 @@ type PoolInvoker interface {
 	// Spawn a child execution from a pool execution and return its identity.
 	//
 	// POST /api/v1/pools/executions/spawns
-	SpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (*AnyExecEvalPtr, error)
+	SpawnPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) (*AnyExecEvalPtr, error)
 	// StepPoolExecution invokes stepPoolExecution operation.
 	//
 	// Apply a batch of steps to pool executions.
 	//
 	// POST /api/v1/pools/executions/steps
-	StepPoolExecution(ctx context.Context, request *PoolExecStepSpec) error
+	StepPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) error
 }
 
 // ProcessInvoker invokes operations described by OpenAPI v3 specification.
 //
 // x-gen-operation-group: Process
 type ProcessInvoker interface {
+	// CreateProcessExecution invokes createProcessExecution operation.
+	//
+	// Create an Execution; the adapter invokes DriveExec with a zero RootPtr.
+	//
+	// POST /api/v1/processes/executions
+	CreateProcessExecution(ctx context.Context, request *ProcExecDriveExecReq) (*ProcExecDriveExecRes, error)
 	// CreateProcessTermDeclaration invokes createProcessTermDeclaration operation.
 	//
 	// Add a Term Declaration to an existing Proc Description using its expected revision.
@@ -155,6 +173,12 @@ type ProcessInvoker interface {
 	//
 	// POST /api/v1/procs/descriptions/{descId}/type-definitions
 	CreateProcessTypeDefinition(ctx context.Context, request *CreateProcTypeDefReq, params CreateProcessTypeDefinitionParams) (*CreateProcTypeDefResp, error)
+	// DriveProcessExecution invokes driveProcessExecution operation.
+	//
+	// Drive an existing Execution; the adapter builds RootPtr from id and expected rn.
+	//
+	// POST /api/v1/processes/executions/{id}
+	DriveProcessExecution(ctx context.Context, request *ProcExecDriveExecReq, params DriveProcessExecutionParams) (*ProcExecDriveExecRes, error)
 	// EditProcDescription invokes editProcDescription operation.
 	//
 	// Atomically edit a Proc Description aggregate using its expected revision.
@@ -215,10 +239,10 @@ type ProcessInvoker interface {
 	ModifyProcessTypeDefinition(ctx context.Context, request *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (*ModifyProcTypeDefResp, error)
 	// StepProcessExecution invokes stepProcessExecution operation.
 	//
-	// Apply one step to a process execution.
+	// Apply one legacy step to a process execution.
 	//
 	// POST /api/v1/processes/executions/{id}/steps
-	StepProcessExecution(ctx context.Context, request *ProcExecStepSpec, params StepProcessExecutionParams) error
+	StepProcessExecution(ctx context.Context, request *ProcExecOldStepSpec, params StepProcessExecutionParams) error
 }
 
 // ProgramInvoker invokes operations described by OpenAPI v3 specification.
@@ -355,17 +379,100 @@ func (c *Client) sendCreateDescription(ctx context.Context, request CreateDescri
 	return result, nil
 }
 
+// CreatePoolEvaluation invokes createPoolEvaluation operation.
+//
+// Create one Evaluation using the legacy single-Evaluation contract.
+//
+// POST /api/v1/pools/evaluations
+func (c *Client) CreatePoolEvaluation(ctx context.Context, request *AnyEvalSpec) (*AnyExecEvalPtr, error) {
+	res, err := c.sendCreatePoolEvaluation(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCreatePoolEvaluation(ctx context.Context, request *AnyEvalSpec) (res *AnyExecEvalPtr, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("createPoolEvaluation"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/api/v1/pools/evaluations"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CreatePoolEvaluationOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/api/v1/pools/evaluations"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreatePoolEvaluationRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCreatePoolEvaluationResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // CreatePoolExecution invokes createPoolExecution operation.
 //
-// Create a pool execution and return its identity.
+// Create an Execution and apply its initial aggregate mutation.
 //
 // POST /api/v1/pools/executions
-func (c *Client) CreatePoolExecution(ctx context.Context, request *AnyEvalSpec) (*AnyExecEvalPtr, error) {
+func (c *Client) CreatePoolExecution(ctx context.Context, request *PoolExecDriveExecReq) (*PoolExecDriveExecRes, error) {
 	res, err := c.sendCreatePoolExecution(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendCreatePoolExecution(ctx context.Context, request *AnyEvalSpec) (res *AnyExecEvalPtr, err error) {
+func (c *Client) sendCreatePoolExecution(ctx context.Context, request *PoolExecDriveExecReq) (res *PoolExecDriveExecRes, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createPoolExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -942,6 +1049,89 @@ func (c *Client) sendCreatePoolTypeDefinition(ctx context.Context, request *Crea
 	return result, nil
 }
 
+// CreateProcessExecution invokes createProcessExecution operation.
+//
+// Create an Execution; the adapter invokes DriveExec with a zero RootPtr.
+//
+// POST /api/v1/processes/executions
+func (c *Client) CreateProcessExecution(ctx context.Context, request *ProcExecDriveExecReq) (*ProcExecDriveExecRes, error) {
+	res, err := c.sendCreateProcessExecution(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCreateProcessExecution(ctx context.Context, request *ProcExecDriveExecReq) (res *ProcExecDriveExecRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("createProcessExecution"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/api/v1/processes/executions"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CreateProcessExecutionOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/api/v1/processes/executions"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreateProcessExecutionRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCreateProcessExecutionResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // CreateProcessTermDeclaration invokes createProcessTermDeclaration operation.
 //
 // Add a Term Declaration to an existing Proc Description using its expected revision.
@@ -1439,6 +1629,256 @@ func (c *Client) sendCreateProcessTypeDefinition(ctx context.Context, request *C
 
 	stage = "DecodeResponse"
 	result, err := decodeCreateProcessTypeDefinitionResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DrivePoolExecution invokes drivePoolExecution operation.
+//
+// Apply an aggregate mutation using the expected Execution revision.
+//
+// POST /api/v1/pools/executions/{id}
+func (c *Client) DrivePoolExecution(ctx context.Context, request *PoolExecDriveExecReq, params DrivePoolExecutionParams) (*PoolExecDriveExecRes, error) {
+	res, err := c.sendDrivePoolExecution(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendDrivePoolExecution(ctx context.Context, request *PoolExecDriveExecReq, params DrivePoolExecutionParams) (res *PoolExecDriveExecRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("drivePoolExecution"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/api/v1/pools/executions/{id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DrivePoolExecutionOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/api/v1/pools/executions/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			if unwrapped := string(params.ID); true {
+				return e.EncodeValue(conv.StringToString(unwrapped))
+			}
+			return nil
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "rn" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "rn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if unwrapped := int64(params.Rn); true {
+				return e.EncodeValue(conv.Int64ToString(unwrapped))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDrivePoolExecutionRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDrivePoolExecutionResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DriveProcessExecution invokes driveProcessExecution operation.
+//
+// Drive an existing Execution; the adapter builds RootPtr from id and expected rn.
+//
+// POST /api/v1/processes/executions/{id}
+func (c *Client) DriveProcessExecution(ctx context.Context, request *ProcExecDriveExecReq, params DriveProcessExecutionParams) (*ProcExecDriveExecRes, error) {
+	res, err := c.sendDriveProcessExecution(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendDriveProcessExecution(ctx context.Context, request *ProcExecDriveExecReq, params DriveProcessExecutionParams) (res *ProcExecDriveExecRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("driveProcessExecution"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/api/v1/processes/executions/{id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DriveProcessExecutionOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/api/v1/processes/executions/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			if unwrapped := string(params.ID); true {
+				return e.EncodeValue(conv.StringToString(unwrapped))
+			}
+			return nil
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "rn" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "rn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if unwrapped := int64(params.Rn); true {
+				return e.EncodeValue(conv.Int64ToString(unwrapped))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDriveProcessExecutionRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDriveProcessExecutionResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -3603,12 +4043,12 @@ func (c *Client) sendModifyProcessTypeDefinition(ctx context.Context, request *M
 // Spawn a child execution from a pool execution and return its identity.
 //
 // POST /api/v1/pools/executions/spawns
-func (c *Client) SpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (*AnyExecEvalPtr, error) {
+func (c *Client) SpawnPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) (*AnyExecEvalPtr, error) {
 	res, err := c.sendSpawnPoolExecution(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolExecStepSpec) (res *AnyExecEvalPtr, err error) {
+func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) (res *AnyExecEvalPtr, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("spawnPoolExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -3686,12 +4126,12 @@ func (c *Client) sendSpawnPoolExecution(ctx context.Context, request *PoolExecSt
 // Apply a batch of steps to pool executions.
 //
 // POST /api/v1/pools/executions/steps
-func (c *Client) StepPoolExecution(ctx context.Context, request *PoolExecStepSpec) error {
+func (c *Client) StepPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) error {
 	_, err := c.sendStepPoolExecution(ctx, request)
 	return err
 }
 
-func (c *Client) sendStepPoolExecution(ctx context.Context, request *PoolExecStepSpec) (res *StepPoolExecutionNoContent, err error) {
+func (c *Client) sendStepPoolExecution(ctx context.Context, request *PoolExecOldStepSpec) (res *StepPoolExecutionNoContent, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("stepPoolExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -3766,15 +4206,15 @@ func (c *Client) sendStepPoolExecution(ctx context.Context, request *PoolExecSte
 
 // StepProcessExecution invokes stepProcessExecution operation.
 //
-// Apply one step to a process execution.
+// Apply one legacy step to a process execution.
 //
 // POST /api/v1/processes/executions/{id}/steps
-func (c *Client) StepProcessExecution(ctx context.Context, request *ProcExecStepSpec, params StepProcessExecutionParams) error {
+func (c *Client) StepProcessExecution(ctx context.Context, request *ProcExecOldStepSpec, params StepProcessExecutionParams) error {
 	_, err := c.sendStepProcessExecution(ctx, request, params)
 	return err
 }
 
-func (c *Client) sendStepProcessExecution(ctx context.Context, request *ProcExecStepSpec, params StepProcessExecutionParams) (res *StepProcessExecutionOK, err error) {
+func (c *Client) sendStepProcessExecution(ctx context.Context, request *ProcExecOldStepSpec, params StepProcessExecutionParams) (res *StepProcessExecutionOK, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("stepProcessExecution"),
 		semconv.HTTPRequestMethodKey.String("POST"),

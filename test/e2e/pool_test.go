@@ -173,7 +173,7 @@ func (s *suite) waitClose(t *testing.T) {
 	}
 
 	//nolint:bodyclose // DecodeJSON owns and closes this response body.
-	createdExec, err := s.api.CreatePoolExecution(t.Context(), &ogen.AnyEvalSpec{
+	createdExec, err := s.api.CreatePoolEvaluation(t.Context(), &ogen.AnyEvalSpec{
 		TermQn:  ogen.AnyUniqsym(termQN),
 		LiabVar: ogen.AnyEvalVarSpec{CommPh: ogen.AnySymbol(liabPH), TermQn: ogen.AnyUniqsym(execQN)},
 		AssetVars: []ogen.AnyEvalVarSpec{
@@ -213,7 +213,7 @@ func (s *suite) waitClose(t *testing.T) {
 	var acquireExpr ogen.PoolExecTermExprSpec
 	acquireExpr.SetOneOf(acquireSum)
 
-	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
+	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecOldStepSpec{
 		EvalPtr:  ogen.AnyExecEvalPtr{EvalID: gotExec.EvalID, ExecPtr: ogen.AnyExecRootPtr{ExecID: gotExec.ExecPtr.ExecID, ExecRn: gotExec.ExecPtr.ExecRn}},
 		PoolExpr: &acquireExpr,
 	})
@@ -269,7 +269,7 @@ func (s *suite) waitClose(t *testing.T) {
 	var acceptExpr ogen.PoolExecTermExprSpec
 	acceptExpr.SetOneOf(acceptSum)
 
-	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecStepSpec{
+	err = s.api.StepPoolExecution(t.Context(), &ogen.PoolExecOldStepSpec{
 		EvalPtr:  *currentEvalPtr,
 		PoolExpr: &acceptExpr,
 	})

@@ -14,7 +14,7 @@ import (
 	procexeceval "orglang/go-engine/internal/proc/execeval/core"
 )
 
-func (s *service) Spawn(ctx context.Context, spec StepSpec) (_ execroot.EvalPtr, err error) {
+func (s *service) Spawn(ctx context.Context, spec OldStepSpec) (_ execroot.EvalPtr, err error) {
 	spawnSpec, ok := spec.PoolExpr.(SpawnSpec2)
 	if !ok {
 		return execroot.EvalPtr{}, fmt.Errorf("spawn expression has unexpected type %T", spec.PoolExpr)

@@ -24,29 +24,29 @@ func init() {
 	}
 }
 func init() {
-	OgenEvalSpecToCore = func(source ogen.AnyEvalSpec) (core1.EvalSpec, error) {
-		var coreEvalSpec core1.EvalSpec
+	OgenEvalSpecToCore = func(source ogen.AnyEvalSpec) (core1.OldEvalSpec, error) {
+		var coreOldEvalSpec core1.OldEvalSpec
 		uniqsymADT, err := OgenUniqsymToCore(source.TermQn)
 		if err != nil {
-			return coreEvalSpec, err
+			return coreOldEvalSpec, err
 		}
-		coreEvalSpec.TermQN = uniqsymADT
+		coreOldEvalSpec.TermQN = uniqsymADT
 		coreVarSpec, err := OgenEvalVarToCore(source.LiabVar)
 		if err != nil {
-			return coreEvalSpec, err
+			return coreOldEvalSpec, err
 		}
-		coreEvalSpec.LiabVar = coreVarSpec
+		coreOldEvalSpec.LiabVar = coreVarSpec
 		if source.AssetVars != nil {
-			coreEvalSpec.AssetVars = make([]core.VarSpec, len(source.AssetVars))
+			coreOldEvalSpec.AssetVars = make([]core.VarSpec, len(source.AssetVars))
 			for i := 0; i < len(source.AssetVars); i++ {
 				coreVarSpec2, err := OgenEvalVarToCore(source.AssetVars[i])
 				if err != nil {
-					return coreEvalSpec, err
+					return coreOldEvalSpec, err
 				}
-				coreEvalSpec.AssetVars[i] = coreVarSpec2
+				coreOldEvalSpec.AssetVars[i] = coreVarSpec2
 			}
 		}
-		return coreEvalSpec, nil
+		return coreOldEvalSpec, nil
 	}
 }
 func init() {

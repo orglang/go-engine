@@ -21,7 +21,7 @@ type processExecAPIStub struct {
 	listCalls int
 }
 
-func (s *processExecAPIStub) Take(context.Context, execeval.StepSpec) error { return nil }
+func (s *processExecAPIStub) Take(context.Context, execeval.OldStepSpec) error { return nil }
 
 func (s *processExecAPIStub) ListExecutions(context.Context, identity.ADT) ([]execroot.RootPtr, error) {
 	s.listCalls++

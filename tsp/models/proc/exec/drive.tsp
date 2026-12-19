@@ -4,7 +4,7 @@ import "../../any/identifiers.tsp";
 
 namespace OrgLang.Proc.Exec;
 
-/** Aggregate mutation request for creating or driving an Execution. */
+/** Aggregate mutation request; the target Execution is supplied by the route, never the body. */
 model DriveExecReq {
   decl?: Any.Exec.DeclSpec;
   evals?: EvalSpec[];

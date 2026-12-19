@@ -91,7 +91,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 			providerEvalPtr = execroot.EvalPtr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr}
 		} else {
 			commID = assetExec.LiabVar.GetCommID()
-			providerEvalPtr = evalptr.Ptr{EvalID: assetExec.LiabVar.GetEvalID(), RootPtr: assetExec.ExecPtr}
+			providerEvalPtr = execroot.EvalPtr{EvalID: assetExec.LiabVar.GetEvalID(), RootPtr: assetExec.ExecPtr}
 			chnlID = assetExec.LiabVar.GetChnlID()
 			exprCK = assetExec.LiabVar.GetExprCK()
 		}
@@ -99,7 +99,7 @@ func (s *service) Run(ctx context.Context, spec EvalSpec) (_ EvalPtr, err error)
 			newConns = append(newConns, execcomm.CommRec{
 				CommID:          commID,
 				ProviderEvalPtr: providerEvalPtr,
-				ClientEvalPtr:   evalptr.Ptr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr},
+				ClientEvalPtr:   execroot.EvalPtr{EvalID: newEval.EvalPtr.EvalID, RootPtr: newEval.EvalPtr.RootPtr},
 				OffsetNr:        seqnum.Zero,
 			})
 		}

@@ -2,7 +2,9 @@ package adapter
 
 import (
 	"orglang/go-engine/internal/adt/execroot/adapter"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
+	descterm "orglang/go-engine/internal/proc/descterm/core"
 	execeval "orglang/go-engine/internal/proc/execeval/core"
 )
 
@@ -15,4 +17,12 @@ func DataFromMod(source execeval.EvalMod) (EvalMod, error) {
 		ExecPtrs:   execRootPtrs,
 		LinearVars: execvaradapter.DataFromLinearRecs(source.LinearVars),
 	}, nil
+}
+
+func dataToTermPtr(source EvalRec) (descterm.TermPtr, error) {
+	termID, err := identity.ConvertFromString(source.TermID)
+	if err != nil {
+		return descterm.TermPtr{}, err
+	}
+	return descterm.TermPtr{TermID: termID}, nil
 }

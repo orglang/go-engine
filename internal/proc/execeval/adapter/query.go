@@ -32,7 +32,7 @@ JOIN proc_impl_binds AS impl ON impl.impl_qn = term.bind_qn
 JOIN proc_exec_roots AS root ON root.exec_id = impl.impl_id
 WHERE term.bind_id = $1
   AND term.kind = 4
-ORDER BY exec.exec_id
+ORDER BY root.exec_id
 	`
 	insertLinearVar = `
 INSERT INTO proc_linear_vars (eval_id, exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side)

@@ -19,5 +19,4 @@ var (
 	DataFromEvalRec func(execeval.EvalRec) EvalRec
 	// goverter:ignore ExecRN
 	dataToEvalPtr func(EvalRec) (execroot.EvalPtr, error)
-	dataToTermPtr func(EvalRec) (descterm.TermPtr, error)
 )

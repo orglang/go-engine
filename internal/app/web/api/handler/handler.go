@@ -199,7 +199,7 @@ func (h *Handler) EditAgency(ctx context.Context, req *ogenapi.EditAgcyReq, para
 	}
 	return &ogenapi.EditAgcyResp{AgcyPtr: ogenapi.AnyAgcyRootPtr{
 		AgcyID: ogenapi.AnyIdentity(identity.ConvertToString(ptr.AgcyID)),
-		AgcyRN: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.AgcyRN)),
+		AgcyRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.AgcyRN)),
 	}}, nil
 }
 
@@ -222,6 +222,6 @@ func (h *Handler) RetrieveAgency(ctx context.Context, params ogenapi.RetrieveAge
 			AgcyID: ogenapi.AnyIdentity(identity.ConvertToString(rec.AgcyPtr.AgcyID)),
 			AgcyRN: ogenapi.AnyRevnum(seqnum.ConvertToInt(rec.AgcyPtr.AgcyRN)),
 		},
-		AgcySN: ogenapi.AnySymbol(symbol.ConvertToString(rec.AgcySN)),
+		AgcySn: ogenapi.AnySymbol(symbol.ConvertToString(rec.AgcySN)),
 	}}, nil
 }

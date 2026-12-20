@@ -30,7 +30,7 @@ INSERT INTO pool_exec_imps (importer_exec_id, alias_name, importee_exec_id)
 VALUES ($1, $2, $3)
 `
 	selectImportTargetExists = `
-SELECT EXISTS (SELECT 1 FROM pool_exec_roots WHERE exec_id = $1) AS exists
+SELECT EXISTS (SELECT 1 FROM pool_exec_roots WHERE exec_id = $1) AS target_exists
 `
 
 	insertExecEval = `

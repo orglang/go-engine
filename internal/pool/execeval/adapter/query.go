@@ -21,7 +21,7 @@ INSERT INTO pool_exec_evals (eval_id, exec_id, term_id)
 VALUES ($1, $2, $3)
 	`
 	selectSnapByEvalPtr = `
-SELECT eval.eval_id, eval.exec_id, exec_root.exec_rn, eval.liab_mode,
+SELECT eval.eval_id, eval.exec_id, exec_root.exec_rn,
     (SELECT array_agg(row(struct_var.*)) FROM pool_struct_vars AS struct_var
      WHERE struct_var.exec_id = eval.exec_id AND struct_var.eval_id = eval.eval_id) AS struct_vars,
     (SELECT array_agg(row(linear_var.*)) FROM pool_linear_vars AS linear_var

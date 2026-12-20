@@ -49,7 +49,7 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 		AgcySn: ogen.AnySymbol(renamedName),
 	}, ogen.EditAgencyParams{
 		AgcySn: ogen.AnySymbol(name),
-		Rn: ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
+		Rn:     ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
 	})
 	require.NoError(t, err)
 

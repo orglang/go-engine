@@ -13,7 +13,7 @@ import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
 	execvar "orglang/go-engine/internal/adt/execvar/core"
-	"orglang/go-engine/internal/adt/identity/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/lf"

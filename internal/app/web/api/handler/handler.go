@@ -3,7 +3,7 @@ package handler
 import (
 	"context"
 	"errors"
-	identity agcyroot "orglang/go-engine/internal/adt/agcyroot/core"
+	agcyroot "orglang/go-engine/internal/adt/agcyroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
@@ -220,7 +220,7 @@ func (h *Handler) RetrieveAgency(ctx context.Context, params ogenapi.RetrieveAge
 	return &ogenapi.RetrieveAgcyResp{AgcyRec: ogenapi.AnyAgcyRootRec{
 		AgcyPtr: ogenapi.AnyAgcyRootPtr{
 			AgcyID: ogenapi.AnyIdentity(identity.ConvertToString(rec.AgcyPtr.AgcyID)),
-			AgcyRN: ogenapi.AnyRevnum(seqnum.ConvertToInt(rec.AgcyPtr.AgcyRN)),
+			AgcyRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(rec.AgcyPtr.AgcyRN)),
 		},
 		AgcySn: ogenapi.AnySymbol(symbol.ConvertToString(rec.AgcySN)),
 	}}, nil

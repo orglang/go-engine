@@ -68,7 +68,7 @@ func TestDataToExprRecRejectsMissingContinuation(t *testing.T) {
 		States: []exprStateRow{{
 			ExprCK: 1,
 			K:      AcquireKind,
-			Spec: exprStateRowSpec{
+			Spec: ExprStateSpec{
 				CommChnlPH: "request",
 				ContExprCK: 2,
 			},
@@ -87,34 +87,34 @@ func TestDataToExprRecRejectsInvalidTreeStructure(t *testing.T) {
 		{
 			name: "missing root",
 			states: []exprStateRow{
-				{ExprCK: 2, K: ReleaseKind, Spec: exprStateRowSpec{CommChnlPH: "request"}},
+				{ExprCK: 2, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "request"}},
 			},
 		},
 		{
 			name: "duplicate expression",
 			states: []exprStateRow{
-				{ExprCK: 1, K: ReleaseKind, Spec: exprStateRowSpec{CommChnlPH: "request"}},
-				{ExprCK: 1, K: ReleaseKind, Spec: exprStateRowSpec{CommChnlPH: "request"}},
+				{ExprCK: 1, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "request"}},
+				{ExprCK: 1, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "request"}},
 			},
 		},
 		{
 			name: "root has parent",
 			states: []exprStateRow{
-				{ExprCK: 1, SupExprCK: 2, K: ReleaseKind, Spec: exprStateRowSpec{CommChnlPH: "request"}},
+				{ExprCK: 1, SupExprCK: 2, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "request"}},
 			},
 		},
 		{
 			name: "unreachable expression",
 			states: []exprStateRow{
-				{ExprCK: 1, K: ReleaseKind, Spec: exprStateRowSpec{CommChnlPH: "request"}},
-				{ExprCK: 2, K: ReleaseKind, Spec: exprStateRowSpec{CommChnlPH: "worker"}},
+				{ExprCK: 1, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "request"}},
+				{ExprCK: 2, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "worker"}},
 			},
 		},
 		{
 			name: "child has unexpected parent",
 			states: []exprStateRow{
-				{ExprCK: 1, K: AcquireKind, Spec: exprStateRowSpec{CommChnlPH: "request", ContExprCK: 2}},
-				{ExprCK: 2, SupExprCK: 3, K: ReleaseKind, Spec: exprStateRowSpec{CommChnlPH: "worker"}},
+				{ExprCK: 1, K: AcquireKind, Spec: ExprStateSpec{CommChnlPH: "request", ContExprCK: 2}},
+				{ExprCK: 2, SupExprCK: 3, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "worker"}},
 			},
 		},
 		{

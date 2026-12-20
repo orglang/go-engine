@@ -14,15 +14,9 @@ const (
 
 type ExprData struct {
 	ExprCK int64       `db:"expr_ck"`
-	States []ExprState `db:"states"`
+	States []exprStateRow `db:"states"`
 }
 
-type ExprState struct {
-	ExprCK    int64         `db:"expr_ck"`
-	SupExprCK int64         `db:"sup_expr_ck"`
-	K         int16         `db:"kind"`
-	Spec      ExprStateSpec `db:"spec"`
-}
 
 type ExprStateSpec struct {
 	CommChnlPH  string   `json:"comm_chnl_ph,omitempty"`

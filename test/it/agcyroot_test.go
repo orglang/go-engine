@@ -21,7 +21,6 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 
 	name := fmt.Sprintf("agency_%s", xid.New().String())
 
-	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	created, err := client.EditAgency(t.Context(), &ogen.EditAgcyReq{
 		AgcySn: ogen.AnySymbol(name),
 	}, ogen.EditAgencyParams{AgcySn: ogen.AnySymbol(name)})
@@ -33,7 +32,6 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 	require.Equal(t, int64(1), createdResp.AgcyPtr.AgcyRN)
 
 	// A case-insensitive lookup preserves the original display spelling.
-	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	retrieved, err := client.RetrieveAgency(t.Context(), ogen.RetrieveAgencyParams{
 		AgcySn: ogen.AnySymbol(strings.ToUpper(name)),
 		Rn:     ogen.AnyRevnum(1),
@@ -47,7 +45,6 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 	require.Equal(t, int64(1), retrievedResp.AgcyRec.AgcyPtr.AgcyRN)
 
 	renamedName := strings.ToUpper(name)
-	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	renamed, err := client.EditAgency(t.Context(), &ogen.EditAgcyReq{
 		AgcySn: ogen.AnySymbol(renamedName),
 	}, ogen.EditAgencyParams{

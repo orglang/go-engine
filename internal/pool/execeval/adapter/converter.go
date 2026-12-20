@@ -10,8 +10,6 @@ import (
 	"orglang/go-engine/internal/adt/uniqsym"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 
-	descterm "orglang/go-engine/internal/pool/descterm/core"
-
 	execeval "orglang/go-engine/internal/pool/execeval/core"
 )
 

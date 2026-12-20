@@ -68,6 +68,7 @@ func (s *service) Run(ctx context.Context, spec OldEvalSpec) (_ execroot.EvalPtr
 		EvalPtr:  newEval.EvalPtr,
 		CommID:   newCommID,
 		ChnlID:   identity.New(),
+		ChnlPH:   spec.LiabVar.ChnlPH,
 		ChnlSide: execvar.LiabSide,
 		ExprCK:   liabExprCK,
 	}

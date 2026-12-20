@@ -57,7 +57,7 @@ func dataToExprRef(dto ExprRef) (desctype.ExprRef, error) {
 }
 
 func dataToExprRec(dto ExprRec) (desctype.ExprRec, error) {
-	states := make(map[int64]State, len(dto.States))
+	states := make(map[int64]exprStateRow, len(dto.States))
 	for _, dto := range dto.States {
 		states[dto.ExprCK] = dto
 	}
@@ -77,7 +77,7 @@ func dataFromExprRec(rec desctype.ExprRec) ExprRec {
 	return *dto
 }
 
-func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error) {
+func statesToExprRec(states map[int64]exprStateRow, st exprStateRow) (desctype.ExprRec, error) {
 	exprCK, err := contkey.ConvertFromInt(st.ExprCK)
 	if err != nil {
 		return nil, err
@@ -160,20 +160,20 @@ func statesFromExprRec(fromID int64, r desctype.ExprRec, dto *ExprRec) int64 {
 	exprCK := contkey.ConvertToInt(r.Key())
 	switch rec := r.(type) {
 	case desctype.OneRec:
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: OneKind, SupExprCK: fromID})
+		dto.States = append(dto.States, exprStateRow{ExprCK: exprCK, K: OneKind, SupExprCK: fromID})
 		return exprCK
 	case desctype.LinkRec:
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: LinkKind, SupExprCK: fromID, Spec: ExprSpec{Link: uniqsym.ConvertToString(rec.TypeQN)}})
+		dto.States = append(dto.States, exprStateRow{ExprCK: exprCK, K: LinkKind, SupExprCK: fromID, Spec: ExprSpec{Link: uniqsym.ConvertToString(rec.TypeQN)}})
 		return exprCK
 	case desctype.TensorRec:
 		val := statesFromExprRec(exprCK, rec.Val, dto)
 		cont := statesFromExprRec(exprCK, rec.Cont, dto)
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: TensorKind, SupExprCK: fromID, Spec: ExprSpec{Tensor: &Prod{ValExprCK: val, ContExprCK: cont}}})
+		dto.States = append(dto.States, exprStateRow{ExprCK: exprCK, K: TensorKind, SupExprCK: fromID, Spec: ExprSpec{Tensor: &Prod{ValExprCK: val, ContExprCK: cont}}})
 		return exprCK
 	case desctype.LolliRec:
 		val := statesFromExprRec(exprCK, rec.Val, dto)
 		cont := statesFromExprRec(exprCK, rec.Cont, dto)
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: LolliKind, SupExprCK: fromID, Spec: ExprSpec{Lolli: &Prod{ValExprCK: val, ContExprCK: cont}}})
+		dto.States = append(dto.States, exprStateRow{ExprCK: exprCK, K: LolliKind, SupExprCK: fromID, Spec: ExprSpec{Lolli: &Prod{ValExprCK: val, ContExprCK: cont}}})
 		return exprCK
 	case desctype.PlusRec:
 		matches := make([]Sum, len(rec.Matches))
@@ -181,7 +181,7 @@ func statesFromExprRec(fromID int64, r desctype.ExprRec, dto *ExprRec) int64 {
 			cont := statesFromExprRec(exprCK, match.ContExpr, dto)
 			matches[i] = Sum{PatExpr: string(match.PatExpr), ContExprCK: cont}
 		}
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: PlusKind, SupExprCK: fromID, Spec: ExprSpec{Plus: matches}})
+		dto.States = append(dto.States, exprStateRow{ExprCK: exprCK, K: PlusKind, SupExprCK: fromID, Spec: ExprSpec{Plus: matches}})
 		return exprCK
 	case desctype.WithRec:
 		matches := make([]Sum, len(rec.Matches))
@@ -189,7 +189,7 @@ func statesFromExprRec(fromID int64, r desctype.ExprRec, dto *ExprRec) int64 {
 			cont := statesFromExprRec(exprCK, match.ContExpr, dto)
 			matches[i] = Sum{PatExpr: string(match.PatExpr), ContExprCK: cont}
 		}
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: WithKind, SupExprCK: fromID, Spec: ExprSpec{With: matches}})
+		dto.States = append(dto.States, exprStateRow{ExprCK: exprCK, K: WithKind, SupExprCK: fromID, Spec: ExprSpec{With: matches}})
 		return exprCK
 	default:
 		panic(desctype.ErrUnexpectedExprRecType(r))

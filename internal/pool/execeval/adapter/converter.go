@@ -17,7 +17,7 @@ func OgenUniqsymToCore(value ogenapi.AnyUniqsym) (uniqsym.ADT, error) {
 	return uniqsym.ConvertFromString(string(value))
 }
 
-func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
+func DataToEvalSnap1(dto evalSnap1Row) (execeval.EvalSnap1, error) {
 	rootPtr, err := execrootadapter.DataToRootPtr(dto.ExecPtr)
 	if err != nil {
 		return execeval.EvalSnap1{}, err
@@ -41,15 +41,15 @@ func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 	return execeval.EvalSnap1{}, fmt.Errorf("expected exactly one liability variable, got struct=%t linear=%t", dto.StructVar != nil, dto.LinearVar != nil)
 }
 
-func DataFromEvalRec(rec execeval.EvalRec) EvalRec {
-	return EvalRec{
+func evalRecToRow(rec execeval.EvalRec) evalRecRow {
+	return evalRecRow{
 		EvalID: identity.ConvertToString(rec.EvalPtr.EvalID),
 		ExecID: identity.ConvertToString(rec.EvalPtr.ExecID),
 		TermID: identity.ConvertToString(rec.TermPtr.TermID),
 	}
 }
 
-func DataToEvalSnap2(dto EvalSnap2) (execeval.EvalSnap2, error) {
+func DataToEvalSnap2(dto evalSnap2Row) (execeval.EvalSnap2, error) {
 	evalID, err := identity.ConvertFromString(dto.EvalID)
 	if err != nil {
 		return execeval.EvalSnap2{}, err
@@ -76,8 +76,8 @@ func DataToEvalSnap2(dto EvalSnap2) (execeval.EvalSnap2, error) {
 	}, nil
 }
 
-func DataFromEvalSnap2(rec execeval.EvalSnap2) EvalSnap2 {
-	return EvalSnap2{
+func evalSnap2ToRow(rec execeval.EvalSnap2) evalSnap2Row {
+	return evalSnap2Row{
 		EvalID:     identity.ConvertToString(rec.EvalPtr.EvalID),
 		ExecID:     identity.ConvertToString(rec.EvalPtr.ExecID),
 		ExecRN:     int64(rec.EvalPtr.ExecRN),

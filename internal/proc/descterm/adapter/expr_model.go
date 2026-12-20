@@ -18,14 +18,8 @@ const (
 )
 
 type ExprData struct {
-	ExprCK int64       `db:"expr_ck"`
-	States []ExprState `db:"states"`
-}
-type ExprState struct {
-	ExprCK    int64         `db:"expr_ck"`
-	SupExprCK int64         `db:"sup_expr_ck"`
-	K         int16         `db:"kind"`
-	Spec      ExprStateSpec `db:"spec"`
+	ExprCK int64          `db:"expr_ck"`
+	States []exprStateRow `db:"states"`
 }
 type MatchData struct {
 	PatExpr    string `json:"pat_expr"`

@@ -50,7 +50,7 @@ func init() {
 	}
 }
 func init() {
-	DataToRootPtrMap = func(source map[uniqsym.ADT]EvalSnap2) (map[uniqsym.ADT]core1.EvalSnap2, error) {
+	DataToRootPtrMap = func(source map[uniqsym.ADT]evalSnap2Row) (map[uniqsym.ADT]core1.EvalSnap2, error) {
 		var mapUniqsymADTCoreEvalSnap2 map[uniqsym.ADT]core1.EvalSnap2
 		if source != nil {
 			mapUniqsymADTCoreEvalSnap2 = make(map[uniqsym.ADT]core1.EvalSnap2, len(source))
@@ -64,7 +64,7 @@ func init() {
 		}
 		return mapUniqsymADTCoreEvalSnap2, nil
 	}
-	DataToSnapMap = func(source map[uniqsym.ADT]EvalSnap1) (map[uniqsym.ADT]core1.EvalSnap1, error) {
+	DataToSnapMap = func(source map[uniqsym.ADT]evalSnap1Row) (map[uniqsym.ADT]core1.EvalSnap1, error) {
 		var mapUniqsymADTCoreEvalSnap1 map[uniqsym.ADT]core1.EvalSnap1
 		if source != nil {
 			mapUniqsymADTCoreEvalSnap1 = make(map[uniqsym.ADT]core1.EvalSnap1, len(source))

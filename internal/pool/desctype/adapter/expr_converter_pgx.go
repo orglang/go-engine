@@ -48,7 +48,7 @@ func dataToExprRef(dto ExprRef) (desctype.ExprRef, error) {
 }
 
 func dataToExprRec(dto ExprRec) (desctype.ExprRec, error) {
-	states := make(map[int64]State, len(dto.States))
+	states := make(map[int64]exprStateRow, len(dto.States))
 	for _, dto := range dto.States {
 		states[dto.ExprCK] = dto
 	}
@@ -71,7 +71,7 @@ func dataFromExprRec(rec desctype.ExprRec) ExprRec {
 	return *dto
 }
 
-func statesToExprRec(states map[int64]State, st State) (desctype.ExprRec, error) {
+func statesToExprRec(states map[int64]exprStateRow, st exprStateRow) (desctype.ExprRec, error) {
 	exprCK, err := contkey.ConvertFromInt(st.ExprCK)
 	if err != nil {
 		return nil, err
@@ -138,25 +138,25 @@ func statesFromExprRec(supExprCK int64, r desctype.ExprRec, dto *ExprRec) int64 
 	exprCK := contkey.ConvertToInt(r.Key())
 	switch rec := r.(type) {
 	case desctype.OneRec:
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: OneKind, SupExprCK: supExprCK})
+		dto.States = append(dto.States, exprStateRow{ExprCK: exprCK, K: OneKind, SupExprCK: supExprCK})
 		return exprCK
 	case desctype.LinkRec:
-		dto.States = append(dto.States, State{ExprCK: exprCK, K: LinkKind, SupExprCK: supExprCK, Spec: ExprSpec{Link: uniqsym.ConvertToString(rec.TypeQN)}})
+		dto.States = append(dto.States, exprStateRow{ExprCK: exprCK, K: LinkKind, SupExprCK: supExprCK, Spec: ExprSpec{Link: uniqsym.ConvertToString(rec.TypeQN)}})
 		return exprCK
 	case desctype.PlusRec:
-		st := State{ExprCK: exprCK, K: PlusKind, SupExprCK: supExprCK, Spec: ExprSpec{Plus: &Sum{ProcQNs: uniqsym.ConvertToStrings(rec.ProcQNs), ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
+		st := exprStateRow{ExprCK: exprCK, K: PlusKind, SupExprCK: supExprCK, Spec: ExprSpec{Plus: &Sum{ProcQNs: uniqsym.ConvertToStrings(rec.ProcQNs), ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
 		dto.States = append(dto.States, st)
 		return exprCK
 	case desctype.WithRec:
-		st := State{ExprCK: exprCK, K: WithKind, SupExprCK: supExprCK, Spec: ExprSpec{With: &Sum{ProcQNs: uniqsym.ConvertToStrings(rec.ProcQNs), ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
+		st := exprStateRow{ExprCK: exprCK, K: WithKind, SupExprCK: supExprCK, Spec: ExprSpec{With: &Sum{ProcQNs: uniqsym.ConvertToStrings(rec.ProcQNs), ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
 		dto.States = append(dto.States, st)
 		return exprCK
 	case desctype.UpRec:
-		st := State{ExprCK: exprCK, K: UpKind, SupExprCK: supExprCK, Spec: ExprSpec{Up: &Shift{ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
+		st := exprStateRow{ExprCK: exprCK, K: UpKind, SupExprCK: supExprCK, Spec: ExprSpec{Up: &Shift{ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
 		dto.States = append(dto.States, st)
 		return exprCK
 	case desctype.DownRec:
-		st := State{ExprCK: exprCK, K: DownKind, SupExprCK: supExprCK, Spec: ExprSpec{Down: &Shift{ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
+		st := exprStateRow{ExprCK: exprCK, K: DownKind, SupExprCK: supExprCK, Spec: ExprSpec{Down: &Shift{ContExprCK: statesFromExprRec(exprCK, rec.ContExpr, dto)}}}
 		dto.States = append(dto.States, st)
 		return exprCK
 	default:

@@ -98,7 +98,7 @@ func (dao *daoPgx) GetSnapByQry(ctx context.Context, conn tx.Conn, qry execcomm.
 	}
 	defer rows.Close()
 
-	snapDTO, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[CommSnap])
+	snapDTO, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[commSnapRow])
 	if err != nil {
 		dao.log.Error("Communication snapshot scan failed", refAttr, slog.Any("error", err))
 		return execcomm.CommSnap{}, err

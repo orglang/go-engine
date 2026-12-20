@@ -86,8 +86,8 @@ func (dao *execRootDaoPgx) ReplaceImports(ctx context.Context, conn tx.Conn, ptr
 		if _, exists := next[alias]; exists {
 			return false, execroot.ErrInvalidImportSpec
 		}
-		var targetExists struct{ Exists bool }
-		if err := conn.Pgx.QueryRow(ctx, selectImportTargetExists, target).Scan(&targetExists.Exists); err != nil {
+		targetExists, err := db.QueryOne[struct{ Exists bool }](ctx, conn, selectImportTargetExists, target)
+		if err != nil {
 			return false, err
 		}
 		if !targetExists.Exists {

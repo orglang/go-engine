@@ -16,9 +16,3 @@ type EvalMod struct {
 	LinearVars []execvaradapter.VarRec
 }
 
-type EvalSnap struct {
-	EvalID     string                  `db:"eval_id"`
-	ExecID     string                  `db:"exec_id"`
-	ExecRN     int64                   `db:"exec_rn"`
-	LinearVars []execvaradapter.VarRec `db:"linear_vars"`
-}

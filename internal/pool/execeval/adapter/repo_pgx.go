@@ -36,7 +36,7 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	dto := DataFromEvalRec(rec)
 	dto.EvalID = rec.EvalPtr.EvalID.String()
 	rootPtrAttr := slog.Any("rootPtr", rec.EvalPtr.RootPtr)
-	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.TermID, dto.LiabMode)
+	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.TermID)
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
 		return err

@@ -180,7 +180,7 @@ func (h *Handler) EditAgency(ctx context.Context, req *ogenapi.EditAgcyReq, para
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	name, err := symbol.ConvertFromString(string(params.AgcySn))
+	name, err := symbol.ConvertFromString(string(params.Sn))
 	if err != nil {
 		return nil, err
 	}
@@ -204,7 +204,7 @@ func (h *Handler) EditAgency(ctx context.Context, req *ogenapi.EditAgcyReq, para
 
 // RetrieveAgency retrieves an Agency using its symbolic name and expected revision.
 func (h *Handler) RetrieveAgency(ctx context.Context, params ogenapi.RetrieveAgencyParams) (*ogenapi.RetrieveAgcyResp, error) {
-	name, err := symbol.ConvertFromString(string(params.AgcySn))
+	name, err := symbol.ConvertFromString(string(params.Sn))
 	if err != nil {
 		return nil, err
 	}

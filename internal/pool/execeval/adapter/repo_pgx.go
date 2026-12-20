@@ -92,8 +92,8 @@ func varInsertSQL(table string) string {
 }
 
 const (
-	poolStructVars = "pool_struct_vars"
-	poolLinearVars = "pool_linear_vars"
+	poolStructVars  = "pool_struct_vars"
+	poolLinearVars  = "pool_linear_vars"
 	insertStructVar = `INSERT INTO pool_struct_vars (eval_id, exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`
 	insertLinearVar = `INSERT INTO pool_linear_vars (eval_id, exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`
 )

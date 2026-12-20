@@ -209,10 +209,7 @@ func (h *Handler) RetrieveAgency(ctx context.Context, params ogenapi.RetrieveAge
 	if err != nil {
 		return nil, err
 	}
-	ref := agcyroot.RootRef{AgcySN: name}
-	if params.Rn.IsSet() {
-		ref.AgcyRN = seqnum.ADT(params.Rn.Value)
-	}
+	ref := agcyroot.RootRef{AgcySN: name, AgcyRN: seqnum.ADT(params.Rn)}
 	rec, err := h.agency.RetrieveAgcy(ctx, ref)
 	if err != nil {
 		return nil, err

@@ -48,7 +48,7 @@ func (repo *testRepo) GetRecByID(_ context.Context, _ tx.Conn, id identity.ADT) 
 			return rec, nil
 		}
 	}
-	return RootRec{}, IdentityDoesNotExist(id)
+	return RootRec{}, DoesNotExist(id.String())
 }
 
 func (repo *testRepo) GetRecBySN(_ context.Context, _ tx.Conn, name symbol.ADT) (RootRec, error) {

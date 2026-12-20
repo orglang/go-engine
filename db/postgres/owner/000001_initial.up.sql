@@ -272,7 +272,7 @@ CREATE UNIQUE INDEX proc_exec_comms_provider_eval_exch_idx
     WHERE provider_eval_id IS NOT NULL AND exch_name IS NOT NULL;
 
 CREATE TABLE proc_comm_acts (
-    eval_id varchar,
+    eval_id varchar NOT NULL,
     comm_id varchar,
     act_nr bigint,
     exec_id varchar,

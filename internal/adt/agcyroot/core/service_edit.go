@@ -61,7 +61,7 @@ func (s *service) resolveRoot(ctx context.Context, conn tx.Conn, ref RootRef) (R
 	root, err := s.rootRepo.GetRecBySN(ctx, conn, ref.AgcySN)
 	if ref.AgcyRN == 0 {
 		if err == nil {
-			return RootRec{}, false, ErrConcurrentModification
+			return RootRec{}, false, AlreadyExists(ref.AgcySN)
 		}
 		if !errors.Is(err, ErrDoesNotExist) {
 			return RootRec{}, false, err

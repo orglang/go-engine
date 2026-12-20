@@ -109,7 +109,7 @@ func (dao *daoPgx) GetSnapByEvalPtr(ctx context.Context, conn tx.Conn, ref execr
 		return execeval.EvalSnap2{}, err
 	}
 	defer rows.Close()
-	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[EvalSnap2])
+	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[evalSnap2Row])
 	if err != nil {
 		dao.log.Error("rows scanning failed", rootPtrAttr, slog.Any("error", err))
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -151,7 +151,7 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 			dao.log.Error("query execution failed", qnAttr)
 			return nil, readErr
 		}
-		var dto EvalSnap1
+		var dto evalSnap1Row
 		scanErr := pgxscan.ScanOne(&dto, rows)
 		if scanErr != nil {
 			dao.log.Error("row scanning failed", qnAttr)

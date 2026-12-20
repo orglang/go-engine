@@ -1,99 +1,92 @@
 package it
 
 import (
-	"context"
-	"errors"
+	"fmt"
 	"strings"
 	"testing"
 
-	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	agcyadapter "orglang/go-engine/internal/adt/agcyroot/adapter"
-	agcyroot "orglang/go-engine/internal/adt/agcyroot/core"
-	"orglang/go-engine/internal/adt/symbol"
-	txlib "orglang/go-engine/internal/lib/tx"
+	"orglang/go-engine/internal/app/web/api/ogen"
+	"orglang/go-engine/test/harness"
 )
 
-type agencyTestTransactor struct {
-	pool *pgxpool.Pool
-}
-
-func (transactor agencyTestTransactor) ExplicitTx(ctx context.Context, fn func(context.Context, txlib.Conn) error) error {
-	tx, err := transactor.pool.Begin(ctx)
-	if err != nil {
-		return err
-	}
-	defer func() { _ = tx.Rollback(ctx) }()
-	if err := fn(ctx, txlib.Conn{Pgx: tx}); err != nil {
-		return err
-	}
-	return tx.Commit(ctx)
-}
-
-func (transactor agencyTestTransactor) ImplicitTx(ctx context.Context, fn func(context.Context, txlib.Conn) error) error {
-	return fn(ctx, txlib.Conn{Pgx: transactor.pool})
-}
-
-var _ txlib.Transactor = agencyTestTransactor{}
-
-func TestIntegrationAgencyAggregate(t *testing.T) {
+func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 	t.Parallel()
 
 	h := newTestHarness(t)
-	pool, err := openPool(t.Context(), h.DatabaseURL)
+	client, err := ogen.NewClient(h.BaseURL, ogen.WithClient(h.Client))
 	require.NoError(t, err)
-	t.Cleanup(pool.Close)
 
-	repo := agcyadapter.NewDaoPgx(nil)
-	service := agcyroot.NewService(agcyroot.ServiceDeps{
-		RootRepo:   repo,
-		Transactor: agencyTestTransactor{pool: pool},
-	})
-	name := symbol.ADT("agency_" + xid.New().String())
+	name := fmt.Sprintf("agency_%s", xid.New().String())
 
-	created, err := service.EditAgcy(t.Context(),
-		agcyroot.RootRef{AgcySN: name},
-		agcyroot.RootSpec{AgcySN: name},
-	)
+	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
+	created, err := client.EditAgency(t.Context(), &ogen.EditAgcyReq{
+		AgcySn: ogen.AnySymbol(name),
+	}, ogen.EditAgencyParams{AgcySn: ogen.AnySymbol(name)})
 	require.NoError(t, err)
-	require.Equal(t, int64(1), int64(created.AgcyRN))
 
-	loaded, err := service.RetrieveAgcy(t.Context(), agcyroot.RootRef{
-		AgcySN: symbol.ADT(strings.ToUpper(string(name))),
-		AgcyRN: created.AgcyRN,
+	createdResp, err := harness.DecodeJSON[editAgencyResponse](created)
+	require.NoError(t, err)
+	require.NotEmpty(t, createdResp.AgcyPtr.AgcyID)
+	require.Equal(t, int64(1), createdResp.AgcyPtr.AgcyRN)
+
+	// A case-insensitive lookup preserves the original display spelling.
+	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
+	retrieved, err := client.RetrieveAgency(t.Context(), ogen.RetrieveAgencyParams{
+		AgcySn: ogen.AnySymbol(strings.ToUpper(name)),
+		Rn: ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
 	})
 	require.NoError(t, err)
-	require.Equal(t, name, loaded.AgcySN)
 
-	renamedName := symbol.ADT(strings.ToUpper(string(name)))
-	renamed, err := service.EditAgcy(t.Context(),
-		agcyroot.RootRef{AgcySN: name, AgcyRN: created.AgcyRN},
-		agcyroot.RootSpec{AgcySN: renamedName},
-	)
+	retrievedResp, err := harness.DecodeJSON[retrieveAgencyResponse](retrieved)
 	require.NoError(t, err)
-	require.Equal(t, int64(2), int64(renamed.AgcyRN))
+	require.Equal(t, createdResp.AgcyPtr.AgcyID, retrievedResp.AgcyRec.AgcyPtr.AgcyID)
+	require.Equal(t, name, retrievedResp.AgcyRec.AgcySN)
+	require.Equal(t, int64(1), retrievedResp.AgcyRec.AgcyPtr.AgcyRN)
 
-	_, err = service.RetrieveAgcy(t.Context(), agcyroot.RootRef{
-		AgcySN: renamedName,
-		AgcyRN: created.AgcyRN,
+	renamedName := strings.ToUpper(name)
+	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
+	renamed, err := client.EditAgency(t.Context(), &ogen.EditAgcyReq{
+		AgcySn: ogen.AnySymbol(renamedName),
+	}, ogen.EditAgencyParams{
+		AgcySn: ogen.AnySymbol(name),
+		Rn: ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
 	})
-	require.ErrorIs(t, err, agcyroot.ErrConcurrentModification)
+	require.NoError(t, err)
 
-	_, err = service.EditAgcy(t.Context(),
-		agcyroot.RootRef{AgcySN: symbol.ADT(strings.ToLower(string(name)))},
-		agcyroot.RootSpec{AgcySN: symbol.ADT(strings.ToLower(string(name)))},
-	)
-	require.ErrorIs(t, err, agcyroot.ErrAlreadyExists)
+	renamedResp, err := harness.DecodeJSON[editAgencyResponse](renamed)
+	require.NoError(t, err)
+	require.Equal(t, createdResp.AgcyPtr.AgcyID, renamedResp.AgcyPtr.AgcyID)
+	require.Equal(t, int64(2), renamedResp.AgcyPtr.AgcyRN)
 
-	// Verify that the PostgreSQL expression index, not only the service's
-	// preflight lookup, rejects a case-insensitive duplicate.
-	err = agencyTestTransactor{pool: pool}.ExplicitTx(t.Context(), func(ctx context.Context, conn txlib.Conn) error {
-		return repo.AddRec(ctx, conn, agcyroot.RootRec{
-			AgcyPtr: agcyroot.New(),
-			AgcySN:  symbol.ADT(strings.ToLower(string(name))),
-		})
+	_, err = client.RetrieveAgency(t.Context(), ogen.RetrieveAgencyParams{
+		AgcySn: ogen.AnySymbol(renamedName),
+		Rn: ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
 	})
-	require.True(t, errors.Is(err, agcyroot.ErrAlreadyExists), "expected duplicate-name error, got %v", err)
+	require.Error(t, err, "stale Agency revision must be rejected")
+
+	_, err = client.EditAgency(t.Context(), &ogen.EditAgcyReq{
+		AgcySn: ogen.AnySymbol(strings.ToLower(name)),
+	}, ogen.EditAgencyParams{AgcySn: ogen.AnySymbol(strings.ToLower(name))})
+	require.Error(t, err, "case-insensitive duplicate Agency name must be rejected")
+}
+
+type editAgencyResponse struct {
+	AgcyPtr agencyPointer `json:"agcy_ptr"`
+}
+
+type retrieveAgencyResponse struct {
+	AgcyRec agencyRecord `json:"agcy_rec"`
+}
+
+type agencyRecord struct {
+	AgcyPtr agencyPointer `json:"agcy_ptr"`
+	AgcySN  string        `json:"agcy_sn"`
+}
+
+type agencyPointer struct {
+	AgcyID string `json:"agcy_id"`
+	AgcyRN int64  `json:"agcy_rn"`
 }

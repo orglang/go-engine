@@ -43,7 +43,7 @@ func (r *repoPgx) GetExprByCK(ctx context.Context, conn tx.Conn, key contkey.ADT
 		return nil, err
 	}
 	defer rows.Close()
-	states, err := pgx.CollectRows(rows, pgx.RowToStructByName[ExprStateRow])
+	states, err := pgx.CollectRows(rows, pgx.RowToStructByName[exprStateRow])
 	if err != nil {
 		return nil, err
 	}

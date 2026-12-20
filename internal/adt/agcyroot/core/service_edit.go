@@ -48,9 +48,6 @@ func (s *service) EditAgcy(ctx context.Context, ref RootRef, spec RootSpec) (Roo
 		}
 		root.AgcyPtr.AgcyRN = root.AgcyPtr.AgcyRN.Next()
 		if err := s.rootRepo.UpdateSN(ctx, conn, root.AgcyPtr.AgcyID, spec.AgcySN); err != nil {
-			if errors.Is(err, ErrAlreadyExists) {
-				return RootPtr{}, AlreadyExists(spec.AgcySN)
-			}
 			return RootPtr{}, err
 		}
 		return root.AgcyPtr, nil

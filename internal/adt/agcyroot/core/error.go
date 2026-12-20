@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/symbol"
 )
 
@@ -22,9 +21,4 @@ func DoesNotExist(key string) error {
 // AlreadyExists wraps ErrAlreadyExists with the conflicting symbolic name.
 func AlreadyExists(name symbol.ADT) error {
 	return fmt.Errorf("%w: %s", ErrAlreadyExists, symbol.ConvertToString(name))
-}
-
-// IdentityDoesNotExist creates a missing-aggregate error for an ID lookup.
-func IdentityDoesNotExist(id identity.ADT) error {
-	return DoesNotExist(id.String())
 }

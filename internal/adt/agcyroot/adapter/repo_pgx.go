@@ -49,7 +49,7 @@ func (dao *daoPgx) GetRecByID(ctx context.Context, conn tx.Conn, id identity.ADT
 	row, err := db.QueryOne[rootRow](ctx, conn, selectRootRecQuery, id.String())
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
-			return agcyroot.RootRec{}, agcyroot.IdentityDoesNotExist(id)
+			return agcyroot.RootRec{}, agcyroot.DoesNotExist(id.String())
 		}
 		return agcyroot.RootRec{}, err
 	}

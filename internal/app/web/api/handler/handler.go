@@ -5,8 +5,8 @@ import (
 	"errors"
 	agcyroot "orglang/go-engine/internal/adt/agcyroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	"orglang/go-engine/internal/adt/symbol"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/symbol"
 
 	"github.com/samber/do/v2"
 
@@ -42,7 +42,7 @@ type Handler struct {
 
 	poolDescription pooldescroot.API
 	procDescription procdescroot.API
-	agency agcyroot.API
+	agency          agcyroot.API
 }
 
 var _ ogenapi.Handler = (*Handler)(nil)
@@ -171,7 +171,6 @@ func (h *Handler) editProcDescriptionAggregate(ctx context.Context, req *ogenapi
 		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.DescRN)),
 	}}, nil
 }
-
 
 // EditAgency creates or edits an Agency using its symbolic name and expected revision.
 func (h *Handler) EditAgency(ctx context.Context, req *ogenapi.EditAgcyReq, params ogenapi.EditAgencyParams) (*ogenapi.EditAgcyResp, error) {

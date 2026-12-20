@@ -4,6 +4,59 @@ info:
   version: 0.0.0
 tags: []
 paths:
+  /api/v1/agencies/{agcySn}:
+    patch:
+      operationId: editAgency
+      description: Create or edit an Agency using its symbolic name and expected revision.
+      parameters:
+        - name: agcySn
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Symbol'
+        - name: rn
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Any.Revnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditAgcyResp'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditAgcyReq'
+      x-ogen-operation-group: Agency
+    get:
+      operationId: retrieveAgency
+      description: Retrieve an Agency by symbolic name and expected revision.
+      parameters:
+        - name: agcySn
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Symbol'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Revnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetrieveAgcyResp'
+      x-ogen-operation-group: Agency
   /api/v1/descriptions:
     post:
       operationId: createDescription
@@ -875,6 +928,46 @@ paths:
       x-ogen-operation-group: Process
 components:
   schemas:
+    Any.Agcy.RootPtr:
+      type: object
+      required:
+        - agcy_id
+        - agcy_rn
+      properties:
+        agcy_id:
+          $ref: '#/components/schemas/Any.Identity'
+        agcy_rn:
+          $ref: '#/components/schemas/Any.Revnum'
+      description: Stable Agency identity and current revision.
+    Any.Agcy.RootRec:
+      type: object
+      required:
+        - agcy_ptr
+        - agcy_sn
+      properties:
+        agcy_ptr:
+          $ref: '#/components/schemas/Any.Agcy.RootPtr'
+        agcy_sn:
+          $ref: '#/components/schemas/Any.Symbol'
+      description: Persisted Agency record.
+    Any.Agcy.RootRef:
+      type: object
+      required:
+        - agcy_sn
+      properties:
+        agcy_sn:
+          $ref: '#/components/schemas/Any.Symbol'
+        agcy_rn:
+          $ref: '#/components/schemas/Any.Revnum'
+      description: Agency symbolic-name reference and optional expected revision.
+    Any.Agcy.RootSpec:
+      type: object
+      required:
+        - agcy_sn
+      properties:
+        agcy_sn:
+          $ref: '#/components/schemas/Any.Symbol'
+      description: Mutable Agency attributes.
     Any.Comm.VarRec:
       type: object
       required:
@@ -1274,6 +1367,20 @@ components:
         parentIndex:
           type: integer
           format: int32
+    EditAgcyReq:
+      type: object
+      required:
+        - agcy_sn
+      properties:
+        agcy_sn:
+          $ref: '#/components/schemas/Any.Symbol'
+    EditAgcyResp:
+      type: object
+      required:
+        - agcy_ptr
+      properties:
+        agcy_ptr:
+          $ref: '#/components/schemas/Any.Agcy.RootPtr'
     EditPoolDescReq:
       type: object
       properties:
@@ -2499,6 +2606,13 @@ components:
         type_def:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
       description: Type declaration and/or definition included in an aggregate edit.
+    RetrieveAgcyResp:
+      type: object
+      required:
+        - agcy_rec
+      properties:
+        agcy_rec:
+          $ref: '#/components/schemas/Any.Agcy.RootRec'
 servers:
   - url: http://localhost:8080
     description: Local development server

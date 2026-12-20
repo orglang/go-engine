@@ -8,9 +8,28 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	AgencyHandler
 	PoolHandler
 	ProcessHandler
 	ProgramHandler
+}
+
+// AgencyHandler handles operations described by OpenAPI v3 specification.
+//
+// x-ogen-operation-group: Agency
+type AgencyHandler interface {
+	// EditAgency implements editAgency operation.
+	//
+	// Create or edit an Agency using its symbolic name and expected revision.
+	//
+	// PATCH /api/v1/agencies/{agcySn}
+	EditAgency(ctx context.Context, req *EditAgcyReq, params EditAgencyParams) (*EditAgcyResp, error)
+	// RetrieveAgency implements retrieveAgency operation.
+	//
+	// Retrieve an Agency by symbolic name and expected revision.
+	//
+	// GET /api/v1/agencies/{agcySn}
+	RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (*RetrieveAgcyResp, error)
 }
 
 // PoolHandler handles operations described by OpenAPI v3 specification.

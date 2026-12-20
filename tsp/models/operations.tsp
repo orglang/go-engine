@@ -113,7 +113,6 @@ model ModifyPoolTypeDefResp {
   type_expr: Pool.Desc.Type.ExprSpec;
 }
 
-
 // Agency operations
 model EditAgcyReq {
   agcy_sn: Any.Symbol;

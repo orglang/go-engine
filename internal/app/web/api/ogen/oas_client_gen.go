@@ -28,9 +28,28 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	AgencyInvoker
 	PoolInvoker
 	ProcessInvoker
 	ProgramInvoker
+}
+
+// AgencyInvoker invokes operations described by OpenAPI v3 specification.
+//
+// x-gen-operation-group: Agency
+type AgencyInvoker interface {
+	// EditAgency invokes editAgency operation.
+	//
+	// Create or edit an Agency using its symbolic name and expected revision.
+	//
+	// PATCH /api/v1/agencies/{agcySn}
+	EditAgency(ctx context.Context, request *EditAgcyReq, params EditAgencyParams) (*EditAgcyResp, error)
+	// RetrieveAgency invokes retrieveAgency operation.
+	//
+	// Retrieve an Agency by symbolic name and expected revision.
+	//
+	// GET /api/v1/agencies/{agcySn}
+	RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (*RetrieveAgcyResp, error)
 }
 
 // PoolInvoker invokes operations described by OpenAPI v3 specification.
@@ -1879,6 +1898,134 @@ func (c *Client) sendDriveProcessExecution(ctx context.Context, request *ProcExe
 
 	stage = "DecodeResponse"
 	result, err := decodeDriveProcessExecutionResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// EditAgency invokes editAgency operation.
+//
+// Create or edit an Agency using its symbolic name and expected revision.
+//
+// PATCH /api/v1/agencies/{agcySn}
+func (c *Client) EditAgency(ctx context.Context, request *EditAgcyReq, params EditAgencyParams) (*EditAgcyResp, error) {
+	res, err := c.sendEditAgency(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendEditAgency(ctx context.Context, request *EditAgcyReq, params EditAgencyParams) (res *EditAgcyResp, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("editAgency"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/api/v1/agencies/{agcySn}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, EditAgencyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/api/v1/agencies/"
+	{
+		// Encode "agcySn" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "agcySn",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			if unwrapped := string(params.AgcySn); true {
+				return e.EncodeValue(conv.StringToString(unwrapped))
+			}
+			return nil
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "rn" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "rn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Rn.Get(); ok {
+				if unwrapped := int64(val); true {
+					return e.EncodeValue(conv.Int64ToString(unwrapped))
+				}
+				return nil
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeEditAgencyRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeEditAgencyResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -4037,6 +4184,128 @@ func (c *Client) sendModifyProcessTypeDefinition(ctx context.Context, request *M
 
 	stage = "DecodeResponse"
 	result, err := decodeModifyProcessTypeDefinitionResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// RetrieveAgency invokes retrieveAgency operation.
+//
+// Retrieve an Agency by symbolic name and expected revision.
+//
+// GET /api/v1/agencies/{agcySn}
+func (c *Client) RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (*RetrieveAgcyResp, error) {
+	res, err := c.sendRetrieveAgency(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendRetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (res *RetrieveAgcyResp, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("retrieveAgency"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/api/v1/agencies/{agcySn}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, RetrieveAgencyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/api/v1/agencies/"
+	{
+		// Encode "agcySn" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "agcySn",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			if unwrapped := string(params.AgcySn); true {
+				return e.EncodeValue(conv.StringToString(unwrapped))
+			}
+			return nil
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "rn" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "rn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if unwrapped := int64(params.Rn); true {
+				return e.EncodeValue(conv.Int64ToString(unwrapped))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeRetrieveAgencyResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

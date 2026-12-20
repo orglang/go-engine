@@ -12,6 +12,7 @@ import (
 	"orglang/go-engine/internal/app/web"
 	apihandler "orglang/go-engine/internal/app/web/api/handler"
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
+	agencyroot "orglang/go-engine/internal/adt/agcyroot"
 	"orglang/go-engine/internal/lib/db"
 	"orglang/go-engine/internal/lib/diagnostic"
 	"orglang/go-engine/internal/lib/kv"
@@ -36,6 +37,7 @@ func New() (*app.App, error) {
 		ws.Package,
 		pool.Package,
 		proc.Package,
+		agencyroot.Package,
 		programadapter.Package,
 		web.Package,
 	)

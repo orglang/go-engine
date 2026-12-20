@@ -11,7 +11,7 @@ CREATE TABLE pool_desc_binds (
     kind smallint NOT NULL
 );
 
-CREATE TABLE pool_imp_vars (
+CREATE TABLE pool_desc_imps (
     importer_desc_id varchar NOT NULL,
     importee_desc_id varchar NOT NULL,
     importee_desc_rn bigint NOT NULL,
@@ -153,7 +153,7 @@ CREATE TABLE proc_desc_binds (
     kind smallint NOT NULL
 );
 
-CREATE TABLE proc_imp_vars (
+CREATE TABLE proc_desc_imps (
     importer_desc_id varchar NOT NULL,
     importee_desc_id varchar NOT NULL,
     importee_desc_rn bigint NOT NULL,

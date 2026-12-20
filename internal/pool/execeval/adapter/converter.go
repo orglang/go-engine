@@ -41,7 +41,7 @@ func DataToEvalSnap1(dto evalSnap1Row) (execeval.EvalSnap1, error) {
 	return execeval.EvalSnap1{}, fmt.Errorf("expected exactly one liability variable, got struct=%t linear=%t", dto.StructVar != nil, dto.LinearVar != nil)
 }
 
-func DataFromEvalRec(rec execeval.EvalRec) evalRecRow {
+func evalRecToRow(rec execeval.EvalRec) evalRecRow {
 	return evalRecRow{
 		EvalID: identity.ConvertToString(rec.EvalPtr.EvalID),
 		ExecID: identity.ConvertToString(rec.EvalPtr.ExecID),
@@ -76,7 +76,7 @@ func DataToEvalSnap2(dto evalSnap2Row) (execeval.EvalSnap2, error) {
 	}, nil
 }
 
-func DataFromEvalSnap2(rec execeval.EvalSnap2) evalSnap2Row {
+func evalSnap2ToRow(rec execeval.EvalSnap2) evalSnap2Row {
 	return evalSnap2Row{
 		EvalID:     identity.ConvertToString(rec.EvalPtr.EvalID),
 		ExecID:     identity.ConvertToString(rec.EvalPtr.ExecID),

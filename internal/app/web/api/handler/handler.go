@@ -185,7 +185,7 @@ func (h *Handler) EditAgency(ctx context.Context, req *ogenapi.EditAgcyReq, para
 	if err != nil {
 		return nil, err
 	}
-	specName, err := symbol.ConvertFromString(string(req.AgcySN))
+	specName, err := symbol.ConvertFromString(string(req.AgcySn))
 	if err != nil {
 		return nil, err
 	}

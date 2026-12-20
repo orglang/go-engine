@@ -49,6 +49,7 @@ func DataFromEvalRec(rec execeval.EvalRec) EvalRec {
 		ExecID:   identity.ConvertToString(rec.EvalPtr.ExecID),
 		TermID: identity.ConvertToString(rec.TermPtr.TermID),
 	}
+}
 
 func DataToEvalSnap2(dto EvalSnap2) (execeval.EvalSnap2, error) {
 	evalID, err := identity.ConvertFromString(dto.EvalID)

@@ -9,7 +9,7 @@ SET bind_id = EXCLUDED.bind_id,
     kind = EXCLUDED.kind
 `
 	upsertImportVarQuery = `
-INSERT INTO pool_imp_vars (
+INSERT INTO pool_desc_imps (
 	importer_desc_id,
 	importee_desc_id,
 	importee_desc_rn
@@ -28,7 +28,7 @@ FROM pool_desc_binds alias
 JOIN pool_desc_binds importer_bind
   ON importer_bind.bind_qn = subpath(alias.bind_qn, 0, nlevel(alias.bind_qn) - 1)
  AND importer_bind.kind = 1
-JOIN pool_imp_vars imp
+JOIN pool_desc_imps imp
   ON imp.importer_desc_id = importer_bind.bind_id
  AND imp.importee_desc_id = alias.bind_id
 JOIN pool_desc_roots importee_root ON importee_root.desc_id = imp.importee_desc_id
@@ -40,7 +40,7 @@ WHERE alias.bind_qn = $1::ltree AND alias.kind = 2
 SELECT imp.importer_desc_id, imp.importee_desc_id,
        importee_bind.bind_qn::text AS importee_desc_ns,
        alias.bind_qn::text AS alias_qn
-FROM pool_imp_vars imp
+FROM pool_desc_imps imp
 JOIN pool_desc_binds alias
   ON alias.bind_id = imp.importee_desc_id AND alias.kind = 2
 JOIN pool_desc_binds importer_bind

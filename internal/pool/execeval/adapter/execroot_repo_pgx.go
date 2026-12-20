@@ -122,5 +122,3 @@ func (dao *execRootDaoPgx) ReplaceImports(ctx context.Context, conn tx.Conn, ptr
 	}
 	return true, nil
 }
-
-var _ = symbol.Zero

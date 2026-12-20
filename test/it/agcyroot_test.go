@@ -6,13 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/xid"
 	"github.com/stretchr/testify/require"
 
-	agcyroot "orglang/go-engine/internal/adt/agcyroot/core"
 	agcyadapter "orglang/go-engine/internal/adt/agcyroot/adapter"
+	agcyroot "orglang/go-engine/internal/adt/agcyroot/core"
 	"orglang/go-engine/internal/adt/symbol"
 	txlib "orglang/go-engine/internal/lib/tx"
 )
@@ -37,7 +36,7 @@ func (transactor agencyTestTransactor) ImplicitTx(ctx context.Context, fn func(c
 	return fn(ctx, txlib.Conn{Pgx: transactor.pool})
 }
 
-var _ pgx.Tx = (pgx.Tx)(nil)
+var _ txlib.Transactor = agencyTestTransactor{}
 
 func TestIntegrationAgencyAggregate(t *testing.T) {
 	t.Parallel()
@@ -49,7 +48,7 @@ func TestIntegrationAgencyAggregate(t *testing.T) {
 
 	repo := agcyadapter.NewDaoPgx(nil)
 	service := agcyroot.NewService(agcyroot.ServiceDeps{
-		RootRepo: repo,
+		RootRepo:   repo,
 		Transactor: agencyTestTransactor{pool: pool},
 	})
 	name := symbol.ADT("agency_" + xid.New().String())

@@ -3,8 +3,10 @@ package handler
 import (
 	"context"
 	"errors"
+	agcyroot "orglang/go-engine/internal/adt/agcyroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
+	"orglang/go-engine/internal/adt/symbol"
 
 	"github.com/samber/do/v2"
 
@@ -24,6 +26,7 @@ import (
 type DescriptionServices struct {
 	Pool    pooldescroot.API
 	Process procdescroot.API
+	Agency  agcyroot.API
 }
 
 // Handler composes the Ogen adapters for all bounded contexts into the single
@@ -39,6 +42,7 @@ type Handler struct {
 
 	poolDescription pooldescroot.API
 	procDescription procdescroot.API
+	agency          agcyroot.API
 }
 
 var _ ogenapi.Handler = (*Handler)(nil)
@@ -64,6 +68,7 @@ func New(
 		ProcessTermOgenHandler: processTerm,
 		poolDescription:        descriptions.Pool,
 		procDescription:        descriptions.Process,
+		agency:                 descriptions.Agency,
 	}
 }
 
@@ -106,8 +111,12 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 	if err != nil {
 		return nil, err
 	}
+	agency, err := do.Invoke[agcyroot.API](i)
+	if err != nil {
+		return nil, err
+	}
 	return New(program, poolExec, poolType, poolTerm, processExec, processType, processTerm, DescriptionServices{
-		Pool: poolDescription, Process: procDescription,
+		Pool: poolDescription, Process: procDescription, Agency: agency,
 	}), nil
 }
 
@@ -160,5 +169,55 @@ func (h *Handler) editProcDescriptionAggregate(ctx context.Context, req *ogenapi
 	return &ogenapi.EditProcDescResp{DescPtr: ogenapi.AnyDescRootPtr{
 		DescID: ogenapi.AnyIdentity(identity.ConvertToString(ptr.DescID)),
 		DescRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.DescRN)),
+	}}, nil
+}
+
+// EditAgency creates or edits an Agency using its symbolic name and expected revision.
+func (h *Handler) EditAgency(ctx context.Context, req *ogenapi.EditAgcyReq, params ogenapi.EditAgencyParams) (*ogenapi.EditAgcyResp, error) {
+	if req == nil {
+		return nil, errors.New("agency edit request is required")
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	name, err := symbol.ConvertFromString(string(params.Sn))
+	if err != nil {
+		return nil, err
+	}
+	specName, err := symbol.ConvertFromString(string(req.AgcySn))
+	if err != nil {
+		return nil, err
+	}
+	ref := agcyroot.RootRef{AgcySN: name}
+	if params.Rn.IsSet() {
+		ref.AgcyRN = seqnum.ADT(params.Rn.Value)
+	}
+	ptr, err := h.agency.EditAgcy(ctx, ref, agcyroot.RootSpec{AgcySN: specName})
+	if err != nil {
+		return nil, err
+	}
+	return &ogenapi.EditAgcyResp{AgcyPtr: ogenapi.AnyAgcyRootPtr{
+		AgcyID: ogenapi.AnyIdentity(identity.ConvertToString(ptr.AgcyID)),
+		AgcyRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(ptr.AgcyRN)),
+	}}, nil
+}
+
+// RetrieveAgency retrieves an Agency using its symbolic name and expected revision.
+func (h *Handler) RetrieveAgency(ctx context.Context, params ogenapi.RetrieveAgencyParams) (*ogenapi.RetrieveAgcyResp, error) {
+	name, err := symbol.ConvertFromString(string(params.Sn))
+	if err != nil {
+		return nil, err
+	}
+	ref := agcyroot.RootRef{AgcySN: name, AgcyRN: seqnum.ADT(params.Rn)}
+	rec, err := h.agency.RetrieveAgcy(ctx, ref)
+	if err != nil {
+		return nil, err
+	}
+	return &ogenapi.RetrieveAgcyResp{AgcyRec: ogenapi.AnyAgcyRootRec{
+		AgcyPtr: ogenapi.AnyAgcyRootPtr{
+			AgcyID: ogenapi.AnyIdentity(identity.ConvertToString(rec.AgcyPtr.AgcyID)),
+			AgcyRn: ogenapi.AnyRevnum(seqnum.ConvertToInt(rec.AgcyPtr.AgcyRN)),
+		},
+		AgcySn: ogenapi.AnySymbol(symbol.ConvertToString(rec.AgcySN)),
 	}}, nil
 }

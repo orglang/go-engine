@@ -1414,6 +1414,151 @@ func decodeDriveProcessExecutionParams(args [1]string, argsEscaped bool, r *http
 	return params, nil
 }
 
+// EditAgencyParams is parameters of editAgency operation.
+type EditAgencyParams struct {
+	Sn AnySymbol
+	Rn OptAnyRevnum `json:",omitempty,omitzero"`
+}
+
+func unpackEditAgencyParams(packed middleware.Parameters) (params EditAgencyParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "sn",
+			In:   "query",
+		}
+		params.Sn = packed[key].(AnySymbol)
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "rn",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Rn = v.(OptAnyRevnum)
+		}
+	}
+	return params
+}
+
+func decodeEditAgencyParams(args [0]string, argsEscaped bool, r *http.Request) (params EditAgencyParams, _ error) {
+	q := uri.NewQueryDecoder(r.URL.Query())
+	// Decode query: sn.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "sn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotSnVal string
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToString(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotSnVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Sn = AnySymbol(paramsDotSnVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Sn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "sn",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: rn.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "rn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotRnVal AnyRevnum
+				if err := func() error {
+					var paramsDotRnValVal int64
+					if err := func() error {
+						val, err := d.DecodeValue()
+						if err != nil {
+							return err
+						}
+
+						c, err := conv.ToInt64(val)
+						if err != nil {
+							return err
+						}
+
+						paramsDotRnValVal = c
+						return nil
+					}(); err != nil {
+						return err
+					}
+					paramsDotRnVal = AnyRevnum(paramsDotRnValVal)
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Rn.SetTo(paramsDotRnVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.Rn.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "rn",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
 // EditPoolDescriptionParams is parameters of editPoolDescription operation.
 type EditPoolDescriptionParams struct {
 	Ns AnyUniqsym
@@ -3759,6 +3904,137 @@ func decodeModifyProcessTypeDefinitionParams(args [1]string, argsEscaped bool, r
 		return params, &ogenerrors.DecodeParamError{
 			Name: "id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode query: rn.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "rn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotRnVal int64
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToInt64(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotRnVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Rn = AnyRevnum(paramsDotRnVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Rn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "rn",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// RetrieveAgencyParams is parameters of retrieveAgency operation.
+type RetrieveAgencyParams struct {
+	Sn AnySymbol
+	Rn AnyRevnum
+}
+
+func unpackRetrieveAgencyParams(packed middleware.Parameters) (params RetrieveAgencyParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "sn",
+			In:   "query",
+		}
+		params.Sn = packed[key].(AnySymbol)
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "rn",
+			In:   "query",
+		}
+		params.Rn = packed[key].(AnyRevnum)
+	}
+	return params
+}
+
+func decodeRetrieveAgencyParams(args [0]string, argsEscaped bool, r *http.Request) (params RetrieveAgencyParams, _ error) {
+	q := uri.NewQueryDecoder(r.URL.Query())
+	// Decode query: sn.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "sn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotSnVal string
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToString(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotSnVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Sn = AnySymbol(paramsDotSnVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.Sn.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "sn",
+			In:   "query",
 			Err:  err,
 		}
 	}

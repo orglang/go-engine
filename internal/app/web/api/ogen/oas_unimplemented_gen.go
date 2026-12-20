@@ -139,6 +139,15 @@ func (UnimplementedHandler) DriveProcessExecution(ctx context.Context, req *Proc
 	return r, ht.ErrNotImplemented
 }
 
+// EditAgency implements editAgency operation.
+//
+// Create or edit an Agency using its symbolic name and expected revision.
+//
+// PATCH /api/v1/agencies
+func (UnimplementedHandler) EditAgency(ctx context.Context, req *EditAgcyReq, params EditAgencyParams) (r *EditAgcyResp, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // EditPoolDescription implements editPoolDescription operation.
 //
 // Atomically edit a Pool Description aggregate using its expected revision.
@@ -294,6 +303,15 @@ func (UnimplementedHandler) ModifyPoolTypeDefinition(ctx context.Context, req *M
 //
 // PATCH /api/v1/processes/types/{id}
 func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (r *ModifyProcTypeDefResp, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// RetrieveAgency implements retrieveAgency operation.
+//
+// Retrieve an Agency by symbolic name and expected revision.
+//
+// GET /api/v1/agencies
+func (UnimplementedHandler) RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (r *RetrieveAgcyResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

@@ -25,6 +25,7 @@ import (
 	"github.com/testcontainers/testcontainers-go/wait"
 
 	ownermigrations "orglang/go-engine/db/postgres/owner"
+	agencyroot "orglang/go-engine/internal/adt/agcyroot"
 	"orglang/go-engine/internal/app/web"
 	"orglang/go-engine/internal/bootstrap"
 	"orglang/go-engine/internal/lib/db"
@@ -293,6 +294,7 @@ func newTestHarness(t *testing.T) *testHarness {
 		db.Package,
 		pool.Package,
 		proc.Package,
+		agencyroot.Package,
 		progadapter.Package,
 	)
 	if err != nil {

@@ -9,6 +9,7 @@ import "./models/any/term/var.tsp";
 import "./models/any/type/var.tsp";
 import "./models/any/exec/root.tsp";
 import "./models/any/desc/root.tsp";
+import "./models/any/agcy/root.tsp";
 import "./models/any/imp/var.tsp";
 import "./models/proc/desc/root.tsp";
 import "./models/pool/desc/root.tsp";
@@ -120,6 +121,26 @@ model ProblemDetailsResp {
 @route("/descriptions")
 @extension("x-ogen-operation-group", "Program")
 op createDescription(@body source: string): CreatedNoBody;
+
+// Agencies
+/** Create or edit an Agency using its symbolic name and expected revision. */
+@patch
+@route("/agencies")
+@extension("x-ogen-operation-group", "Agency")
+op editAgency(
+  @query sn: Any.Symbol,
+  @query rn?: Any.Revnum,
+  @body request: EditAgcyReq,
+): Ok<EditAgcyResp>;
+
+/** Retrieve an Agency by symbolic name and expected revision. */
+@get
+@route("/agencies")
+@extension("x-ogen-operation-group", "Agency")
+op retrieveAgency(
+  @query sn: Any.Symbol,
+  @query rn: Any.Revnum,
+): Ok<RetrieveAgcyResp>;
 
 // Pool Descriptions
 /** Atomically edit a Pool Description aggregate using its expected revision. */

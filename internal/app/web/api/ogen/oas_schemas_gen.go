@@ -6,6 +6,60 @@ import (
 	"io"
 )
 
+// Stable Agency identity and current revision.
+// Ref: #/components/schemas/Any.Agcy.RootPtr
+type AnyAgcyRootPtr struct {
+	AgcyID AnyIdentity `json:"agcy_id"`
+	AgcyRn AnyRevnum   `json:"agcy_rn"`
+}
+
+// GetAgcyID returns the value of AgcyID.
+func (s *AnyAgcyRootPtr) GetAgcyID() AnyIdentity {
+	return s.AgcyID
+}
+
+// GetAgcyRn returns the value of AgcyRn.
+func (s *AnyAgcyRootPtr) GetAgcyRn() AnyRevnum {
+	return s.AgcyRn
+}
+
+// SetAgcyID sets the value of AgcyID.
+func (s *AnyAgcyRootPtr) SetAgcyID(val AnyIdentity) {
+	s.AgcyID = val
+}
+
+// SetAgcyRn sets the value of AgcyRn.
+func (s *AnyAgcyRootPtr) SetAgcyRn(val AnyRevnum) {
+	s.AgcyRn = val
+}
+
+// Persisted Agency record.
+// Ref: #/components/schemas/Any.Agcy.RootRec
+type AnyAgcyRootRec struct {
+	AgcyPtr AnyAgcyRootPtr `json:"agcy_ptr"`
+	AgcySn  AnySymbol      `json:"agcy_sn"`
+}
+
+// GetAgcyPtr returns the value of AgcyPtr.
+func (s *AnyAgcyRootRec) GetAgcyPtr() AnyAgcyRootPtr {
+	return s.AgcyPtr
+}
+
+// GetAgcySn returns the value of AgcySn.
+func (s *AnyAgcyRootRec) GetAgcySn() AnySymbol {
+	return s.AgcySn
+}
+
+// SetAgcyPtr sets the value of AgcyPtr.
+func (s *AnyAgcyRootRec) SetAgcyPtr(val AnyAgcyRootPtr) {
+	s.AgcyPtr = val
+}
+
+// SetAgcySn sets the value of AgcySn.
+func (s *AnyAgcyRootRec) SetAgcySn(val AnySymbol) {
+	s.AgcySn = val
+}
+
 type AnyContkey int64
 
 // Description namespace declaration.
@@ -736,6 +790,36 @@ func (s *CreateProcTypeDefResp) SetTypeID(val AnyIdentity) {
 // SetDescPtr sets the value of DescPtr.
 func (s *CreateProcTypeDefResp) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/EditAgcyReq
+type EditAgcyReq struct {
+	AgcySn AnySymbol `json:"agcy_sn"`
+}
+
+// GetAgcySn returns the value of AgcySn.
+func (s *EditAgcyReq) GetAgcySn() AnySymbol {
+	return s.AgcySn
+}
+
+// SetAgcySn sets the value of AgcySn.
+func (s *EditAgcyReq) SetAgcySn(val AnySymbol) {
+	s.AgcySn = val
+}
+
+// Ref: #/components/schemas/EditAgcyResp
+type EditAgcyResp struct {
+	AgcyPtr AnyAgcyRootPtr `json:"agcy_ptr"`
+}
+
+// GetAgcyPtr returns the value of AgcyPtr.
+func (s *EditAgcyResp) GetAgcyPtr() AnyAgcyRootPtr {
+	return s.AgcyPtr
+}
+
+// SetAgcyPtr sets the value of AgcyPtr.
+func (s *EditAgcyResp) SetAgcyPtr(val AnyAgcyRootPtr) {
+	s.AgcyPtr = val
 }
 
 // Ref: #/components/schemas/EditPoolDescReq
@@ -5920,6 +6004,21 @@ func (s *ProcTypeTypeSpec) SetTypeDecl(val OptProcTypeSigSpec) {
 // SetTypeDef sets the value of TypeDef.
 func (s *ProcTypeTypeSpec) SetTypeDef(val *ProcTypeDefSpec) {
 	s.TypeDef = val
+}
+
+// Ref: #/components/schemas/RetrieveAgcyResp
+type RetrieveAgcyResp struct {
+	AgcyRec AnyAgcyRootRec `json:"agcy_rec"`
+}
+
+// GetAgcyRec returns the value of AgcyRec.
+func (s *RetrieveAgcyResp) GetAgcyRec() AnyAgcyRootRec {
+	return s.AgcyRec
+}
+
+// SetAgcyRec sets the value of AgcyRec.
+func (s *RetrieveAgcyResp) SetAgcyRec(val AnyAgcyRootRec) {
+	s.AgcyRec = val
 }
 
 // StepPoolExecutionNoContent is response for StepPoolExecution operation.

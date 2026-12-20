@@ -281,3 +281,12 @@ CREATE TABLE proc_comm_acts (
     kind smallint,
     expr jsonb
 );
+
+CREATE TABLE agcy_roots (
+    agcy_id varchar PRIMARY KEY,
+    agcy_rn bigint NOT NULL,
+    agcy_sn varchar NOT NULL
+);
+
+CREATE UNIQUE INDEX agcy_roots_agcy_sn_lower_idx
+    ON agcy_roots (lower(agcy_sn));

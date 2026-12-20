@@ -19,7 +19,6 @@ import (
 type service struct {
 	execEvalRepo     Repo
 	execEvalBroker   Broker
-	execVarRepo      VarRepo
 	commRepo         execcomm.Repo
 	exprRepo         desctype.ExprRepo
 	procEvalRepo     procexeceval.Repo
@@ -38,7 +37,6 @@ func newAPI() API { return new(service) }
 type ServiceDeps struct {
 	ExecEvalRepo     Repo
 	ExecEvalBroker   Broker
-	ExecVarRepo      VarRepo
 	ExecCommRepo     execcomm.Repo
 	ExprRepo         desctype.ExprRepo
 	ProcEvalRepo     procexeceval.Repo
@@ -57,7 +55,6 @@ func NewService(deps ServiceDeps) API {
 	return &service{
 		execEvalRepo:     deps.ExecEvalRepo,
 		execEvalBroker:   deps.ExecEvalBroker,
-		execVarRepo:      deps.ExecVarRepo,
 		commRepo:         deps.ExecCommRepo,
 		exprRepo:         deps.ExprRepo,
 		procEvalRepo:     deps.ProcEvalRepo,

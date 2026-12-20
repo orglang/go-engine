@@ -16,8 +16,8 @@ SET exec_rn = exec_rn + 1
 WHERE exec_id = $1 AND exec_rn = $2
 `
 	insertExecEval = `
-INSERT INTO proc_exec_evals (eval_id, exec_id, term_id, liab_mode)
-VALUES ($1, $2, $3, $4)
+INSERT INTO proc_exec_evals (eval_id, exec_id, term_id)
+VALUES ($1, $2, $3)
 `
 	selectExecRootPtrsByTermID = `
 SELECT root.exec_id, root.exec_rn
@@ -33,7 +33,6 @@ VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 	selectSnapByRootPtr = `
 SELECT exec.eval_id, exec.exec_id,
     CASE WHEN $2 = 0 THEN root.exec_rn ELSE $2 END AS exec_rn,
-    exec.liab_mode,
     (SELECT array_agg(row(latest.*))
      FROM (SELECT DISTINCT ON (chnl_ph) eval_id, exec_id, exec_rn, comm_id, chnl_id, chnl_ph, expr_ck, side
            FROM proc_linear_vars

@@ -23,6 +23,7 @@ type EvalRec struct {
 	EvalPtr  execroot.EvalPtr
 	TermPtr  descterm.TermPtr
 	LiabMode execvar.Mode
+	Vars     []execvar.VarRec
 }
 
 type EvalMod struct {

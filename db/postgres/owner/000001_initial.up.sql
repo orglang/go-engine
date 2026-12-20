@@ -272,7 +272,7 @@ CREATE UNIQUE INDEX proc_exec_comms_provider_eval_exch_idx
     WHERE provider_eval_id IS NOT NULL AND exch_name IS NOT NULL;
 
 CREATE TABLE proc_comm_acts (
-    eval_id varchar NOT NULL,
+    eval_id varchar,
     comm_id varchar,
     act_nr bigint,
     exec_id varchar,
@@ -281,3 +281,12 @@ CREATE TABLE proc_comm_acts (
     kind smallint,
     expr jsonb
 );
+
+CREATE TABLE agcy_roots (
+    agcy_id varchar PRIMARY KEY,
+    agcy_rn bigint NOT NULL CHECK (agcy_rn > 0),
+    agcy_sn varchar NOT NULL CHECK (agcy_sn <> '')
+);
+
+CREATE UNIQUE INDEX agcy_roots_agcy_sn_lower_idx
+    ON agcy_roots (lower(agcy_sn));

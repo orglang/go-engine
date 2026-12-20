@@ -10,9 +10,9 @@ import (
 )
 
 type rootRow struct {
-	AgcyID string
-	AgcyRN int64
-	AgcySN string
+	AgcyID string `db:"agcy_id"`
+	AgcyRN int64  `db:"agcy_rn"`
+	AgcySN string `db:"agcy_sn"`
 }
 
 func (row rootRow) ToRec() (agcyroot.RootRec, error) {

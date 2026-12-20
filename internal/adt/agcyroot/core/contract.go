@@ -20,5 +20,5 @@ type Repo interface {
 // API provides transactional operations on Agency aggregates.
 type API interface {
 	EditAgcy(context.Context, RootRef, RootSpec) (RootPtr, error)
-	GetAgcy(context.Context, RootRef) (RootRec, error)
+	RetrieveAgcy(context.Context, RootRef) (RootRec, error)
 }

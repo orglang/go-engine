@@ -8,8 +8,8 @@ import (
 	"orglang/go-engine/internal/lib/tx"
 )
 
-// GetAgcy retrieves an Agency using its symbolic name and expected revision.
-func (s *service) GetAgcy(ctx context.Context, ref RootRef) (RootRec, error) {
+// RetrieveAgcy retrieves an Agency using its symbolic name and expected revision.
+func (s *service) RetrieveAgcy(ctx context.Context, ref RootRef) (RootRec, error) {
 	if ref.AgcySN == symbol.Zero {
 		return RootRec{}, errors.New("agency reference symbolic name is empty")
 	}

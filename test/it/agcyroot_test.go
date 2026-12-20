@@ -60,7 +60,7 @@ func TestIntegrationAgencyAggregate(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, int64(1), int64(created.AgcyRN))
 
-	loaded, err := service.GetAgcy(t.Context(), agcyroot.RootRef{
+	loaded, err := service.RetrieveAgcy(t.Context(), agcyroot.RootRef{
 		AgcySN: symbol.ADT(strings.ToUpper(string(name))),
 		AgcyRN: created.AgcyRN,
 	})
@@ -75,7 +75,7 @@ func TestIntegrationAgencyAggregate(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, int64(2), int64(renamed.AgcyRN))
 
-	_, err = service.GetAgcy(t.Context(), agcyroot.RootRef{
+	_, err = service.RetrieveAgcy(t.Context(), agcyroot.RootRef{
 		AgcySN: renamedName,
 		AgcyRN: created.AgcyRN,
 	})

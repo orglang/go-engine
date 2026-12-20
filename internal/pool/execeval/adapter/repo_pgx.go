@@ -54,7 +54,9 @@ func (dao *daoPgx) AddVars(ctx context.Context, conn tx.Conn, recs []execvar.Var
 		dto := execvaradapter.DataFromVarRec(rec)
 		batch.Queue(varInsertSQL(varTableName(rec)), dto.EvalID, dto.ExecID, dto.ExecRN, dto.CommID, dto.ChnlID, dto.ChnlPH, dto.ExprCK, dto.ChnlSide)
 	}
-	if batch.Len() == 0 { return nil }
+	if batch.Len() == 0 {
+		return nil
+	}
 	br := conn.Pgx.SendBatch(ctx, &batch)
 	defer func() { err = errors.Join(err, br.Close()) }()
 	for _, rec := range recs {
@@ -69,17 +71,23 @@ func (dao *daoPgx) AddVars(ctx context.Context, conn tx.Conn, recs []execvar.Var
 
 func varTableName(rec execvar.VarRec) string {
 	switch rec.(type) {
-	case execvar.StructRec: return poolStructVars
-	case execvar.LinearRec: return poolLinearVars
-	default: panic(execvar.ErrUnexpectedVarRecType(rec))
+	case execvar.StructRec:
+		return poolStructVars
+	case execvar.LinearRec:
+		return poolLinearVars
+	default:
+		panic(execvar.ErrUnexpectedVarRecType(rec))
 	}
 }
 
 func varInsertSQL(table string) string {
 	switch table {
-	case poolStructVars: return insertStructVar
-	case poolLinearVars: return insertLinearVar
-	default: panic("unexpected execution-variable table")
+	case poolStructVars:
+		return insertStructVar
+	case poolLinearVars:
+		return insertLinearVar
+	default:
+		panic("unexpected execution-variable table")
 	}
 }
 

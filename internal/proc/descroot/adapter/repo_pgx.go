@@ -42,10 +42,7 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec descroot.RootRe
 }
 
 func (dao *daoPgx) GetRecByID(ctx context.Context, conn tx.Conn, descID identity.ADT) (descroot.RootRec, error) {
-	stored, err := db.QueryOne[struct {
-		DescRn int64
-		DescNs string
-	}](ctx, conn, selectRootRecQuery, descID.String())
+	stored, err := db.QueryOne[rootByIDRow](ctx, conn, selectRootRecQuery, descID.String())
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descroot.RootRec{}, descroot.DoesNotExist(descID)
@@ -63,10 +60,7 @@ func (dao *daoPgx) GetRecByID(ctx context.Context, conn tx.Conn, descID identity
 }
 
 func (dao *daoPgx) GetRecByNS(ctx context.Context, conn tx.Conn, descNS uniqsym.ADT) (descroot.RootRec, error) {
-	stored, err := db.QueryOne[struct {
-		DescID string
-		DescRn int64
-	}](ctx, conn, selectRootRecByNSQuery, uniqsym.ConvertToString(descNS))
+	stored, err := db.QueryOne[rootByNSRow](ctx, conn, selectRootRecByNSQuery, uniqsym.ConvertToString(descNS))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return descroot.RootRec{}, fmt.Errorf("%w: namespace %s", descroot.ErrDoesNotExist, uniqsym.ConvertToString(descNS))

@@ -2285,17 +2285,17 @@ func (s *Server) handleDriveProcessExecutionRequest(args [1]string, argsEscaped 
 //
 // Create or edit an Agency using its symbolic name and expected revision.
 //
-// PATCH /api/v1/agencies/{agcySn}
-func (s *Server) handleEditAgencyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+// PATCH /api/v1/agencies
+func (s *Server) handleEditAgencyRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	// Set the matched route, so that instrumentation like otelhttp can use it
 	// as http.route.
-	r.Pattern = "/api/v1/agencies/{agcySn}"
+	r.Pattern = "/api/v1/agencies"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("editAgency"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
-		semconv.HTTPRouteKey.String("/api/v1/agencies/{agcySn}"),
+		semconv.HTTPRouteKey.String("/api/v1/agencies"),
 	}
 	// Add attributes from config.
 	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
@@ -2399,9 +2399,9 @@ func (s *Server) handleEditAgencyRequest(args [1]string, argsEscaped bool, w htt
 			RawBody:          rawBody,
 			Params: middleware.Parameters{
 				{
-					Name: "agcySn",
-					In:   "path",
-				}: params.AgcySn,
+					Name: "sn",
+					In:   "query",
+				}: params.Sn,
 				{
 					Name: "rn",
 					In:   "query",
@@ -5239,17 +5239,17 @@ func (s *Server) handleModifyProcessTypeDefinitionRequest(args [1]string, argsEs
 //
 // Retrieve an Agency by symbolic name and expected revision.
 //
-// GET /api/v1/agencies/{agcySn}
-func (s *Server) handleRetrieveAgencyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+// GET /api/v1/agencies
+func (s *Server) handleRetrieveAgencyRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	// Set the matched route, so that instrumentation like otelhttp can use it
 	// as http.route.
-	r.Pattern = "/api/v1/agencies/{agcySn}"
+	r.Pattern = "/api/v1/agencies"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("retrieveAgency"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.HTTPRouteKey.String("/api/v1/agencies/{agcySn}"),
+		semconv.HTTPRouteKey.String("/api/v1/agencies"),
 	}
 	// Add attributes from config.
 	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
@@ -5338,9 +5338,9 @@ func (s *Server) handleRetrieveAgencyRequest(args [1]string, argsEscaped bool, w
 			RawBody:          rawBody,
 			Params: middleware.Parameters{
 				{
-					Name: "agcySn",
-					In:   "path",
-				}: params.AgcySn,
+					Name: "sn",
+					In:   "query",
+				}: params.Sn,
 				{
 					Name: "rn",
 					In:   "query",

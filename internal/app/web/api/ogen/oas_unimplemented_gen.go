@@ -143,7 +143,7 @@ func (UnimplementedHandler) DriveProcessExecution(ctx context.Context, req *Proc
 //
 // Create or edit an Agency using its symbolic name and expected revision.
 //
-// PATCH /api/v1/agencies/{agcySn}
+// PATCH /api/v1/agencies
 func (UnimplementedHandler) EditAgency(ctx context.Context, req *EditAgcyReq, params EditAgencyParams) (r *EditAgcyResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -310,7 +310,7 @@ func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req
 //
 // Retrieve an Agency by symbolic name and expected revision.
 //
-// GET /api/v1/agencies/{agcySn}
+// GET /api/v1/agencies
 func (UnimplementedHandler) RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (r *RetrieveAgcyResp, _ error) {
 	return r, ht.ErrNotImplemented
 }

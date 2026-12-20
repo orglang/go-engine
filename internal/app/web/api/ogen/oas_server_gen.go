@@ -22,13 +22,13 @@ type AgencyHandler interface {
 	//
 	// Create or edit an Agency using its symbolic name and expected revision.
 	//
-	// PATCH /api/v1/agencies/{agcySn}
+	// PATCH /api/v1/agencies
 	EditAgency(ctx context.Context, req *EditAgcyReq, params EditAgencyParams) (*EditAgcyResp, error)
 	// RetrieveAgency implements retrieveAgency operation.
 	//
 	// Retrieve an Agency by symbolic name and expected revision.
 	//
-	// GET /api/v1/agencies/{agcySn}
+	// GET /api/v1/agencies
 	RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (*RetrieveAgcyResp, error)
 }
 

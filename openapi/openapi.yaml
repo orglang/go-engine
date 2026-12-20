@@ -4,16 +4,17 @@ info:
   version: 0.0.0
 tags: []
 paths:
-  /api/v1/agencies/{agcySn}:
+  /api/v1/agencies:
     patch:
       operationId: editAgency
       description: Create or edit an Agency using its symbolic name and expected revision.
       parameters:
-        - name: agcySn
-          in: path
+        - name: sn
+          in: query
           required: true
           schema:
             $ref: '#/components/schemas/Any.Symbol'
+          explode: false
         - name: rn
           in: query
           required: false
@@ -38,11 +39,12 @@ paths:
       operationId: retrieveAgency
       description: Retrieve an Agency by symbolic name and expected revision.
       parameters:
-        - name: agcySn
-          in: path
+        - name: sn
+          in: query
           required: true
           schema:
             $ref: '#/components/schemas/Any.Symbol'
+          explode: false
         - name: rn
           in: query
           required: true

@@ -42,13 +42,13 @@ type AgencyInvoker interface {
 	//
 	// Create or edit an Agency using its symbolic name and expected revision.
 	//
-	// PATCH /api/v1/agencies/{agcySn}
+	// PATCH /api/v1/agencies
 	EditAgency(ctx context.Context, request *EditAgcyReq, params EditAgencyParams) (*EditAgcyResp, error)
 	// RetrieveAgency invokes retrieveAgency operation.
 	//
 	// Retrieve an Agency by symbolic name and expected revision.
 	//
-	// GET /api/v1/agencies/{agcySn}
+	// GET /api/v1/agencies
 	RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (*RetrieveAgcyResp, error)
 }
 
@@ -1909,7 +1909,7 @@ func (c *Client) sendDriveProcessExecution(ctx context.Context, request *ProcExe
 //
 // Create or edit an Agency using its symbolic name and expected revision.
 //
-// PATCH /api/v1/agencies/{agcySn}
+// PATCH /api/v1/agencies
 func (c *Client) EditAgency(ctx context.Context, request *EditAgcyReq, params EditAgencyParams) (*EditAgcyResp, error) {
 	res, err := c.sendEditAgency(ctx, request, params)
 	return res, err
@@ -1919,7 +1919,7 @@ func (c *Client) sendEditAgency(ctx context.Context, request *EditAgcyReq, param
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("editAgency"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
-		semconv.URLTemplateKey.String("/api/v1/agencies/{agcySn}"),
+		semconv.URLTemplateKey.String("/api/v1/agencies"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -1952,33 +1952,29 @@ func (c *Client) sendEditAgency(ctx context.Context, request *EditAgcyReq, param
 
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [2]string
-	pathParts[0] = "/api/v1/agencies/"
-	{
-		// Encode "agcySn" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "agcySn",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			if unwrapped := string(params.AgcySn); true {
-				return e.EncodeValue(conv.StringToString(unwrapped))
-			}
-			return nil
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
+	var pathParts [1]string
+	pathParts[0] = "/api/v1/agencies"
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeQueryParams"
 	q := uri.NewQueryEncoder()
+	{
+		// Encode "sn" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "sn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if unwrapped := string(params.Sn); true {
+				return e.EncodeValue(conv.StringToString(unwrapped))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
 	{
 		// Encode "rn" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
@@ -4195,7 +4191,7 @@ func (c *Client) sendModifyProcessTypeDefinition(ctx context.Context, request *M
 //
 // Retrieve an Agency by symbolic name and expected revision.
 //
-// GET /api/v1/agencies/{agcySn}
+// GET /api/v1/agencies
 func (c *Client) RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (*RetrieveAgcyResp, error) {
 	res, err := c.sendRetrieveAgency(ctx, params)
 	return res, err
@@ -4205,7 +4201,7 @@ func (c *Client) sendRetrieveAgency(ctx context.Context, params RetrieveAgencyPa
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("retrieveAgency"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.URLTemplateKey.String("/api/v1/agencies/{agcySn}"),
+		semconv.URLTemplateKey.String("/api/v1/agencies"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -4238,33 +4234,29 @@ func (c *Client) sendRetrieveAgency(ctx context.Context, params RetrieveAgencyPa
 
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [2]string
-	pathParts[0] = "/api/v1/agencies/"
-	{
-		// Encode "agcySn" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "agcySn",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			if unwrapped := string(params.AgcySn); true {
-				return e.EncodeValue(conv.StringToString(unwrapped))
-			}
-			return nil
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
+	var pathParts [1]string
+	pathParts[0] = "/api/v1/agencies"
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeQueryParams"
 	q := uri.NewQueryEncoder()
+	{
+		// Encode "sn" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "sn",
+			Style:   uri.QueryStyleForm,
+			Explode: false,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if unwrapped := string(params.Sn); true {
+				return e.EncodeValue(conv.StringToString(unwrapped))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
 	{
 		// Encode "rn" parameter.
 		cfg := uri.QueryParameterEncodingConfig{

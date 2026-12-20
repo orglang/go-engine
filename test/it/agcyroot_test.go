@@ -33,8 +33,8 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 
 	// A case-insensitive lookup preserves the original display spelling.
 	retrieved, err := client.RetrieveAgency(t.Context(), ogen.RetrieveAgencyParams{
-		Sn:     ogen.AnySymbol(strings.ToUpper(name)),
-		Rn:     ogen.AnyRevnum(1),
+		Sn: ogen.AnySymbol(strings.ToUpper(name)),
+		Rn: ogen.AnyRevnum(1),
 	})
 	require.NoError(t, err)
 
@@ -48,8 +48,8 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 	renamed, err := client.EditAgency(t.Context(), &ogen.EditAgcyReq{
 		AgcySn: ogen.AnySymbol(renamedName),
 	}, ogen.EditAgencyParams{
-		Sn:     ogen.AnySymbol(name),
-		Rn:     ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
+		Sn: ogen.AnySymbol(name),
+		Rn: ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
 	})
 	require.NoError(t, err)
 
@@ -59,8 +59,8 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 	require.Equal(t, int64(2), renamedResp.AgcyPtr.AgcyRN)
 
 	_, err = client.RetrieveAgency(t.Context(), ogen.RetrieveAgencyParams{
-		Sn:     ogen.AnySymbol(renamedName),
-		Rn:     ogen.AnyRevnum(1),
+		Sn: ogen.AnySymbol(renamedName),
+		Rn: ogen.AnyRevnum(1),
 	})
 	require.Error(t, err, "stale Agency revision must be rejected")
 

@@ -284,8 +284,8 @@ CREATE TABLE proc_comm_acts (
 
 CREATE TABLE agcy_roots (
     agcy_id varchar PRIMARY KEY,
-    agcy_rn bigint NOT NULL CHECK (agcy_rn > 0),
-    agcy_sn varchar NOT NULL CHECK (agcy_sn <> '')
+    agcy_rn bigint NOT NULL,
+    agcy_sn varchar NOT NULL
 );
 
 CREATE UNIQUE INDEX agcy_roots_agcy_sn_lower_idx

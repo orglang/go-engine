@@ -33,7 +33,7 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 
 	// A case-insensitive lookup preserves the original display spelling.
 	retrieved, err := client.RetrieveAgency(t.Context(), ogen.RetrieveAgencyParams{
-		AgcySn: ogen.AnySymbol(strings.ToUpper(name)),
+		Sn:     ogen.AnySymbol(strings.ToUpper(name)),
 		Rn:     ogen.AnyRevnum(1),
 	})
 	require.NoError(t, err)

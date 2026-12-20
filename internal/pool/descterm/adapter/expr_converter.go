@@ -50,12 +50,12 @@ func statesFromExprRec(parent int64, rec descterm.ExprRec, dto *ExprData) int64 
 	default:
 		panic(fmt.Sprintf("unexpected pool Definition record %T", rec))
 	}
-	dto.States = append(dto.States, ExprState{ExprCK: key, SupExprCK: parent, K: kind, Spec: data})
+	dto.States = append(dto.States, exprStateRow{ExprCK: key, SupExprCK: parent, K: kind, Spec: data})
 	return key
 }
 
 func dataToExprRec(dto ExprData) (descterm.ExprRec, error) {
-	states := make(map[int64]ExprState, len(dto.States))
+	states := make(map[int64]exprStateRow, len(dto.States))
 	for _, state := range dto.States {
 		if _, exists := states[state.ExprCK]; exists {
 			return nil, fmt.Errorf("pool Definition contains duplicate expression %d", state.ExprCK)
@@ -81,7 +81,7 @@ func dataToExprRec(dto ExprData) (descterm.ExprRec, error) {
 	return rec, nil
 }
 
-func statesToExprRec(states map[int64]ExprState, state ExprState, visiting, visited map[int64]struct{}) (descterm.ExprRec, error) {
+func statesToExprRec(states map[int64]exprStateRow, state exprStateRow, visiting, visited map[int64]struct{}) (descterm.ExprRec, error) {
 	if _, exists := visiting[state.ExprCK]; exists {
 		return nil, fmt.Errorf("pool Definition contains cyclic expression %d", state.ExprCK)
 	}

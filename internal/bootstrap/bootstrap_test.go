@@ -8,6 +8,7 @@ import (
 
 	"github.com/samber/do/v2"
 
+	agencyroot "orglang/go-engine/internal/adt/agcyroot"
 	"orglang/go-engine/internal/app"
 	"orglang/go-engine/internal/app/web"
 	"orglang/go-engine/internal/lib/kv"
@@ -44,6 +45,7 @@ func TestNewWithPackagesComposesHTTPRoutes(t *testing.T) {
 		infrastructure,
 		pool.Package,
 		proc.Package,
+		agencyroot.Package,
 		progadapter.Package,
 		web.Package,
 	)

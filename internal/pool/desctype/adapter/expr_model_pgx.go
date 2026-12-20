@@ -21,7 +21,7 @@ type ExprRef struct {
 
 type ExprRec struct {
 	ExprCK int64
-	States []ExprStateRow
+	States []exprStateRow
 }
 
 type ExprSpec struct {

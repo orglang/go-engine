@@ -100,17 +100,36 @@ CREATE TABLE pool_struct_vars (
 CREATE TABLE pool_linear_vars (
 ) INHERITS (pool_exec_vars);
 
+CREATE TABLE pool_exec_imports (
+    importer_exec_id varchar NOT NULL,
+    alias_name varchar NOT NULL,
+    importee_exec_id varchar NOT NULL,
+    PRIMARY KEY (importer_exec_id, alias_name)
+);
+
+CREATE TABLE pool_exec_exchs (
+    exec_id varchar NOT NULL,
+    exch_name varchar NOT NULL,
+    type_id varchar NOT NULL,
+    PRIMARY KEY (exec_id, exch_name)
+);
+
 CREATE TABLE pool_exec_comms (
     comm_id varchar UNIQUE,
     provider_exec_id varchar NOT NULL,
     provider_exec_rn bigint NOT NULL,
     provider_eval_id varchar NOT NULL,
+    exch_name varchar,
     client_exec_id varchar NOT NULL,
     client_exec_rn bigint NOT NULL,
     client_eval_id varchar NOT NULL,
     offset_nr bigint,
     act_nr bigint
 );
+
+CREATE UNIQUE INDEX pool_exec_comms_provider_eval_exch_idx
+    ON pool_exec_comms (provider_eval_id, exch_name)
+    WHERE exch_name IS NOT NULL;
 
 CREATE TABLE pool_comm_acts (
     eval_id varchar NOT NULL,
@@ -223,15 +242,36 @@ CREATE TABLE proc_struct_vars (
 CREATE TABLE proc_linear_vars (
 ) INHERITS (proc_exec_vars);
 
+CREATE TABLE proc_exec_imports (
+    importer_exec_id varchar NOT NULL,
+    alias_name varchar NOT NULL,
+    importee_exec_id varchar NOT NULL,
+    PRIMARY KEY (importer_exec_id, alias_name)
+);
+
+CREATE TABLE proc_exec_exchs (
+    exec_id varchar NOT NULL,
+    exch_name varchar NOT NULL,
+    type_id varchar NOT NULL,
+    PRIMARY KEY (exec_id, exch_name)
+);
+
 CREATE TABLE proc_exec_comms (
     comm_id varchar UNIQUE,
     provider_exec_id varchar NOT NULL,
     provider_exec_rn bigint NOT NULL,
+    provider_eval_id varchar,
+    exch_name varchar,
     client_exec_id varchar NOT NULL,
     client_exec_rn bigint NOT NULL,
+    client_eval_id varchar,
     offset_nr bigint,
     act_nr bigint
 );
+
+CREATE UNIQUE INDEX proc_exec_comms_provider_eval_exch_idx
+    ON proc_exec_comms (provider_eval_id, exch_name)
+    WHERE provider_eval_id IS NOT NULL AND exch_name IS NOT NULL;
 
 CREATE TABLE proc_comm_acts (
     eval_id varchar NOT NULL,

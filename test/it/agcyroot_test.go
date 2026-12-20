@@ -36,7 +36,7 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 	//nolint:bodyclose // DecodeJSON below owns and closes this response body.
 	retrieved, err := client.RetrieveAgency(t.Context(), ogen.RetrieveAgencyParams{
 		AgcySn: ogen.AnySymbol(strings.ToUpper(name)),
-		Rn: ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
+		Rn: ogen.AnyRevnum(1),
 	})
 	require.NoError(t, err)
 
@@ -52,7 +52,7 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 		AgcySn: ogen.AnySymbol(renamedName),
 	}, ogen.EditAgencyParams{
 		AgcySn: ogen.AnySymbol(name),
-		Rn: ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
+		Rn: ogen.AnyRevnum(1),
 	})
 	require.NoError(t, err)
 
@@ -63,7 +63,7 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 
 	_, err = client.RetrieveAgency(t.Context(), ogen.RetrieveAgencyParams{
 		AgcySn: ogen.AnySymbol(renamedName),
-		Rn: ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
+		Rn: ogen.AnyRevnum(1),
 	})
 	require.Error(t, err, "stale Agency revision must be rejected")
 

@@ -27,13 +27,6 @@ var Package = do.Package(
 		}
 		return NewDaoPgx(logger), nil
 	}),
-	do.Lazy[execeval.VarRepo](func(i do.Injector) (execeval.VarRepo, error) {
-		logger, err := do.Invoke[*slog.Logger](i)
-		if err != nil {
-			return nil, err
-		}
-		return NewVarDaoPgx(logger), nil
-	}),
 	do.Lazy[execeval.Broker](func(i do.Injector) (execeval.Broker, error) {
 		pool, err := do.Invoke[pond.Pool](i)
 		if err != nil {
@@ -55,10 +48,6 @@ var Package = do.Package(
 			return nil, err
 		}
 		broker, err := do.Invoke[execeval.Broker](i)
-		if err != nil {
-			return nil, err
-		}
-		varRepo, err := do.Invoke[execeval.VarRepo](i)
 		if err != nil {
 			return nil, err
 		}
@@ -109,7 +98,6 @@ var Package = do.Package(
 		return execeval.NewService(execeval.ServiceDeps{
 			ExecEvalRepo:     evalRepo,
 			ExecEvalBroker:   broker,
-			ExecVarRepo:      varRepo,
 			ExecCommRepo:     commRepo,
 			ExprRepo:         exprRepo,
 			ProcEvalRepo:     procRepo,

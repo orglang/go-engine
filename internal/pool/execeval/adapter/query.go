@@ -17,11 +17,11 @@ WHERE exec_id = $1
   AND exec_rn = $2
 	`
 	insertExecEval = `
-INSERT INTO pool_exec_evals (eval_id, exec_id, term_id, liab_mode)
-VALUES ($1, $2, $3, $4)
+INSERT INTO pool_exec_evals (eval_id, exec_id, term_id)
+VALUES ($1, $2, $3)
 	`
 	selectSnapByEvalPtr = `
-SELECT eval.eval_id, eval.exec_id, exec_root.exec_rn, eval.liab_mode,
+SELECT eval.eval_id, eval.exec_id, exec_root.exec_rn,
     (SELECT array_agg(row(struct_var.*)) FROM pool_struct_vars AS struct_var
      WHERE struct_var.exec_id = eval.exec_id AND struct_var.eval_id = eval.eval_id) AS struct_vars,
     (SELECT array_agg(row(linear_var.*)) FROM pool_linear_vars AS linear_var
@@ -31,7 +31,7 @@ JOIN pool_exec_roots AS exec_root ON exec_root.exec_id = eval.exec_id
 WHERE eval.exec_id = $1 AND eval.eval_id = $2
 `
 	selectSnapByQN = `
-SELECT sem.exec_id AS "sem.exec_id", root.exec_rn AS "sem.exec_rn", sem.liab_mode AS "exec.liab_mode",
+SELECT sem.exec_id AS "sem.exec_id", root.exec_rn AS "sem.exec_rn",
     struct_var.eval_id, struct_var.exec_id, struct_var.exec_rn, struct_var.comm_id, struct_var.chnl_id,
     struct_var.chnl_ph, struct_var.expr_ck, struct_var.side,
     linear_var.eval_id, linear_var.exec_id, linear_var.exec_rn, linear_var.comm_id, linear_var.chnl_id,
@@ -39,10 +39,13 @@ SELECT sem.exec_id AS "sem.exec_id", root.exec_rn AS "sem.exec_rn", sem.liab_mod
 FROM pool_exec_evals sem
 JOIN pool_exec_roots root ON root.exec_id = sem.exec_id
 JOIN pool_desc_binds term ON term.bind_id = sem.term_id AND term.kind = 4
-JOIN pool_struct_vars struct_var ON struct_var.exec_id = sem.exec_id AND struct_var.eval_id = sem.eval_id AND struct_var.side = 1 AND sem.liab_mode = 1
-JOIN pool_linear_vars linear_var ON linear_var.exec_id = sem.exec_id AND linear_var.eval_id = sem.eval_id AND linear_var.side = 1 AND sem.liab_mode = 2
+LEFT JOIN pool_struct_vars struct_var
+    ON struct_var.exec_id = sem.exec_id AND struct_var.eval_id = sem.eval_id AND struct_var.side = 1
+LEFT JOIN pool_linear_vars linear_var
+    ON linear_var.exec_id = sem.exec_id AND linear_var.eval_id = sem.eval_id AND linear_var.side = 1
 WHERE term.bind_qn = $1
-ORDER BY struct_var.exec_rn DESC, linear_var.exec_rn DESC
+  AND (struct_var.eval_id IS NOT NULL OR linear_var.eval_id IS NOT NULL)
+ORDER BY GREATEST(COALESCE(struct_var.exec_rn, 0), COALESCE(linear_var.exec_rn, 0)) DESC
 LIMIT 1
 `
 	selectEvalPtrsByTermID = `

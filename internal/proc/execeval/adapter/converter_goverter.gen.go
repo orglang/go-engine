@@ -4,7 +4,6 @@
 package adapter
 
 import (
-	core2 "orglang/go-engine/internal/adt/execvar/core"
 	core1 "orglang/go-engine/internal/adt/identity/core"
 	core "orglang/go-engine/internal/proc/execeval/core"
 )
@@ -15,7 +14,6 @@ func init() {
 		adapterEvalRec.EvalID = core1.ConvertToString(source.EvalPtr.EvalID)
 		adapterEvalRec.ExecID = core1.ConvertToString(source.EvalPtr.RootPtr.ExecID)
 		adapterEvalRec.TermID = core1.ConvertToString(source.TermPtr.TermID)
-		adapterEvalRec.LiabMode = int16(source.LiabMode)
 		return adapterEvalRec
 	}
 	DataToEvalRec = func(source EvalRec) (core.EvalRec, error) {
@@ -30,7 +28,6 @@ func init() {
 			return coreEvalRec, err
 		}
 		coreEvalRec.TermPtr = coreTermPtr
-		coreEvalRec.LiabMode = core2.Mode(source.LiabMode)
 		return coreEvalRec, nil
 	}
 }

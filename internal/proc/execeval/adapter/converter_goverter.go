@@ -15,6 +15,5 @@ var (
 	// goverter:map EvalPtr.EvalID EvalID
 	// goverter:map EvalPtr.RootPtr.ExecID ExecID
 	// goverter:map TermPtr.TermID TermID
-	// goverter:map LiabMode LiabMode
 	DataFromEvalRec func(execeval.EvalRec) EvalRec
 )

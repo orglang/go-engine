@@ -20,9 +20,10 @@ type OldEvalSpec struct {
 }
 
 type EvalRec struct {
-	EvalPtr  execroot.EvalPtr
-	TermPtr  descterm.TermPtr
-	LiabMode execvar.Mode
+	EvalPtr   execroot.EvalPtr
+	TermPtr   descterm.TermPtr
+	LiabVar   execvar.VarRec
+	AssetVars []execvar.VarRec
 }
 
 type EvalMod struct {
@@ -43,7 +44,6 @@ type EvalSnap1 struct {
 
 type EvalSnap2 struct {
 	EvalPtr    execroot.EvalPtr
-	LiabMode   execvar.Mode
 	StructVars []execvar.StructRec
 	LinearVars []execvar.LinearRec
 }

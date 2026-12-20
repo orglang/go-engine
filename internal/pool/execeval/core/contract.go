@@ -29,12 +29,8 @@ type Broker interface {
 
 type Repo interface {
 	AddRec(context.Context, tx.Conn, EvalRec) error
+	AddVars(context.Context, tx.Conn, []execvar.VarRec) error
 	GetSnapByEvalPtr(context.Context, tx.Conn, execroot.EvalPtr) (EvalSnap2, error)
 	GetSnapMapByQNs(context.Context, tx.Conn, []uniqsym.ADT) (map[uniqsym.ADT]EvalSnap1, error)
 	ListEvalPtrsByTermID(context.Context, tx.Conn, identity.ADT) ([]execroot.EvalPtr, error)
-}
-
-// VarRepo persists the variable records owned by a Pool Evaluation.
-type VarRepo interface {
-	AddRecs(context.Context, tx.Conn, []execvar.VarRec) error
 }

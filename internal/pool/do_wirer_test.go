@@ -34,7 +34,6 @@ func TestPackageProvidesDescriptorTermPortsAndService(t *testing.T) {
 		call func() error
 	}{
 		{"pool communication repository", func() error { _, err := do.Invoke[execcomm.Repo](injector); return err }},
-		{"pool component-variable repository", func() error { _, err := do.Invoke[execeval.VarRepo](injector); return err }},
 		{"pool execution-evaluation repository", func() error { _, err := do.Invoke[execeval.Repo](injector); return err }},
 		{"pool desctype type repository", func() error { _, err := do.Invoke[desctype.TypeRepo](injector); return err }},
 		{"pool descriptor-term declaration repository", func() error { _, err := do.Invoke[descterm.DecRepo](injector); return err }},

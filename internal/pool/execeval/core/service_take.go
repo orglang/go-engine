@@ -91,7 +91,7 @@ func (s *service) Take(ctx context.Context, spec OldStepSpec) (err error) {
 		if err = s.commRepo.ModifyRec(txCtx, conn, commMod); err != nil {
 			return err
 		}
-		return s.execVarRepo.AddRecs(txCtx, conn, evalMod.Vars)
+		return s.execEvalRepo.AddVars(txCtx, conn, evalMod.Vars)
 	})
 	if transactErr != nil {
 		s.log.Error("step taking failed", rootPtrAttr)

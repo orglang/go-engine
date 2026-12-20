@@ -60,7 +60,7 @@ func (s *service) Run(ctx context.Context, spec OldEvalSpec) (_ execroot.EvalPtr
 		s.log.Error("creation failed", specAttr)
 		return execroot.EvalPtr{}, getErr2
 	}
-	newEval := EvalRec{EvalPtr: execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.New()}, TermPtr: termPtr, LiabMode: execvar.StructMode}
+	newEval := EvalRec{EvalPtr: execroot.EvalPtr{EvalID: identity.New(), RootPtr: execroot.New()}, TermPtr: termPtr}
 	// Reserve the provider-side communication identity in its liability variable.
 	// The Communication record itself is created when a client execution attaches.
 	newCommID := identity.New()
@@ -111,15 +111,13 @@ func (s *service) Run(ctx context.Context, spec OldEvalSpec) (_ execroot.EvalPtr
 			ExprCK:   exprCK,
 		})
 	}
+	newEval.LiabVar = newLiabVar
+	newEval.AssetVars = newAssetVars
 	transactErr := s.transactor.ExplicitTx(ctx, func(txCtx context.Context, conn tx.Conn) error {
 		if err = s.execRootRepo.AddRec(txCtx, conn, execroot.RootRec{RootPtr: newEval.EvalPtr.RootPtr}); err != nil {
 			return err
 		}
 		err = s.execEvalRepo.AddRec(txCtx, conn, newEval)
-		if err != nil {
-			return err
-		}
-		err = s.execVarRepo.AddRecs(txCtx, conn, append(newAssetVars, newLiabVar))
 		if err != nil {
 			return err
 		}

@@ -28,7 +28,7 @@ func init() {
 		adapterCommQry.ChnlID = adapter1.ConvertOptionToNullString(source.ChnlID)
 		return adapterCommQry
 	}
-	DataToSnap = func(source CommSnap) (core.CommSnap, error) {
+	DataToSnap = func(source commSnapRow) (core.CommSnap, error) {
 		var coreCommSnap core.CommSnap
 		coreADT, err := dataToCommID(source)
 		if err != nil {

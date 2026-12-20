@@ -1,10 +1,10 @@
 package adapter
 
 import (
+	"fmt"
 	execrootadapter "orglang/go-engine/internal/adt/execroot/adapter"
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
-	execvar "orglang/go-engine/internal/adt/execvar/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
@@ -24,9 +24,7 @@ func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 	if err != nil {
 		return execeval.EvalSnap1{}, err
 	}
-	mode := execvar.Mode(dto.LiabMode)
-	switch mode {
-	case execvar.StructMode:
+	if dto.StructVar != nil && dto.LinearVar == nil {
 		rec, err := execvaradapter.DataToStructRec(*dto.StructVar)
 		if err != nil {
 			return execeval.EvalSnap1{}, err
@@ -34,36 +32,23 @@ func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 		evalPtr := rec.GetEvalPtr()
 		evalPtr.RootPtr = rootPtr
 		return execeval.EvalSnap1{EvalPtr: evalPtr, LiabVar: rec}, nil
-	case execvar.LinearMode:
+	}
+	if dto.LinearVar != nil && dto.StructVar == nil {
 		rec, err := execvaradapter.DataToLinearRec(*dto.LinearVar)
 		if err != nil {
 			return execeval.EvalSnap1{}, err
 		}
 		return execeval.EvalSnap1{EvalPtr: execroot.EvalPtr{EvalID: rec.GetEvalPtr().EvalID, RootPtr: rootPtr}, LiabVar: rec}, nil
-	default:
-		panic(execvar.ErrUnexpectedVarMode(mode))
 	}
+	return execeval.EvalSnap1{}, fmt.Errorf("expected exactly one liability variable, got struct=%t linear=%t", dto.StructVar != nil, dto.LinearVar != nil)
 }
 
 func DataFromEvalRec(rec execeval.EvalRec) EvalRec {
 	return EvalRec{
 		EvalID:   identity.ConvertToString(rec.EvalPtr.EvalID),
 		ExecID:   identity.ConvertToString(rec.EvalPtr.ExecID),
-		TermID:   identity.ConvertToString(rec.TermPtr.TermID),
-		LiabMode: int16(varMode(rec.LiabVar)),
+		TermID: identity.ConvertToString(rec.TermPtr.TermID),
 	}
-}
-
-func varMode(rec execvar.VarRec) execvar.Mode {
-	switch rec.(type) {
-	case execvar.StructRec:
-		return execvar.StructMode
-	case execvar.LinearRec:
-		return execvar.LinearMode
-	default:
-		panic(execvar.ErrUnexpectedVarRecType(rec))
-	}
-}
 
 func DataToEvalSnap2(dto EvalSnap2) (execeval.EvalSnap2, error) {
 	evalID, err := identity.ConvertFromString(dto.EvalID)
@@ -87,7 +72,6 @@ func DataToEvalSnap2(dto EvalSnap2) (execeval.EvalSnap2, error) {
 			EvalID:  evalID,
 			RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)},
 		},
-		LiabMode:   execvar.Mode(dto.LiabMode),
 		StructVars: structVars,
 		LinearVars: linearVars,
 	}, nil
@@ -98,7 +82,6 @@ func DataFromEvalSnap2(rec execeval.EvalSnap2) EvalSnap2 {
 		EvalID:     identity.ConvertToString(rec.EvalPtr.EvalID),
 		ExecID:     identity.ConvertToString(rec.EvalPtr.ExecID),
 		ExecRN:     int64(rec.EvalPtr.ExecRN),
-		LiabMode:   int16(rec.LiabMode),
 		StructVars: execvaradapter.DataFromStructRecs(rec.StructVars),
 		LinearVars: execvaradapter.DataFromLinearRecs(rec.LinearVars),
 	}

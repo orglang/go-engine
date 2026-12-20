@@ -56,3 +56,68 @@ func (dao *execRootDaoPgx) TouchRec(ctx context.Context, conn tx.Conn, ptr execr
 	dao.log.Log(ctx, lf.LevelTrace, "execution root revision updated", slog.Any("rootPtr", ptr))
 	return nil
 }
+
+func (dao *execRootDaoPgx) ReplaceImports(ctx context.Context, conn tx.Conn, ptr execroot.RootPtr, specs []execroot.VarSpec) (bool, error) {
+	type importRow struct {
+		AliasName string
+		ImporteeExecID string
+	}
+	rows, err := conn.Pgx.Query(ctx, selectExecImports, ptr.ExecID.String())
+	if err != nil {
+		return false, err
+	}
+	currentRows, err := pgx.CollectRows(rows, pgx.RowToStructByName[importRow])
+	if err != nil {
+		return false, err
+	}
+	current := make(map[string]string, len(currentRows))
+	for _, row := range currentRows {
+		current[row.AliasName] = row.ImporteeExecID
+	}
+
+	next := make(map[string]string, len(specs))
+	for _, spec := range specs {
+		alias := string(spec.AliasName)
+		target := spec.ExecID.String()
+		if alias == "" || spec.ExecID.IsEmpty() || spec.ExecID == ptr.ExecID {
+			return false, execroot.ErrInvalidImportSpec
+		}
+		if _, exists := next[alias]; exists {
+			return false, execroot.ErrInvalidImportSpec
+		}
+		targetExists, err := db.QueryOne[struct{ Exists bool }](ctx, conn, selectImportTargetExists, target)
+		if err != nil {
+			return false, err
+		}
+		if !targetExists.Exists {
+			return false, execroot.ErrImportTargetMissing
+		}
+		if existing, exists := current[alias]; exists && existing != target {
+			return false, execroot.ErrImportAliasConflict
+		}
+		next[alias] = target
+	}
+
+	changed := len(current) != len(next)
+	if !changed {
+		for alias, target := range next {
+			if current[alias] != target {
+				changed = true
+				break
+			}
+		}
+	}
+	if !changed {
+		return false, nil
+	}
+
+	if _, err := conn.Pgx.Exec(ctx, deleteExecImports, ptr.ExecID.String()); err != nil {
+		return false, err
+	}
+	for alias, target := range next {
+		if _, err := conn.Pgx.Exec(ctx, insertExecImport, ptr.ExecID.String(), alias, target); err != nil {
+			return false, err
+		}
+	}
+	return true, nil
+}

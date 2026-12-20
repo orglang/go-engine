@@ -76,8 +76,7 @@ CREATE TABLE pool_exec_roots (
 CREATE TABLE pool_exec_evals (
     eval_id varchar UNIQUE NOT NULL,
     exec_id varchar NOT NULL,
-    term_id varchar NOT NULL,
-    liab_mode smallint
+    term_id varchar NOT NULL
 );
 
 CREATE INDEX pool_exec_evals_exec_id_idx ON pool_exec_evals (exec_id);

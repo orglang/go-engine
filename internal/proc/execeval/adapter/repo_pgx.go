@@ -41,36 +41,36 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 	return nil
 }
 
-func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execroot.RootPtr) (execeval.evalSnapRow, error) {
+func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execroot.RootPtr) (execeval.EvalSnap, error) {
 	rootPtrAttr := slog.Any("rootPtr", ref)
 	rows, err := conn.Pgx.Query(ctx, selectSnapByRootPtr, ref.ExecID.String(), int64(ref.ExecRN))
 	if err != nil {
 		dao.log.Error("query execution failed", rootPtrAttr)
-		return execeval.evalSnapRow{}, err
+		return execeval.EvalSnap{}, err
 	}
 	defer rows.Close()
 	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[evalSnapRow])
 	if err != nil {
 		dao.log.Error("snapshot scanning failed", rootPtrAttr, slog.Any("error", err))
 		if errors.Is(err, pgx.ErrNoRows) {
-			return execeval.evalSnapRow{}, fmt.Errorf("%w: %v", execeval.ErrExecutionMissing, ref)
+			return execeval.EvalSnap{}, fmt.Errorf("%w: %v", execeval.ErrExecutionMissing, ref)
 		}
-		return execeval.evalSnapRow{}, err
+		return execeval.EvalSnap{}, err
 	}
 	linearVars, err := execvaradapter.DataToLinearRecs(dto.LinearVars)
 	if err != nil {
 		dao.log.Error("snapshot conversion failed", rootPtrAttr, slog.Any("error", err))
-		return execeval.evalSnapRow{}, err
+		return execeval.EvalSnap{}, err
 	}
 	evalID, err := identity.ConvertFromString(dto.EvalID)
 	if err != nil {
-		return execeval.evalSnapRow{}, err
+		return execeval.EvalSnap{}, err
 	}
 	execID, err := identity.ConvertFromString(dto.ExecID)
 	if err != nil {
-		return execeval.evalSnapRow{}, err
+		return execeval.EvalSnap{}, err
 	}
-	return execeval.evalSnapRow{
+	return execeval.EvalSnap{
 		EvalPtr:    execroot.EvalPtr{EvalID: evalID, RootPtr: execroot.RootPtr{ExecID: execID, ExecRN: seqnum.ADT(dto.ExecRN)}},
 		LinearVars: linearVars,
 	}, nil

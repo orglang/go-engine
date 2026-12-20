@@ -45,35 +45,23 @@ func DataToEvalSnap1(dto EvalSnap1) (execeval.EvalSnap1, error) {
 	}
 }
 
-func DataToEvalRec(dto EvalRec) (execeval.EvalRec, error) {
-	evalID, err := identity.ConvertFromString(dto.EvalID)
-	if err != nil {
-		return execeval.EvalRec{}, err
-	}
-	execID, err := identity.ConvertFromString(dto.ExecID)
-	if err != nil {
-		return execeval.EvalRec{}, err
-	}
-	termID, err := identity.ConvertFromString(dto.TermID)
-	if err != nil {
-		return execeval.EvalRec{}, err
-	}
-	return execeval.EvalRec{
-		EvalPtr: execroot.EvalPtr{
-			EvalID:  evalID,
-			RootPtr: execroot.RootPtr{ExecID: execID},
-		},
-		TermPtr:  descterm.TermPtr{TermID: termID},
-		LiabMode: execvar.Mode(dto.LiabMode),
-	}, nil
-}
-
 func DataFromEvalRec(rec execeval.EvalRec) EvalRec {
 	return EvalRec{
 		EvalID:   identity.ConvertToString(rec.EvalPtr.EvalID),
 		ExecID:   identity.ConvertToString(rec.EvalPtr.ExecID),
 		TermID:   identity.ConvertToString(rec.TermPtr.TermID),
-		LiabMode: int16(rec.LiabMode),
+		LiabMode: int16(varMode(rec.LiabVar)),
+	}
+}
+
+func varMode(rec execvar.VarRec) execvar.Mode {
+	switch rec.(type) {
+	case execvar.StructRec:
+		return execvar.StructMode
+	case execvar.LinearRec:
+		return execvar.LinearMode
+	default:
+		panic(execvar.ErrUnexpectedVarRecType(rec))
 	}
 }
 

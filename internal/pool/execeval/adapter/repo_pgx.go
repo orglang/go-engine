@@ -41,7 +41,10 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 		dao.log.Error("query execution failed", rootPtrAttr)
 		return err
 	}
-	if err := dao.AddVars(ctx, conn, rec.Vars); err != nil {
+	vars := make([]execvar.VarRec, 0, len(rec.AssetVars)+1)
+	vars = append(vars, rec.AssetVars...)
+	vars = append(vars, rec.LiabVar)
+	if err := dao.AddVars(ctx, conn, vars); err != nil {
 		return err
 	}
 	dao.log.Log(ctx, lf.LevelTrace, "addition succeed", slog.Any("dto", dto))

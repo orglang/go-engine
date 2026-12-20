@@ -60,7 +60,7 @@ func (dao *execRootDaoPgx) TouchRec(ctx context.Context, conn tx.Conn, ptr execr
 
 func (dao *execRootDaoPgx) ReplaceImports(ctx context.Context, conn tx.Conn, ptr execroot.RootPtr, specs []execroot.VarSpec) (bool, error) {
 	type importRow struct {
-		AliasName string
+		AliasName      string
 		ImporteeExecID string
 	}
 	rows, err := conn.Pgx.Query(ctx, selectExecImports, ptr.ExecID.String())

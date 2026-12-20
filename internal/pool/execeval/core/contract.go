@@ -34,8 +34,3 @@ type Repo interface {
 	GetSnapMapByQNs(context.Context, tx.Conn, []uniqsym.ADT) (map[uniqsym.ADT]EvalSnap1, error)
 	ListEvalPtrsByTermID(context.Context, tx.Conn, identity.ADT) ([]execroot.EvalPtr, error)
 }
-
-// VarRepo persists the variable records owned by a Pool Evaluation.
-type VarRepo interface {
-	AddRecs(context.Context, tx.Conn, []execvar.VarRec) error
-}

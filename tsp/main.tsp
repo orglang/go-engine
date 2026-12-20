@@ -9,6 +9,7 @@ import "./models/any/term/var.tsp";
 import "./models/any/type/var.tsp";
 import "./models/any/exec/root.tsp";
 import "./models/any/desc/root.tsp";
+import "./models/any/agcy/root.tsp";
 import "./models/any/imp/var.tsp";
 import "./models/proc/desc/root.tsp";
 import "./models/pool/desc/root.tsp";

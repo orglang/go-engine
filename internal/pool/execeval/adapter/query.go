@@ -17,8 +17,8 @@ WHERE exec_id = $1
   AND exec_rn = $2
 	`
 	insertExecEval = `
-INSERT INTO pool_exec_evals (eval_id, exec_id, term_id, liab_mode)
-VALUES ($1, $2, $3, $4)
+INSERT INTO pool_exec_evals (eval_id, exec_id, term_id)
+VALUES ($1, $2, $3)
 	`
 	selectSnapByEvalPtr = `
 SELECT eval.eval_id, eval.exec_id, exec_root.exec_rn, eval.liab_mode,

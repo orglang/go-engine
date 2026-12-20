@@ -16,6 +16,23 @@ SET exec_rn = exec_rn + 1
 WHERE exec_id = $1
   AND exec_rn = $2
 	`
+	selectExecImports = `
+SELECT alias_name, importee_exec_id
+FROM pool_exec_imps
+WHERE importer_exec_id = $1
+`
+	deleteExecImports = `
+DELETE FROM pool_exec_imps
+WHERE importer_exec_id = $1
+`
+	insertExecImport = `
+INSERT INTO pool_exec_imps (importer_exec_id, alias_name, importee_exec_id)
+VALUES ($1, $2, $3)
+`
+	selectImportTargetExists = `
+SELECT EXISTS (SELECT 1 FROM pool_exec_roots WHERE exec_id = $1) AS exists
+`
+
 	insertExecEval = `
 INSERT INTO pool_exec_evals (eval_id, exec_id, term_id)
 VALUES ($1, $2, $3)

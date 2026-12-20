@@ -23,7 +23,7 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 
 	created, err := client.EditAgency(t.Context(), &ogen.EditAgcyReq{
 		AgcySn: ogen.AnySymbol(name),
-	}, ogen.EditAgencyParams{AgcySn: ogen.AnySymbol(name)})
+	}, ogen.EditAgencyParams{Sn: ogen.AnySymbol(name)})
 	require.NoError(t, err)
 
 	createdResp, err := harness.DecodeJSON[editAgencyResponse](created)
@@ -48,7 +48,7 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 	renamed, err := client.EditAgency(t.Context(), &ogen.EditAgcyReq{
 		AgcySn: ogen.AnySymbol(renamedName),
 	}, ogen.EditAgencyParams{
-		AgcySn: ogen.AnySymbol(name),
+		Sn:     ogen.AnySymbol(name),
 		Rn:     ogen.OptAnyRevnum{Set: true, Value: ogen.AnyRevnum(1)},
 	})
 	require.NoError(t, err)
@@ -59,14 +59,14 @@ func TestIntegrationAgencyAggregateHTTP(t *testing.T) {
 	require.Equal(t, int64(2), renamedResp.AgcyPtr.AgcyRN)
 
 	_, err = client.RetrieveAgency(t.Context(), ogen.RetrieveAgencyParams{
-		AgcySn: ogen.AnySymbol(renamedName),
+		Sn:     ogen.AnySymbol(renamedName),
 		Rn:     ogen.AnyRevnum(1),
 	})
 	require.Error(t, err, "stale Agency revision must be rejected")
 
 	_, err = client.EditAgency(t.Context(), &ogen.EditAgcyReq{
 		AgcySn: ogen.AnySymbol(strings.ToLower(name)),
-	}, ogen.EditAgencyParams{AgcySn: ogen.AnySymbol(strings.ToLower(name))})
+	}, ogen.EditAgencyParams{Sn: ogen.AnySymbol(strings.ToLower(name))})
 	require.Error(t, err, "case-insensitive duplicate Agency name must be rejected")
 }
 

@@ -12,9 +12,8 @@ import (
 )
 
 type EvalRec struct {
-	EvalPtr  execroot.EvalPtr
-	TermPtr  descterm.TermPtr
-	LiabMode execvar.Mode
+	EvalPtr execroot.EvalPtr
+	TermPtr descterm.TermPtr
 }
 
 type EvalMod struct {

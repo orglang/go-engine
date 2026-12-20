@@ -14,34 +14,34 @@ func TestDataToExprRecRejectsMalformedTree(t *testing.T) {
 		{
 			name: "missing root",
 			states: []exprStateRow{
-				{ExprCK: 2, K: CloseKind, Spec: exprStateRowSpec{ContChnlPH: "done"}},
+				{ExprCK: 2, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
 			},
 		},
 		{
 			name: "duplicate expression",
 			states: []exprStateRow{
-				{ExprCK: 1, K: CloseKind, Spec: exprStateRowSpec{ContChnlPH: "done"}},
-				{ExprCK: 1, K: CloseKind, Spec: exprStateRowSpec{ContChnlPH: "done"}},
+				{ExprCK: 1, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
+				{ExprCK: 1, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
 			},
 		},
 		{
 			name: "root has parent",
 			states: []exprStateRow{
-				{ExprCK: 1, SupExprCK: 2, K: CloseKind, Spec: exprStateRowSpec{ContChnlPH: "done"}},
+				{ExprCK: 1, SupExprCK: 2, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
 			},
 		},
 		{
 			name: "unreachable expression",
 			states: []exprStateRow{
-				{ExprCK: 1, K: CloseKind, Spec: exprStateRowSpec{ContChnlPH: "done"}},
-				{ExprCK: 2, K: CloseKind, Spec: exprStateRowSpec{ContChnlPH: "other"}},
+				{ExprCK: 1, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
+				{ExprCK: 2, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "other"}},
 			},
 		},
 		{
 			name: "child has unexpected parent",
 			states: []exprStateRow{
-				{ExprCK: 1, K: WaitKind, Spec: exprStateRowSpec{ContChnlPH: "done", ContExprCK: 2}},
-				{ExprCK: 2, SupExprCK: 3, K: CloseKind, Spec: exprStateRowSpec{ContChnlPH: "done"}},
+				{ExprCK: 1, K: WaitKind, Spec: ExprStateSpec{ContChnlPH: "done", ContExprCK: 2}},
+				{ExprCK: 2, SupExprCK: 3, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
 			},
 		},
 		{
@@ -69,7 +69,7 @@ func TestDataToExprRecAllowsSharedCaseContinuation(t *testing.T) {
 			{
 				ExprCK: 1,
 				K:      CaseKind,
-				Spec: exprStateRowSpec{
+				Spec: ExprStateSpec{
 					CommChnlPH: "request",
 					MatchExprs: []MatchData{{PatExpr: "accepted", ContExprCK: 2}, {PatExpr: "rejected", ContExprCK: 2}},
 				},
@@ -78,7 +78,7 @@ func TestDataToExprRecAllowsSharedCaseContinuation(t *testing.T) {
 				ExprCK:    2,
 				SupExprCK: 1,
 				K:         CloseKind,
-				Spec:      exprStateRowSpec{ContChnlPH: "done"},
+				Spec:      ExprStateSpec{ContChnlPH: "done"},
 			},
 		},
 	})

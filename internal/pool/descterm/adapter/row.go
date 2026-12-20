@@ -27,8 +27,6 @@ type termRow struct {
 	ExprCK sql.NullInt64 `db:"expr_ck"`
 }
 
-package adapter
-
 type exprStateRow struct {
 	ExprCK    int64         `db:"expr_ck"`
 	SupExprCK int64         `db:"sup_expr_ck"`

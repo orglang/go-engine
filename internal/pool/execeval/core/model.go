@@ -20,10 +20,10 @@ type OldEvalSpec struct {
 }
 
 type EvalRec struct {
-	EvalPtr  execroot.EvalPtr
-	TermPtr  descterm.TermPtr
-	LiabMode execvar.Mode
-	Vars     []execvar.VarRec
+	EvalPtr   execroot.EvalPtr
+	TermPtr   descterm.TermPtr
+	LiabVar   execvar.VarRec
+	AssetVars []execvar.VarRec
 }
 
 type EvalMod struct {

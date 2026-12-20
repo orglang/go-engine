@@ -1,6 +1,6 @@
 package adapter
 
-type ExprStateRow struct {
+type exprStateRow struct {
 	ExprCK    int64    `db:"expr_ck"`
 	SupExprCK int64    `db:"sup_expr_ck"`
 	K         ExprKind `db:"kind"`

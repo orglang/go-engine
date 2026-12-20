@@ -44,7 +44,6 @@ type EvalSnap1 struct {
 
 type EvalSnap2 struct {
 	EvalPtr    execroot.EvalPtr
-	LiabMode   execvar.Mode
 	StructVars []execvar.StructRec
 	LinearVars []execvar.LinearRec
 }

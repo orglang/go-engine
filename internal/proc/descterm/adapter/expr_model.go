@@ -18,7 +18,7 @@ const (
 )
 
 type ExprData struct {
-	ExprCK int64       `db:"expr_ck"`
+	ExprCK int64          `db:"expr_ck"`
 	States []exprStateRow `db:"states"`
 }
 type MatchData struct {

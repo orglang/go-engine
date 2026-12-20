@@ -15,4 +15,3 @@ type EvalMod struct {
 	ExecPtrs   []execrootadapter.RootPtr
 	LinearVars []execvaradapter.VarRec
 }
-

@@ -100,7 +100,7 @@ CREATE TABLE pool_struct_vars (
 CREATE TABLE pool_linear_vars (
 ) INHERITS (pool_exec_vars);
 
-CREATE TABLE pool_exec_imports (
+CREATE TABLE pool_exec_imps (
     importer_exec_id varchar NOT NULL,
     alias_name varchar NOT NULL,
     importee_exec_id varchar NOT NULL,
@@ -242,7 +242,7 @@ CREATE TABLE proc_struct_vars (
 CREATE TABLE proc_linear_vars (
 ) INHERITS (proc_exec_vars);
 
-CREATE TABLE proc_exec_imports (
+CREATE TABLE proc_exec_imps (
     importer_exec_id varchar NOT NULL,
     alias_name varchar NOT NULL,
     importee_exec_id varchar NOT NULL,

@@ -139,7 +139,7 @@ op editAgency(
 @extension("x-ogen-operation-group", "Agency")
 op retrieveAgency(
   @path agcySn: Any.Symbol,
-  @query rn?: Any.Revnum,
+  @query rn: Any.Revnum,
 ): Ok<RetrieveAgcyResp>;
 
 // Pool Descriptions

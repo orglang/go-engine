@@ -11,7 +11,9 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	identity "orglang/go-engine/internal/adt/identity/core"
+	identity execvaradapter "orglang/go-engine/internal/adt/execvar/adapter"
+	execvar "orglang/go-engine/internal/adt/execvar/core"
+	"orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	"orglang/go-engine/internal/adt/uniqsym"
 	"orglang/go-engine/internal/lib/lf"
@@ -39,9 +41,54 @@ func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRe
 		dao.log.Error("query execution failed", rootPtrAttr)
 		return err
 	}
+	if err := dao.AddVars(ctx, conn, rec.Vars); err != nil {
+		return err
+	}
 	dao.log.Log(ctx, lf.LevelTrace, "addition succeed", slog.Any("dto", dto))
 	return nil
 }
+
+func (dao *daoPgx) AddVars(ctx context.Context, conn tx.Conn, recs []execvar.VarRec) (err error) {
+	batch := pgx.Batch{}
+	for _, rec := range recs {
+		dto := execvaradapter.DataFromVarRec(rec)
+		batch.Queue(varInsertSQL(varTableName(rec)), dto.EvalID, dto.ExecID, dto.ExecRN, dto.CommID, dto.ChnlID, dto.ChnlPH, dto.ExprCK, dto.ChnlSide)
+	}
+	if batch.Len() == 0 { return nil }
+	br := conn.Pgx.SendBatch(ctx, &batch)
+	defer func() { err = errors.Join(err, br.Close()) }()
+	for _, rec := range recs {
+		if _, err = br.Exec(); err != nil {
+			dao.log.Error("execution-variable insertion failed", slog.Any("rec", rec))
+			return err
+		}
+	}
+	dao.log.Log(ctx, lf.LevelTrace, "execution-variable insertion succeed")
+	return nil
+}
+
+func varTableName(rec execvar.VarRec) string {
+	switch rec.(type) {
+	case execvar.StructRec: return poolStructVars
+	case execvar.LinearRec: return poolLinearVars
+	default: panic(execvar.ErrUnexpectedVarRecType(rec))
+	}
+}
+
+func varInsertSQL(table string) string {
+	switch table {
+	case poolStructVars: return insertStructVar
+	case poolLinearVars: return insertLinearVar
+	default: panic("unexpected execution-variable table")
+	}
+}
+
+const (
+	poolStructVars = "pool_struct_vars"
+	poolLinearVars = "pool_linear_vars"
+	insertStructVar = `INSERT INTO pool_struct_vars (eval_id, exec_id, exec_rn, comm_id, chnl_id, expr_ck, chnl_ph, side) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`
+	insertLinearVar = `INSERT INTO pool_linear_vars (eval_id, exec_id, exec_rn, comm_id, chnl_id, expr_ck, chnl_ph, side) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`
+)
 
 func (dao *daoPgx) GetSnapByEvalPtr(ctx context.Context, conn tx.Conn, ref execroot.EvalPtr) (execeval.EvalSnap2, error) {
 	rootPtrAttr := slog.Any("rootPtr", ref)

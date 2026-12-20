@@ -122,6 +122,26 @@ model ProblemDetailsResp {
 @extension("x-ogen-operation-group", "Program")
 op createDescription(@body source: string): CreatedNoBody;
 
+// Agencies
+/** Create or edit an Agency using its symbolic name and expected revision. */
+@patch
+@route("/agencies/{agcySn}")
+@extension("x-ogen-operation-group", "Agency")
+op editAgency(
+  @path agcySn: Any.Symbol,
+  @query rn?: Any.Revnum,
+  @body request: EditAgcyReq,
+): Ok<EditAgcyResp>;
+
+/** Retrieve an Agency by symbolic name and expected revision. */
+@get
+@route("/agencies/{agcySn}")
+@extension("x-ogen-operation-group", "Agency")
+op retrieveAgency(
+  @path agcySn: Any.Symbol,
+  @query rn?: Any.Revnum,
+): Ok<RetrieveAgcyResp>;
+
 // Pool Descriptions
 /** Atomically edit a Pool Description aggregate using its expected revision. */
 @patch

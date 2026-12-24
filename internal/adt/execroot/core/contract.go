@@ -12,4 +12,5 @@ type Repo interface {
 	AddRec(context.Context, tx.Conn, RootRec) error
 	GetRecByID(context.Context, tx.Conn, identity.ADT) (RootRec, error)
 	TouchRec(context.Context, tx.Conn, RootPtr) error
+	ReplaceImports(context.Context, tx.Conn, RootPtr, []VarSpec) (bool, error)
 }

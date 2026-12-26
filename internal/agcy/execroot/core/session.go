@@ -1,56 +1,34 @@
 package core
 
 import (
-	"crypto/rand"
-	"crypto/sha256"
-	"crypto/subtle"
-	"encoding/base64"
 	"time"
 
+	execsess "orglang/go-engine/internal/agcy/execsess/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
 // Authenticate verifies a Password Cred, then creates a Session for the identity.
-func (rec *AgcyRec) Authenticate(expectedRN seqnum.ADT, password string, createdAt time.Time) (SessionToken, error) {
+func (rec *AgcyRec) Authenticate(expectedRN seqnum.ADT, password string, createdAt time.Time) (execsess.Token, error) {
 	if err := rec.ValidateRevision(expectedRN); err != nil {
-		return SessionToken{}, err
+		return execsess.Token{}, err
 	}
 	if !rec.VerifyPassword(password) {
-		return SessionToken{}, ErrInvalidCredentials
+		return execsess.Token{}, ErrInvalidCredentials
 	}
-	return rec.createSession(createdAt)
-}
-
-// createSession generates an opaque 256-bit bearer token, stores only its SHA-256
-// hash, and advances the shared AgcyRoot revision.
-func (rec *AgcyRec) createSession(createdAt time.Time) (SessionToken, error) {
-	raw := make([]byte, 32)
-	if _, err := rand.Read(raw); err != nil {
-		return SessionToken{}, ErrSessionTokenGenerationFailed
+	session, token, err := execsess.New(createdAt)
+	if err != nil {
+		return execsess.Token{}, err
 	}
-
-	token := base64.RawURLEncoding.EncodeToString(raw)
-	sessionID := identity.New()
-	rec.Sessions = append(rec.Sessions, Session{
-		SessionID: sessionID,
-		TokenHash: sha256.Sum256([]byte(token)),
-		CreatedAt: createdAt,
-	})
+	rec.Sessions = append(rec.Sessions, session)
 	rec.ExecRN = rec.ExecRN.Next()
-
-	return SessionToken{SessionID: sessionID, Token: token}, nil
+	return token, nil
 }
 
 // VerifySession matches a presented bearer token against the stored Session hashes.
-// It returns the matching Session ID; raw tokens are never retained in AgcyRec.
 func (rec AgcyRec) VerifySession(token string) (identity.ADT, bool) {
-	if token == "" {
-		return identity.ADT{}, false
-	}
-	hash := sha256.Sum256([]byte(token))
 	for _, session := range rec.Sessions {
-		if subtle.ConstantTimeCompare(hash[:], session.TokenHash[:]) == 1 {
+		if session.Verify(token) {
 			return session.SessionID, true
 		}
 	}

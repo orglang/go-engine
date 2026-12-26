@@ -4,15 +4,19 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 )
 
 func TestNewPasswordCred(t *testing.T) {
 	now := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
-	rec, err := New(CredSpec{CredType: PasswordCred, Password: "correct horse battery staple"}, now)
+	rootPtr := execroot.New()
+	rec, err := New(rootPtr, CredSpec{CredType: PasswordCred, Password: "correct horse battery staple"}, now)
 	if err != nil {
 		t.Fatalf("New() error = %v", err)
 	}
-	if rec.CredID.IsEmpty() || rec.CredType != PasswordCred || rec.CreatedAt != now {
+	if rec.CredID.IsEmpty() || rec.ExecID != rootPtr.ExecID || rec.ExecRN != rootPtr.ExecRN ||
+		rec.CredType != PasswordCred || rec.CreatedAt != now {
 		t.Fatalf("unexpected CredRec: %+v", rec)
 	}
 	if rec.PasswordHash == "correct horse battery staple" || !strings.HasPrefix(rec.PasswordHash, "$argon2id$") {
@@ -28,10 +32,11 @@ func TestNewPasswordCred(t *testing.T) {
 
 func TestNewCredRejectsInvalidSpec(t *testing.T) {
 	now := time.Now()
-	if _, err := New(CredSpec{CredType: PasswordCred}, now); err != ErrEmptyPassword {
+	rootPtr := execroot.New()
+	if _, err := New(rootPtr, CredSpec{CredType: PasswordCred}, now); err != ErrEmptyPassword {
 		t.Fatalf("New(empty password) error = %v, want %v", err, ErrEmptyPassword)
 	}
-	if _, err := New(CredSpec{CredType: "passkey"}, now); err != ErrUnsupportedCredType {
+	if _, err := New(rootPtr, CredSpec{CredType: "passkey"}, now); err != ErrUnsupportedCredType {
 		t.Fatalf("New(unsupported type) error = %v, want %v", err, ErrUnsupportedCredType)
 	}
 }

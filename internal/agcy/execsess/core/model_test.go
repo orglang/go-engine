@@ -1,7 +1,6 @@
 package core
 
 import (
-	"crypto/sha256"
 	"testing"
 	"time"
 
@@ -23,7 +22,7 @@ func TestNewSess(t *testing.T) {
 	if len(sessTkn.String()) != 43 {
 		t.Fatalf("token length = %d, want 43 base64url characters", len(sessTkn.String()))
 	}
-	if rec.TokenHash != sha256.Sum256([]byte(sessTkn.String())) {
+	if rec.TokenHash != token.HashOf(sessTkn) {
 		t.Fatal("stored TokenHash does not match the issued token")
 	}
 	if !rec.Verify(sessTkn) || rec.Verify(token.New(sessTkn.String()+"x")) || rec.Verify(token.Zero) {

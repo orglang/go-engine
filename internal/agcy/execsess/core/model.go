@@ -10,6 +10,7 @@ import (
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"orglang/go-engine/internal/adt/token"
 )
 
 // SessPtr identifies an authenticated session within an AgcyRoot.
@@ -30,19 +31,12 @@ type SessRec struct {
 	CreatedAt time.Time
 }
 
-// SessToken is returned once when a Sess is created.
-// Value is secret material and must not be persisted or logged.
-type SessToken struct {
-	SessPtr
-	Value string
-}
-
 // New creates a SessRec and its one-time 256-bit bearer token.
 // Only the SHA-256 token hash is retained in the returned record.
-func New(rootPtr execroot.RootPtr, spec SessSpec) (SessRec, SessToken, error) {
+func New(rootPtr execroot.RootPtr, spec SessSpec) (SessRec, token.ADT, error) {
 	raw := make([]byte, 32)
 	if _, err := rand.Read(raw); err != nil {
-		return SessRec{}, SessToken{}, ErrTokenGenerationFailed
+		return SessRec{}, token.Zero, ErrTokenGenerationFailed
 	}
 	value := base64.RawURLEncoding.EncodeToString(raw)
 	ptr := SessPtr{RootPtr: rootPtr, SessID: identity.New()}
@@ -50,7 +44,7 @@ func New(rootPtr execroot.RootPtr, spec SessSpec) (SessRec, SessToken, error) {
 		SessPtr:   ptr,
 		TokenHash: sha256.Sum256([]byte(value)),
 		CreatedAt: spec.CreatedAt,
-	}, SessToken{SessPtr: ptr, Value: value}, nil
+	}, token.New(value), nil
 }
 
 // Verify reports whether token matches this SessRec.

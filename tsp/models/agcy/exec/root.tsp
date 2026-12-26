@@ -1,5 +1,5 @@
 import "../../any/exec/root.tsp";
-import "../../any/identifiers.tsp";
+import "../../any/scalars.tsp";
 
 namespace OrgLang.Agcy.Exec;
 
@@ -20,7 +20,7 @@ model CredSpec {
 
 /** Password supplied over HTTPS; the server hashes it with Argon2id. */
 model PasswordSpec {
-  @minLength(1) password: string;
+  password: Any.Password;
 }
 
 /** Public AgcyRoot record; credential secrets and hashes are excluded. */

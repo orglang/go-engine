@@ -1,6 +1,7 @@
 package core
 
 import (
+	"errors"
 	"strings"
 	"testing"
 	"time"
@@ -16,7 +17,7 @@ func TestNewPasswordCred(t *testing.T) {
 		t.Fatalf("New() error = %v", err)
 	}
 	if rec.CredID.IsEmpty() || rec.ExecID != rootPtr.ExecID || rec.ExecRN != rootPtr.ExecRN ||
-		rec.CredType != PasswordCred || rec.CreatedAt != now {
+		rec.CredType != PasswordCred || !rec.CreatedAt.Equal(now) {
 		t.Fatalf("unexpected CredRec: %+v", rec)
 	}
 	if strings.HasPrefix(string(rec.PasswordHash), "correct horse battery staple") || !strings.HasPrefix(string(rec.PasswordHash), "$argon2id$") {
@@ -33,10 +34,10 @@ func TestNewPasswordCred(t *testing.T) {
 func TestNewCredRejectsInvalidSpec(t *testing.T) {
 	now := time.Now()
 	rootPtr := execroot.New()
-	if _, err := New(rootPtr, CredSpec{CredType: PasswordCred}, now); err != ErrEmptyPassword {
+	if _, err := New(rootPtr, CredSpec{CredType: PasswordCred}, now); !errors.Is(err, ErrEmptyPassword) {
 		t.Fatalf("New(empty password) error = %v, want %v", err, ErrEmptyPassword)
 	}
-	if _, err := New(rootPtr, CredSpec{CredType: "passkey"}, now); err != ErrUnsupportedCredType {
+	if _, err := New(rootPtr, CredSpec{CredType: "passkey"}, now); !errors.Is(err, ErrUnsupportedCredType) {
 		t.Fatalf("New(unsupported type) error = %v, want %v", err, ErrUnsupportedCredType)
 	}
 }

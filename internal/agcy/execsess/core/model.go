@@ -11,8 +11,8 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
-// SessionRef identifies an authenticated session.
-type SessionRef struct {
+// SessionPtr identifies an authenticated session.
+type SessionPtr struct {
 	SessionID identity.ADT
 }
 
@@ -23,7 +23,7 @@ type SessionSpec struct {
 
 // SessionRec is the persisted state of an authenticated session.
 type SessionRec struct {
-	SessionRef
+	SessionPtr
 	TokenHash [32]byte
 	CreatedAt time.Time
 }
@@ -31,7 +31,7 @@ type SessionRec struct {
 // Token is returned once when a Session is created.
 // Value is secret material and must not be persisted or logged.
 type Token struct {
-	SessionRef
+	SessionPtr
 	Value string
 }
 
@@ -43,12 +43,12 @@ func New(spec SessionSpec) (SessionRec, Token, error) {
 		return SessionRec{}, Token{}, ErrTokenGenerationFailed
 	}
 	value := base64.RawURLEncoding.EncodeToString(raw)
-	ref := SessionRef{SessionID: identity.New()}
+	ptr := SessionPtr{SessionID: identity.New()}
 	return SessionRec{
-		SessionRef: ref,
+		SessionPtr: ptr,
 		TokenHash:  sha256.Sum256([]byte(value)),
 		CreatedAt:  spec.CreatedAt,
-	}, Token{SessionRef: ref, Value: value}, nil
+	}, Token{SessionPtr: ptr, Value: value}, nil
 }
 
 // Verify reports whether token matches this SessionRec.

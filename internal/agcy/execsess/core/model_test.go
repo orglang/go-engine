@@ -4,15 +4,20 @@ import (
 	"crypto/sha256"
 	"testing"
 	"time"
+
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 )
 
 func TestNewSession(t *testing.T) {
 	now := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
-	rec, token, err := New(SessionSpec{CreatedAt: now})
+	rootPtr := execroot.New()
+	rec, token, err := New(rootPtr, SessionSpec{CreatedAt: now})
 	if err != nil {
 		t.Fatalf("New() error = %v", err)
 	}
-	if rec.SessionID.IsEmpty() || rec.SessionID != token.SessionID || rec.CreatedAt != now {
+	if rec.SessionID.IsEmpty() || rec.SessionID != token.SessionID ||
+		rec.ExecID != rootPtr.ExecID || rec.ExecRN != rootPtr.ExecRN ||
+		token.ExecID != rootPtr.ExecID || token.ExecRN != rootPtr.ExecRN || rec.CreatedAt != now {
 		t.Fatalf("unexpected SessionRec or Token: %+v %+v", rec, token)
 	}
 	if len(token.Value) != 43 {

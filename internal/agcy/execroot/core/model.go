@@ -5,8 +5,8 @@ import (
 	"time"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
-	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
 // CredType identifies the authentication method represented by a Cred.
@@ -78,7 +78,7 @@ func NewWithPassword(password string, createdAt time.Time) (AgcyRec, error) {
 func New() AgcyRec {
 	return AgcyRec{
 		RootRec: execroot.RootRec{RootPtr: execroot.New()},
-		Creds:   []Cred{},
+		Creds:    []Cred{},
 		Sessions: []Session{},
 	}
 }

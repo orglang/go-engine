@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	execcred "orglang/go-engine/internal/agcy/execcred/core"
 )
 
 func TestNew(t *testing.T) {
@@ -50,7 +52,7 @@ func TestPasswordCred(t *testing.T) {
 		t.Fatalf("Cred count = %d, want 1", len(rec.Creds))
 	}
 	cred := rec.Creds[0]
-	if cred.CredType != PasswordCred || cred.CreatedAt != now {
+	if cred.CredType != execcred.PasswordCred || cred.CreatedAt != now {
 		t.Fatalf("unexpected Cred metadata: %+v", cred)
 	}
 	if cred.PasswordHash == "correct horse battery staple" || !strings.HasPrefix(cred.PasswordHash, "$argon2id$") {

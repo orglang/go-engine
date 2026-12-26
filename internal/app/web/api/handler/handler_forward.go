@@ -26,6 +26,11 @@ func (h *Handler) ListProcessExecutions(ctx context.Context, params ogenapi.List
 	return h.processExec.ListProcessExecutions(ctx, params)
 }
 
+// GetProcessDefinition forwards to the Process term adapter.
+func (h *Handler) GetProcessDefinition(ctx context.Context, params ogenapi.GetProcessDefinitionParams) (*ogenapi.ProcDescTermExprSpec, error) {
+	return h.processTerm.GetProcessDefinition(ctx, params)
+}
+
 // ExtendProcessDefinition forwards to the Process term adapter.
 func (h *Handler) ExtendProcessDefinition(ctx context.Context, req *ogenapi.ProcDescTermExprSpec, params ogenapi.ExtendProcessDefinitionParams) (*ogenapi.AnyDescRootPtr, error) {
 	return h.processTerm.ExtendProcessDefinition(ctx, req, params)

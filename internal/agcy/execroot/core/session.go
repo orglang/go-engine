@@ -5,7 +5,6 @@ import (
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/base64"
-	"fmt"
 	"time"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
@@ -24,7 +23,7 @@ func (rec *AgcyRec) Authenticate(password string, createdAt time.Time) (SessionT
 func (rec *AgcyRec) createSession(createdAt time.Time) (SessionToken, error) {
 	raw := make([]byte, 32)
 	if _, err := rand.Read(raw); err != nil {
-		return SessionToken{}, fmt.Errorf("generate session token: %w", err)
+		return SessionToken{}, ErrSessionTokenGenerationFailed
 	}
 
 	token := base64.RawURLEncoding.EncodeToString(raw)

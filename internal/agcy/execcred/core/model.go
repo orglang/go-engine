@@ -31,8 +31,8 @@ const (
 	PasswordCred CredType = "password"
 )
 
-// CredRef identifies a credential.
-type CredRef struct {
+// CredPtr identifies a credential.
+type CredPtr struct {
 	CredID identity.ADT
 }
 
@@ -44,7 +44,7 @@ type CredSpec struct {
 
 // CredRec is the persisted state of a credential.
 type CredRec struct {
-	CredRef
+	CredPtr
 	CredType     CredType
 	PasswordHash string
 	CreatedAt    time.Time
@@ -64,7 +64,7 @@ func New(spec CredSpec, createdAt time.Time) (CredRec, error) {
 		return CredRec{}, err
 	}
 	return CredRec{
-		CredRef:      CredRef{CredID: identity.New()},
+		CredPtr:      CredPtr{CredID: identity.New()},
 		CredType:     spec.CredType,
 		PasswordHash: hash,
 		CreatedAt:    createdAt,

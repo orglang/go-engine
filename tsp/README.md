@@ -170,20 +170,22 @@ successful-response handler signatures.
 ## AgcyRoot identity and authentication
 
 AgcyRoot represents one human identity and reuses the shared `Any.Exec.RootPtr`
-for its stable identity and optimistic-concurrency revision. Its Password Creds
-and Sessions are child entities of that aggregate; mutations supply the
-expected `rn` and advance the same aggregate revision.
+for its stable identity and optimistic-concurrency revision. Creds and Sessions
+are child entities governed by that same revision. `AgcySN` is the globally
+unique symbolic name of an identity; `CredSN` identifies a Cred within one
+AgcyRoot.
 
-- `POST /api/v1/identities` creates an identity with its initial Password Cred.
-- `GET /api/v1/identities/{id}` retrieves the identity's non-secret Cred and Session metadata using its bearer Session.
-- `POST /api/v1/identities/{id}/password-creds?rn={agcyRn}` adds a Password Cred and requires the current bearer Session.
-- `POST /api/v1/identities/{id}/sessions?rn={agcyRn}` verifies the supplied password and creates a Session.
-- `GET /api/v1/sessions/current` verifies the bearer token from the `Authorization` header.
+- `PUT /api/v1/agencies` creates an identity and its initial Creds; the server generates the identity ID and initial revision.
+- `PUT /api/v1/agencies/{agencyID}?rn={agencyRN}` adds or updates Creds. Creds omitted from the request remain unchanged.
+- `GET /api/v1/agencies/{agencyID}` returns the AgcyRoot and non-secret Cred metadata.
+- `POST /api/v1/agencies/{agencyID}/sessions?rn={agencyRN}` verifies the selected Cred and creates an indefinite Session.
 
-Passwords are hashed with Argon2id. Session tokens are opaque 256-bit bearer
-secrets: the raw token is returned once, while the domain record stores only
-its SHA-256 hash. Send passwords and bearer tokens only over HTTPS and never log them.
-Stale `rn` values are rejected with `409 Conflict`; invalid passwords are rejected
-with `401 Unauthorized`. Sessions are indefinite in the initial model. Session
-authentication identifies the AgcyRoot; it does not itself authorize access to
-resources or actions.
+The request/response models are `AgcyEditReq/Resp`,
+`AgcyRetrieveReq/Resp`, and `AgcyAuthReq/Resp`. Passwords are accepted only
+as request secrets over HTTPS and hashed with Argon2id. Session tokens are
+opaque 256-bit bearer secrets: the raw token is returned once, while the
+domain record stores only its SHA-256 hash. Never log passwords or bearer
+tokens. Stale `rn` values are rejected with `409 Conflict`; invalid
+credentials are rejected with `401 Unauthorized`. Sessions do not expire and
+cannot be revoked in the initial model. Session authentication identifies the
+AgcyRoot; it does not itself authorize access to resources or actions.

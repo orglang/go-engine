@@ -151,7 +151,7 @@ op retrieveAgency(
 @extension("x-ogen-operation-group", "Identity")
 op createAgcyRoot(@body request: CreateAgcyRootReq): Created<CreateAgcyRootResp>;
 
-/** Retrieve an identity and its non-secret Cred and Session metadata. */
+/** Retrieve an identity and its non-secret Cred and Session metadata using that identity's bearer Session. */
 @get
 @route("/identities/{id}")
 @extension("x-ogen-operation-group", "Identity")
@@ -160,7 +160,7 @@ op retrieveAgcyRoot(
   @header authorization: string,
 ): Ok<RetrieveAgcyRootResp>;
 
-/** Add a Password Cred to an identity. The password is never returned. */
+/** Add a Password Cred using the current aggregate revision and that identity's bearer Session. */
 @post
 @route("/identities/{id}/password-creds")
 @extension("x-ogen-operation-group", "Identity")
@@ -171,7 +171,7 @@ op addAgcyPasswordCred(
   @body request: AddAgcyPasswordCredReq,
 ): Created<AddAgcyPasswordCredResp>;
 
-/** Authenticate an identity and create a Session. The opaque bearer token is returned once. */
+/** Verify the Password Cred and create a Session using the current aggregate revision. The opaque bearer token is returned once. */
 @post
 @route("/identities/{id}/sessions")
 @extension("x-ogen-operation-group", "Identity")
@@ -181,7 +181,7 @@ op createAgcySession(
   @body request: CreateAgcySessionReq,
 ): Created<CreateAgcySessionResp>;
 
-/** Verify the current bearer Session; authorization remains a separate domain decision. */
+/** Verify the current Session from Authorization: Bearer <Token>; authorization remains a separate domain decision. */
 @get
 @route("/sessions/current")
 @extension("x-ogen-operation-group", "Identity")

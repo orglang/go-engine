@@ -8,17 +8,17 @@ import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 )
 
-func TestNewSession(t *testing.T) {
+func TestNewSess(t *testing.T) {
 	now := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
 	rootPtr := execroot.New()
-	rec, token, err := New(rootPtr, SessionSpec{CreatedAt: now})
+	rec, token, err := New(rootPtr, SessSpec{CreatedAt: now})
 	if err != nil {
 		t.Fatalf("New() error = %v", err)
 	}
-	if rec.SessionID.IsEmpty() || rec.SessionID != token.SessionID ||
+	if rec.SessID.IsEmpty() || rec.SessID != token.SessID ||
 		rec.ExecID != rootPtr.ExecID || rec.ExecRN != rootPtr.ExecRN ||
 		token.ExecID != rootPtr.ExecID || token.ExecRN != rootPtr.ExecRN || rec.CreatedAt != now {
-		t.Fatalf("unexpected SessionRec or Token: %+v %+v", rec, token)
+		t.Fatalf("unexpected SessRec or SessToken: %+v %+v", rec, token)
 	}
 	if len(token.Value) != 43 {
 		t.Fatalf("token length = %d, want 43 base64url characters", len(token.Value))
@@ -27,6 +27,6 @@ func TestNewSession(t *testing.T) {
 		t.Fatal("stored TokenHash does not match the issued token")
 	}
 	if !rec.Verify(token.Value) || rec.Verify(token.Value+"x") || rec.Verify("") {
-		t.Fatal("SessionRec.Verify() returned an unexpected result")
+		t.Fatal("SessRec.Verify() returned an unexpected result")
 	}
 }

@@ -49,7 +49,7 @@ type SessionToken struct {
 // New creates an empty AgcyRoot with a new shared aggregate identity.
 func New() AgcyRec {
 	return AgcyRec{
-		RootRec: core.RootRec{RootPtr: execroot.New()},
+		RootRec: execroot.RootRec{RootPtr: execroot.New()},
 		Creds:   []Cred{},
 		Sessions: []Session{},
 	}

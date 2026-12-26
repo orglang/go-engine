@@ -10,6 +10,7 @@ import "./models/any/type/var.tsp";
 import "./models/any/exec/root.tsp";
 import "./models/any/desc/root.tsp";
 import "./models/any/agcy/root.tsp";
+import "./models/agcy/exec/root.tsp";
 import "./models/any/imp/var.tsp";
 import "./models/proc/desc/root.tsp";
 import "./models/pool/desc/root.tsp";
@@ -141,6 +142,46 @@ op retrieveAgency(
   @query sn: Any.Symbol,
   @query rn: Any.Revnum,
 ): Ok<RetrieveAgcyResp>;
+
+
+// AgcyRoot identities and authentication
+/** Create one human identity. */
+@post
+@route("/identities")
+@extension("x-ogen-operation-group", "Identity")
+op createAgcyRoot(): Created<CreateAgcyRootResp>;
+
+/** Retrieve an identity and its non-secret Cred and Session metadata. */
+@get
+@route("/identities/{id}")
+@extension("x-ogen-operation-group", "Identity")
+op retrieveAgcyRoot(@path id: Any.Identity): Ok<RetrieveAgcyRootResp>;
+
+/** Add a Password Cred to an identity. The password is never returned. */
+@post
+@route("/identities/{id}/password-creds")
+@extension("x-ogen-operation-group", "Identity")
+op addAgcyPasswordCred(
+  @path id: Any.Identity,
+  @body request: AddAgcyPasswordCredReq,
+): Created<AddAgcyPasswordCredResp>;
+
+/** Authenticate an identity and create a Session. The opaque bearer token is returned once. */
+@post
+@route("/identities/{id}/sessions")
+@extension("x-ogen-operation-group", "Identity")
+op createAgcySession(
+  @path id: Any.Identity,
+  @body request: CreateAgcySessionReq,
+): Created<CreateAgcySessionResp>;
+
+/** Verify the current bearer Session; authorization remains a separate domain decision. */
+@get
+@route("/sessions/current")
+@extension("x-ogen-operation-group", "Identity")
+op verifyAgcySession(
+  @header authorization: string,
+): Ok<VerifyAgcySessionResp>;
 
 // Pool Descriptions
 /** Atomically edit a Pool Description aggregate using its expected revision. */

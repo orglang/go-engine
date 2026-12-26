@@ -123,49 +123,38 @@ model ProblemDetailsResp {
 op createDescription(@body source: string): CreatedNoBody;
 
 // AgcyRoot identities and authentication
-/** Create one human identity. */
-@post
-@route("/identities")
-@extension("x-ogen-operation-group", "Identity")
-op createAgcyRoot(@body request: CreateAgcyRootReq): Created<CreateAgcyRootResp>;
+/** Create an AgcyRoot. The server generates its identity and initial revision. */
+@put
+@route("/agencies")
+@extension("x-ogen-operation-group", "Agency")
+op createAgency(@body request: AgcyEditReq): Created<AgcyEditResp>;
 
-/** Retrieve an identity and its non-secret Cred and Session metadata using that identity's bearer Session. */
-@get
-@route("/identities/{id}")
-@extension("x-ogen-operation-group", "Identity")
-op retrieveAgcyRoot(
-  @path id: Any.Identity,
-  @header authorization: string,
-): Ok<RetrieveAgcyRootResp>;
-
-/** Add a Password Cred using the current aggregate revision and that identity's bearer Session. */
-@post
-@route("/identities/{id}/password-creds")
-@extension("x-ogen-operation-group", "Identity")
-op addAgcyPasswordCred(
-  @path id: Any.Identity,
+/** Add or update credentials on an AgcyRoot using its expected revision. */
+@put
+@route("/agencies/{agencyID}")
+@extension("x-ogen-operation-group", "Agency")
+op editAgency(
+  @path agencyID: Any.Identity,
   @query rn: Any.Revnum,
-  @header authorization: string,
-  @body request: AddAgcyPasswordCredReq,
-): Created<AddAgcyPasswordCredResp>;
+  @body request: AgcyEditReq,
+): Ok<AgcyEditResp>;
 
-/** Verify the Password Cred and create a Session using the current aggregate revision. The opaque bearer token is returned once. */
-@post
-@route("/identities/{id}/sessions")
-@extension("x-ogen-operation-group", "Identity")
-op createAgcySession(
-  @path id: Any.Identity,
-  @query rn: Any.Revnum,
-  @body request: CreateAgcySessionReq,
-): Created<CreateAgcySessionResp>;
-
-/** Verify the current Session from Authorization: Bearer <Token>; authorization remains a separate domain decision. */
+/** Retrieve an AgcyRoot and public credential metadata. */
 @get
-@route("/sessions/current")
-@extension("x-ogen-operation-group", "Identity")
-op verifyAgcySession(
-  @header authorization: string,
-): Ok<VerifyAgcySessionResp>;
+@route("/agencies/{agencyID}")
+@extension("x-ogen-operation-group", "Agency")
+op retrieveAgency(
+  @path agencyID: Any.Identity,
+): Ok<AgcyRetrieveResp>;
+
+/** Verify a credential and create an indefinite Session. The bearer token is returned once. */
+@post
+@route("/agencies/{agencyID}/sessions")
+@extension("x-ogen-operation-group", "Agency")
+op authenticateAgency(
+  @path agencyID: Any.Identity,
+  @body request: AgcyAuthReq,
+): Created<AgcyAuthResp>;
 
 // Pool Descriptions
 /** Atomically edit a Pool Description aggregate using its expected revision. */

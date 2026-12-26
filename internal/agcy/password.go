@@ -13,7 +13,7 @@ func (rec *AgcyRec) AddCred(expectedRN seqnum.ADT, spec execcred.CredSpec, creat
 	if err := rec.ValidateRevision(expectedRN); err != nil {
 		return identity.ADT{}, err
 	}
-	cred, err := execcred.New(spec, createdAt)
+	cred, err := execcred.New(rec.RootPtr, spec, createdAt)
 	if err != nil {
 		return identity.ADT{}, err
 	}

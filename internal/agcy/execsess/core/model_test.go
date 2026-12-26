@@ -16,7 +16,7 @@ func TestNewSess(t *testing.T) {
 		t.Fatalf("New() error = %v", err)
 	}
 	if rec.SessID.IsEmpty() || sessTkn.IsEmpty() ||
-		rec.ExecID != rootPtr.ExecID || rec.ExecRN != rootPtr.ExecRN || rec.CreatedAt != now {
+		rec.ExecID != rootPtr.ExecID || rec.ExecRN != rootPtr.ExecRN || !rec.CreatedAt.Equal(now) {
 		t.Fatalf("unexpected SessRec or SessTkn: %+v %q", rec, sessTkn)
 	}
 	if len(sessTkn.String()) != 43 {

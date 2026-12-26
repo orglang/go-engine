@@ -10,6 +10,32 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
+func encodeAuthenticateAgencyResponse(response *AgcyAuthResp, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeCreateAgencyResponse(response *AgcyEditResp, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeCreateDescriptionResponse(response *CreateDescriptionCreated, w http.ResponseWriter, span trace.Span) error {
 	w.WriteHeader(201)
 
@@ -185,7 +211,7 @@ func encodeDriveProcessExecutionResponse(response *ProcExecDriveExecRes, w http.
 	return nil
 }
 
-func encodeEditAgencyResponse(response *EditAgcyResp, w http.ResponseWriter, span trace.Span) error {
+func encodeEditAgencyResponse(response *AgcyEditResp, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -440,7 +466,7 @@ func encodeModifyProcessTypeDefinitionResponse(response *ModifyProcTypeDefResp, 
 	return nil
 }
 
-func encodeRetrieveAgencyResponse(response *RetrieveAgcyResp, w http.ResponseWriter, span trace.Span) error {
+func encodeRetrieveAgencyResponse(response *AgcyRetrieveResp, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 

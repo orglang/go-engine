@@ -133,5 +133,3 @@ model AgcyAuthResp {
   /** Opaque bearer token; returned once and never persisted. */
   sess_tkn: string;
 }
-
-

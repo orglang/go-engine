@@ -143,9 +143,7 @@ op editAgency(
 @get
 @route("/agencies/{id}")
 @extension("x-ogen-operation-group", "Agency")
-op retrieveAgency(
-  @path id: Any.Identity,
-): Ok<AgcyRetrieveResp>;
+op retrieveAgency(@path id: Any.Identity): Ok<AgcyRetrieveResp>;
 
 /** Verify a credential and create an indefinite Session. The bearer token is returned once. */
 @post

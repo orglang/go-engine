@@ -7,6 +7,7 @@ namespace OrgLang.Agcy.Exec;
 model AgcySpec {
   /** Globally unique symbolic name of the human identity. */
   agcy_sn: Any.Symbol;
+
   /** Credentials to add or update, keyed by their symbolic names. */
   creds: CredSpec[];
 }
@@ -14,6 +15,7 @@ model AgcySpec {
 /** Credential upsert specification. */
 model CredSpec {
   cred_sn: Any.Symbol;
+
   /** Credential data for the selected credential type. */
   spec: ProofSpec;
 }

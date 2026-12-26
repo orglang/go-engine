@@ -5,46 +5,34 @@ info:
 tags: []
 paths:
   /api/v1/agencies:
-    patch:
-      operationId: editAgency
-      description: Create or edit an Agency using its symbolic name and expected revision.
-      parameters:
-        - name: sn
-          in: query
-          required: true
-          schema:
-            $ref: '#/components/schemas/Any.Symbol'
-          explode: false
-        - name: rn
-          in: query
-          required: false
-          schema:
-            $ref: '#/components/schemas/Any.Revnum'
-          explode: false
+    put:
+      operationId: createAgency
+      description: Create an AgcyRoot. The server generates its identity and initial revision.
+      parameters: []
       responses:
-        '200':
-          description: The request has succeeded.
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EditAgcyResp'
+                $ref: '#/components/schemas/AgcyEditResp'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EditAgcyReq'
+              $ref: '#/components/schemas/AgcyEditReq'
       x-ogen-operation-group: Agency
-    get:
-      operationId: retrieveAgency
-      description: Retrieve an Agency by symbolic name and expected revision.
+  /api/v1/agencies/{id}:
+    put:
+      operationId: editAgency
+      description: Add or update credentials on an AgcyRoot using its expected revision.
       parameters:
-        - name: sn
-          in: query
+        - name: id
+          in: path
           required: true
           schema:
-            $ref: '#/components/schemas/Any.Symbol'
-          explode: false
+            $ref: '#/components/schemas/Any.Identity'
         - name: rn
           in: query
           required: true
@@ -57,7 +45,60 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RetrieveAgcyResp'
+                $ref: '#/components/schemas/AgcyEditResp'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgcyEditReq'
+      x-ogen-operation-group: Agency
+    get:
+      operationId: retrieveAgency
+      description: Retrieve an AgcyRoot and public credential metadata.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgcyRetrieveResp'
+      x-ogen-operation-group: Agency
+  /api/v1/agencies/{id}/sessions:
+    post:
+      operationId: authenticateAgency
+      description: Verify a credential and create an indefinite Session. The bearer token is returned once.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Revnum'
+          explode: false
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgcyAuthResp'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgcyAuthReq'
       x-ogen-operation-group: Agency
   /api/v1/descriptions:
     post:
@@ -930,46 +971,136 @@ paths:
       x-ogen-operation-group: Process
 components:
   schemas:
-    Any.Agcy.RootPtr:
-      type: object
-      required:
-        - agcy_id
-        - agcy_rn
-      properties:
-        agcy_id:
-          $ref: '#/components/schemas/Any.Identity'
-        agcy_rn:
-          $ref: '#/components/schemas/Any.Revnum'
-      description: Stable Agency identity and current revision.
-    Any.Agcy.RootRec:
+    Agcy.Exec.AgcyRec:
       type: object
       required:
         - agcy_ptr
         - agcy_sn
+        - creds
       properties:
         agcy_ptr:
-          $ref: '#/components/schemas/Any.Agcy.RootPtr'
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
         agcy_sn:
           $ref: '#/components/schemas/Any.Symbol'
-      description: Persisted Agency record.
-    Any.Agcy.RootRef:
+        creds:
+          type: array
+          items:
+            $ref: '#/components/schemas/Agcy.Exec.CredRec'
+      description: Public AgcyRoot record; credential secrets and hashes are excluded.
+    Agcy.Exec.AgcySpec:
       type: object
       required:
         - agcy_sn
+        - creds
       properties:
         agcy_sn:
           $ref: '#/components/schemas/Any.Symbol'
-        agcy_rn:
-          $ref: '#/components/schemas/Any.Revnum'
-      description: Agency symbolic-name reference and optional expected revision.
-    Any.Agcy.RootSpec:
+          description: Globally unique symbolic name of the human identity.
+        creds:
+          type: array
+          items:
+            $ref: '#/components/schemas/Agcy.Exec.CredSpec'
+          description: Credentials to add or update, keyed by their symbolic names.
+      description: Specification for creating or editing an AgcyRoot and its credentials.
+    Agcy.Exec.CredRec:
       type: object
       required:
-        - agcy_sn
+        - cred_sn
+        - cred_type
       properties:
-        agcy_sn:
+        cred_sn:
           $ref: '#/components/schemas/Any.Symbol'
-      description: Mutable Agency attributes.
+        cred_type:
+          $ref: '#/components/schemas/Agcy.Exec.CredType'
+      description: Public credential metadata.
+    Agcy.Exec.CredSpec:
+      type: object
+      required:
+        - cred_sn
+        - spec
+      properties:
+        cred_sn:
+          $ref: '#/components/schemas/Any.Symbol'
+        spec:
+          $ref: '#/components/schemas/Agcy.Exec.ProofSpec'
+          description: Credential data for the selected credential type.
+      description: Credential upsert specification.
+    Agcy.Exec.CredType:
+      type: string
+      enum:
+        - password
+      description: Authentication method kinds supported by the domain.
+    Agcy.Exec.PasswordSpec:
+      type: object
+      required:
+        - password
+      properties:
+        password:
+          $ref: '#/components/schemas/Any.Password'
+      description: Password supplied over HTTPS; the server hashes it with Argon2id.
+    Agcy.Exec.ProofSpec:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/Agcy.Exec.PasswordSpec'
+      discriminator:
+        propertyName: type
+        mapping:
+          password: '#/components/schemas/Agcy.Exec.PasswordSpec'
+      description: Proof supplied to authenticate with a credential.
+    Agcy.Exec.SessSpec:
+      type: object
+      required:
+        - cred_sn
+        - proof
+      properties:
+        cred_sn:
+          $ref: '#/components/schemas/Any.Symbol'
+        proof:
+          $ref: '#/components/schemas/Agcy.Exec.ProofSpec'
+      description: Data required to authenticate and create a Session.
+    AgcyAuthReq:
+      type: object
+      required:
+        - sess_spec
+      properties:
+        sess_spec:
+          $ref: '#/components/schemas/Agcy.Exec.SessSpec'
+    AgcyAuthResp:
+      type: object
+      required:
+        - sess_tkn
+      properties:
+        sess_tkn:
+          type: string
+          description: Opaque bearer token; returned once and never persisted.
+    AgcyEditReq:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Agcy.Exec.AgcySpec'
+    AgcyEditResp:
+      type: object
+      required:
+        - agcy_ptr
+      properties:
+        agcy_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
+    AgcyRetrieveReq:
+      type: object
+      required:
+        - agcy_id
+      properties:
+        agcy_id:
+          $ref: '#/components/schemas/Any.Identity'
+    AgcyRetrieveResp:
+      type: object
+      required:
+        - agcy_rec
+      properties:
+        agcy_rec:
+          $ref: '#/components/schemas/Agcy.Exec.AgcyRec'
     Any.Comm.VarRec:
       type: object
       required:
@@ -1129,6 +1260,10 @@ components:
         alias_name:
           $ref: '#/components/schemas/Any.Symbol'
       description: Import a Description namespace under a local alias.
+    Any.Password:
+      type: string
+      minLength: 1
+      description: API contract scalar for a password supplied as a secret.
     Any.Pattern.ExprSpec:
       $ref: '#/components/schemas/Any.Symbol'
       description: Pattern expression accepted by process matches.
@@ -1369,20 +1504,6 @@ components:
         parentIndex:
           type: integer
           format: int32
-    EditAgcyReq:
-      type: object
-      required:
-        - agcy_sn
-      properties:
-        agcy_sn:
-          $ref: '#/components/schemas/Any.Symbol'
-    EditAgcyResp:
-      type: object
-      required:
-        - agcy_ptr
-      properties:
-        agcy_ptr:
-          $ref: '#/components/schemas/Any.Agcy.RootPtr'
     EditPoolDescReq:
       type: object
       properties:
@@ -2608,13 +2729,6 @@ components:
         type_def:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
       description: Type declaration and/or definition included in an aggregate edit.
-    RetrieveAgcyResp:
-      type: object
-      required:
-        - agcy_rec
-      properties:
-        agcy_rec:
-          $ref: '#/components/schemas/Any.Agcy.RootRec'
 servers:
   - url: http://localhost:8080
     description: Local development server

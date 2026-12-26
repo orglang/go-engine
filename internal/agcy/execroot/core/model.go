@@ -3,9 +3,9 @@ package core
 
 import (
 	adtroot "orglang/go-engine/internal/adt/execroot/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	execcred "orglang/go-engine/internal/agcy/execcred/core"
 	execsess "orglang/go-engine/internal/agcy/execsess/core"
-	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
 // AgcySpec contains the requested credential changes for an AgcyRoot.

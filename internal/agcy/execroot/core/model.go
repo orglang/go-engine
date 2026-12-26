@@ -5,6 +5,7 @@ import (
 	"time"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
@@ -37,6 +38,14 @@ type AgcyRec struct {
 	execroot.RootRec
 	Creds    []Cred
 	Sessions []Session
+}
+
+// ValidateRevision checks the expected optimistic-concurrency revision.
+func (rec AgcyRec) ValidateRevision(expected seqnum.ADT) error {
+	if rec.ExecRN != expected {
+		return ErrConcurrentModification
+	}
+	return nil
 }
 
 // SessionToken is returned once when a Session is created.

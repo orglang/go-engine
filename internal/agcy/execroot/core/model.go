@@ -4,7 +4,7 @@ package core
 import (
 	"time"
 
-	"orglang/go-engine/internal/adt/execroot/core"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
@@ -34,7 +34,7 @@ type Session struct {
 // AgcyRec is the current state of one human identity aggregate.
 // Creds and Sessions are child entities and share the aggregate's ExecRN.
 type AgcyRec struct {
-	core.RootRec
+	execroot.RootRec
 	Creds    []Cred
 	Sessions []Session
 }
@@ -49,7 +49,7 @@ type SessionToken struct {
 // New creates an empty AgcyRoot with a new shared aggregate identity.
 func New() AgcyRec {
 	return AgcyRec{
-		RootRec: core.RootRec{RootPtr: core.New()},
+		RootRec: core.RootRec{RootPtr: execroot.New()},
 		Creds:   []Cred{},
 		Sessions: []Session{},
 	}

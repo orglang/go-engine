@@ -30,7 +30,7 @@ func (rec *AgcyRec) AddPasswordCred(password string, createdAt time.Time) (ident
 	}
 	encoded, err := hashPassword(password)
 	if err != nil {
-		return identity.ADT{}, fmt.Errorf("hash password: %w", err)
+		return identity.ADT{}, ErrPasswordHashFailed
 	}
 
 	id := identity.New()
@@ -60,7 +60,7 @@ func (rec AgcyRec) VerifyPassword(password string) bool {
 func hashPassword(password string) (string, error) {
 	salt := make([]byte, passwordSaltSize)
 	if _, err := rand.Read(salt); err != nil {
-		return "", err
+		return "", ErrPasswordHashFailed
 	}
 	hash := argon2.IDKey([]byte(password), salt, passwordIterations, passwordMemory, passwordParallelism, passwordKeySize)
 	return fmt.Sprintf("$argon2id$v=%d$%s$%s$%s",

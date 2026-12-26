@@ -7,8 +7,8 @@ import (
 )
 
 var (
-	ErrEmptyPassword       = execcred.ErrEmptyPassword
-	ErrHashFailed          = execcred.ErrHashFailed
-	ErrUnsupportedCredType = execcred.ErrUnsupportedCredType
+	ErrEmptyPassword          = execcred.ErrEmptyPassword
+	ErrHashFailed             = execcred.ErrHashFailed
+	ErrUnsupportedCredType    = execcred.ErrUnsupportedCredType
 	ErrConcurrentModification = errors.New("AgcyRoot was concurrently modified")
 )

@@ -15,7 +15,7 @@ model AgcySpec {
 model CredSpec {
   cred_sn: Any.Symbol;
   /** Password credential data. Omit when no password update is requested. */
-  password?: PasswordSpec;
+  password: PasswordSpec;
 }
 
 /** Password supplied over HTTPS; the server hashes it with Argon2id. */

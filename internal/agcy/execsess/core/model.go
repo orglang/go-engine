@@ -48,8 +48,8 @@ func New(rootPtr execroot.RootPtr, spec SessionSpec) (SessionRec, Token, error) 
 	ptr := SessionPtr{RootPtr: rootPtr, SessionID: identity.New()}
 	return SessionRec{
 		SessionPtr: ptr,
-		TokenHash: sha256.Sum256([]byte(value)),
-		CreatedAt: spec.CreatedAt,
+		TokenHash:  sha256.Sum256([]byte(value)),
+		CreatedAt:  spec.CreatedAt,
 	}, Token{SessionPtr: ptr, Value: value}, nil
 }
 

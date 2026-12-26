@@ -32,6 +32,9 @@ func TestPasswordCred(t *testing.T) {
 	if rec.ExecRN != initialRN {
 		t.Fatal("failed Cred addition changed aggregate revision")
 	}
+	if _, err := rec.AddPasswordCred(initialRN.Next(), "stale-password", now); err != ErrConcurrentModification {
+		t.Fatalf("AddPasswordCred(stale revision) error = %v, want %v", err, ErrConcurrentModification)
+	}
 
 	id, err := rec.AddPasswordCred(rec.ExecRN, "correct horse battery staple", now)
 	if err != nil {
@@ -69,6 +72,9 @@ func TestSessionTokenExchange(t *testing.T) {
 	}
 	initialRN := rec.ExecRN
 
+	if _, err := rec.Authenticate(initialRN.Next(), "session-password", now); err != ErrConcurrentModification {
+		t.Fatalf("Authenticate(stale revision) error = %v, want %v", err, ErrConcurrentModification)
+	}
 	if _, err := rec.Authenticate(initialRN, "wrong-password", now); err != ErrInvalidCredentials {
 		t.Fatalf("Authenticate(wrong password) error = %v, want %v", err, ErrInvalidCredentials)
 	}
@@ -147,6 +153,9 @@ func TestValidateRevision(t *testing.T) {
 }
 
 func TestNewWithPassword(t *testing.T) {
+	if _, err := NewWithPassword("", time.Now()); err != ErrEmptyPassword {
+		t.Fatalf("NewWithPassword(empty) error = %v, want %v", err, ErrEmptyPassword)
+	}
 	now := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
 	rec, err := NewWithPassword("initial-password", now)
 	if err != nil {

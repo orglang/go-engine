@@ -84,23 +84,23 @@ func TestAuthenticateSessionTokenExchange(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Authenticate() error = %v", err)
 	}
-	if issued.SessionID.IsEmpty() || len(issued.Value) != 43 {
+	if issued.SessID.IsEmpty() || len(issued.Value) != 43 {
 		t.Fatal("Authenticate() returned an invalid session token")
 	}
 	if rec.ExecRN != initialRN.Next() || len(rec.Sessions) != 1 {
-		t.Fatal("Authenticate() did not add a Session and advance the revision")
+		t.Fatal("Authenticate() did not add a Sess and advance the revision")
 	}
 
 	session := rec.Sessions[0]
-	if session.SessionID != issued.SessionID || session.ExecID != rec.ExecID ||
+	if session.SessID != issued.SessID || session.ExecID != rec.ExecID ||
 		session.ExecRN != initialRN || issued.ExecID != rec.ExecID || issued.ExecRN != initialRN ||
 		session.CreatedAt != now || session.TokenHash != sha256.Sum256([]byte(issued.Value)) {
-		t.Fatalf("unexpected SessionRec or Token: %+v %+v", session, issued)
+		t.Fatalf("unexpected SessRec or SessToken: %+v %+v", session, issued)
 	}
 	if strings.Contains(fmt.Sprintf("%+v", rec), issued.Value) {
 		t.Fatal("raw bearer token was persisted")
 	}
-	if id, ok := rec.VerifySession(issued.Value); !ok || id != issued.SessionID {
+	if id, ok := rec.VerifySession(issued.Value); !ok || id != issued.SessID {
 		t.Fatal("VerifySession() did not recognize the issued token")
 	}
 	if _, ok := rec.VerifySession(issued.Value + "x"); ok {

@@ -1,9 +1,13 @@
 package core
 
-import "errors"
+import (
+	"errors"
+
+	adtpassword "orglang/go-engine/internal/adt/password"
+)
 
 var (
-	ErrEmptyPassword       = errors.New("password is empty")
-	ErrHashFailed          = errors.New("password hashing failed")
+	ErrEmptyPassword       = adtpassword.ErrEmptyPassword
+	ErrHashFailed          = adtpassword.ErrHashFailed
 	ErrUnsupportedCredType = errors.New("unsupported credential type")
 )

@@ -153,6 +153,7 @@ op retrieveAgency(
 @extension("x-ogen-operation-group", "Agency")
 op authenticateAgency(
   @path agencyID: Any.Identity,
+  @query rn: Any.Revnum,
   @body request: AgcyAuthReq,
 ): Created<AgcyAuthResp>;
 

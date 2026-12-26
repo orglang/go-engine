@@ -134,14 +134,14 @@ model RetrieveAgcyRootResp {
   agcy: Agcy.Exec.AgcySnap;
 }
 model AddAgcyPasswordCredReq {
-  password: string;
+  @minLength(1) password: string;
 }
 model AddAgcyPasswordCredResp {
   cred_id: Any.Identity;
   agcy_ptr: Any.Exec.RootPtr;
 }
 model CreateAgcySessionReq {
-  password: string;
+  @minLength(1) password: string;
 }
 model CreateAgcySessionResp {
   session_id: Any.Identity;

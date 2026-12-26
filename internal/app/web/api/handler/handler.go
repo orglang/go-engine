@@ -31,14 +31,14 @@ type DescriptionServices struct {
 // generated API handler expected by ogen.Server. Unimplemented operations are
 // delegated to Ogen's standard 501 handler until their bounded contexts wire in.
 type Handler struct {
-	ogenapi.UnimplementedHandler
-	proga.OgenHandler
-	poolexeca.PoolExecOgenHandler
-	pooltypea.PoolTypeOgenHandler
-	poolterma.PoolTermOgenHandler
-	procexeca.ProcessExecOgenHandler
-	proctypea.ProcessTypeOgenHandler
-	procterma.ProcessTermOgenHandler
+	unimplemented ogenapi.UnimplementedHandler
+	program        proga.OgenHandler
+	poolExec       poolexeca.PoolExecOgenHandler
+	poolType       pooltypea.PoolTypeOgenHandler
+	poolTerm       poolterma.PoolTermOgenHandler
+	processExec    procexeca.ProcessExecOgenHandler
+	processType    proctypea.ProcessTypeOgenHandler
+	processTerm    procterma.ProcessTermOgenHandler
 
 	poolDescription pooldescroot.API
 	procDescription procdescroot.API
@@ -58,66 +58,175 @@ func New(
 	descriptions DescriptionServices,
 ) *Handler {
 	return &Handler{
-		OgenHandler:            program,
-		PoolExecOgenHandler:    poolExec,
-		PoolTypeOgenHandler:    poolType,
-		PoolTermOgenHandler:    poolTerm,
-		ProcessExecOgenHandler: processExec,
-		ProcessTypeOgenHandler: processType,
-		ProcessTermOgenHandler: processTerm,
-		poolDescription:        descriptions.Pool,
-		procDescription:        descriptions.Process,
+		program:         program,
+		poolExec:        poolExec,
+		poolType:        poolType,
+		poolTerm:        poolTerm,
+		processExec:     processExec,
+		processType:     processType,
+		processTerm:     processTerm,
+		poolDescription: descriptions.Pool,
+		procDescription: descriptions.Process,
 	}
 }
 
-// CreateDescription forwards to the Program adapter and resolves the method
-// also promoted by Ogen's UnimplementedHandler.
+// CreateAgency delegates to the standard unimplemented response until the
+// AgcyRoot service is wired into the HTTP handler.
+func (h *Handler) CreateAgency(ctx context.Context, req *ogenapi.AgcyEditReq) (*ogenapi.AgcyEditResp, error) {
+	return h.unimplemented.CreateAgency(ctx, req)
+}
+
+// EditAgency delegates to the standard unimplemented response until the
+// AgcyRoot service is wired into the HTTP handler.
+func (h *Handler) EditAgency(ctx context.Context, req *ogenapi.AgcyEditReq, params ogenapi.EditAgencyParams) (*ogenapi.AgcyEditResp, error) {
+	return h.unimplemented.EditAgency(ctx, req, params)
+}
+
+// RetrieveAgency delegates to the standard unimplemented response until the
+// AgcyRoot service is wired into the HTTP handler.
+func (h *Handler) RetrieveAgency(ctx context.Context, params ogenapi.RetrieveAgencyParams) (*ogenapi.AgcyRetrieveResp, error) {
+	return h.unimplemented.RetrieveAgency(ctx, params)
+}
+
+// AuthenticateAgency delegates to the standard unimplemented response until
+// the AgcyRoot service is wired into the HTTP handler.
+func (h *Handler) AuthenticateAgency(ctx context.Context, req *ogenapi.AgcyAuthReq, params ogenapi.AuthenticateAgencyParams) (*ogenapi.AgcyAuthResp, error) {
+	return h.unimplemented.AuthenticateAgency(ctx, req, params)
+}
+
+// CreateDescription forwards to the Program adapter.
 func (h *Handler) CreateDescription(ctx context.Context, req ogenapi.CreateDescriptionReq) error {
-	return h.OgenHandler.CreateDescription(ctx, req)
+	return h.program.CreateDescription(ctx, req)
 }
 
-// NewFromInjector resolves the bounded-context services from the application
-// container and composes them into the single Ogen handler.
-func NewFromInjector(i do.Injector) (*Handler, error) {
-	program, err := do.Invoke[proga.OgenHandler](i)
-	if err != nil {
-		return nil, err
-	}
-	poolExec, err := do.Invoke[poolexeca.PoolExecOgenHandler](i)
-	if err != nil {
-		return nil, err
-	}
-	poolType, err := do.Invoke[pooltypea.PoolTypeOgenHandler](i)
-	if err != nil {
-		return nil, err
-	}
-	poolTerm, err := do.Invoke[poolterma.PoolTermOgenHandler](i)
-	if err != nil {
-		return nil, err
-	}
-	processExec, err := do.Invoke[procexeca.ProcessExecOgenHandler](i)
-	if err != nil {
-		return nil, err
-	}
-	processType, err := do.Invoke[proctypea.ProcessTypeOgenHandler](i)
-	if err != nil {
-		return nil, err
-	}
-	processTerm, err := do.Invoke[procterma.ProcessTermOgenHandler](i)
-	if err != nil {
-		return nil, err
-	}
-	poolDescription, err := do.Invoke[pooldescroot.API](i)
-	if err != nil {
-		return nil, err
-	}
-	procDescription, err := do.Invoke[procdescroot.API](i)
-	if err != nil {
-		return nil, err
-	}
-	return New(program, poolExec, poolType, poolTerm, processExec, processType, processTerm, DescriptionServices{
-		Pool: poolDescription, Process: procDescription,
-	}), nil
+// CreatePoolEvaluation forwards to the Pool execution adapter.
+func (h *Handler) CreatePoolEvaluation(ctx context.Context, req *ogenapi.AnyEvalSpec) (*ogenapi.AnyExecEvalPtr, error) {
+	return h.poolExec.CreatePoolEvaluation(ctx, req)
+}
+
+// CreatePoolExecution forwards to the Pool execution adapter.
+func (h *Handler) CreatePoolExecution(ctx context.Context, req *ogenapi.PoolExecDriveExecReq) (*ogenapi.PoolExecDriveExecRes, error) {
+	return h.poolExec.CreatePoolExecution(ctx, req)
+}
+
+// DrivePoolExecution forwards to the Pool execution adapter.
+func (h *Handler) DrivePoolExecution(ctx context.Context, req *ogenapi.PoolExecDriveExecReq, params ogenapi.DrivePoolExecutionParams) (*ogenapi.PoolExecDriveExecRes, error) {
+	return h.poolExec.DrivePoolExecution(ctx, req, params)
+}
+
+// SpawnPoolExecution forwards to the Pool execution adapter.
+func (h *Handler) SpawnPoolExecution(ctx context.Context, req *ogenapi.PoolExecOldStepSpec) (*ogenapi.AnyExecEvalPtr, error) {
+	return h.poolExec.SpawnPoolExecution(ctx, req)
+}
+
+// StepPoolExecution forwards to the Pool execution adapter.
+func (h *Handler) StepPoolExecution(ctx context.Context, req *ogenapi.PoolExecOldStepSpec) error {
+	return h.poolExec.StepPoolExecution(ctx, req)
+}
+
+// CreatePoolTermDeclaration forwards to the Pool term adapter.
+func (h *Handler) CreatePoolTermDeclaration(ctx context.Context, req *ogenapi.CreatePoolTermDeclReq, params ogenapi.CreatePoolTermDeclarationParams) (*ogenapi.CreatePoolTermDeclResp, error) {
+	return h.poolTerm.CreatePoolTermDeclaration(ctx, req, params)
+}
+
+// CreatePoolTermDefinition forwards to the Pool term adapter.
+func (h *Handler) CreatePoolTermDefinition(ctx context.Context, req *ogenapi.CreatePoolTermDefReq, params ogenapi.CreatePoolTermDefinitionParams) (*ogenapi.CreatePoolTermDefResp, error) {
+	return h.poolTerm.CreatePoolTermDefinition(ctx, req, params)
+}
+
+// GetPoolAssociatedDeclaration forwards to the Pool term adapter.
+func (h *Handler) GetPoolAssociatedDeclaration(ctx context.Context, params ogenapi.GetPoolAssociatedDeclarationParams) (*ogenapi.PoolTermDeclSnap, error) {
+	return h.poolTerm.GetPoolAssociatedDeclaration(ctx, params)
+}
+
+// CreatePoolTypeDeclaration forwards to the Pool type adapter.
+func (h *Handler) CreatePoolTypeDeclaration(ctx context.Context, req *ogenapi.CreatePoolTypeDeclReq, params ogenapi.CreatePoolTypeDeclarationParams) (*ogenapi.CreatePoolTypeDeclResp, error) {
+	return h.poolType.CreatePoolTypeDeclaration(ctx, req, params)
+}
+
+// CreatePoolTypeDefinition forwards to the Pool type adapter.
+func (h *Handler) CreatePoolTypeDefinition(ctx context.Context, req *ogenapi.CreatePoolTypeDefReq, params ogenapi.CreatePoolTypeDefinitionParams) (*ogenapi.CreatePoolTypeDefResp, error) {
+	return h.poolType.CreatePoolTypeDefinition(ctx, req, params)
+}
+
+// GetPoolTypeDeclaration forwards to the Pool type adapter.
+func (h *Handler) GetPoolTypeDeclaration(ctx context.Context, params ogenapi.GetPoolTypeDeclarationParams) (*ogenapi.PoolTypeDeclSnap, error) {
+	return h.poolType.GetPoolTypeDeclaration(ctx, params)
+}
+
+// GetPoolTypeDefinition forwards to the Pool type adapter.
+func (h *Handler) GetPoolTypeDefinition(ctx context.Context, params ogenapi.GetPoolTypeDefinitionParams) (*ogenapi.PoolTypeDefSnap, error) {
+	return h.poolType.GetPoolTypeDefinition(ctx, params)
+}
+
+// ModifyPoolTypeDefinition forwards to the Pool type adapter.
+func (h *Handler) ModifyPoolTypeDefinition(ctx context.Context, req *ogenapi.ModifyPoolTypeDefReq, params ogenapi.ModifyPoolTypeDefinitionParams) (*ogenapi.ModifyPoolTypeDefResp, error) {
+	return h.poolType.ModifyPoolTypeDefinition(ctx, req, params)
+}
+
+// CreateProcessExecution forwards to the Process execution adapter.
+func (h *Handler) CreateProcessExecution(ctx context.Context, req *ogenapi.ProcExecDriveExecReq) (*ogenapi.ProcExecDriveExecRes, error) {
+	return h.processExec.CreateProcessExecution(ctx, req)
+}
+
+// DriveProcessExecution forwards to the Process execution adapter.
+func (h *Handler) DriveProcessExecution(ctx context.Context, req *ogenapi.ProcExecDriveExecReq, params ogenapi.DriveProcessExecutionParams) (*ogenapi.ProcExecDriveExecRes, error) {
+	return h.processExec.DriveProcessExecution(ctx, req, params)
+}
+
+// GetProcessExecution forwards to the Process execution adapter.
+func (h *Handler) GetProcessExecution(ctx context.Context, params ogenapi.GetProcessExecutionParams) (*ogenapi.ProcExecExecSnap, error) {
+	return h.processExec.GetProcessExecution(ctx, params)
+}
+
+// StepProcessExecution forwards to the Process execution adapter.
+func (h *Handler) StepProcessExecution(ctx context.Context, req *ogenapi.ProcExecOldStepSpec, params ogenapi.StepProcessExecutionParams) error {
+	return h.processExec.StepProcessExecution(ctx, req, params)
+}
+
+// CreateProcessTermDeclaration forwards to the Process term adapter.
+func (h *Handler) CreateProcessTermDeclaration(ctx context.Context, req *ogenapi.CreateProcTermDeclReq, params ogenapi.CreateProcessTermDeclarationParams) (*ogenapi.CreateProcTermDeclResp, error) {
+	return h.processTerm.CreateProcessTermDeclaration(ctx, req, params)
+}
+
+// CreateProcessTermDefinition forwards to the Process term adapter.
+func (h *Handler) CreateProcessTermDefinition(ctx context.Context, req *ogenapi.CreateProcTermDefReq, params ogenapi.CreateProcessTermDefinitionParams) (*ogenapi.CreateProcTermDefResp, error) {
+	return h.processTerm.CreateProcessTermDefinition(ctx, req, params)
+}
+
+// GetProcessAssociatedDeclaration forwards to the Process term adapter.
+func (h *Handler) GetProcessAssociatedDeclaration(ctx context.Context, params ogenapi.GetProcessAssociatedDeclarationParams) (*ogenapi.ProcTermDeclSnap, error) {
+	return h.processTerm.GetProcessAssociatedDeclaration(ctx, params)
+}
+
+// GetProcessDeclaration forwards to the Process term adapter.
+func (h *Handler) GetProcessDeclaration(ctx context.Context, params ogenapi.GetProcessDeclarationParams) (*ogenapi.ProcTermDeclSnap, error) {
+	return h.processTerm.GetProcessDeclaration(ctx, params)
+}
+
+// CreateProcessTypeDeclaration forwards to the Process type adapter.
+func (h *Handler) CreateProcessTypeDeclaration(ctx context.Context, req *ogenapi.CreateProcTypeDeclReq, params ogenapi.CreateProcessTypeDeclarationParams) (*ogenapi.CreateProcTypeDeclResp, error) {
+	return h.processType.CreateProcessTypeDeclaration(ctx, req, params)
+}
+
+// CreateProcessTypeDefinition forwards to the Process type adapter.
+func (h *Handler) CreateProcessTypeDefinition(ctx context.Context, req *ogenapi.CreateProcTypeDefReq, params ogenapi.CreateProcessTypeDefinitionParams) (*ogenapi.CreateProcTypeDefResp, error) {
+	return h.processType.CreateProcessTypeDefinition(ctx, req, params)
+}
+
+// GetProcessTypeDeclaration forwards to the Process type adapter.
+func (h *Handler) GetProcessTypeDeclaration(ctx context.Context, params ogenapi.GetProcessTypeDeclarationParams) (*ogenapi.ProcTypeDeclSnap, error) {
+	return h.processType.GetProcessTypeDeclaration(ctx, params)
+}
+
+// GetProcessTypeDefinition forwards to the Process type adapter.
+func (h *Handler) GetProcessTypeDefinition(ctx context.Context, params ogenapi.GetProcessTypeDefinitionParams) (*ogenapi.ProcTypeDefSnap, error) {
+	return h.processType.GetProcessTypeDefinition(ctx, params)
+}
+
+// ModifyProcessTypeDefinition forwards to the Process type adapter.
+func (h *Handler) ModifyProcessTypeDefinition(ctx context.Context, req *ogenapi.ModifyProcTypeDefReq, params ogenapi.ModifyProcessTypeDefinitionParams) (*ogenapi.ModifyProcTypeDefResp, error) {
+	return h.processType.ModifyProcessTypeDefinition(ctx, req, params)
 }
 
 // EditPoolDescription applies the requested changes to a Pool Description aggregate.

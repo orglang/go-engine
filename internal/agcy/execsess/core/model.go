@@ -8,11 +8,13 @@ import (
 	"encoding/base64"
 	"time"
 
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
-// SessionPtr identifies an authenticated session.
+// SessionPtr identifies an authenticated session within an AgcyRoot.
 type SessionPtr struct {
+	execroot.RootPtr
 	SessionID identity.ADT
 }
 
@@ -37,17 +39,17 @@ type Token struct {
 
 // New creates a SessionRec and its one-time 256-bit bearer token.
 // Only the SHA-256 token hash is retained in the returned record.
-func New(spec SessionSpec) (SessionRec, Token, error) {
+func New(rootPtr execroot.RootPtr, spec SessionSpec) (SessionRec, Token, error) {
 	raw := make([]byte, 32)
 	if _, err := rand.Read(raw); err != nil {
 		return SessionRec{}, Token{}, ErrTokenGenerationFailed
 	}
 	value := base64.RawURLEncoding.EncodeToString(raw)
-	ptr := SessionPtr{SessionID: identity.New()}
+	ptr := SessionPtr{RootPtr: rootPtr, SessionID: identity.New()}
 	return SessionRec{
 		SessionPtr: ptr,
-		TokenHash:  sha256.Sum256([]byte(value)),
-		CreatedAt:  spec.CreatedAt,
+		TokenHash: sha256.Sum256([]byte(value)),
+		CreatedAt: spec.CreatedAt,
 	}, Token{SessionPtr: ptr, Value: value}, nil
 }
 

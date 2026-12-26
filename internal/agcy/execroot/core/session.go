@@ -11,9 +11,17 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
-// CreateSession generates an opaque 256-bit bearer token, stores only its SHA-256
+// Authenticate verifies a Password Cred, then creates a Session for the identity.
+func (rec *AgcyRec) Authenticate(password string, createdAt time.Time) (SessionToken, error) {
+	if !rec.VerifyPassword(password) {
+		return SessionToken{}, ErrInvalidCredentials
+	}
+	return rec.createSession(createdAt)
+}
+
+// createSession generates an opaque 256-bit bearer token, stores only its SHA-256
 // hash, and advances the shared AgcyRoot revision.
-func (rec *AgcyRec) CreateSession(createdAt time.Time) (SessionToken, error) {
+func (rec *AgcyRec) createSession(createdAt time.Time) (SessionToken, error) {
 	raw := make([]byte, 32)
 	if _, err := rand.Read(raw); err != nil {
 		return SessionToken{}, fmt.Errorf("generate session token: %w", err)

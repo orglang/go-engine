@@ -48,10 +48,10 @@ func New(rootPtr execroot.RootPtr, spec SessSpec) (SessRec, token.ADT, error) {
 }
 
 // Verify reports whether token matches this SessRec.
-func (rec SessRec) Verify(token string) bool {
-	if token == "" {
+func (rec SessRec) Verify(sessTkn token.ADT) bool {
+	if sessTkn.IsEmpty() {
 		return false
 	}
-	hash := sha256.Sum256([]byte(token))
+	hash := sha256.Sum256([]byte(sessTkn.String()))
 	return subtle.ConstantTimeCompare(hash[:], rec.TokenHash[:]) == 1
 }

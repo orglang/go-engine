@@ -10,8 +10,8 @@ import (
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
-// AgcyRef identifies an AgcyRoot by its stable internal identity and revision.
-type AgcyRef struct {
+// AgcyPtr identifies an AgcyRoot by its stable internal identity and revision.
+type AgcyPtr struct {
 	execroot.RootPtr
 }
 

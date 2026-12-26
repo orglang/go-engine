@@ -166,6 +166,7 @@ op retrieveAgcyRoot(
 @extension("x-ogen-operation-group", "Identity")
 op addAgcyPasswordCred(
   @path id: Any.Identity,
+  @query rn: Any.Revnum,
   @header authorization: string,
   @body request: AddAgcyPasswordCredReq,
 ): Created<AddAgcyPasswordCredResp>;
@@ -176,6 +177,7 @@ op addAgcyPasswordCred(
 @extension("x-ogen-operation-group", "Identity")
 op createAgcySession(
   @path id: Any.Identity,
+  @query rn: Any.Revnum,
   @body request: CreateAgcySessionReq,
 ): Created<CreateAgcySessionResp>;
 

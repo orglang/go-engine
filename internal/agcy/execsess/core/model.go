@@ -12,49 +12,49 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
-// SessionPtr identifies an authenticated session within an AgcyRoot.
-type SessionPtr struct {
+// SessPtr identifies an authenticated session within an AgcyRoot.
+type SessPtr struct {
 	execroot.RootPtr
-	SessionID identity.ADT
+	SessID identity.ADT
 }
 
-// SessionSpec contains the data required to create a session.
-type SessionSpec struct {
+// SessSpec contains the data required to create a session.
+type SessSpec struct {
 	CreatedAt time.Time
 }
 
-// SessionRec is the persisted state of an authenticated session.
-type SessionRec struct {
-	SessionPtr
+// SessRec is the persisted state of an authenticated session.
+type SessRec struct {
+	SessPtr
 	TokenHash [32]byte
 	CreatedAt time.Time
 }
 
-// Token is returned once when a Session is created.
+// SessToken is returned once when a Sess is created.
 // Value is secret material and must not be persisted or logged.
-type Token struct {
-	SessionPtr
+type SessToken struct {
+	SessPtr
 	Value string
 }
 
-// New creates a SessionRec and its one-time 256-bit bearer token.
+// New creates a SessRec and its one-time 256-bit bearer token.
 // Only the SHA-256 token hash is retained in the returned record.
-func New(rootPtr execroot.RootPtr, spec SessionSpec) (SessionRec, Token, error) {
+func New(rootPtr execroot.RootPtr, spec SessSpec) (SessRec, SessToken, error) {
 	raw := make([]byte, 32)
 	if _, err := rand.Read(raw); err != nil {
-		return SessionRec{}, Token{}, ErrTokenGenerationFailed
+		return SessRec{}, SessToken{}, ErrTokenGenerationFailed
 	}
 	value := base64.RawURLEncoding.EncodeToString(raw)
-	ptr := SessionPtr{RootPtr: rootPtr, SessionID: identity.New()}
-	return SessionRec{
-		SessionPtr: ptr,
-		TokenHash:  sha256.Sum256([]byte(value)),
-		CreatedAt:  spec.CreatedAt,
-	}, Token{SessionPtr: ptr, Value: value}, nil
+	ptr := SessPtr{RootPtr: rootPtr, SessID: identity.New()}
+	return SessRec{
+		SessPtr:   ptr,
+		TokenHash: sha256.Sum256([]byte(value)),
+		CreatedAt: spec.CreatedAt,
+	}, SessToken{SessPtr: ptr, Value: value}, nil
 }
 
-// Verify reports whether token matches this SessionRec.
-func (rec SessionRec) Verify(token string) bool {
+// Verify reports whether token matches this SessRec.
+func (rec SessRec) Verify(token string) bool {
 	if token == "" {
 		return false
 	}

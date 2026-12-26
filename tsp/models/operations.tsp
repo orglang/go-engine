@@ -121,7 +121,7 @@ model AgcyEditResp {
   agcy_ptr: Any.Exec.RootPtr;
 }
 model AgcyRetrieveReq {
-  agency_id: Any.Identity;
+  agcy_id: Any.Identity;
 }
 model AgcyRetrieveResp {
   agcy_rec: Agcy.Exec.AgcyRec;

@@ -24,7 +24,7 @@ type AgcyRec struct {
 // New creates an empty AgcyRoot aggregate.
 func New() AgcyRec {
 	return AgcyRec{
-		RootRec:  adtroot.RootRec{RootPtr: adtroot.New()},
+		RootPtr:  adtroot.New(),
 		Creds:    []execcred.CredRec{},
 		Sessions: []execsess.SessRec{},
 	}

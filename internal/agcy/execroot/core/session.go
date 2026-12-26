@@ -8,10 +8,14 @@ import (
 	"time"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
 // Authenticate verifies a Password Cred, then creates a Session for the identity.
-func (rec *AgcyRec) Authenticate(password string, createdAt time.Time) (SessionToken, error) {
+func (rec *AgcyRec) Authenticate(expectedRN seqnum.ADT, password string, createdAt time.Time) (SessionToken, error) {
+	if err := rec.ValidateRevision(expectedRN); err != nil {
+		return SessionToken{}, err
+	}
 	if !rec.VerifyPassword(password) {
 		return SessionToken{}, ErrInvalidCredentials
 	}

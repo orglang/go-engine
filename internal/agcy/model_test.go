@@ -50,7 +50,7 @@ func TestCredLifecycle(t *testing.T) {
 		t.Fatal("AddCred() did not add the Cred and advance the revision")
 	}
 	cred := rec.Creds[0]
-	if cred.ExecID != rec.ExecID || cred.ExecRN != rec.ExecRN-1 {
+	if cred.ExecID != rec.ExecID || cred.ExecRN != initialRN {
 		t.Fatal("CredPtr does not identify its owning AgcyRoot at the creation revision")
 	}
 	if cred.CredType != execcred.PasswordCred || cred.CreatedAt != now ||

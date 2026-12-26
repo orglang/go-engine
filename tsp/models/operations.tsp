@@ -1,5 +1,4 @@
 import "./any/desc/root.tsp";
-import "./any/agcy/root.tsp";
 import "./agcy/exec/root.tsp";
 import "./any/identifiers.tsp";
 import "./any/term/var.tsp";
@@ -113,18 +112,6 @@ model ModifyPoolTypeDefResp {
   desc_ptr: Any.Desc.RootPtr;
   type_expr: Pool.Desc.Type.ExprSpec;
 }
-
-// Agency operations
-model EditAgcyReq {
-  agcy_sn: Any.Symbol;
-}
-model EditAgcyResp {
-  agcy_ptr: Any.Agcy.RootPtr;
-}
-model RetrieveAgcyResp {
-  agcy_rec: Any.Agcy.RootRec;
-}
-
 
 // AgcyRoot identity and authentication operations
 model CreateAgcyRootReq {

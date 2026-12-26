@@ -44,5 +44,5 @@ enum CredType {
 /** Data required to authenticate and create a Session. */
 model SessSpec {
   cred_sn: Any.Symbol;
-  @minLength(1) password: string;
+  password: Any.Password;
 }

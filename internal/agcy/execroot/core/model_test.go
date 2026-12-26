@@ -146,3 +146,20 @@ func TestValidateRevision(t *testing.T) {
 		t.Fatalf("ValidateRevision(stale) error = %v, want %v", err, ErrConcurrentModification)
 	}
 }
+
+func TestNewWithPassword(t *testing.T) {
+	now := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
+	rec, err := NewWithPassword("initial-password", now)
+	if err != nil {
+		t.Fatalf("NewWithPassword() error = %v", err)
+	}
+	if rec.ExecRN != 1 {
+		t.Fatalf("initial revision = %d, want 1", rec.ExecRN)
+	}
+	if len(rec.Creds) != 1 || !rec.VerifyPassword("initial-password") {
+		t.Fatal("NewWithPassword() did not create the initial Password Cred")
+	}
+	if rec.Creds[0].CreatedAt != now {
+		t.Fatalf("Cred CreatedAt = %v, want %v", rec.Creds[0].CreatedAt, now)
+	}
+}

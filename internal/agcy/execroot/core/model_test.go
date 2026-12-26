@@ -64,11 +64,21 @@ func TestPasswordCred(t *testing.T) {
 func TestSessionTokenExchange(t *testing.T) {
 	now := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
 	rec := New()
+	if _, err := rec.AddPasswordCred("session-password", now); err != nil {
+		t.Fatalf("AddPasswordCred() error = %v", err)
+	}
 	initialRN := rec.ExecRN
 
-	issued, err := rec.CreateSession(now)
+	if _, err := rec.Authenticate("wrong-password", now); err != ErrInvalidCredentials {
+		t.Fatalf("Authenticate(wrong password) error = %v, want %v", err, ErrInvalidCredentials)
+	}
+	if rec.ExecRN != initialRN || len(rec.Sessions) != 0 {
+		t.Fatal("failed authentication changed the AgcyRoot")
+	}
+
+	issued, err := rec.Authenticate("session-password", now)
 	if err != nil {
-		t.Fatalf("CreateSession() error = %v", err)
+		t.Fatalf("Authenticate() error = %v", err)
 	}
 	if issued.SessionID.IsEmpty() {
 		t.Fatal("CreateSession() returned an empty Session ID")

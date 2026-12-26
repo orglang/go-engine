@@ -19,7 +19,7 @@ func TestNewPasswordCred(t *testing.T) {
 		rec.CredType != PasswordCred || rec.CreatedAt != now {
 		t.Fatalf("unexpected CredRec: %+v", rec)
 	}
-	if rec.PasswordHash == "correct horse battery staple" || !strings.HasPrefix(rec.PasswordHash, "$argon2id$") {
+	if strings.HasPrefix(string(rec.PasswordHash), "correct horse battery staple") || !strings.HasPrefix(string(rec.PasswordHash), "$argon2id$") {
 		t.Fatal("password was not stored as an Argon2id hash")
 	}
 	if !rec.VerifyPassword("correct horse battery staple") {

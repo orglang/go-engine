@@ -3,7 +3,6 @@ package core
 
 import (
 	"crypto/rand"
-	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/base64"
 	"time"
@@ -27,7 +26,7 @@ type SessSpec struct {
 // SessRec is the persisted state of an authenticated session.
 type SessRec struct {
 	SessPtr
-	TokenHash [32]byte
+	TokenHash token.Hash
 	CreatedAt time.Time
 }
 
@@ -39,19 +38,20 @@ func New(rootPtr execroot.RootPtr, spec SessSpec) (SessRec, token.ADT, error) {
 		return SessRec{}, token.Zero, ErrTokenGenerationFailed
 	}
 	value := base64.RawURLEncoding.EncodeToString(raw)
+	sessTkn := token.New(value)
 	ptr := SessPtr{RootPtr: rootPtr, SessID: identity.New()}
 	return SessRec{
 		SessPtr:   ptr,
-		TokenHash: sha256.Sum256([]byte(value)),
+		TokenHash: token.HashOf(sessTkn),
 		CreatedAt: spec.CreatedAt,
-	}, token.New(value), nil
+	}, sessTkn, nil
 }
 
-// Verify reports whether token matches this SessRec.
+// Verify reports whether sessTkn matches this SessRec.
 func (rec SessRec) Verify(sessTkn token.ADT) bool {
 	if sessTkn.IsEmpty() {
 		return false
 	}
-	hash := sha256.Sum256([]byte(sessTkn.String()))
+	hash := token.HashOf(sessTkn)
 	return subtle.ConstantTimeCompare(hash[:], rec.TokenHash[:]) == 1
 }

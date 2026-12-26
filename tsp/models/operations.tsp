@@ -127,6 +127,9 @@ model RetrieveAgcyResp {
 
 
 // AgcyRoot identity and authentication operations
+model CreateAgcyRootReq {
+  @minLength(1) password: string;
+}
 model CreateAgcyRootResp {
   agcy_ptr: Any.Exec.RootPtr;
 }

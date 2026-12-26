@@ -1,6 +1,9 @@
 package core
 
-import "testing"
+import (
+	"errors"
+	"testing"
+)
 
 func TestNew(t *testing.T) {
 	rec := New()
@@ -17,7 +20,7 @@ func TestValidateRevision(t *testing.T) {
 	if err := rec.ValidateRevision(rec.ExecRN); err != nil {
 		t.Fatalf("ValidateRevision(current) error = %v", err)
 	}
-	if err := rec.ValidateRevision(rec.ExecRN.Next()); err != ErrConcurrentModification {
+	if err := rec.ValidateRevision(rec.ExecRN.Next()); !errors.Is(err, ErrConcurrentModification) {
 		t.Fatalf("ValidateRevision(stale) error = %v, want %v", err, ErrConcurrentModification)
 	}
 }

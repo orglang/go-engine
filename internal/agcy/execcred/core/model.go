@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"golang.org/x/crypto/argon2"
+	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
@@ -31,8 +32,9 @@ const (
 	PasswordCred CredType = "password"
 )
 
-// CredPtr identifies a credential.
+// CredPtr identifies a credential within an AgcyRoot.
 type CredPtr struct {
+	execroot.RootPtr
 	CredID identity.ADT
 }
 
@@ -52,7 +54,7 @@ type CredRec struct {
 
 // New creates a credential from its specification.
 // Plaintext passwords are never retained in the returned record.
-func New(spec CredSpec, createdAt time.Time) (CredRec, error) {
+func New(rootPtr execroot.RootPtr, spec CredSpec, createdAt time.Time) (CredRec, error) {
 	if spec.CredType != PasswordCred {
 		return CredRec{}, ErrUnsupportedCredType
 	}
@@ -64,10 +66,10 @@ func New(spec CredSpec, createdAt time.Time) (CredRec, error) {
 		return CredRec{}, err
 	}
 	return CredRec{
-		CredPtr:      CredPtr{CredID: identity.New()},
-		CredType:     spec.CredType,
+		CredPtr: CredPtr{RootPtr: rootPtr, CredID: identity.New()},
+		CredType: spec.CredType,
 		PasswordHash: hash,
-		CreatedAt:    createdAt,
+		CreatedAt: createdAt,
 	}, nil
 }
 

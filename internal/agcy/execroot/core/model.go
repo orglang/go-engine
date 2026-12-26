@@ -4,6 +4,7 @@ package core
 import (
 	adtroot "orglang/go-engine/internal/adt/execroot/core"
 	execcred "orglang/go-engine/internal/agcy/execcred/core"
+	execsess "orglang/go-engine/internal/agcy/execsess/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
@@ -17,7 +18,7 @@ type AgcySpec struct {
 type AgcyRec struct {
 	adtroot.RootRec
 	Creds    []execcred.CredRec
-	Sessions []struct{}
+	Sessions []execsess.SessRec
 }
 
 // New creates an empty AgcyRoot aggregate.
@@ -25,7 +26,7 @@ func New() AgcyRec {
 	return AgcyRec{
 		RootRec:  adtroot.RootRec{RootPtr: adtroot.New()},
 		Creds:    []execcred.CredRec{},
-		Sessions: []struct{}{},
+		Sessions: []execsess.SessRec{},
 	}
 }
 

@@ -10,11 +10,6 @@ import (
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
-// AgcyPtr identifies an AgcyRoot by its stable internal identity and revision.
-type AgcyPtr struct {
-	execroot.RootPtr
-}
-
 // AgcySpec contains the initial credentials for a new AgcyRoot.
 type AgcySpec struct {
 	Creds []execcred.CredSpec
@@ -36,7 +31,7 @@ func New(spec AgcySpec, createdAt time.Time) (AgcyRec, error) {
 		Sessions: []execsess.SessionRec{},
 	}
 	for _, credSpec := range spec.Creds {
-		cred, err := execcred.New(credSpec, createdAt)
+		cred, err := execcred.New(rec.RootPtr, credSpec, createdAt)
 		if err != nil {
 			return AgcyRec{}, err
 		}

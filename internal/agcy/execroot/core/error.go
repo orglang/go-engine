@@ -1,11 +1,16 @@
 package core
 
-import "errors"
+import (
+	"errors"
+
+	execcred "orglang/go-engine/internal/agcy/execcred/core"
+	execsess "orglang/go-engine/internal/agcy/execsess/core"
+)
 
 var (
-	ErrEmptyPassword                = errors.New("password is empty")
+	ErrEmptyPassword                = execcred.ErrEmptyPassword
 	ErrInvalidCredentials           = errors.New("invalid credentials")
-	ErrPasswordHashFailed           = errors.New("password hashing failed")
-	ErrSessionTokenGenerationFailed = errors.New("session token generation failed")
+	ErrPasswordHashFailed           = execcred.ErrHashFailed
+	ErrSessionTokenGenerationFailed = execsess.ErrTokenGenerationFailed
 	ErrConcurrentModification       = errors.New("AgcyRoot was concurrently modified")
 )

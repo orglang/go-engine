@@ -31,7 +31,7 @@ type AgcyRec struct {
 // New creates an AgcyRoot and its initial credentials from a specification.
 func New(spec AgcySpec, createdAt time.Time) (AgcyRec, error) {
 	rec := AgcyRec{
-		RootRec:  execroot.RootRec{RootPtr: execroot.New()},
+		RootPtr:  execroot.New(),
 		Creds:    make([]execcred.CredRec, 0, len(spec.Creds)),
 		Sessions: []execsess.SessionRec{},
 	}

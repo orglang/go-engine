@@ -131,28 +131,28 @@ op createAgency(@body request: AgcyEditReq): Created<AgcyEditResp>;
 
 /** Add or update credentials on an AgcyRoot using its expected revision. */
 @put
-@route("/agencies/{agencyID}")
+@route("/agencies/{id}")
 @extension("x-ogen-operation-group", "Agency")
 op editAgency(
-  @path agencyID: Any.Identity,
+  @path id: Any.Identity,
   @query rn: Any.Revnum,
   @body request: AgcyEditReq,
 ): Ok<AgcyEditResp>;
 
 /** Retrieve an AgcyRoot and public credential metadata. */
 @get
-@route("/agencies/{agencyID}")
+@route("/agencies/{id}")
 @extension("x-ogen-operation-group", "Agency")
 op retrieveAgency(
-  @path agencyID: Any.Identity,
+  @path id: Any.Identity,
 ): Ok<AgcyRetrieveResp>;
 
 /** Verify a credential and create an indefinite Session. The bearer token is returned once. */
 @post
-@route("/agencies/{agencyID}/sessions")
+@route("/agencies/{id}/sessions")
 @extension("x-ogen-operation-group", "Agency")
 op authenticateAgency(
-  @path agencyID: Any.Identity,
+  @path id: Any.Identity,
   @query rn: Any.Revnum,
   @body request: AgcyAuthReq,
 ): Created<AgcyAuthResp>;

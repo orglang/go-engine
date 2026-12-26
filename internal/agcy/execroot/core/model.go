@@ -2,15 +2,12 @@
 package core
 
 import (
-	"time"
-
-	execcred "orglang/go-engine/internal/agcy/execcred/core"
-	execsess "orglang/go-engine/internal/agcy/execsess/core"
 	adtroot "orglang/go-engine/internal/adt/execroot/core"
+	execcred "orglang/go-engine/internal/agcy/execcred/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
-// AgcySpec contains the initial credentials for a new AgcyRoot.
+// AgcySpec contains the requested credential changes for an AgcyRoot.
 type AgcySpec struct {
 	Creds []execcred.CredSpec
 }
@@ -20,24 +17,16 @@ type AgcySpec struct {
 type AgcyRec struct {
 	adtroot.RootRec
 	Creds    []execcred.CredRec
-	Sessions []execsess.SessRec
+	Sessions []struct{}
 }
 
-// New creates an AgcyRoot and its initial credentials from a specification.
-func New(spec AgcySpec, createdAt time.Time) (AgcyRec, error) {
-	rec := AgcyRec{
-		RootPtr:  adtroot.New(),
-		Creds:    make([]execcred.CredRec, 0, len(spec.Creds)),
-		Sessions: []execsess.SessRec{},
+// New creates an empty AgcyRoot aggregate.
+func New() AgcyRec {
+	return AgcyRec{
+		RootRec:  adtroot.RootRec{RootPtr: adtroot.New()},
+		Creds:    []execcred.CredRec{},
+		Sessions: []struct{}{},
 	}
-	for _, credSpec := range spec.Creds {
-		cred, err := execcred.New(rec.RootPtr, credSpec, createdAt)
-		if err != nil {
-			return AgcyRec{}, err
-		}
-		rec.Creds = append(rec.Creds, cred)
-	}
-	return rec, nil
 }
 
 // ValidateRevision checks the expected optimistic-concurrency revision.

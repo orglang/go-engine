@@ -126,3 +126,13 @@ func TestVerifyPasswordRejectsMalformedHash(t *testing.T) {
 	}
 }
 
+
+func TestValidateRevision(t *testing.T) {
+	rec := New()
+	if err := rec.ValidateRevision(rec.ExecRN); err != nil {
+		t.Fatalf("ValidateRevision(current) error = %v", err)
+	}
+	if err := rec.ValidateRevision(rec.ExecRN.Next()); err != ErrConcurrentModification {
+		t.Fatalf("ValidateRevision(stale) error = %v, want %v", err, ErrConcurrentModification)
+	}
+}

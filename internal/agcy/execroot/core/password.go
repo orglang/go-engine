@@ -11,6 +11,7 @@ import (
 	"golang.org/x/crypto/argon2"
 
 	identity "orglang/go-engine/internal/adt/identity/core"
+	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 )
 
 const (
@@ -24,7 +25,10 @@ const (
 const passwordHashParams = "m=65536,t=3,p=2"
 
 // AddPasswordCred adds a Password Cred and advances the shared AgcyRoot revision.
-func (rec *AgcyRec) AddPasswordCred(password string, createdAt time.Time) (identity.ADT, error) {
+func (rec *AgcyRec) AddPasswordCred(expectedRN seqnum.ADT, password string, createdAt time.Time) (identity.ADT, error) {
+	if err := rec.ValidateRevision(expectedRN); err != nil {
+		return identity.ADT{}, err
+	}
 	if password == "" {
 		return identity.ADT{}, ErrEmptyPassword
 	}

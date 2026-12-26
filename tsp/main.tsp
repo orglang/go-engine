@@ -149,13 +149,16 @@ op retrieveAgency(
 @post
 @route("/identities")
 @extension("x-ogen-operation-group", "Identity")
-op createAgcyRoot(): Created<CreateAgcyRootResp>;
+op createAgcyRoot(@body request: CreateAgcyRootReq): Created<CreateAgcyRootResp>;
 
 /** Retrieve an identity and its non-secret Cred and Session metadata. */
 @get
 @route("/identities/{id}")
 @extension("x-ogen-operation-group", "Identity")
-op retrieveAgcyRoot(@path id: Any.Identity): Ok<RetrieveAgcyRootResp>;
+op retrieveAgcyRoot(
+  @path id: Any.Identity,
+  @header authorization: string,
+): Ok<RetrieveAgcyRootResp>;
 
 /** Add a Password Cred to an identity. The password is never returned. */
 @post
@@ -163,6 +166,7 @@ op retrieveAgcyRoot(@path id: Any.Identity): Ok<RetrieveAgcyRootResp>;
 @extension("x-ogen-operation-group", "Identity")
 op addAgcyPasswordCred(
   @path id: Any.Identity,
+  @header authorization: string,
   @body request: AddAgcyPasswordCredReq,
 ): Created<AddAgcyPasswordCredResp>;
 

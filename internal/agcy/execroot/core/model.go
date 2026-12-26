@@ -17,10 +17,11 @@ const (
 	PasswordCred CredType = "password"
 )
 
-// Cred is an authentication method owned by one AgcyRoot.
+// Cred is an authentication method owned by one human identity.
 type Cred struct {
 	CredID       identity.ADT
 	CredType     CredType
+	// PasswordHash is an Argon2id PHC string; plaintext passwords are never stored.
 	PasswordHash string
 	CreatedAt    time.Time
 }
@@ -28,6 +29,7 @@ type Cred struct {
 // Session is an authenticated interaction owned by one AgcyRoot.
 type Session struct {
 	SessionID identity.ADT
+	// TokenHash is the SHA-256 digest of the opaque bearer token.
 	TokenHash [32]byte
 	CreatedAt time.Time
 }

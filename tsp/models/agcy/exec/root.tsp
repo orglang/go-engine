@@ -41,8 +41,14 @@ enum CredType {
   Password: "password",
 }
 
+/** Proof supplied to authenticate with a credential. */
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
+union ProofSpec {
+  password: PasswordSpec,
+}
+
 /** Data required to authenticate and create a Session. */
 model SessSpec {
   cred_sn: Any.Symbol;
-  password: Any.Password;
+  proof: ProofSpec;
 }

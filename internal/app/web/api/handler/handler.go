@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 
+	"github.com/samber/do/v2"
+
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 
@@ -66,6 +68,61 @@ func New(
 		poolDescription: descriptions.Pool,
 		procDescription: descriptions.Process,
 	}
+}
+
+// NewFromInjector resolves the bounded-context services from the application
+// container and composes them into the single Ogen handler.
+func NewFromInjector(i do.Injector) (*Handler, error) {
+	program, err := do.Invoke[proga.OgenHandler](i)
+	if err != nil {
+		return nil, err
+	}
+	poolExec, err := do.Invoke[poolexeca.PoolExecOgenHandler](i)
+	if err != nil {
+		return nil, err
+	}
+	poolType, err := do.Invoke[pooltypea.PoolTypeOgenHandler](i)
+	if err != nil {
+		return nil, err
+	}
+	poolTerm, err := do.Invoke[poolterma.PoolTermOgenHandler](i)
+	if err != nil {
+		return nil, err
+	}
+	processExec, err := do.Invoke[procexeca.ProcessExecOgenHandler](i)
+	if err != nil {
+		return nil, err
+	}
+	processType, err := do.Invoke[proctypea.ProcessTypeOgenHandler](i)
+	if err != nil {
+		return nil, err
+	}
+	processTerm, err := do.Invoke[procterma.ProcessTermOgenHandler](i)
+	if err != nil {
+		return nil, err
+	}
+	poolDescription, err := do.Invoke[pooldescroot.API](i)
+	if err != nil {
+		return nil, err
+	}
+	procDescription, err := do.Invoke[procdescroot.API](i)
+	if err != nil {
+		return nil, err
+	}
+
+	return New(
+		program,
+		poolExec,
+		poolType,
+		poolTerm,
+		processExec,
+		processType,
+		processTerm,
+		DescriptionServices{
+			Pool:    poolDescription,
+			Process: procDescription,
+		},
+	), nil
 }
 
 // CreateAgency delegates to the standard unimplemented response until the

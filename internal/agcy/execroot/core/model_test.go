@@ -136,7 +136,6 @@ func TestVerifyPasswordRejectsMalformedHash(t *testing.T) {
 	}
 }
 
-
 func TestValidateRevision(t *testing.T) {
 	rec := New()
 	if err := rec.ValidateRevision(rec.ExecRN); err != nil {

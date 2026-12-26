@@ -9,9 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"golang.org/x/crypto/argon2"
-
 	identity "orglang/go-engine/internal/adt/identity/core"
+	"golang.org/x/crypto/argon2"
 )
 
 const (
@@ -32,35 +31,49 @@ const (
 	PasswordCred CredType = "password"
 )
 
-// Cred is an authentication method owned by one human identity.
-type Cred struct {
-	CredID       identity.ADT
+// CredRef identifies a credential.
+type CredRef struct {
+	CredID identity.ADT
+}
+
+// CredSpec contains the data required to create a credential.
+type CredSpec struct {
+	CredType CredType
+	Password string
+}
+
+// CredRec is the persisted state of a credential.
+type CredRec struct {
+	CredRef
 	CredType     CredType
-	// PasswordHash is an Argon2id PHC string; plaintext passwords are never stored.
 	PasswordHash string
 	CreatedAt    time.Time
 }
 
-// NewPassword creates a Password Cred with an Argon2id password hash.
-func NewPassword(password string, createdAt time.Time) (Cred, error) {
-	if password == "" {
-		return Cred{}, ErrEmptyPassword
+// New creates a credential from its specification.
+// Plaintext passwords are never retained in the returned record.
+func New(spec CredSpec, createdAt time.Time) (CredRec, error) {
+	if spec.CredType != PasswordCred {
+		return CredRec{}, ErrUnsupportedCredType
 	}
-	hash, err := hashPassword(password)
+	if spec.Password == "" {
+		return CredRec{}, ErrEmptyPassword
+	}
+	hash, err := hashPassword(spec.Password)
 	if err != nil {
-		return Cred{}, err
+		return CredRec{}, err
 	}
-	return Cred{
-		CredID:       identity.New(),
-		CredType:     PasswordCred,
+	return CredRec{
+		CredRef:      CredRef{CredID: identity.New()},
+		CredType:     spec.CredType,
 		PasswordHash: hash,
 		CreatedAt:    createdAt,
 	}, nil
 }
 
 // VerifyPassword reports whether this Password Cred matches password.
-func (cred Cred) VerifyPassword(password string) bool {
-	return password != "" && cred.CredType == PasswordCred && verifyPasswordHash(cred.PasswordHash, password)
+func (rec CredRec) VerifyPassword(password string) bool {
+	return password != "" && rec.CredType == PasswordCred && verifyPasswordHash(rec.PasswordHash, password)
 }
 
 func hashPassword(password string) (string, error) {

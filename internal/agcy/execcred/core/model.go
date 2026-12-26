@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
 	"golang.org/x/crypto/argon2"
+	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
 const (

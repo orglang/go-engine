@@ -35,8 +35,8 @@ func TestCredLifecycle(t *testing.T) {
 	if _, err := rec.AddCred(initialRN.Next(), spec, now); err != ErrConcurrentModification {
 		t.Fatalf("AddCred(stale revision) error = %v, want %v", err, ErrConcurrentModification)
 	}
-	if _, err := rec.AddCred(initialRN, execcred.CredSpec{CredType: execcred.PasswordCred}, now); err != ErrEmptyPassword {
-		t.Fatalf("AddCred(empty password) error = %v, want %v", err, ErrEmptyPassword)
+	if _, err := rec.AddCred(initialRN, execcred.CredSpec{CredType: execcred.PasswordCred}, now); err != execcred.ErrEmptyPassword {
+		t.Fatalf("AddCred(empty password) error = %v, want %v", err, execcred.ErrEmptyPassword)
 	}
 	if rec.ExecRN != initialRN || len(rec.Creds) != 0 {
 		t.Fatal("failed Cred addition changed the AgcyRoot")
@@ -50,6 +50,9 @@ func TestCredLifecycle(t *testing.T) {
 		t.Fatal("AddCred() did not add the Cred and advance the revision")
 	}
 	cred := rec.Creds[0]
+	if cred.ExecID != rec.ExecID || cred.ExecRN != rec.ExecRN-1 {
+		t.Fatal("CredPtr does not identify its owning AgcyRoot at the creation revision")
+	}
 	if cred.CredType != execcred.PasswordCred || cred.CreatedAt != now ||
 		cred.PasswordHash == spec.Password || !strings.HasPrefix(cred.PasswordHash, "$argon2id$") {
 		t.Fatalf("unexpected CredRec: %+v", cred)
@@ -89,9 +92,10 @@ func TestAuthenticateSessionTokenExchange(t *testing.T) {
 	}
 
 	session := rec.Sessions[0]
-	if session.SessionID != issued.SessionID || session.CreatedAt != now ||
-		session.TokenHash != sha256.Sum256([]byte(issued.Value)) {
-		t.Fatalf("unexpected SessionRec: %+v", session)
+	if session.SessionID != issued.SessionID || session.ExecID != rec.ExecID ||
+		session.ExecRN != initialRN || issued.ExecID != rec.ExecID || issued.ExecRN != initialRN ||
+		session.CreatedAt != now || session.TokenHash != sha256.Sum256([]byte(issued.Value)) {
+		t.Fatalf("unexpected SessionRec or Token: %+v %+v", session, issued)
 	}
 	if strings.Contains(fmt.Sprintf("%+v", rec), issued.Value) {
 		t.Fatal("raw bearer token was persisted")
@@ -117,8 +121,8 @@ func TestNewWithInitialPassword(t *testing.T) {
 	if rec.ExecRN != 1 || len(rec.Creds) != 1 || !rec.VerifyPassword("initial-password") {
 		t.Fatal("New() did not create the initial Password Cred")
 	}
-	if rec.Creds[0].CreatedAt != now {
-		t.Fatalf("Cred CreatedAt = %v, want %v", rec.Creds[0].CreatedAt, now)
+	if rec.Creds[0].CreatedAt != now || rec.Creds[0].ExecID != rec.ExecID || rec.Creds[0].ExecRN != rec.ExecRN {
+		t.Fatalf("initial CredPtr does not reference its AgcyRoot: %+v", rec.Creds[0].CredPtr)
 	}
 }
 

@@ -2,11 +2,11 @@ package core
 
 import (
 	"crypto/sha256"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
 
-	identity "orglang/go-engine/internal/adt/identity/core"
 )
 
 func TestNew(t *testing.T) {
@@ -91,7 +91,7 @@ func TestSessionTokenExchange(t *testing.T) {
 	if session.TokenHash != sha256.Sum256([]byte(issued.Token)) {
 		t.Fatal("stored TokenHash does not match the issued token")
 	}
-	if strings.Contains(session.TokenHashString(), issued.Token) {
+	if strings.Contains(fmt.Sprintf("%+v", rec), issued.Token) {
 		t.Fatal("raw bearer token was persisted")
 	}
 	if id, ok := rec.VerifySession(issued.Token); !ok || id != issued.SessionID {
@@ -105,9 +105,6 @@ func TestSessionTokenExchange(t *testing.T) {
 	}
 }
 
-func (session Session) TokenHashString() string {
-	return string(session.TokenHash[:])
-}
 
 func TestVerifyPasswordWithMultipleCreds(t *testing.T) {
 	rec := New()
@@ -131,4 +128,3 @@ func TestVerifyPasswordRejectsMalformedHash(t *testing.T) {
 	}
 }
 
-var _ identity.ADT

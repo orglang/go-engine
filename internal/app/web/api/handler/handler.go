@@ -70,6 +70,12 @@ func New(
 	}
 }
 
+// CreateDescription forwards to the Program adapter and resolves the method
+// also promoted by Ogen's UnimplementedHandler.
+func (h *Handler) CreateDescription(ctx context.Context, req ogenapi.CreateDescriptionReq) error {
+	return h.OgenHandler.CreateDescription(ctx, req)
+}
+
 // NewFromInjector resolves the bounded-context services from the application
 // container and composes them into the single Ogen handler.
 func NewFromInjector(i do.Injector) (*Handler, error) {

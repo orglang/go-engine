@@ -1,0 +1,47 @@
+package core
+
+import (
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
+	"encoding/base64"
+	"fmt"
+	"time"
+
+	identity "orglang/go-engine/internal/adt/identity/core"
+)
+
+// CreateSession generates an opaque 256-bit bearer token, stores only its SHA-256
+// hash, and advances the shared AgcyRoot revision.
+func (rec *AgcyRec) CreateSession(createdAt time.Time) (SessionToken, error) {
+	raw := make([]byte, 32)
+	if _, err := rand.Read(raw); err != nil {
+		return SessionToken{}, fmt.Errorf("generate session token: %w", err)
+	}
+
+	token := base64.RawURLEncoding.EncodeToString(raw)
+	sessionID := identity.New()
+	rec.Sessions = append(rec.Sessions, Session{
+		SessionID: sessionID,
+		TokenHash: sha256.Sum256([]byte(token)),
+		CreatedAt: createdAt,
+	})
+	rec.ExecRN = rec.ExecRN.Next()
+
+	return SessionToken{SessionID: sessionID, Token: token}, nil
+}
+
+// VerifySession matches a presented bearer token against the stored Session hashes.
+// It returns the matching Session ID; raw tokens are never retained in AgcyRec.
+func (rec AgcyRec) VerifySession(token string) (identity.ADT, bool) {
+	if token == "" {
+		return identity.ADT{}, false
+	}
+	hash := sha256.Sum256([]byte(token))
+	for _, session := range rec.Sessions {
+		if subtle.ConstantTimeCompare(hash[:], session.TokenHash[:]) == 1 {
+			return session.SessionID, true
+		}
+	}
+	return identity.ADT{}, false
+}

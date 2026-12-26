@@ -6,7 +6,6 @@ import (
 	"strings"
 	"testing"
 	"time"
-
 )
 
 func TestNew(t *testing.T) {
@@ -104,7 +103,6 @@ func TestSessionTokenExchange(t *testing.T) {
 		t.Fatal("VerifySession() accepted an empty token")
 	}
 }
-
 
 func TestVerifyPasswordWithMultipleCreds(t *testing.T) {
 	rec := New()

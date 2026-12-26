@@ -16,7 +16,7 @@ func (rec *AgcyRec) Authenticate(expectedRN seqnum.ADT, password string, created
 	if !rec.VerifyPassword(password) {
 		return execsess.Token{}, ErrInvalidCredentials
 	}
-	session, token, err := execsess.New(execsess.SessionSpec{CreatedAt: createdAt})
+	session, token, err := execsess.New(rec.RootPtr, execsess.SessionSpec{CreatedAt: createdAt})
 	if err != nil {
 		return execsess.Token{}, err
 	}

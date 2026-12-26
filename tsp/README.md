@@ -50,6 +50,7 @@ TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 - `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`), plus namespace and expected revision (`RootRef`)
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
+- `OrgLang.Agcy.Exec` — AgcyRoot identity snapshots, Password Cred metadata, and Session metadata
 - `OrgLang` — action-first operation request/response models such as `CreateProcTermDeclReq`, `EditProcDescReq`, and `ModifyProcTypeDefReq`
 - `OrgLang.Proc.Desc.Term` — declarative process term expressions
 - `OrgLang.Proc.Exec.Term` — process execution term expressions
@@ -164,3 +165,23 @@ IDs are not public fields.
 
 Errors are emitted by the shared Ogen error handler, preserving the existing
 successful-response handler signatures.
+
+
+## AgcyRoot identity and authentication
+
+AgcyRoot represents one human identity and reuses the shared `Any.Exec.RootPtr`
+for its stable identity and optimistic-concurrency revision. Its Password Creds
+and Sessions are child entities of that aggregate; mutations supply the
+expected `rn` and advance the same aggregate revision.
+
+- `POST /identities` creates an identity with its initial Password Cred.
+- `GET /identities/{id}` retrieves the identity's non-secret Cred and Session metadata.
+- `POST /identities/{id}/password-creds` adds a Password Cred and requires the current bearer Session.
+- `POST /identities/{id}/sessions` verifies the supplied password and creates a Session.
+- `GET /sessions/current` verifies the bearer token from the `Authorization` header.
+
+Passwords are hashed with Argon2id. Session tokens are opaque 256-bit bearer
+secrets: the raw token is returned once, while the domain record stores only
+its SHA-256 hash. Send bearer tokens only over HTTPS and never log them.
+Sessions are indefinite in the initial model. Session authentication identifies
+the AgcyRoot; it does not itself authorize access to resources or actions.

@@ -26,7 +26,7 @@ func TestNewSess(t *testing.T) {
 	if rec.TokenHash != sha256.Sum256([]byte(sessTkn.String())) {
 		t.Fatal("stored TokenHash does not match the issued token")
 	}
-	if !rec.Verify(sessTkn.String()) || rec.Verify(sessTkn.String()+"x") || rec.Verify("") {
+	if !rec.Verify(sessTkn) || rec.Verify(token.New(sessTkn.String()+"x")) || rec.Verify(token.Zero) {
 		t.Fatal("SessRec.Verify() returned an unexpected result")
 	}
 	if token.New(sessTkn.String()) != sessTkn {

@@ -183,5 +183,7 @@ expected `rn` and advance the same aggregate revision.
 Passwords are hashed with Argon2id. Session tokens are opaque 256-bit bearer
 secrets: the raw token is returned once, while the domain record stores only
 its SHA-256 hash. Send passwords and bearer tokens only over HTTPS and never log them.
-Sessions are indefinite in the initial model. Session authentication identifies
-the AgcyRoot; it does not itself authorize access to resources or actions.
+Stale `rn` values are rejected with `409 Conflict`; invalid passwords are rejected
+with `401 Unauthorized`. Sessions are indefinite in the initial model. Session
+authentication identifies the AgcyRoot; it does not itself authorize access to
+resources or actions.

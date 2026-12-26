@@ -2,7 +2,7 @@ import "@typespec/http";
 import "@typespec/openapi3";
 import "@typespec/openapi";
 
-import "./models/any/identifiers.tsp";
+import "./models/any/scalars.tsp";
 import "./models/any/pattern/expr.tsp";
 import "./models/any/data/expr.tsp";
 import "./models/any/term/var.tsp";

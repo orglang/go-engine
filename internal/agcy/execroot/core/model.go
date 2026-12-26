@@ -55,6 +55,25 @@ type SessionToken struct {
 	Token     string
 }
 
+// NewWithPassword creates an AgcyRoot with its initial Password Cred.
+func NewWithPassword(password string, createdAt time.Time) (AgcyRec, error) {
+	if password == "" {
+		return AgcyRec{}, ErrEmptyPassword
+	}
+	hash, err := hashPassword(password)
+	if err != nil {
+		return AgcyRec{}, err
+	}
+	rec := New()
+	rec.Creds = append(rec.Creds, Cred{
+		CredID:       identity.New(),
+		CredType:     PasswordCred,
+		PasswordHash: hash,
+		CreatedAt:    createdAt,
+	})
+	return rec, nil
+}
+
 // New creates an empty AgcyRoot with a new shared aggregate identity.
 func New() AgcyRec {
 	return AgcyRec{

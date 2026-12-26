@@ -1,5 +1,6 @@
 import "./any/desc/root.tsp";
 import "./any/agcy/root.tsp";
+import "./agcy/exec/root.tsp";
 import "./any/identifiers.tsp";
 import "./any/term/var.tsp";
 import "./proc/type/decl.tsp";
@@ -122,4 +123,33 @@ model EditAgcyResp {
 }
 model RetrieveAgcyResp {
   agcy_rec: Any.Agcy.RootRec;
+}
+
+
+// AgcyRoot identity and authentication operations
+model CreateAgcyRootResp {
+  agcy_ptr: Any.Exec.RootPtr;
+}
+model RetrieveAgcyRootResp {
+  agcy: Agcy.Exec.AgcySnap;
+}
+model AddAgcyPasswordCredReq {
+  password: string;
+}
+model AddAgcyPasswordCredResp {
+  cred_id: Any.Identity;
+  agcy_ptr: Any.Exec.RootPtr;
+}
+model CreateAgcySessionReq {
+  password: string;
+}
+model CreateAgcySessionResp {
+  session_id: Any.Identity;
+  agcy_ptr: Any.Exec.RootPtr;
+  /** Opaque bearer token; returned once and never persisted. */
+  token: string;
+}
+model VerifyAgcySessionResp {
+  session_id: Any.Identity;
+  agcy_ptr: Any.Exec.RootPtr;
 }

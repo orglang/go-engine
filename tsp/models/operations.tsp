@@ -114,32 +114,24 @@ model ModifyPoolTypeDefResp {
 }
 
 // AgcyRoot identity and authentication operations
-model CreateAgcyRootReq {
-  @minLength(1) password: string;
+model AgcyEditReq {
+  spec: Agcy.Exec.AgcySpec;
 }
-model CreateAgcyRootResp {
+model AgcyEditResp {
   agcy_ptr: Any.Exec.RootPtr;
 }
-model RetrieveAgcyRootResp {
-  agcy: Agcy.Exec.AgcySnap;
+model AgcyRetrieveReq {
+  agency_id: Any.Identity;
 }
-model AddAgcyPasswordCredReq {
-  @minLength(1) password: string;
+model AgcyRetrieveResp {
+  agcy_rec: Agcy.Exec.AgcyRec;
 }
-model AddAgcyPasswordCredResp {
-  cred_id: Any.Identity;
-  agcy_ptr: Any.Exec.RootPtr;
+model AgcyAuthReq {
+  sess_spec: Agcy.Exec.SessSpec;
 }
-model CreateAgcySessionReq {
-  @minLength(1) password: string;
-}
-model CreateAgcySessionResp {
-  session_id: Any.Identity;
-  agcy_ptr: Any.Exec.RootPtr;
+model AgcyAuthResp {
   /** Opaque bearer token; returned once and never persisted. */
-  token: string;
+  sess_tkn: string;
 }
-model VerifyAgcySessionResp {
-  session_id: Any.Identity;
-  agcy_ptr: Any.Exec.RootPtr;
-}
+
+

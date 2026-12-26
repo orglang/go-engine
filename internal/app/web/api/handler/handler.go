@@ -7,8 +7,6 @@ import (
 	identity "orglang/go-engine/internal/adt/identity/core"
 	seqnum "orglang/go-engine/internal/adt/seqnum/core"
 
-	"github.com/samber/do/v2"
-
 	ogenapi "orglang/go-engine/internal/app/web/api/ogen"
 	pooldescroot "orglang/go-engine/internal/pool/descroot/core"
 	poolterma "orglang/go-engine/internal/pool/descterm/adapter"
@@ -38,7 +36,7 @@ type Handler struct {
 	poolTerm       poolterma.PoolTermOgenHandler
 	processExec    procexeca.ProcessExecOgenHandler
 	processType    proctypea.ProcessTypeOgenHandler
-	processTerm    procterma.ProcessTermOgenHandler
+	processTerm   procterma.ProcessTermOgenHandler
 
 	poolDescription pooldescroot.API
 	procDescription procdescroot.API

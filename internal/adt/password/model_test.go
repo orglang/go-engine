@@ -1,6 +1,7 @@
 package password
 
 import (
+	"errors"
 	"strings"
 	"testing"
 )
@@ -30,7 +31,7 @@ func TestNewHashAndVerify(t *testing.T) {
 }
 
 func TestNewHashRejectsEmptyPassword(t *testing.T) {
-	if _, err := NewHash(""); err != ErrEmptyPassword {
+	if _, err := NewHash(""); !errors.Is(err, ErrEmptyPassword) {
 		t.Fatalf("NewHash(empty) error = %v, want %v", err, ErrEmptyPassword)
 	}
 }

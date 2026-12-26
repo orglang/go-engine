@@ -1,6 +1,6 @@
 import "./any/desc/root.tsp";
 import "./agcy/exec/root.tsp";
-import "./any/identifiers.tsp";
+import "./any/scalars.tsp";
 import "./any/term/var.tsp";
 import "./proc/type/decl.tsp";
 import "./proc/type/def.tsp";

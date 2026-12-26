@@ -1,0 +1,56 @@
+// Package core defines the AgcyRoot identity aggregate and its child entities.
+package core
+
+import (
+	"time"
+
+	"orglang/go-engine/internal/adt/execroot/core"
+	identity "orglang/go-engine/internal/adt/identity/core"
+)
+
+// CredType identifies the authentication method represented by a Cred.
+type CredType string
+
+const (
+	// PasswordCred identifies a password authentication method.
+	PasswordCred CredType = "password"
+)
+
+// Cred is an authentication method owned by one AgcyRoot.
+type Cred struct {
+	CredID       identity.ADT
+	CredType     CredType
+	PasswordHash string
+	CreatedAt    time.Time
+}
+
+// Session is an authenticated interaction owned by one AgcyRoot.
+type Session struct {
+	SessionID identity.ADT
+	TokenHash [32]byte
+	CreatedAt time.Time
+}
+
+// AgcyRec is the current state of one human identity aggregate.
+// Creds and Sessions are child entities and share the aggregate's ExecRN.
+type AgcyRec struct {
+	core.RootRec
+	Creds    []Cred
+	Sessions []Session
+}
+
+// SessionToken is returned once when a Session is created.
+// Token is secret material and must not be persisted or logged.
+type SessionToken struct {
+	SessionID identity.ADT
+	Token     string
+}
+
+// New creates an empty AgcyRoot with a new shared aggregate identity.
+func New() AgcyRec {
+	return AgcyRec{
+		RootRec: core.RootRec{RootPtr: core.New()},
+		Creds:   []Cred{},
+		Sessions: []Session{},
+	}
+}

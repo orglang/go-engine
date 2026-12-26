@@ -174,14 +174,14 @@ for its stable identity and optimistic-concurrency revision. Its Password Creds
 and Sessions are child entities of that aggregate; mutations supply the
 expected `rn` and advance the same aggregate revision.
 
-- `POST /identities` creates an identity with its initial Password Cred.
-- `GET /identities/{id}` retrieves the identity's non-secret Cred and Session metadata.
-- `POST /identities/{id}/password-creds` adds a Password Cred and requires the current bearer Session.
-- `POST /identities/{id}/sessions` verifies the supplied password and creates a Session.
-- `GET /sessions/current` verifies the bearer token from the `Authorization` header.
+- `POST /api/v1/identities` creates an identity with its initial Password Cred.
+- `GET /api/v1/identities/{id}` retrieves the identity's non-secret Cred and Session metadata using its bearer Session.
+- `POST /api/v1/identities/{id}/password-creds?rn={agcyRn}` adds a Password Cred and requires the current bearer Session.
+- `POST /api/v1/identities/{id}/sessions?rn={agcyRn}` verifies the supplied password and creates a Session.
+- `GET /api/v1/sessions/current` verifies the bearer token from the `Authorization` header.
 
 Passwords are hashed with Argon2id. Session tokens are opaque 256-bit bearer
 secrets: the raw token is returned once, while the domain record stores only
-its SHA-256 hash. Send bearer tokens only over HTTPS and never log them.
+its SHA-256 hash. Send passwords and bearer tokens only over HTTPS and never log them.
 Sessions are indefinite in the initial model. Session authentication identifies
 the AgcyRoot; it does not itself authorize access to resources or actions.

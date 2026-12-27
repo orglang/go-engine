@@ -187,8 +187,8 @@ op retrieveTeam(
 @route("/teams/{exec_id}/positions/{posn_id}/duty")
 @extension("x-ogen-operation-group", "Team")
 op editTeamDuty(
-  @path execId: Any.Identity,
-  @path posnId: Any.Identity,
+  @path exec_id: Any.Identity,
+  @path posn_id: Any.Identity,
   @query rn: Any.Revnum,
   @body request: EditDutyReq,
 ): Ok<EditDutyResp>;

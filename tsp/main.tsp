@@ -10,6 +10,7 @@ import "./models/any/type/var.tsp";
 import "./models/any/exec/root.tsp";
 import "./models/any/desc/root.tsp";
 import "./models/agcy/exec/root.tsp";
+import "./models/team/exec/root.tsp";
 import "./models/any/imp/var.tsp";
 import "./models/proc/desc/root.tsp";
 import "./models/pool/desc/root.tsp";

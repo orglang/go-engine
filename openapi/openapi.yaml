@@ -969,6 +969,115 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateProcTypeDefReq'
       x-ogen-operation-group: Process
+  /api/v1/teams:
+    put:
+      operationId: createTeam
+      description: Create a TeamRoot. The server generates its identity and initial revision.
+      parameters: []
+      responses:
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateTeamResp'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTeamReq'
+      x-ogen-operation-group: Team
+  /api/v1/teams/:
+    put:
+      operationId: editTeam
+      description: Apply partial TeamRoot and Position changes using the expected revision.
+      parameters:
+        - name: qn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Uniqsym'
+          explode: false
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Revnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditTeamResp'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditTeamReq'
+      x-ogen-operation-group: Team
+    get:
+      operationId: retrieveTeam
+      description: Retrieve the current TeamRoot and all its Positions.
+      parameters:
+        - name: qn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Uniqsym'
+          explode: false
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Revnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetrieveTeamResp'
+      x-ogen-operation-group: Team
+  /api/v1/teams/{exec_id}/positions/{posn_id}/duty:
+    put:
+      operationId: editTeamDuty
+      description: Add responsibility links for a Position under its TeamRoot revision.
+      parameters:
+        - name: exec_id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: posn_id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Identity'
+        - name: rn
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Any.Revnum'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditDutyResp'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditDutyReq'
+      x-ogen-operation-group: Team
 components:
   schemas:
     Agcy.Exec.AgcyRec:
@@ -1452,6 +1561,20 @@ components:
           $ref: '#/components/schemas/Any.Identity'
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
+    CreateTeamReq:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Team.Exec.TeamSpec'
+    CreateTeamResp:
+      type: object
+      required:
+        - team_rec
+      properties:
+        team_rec:
+          $ref: '#/components/schemas/Team.Exec.TeamRec'
     DiagnosticEvent:
       type: object
       required:
@@ -1495,6 +1618,20 @@ components:
         parentIndex:
           type: integer
           format: int32
+    EditDutyReq:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Team.Exec.DutySpec'
+    EditDutyResp:
+      type: object
+      required:
+        - duty_rec
+      properties:
+        duty_rec:
+          $ref: '#/components/schemas/Team.Exec.DutyRec'
     EditPoolDescReq:
       type: object
       properties:
@@ -1523,6 +1660,20 @@ components:
       properties:
         desc_ptr:
           $ref: '#/components/schemas/Any.Desc.RootPtr'
+    EditTeamReq:
+      type: object
+      required:
+        - spec
+      properties:
+        spec:
+          $ref: '#/components/schemas/Team.Exec.TeamSpec'
+    EditTeamResp:
+      type: object
+      required:
+        - team_rec
+      properties:
+        team_rec:
+          $ref: '#/components/schemas/Team.Exec.TeamRec'
     ModifyPoolTypeDefReq:
       type: object
       required:
@@ -2720,6 +2871,110 @@ components:
         type_def:
           $ref: '#/components/schemas/Proc.Type.DefSpec'
       description: Type declaration and/or definition included in an aggregate edit.
+    RetrieveTeamReq:
+      type: object
+      required:
+        - exec_qn
+        - exec_rn
+      properties:
+        exec_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        exec_rn:
+          $ref: '#/components/schemas/Any.Revnum'
+    RetrieveTeamResp:
+      type: object
+      required:
+        - team_rec
+      properties:
+        team_rec:
+          $ref: '#/components/schemas/Team.Exec.TeamRec'
+    Team.Exec.DutyRec:
+      type: object
+      required:
+        - team_ptr
+        - posn_id
+        - proc_exec
+        - proc_evals
+      properties:
+        team_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
+        posn_id:
+          $ref: '#/components/schemas/Any.Identity'
+        proc_exec:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Exec.RootPtr'
+        proc_evals:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Exec.EvalPtr'
+      description: Complete current responsibility links for one Position.
+    Team.Exec.DutySpec:
+      type: object
+      required:
+        - proc_exec
+        - proc_evals
+      properties:
+        proc_exec:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Exec.RootPtr'
+        proc_evals:
+          type: array
+          items:
+            $ref: '#/components/schemas/Any.Exec.EvalPtr'
+      description: Add responsibility links to process executions and evaluations.
+    Team.Exec.PosnRec:
+      type: object
+      required:
+        - posn_id
+        - agcy_ptr
+      properties:
+        posn_id:
+          $ref: '#/components/schemas/Any.Identity'
+        agcy_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
+      description: Current Position state within its enclosing TeamRoot.
+    Team.Exec.PosnSpec:
+      type: object
+      required:
+        - posn_id
+        - agcy_ptr
+      properties:
+        posn_id:
+          $ref: '#/components/schemas/Any.Identity'
+        agcy_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
+      description: Create or update one Position and its AgcyRoot assignment.
+    Team.Exec.TeamRec:
+      type: object
+      required:
+        - team_ptr
+        - team_qn
+        - positions
+      properties:
+        team_ptr:
+          $ref: '#/components/schemas/Any.Exec.RootPtr'
+        team_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        positions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Team.Exec.PosnRec'
+      description: Current TeamRoot state, including every Position.
+    Team.Exec.TeamSpec:
+      type: object
+      required:
+        - team_qn
+        - positions
+      properties:
+        team_qn:
+          $ref: '#/components/schemas/Any.Uniqsym'
+        positions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Team.Exec.PosnSpec'
+      description: Partial changes to a TeamRoot and its Positions.
 servers:
   - url: http://localhost:8080
     description: Local development server

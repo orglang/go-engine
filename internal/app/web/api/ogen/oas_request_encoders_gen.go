@@ -202,6 +202,20 @@ func encodeCreateProcessTypeDefinitionRequest(
 	return nil
 }
 
+func encodeCreateTeamRequest(
+	req *CreateTeamReq,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeDrivePoolExecutionRequest(
 	req *PoolExecDriveExecReq,
 	r *http.Request,
@@ -260,6 +274,34 @@ func encodeEditPoolDescriptionRequest(
 
 func encodeEditProcDescriptionRequest(
 	req *EditProcDescReq,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeEditTeamRequest(
+	req *EditTeamReq,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeEditTeamDutyRequest(
+	req *EditDutyReq,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"

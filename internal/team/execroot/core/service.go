@@ -2,7 +2,6 @@ package core
 
 import (
 	"context"
-	"errors"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 )
@@ -19,7 +18,6 @@ func NewService(_ ServiceDeps) API {
 
 var _ API = (*service)(nil)
 
-var ErrNotImplemented = errors.New("team operation not implemented")
 
 func (*service) EditTeam(_ context.Context, _ execroot.RootRef, _ TeamSpec) (TeamRec, error) {
 	return TeamRec{}, ErrNotImplemented

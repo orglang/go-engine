@@ -9,6 +9,11 @@ updates:
       semver-major-days: 30
       semver-minor-days: 7
       semver-patch-days: 3
+    groups:
+      opentelemetry:
+        patterns:
+          - "go.opentelemetry.io/otel"
+          - "go.opentelemetry.io/otel/*"
     open-pull-requests-limit: 5
 
   - package-ecosystem: "npm"
@@ -20,6 +25,10 @@ updates:
       semver-major-days: 30
       semver-minor-days: 7
       semver-patch-days: 3
+    groups:
+      typespec:
+        patterns:
+          - "@typespec/*"
     open-pull-requests-limit: 5
 
   - package-ecosystem: "github-actions"

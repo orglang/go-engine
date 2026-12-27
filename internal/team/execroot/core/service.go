@@ -18,15 +18,10 @@ func NewService(_ ServiceDeps) API {
 
 var _ API = (*service)(nil)
 
-
 func (*service) EditTeam(_ context.Context, _ execroot.RootRef, _ TeamSpec) (TeamRec, error) {
 	return TeamRec{}, ErrNotImplemented
 }
 
 func (*service) RetrieveTeam(_ context.Context, _ execroot.RootRef) (TeamRec, error) {
 	return TeamRec{}, ErrNotImplemented
-}
-
-func (*service) EditDuty(_ context.Context, _ PosnPtr, _ DutySpec) (DutyRec, error) {
-	return DutyRec{}, ErrNotImplemented
 }

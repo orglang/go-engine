@@ -61,7 +61,8 @@ func New(rootPtr execroot.RootPtr, spec CredSpec, createdAt time.Time) (CredRec,
 		return CredRec{}, err
 	}
 	return CredRec{
-		CredPtr:      CredPtr{RootPtr: rootPtr, CredID: identity.New()},
+		RootPtr:      rootPtr,
+		CredID:       identity.New(),
 		CredSN:       spec.CredSN,
 		CredType:     credType,
 		PasswordHash: hash,

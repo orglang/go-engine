@@ -32,13 +32,13 @@ type DescriptionServices struct {
 // delegated to Ogen's standard 501 handler until their bounded contexts wire in.
 type Handler struct {
 	ogenapi.UnimplementedHandler
-	program       proga.OgenHandler
-	poolExec      poolexeca.PoolExecOgenHandler
-	poolType      pooltypea.PoolTypeOgenHandler
-	poolTerm      poolterma.PoolTermOgenHandler
-	processExec   procexeca.ProcessExecOgenHandler
-	processType   proctypea.ProcessTypeOgenHandler
-	processTerm   procterma.ProcessTermOgenHandler
+	program     proga.OgenHandler
+	poolExec    poolexeca.PoolExecOgenHandler
+	poolType    pooltypea.PoolTypeOgenHandler
+	poolTerm    poolterma.PoolTermOgenHandler
+	processExec procexeca.ProcessExecOgenHandler
+	processType proctypea.ProcessTypeOgenHandler
+	processTerm procterma.ProcessTermOgenHandler
 
 	poolDescription pooldescroot.API
 	procDescription procdescroot.API

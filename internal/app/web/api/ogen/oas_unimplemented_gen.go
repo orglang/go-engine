@@ -139,6 +139,15 @@ func (UnimplementedHandler) CreateProcessTypeDefinition(ctx context.Context, req
 	return r, ht.ErrNotImplemented
 }
 
+// CreateTeam implements createTeam operation.
+//
+// Create a TeamRoot. The server generates its identity and initial revision.
+//
+// PUT /api/v1/teams
+func (UnimplementedHandler) CreateTeam(ctx context.Context, req *CreateTeamReq) (r *CreateTeamResp, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // DrivePoolExecution implements drivePoolExecution operation.
 //
 // Apply an aggregate mutation using the expected Execution revision.
@@ -181,6 +190,24 @@ func (UnimplementedHandler) EditPoolDescription(ctx context.Context, req *EditPo
 //
 // PATCH /api/v1/processes/descriptions
 func (UnimplementedHandler) EditProcDescription(ctx context.Context, req *EditProcDescReq, params EditProcDescriptionParams) (r *EditProcDescResp, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// EditTeam implements editTeam operation.
+//
+// Apply partial TeamRoot and Position changes using the expected revision.
+//
+// PUT /api/v1/teams/
+func (UnimplementedHandler) EditTeam(ctx context.Context, req *EditTeamReq, params EditTeamParams) (r *EditTeamResp, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// EditTeamDuty implements editTeamDuty operation.
+//
+// Add responsibility links for a Position under its TeamRoot revision.
+//
+// PUT /api/v1/teams/{exec_id}/positions/{posn_id}/duty
+func (UnimplementedHandler) EditTeamDuty(ctx context.Context, req *EditDutyReq, params EditTeamDutyParams) (r *EditDutyResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -330,6 +357,15 @@ func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req
 //
 // GET /api/v1/agencies/{id}
 func (UnimplementedHandler) RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (r *AgcyRetrieveResp, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// RetrieveTeam implements retrieveTeam operation.
+//
+// Retrieve the current TeamRoot and all its Positions.
+//
+// GET /api/v1/teams/
+func (UnimplementedHandler) RetrieveTeam(ctx context.Context, params RetrieveTeamParams) (r *RetrieveTeamResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

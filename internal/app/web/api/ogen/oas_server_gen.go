@@ -12,6 +12,7 @@ type Handler interface {
 	PoolHandler
 	ProcessHandler
 	ProgramHandler
+	TeamHandler
 }
 
 // AgencyHandler handles operations described by OpenAPI v3 specification.
@@ -266,6 +267,36 @@ type ProgramHandler interface {
 	//
 	// POST /api/v1/descriptions
 	CreateDescription(ctx context.Context, req CreateDescriptionReq) error
+}
+
+// TeamHandler handles operations described by OpenAPI v3 specification.
+//
+// x-ogen-operation-group: Team
+type TeamHandler interface {
+	// CreateTeam implements createTeam operation.
+	//
+	// Create a TeamRoot. The server generates its identity and initial revision.
+	//
+	// PUT /api/v1/teams
+	CreateTeam(ctx context.Context, req *CreateTeamReq) (*CreateTeamResp, error)
+	// EditTeam implements editTeam operation.
+	//
+	// Apply partial TeamRoot and Position changes using the expected revision.
+	//
+	// PUT /api/v1/teams/
+	EditTeam(ctx context.Context, req *EditTeamReq, params EditTeamParams) (*EditTeamResp, error)
+	// EditTeamDuty implements editTeamDuty operation.
+	//
+	// Add responsibility links for a Position under its TeamRoot revision.
+	//
+	// PUT /api/v1/teams/{exec_id}/positions/{posn_id}/duty
+	EditTeamDuty(ctx context.Context, req *EditDutyReq, params EditTeamDutyParams) (*EditDutyResp, error)
+	// RetrieveTeam implements retrieveTeam operation.
+	//
+	// Retrieve the current TeamRoot and all its Positions.
+	//
+	// GET /api/v1/teams/
+	RetrieveTeam(ctx context.Context, params RetrieveTeamParams) (*RetrieveTeamResp, error)
 }
 
 // Server implements http server based on OpenAPI v3 specification and

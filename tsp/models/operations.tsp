@@ -135,7 +135,6 @@ model AgcyAuthResp {
   sess_tkn: string;
 }
 
-
 // TeamRoot, Position, and responsibility operations
 model CreateTeamReq {
   spec: Team.Exec.TeamSpec;

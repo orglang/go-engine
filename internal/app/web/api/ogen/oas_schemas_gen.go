@@ -1043,6 +1043,66 @@ func (s *CreateProcTypeDefResp) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
 }
 
+// Ref: #/components/schemas/CreateTeamReq
+type CreateTeamReq struct {
+	Spec TeamExecTeamSpec `json:"spec"`
+}
+
+// GetSpec returns the value of Spec.
+func (s *CreateTeamReq) GetSpec() TeamExecTeamSpec {
+	return s.Spec
+}
+
+// SetSpec sets the value of Spec.
+func (s *CreateTeamReq) SetSpec(val TeamExecTeamSpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/CreateTeamResp
+type CreateTeamResp struct {
+	TeamRec TeamExecTeamRec `json:"team_rec"`
+}
+
+// GetTeamRec returns the value of TeamRec.
+func (s *CreateTeamResp) GetTeamRec() TeamExecTeamRec {
+	return s.TeamRec
+}
+
+// SetTeamRec sets the value of TeamRec.
+func (s *CreateTeamResp) SetTeamRec(val TeamExecTeamRec) {
+	s.TeamRec = val
+}
+
+// Ref: #/components/schemas/EditDutyReq
+type EditDutyReq struct {
+	Spec TeamExecDutySpec `json:"spec"`
+}
+
+// GetSpec returns the value of Spec.
+func (s *EditDutyReq) GetSpec() TeamExecDutySpec {
+	return s.Spec
+}
+
+// SetSpec sets the value of Spec.
+func (s *EditDutyReq) SetSpec(val TeamExecDutySpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/EditDutyResp
+type EditDutyResp struct {
+	DutyRec TeamExecDutyRec `json:"duty_rec"`
+}
+
+// GetDutyRec returns the value of DutyRec.
+func (s *EditDutyResp) GetDutyRec() TeamExecDutyRec {
+	return s.DutyRec
+}
+
+// SetDutyRec sets the value of DutyRec.
+func (s *EditDutyResp) SetDutyRec(val TeamExecDutyRec) {
+	s.DutyRec = val
+}
+
 // Ref: #/components/schemas/EditPoolDescReq
 type EditPoolDescReq struct {
 	DescDecl OptAnyDescDeclSpec `json:"desc_decl"`
@@ -1123,6 +1183,36 @@ func (s *EditProcDescResp) GetDescPtr() AnyDescRootPtr {
 // SetDescPtr sets the value of DescPtr.
 func (s *EditProcDescResp) SetDescPtr(val AnyDescRootPtr) {
 	s.DescPtr = val
+}
+
+// Ref: #/components/schemas/EditTeamReq
+type EditTeamReq struct {
+	Spec TeamExecTeamSpec `json:"spec"`
+}
+
+// GetSpec returns the value of Spec.
+func (s *EditTeamReq) GetSpec() TeamExecTeamSpec {
+	return s.Spec
+}
+
+// SetSpec sets the value of Spec.
+func (s *EditTeamReq) SetSpec(val TeamExecTeamSpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/EditTeamResp
+type EditTeamResp struct {
+	TeamRec TeamExecTeamRec `json:"team_rec"`
+}
+
+// GetTeamRec returns the value of TeamRec.
+func (s *EditTeamResp) GetTeamRec() TeamExecTeamRec {
+	return s.TeamRec
+}
+
+// SetTeamRec sets the value of TeamRec.
+func (s *EditTeamResp) SetTeamRec(val TeamExecTeamRec) {
+	s.TeamRec = val
 }
 
 // Ref: #/components/schemas/ModifyPoolTypeDefReq
@@ -6227,8 +6317,218 @@ func (s *ProcTypeTypeSpec) SetTypeDef(val *ProcTypeDefSpec) {
 	s.TypeDef = val
 }
 
+// Ref: #/components/schemas/RetrieveTeamResp
+type RetrieveTeamResp struct {
+	TeamRec TeamExecTeamRec `json:"team_rec"`
+}
+
+// GetTeamRec returns the value of TeamRec.
+func (s *RetrieveTeamResp) GetTeamRec() TeamExecTeamRec {
+	return s.TeamRec
+}
+
+// SetTeamRec sets the value of TeamRec.
+func (s *RetrieveTeamResp) SetTeamRec(val TeamExecTeamRec) {
+	s.TeamRec = val
+}
+
 // StepPoolExecutionNoContent is response for StepPoolExecution operation.
 type StepPoolExecutionNoContent struct{}
 
 // StepProcessExecutionOK is response for StepProcessExecution operation.
 type StepProcessExecutionOK struct{}
+
+// Complete current responsibility links for one Position.
+// Ref: #/components/schemas/Team.Exec.DutyRec
+type TeamExecDutyRec struct {
+	TeamPtr   AnyExecRootPtr   `json:"team_ptr"`
+	PosnID    AnyIdentity      `json:"posn_id"`
+	ProcExec  []AnyExecRootPtr `json:"proc_exec"`
+	ProcEvals []AnyExecEvalPtr `json:"proc_evals"`
+}
+
+// GetTeamPtr returns the value of TeamPtr.
+func (s *TeamExecDutyRec) GetTeamPtr() AnyExecRootPtr {
+	return s.TeamPtr
+}
+
+// GetPosnID returns the value of PosnID.
+func (s *TeamExecDutyRec) GetPosnID() AnyIdentity {
+	return s.PosnID
+}
+
+// GetProcExec returns the value of ProcExec.
+func (s *TeamExecDutyRec) GetProcExec() []AnyExecRootPtr {
+	return s.ProcExec
+}
+
+// GetProcEvals returns the value of ProcEvals.
+func (s *TeamExecDutyRec) GetProcEvals() []AnyExecEvalPtr {
+	return s.ProcEvals
+}
+
+// SetTeamPtr sets the value of TeamPtr.
+func (s *TeamExecDutyRec) SetTeamPtr(val AnyExecRootPtr) {
+	s.TeamPtr = val
+}
+
+// SetPosnID sets the value of PosnID.
+func (s *TeamExecDutyRec) SetPosnID(val AnyIdentity) {
+	s.PosnID = val
+}
+
+// SetProcExec sets the value of ProcExec.
+func (s *TeamExecDutyRec) SetProcExec(val []AnyExecRootPtr) {
+	s.ProcExec = val
+}
+
+// SetProcEvals sets the value of ProcEvals.
+func (s *TeamExecDutyRec) SetProcEvals(val []AnyExecEvalPtr) {
+	s.ProcEvals = val
+}
+
+// Add responsibility links to process executions and evaluations.
+// Ref: #/components/schemas/Team.Exec.DutySpec
+type TeamExecDutySpec struct {
+	ProcExec  []AnyExecRootPtr `json:"proc_exec"`
+	ProcEvals []AnyExecEvalPtr `json:"proc_evals"`
+}
+
+// GetProcExec returns the value of ProcExec.
+func (s *TeamExecDutySpec) GetProcExec() []AnyExecRootPtr {
+	return s.ProcExec
+}
+
+// GetProcEvals returns the value of ProcEvals.
+func (s *TeamExecDutySpec) GetProcEvals() []AnyExecEvalPtr {
+	return s.ProcEvals
+}
+
+// SetProcExec sets the value of ProcExec.
+func (s *TeamExecDutySpec) SetProcExec(val []AnyExecRootPtr) {
+	s.ProcExec = val
+}
+
+// SetProcEvals sets the value of ProcEvals.
+func (s *TeamExecDutySpec) SetProcEvals(val []AnyExecEvalPtr) {
+	s.ProcEvals = val
+}
+
+// Current Position state within its enclosing TeamRoot.
+// Ref: #/components/schemas/Team.Exec.PosnRec
+type TeamExecPosnRec struct {
+	PosnID  AnyIdentity    `json:"posn_id"`
+	AgcyPtr AnyExecRootPtr `json:"agcy_ptr"`
+}
+
+// GetPosnID returns the value of PosnID.
+func (s *TeamExecPosnRec) GetPosnID() AnyIdentity {
+	return s.PosnID
+}
+
+// GetAgcyPtr returns the value of AgcyPtr.
+func (s *TeamExecPosnRec) GetAgcyPtr() AnyExecRootPtr {
+	return s.AgcyPtr
+}
+
+// SetPosnID sets the value of PosnID.
+func (s *TeamExecPosnRec) SetPosnID(val AnyIdentity) {
+	s.PosnID = val
+}
+
+// SetAgcyPtr sets the value of AgcyPtr.
+func (s *TeamExecPosnRec) SetAgcyPtr(val AnyExecRootPtr) {
+	s.AgcyPtr = val
+}
+
+// Create or update one Position and its AgcyRoot assignment.
+// Ref: #/components/schemas/Team.Exec.PosnSpec
+type TeamExecPosnSpec struct {
+	PosnID  AnyIdentity    `json:"posn_id"`
+	AgcyPtr AnyExecRootPtr `json:"agcy_ptr"`
+}
+
+// GetPosnID returns the value of PosnID.
+func (s *TeamExecPosnSpec) GetPosnID() AnyIdentity {
+	return s.PosnID
+}
+
+// GetAgcyPtr returns the value of AgcyPtr.
+func (s *TeamExecPosnSpec) GetAgcyPtr() AnyExecRootPtr {
+	return s.AgcyPtr
+}
+
+// SetPosnID sets the value of PosnID.
+func (s *TeamExecPosnSpec) SetPosnID(val AnyIdentity) {
+	s.PosnID = val
+}
+
+// SetAgcyPtr sets the value of AgcyPtr.
+func (s *TeamExecPosnSpec) SetAgcyPtr(val AnyExecRootPtr) {
+	s.AgcyPtr = val
+}
+
+// Current TeamRoot state, including every Position.
+// Ref: #/components/schemas/Team.Exec.TeamRec
+type TeamExecTeamRec struct {
+	TeamPtr   AnyExecRootPtr    `json:"team_ptr"`
+	TeamQn    AnyUniqsym        `json:"team_qn"`
+	Positions []TeamExecPosnRec `json:"positions"`
+}
+
+// GetTeamPtr returns the value of TeamPtr.
+func (s *TeamExecTeamRec) GetTeamPtr() AnyExecRootPtr {
+	return s.TeamPtr
+}
+
+// GetTeamQn returns the value of TeamQn.
+func (s *TeamExecTeamRec) GetTeamQn() AnyUniqsym {
+	return s.TeamQn
+}
+
+// GetPositions returns the value of Positions.
+func (s *TeamExecTeamRec) GetPositions() []TeamExecPosnRec {
+	return s.Positions
+}
+
+// SetTeamPtr sets the value of TeamPtr.
+func (s *TeamExecTeamRec) SetTeamPtr(val AnyExecRootPtr) {
+	s.TeamPtr = val
+}
+
+// SetTeamQn sets the value of TeamQn.
+func (s *TeamExecTeamRec) SetTeamQn(val AnyUniqsym) {
+	s.TeamQn = val
+}
+
+// SetPositions sets the value of Positions.
+func (s *TeamExecTeamRec) SetPositions(val []TeamExecPosnRec) {
+	s.Positions = val
+}
+
+// Partial changes to a TeamRoot and its Positions.
+// Ref: #/components/schemas/Team.Exec.TeamSpec
+type TeamExecTeamSpec struct {
+	TeamQn    AnyUniqsym         `json:"team_qn"`
+	Positions []TeamExecPosnSpec `json:"positions"`
+}
+
+// GetTeamQn returns the value of TeamQn.
+func (s *TeamExecTeamSpec) GetTeamQn() AnyUniqsym {
+	return s.TeamQn
+}
+
+// GetPositions returns the value of Positions.
+func (s *TeamExecTeamSpec) GetPositions() []TeamExecPosnSpec {
+	return s.Positions
+}
+
+// SetTeamQn sets the value of TeamQn.
+func (s *TeamExecTeamSpec) SetTeamQn(val AnyUniqsym) {
+	s.TeamQn = val
+}
+
+// SetPositions sets the value of Positions.
+func (s *TeamExecTeamSpec) SetPositions(val []TeamExecPosnSpec) {
+	s.Positions = val
+}

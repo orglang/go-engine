@@ -58,15 +58,11 @@ func (dao *execRootDaoPgx) TouchRec(ctx context.Context, conn tx.Conn, ptr execr
 }
 
 func (dao *execRootDaoPgx) ReplaceImports(ctx context.Context, conn tx.Conn, ptr execroot.RootPtr, specs []execroot.VarSpec) (bool, error) {
-	type importRow struct {
-		AliasName      string
-		ImporteeExecID string
-	}
 	rows, err := conn.Pgx.Query(ctx, selectExecImports, ptr.ExecID.String())
 	if err != nil {
 		return false, err
 	}
-	currentRows, err := pgx.CollectRows(rows, pgx.RowToStructByName[importRow])
+	currentRows, err := pgx.CollectRows(rows, pgx.RowToStructByName[execImportRow])
 	if err != nil {
 		return false, err
 	}
@@ -85,7 +81,7 @@ func (dao *execRootDaoPgx) ReplaceImports(ctx context.Context, conn tx.Conn, ptr
 		if _, exists := next[alias]; exists {
 			return false, execroot.ErrInvalidImportSpec
 		}
-		targetExists, err := db.QueryOne[struct{ TargetExists bool }](ctx, conn, selectImportTargetExists, target)
+		targetExists, err := db.QueryOne[execImportTargetExistsRow](ctx, conn, selectImportTargetExists, target)
 		if err != nil {
 			return false, err
 		}

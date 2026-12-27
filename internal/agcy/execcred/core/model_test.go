@@ -22,10 +22,14 @@ func TestNewPasswordCred(t *testing.T) {
 		t.Fatalf("New() error = %v", err)
 	}
 	if rec.CredID.IsEmpty() || rec.ExecID != rootPtr.ExecID || rec.ExecRN != rootPtr.ExecRN ||
-		rec.CredSN != credSN || rec.CredType != PasswordCred || !rec.CreatedAt.Equal(now) {
+		rec.CredSN != credSN || !rec.CreatedAt.Equal(now) {
 		t.Fatalf("unexpected CredRec: %+v", rec)
 	}
-	if strings.HasPrefix(string(rec.PasswordHash), "correct horse battery staple") || !strings.HasPrefix(string(rec.PasswordHash), "$argon2id$") {
+	proof, ok := rec.Proof.(PasswordProofRec)
+	if !ok {
+		t.Fatalf("CredRec.Proof type = %T, want PasswordProofRec", rec.Proof)
+	}
+	if strings.HasPrefix(string(proof.PasswordHash), "correct horse battery staple") || !strings.HasPrefix(string(proof.PasswordHash), "$argon2id$") {
 		t.Fatal("password was not stored as an Argon2id hash")
 	}
 	if !rec.VerifyPassword("correct horse battery staple") {

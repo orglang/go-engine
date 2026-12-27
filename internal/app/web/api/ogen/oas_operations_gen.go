@@ -6,6 +6,8 @@ package ogen
 type OperationName = string
 
 const (
+	AuthenticateAgencyOperation              OperationName = "AuthenticateAgency"
+	CreateAgencyOperation                    OperationName = "CreateAgency"
 	CreateDescriptionOperation               OperationName = "CreateDescription"
 	CreatePoolEvaluationOperation            OperationName = "CreatePoolEvaluation"
 	CreatePoolExecutionOperation             OperationName = "CreatePoolExecution"

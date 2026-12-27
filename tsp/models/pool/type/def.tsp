@@ -1,5 +1,5 @@
 import "../../any/desc/root.tsp";
-import "../../any/identifiers.tsp";
+import "../../any/scalars.tsp";
 import "../desc/type/expr.tsp";
 
 namespace OrgLang.Pool.Type;

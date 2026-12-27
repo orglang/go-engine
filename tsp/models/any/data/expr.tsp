@@ -1,4 +1,4 @@
-import "../identifiers.tsp";
+import "../scalars.tsp";
 
 namespace OrgLang.Any.Data;
 

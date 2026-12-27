@@ -1,4 +1,4 @@
-import "./identifiers.tsp";
+import "./scalars.tsp";
 import "./eval/var.tsp";
 
 namespace OrgLang.Any;

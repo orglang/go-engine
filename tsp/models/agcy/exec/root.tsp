@@ -12,7 +12,7 @@ model AgcySpec {
   creds: CredSpec[];
 }
 
-/** Credential upsert specification. */
+/** Specification for adding or updating a credential proof. */
 model CredSpec {
   /** Credential data for the selected credential type. */
   spec: ProofSpec;

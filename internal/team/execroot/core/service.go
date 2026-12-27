@@ -2,6 +2,7 @@ package core
 
 import (
 	"context"
+	"errors"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 )

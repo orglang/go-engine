@@ -281,3 +281,4 @@ CREATE TABLE proc_comm_acts (
     kind smallint,
     expr jsonb
 );
+

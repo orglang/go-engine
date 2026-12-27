@@ -8,9 +8,40 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	AgencyHandler
 	PoolHandler
 	ProcessHandler
 	ProgramHandler
+}
+
+// AgencyHandler handles operations described by OpenAPI v3 specification.
+//
+// x-ogen-operation-group: Agency
+type AgencyHandler interface {
+	// AuthenticateAgency implements authenticateAgency operation.
+	//
+	// Verify a credential and create an indefinite Session. The bearer token is returned once.
+	//
+	// POST /api/v1/agencies/{id}/sessions
+	AuthenticateAgency(ctx context.Context, req *AgcyAuthReq, params AuthenticateAgencyParams) (*AgcyAuthResp, error)
+	// CreateAgency implements createAgency operation.
+	//
+	// Create an AgcyRoot. The server generates its identity and initial revision.
+	//
+	// PUT /api/v1/agencies
+	CreateAgency(ctx context.Context, req *AgcyEditReq) (*AgcyEditResp, error)
+	// EditAgency implements editAgency operation.
+	//
+	// Add or update credentials on an AgcyRoot using its expected revision.
+	//
+	// PUT /api/v1/agencies/{id}
+	EditAgency(ctx context.Context, req *AgcyEditReq, params EditAgencyParams) (*AgcyEditResp, error)
+	// RetrieveAgency implements retrieveAgency operation.
+	//
+	// Retrieve an AgcyRoot and public credential metadata.
+	//
+	// GET /api/v1/agencies/{id}
+	RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (*AgcyRetrieveResp, error)
 }
 
 // PoolHandler handles operations described by OpenAPI v3 specification.

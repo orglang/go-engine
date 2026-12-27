@@ -19,5 +19,5 @@ var (
 	// goverter:ignore ActNr
 	DataFromMod func(execcomm.CommMod) CommMod
 	// goverter:map . CommID | dataToCommID
-	DataToSnap func(CommSnap) (execcomm.CommSnap, error)
+	DataToSnap func(commSnapRow) (execcomm.CommSnap, error)
 )

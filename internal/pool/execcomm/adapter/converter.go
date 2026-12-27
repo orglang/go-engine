@@ -9,7 +9,7 @@ func identityToString(id identity.ADT) string {
 	return identity.ConvertToString(id)
 }
 
-func dataToCommID(dto CommSnap) (identity.ADT, error) {
+func dataToCommID(dto commSnapRow) (identity.ADT, error) {
 	return identity.ConvertFromString(dto.CommID)
 }
 

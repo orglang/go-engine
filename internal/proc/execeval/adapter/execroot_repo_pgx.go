@@ -34,7 +34,7 @@ func (dao *execRootDaoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execroo
 }
 
 func (dao *execRootDaoPgx) GetRecByID(ctx context.Context, conn tx.Conn, id identity.ADT) (execroot.RootRec, error) {
-	row, err := db.QueryOne[struct{ ExecRN int64 }](ctx, conn, selectExecRootByID, id.String())
+	row, err := db.QueryOne[execRootRow](ctx, conn, selectExecRootByID, id.String())
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return execroot.RootRec{}, execeval.ErrExecutionMissing

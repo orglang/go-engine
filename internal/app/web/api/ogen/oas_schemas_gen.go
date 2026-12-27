@@ -4,7 +4,310 @@ package ogen
 
 import (
 	"io"
+
+	"github.com/go-faster/errors"
 )
+
+// Ref: #/components/schemas/AgcyAuthReq
+type AgcyAuthReq struct {
+	SessSpec AgcyExecSessSpec `json:"sess_spec"`
+}
+
+// GetSessSpec returns the value of SessSpec.
+func (s *AgcyAuthReq) GetSessSpec() AgcyExecSessSpec {
+	return s.SessSpec
+}
+
+// SetSessSpec sets the value of SessSpec.
+func (s *AgcyAuthReq) SetSessSpec(val AgcyExecSessSpec) {
+	s.SessSpec = val
+}
+
+// Ref: #/components/schemas/AgcyAuthResp
+type AgcyAuthResp struct {
+	// Opaque bearer token; returned once and never persisted.
+	SessTkn string `json:"sess_tkn"`
+}
+
+// GetSessTkn returns the value of SessTkn.
+func (s *AgcyAuthResp) GetSessTkn() string {
+	return s.SessTkn
+}
+
+// SetSessTkn sets the value of SessTkn.
+func (s *AgcyAuthResp) SetSessTkn(val string) {
+	s.SessTkn = val
+}
+
+// Ref: #/components/schemas/AgcyEditReq
+type AgcyEditReq struct {
+	Spec AgcyExecAgcySpec `json:"spec"`
+}
+
+// GetSpec returns the value of Spec.
+func (s *AgcyEditReq) GetSpec() AgcyExecAgcySpec {
+	return s.Spec
+}
+
+// SetSpec sets the value of Spec.
+func (s *AgcyEditReq) SetSpec(val AgcyExecAgcySpec) {
+	s.Spec = val
+}
+
+// Ref: #/components/schemas/AgcyEditResp
+type AgcyEditResp struct {
+	AgcyPtr AnyExecRootPtr `json:"agcy_ptr"`
+}
+
+// GetAgcyPtr returns the value of AgcyPtr.
+func (s *AgcyEditResp) GetAgcyPtr() AnyExecRootPtr {
+	return s.AgcyPtr
+}
+
+// SetAgcyPtr sets the value of AgcyPtr.
+func (s *AgcyEditResp) SetAgcyPtr(val AnyExecRootPtr) {
+	s.AgcyPtr = val
+}
+
+// Public AgcyRoot record; credential secrets and hashes are excluded.
+// Ref: #/components/schemas/Agcy.Exec.AgcyRec
+type AgcyExecAgcyRec struct {
+	AgcyPtr AnyExecRootPtr    `json:"agcy_ptr"`
+	AgcySn  AnySymbol         `json:"agcy_sn"`
+	Creds   []AgcyExecCredRec `json:"creds"`
+}
+
+// GetAgcyPtr returns the value of AgcyPtr.
+func (s *AgcyExecAgcyRec) GetAgcyPtr() AnyExecRootPtr {
+	return s.AgcyPtr
+}
+
+// GetAgcySn returns the value of AgcySn.
+func (s *AgcyExecAgcyRec) GetAgcySn() AnySymbol {
+	return s.AgcySn
+}
+
+// GetCreds returns the value of Creds.
+func (s *AgcyExecAgcyRec) GetCreds() []AgcyExecCredRec {
+	return s.Creds
+}
+
+// SetAgcyPtr sets the value of AgcyPtr.
+func (s *AgcyExecAgcyRec) SetAgcyPtr(val AnyExecRootPtr) {
+	s.AgcyPtr = val
+}
+
+// SetAgcySn sets the value of AgcySn.
+func (s *AgcyExecAgcyRec) SetAgcySn(val AnySymbol) {
+	s.AgcySn = val
+}
+
+// SetCreds sets the value of Creds.
+func (s *AgcyExecAgcyRec) SetCreds(val []AgcyExecCredRec) {
+	s.Creds = val
+}
+
+// Specification for creating or editing an AgcyRoot and its credentials.
+// Ref: #/components/schemas/Agcy.Exec.AgcySpec
+type AgcyExecAgcySpec struct {
+	// Globally unique symbolic name of the human identity.
+	AgcySn AnySymbol `json:"agcy_sn"`
+	// Credentials to add or update.
+	Creds []AgcyExecCredSpec `json:"creds"`
+}
+
+// GetAgcySn returns the value of AgcySn.
+func (s *AgcyExecAgcySpec) GetAgcySn() AnySymbol {
+	return s.AgcySn
+}
+
+// GetCreds returns the value of Creds.
+func (s *AgcyExecAgcySpec) GetCreds() []AgcyExecCredSpec {
+	return s.Creds
+}
+
+// SetAgcySn sets the value of AgcySn.
+func (s *AgcyExecAgcySpec) SetAgcySn(val AnySymbol) {
+	s.AgcySn = val
+}
+
+// SetCreds sets the value of Creds.
+func (s *AgcyExecAgcySpec) SetCreds(val []AgcyExecCredSpec) {
+	s.Creds = val
+}
+
+// Public credential metadata.
+// Ref: #/components/schemas/Agcy.Exec.CredRec
+type AgcyExecCredRec struct {
+	CredType AgcyExecCredType `json:"cred_type"`
+}
+
+// GetCredType returns the value of CredType.
+func (s *AgcyExecCredRec) GetCredType() AgcyExecCredType {
+	return s.CredType
+}
+
+// SetCredType sets the value of CredType.
+func (s *AgcyExecCredRec) SetCredType(val AgcyExecCredType) {
+	s.CredType = val
+}
+
+// Specification for adding or updating a credential proof.
+// Ref: #/components/schemas/Agcy.Exec.CredSpec
+type AgcyExecCredSpec struct {
+	// Credential data for the selected credential type.
+	Spec AgcyExecProofSpec `json:"spec"`
+}
+
+// GetSpec returns the value of Spec.
+func (s *AgcyExecCredSpec) GetSpec() AgcyExecProofSpec {
+	return s.Spec
+}
+
+// SetSpec sets the value of Spec.
+func (s *AgcyExecCredSpec) SetSpec(val AgcyExecProofSpec) {
+	s.Spec = val
+}
+
+// Authentication method kinds supported by the domain.
+// Ref: #/components/schemas/Agcy.Exec.CredType
+type AgcyExecCredType string
+
+const (
+	AgcyExecCredTypePassword AgcyExecCredType = "password"
+)
+
+// AllValues returns all AgcyExecCredType values.
+func (AgcyExecCredType) AllValues() []AgcyExecCredType {
+	return []AgcyExecCredType{
+		AgcyExecCredTypePassword,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgcyExecCredType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgcyExecCredTypePassword:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgcyExecCredType) UnmarshalText(data []byte) error {
+	switch AgcyExecCredType(data) {
+	case AgcyExecCredTypePassword:
+		*s = AgcyExecCredTypePassword
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Password supplied over HTTPS; the server hashes it with Argon2id.
+// Ref: #/components/schemas/Agcy.Exec.PasswordSpec
+type AgcyExecPasswordSpec struct {
+	Password AnyPassword `json:"password"`
+}
+
+// GetPassword returns the value of Password.
+func (s *AgcyExecPasswordSpec) GetPassword() AnyPassword {
+	return s.Password
+}
+
+// SetPassword sets the value of Password.
+func (s *AgcyExecPasswordSpec) SetPassword(val AnyPassword) {
+	s.Password = val
+}
+
+// Proof supplied to authenticate with a credential.
+// Ref: #/components/schemas/Agcy.Exec.ProofSpec
+type AgcyExecProofSpec struct {
+	OneOf AgcyExecProofSpecSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *AgcyExecProofSpec) GetOneOf() AgcyExecProofSpecSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *AgcyExecProofSpec) SetOneOf(val AgcyExecProofSpecSum) {
+	s.OneOf = val
+}
+
+// AgcyExecProofSpecSum represents sum type.
+type AgcyExecProofSpecSum struct {
+	// Type selects the active sum variant, switch on this field.
+	Type                 AgcyExecProofSpecSumType
+	AgcyExecPasswordSpec AgcyExecPasswordSpec
+}
+
+// AgcyExecProofSpecSumType is oneOf type of AgcyExecProofSpecSum.
+type AgcyExecProofSpecSumType string
+
+// Possible values for AgcyExecProofSpecSumType.
+const (
+	AgcyExecPasswordSpecAgcyExecProofSpecSum AgcyExecProofSpecSumType = "password"
+)
+
+// IsAgcyExecPasswordSpec reports whether AgcyExecProofSpecSum is AgcyExecPasswordSpec.
+func (s AgcyExecProofSpecSum) IsAgcyExecPasswordSpec() bool {
+	return s.Type == AgcyExecPasswordSpecAgcyExecProofSpecSum
+}
+
+// SetAgcyExecPasswordSpec sets AgcyExecProofSpecSum to AgcyExecPasswordSpec.
+func (s *AgcyExecProofSpecSum) SetAgcyExecPasswordSpec(v AgcyExecPasswordSpec) {
+	s.Type = AgcyExecPasswordSpecAgcyExecProofSpecSum
+	s.AgcyExecPasswordSpec = v
+}
+
+// GetAgcyExecPasswordSpec returns AgcyExecPasswordSpec and true boolean if AgcyExecProofSpecSum is AgcyExecPasswordSpec.
+func (s AgcyExecProofSpecSum) GetAgcyExecPasswordSpec() (v AgcyExecPasswordSpec, ok bool) {
+	if !s.IsAgcyExecPasswordSpec() {
+		return v, false
+	}
+	return s.AgcyExecPasswordSpec, true
+}
+
+// NewAgcyExecPasswordSpecAgcyExecProofSpecSum returns new AgcyExecProofSpecSum from AgcyExecPasswordSpec.
+func NewAgcyExecPasswordSpecAgcyExecProofSpecSum(v AgcyExecPasswordSpec) AgcyExecProofSpecSum {
+	var s AgcyExecProofSpecSum
+	s.SetAgcyExecPasswordSpec(v)
+	return s
+}
+
+// Data required to authenticate and create a Session.
+// Ref: #/components/schemas/Agcy.Exec.SessSpec
+type AgcyExecSessSpec struct {
+	Proof AgcyExecProofSpec `json:"proof"`
+}
+
+// GetProof returns the value of Proof.
+func (s *AgcyExecSessSpec) GetProof() AgcyExecProofSpec {
+	return s.Proof
+}
+
+// SetProof sets the value of Proof.
+func (s *AgcyExecSessSpec) SetProof(val AgcyExecProofSpec) {
+	s.Proof = val
+}
+
+// Ref: #/components/schemas/AgcyRetrieveResp
+type AgcyRetrieveResp struct {
+	AgcyRec AgcyExecAgcyRec `json:"agcy_rec"`
+}
+
+// GetAgcyRec returns the value of AgcyRec.
+func (s *AgcyRetrieveResp) GetAgcyRec() AgcyExecAgcyRec {
+	return s.AgcyRec
+}
+
+// SetAgcyRec sets the value of AgcyRec.
+func (s *AgcyRetrieveResp) SetAgcyRec(val AgcyExecAgcyRec) {
+	s.AgcyRec = val
+}
 
 type AnyContkey int64
 
@@ -277,6 +580,8 @@ func (s *AnyImpVarSpec) SetDescNs(val AnyUniqsym) {
 func (s *AnyImpVarSpec) SetAliasName(val AnySymbol) {
 	s.AliasName = val
 }
+
+type AnyPassword string
 
 type AnyRevnum int64
 

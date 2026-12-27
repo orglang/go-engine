@@ -9,44 +9,44 @@ import (
 func TestDataToExprRecRejectsMalformedTree(t *testing.T) {
 	tests := []struct {
 		name   string
-		states []ExprState
+		states []exprStateRow
 	}{
 		{
 			name: "missing root",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 2, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
 			},
 		},
 		{
 			name: "duplicate expression",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 1, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
 				{ExprCK: 1, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
 			},
 		},
 		{
 			name: "root has parent",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 1, SupExprCK: 2, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
 			},
 		},
 		{
 			name: "unreachable expression",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 1, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
 				{ExprCK: 2, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "other"}},
 			},
 		},
 		{
 			name: "child has unexpected parent",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 1, K: WaitKind, Spec: ExprStateSpec{ContChnlPH: "done", ContExprCK: 2}},
 				{ExprCK: 2, SupExprCK: 3, K: CloseKind, Spec: ExprStateSpec{ContChnlPH: "done"}},
 			},
 		},
 		{
 			name: "unknown expression kind",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 1, K: 99},
 			},
 		},
@@ -65,7 +65,7 @@ func TestDataToExprRecRejectsMalformedTree(t *testing.T) {
 func TestDataToExprRecAllowsSharedCaseContinuation(t *testing.T) {
 	rec, err := dataToExprRec(ExprData{
 		ExprCK: 1,
-		States: []ExprState{
+		States: []exprStateRow{
 			{
 				ExprCK: 1,
 				K:      CaseKind,

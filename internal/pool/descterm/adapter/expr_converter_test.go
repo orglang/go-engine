@@ -36,7 +36,7 @@ func TestExprDataRoundTripPreservesNestedDefinition(t *testing.T) {
 	if len(data.States) != 3 {
 		t.Fatalf("stored states = %d, want 3", len(data.States))
 	}
-	states := make(map[int64]ExprState, len(data.States))
+	states := make(map[int64]exprStateRow, len(data.States))
 	for _, state := range data.States {
 		states[state.ExprCK] = state
 	}
@@ -65,7 +65,7 @@ func TestExprDataRoundTripPreservesNestedDefinition(t *testing.T) {
 func TestDataToExprRecRejectsMissingContinuation(t *testing.T) {
 	_, err := dataToExprRec(ExprData{
 		ExprCK: 1,
-		States: []ExprState{{
+		States: []exprStateRow{{
 			ExprCK: 1,
 			K:      AcquireKind,
 			Spec: ExprStateSpec{
@@ -82,44 +82,44 @@ func TestDataToExprRecRejectsMissingContinuation(t *testing.T) {
 func TestDataToExprRecRejectsInvalidTreeStructure(t *testing.T) {
 	tests := []struct {
 		name   string
-		states []ExprState
+		states []exprStateRow
 	}{
 		{
 			name: "missing root",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 2, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "request"}},
 			},
 		},
 		{
 			name: "duplicate expression",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 1, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "request"}},
 				{ExprCK: 1, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "request"}},
 			},
 		},
 		{
 			name: "root has parent",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 1, SupExprCK: 2, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "request"}},
 			},
 		},
 		{
 			name: "unreachable expression",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 1, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "request"}},
 				{ExprCK: 2, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "worker"}},
 			},
 		},
 		{
 			name: "child has unexpected parent",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 1, K: AcquireKind, Spec: ExprStateSpec{CommChnlPH: "request", ContExprCK: 2}},
 				{ExprCK: 2, SupExprCK: 3, K: ReleaseKind, Spec: ExprStateSpec{CommChnlPH: "worker"}},
 			},
 		},
 		{
 			name: "unknown expression kind",
-			states: []ExprState{
+			states: []exprStateRow{
 				{ExprCK: 1, K: 99},
 			},
 		},

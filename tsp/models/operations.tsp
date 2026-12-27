@@ -1,5 +1,6 @@
 import "./any/desc/root.tsp";
-import "./any/identifiers.tsp";
+import "./agcy/exec/root.tsp";
+import "./any/scalars.tsp";
 import "./any/term/var.tsp";
 import "./proc/type/decl.tsp";
 import "./proc/type/def.tsp";
@@ -110,4 +111,25 @@ model ModifyPoolTypeDefResp {
   type_id: Any.Identity;
   desc_ptr: Any.Desc.RootPtr;
   type_expr: Pool.Desc.Type.ExprSpec;
+}
+
+// AgcyRoot identity and authentication operations
+model AgcyEditReq {
+  spec: Agcy.Exec.AgcySpec;
+}
+model AgcyEditResp {
+  agcy_ptr: Any.Exec.RootPtr;
+}
+model AgcyRetrieveReq {
+  agcy_id: Any.Identity;
+}
+model AgcyRetrieveResp {
+  agcy_rec: Agcy.Exec.AgcyRec;
+}
+model AgcyAuthReq {
+  sess_spec: Agcy.Exec.SessSpec;
+}
+model AgcyAuthResp {
+  /** Opaque bearer token; returned once and never persisted. */
+  sess_tkn: string;
 }

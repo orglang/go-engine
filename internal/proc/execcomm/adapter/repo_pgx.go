@@ -86,7 +86,7 @@ func (dao *daoPgx) GetSnapByQry(ctx context.Context, conn tx.Conn, qry core.Comm
 		return core.CommSnap{}, err
 	}
 	defer rows.Close()
-	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[CommSnap])
+	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[commSnapRow])
 	if errors.Is(err, pgx.ErrNoRows) {
 		return core.CommSnap{CommID: qry.CommID}, nil
 	}

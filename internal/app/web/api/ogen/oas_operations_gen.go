@@ -6,6 +6,8 @@ package ogen
 type OperationName = string
 
 const (
+	AuthenticateAgencyOperation              OperationName = "AuthenticateAgency"
+	CreateAgencyOperation                    OperationName = "CreateAgency"
 	CreateDescriptionOperation               OperationName = "CreateDescription"
 	CreatePoolEvaluationOperation            OperationName = "CreatePoolEvaluation"
 	CreatePoolExecutionOperation             OperationName = "CreatePoolExecution"
@@ -20,6 +22,7 @@ const (
 	CreateProcessTypeDefinitionOperation     OperationName = "CreateProcessTypeDefinition"
 	DrivePoolExecutionOperation              OperationName = "DrivePoolExecution"
 	DriveProcessExecutionOperation           OperationName = "DriveProcessExecution"
+	EditAgencyOperation                      OperationName = "EditAgency"
 	EditPoolDescriptionOperation             OperationName = "EditPoolDescription"
 	EditProcDescriptionOperation             OperationName = "EditProcDescription"
 	ExtendPoolDefinitionOperation            OperationName = "ExtendPoolDefinition"
@@ -38,6 +41,7 @@ const (
 	ListProcessExecutionsOperation           OperationName = "ListProcessExecutions"
 	ModifyPoolTypeDefinitionOperation        OperationName = "ModifyPoolTypeDefinition"
 	ModifyProcessTypeDefinitionOperation     OperationName = "ModifyProcessTypeDefinition"
+	RetrieveAgencyOperation                  OperationName = "RetrieveAgency"
 	SpawnPoolExecutionOperation              OperationName = "SpawnPoolExecution"
 	StepPoolExecutionOperation               OperationName = "StepPoolExecution"
 	StepProcessExecutionOperation            OperationName = "StepProcessExecution"

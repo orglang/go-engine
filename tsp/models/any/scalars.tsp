@@ -24,3 +24,7 @@ scalar Revnum extends int64;
 
 /** API contract scalar for a content key. */
 scalar Contkey extends int64;
+
+/** API contract scalar for a password supplied as a secret. */
+@minLength(1)
+scalar Password extends string;

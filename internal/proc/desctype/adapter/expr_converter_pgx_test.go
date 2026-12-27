@@ -56,7 +56,7 @@ func TestExprRecRoundTrip(t *testing.T) {
 func TestDataToExprRecRejectsUnknownKind(t *testing.T) {
 	dto := ExprRec{
 		ExprCK: int64(contkey.One),
-		States: []State{{ExprCK: int64(contkey.One), K: ExprKind(99)}},
+		States: []exprStateRow{{ExprCK: int64(contkey.One), K: ExprKind(99)}},
 	}
 	if _, err := dataToExprRec(dto); err == nil {
 		t.Fatal("expected unknown expression kind to be rejected")
@@ -66,7 +66,7 @@ func TestDataToExprRecRejectsUnknownKind(t *testing.T) {
 func TestDataToExprRecRejectsMissingCompositeSpec(t *testing.T) {
 	dto := ExprRec{
 		ExprCK: int64(contkey.Two),
-		States: []State{{ExprCK: int64(contkey.Two), K: TensorKind}},
+		States: []exprStateRow{{ExprCK: int64(contkey.Two), K: TensorKind}},
 	}
 	if _, err := dataToExprRec(dto); err == nil {
 		t.Fatal("expected missing composite expression spec to be rejected")

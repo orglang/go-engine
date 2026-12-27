@@ -101,12 +101,12 @@ func statesFromExprRec(parent int64, rec descterm.ExprRec, dto *ExprData) int64 
 	default:
 		panic(fmt.Sprintf("unexpected process Definition record %T", rec))
 	}
-	dto.States = append(dto.States, ExprState{ExprCK: key, SupExprCK: parent, K: kind, Spec: d})
+	dto.States = append(dto.States, exprStateRow{ExprCK: key, SupExprCK: parent, K: kind, Spec: d})
 	return key
 }
 
 func dataToExprRec(dto ExprData) (descterm.ExprRec, error) {
-	states := make(map[int64]ExprState, len(dto.States))
+	states := make(map[int64]exprStateRow, len(dto.States))
 	for _, state := range dto.States {
 		if _, exists := states[state.ExprCK]; exists {
 			return nil, fmt.Errorf("process Definition contains duplicate expression %d", state.ExprCK)
@@ -131,7 +131,7 @@ func dataToExprRec(dto ExprData) (descterm.ExprRec, error) {
 	}
 	return rec, nil
 }
-func statesToExprRec(states map[int64]ExprState, st ExprState, visiting, visited map[int64]struct{}) (descterm.ExprRec, error) {
+func statesToExprRec(states map[int64]exprStateRow, st exprStateRow, visiting, visited map[int64]struct{}) (descterm.ExprRec, error) {
 	if _, exists := visiting[st.ExprCK]; exists {
 		return nil, fmt.Errorf("process Definition contains cyclic expression %d", st.ExprCK)
 	}

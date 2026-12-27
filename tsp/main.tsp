@@ -2,13 +2,14 @@ import "@typespec/http";
 import "@typespec/openapi3";
 import "@typespec/openapi";
 
-import "./models/any/identifiers.tsp";
+import "./models/any/scalars.tsp";
 import "./models/any/pattern/expr.tsp";
 import "./models/any/data/expr.tsp";
 import "./models/any/term/var.tsp";
 import "./models/any/type/var.tsp";
 import "./models/any/exec/root.tsp";
 import "./models/any/desc/root.tsp";
+import "./models/agcy/exec/root.tsp";
 import "./models/any/imp/var.tsp";
 import "./models/proc/desc/root.tsp";
 import "./models/pool/desc/root.tsp";
@@ -120,6 +121,39 @@ model ProblemDetailsResp {
 @route("/descriptions")
 @extension("x-ogen-operation-group", "Program")
 op createDescription(@body source: string): CreatedNoBody;
+
+// AgcyRoot identities and authentication
+/** Create an AgcyRoot. The server generates its identity and initial revision. */
+@put
+@route("/agencies")
+@extension("x-ogen-operation-group", "Agency")
+op createAgency(@body request: AgcyEditReq): Created<AgcyEditResp>;
+
+/** Add or update credentials on an AgcyRoot using its expected revision. */
+@put
+@route("/agencies/{id}")
+@extension("x-ogen-operation-group", "Agency")
+op editAgency(
+  @path id: Any.Identity,
+  @query rn: Any.Revnum,
+  @body request: AgcyEditReq,
+): Ok<AgcyEditResp>;
+
+/** Retrieve an AgcyRoot and public credential metadata. */
+@get
+@route("/agencies/{id}")
+@extension("x-ogen-operation-group", "Agency")
+op retrieveAgency(@path id: Any.Identity): Ok<AgcyRetrieveResp>;
+
+/** Verify a credential and create an indefinite Session. The bearer token is returned once. */
+@post
+@route("/agencies/{id}/sessions")
+@extension("x-ogen-operation-group", "Agency")
+op authenticateAgency(
+  @path id: Any.Identity,
+  @query rn: Any.Revnum,
+  @body request: AgcyAuthReq,
+): Created<AgcyAuthResp>;
 
 // Pool Descriptions
 /** Atomically edit a Pool Description aggregate using its expected revision. */

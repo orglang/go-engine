@@ -49,7 +49,7 @@ func (dao *daoPgx) GetSnapByRootPtr(ctx context.Context, conn tx.Conn, ref execr
 		return execeval.EvalSnap{}, err
 	}
 	defer rows.Close()
-	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[EvalSnap])
+	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[evalSnapRow])
 	if err != nil {
 		dao.log.Error("snapshot scanning failed", rootPtrAttr, slog.Any("error", err))
 		if errors.Is(err, pgx.ErrNoRows) {

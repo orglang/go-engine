@@ -13,6 +13,24 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
+// AuthenticateAgency implements authenticateAgency operation.
+//
+// Verify a credential and create an indefinite Session. The bearer token is returned once.
+//
+// POST /api/v1/agencies/{id}/sessions
+func (UnimplementedHandler) AuthenticateAgency(ctx context.Context, req *AgcyAuthReq, params AuthenticateAgencyParams) (r *AgcyAuthResp, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CreateAgency implements createAgency operation.
+//
+// Create an AgcyRoot. The server generates its identity and initial revision.
+//
+// PUT /api/v1/agencies
+func (UnimplementedHandler) CreateAgency(ctx context.Context, req *AgcyEditReq) (r *AgcyEditResp, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CreateDescription implements createDescription operation.
 //
 // Submit description source text for parsing and registration.
@@ -136,6 +154,15 @@ func (UnimplementedHandler) DrivePoolExecution(ctx context.Context, req *PoolExe
 //
 // POST /api/v1/processes/executions/{id}
 func (UnimplementedHandler) DriveProcessExecution(ctx context.Context, req *ProcExecDriveExecReq, params DriveProcessExecutionParams) (r *ProcExecDriveExecRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// EditAgency implements editAgency operation.
+//
+// Add or update credentials on an AgcyRoot using its expected revision.
+//
+// PUT /api/v1/agencies/{id}
+func (UnimplementedHandler) EditAgency(ctx context.Context, req *AgcyEditReq, params EditAgencyParams) (r *AgcyEditResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -294,6 +321,15 @@ func (UnimplementedHandler) ModifyPoolTypeDefinition(ctx context.Context, req *M
 //
 // PATCH /api/v1/processes/types/{id}
 func (UnimplementedHandler) ModifyProcessTypeDefinition(ctx context.Context, req *ModifyProcTypeDefReq, params ModifyProcessTypeDefinitionParams) (r *ModifyProcTypeDefResp, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// RetrieveAgency implements retrieveAgency operation.
+//
+// Retrieve an AgcyRoot and public credential metadata.
+//
+// GET /api/v1/agencies/{id}
+func (UnimplementedHandler) RetrieveAgency(ctx context.Context, params RetrieveAgencyParams) (r *AgcyRetrieveResp, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

@@ -45,11 +45,12 @@ transport DTOs to engine-owned application and domain types.
 
 TypeSpec namespaces use `OrgLang` as the root and follow domain concepts:
 
-- `OrgLang.Any` — shared `TermName` / `TypeQN` scalars and the shared `EvalSpec`
+- `OrgLang.Any` — shared scalars (`Symbol`, `Uniqsym`, `Identity`, `Revnum`, `Contkey`, and `Password`) and the shared `EvalSpec`
 - `OrgLang.Any.Exec` — stable execution root pointers (`RootPtr`) and qualified execution references (`RootRef`)
 - `OrgLang.Any.Desc` — Description aggregate identity and revision (`RootPtr`), plus namespace and expected revision (`RootRef`)
 - `OrgLang.Any.Comm` — shared communication variable records, defined in `any/comm/var.tsp`
 - `OrgLang.Any.Eval.VarSpec` — evaluation variable specification used when creating a pool execution
+- `OrgLang.Agcy.Exec` — AgcyRoot identity snapshots, Password Cred metadata, and Session metadata
 - `OrgLang` — action-first operation request/response models such as `CreateProcTermDeclReq`, `EditProcDescReq`, and `ModifyProcTypeDefReq`
 - `OrgLang.Proc.Desc.Term` — declarative process term expressions
 - `OrgLang.Proc.Exec.Term` — process execution term expressions
@@ -164,3 +165,27 @@ IDs are not public fields.
 
 Errors are emitted by the shared Ogen error handler, preserving the existing
 successful-response handler signatures.
+
+
+## AgcyRoot identity and authentication
+
+AgcyRoot represents one human identity and reuses the shared `Any.Exec.RootPtr`
+for its stable identity and optimistic-concurrency revision. Creds and Sessions
+are child entities governed by that same revision. `AgcySN` is the globally
+unique symbolic name of an identity; `CredSN` identifies a Cred within one
+AgcyRoot.
+
+- `PUT /api/v1/agencies` creates an identity and its initial Creds; the server generates the identity ID and initial revision.
+- `PUT /api/v1/agencies/{agencyID}?rn={agencyRN}` adds or updates Creds. Creds omitted from the request remain unchanged.
+- `GET /api/v1/agencies/{agencyID}` returns the AgcyRoot and non-secret Cred metadata.
+- `POST /api/v1/agencies/{agencyID}/sessions?rn={agencyRN}` verifies the selected Cred and creates an indefinite Session.
+
+The request/response models are `AgcyEditReq/Resp`,
+`AgcyRetrieveReq/Resp`, and `AgcyAuthReq/Resp`. Passwords are accepted only
+as request secrets over HTTPS and hashed with Argon2id. Session tokens are
+opaque 256-bit bearer secrets: the raw token is returned once, while the
+domain record stores only its SHA-256 hash. Never log passwords or bearer
+tokens. Stale `rn` values are rejected with `409 Conflict`; invalid
+credentials are rejected with `401 Unauthorized`. Sessions do not expire and
+cannot be revoked in the initial model. Session authentication identifies the
+AgcyRoot; it does not itself authorize access to resources or actions.

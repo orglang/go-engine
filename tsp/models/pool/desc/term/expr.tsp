@@ -1,4 +1,4 @@
-import "../../../any/identifiers.tsp";
+import "../../../any/scalars.tsp";
 
 namespace OrgLang.Pool.Desc.Term;
 

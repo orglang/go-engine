@@ -1,4 +1,4 @@
-import "../../../any/identifiers.tsp";
+import "../../../any/scalars.tsp";
 import "../../../any/pattern/expr.tsp";
 import "../../../any/data/expr.tsp";
 

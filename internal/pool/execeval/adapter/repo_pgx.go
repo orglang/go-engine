@@ -33,7 +33,7 @@ func NewDaoPgx(log *slog.Logger) execeval.Repo {
 func newRepo() execeval.Repo { return new(daoPgx) }
 
 func (dao *daoPgx) AddRec(ctx context.Context, conn tx.Conn, rec execeval.EvalRec) error {
-	dto := DataFromEvalRec(rec)
+	dto := evalRecToRow(rec)
 	dto.EvalID = rec.EvalPtr.EvalID.String()
 	rootPtrAttr := slog.Any("rootPtr", rec.EvalPtr.RootPtr)
 	_, err := conn.Pgx.Exec(ctx, insertExecEval, dto.EvalID, dto.ExecID, dto.TermID)
@@ -109,7 +109,7 @@ func (dao *daoPgx) GetSnapByEvalPtr(ctx context.Context, conn tx.Conn, ref execr
 		return execeval.EvalSnap2{}, err
 	}
 	defer rows.Close()
-	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[EvalSnap2])
+	dto, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByName[evalSnap2Row])
 	if err != nil {
 		dao.log.Error("rows scanning failed", rootPtrAttr, slog.Any("error", err))
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -143,7 +143,7 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 	defer func() {
 		err = errors.Join(err, br.Close())
 	}()
-	dtos := make(map[uniqsym.ADT]EvalSnap1, len(termQNs))
+	dtos := make(map[uniqsym.ADT]evalSnap1Row, len(termQNs))
 	for _, termQN := range termQNs {
 		qnAttr := slog.Any("qn", termQN)
 		rows, readErr := br.Query()
@@ -151,7 +151,7 @@ func (dao *daoPgx) GetSnapMapByQNs(ctx context.Context, conn tx.Conn, termQNs []
 			dao.log.Error("query execution failed", qnAttr)
 			return nil, readErr
 		}
-		var dto EvalSnap1
+		var dto evalSnap1Row
 		scanErr := pgxscan.ScanOne(&dto, rows)
 		if scanErr != nil {
 			dao.log.Error("row scanning failed", qnAttr)

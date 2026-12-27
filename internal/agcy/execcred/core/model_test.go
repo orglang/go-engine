@@ -40,9 +40,10 @@ func TestNewPasswordCred(t *testing.T) {
 func TestNewCredRejectsInvalidSpec(t *testing.T) {
 	now := time.Now()
 	rootPtr := execroot.New()
-	if _, err := New(rootPtr, CredSpec{
+	_, err := New(rootPtr, CredSpec{
 		Spec: PasswordProofSpec{},
-	}, now); !errors.Is(err, ErrEmptyPassword) {
+	}, now)
+	if !errors.Is(err, ErrEmptyPassword) {
 		t.Fatalf("New(empty password) error = %v, want %v", err, ErrEmptyPassword)
 	}
 	if _, err := New(rootPtr, CredSpec{}, now); !errors.Is(err, ErrUnsupportedCredSpec) {

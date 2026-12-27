@@ -7,7 +7,6 @@ import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	"orglang/go-engine/internal/adt/password"
-	"orglang/go-engine/internal/adt/symbol"
 )
 
 // CredPtr identifies a credential within an AgcyRoot.
@@ -18,14 +17,12 @@ type CredPtr struct {
 
 // CredSpec contains the symbolic name and method-specific data for a Cred.
 type CredSpec struct {
-	CredSN symbol.ADT
-	Spec   ProofSpec
+	Spec ProofSpec
 }
 
 // CredRec is the persisted state of a credential.
 type CredRec struct {
 	CredPtr
-	CredSN    symbol.ADT
 	Proof     ProofRec
 	CreatedAt time.Time
 }
@@ -50,7 +47,6 @@ func New(rootPtr execroot.RootPtr, spec CredSpec, createdAt time.Time) (CredRec,
 	return CredRec{
 		RootPtr:   rootPtr,
 		CredID:    identity.New(),
-		CredSN:    spec.CredSN,
 		Proof:     proofRec,
 		CreatedAt: createdAt,
 	}, nil

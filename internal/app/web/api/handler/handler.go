@@ -31,7 +31,7 @@ type DescriptionServices struct {
 // generated API handler expected by ogen.Server. Unimplemented operations are
 // delegated to Ogen's standard 501 handler until their bounded contexts wire in.
 type Handler struct {
-	unimplemented ogenapi.UnimplementedHandler
+	ogenapi.UnimplementedHandler
 	program       proga.OgenHandler
 	poolExec      poolexeca.PoolExecOgenHandler
 	poolType      pooltypea.PoolTypeOgenHandler
@@ -128,25 +128,25 @@ func NewFromInjector(i do.Injector) (*Handler, error) {
 // CreateAgency delegates to the standard unimplemented response until the
 // AgcyRoot service is wired into the HTTP handler.
 func (h *Handler) CreateAgency(ctx context.Context, req *ogenapi.AgcyEditReq) (*ogenapi.AgcyEditResp, error) {
-	return h.unimplemented.CreateAgency(ctx, req)
+	return h.UnimplementedHandler.CreateAgency(ctx, req)
 }
 
 // EditAgency delegates to the standard unimplemented response until the
 // AgcyRoot service is wired into the HTTP handler.
 func (h *Handler) EditAgency(ctx context.Context, req *ogenapi.AgcyEditReq, params ogenapi.EditAgencyParams) (*ogenapi.AgcyEditResp, error) {
-	return h.unimplemented.EditAgency(ctx, req, params)
+	return h.UnimplementedHandler.EditAgency(ctx, req, params)
 }
 
 // RetrieveAgency delegates to the standard unimplemented response until the
 // AgcyRoot service is wired into the HTTP handler.
 func (h *Handler) RetrieveAgency(ctx context.Context, params ogenapi.RetrieveAgencyParams) (*ogenapi.AgcyRetrieveResp, error) {
-	return h.unimplemented.RetrieveAgency(ctx, params)
+	return h.UnimplementedHandler.RetrieveAgency(ctx, params)
 }
 
 // AuthenticateAgency delegates to the standard unimplemented response until
 // the AgcyRoot service is wired into the HTTP handler.
 func (h *Handler) AuthenticateAgency(ctx context.Context, req *ogenapi.AgcyAuthReq, params ogenapi.AuthenticateAgencyParams) (*ogenapi.AgcyAuthResp, error) {
-	return h.unimplemented.AuthenticateAgency(ctx, req, params)
+	return h.UnimplementedHandler.AuthenticateAgency(ctx, req, params)
 }
 
 // CreateDescription forwards to the Program adapter.

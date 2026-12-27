@@ -44,19 +44,19 @@ type CredRec struct {
 func New(rootPtr execroot.RootPtr, spec CredSpec, createdAt time.Time) (CredRec, error) {
 	var (
 		credType CredType
-		password string
+		plainPassword string
 	)
 	switch proof := spec.Spec.(type) {
 	case PasswordProofSpec:
 		credType = PasswordCred
-		password = proof.Password
+		plainPassword = proof.Password
 	default:
 		return CredRec{}, ErrUnsupportedCredSpec
 	}
-	if password == "" {
+	if plainPassword == "" {
 		return CredRec{}, ErrEmptyPassword
 	}
-	hash, err := password.NewHash(password)
+	hash, err := password.NewHash(plainPassword)
 	if err != nil {
 		return CredRec{}, err
 	}

@@ -16,6 +16,7 @@ type evalSnapRow struct {
 	ExecID     string                  `db:"exec_id"`
 	ExecRN     int64                   `db:"exec_rn"`
 	LinearVars []execvaradapter.VarRec `db:"linear_vars"`
+}
 
 type execImportRow struct {
 	AliasName      string `db:"alias_name"`

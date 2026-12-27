@@ -7,6 +7,7 @@ import (
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
 	adtpassword "orglang/go-engine/internal/adt/password"
+	"orglang/go-engine/internal/adt/symbol"
 )
 
 // CredType identifies the authentication method represented by a Cred.
@@ -23,15 +24,16 @@ type CredPtr struct {
 	CredID identity.ADT
 }
 
-// CredSpec contains the data required to create a credential.
+// CredSpec contains the symbolic name and method-specific data for a Cred.
 type CredSpec struct {
-	CredType CredType
-	Password string
+	CredSN symbol.ADT
+	Spec   ProofSpec
 }
 
 // CredRec is the persisted state of a credential.
 type CredRec struct {
 	CredPtr
+	CredSN       symbol.ADT
 	CredType     CredType
 	PasswordHash adtpassword.Hash
 	CreatedAt    time.Time
@@ -40,19 +42,28 @@ type CredRec struct {
 // New creates a credential from its specification.
 // Plaintext passwords are never retained in the returned record.
 func New(rootPtr execroot.RootPtr, spec CredSpec, createdAt time.Time) (CredRec, error) {
-	if spec.CredType != PasswordCred {
-		return CredRec{}, ErrUnsupportedCredType
+	var (
+		credType CredType
+		password string
+	)
+	switch proof := spec.Spec.(type) {
+	case PasswordProofSpec:
+		credType = PasswordCred
+		password = proof.Password
+	default:
+		return CredRec{}, ErrUnsupportedCredSpec
 	}
-	if spec.Password == "" {
+	if password == "" {
 		return CredRec{}, ErrEmptyPassword
 	}
-	hash, err := adtpassword.NewHash(spec.Password)
+	hash, err := adtpassword.NewHash(password)
 	if err != nil {
 		return CredRec{}, err
 	}
 	return CredRec{
 		CredPtr:      CredPtr{RootPtr: rootPtr, CredID: identity.New()},
-		CredType:     spec.CredType,
+		CredSN:       spec.CredSN,
+		CredType:     credType,
 		PasswordHash: hash,
 		CreatedAt:    createdAt,
 	}, nil

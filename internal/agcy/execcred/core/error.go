@@ -7,7 +7,7 @@ import (
 )
 
 var (
-	ErrEmptyPassword       = adtpassword.ErrEmptyPassword
-	ErrHashFailed          = adtpassword.ErrHashFailed
-	ErrUnsupportedCredType = errors.New("unsupported credential type")
+	ErrEmptyPassword      = adtpassword.ErrEmptyPassword
+	ErrHashFailed         = adtpassword.ErrHashFailed
+	ErrUnsupportedCredSpec = errors.New("unsupported credential specification")
 )

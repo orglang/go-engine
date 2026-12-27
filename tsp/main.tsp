@@ -156,6 +156,43 @@ op authenticateAgency(
   @body request: AgcyAuthReq,
 ): Created<AgcyAuthResp>;
 
+// TeamRoot identity and Position responsibility
+/** Create a TeamRoot. The server generates its identity and initial revision. */
+@put
+@route("/teams")
+@extension("x-ogen-operation-group", "Team")
+op createTeam(@body request: CreateTeamReq): Created<CreateTeamResp>;
+
+/** Apply partial TeamRoot and Position changes using the expected revision. */
+@put
+@route("/teams/")
+@extension("x-ogen-operation-group", "Team")
+op editTeam(
+  @query qn: Any.Uniqsym,
+  @query rn: Any.Revnum,
+  @body request: EditTeamReq,
+): Ok<EditTeamResp>;
+
+/** Retrieve the current TeamRoot and all its Positions. */
+@get
+@route("/teams/")
+@extension("x-ogen-operation-group", "Team")
+op retrieveTeam(
+  @query qn: Any.Uniqsym,
+  @query rn: Any.Revnum,
+): Ok<RetrieveTeamResp>;
+
+/** Add responsibility links for a Position under its TeamRoot revision. */
+@put
+@route("/teams/{execId}/positions/{posnId}/duty")
+@extension("x-ogen-operation-group", "Team")
+op editTeamDuty(
+  @path execId: Any.Identity,
+  @path posnId: Any.Identity,
+  @query rn: Any.Revnum,
+  @body request: EditDutyReq,
+): Ok<EditDutyResp>;
+
 // Pool Descriptions
 /** Atomically edit a Pool Description aggregate using its expected revision. */
 @patch

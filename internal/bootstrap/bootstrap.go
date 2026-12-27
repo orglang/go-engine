@@ -24,7 +24,7 @@ import (
 	procdesctermadapter "orglang/go-engine/internal/proc/descterm/adapter"
 	procdesctypeadapter "orglang/go-engine/internal/proc/desctype/adapter"
 	programadapter "orglang/go-engine/internal/prog/adapter"
-	teamdomain "orglang/go-engine/internal/team"
+	teamadapter "orglang/go-engine/internal/team/adapter"
 )
 
 // New builds the production application with samber/do. It prepares routes
@@ -37,7 +37,7 @@ func New() (*app.App, error) {
 		ws.Package,
 		pool.Package,
 		proc.Package,
-		teamdomain.Package,
+		teamadapter.Package,
 		programadapter.Package,
 		web.Package,
 	)

@@ -137,22 +137,28 @@ model AgcyAuthResp {
 
 
 // TeamRoot, Position, and responsibility operations
-model TeamEditReq {
+model CreateTeamReq {
   spec: Team.Exec.TeamSpec;
 }
-model TeamEditResp {
+model CreateTeamResp {
   team_rec: Team.Exec.TeamRec;
 }
-model TeamRetrieveReq {
+model EditTeamReq {
+  spec: Team.Exec.TeamSpec;
+}
+model EditTeamResp {
+  team_rec: Team.Exec.TeamRec;
+}
+model RetrieveTeamReq {
   exec_qn: Any.Uniqsym;
   exec_rn: Any.Revnum;
 }
-model TeamRetrieveResp {
+model RetrieveTeamResp {
   team_rec: Team.Exec.TeamRec;
 }
-model DutyEditReq {
+model EditDutyReq {
   spec: Team.Exec.DutySpec;
 }
-model DutyEditResp {
+model EditDutyResp {
   duty_rec: Team.Exec.DutyRec;
 }

@@ -7,17 +7,22 @@ import (
 	"time"
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
+	"orglang/go-engine/internal/adt/symbol"
 )
 
 func TestNewPasswordCred(t *testing.T) {
 	now := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
 	rootPtr := execroot.New()
-	rec, err := New(rootPtr, CredSpec{CredType: PasswordCred, Password: "correct horse battery staple"}, now)
+	credSN := symbol.ADT("password")
+	rec, err := New(rootPtr, CredSpec{
+		CredSN: credSN,
+		Spec:   PasswordProofSpec{Password: "correct horse battery staple"},
+	}, now)
 	if err != nil {
 		t.Fatalf("New() error = %v", err)
 	}
 	if rec.CredID.IsEmpty() || rec.ExecID != rootPtr.ExecID || rec.ExecRN != rootPtr.ExecRN ||
-		rec.CredType != PasswordCred || !rec.CreatedAt.Equal(now) {
+		rec.CredSN != credSN || rec.CredType != PasswordCred || !rec.CreatedAt.Equal(now) {
 		t.Fatalf("unexpected CredRec: %+v", rec)
 	}
 	if strings.HasPrefix(string(rec.PasswordHash), "correct horse battery staple") || !strings.HasPrefix(string(rec.PasswordHash), "$argon2id$") {
@@ -34,10 +39,13 @@ func TestNewPasswordCred(t *testing.T) {
 func TestNewCredRejectsInvalidSpec(t *testing.T) {
 	now := time.Now()
 	rootPtr := execroot.New()
-	if _, err := New(rootPtr, CredSpec{CredType: PasswordCred}, now); !errors.Is(err, ErrEmptyPassword) {
+	if _, err := New(rootPtr, CredSpec{
+		CredSN: symbol.ADT("password"),
+		Spec:   PasswordProofSpec{},
+	}, now); !errors.Is(err, ErrEmptyPassword) {
 		t.Fatalf("New(empty password) error = %v, want %v", err, ErrEmptyPassword)
 	}
-	if _, err := New(rootPtr, CredSpec{CredType: "passkey"}, now); !errors.Is(err, ErrUnsupportedCredType) {
-		t.Fatalf("New(unsupported type) error = %v, want %v", err, ErrUnsupportedCredType)
+	if _, err := New(rootPtr, CredSpec{CredSN: symbol.ADT("passkey")}, now); !errors.Is(err, ErrUnsupportedCredSpec) {
+		t.Fatalf("New(unsupported spec) error = %v, want %v", err, ErrUnsupportedCredSpec)
 	}
 }

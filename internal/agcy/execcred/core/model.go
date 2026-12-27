@@ -6,7 +6,7 @@ import (
 
 	execroot "orglang/go-engine/internal/adt/execroot/core"
 	identity "orglang/go-engine/internal/adt/identity/core"
-	adtpassword "orglang/go-engine/internal/adt/password"
+	"orglang/go-engine/internal/adt/password"
 	"orglang/go-engine/internal/adt/symbol"
 )
 
@@ -35,7 +35,7 @@ type CredRec struct {
 	CredPtr
 	CredSN       symbol.ADT
 	CredType     CredType
-	PasswordHash adtpassword.Hash
+	PasswordHash password.Hash
 	CreatedAt    time.Time
 }
 
@@ -56,7 +56,7 @@ func New(rootPtr execroot.RootPtr, spec CredSpec, createdAt time.Time) (CredRec,
 	if password == "" {
 		return CredRec{}, ErrEmptyPassword
 	}
-	hash, err := adtpassword.NewHash(password)
+	hash, err := password.NewHash(password)
 	if err != nil {
 		return CredRec{}, err
 	}

@@ -10,14 +10,6 @@ import (
 	"orglang/go-engine/internal/adt/symbol"
 )
 
-// CredType identifies the authentication method represented by a Cred.
-type CredType string
-
-const (
-	// PasswordCred identifies a password authentication method.
-	PasswordCred CredType = "password"
-)
-
 // CredPtr identifies a credential within an AgcyRoot.
 type CredPtr struct {
 	execroot.RootPtr
@@ -33,44 +25,42 @@ type CredSpec struct {
 // CredRec is the persisted state of a credential.
 type CredRec struct {
 	CredPtr
-	CredSN       symbol.ADT
-	CredType     CredType
-	PasswordHash password.Hash
-	CreatedAt    time.Time
+	CredSN    symbol.ADT
+	Proof     ProofRec
+	CreatedAt time.Time
 }
 
 // New creates a credential from its specification.
 // Plaintext passwords are never retained in the returned record.
 func New(rootPtr execroot.RootPtr, spec CredSpec, createdAt time.Time) (CredRec, error) {
-	var (
-		credType      CredType
-		plainPassword string
-	)
+	var proofRec ProofRec
 	switch proof := spec.Spec.(type) {
 	case PasswordProofSpec:
-		credType = PasswordCred
-		plainPassword = proof.Password
+		if proof.Password == "" {
+			return CredRec{}, ErrEmptyPassword
+		}
+		hash, err := password.NewHash(proof.Password)
+		if err != nil {
+			return CredRec{}, err
+		}
+		proofRec = PasswordProofRec{PasswordHash: hash}
 	default:
 		return CredRec{}, ErrUnsupportedCredSpec
 	}
-	if plainPassword == "" {
-		return CredRec{}, ErrEmptyPassword
-	}
-	hash, err := password.NewHash(plainPassword)
-	if err != nil {
-		return CredRec{}, err
-	}
 	return CredRec{
-		RootPtr:      rootPtr,
-		CredID:       identity.New(),
-		CredSN:       spec.CredSN,
-		CredType:     credType,
-		PasswordHash: hash,
-		CreatedAt:    createdAt,
+		CredPtr:   CredPtr{RootPtr: rootPtr, CredID: identity.New()},
+		CredSN:    spec.CredSN,
+		Proof:     proofRec,
+		CreatedAt: createdAt,
 	}, nil
 }
 
 // VerifyPassword reports whether this Password Cred matches password.
-func (rec CredRec) VerifyPassword(password string) bool {
-	return password != "" && rec.CredType == PasswordCred && rec.PasswordHash.Verify(password)
+func (rec CredRec) VerifyPassword(plainPassword string) bool {
+	switch proof := rec.Proof.(type) {
+	case PasswordProofRec:
+		return plainPassword != "" && proof.PasswordHash.Verify(plainPassword)
+	default:
+		return false
+	}
 }

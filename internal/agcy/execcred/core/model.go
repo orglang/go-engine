@@ -15,7 +15,7 @@ type CredPtr struct {
 	CredID identity.ADT
 }
 
-// CredSpec contains the symbolic name and method-specific data for a Cred.
+// CredSpec contains the method-specific data for a Cred.
 type CredSpec struct {
 	Spec ProofSpec
 }

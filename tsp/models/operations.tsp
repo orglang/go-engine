@@ -1,5 +1,6 @@
 import "./any/desc/root.tsp";
 import "./agcy/exec/root.tsp";
+import "./team/exec/root.tsp";
 import "./any/scalars.tsp";
 import "./any/term/var.tsp";
 import "./proc/type/decl.tsp";
@@ -132,4 +133,26 @@ model AgcyAuthReq {
 model AgcyAuthResp {
   /** Opaque bearer token; returned once and never persisted. */
   sess_tkn: string;
+}
+
+
+// TeamRoot, Position, and responsibility operations
+model TeamEditReq {
+  spec: Team.Exec.TeamSpec;
+}
+model TeamEditResp {
+  team_rec: Team.Exec.TeamRec;
+}
+model TeamRetrieveReq {
+  exec_qn: Any.Uniqsym;
+  exec_rn: Any.Revnum;
+}
+model TeamRetrieveResp {
+  team_rec: Team.Exec.TeamRec;
+}
+model DutyEditReq {
+  spec: Team.Exec.DutySpec;
+}
+model DutyEditResp {
+  duty_rec: Team.Exec.DutyRec;
 }

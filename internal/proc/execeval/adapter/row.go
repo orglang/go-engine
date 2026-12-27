@@ -17,3 +17,12 @@ type evalSnapRow struct {
 	ExecRN     int64                   `db:"exec_rn"`
 	LinearVars []execvaradapter.VarRec `db:"linear_vars"`
 }
+
+type execImportRow struct {
+	AliasName      string `db:"alias_name"`
+	ImporteeExecID string `db:"importee_exec_id"`
+}
+
+type execImportTargetExistsRow struct {
+	TargetExists bool `db:"target_exists"`
+}

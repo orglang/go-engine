@@ -14,7 +14,7 @@ import (
 // empty no-op command. Aggregate sections are added by subsequent lifecycle
 // steps; they are rejected rather than silently ignored.
 func (s *service) DriveExec(ctx context.Context, ptr execroot.RootPtr, spec ExecSpec) (execroot.RootPtr, []identity.ADT, error) {
-	if (spec.Decl != nil && spec.Decl.ImpVars != nil) || len(spec.Evals) != 0 || len(spec.Exchs) != 0 {
+	if len(spec.Evals) != 0 || len(spec.Exchs) != 0 {
 		return execroot.RootPtr{}, nil, ErrDriveExecSectionsNotImplemented
 	}
 
@@ -23,22 +23,37 @@ func (s *service) DriveExec(ctx context.Context, ptr execroot.RootPtr, spec Exec
 	}
 
 	rootPtr, err := tx.Explicit(ctx, s.transactor, func(txCtx context.Context, conn tx.Conn) (execroot.RootPtr, error) {
-		if ptr.ExecID.IsEmpty() {
-			created := execroot.New()
-			if err := s.execRootRepo.AddRec(txCtx, conn, execroot.RootRec{ExecID: created.ExecID, ExecRN: created.ExecRN}); err != nil {
+		creating := ptr.ExecID.IsEmpty()
+		current := ptr
+		if creating {
+			current = execroot.New()
+			if err := s.execRootRepo.AddRec(txCtx, conn, execroot.RootRec{RootPtr: current}); err != nil {
 				return execroot.RootPtr{}, err
 			}
-			return created, nil
+		} else {
+			rec, err := s.execRootRepo.GetRecByID(txCtx, conn, ptr.ExecID)
+			if err != nil {
+				return execroot.RootPtr{}, err
+			}
+			if rec.ExecRN != ptr.ExecRN {
+				return execroot.RootPtr{}, fmt.Errorf("%w: expected revision %v, current revision %v", ErrConcurrentModification, ptr.ExecRN, rec.ExecRN)
+			}
+			current = rec.RootPtr
 		}
 
-		current, err := s.execRootRepo.GetRecByID(txCtx, conn, ptr.ExecID)
-		if err != nil {
-			return execroot.RootPtr{}, err
+		if spec.Decl != nil && spec.Decl.ImpVars != nil {
+			changed, err := s.execRootRepo.ReplaceImports(txCtx, conn, current, spec.Decl.ImpVars)
+			if err != nil {
+				return execroot.RootPtr{}, err
+			}
+			if changed && !creating {
+				if err := s.execRootRepo.TouchRec(txCtx, conn, current); err != nil {
+					return execroot.RootPtr{}, err
+				}
+				current.ExecRN = seqnum.ADT(int64(current.ExecRN) + 1)
+			}
 		}
-		if current.ExecRN != ptr.ExecRN {
-			return execroot.RootPtr{}, fmt.Errorf("%w: expected revision %v, current revision %v", ErrConcurrentModification, ptr.ExecRN, current.ExecRN)
-		}
-		return current.RootPtr, nil
+		return current, nil
 	})
 	if err != nil {
 		return execroot.RootPtr{}, nil, err

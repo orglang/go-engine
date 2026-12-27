@@ -184,7 +184,7 @@ op retrieveTeam(
 
 /** Add responsibility links for a Position under its TeamRoot revision. */
 @put
-@route("/teams/{execId}/positions/{posnId}/duty")
+@route("/teams/{exec_id}/positions/{posn_id}/duty")
 @extension("x-ogen-operation-group", "Team")
 op editTeamDuty(
   @path execId: Any.Identity,

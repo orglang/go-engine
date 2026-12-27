@@ -1000,31 +1000,25 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Agcy.Exec.CredSpec'
-          description: Credentials to add or update, keyed by their symbolic names.
+          description: Credentials to add or update.
       description: Specification for creating or editing an AgcyRoot and its credentials.
     Agcy.Exec.CredRec:
       type: object
       required:
-        - cred_sn
         - cred_type
       properties:
-        cred_sn:
-          $ref: '#/components/schemas/Any.Symbol'
         cred_type:
           $ref: '#/components/schemas/Agcy.Exec.CredType'
       description: Public credential metadata.
     Agcy.Exec.CredSpec:
       type: object
       required:
-        - cred_sn
         - spec
       properties:
-        cred_sn:
-          $ref: '#/components/schemas/Any.Symbol'
         spec:
           $ref: '#/components/schemas/Agcy.Exec.ProofSpec'
           description: Credential data for the selected credential type.
-      description: Credential upsert specification.
+      description: Specification for adding or updating a credential proof.
     Agcy.Exec.CredType:
       type: string
       enum:
@@ -1050,11 +1044,8 @@ components:
     Agcy.Exec.SessSpec:
       type: object
       required:
-        - cred_sn
         - proof
       properties:
-        cred_sn:
-          $ref: '#/components/schemas/Any.Symbol'
         proof:
           $ref: '#/components/schemas/Agcy.Exec.ProofSpec'
       description: Data required to authenticate and create a Session.

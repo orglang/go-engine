@@ -198,17 +198,6 @@ func (s *AgcyExecCredRec) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.CredSn.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "cred_sn",
-			Error: err,
-		})
-	}
-	if err := func() error {
 		if err := s.CredType.Validate(); err != nil {
 			return err
 		}
@@ -231,17 +220,6 @@ func (s *AgcyExecCredSpec) Validate() error {
 	}
 
 	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CredSn.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "cred_sn",
-			Error: err,
-		})
-	}
 	if err := func() error {
 		if err := s.Spec.Validate(); err != nil {
 			return err
@@ -332,17 +310,6 @@ func (s *AgcyExecSessSpec) Validate() error {
 	}
 
 	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CredSn.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "cred_sn",
-			Error: err,
-		})
-	}
 	if err := func() error {
 		if err := s.Proof.Validate(); err != nil {
 			return err

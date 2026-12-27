@@ -112,7 +112,7 @@ func (s *AgcyExecAgcyRec) SetCreds(val []AgcyExecCredRec) {
 type AgcyExecAgcySpec struct {
 	// Globally unique symbolic name of the human identity.
 	AgcySn AnySymbol `json:"agcy_sn"`
-	// Credentials to add or update, keyed by their symbolic names.
+	// Credentials to add or update.
 	Creds []AgcyExecCredSpec `json:"creds"`
 }
 
@@ -139,13 +139,7 @@ func (s *AgcyExecAgcySpec) SetCreds(val []AgcyExecCredSpec) {
 // Public credential metadata.
 // Ref: #/components/schemas/Agcy.Exec.CredRec
 type AgcyExecCredRec struct {
-	CredSn   AnySymbol        `json:"cred_sn"`
 	CredType AgcyExecCredType `json:"cred_type"`
-}
-
-// GetCredSn returns the value of CredSn.
-func (s *AgcyExecCredRec) GetCredSn() AnySymbol {
-	return s.CredSn
 }
 
 // GetCredType returns the value of CredType.
@@ -153,37 +147,21 @@ func (s *AgcyExecCredRec) GetCredType() AgcyExecCredType {
 	return s.CredType
 }
 
-// SetCredSn sets the value of CredSn.
-func (s *AgcyExecCredRec) SetCredSn(val AnySymbol) {
-	s.CredSn = val
-}
-
 // SetCredType sets the value of CredType.
 func (s *AgcyExecCredRec) SetCredType(val AgcyExecCredType) {
 	s.CredType = val
 }
 
-// Credential upsert specification.
+// Specification for adding or updating a credential proof.
 // Ref: #/components/schemas/Agcy.Exec.CredSpec
 type AgcyExecCredSpec struct {
-	CredSn AnySymbol `json:"cred_sn"`
 	// Credential data for the selected credential type.
 	Spec AgcyExecProofSpec `json:"spec"`
-}
-
-// GetCredSn returns the value of CredSn.
-func (s *AgcyExecCredSpec) GetCredSn() AnySymbol {
-	return s.CredSn
 }
 
 // GetSpec returns the value of Spec.
 func (s *AgcyExecCredSpec) GetSpec() AgcyExecProofSpec {
 	return s.Spec
-}
-
-// SetCredSn sets the value of CredSn.
-func (s *AgcyExecCredSpec) SetCredSn(val AnySymbol) {
-	s.CredSn = val
 }
 
 // SetSpec sets the value of Spec.
@@ -303,23 +281,12 @@ func NewAgcyExecPasswordSpecAgcyExecProofSpecSum(v AgcyExecPasswordSpec) AgcyExe
 // Data required to authenticate and create a Session.
 // Ref: #/components/schemas/Agcy.Exec.SessSpec
 type AgcyExecSessSpec struct {
-	CredSn AnySymbol         `json:"cred_sn"`
-	Proof  AgcyExecProofSpec `json:"proof"`
-}
-
-// GetCredSn returns the value of CredSn.
-func (s *AgcyExecSessSpec) GetCredSn() AnySymbol {
-	return s.CredSn
+	Proof AgcyExecProofSpec `json:"proof"`
 }
 
 // GetProof returns the value of Proof.
 func (s *AgcyExecSessSpec) GetProof() AgcyExecProofSpec {
 	return s.Proof
-}
-
-// SetCredSn sets the value of CredSn.
-func (s *AgcyExecSessSpec) SetCredSn(val AnySymbol) {
-	s.CredSn = val
 }
 
 // SetProof sets the value of Proof.

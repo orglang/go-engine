@@ -656,18 +656,13 @@ func (s *AgcyExecCredRec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *AgcyExecCredRec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("cred_sn")
-		s.CredSn.Encode(e)
-	}
-	{
 		e.FieldStart("cred_type")
 		s.CredType.Encode(e)
 	}
 }
 
-var jsonFieldsNameOfAgcyExecCredRec = [2]string{
-	0: "cred_sn",
-	1: "cred_type",
+var jsonFieldsNameOfAgcyExecCredRec = [1]string{
+	0: "cred_type",
 }
 
 // Decode decodes AgcyExecCredRec from json.
@@ -679,18 +674,8 @@ func (s *AgcyExecCredRec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "cred_sn":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				if err := s.CredSn.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"cred_sn\"")
-			}
 		case "cred_type":
-			requiredBitSet[0] |= 1 << 1
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
 				if err := s.CredType.Decode(d); err != nil {
 					return err
@@ -709,7 +694,7 @@ func (s *AgcyExecCredRec) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -765,18 +750,13 @@ func (s *AgcyExecCredSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *AgcyExecCredSpec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("cred_sn")
-		s.CredSn.Encode(e)
-	}
-	{
 		e.FieldStart("spec")
 		s.Spec.Encode(e)
 	}
 }
 
-var jsonFieldsNameOfAgcyExecCredSpec = [2]string{
-	0: "cred_sn",
-	1: "spec",
+var jsonFieldsNameOfAgcyExecCredSpec = [1]string{
+	0: "spec",
 }
 
 // Decode decodes AgcyExecCredSpec from json.
@@ -788,18 +768,8 @@ func (s *AgcyExecCredSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "cred_sn":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				if err := s.CredSn.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"cred_sn\"")
-			}
 		case "spec":
-			requiredBitSet[0] |= 1 << 1
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
 				if err := s.Spec.Decode(d); err != nil {
 					return err
@@ -818,7 +788,7 @@ func (s *AgcyExecCredSpec) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -1141,18 +1111,13 @@ func (s *AgcyExecSessSpec) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *AgcyExecSessSpec) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("cred_sn")
-		s.CredSn.Encode(e)
-	}
-	{
 		e.FieldStart("proof")
 		s.Proof.Encode(e)
 	}
 }
 
-var jsonFieldsNameOfAgcyExecSessSpec = [2]string{
-	0: "cred_sn",
-	1: "proof",
+var jsonFieldsNameOfAgcyExecSessSpec = [1]string{
+	0: "proof",
 }
 
 // Decode decodes AgcyExecSessSpec from json.
@@ -1164,18 +1129,8 @@ func (s *AgcyExecSessSpec) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "cred_sn":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				if err := s.CredSn.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"cred_sn\"")
-			}
 		case "proof":
-			requiredBitSet[0] |= 1 << 1
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
 				if err := s.Proof.Decode(d); err != nil {
 					return err
@@ -1194,7 +1149,7 @@ func (s *AgcyExecSessSpec) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.

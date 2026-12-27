@@ -36,6 +36,7 @@ model DutySpec {
 
 /** Complete current responsibility links for one Position. */
 model DutyRec {
+  team_ptr: Any.Exec.RootPtr;
   posn_id: Any.Identity;
   proc_exec: Any.Exec.RootPtr[];
   proc_evals: Any.Exec.EvalPtr[];

@@ -43,7 +43,7 @@ type CredRec struct {
 // Plaintext passwords are never retained in the returned record.
 func New(rootPtr execroot.RootPtr, spec CredSpec, createdAt time.Time) (CredRec, error) {
 	var (
-		credType CredType
+		credType      CredType
 		plainPassword string
 	)
 	switch proof := spec.Spec.(type) {
